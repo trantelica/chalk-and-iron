@@ -44,6 +44,7 @@ Follow the folder schema strictly for anything filed on Nate's MacBook; when uns
 - Build from the spec and the design together; where they disagree, ask Nate.
 - No call to any AI service from the app. No hard-coded colors or fonts. No secrets in the repository.
 - A phase ends with its acceptance tests passing and a plain summary for Nate.
+- **Pre-release (Nate, 28 Nov 2026), until Nate says the app is released.** Nobody uses the live app for real yet, so a change need not keep old data working: rows, cards, settings or shapes made before it. Change the data model or a card's shape outright, and bring existing data in line in the same change (or reset it), rather than adding code that carries the old form alongside the new. When planning, building or reviewing, "what about data made before this change?" is not a reason to add work, delay or raise a finding. Deleting or resetting data on the live app still needs Nate's yes (see "Working with Nate").
 
 ## Keeping documents lean
 
