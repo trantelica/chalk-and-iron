@@ -10,6 +10,7 @@
 //   3. otherwise nothing: a rest day, or no active campaign.
 
 import { addDays, campaignPosition, mondayOf } from './days';
+import { countsForDay } from './campaign-run';
 
 export interface TodayItem {
   exerciseId: string; sets: number; reps: number; rest: number | null; superset: string | null; weightLb: number | null;
@@ -156,7 +157,7 @@ export function todayView(input: TodayInput): TodayView {
       else if (!cd) state = 'rest';
       // Only workouts of this run count: a campaign can be run again from a new
       // start date (Nate, 21 Nov), and the last run's workouts stay in History.
-      else if (input.sessions.some((s) => s.campaign_day_id === cd.id && s.status === 'finished' && s.local_date.slice(0, 10) >= active.start_date.slice(0, 10))) state = 'done';
+      else if (input.sessions.some((s) => s.campaign_day_id === cd.id && s.status === 'finished' && countsForDay(s.local_date, dt, active.start_date))) state = 'done';
       else if (dt === date) state = 'today';
       else state = dt < date ? 'missed' : 'upcoming';
       return { date: dt, weekday: i + 1, label, workout: name, state, isToday: dt === date };

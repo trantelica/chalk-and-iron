@@ -1,6 +1,25 @@
 // Running a campaign (Nate, 27 Nov 2026): the Library holds a campaign's
 // design; Plan runs it. These are the plain words both screens use.
 
+import { mondayOf } from './days';
+
+/**
+ * The one rule for whether a finished workout marks a campaign day Done (and
+ * so not Missed). Home, Today, the planner and the coach's tools all use it.
+ * A workout counts only if it is of THIS run: logged on or after the run's
+ * start date, and not before the Monday of the day's own week. A workout
+ * pulled a few days early within its week still counts, and a missed one made
+ * up on a later day counts; a workout logged in an earlier run, on a date that
+ * falls after this run's start but before the day's week, does not (a campaign
+ * started again keeps its day rows, so the old workouts still point at them).
+ * `dayDate` is the day's calendar date in this run (after any shift).
+ */
+export function countsForDay(sessionDate: string, dayDate: string, startDate: string): boolean {
+  const s = sessionDate.slice(0, 10);
+  const from = mondayOf(dayDate) > startDate.slice(0, 10) ? mondayOf(dayDate) : startDate.slice(0, 10);
+  return s >= from;
+}
+
 const pretty = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 /** The plain status line under a campaign in the Library. `updatedAt` is when a finished campaign was last changed, which is when it ended. */

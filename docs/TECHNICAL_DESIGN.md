@@ -756,7 +756,7 @@ The five states are decided (17 Nov, question 4), and the coach can see each one
 - Weeks run Monday to Sunday. A campaign may start on any date, and week 1 is the week holding its start date (decided 17 Nov, question 19).
 - When the active campaign finishes, the app prompts the user to ask their coach for the next one. It does not repeat or extend. During its last week (the week holding its end date), Home shows a note to ask the coach for the next one, saying to ask the coach in ChatGPT or Claude for the next campaign, with the Open my coach link; nothing is copied (Nate, 24 Nov; 27 Nov). The coach is in ChatGPT or Claude, not in the app.
 - A day is **missed** when its date has passed with no session from it. Nothing moves. A missed workout stays available to start on a later day.
-- A day is **done** when a session that came from it exists, logged on or after the campaign's current start date (so a campaign run again starts with no day done; changed 21 Nov). The date it was logged within that run does not matter.
+- A day is **done** when a session that came from it exists, logged on or after the campaign's current start date and not before the Monday of that day's own week (so a campaign run again starts with no day done, and an earlier run's workouts on its day rows do not mark future days; changed 21 and 28 Nov). One rule, `countsForDay` in `src/rules/campaign-run.ts`, for every screen and the coach's tools. Inside that week the date does not matter.
 
 ---
 

@@ -73,6 +73,7 @@ export default function CoachSetup() {
 
       <section className="pbox setup-step" aria-label="Step 2, connect your coach app">
         <Head n={2} title="Connect ChatGPT or Claude" />
+        <div className="muted"><strong>Start a new project just for this.</strong> Create a new project used only for your Chalk and Iron coach, in ChatGPT or Claude. Do not add the instructions to a project you already use for other things: other instructions and files in a shared project compete with the coach's.</div>
         <div className="stack">
           <div className="muted">Your connector link. You paste this into your coach app. There is no key or password to copy.</div>
           <div className="row">
@@ -108,7 +109,7 @@ export default function CoachSetup() {
         <div className="muted">In a chat inside your coach project, send this. Your coach should reply with exactly one line:</div>
         <div className="row"><strong>&ldquo;check setup&rdquo;</strong><CopyButton text="check setup" label="Copy" /></div>
         <div className="row"><code aria-label="Expected reply">{CHECK_SETUP_REPLY}</code></div>
-        <div className="muted">If it replies with anything else, paste the instructions from step 3 into your coach project again, and send &ldquo;check setup&rdquo; once more.</div>
+        <div className="muted">If it replies with anything else, paste the instructions from step 3 into your coach project again, and send &ldquo;check setup&rdquo; once more. The most likely cause is stale instructions in the project: paste them again and start a new chat inside the project. ChatGPT may need you to say &ldquo;Use my project instructions&rdquo; once.</div>
       </section>
 
       <section className="pbox setup-step" aria-label="Step 5, the coach link">
