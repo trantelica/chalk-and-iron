@@ -1036,7 +1036,7 @@ All automated tests run on every pull request. One of the code checks compares `
 | | The last-week note shows only in the week holding the campaign's end date | Rules, App |
 | | Tool descriptions, the guides and the pasted block carry their brief items, and every brief rule has a home; every guide named exists; the block stays under 500 words and each guide under 600; the block names only real tools and every tool is named by the block, a guide or the connector's instructions; the guides ship with the server | Code checks |
 | | `get_guide`: the index, a guide, not_found for an unknown topic, no database use, the topic in the call log; the guide check refuses then accepts when on, and stays out of the way when off | Connector, Database |
-| | Coach setup completed unaided | **Device** |
+| | Coach setup completed unaided | **Device**, in the Phase 6 friend test (Nate, 28 Nov) |
 | Coach behaviour (evals) | Scenarios E1 to E19 | Agent pass and Nate's client pass (below) |
 | Theming | Switching skins moves and resizes nothing | App: record every element's position and size under each skin and compare |
 | | No color or font outside the token files | Code check |
