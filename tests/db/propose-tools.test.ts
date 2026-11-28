@@ -313,6 +313,40 @@ describe('propose_campaign', () => {
     expect(await countCards()).toBe(n);
   });
 
+  it('a day override targets the library workout it names, so reordering that workout first makes the card out of date (Phase 4 review)', async () => {
+    const [bench, curl] = [await id('Barbell Bench Press'), await id('Barbell Curl')];
+    const w = await one<{ id: string }>(`insert into workouts (user_id, name) values ($1, 'Order Test') returning id`, [a]);
+    await db.server(`insert into workout_items (user_id, workout_id, position, exercise_id, sets, reps) values ($1, $2, 0, $3, 3, 5), ($1, $2, 1, $4, 3, 10)`, [a, w.id, bench, curl]);
+    const card = (name: string) => call('propose_campaign', {
+      summary_lines: lines('Bench 185 lb on Monday'), name, start_date: '2026-12-07', week_count: 1,
+      days: [{ week: 1, weekday: 1, workout: 'Order Test', overrides: [{ exercise: 'Barbell Bench Press', weight: { value: 185, unit: 'lb' } }] },
+        { week: 1, weekday: 3, workout: 'Order Test', overrides: [{ exercise: 'Barbell Curl', reps: 12 }] }],
+    });
+    const plain = await call('propose_campaign', { summary_lines: lines('No overrides'), name: 'Plain', start_date: '2026-12-07', week_count: 1, days: [{ week: 1, weekday: 1, workout: 'Order Test' }] });
+    expect(await targetsOf(cardOf(plain))).toEqual([]); // no override, so nothing depends on the workout's rows
+
+    const r = await card('Order Block');
+    expect(r.isError, JSON.stringify(r)).toBeFalsy();
+    expect(await targetsOf(cardOf(r))).toMatchObject([{ record_kind: 'workouts', record_id: w.id }]); // once, though two days override it
+    // The user reorders the workout in the Library before accepting: Curl first, then Bench.
+    await db.as(a, `update workout_items set position = 9 where workout_id = $1 and exercise_id = $2`, [w.id, bench]);
+    await db.as(a, `update workout_items set position = 0 where workout_id = $1 and exercise_id = $2`, [w.id, curl]);
+    await db.as(a, `update workout_items set position = 1 where workout_id = $1 and exercise_id = $2`, [w.id, bench]);
+    expect((await stored(cardOf(r))).status).toBe('out_of_date');
+    expect(await accept(cardOf(r))).toMatchObject({ ok: false, code: 'out_of_date' });
+    expect(await one(`select id from campaigns where user_id = $1 and name = 'Order Block'`, [a])).toBeUndefined();
+
+    // A card made after the reorder puts each change on the exercise it names.
+    const again = await card('Order Block 2');
+    expect(await accept(cardOf(again))).toMatchObject({ ok: true, status: 'accepted' });
+    const landed = await db.server<{ name: string; weight_lb: string | null; reps: number | null }>(`select e.name, o.weight_lb, o.reps from campaign_day_overrides o
+      join workout_items i on i.id = o.workout_item_id join exercises e on e.id = i.exercise_id
+      join campaign_days d on d.id = o.campaign_day_id join campaigns c on c.id = d.campaign_id
+      where c.name = 'Order Block 2' and c.user_id = $1 order by e.name`, [a]);
+    expect(landed.map((x) => [x.name, x.weight_lb === null ? null : Number(x.weight_lb), x.reps])).toEqual([
+      ['Barbell Bench Press', 185, null], ['Barbell Curl', null, 12]]);
+  });
+
   it('a shift stands alone, targets the campaign, and Accept adds a blank week', async () => {
     const draft = await one<{ id: string }>(`select id from campaigns where user_id = $1 and name = 'Block A'`, [a]);
     await db.server(`update campaigns set status = 'active' where id = $1`, [draft.id]);

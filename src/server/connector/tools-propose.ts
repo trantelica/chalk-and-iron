@@ -349,6 +349,15 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
     ...(newWorkouts.length ? { new_workouts: newWorkouts.map((w) => w.payload) } : {}),
   };
   const targets: Target[] = edited ? [{ record_kind: 'campaigns', record_id: edited.id, version_seen: edited.version }] : [];
+  // A day's overrides name their rows by place in the library workout ("item"), so the card also
+  // targets each library workout whose rows it overrides: if the user edits or reorders that
+  // workout before Accept, the card goes out of date instead of landing on the wrong row (Phase 4 review, 28 Nov).
+  const overridden = new Map<string, number>();
+  days.forEach((d, i) => {
+    const wk = resolvedDays[i];
+    if (wk?.kind === 'library' && d.overrides?.length) overridden.set(wk.row.id, wk.row.version);
+  });
+  for (const [id, version] of overridden) targets.push({ record_kind: 'workouts', record_id: id, version_seen: version });
   return propose(c, 'propose_campaign', a, { kind: 'campaign', applies_to: 'campaign', summary_lines: a.summary_lines, payload, targets });
 }
 
