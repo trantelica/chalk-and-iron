@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { addDays, mondayOf, trainingDay } from '@/rules/days';
 import { checkInsInARow } from '@/rules/checkins';
+import { countsForDay } from '@/rules/campaign-run';
 import { loadToday } from '@/server/today-load';
 import type { Caller } from './auth';
 import { ConnectorError } from './errors';
@@ -217,13 +218,12 @@ async function getWeeklySummary(c: Caller, a: z.infer<typeof weeklyInput>) {
     if (!inWeek.length) continue;
     const start = camp.start_date.slice(0, 10);
     const [done, names] = await Promise.all([
-      inChunks<{ campaign_day_id: string }>('sessions read', inWeek.map((d) => d.dayId), (ids) =>
-        c.db.from('sessions').select('campaign_day_id').in('campaign_day_id', ids).eq('status', 'finished').gte('local_date', start) as never),
+      inChunks<{ campaign_day_id: string; local_date: string }>('sessions read', inWeek.map((d) => d.dayId), (ids) =>
+        c.db.from('sessions').select('campaign_day_id, local_date').in('campaign_day_id', ids).eq('status', 'finished').gte('local_date', start) as never),
       inChunks<{ id: string; name: string }>('workouts read', [...new Set(inWeek.map((d) => d.workoutId))], (ids) => c.db.from('workouts').select('id, name').in('id', ids) as never),
     ]);
-    const isDone = new Set(done.map((s) => s.campaign_day_id));
     for (const d of inWeek) {
-      const was = isDone.has(d.dayId);
+      const was = done.some((s) => s.campaign_day_id === d.dayId && countsForDay(s.local_date, d.date, start));
       planned.push({ date: d.date, workout: names.find((n) => n.id === d.workoutId)?.name ?? null, done: was, missed: !was && d.date < today });
     }
   }

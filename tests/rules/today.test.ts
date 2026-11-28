@@ -133,3 +133,24 @@ describe('a campaign run again (Nate, 21 Nov)', () => {
     expect(todayView(base({ sessions: [old, now] })).campaign?.days[0].state).toBe('done');
   });
 });
+
+describe('a campaign started again: earlier workouts on its day rows (28 Nov bug)', () => {
+  // The campaign runs from 16 Nov; its week 2 Thursday is 26 Nov. An earlier run's
+  // workout, logged 17 Nov (after the new start), still points at that day row.
+  const week2 = { id: 'd-thu2', campaign_id: 'c1', week: 2, weekday: 4, workout_id: 'w-push' };
+  const old = { id: 's-old', local_date: '2026-11-17', status: 'finished', campaign_day_id: 'd-thu2', workout_name: 'Push' };
+  it("shows the new run's future day as upcoming, not done", () => {
+    const wk2 = todayView(base({ date: '2026-11-26', days: [...base().days, week2], sessions: [old] }));
+    expect(wk2.campaign!.days[3].state).toBe('today');
+    const before = todayView(base({ date: '2026-11-25', days: [...base().days, week2], sessions: [old] }));
+    expect(before.campaign!.days[3]).toMatchObject({ date: '2026-11-26', state: 'upcoming' });
+  });
+  it('a missed day made up later in this run is done; with a shift it follows the new date', () => {
+    const madeUp = { ...old, id: 's-new', local_date: '2026-11-28' };
+    expect(todayView(base({ date: '2026-11-29', days: [...base().days, week2], sessions: [old] })).campaign!.days[3].state).toBe('missed');
+    expect(todayView(base({ date: '2026-11-29', days: [...base().days, week2], sessions: [old, madeUp] })).campaign!.days[3].state).toBe('done');
+    // Week 1 blank: week 2 now falls on 23 Nov; the 17 Nov workout was for the old week.
+    const shifted = todayView(base({ date: '2026-12-01', days: [...base().days, week2], shifts: [{ campaign_id: 'c1', blank_week_starts_on: '2026-11-16' }], sessions: [old] }));
+    expect(shifted.campaign!.days.map((d) => d.state)).not.toContain('done');
+  });
+});

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { addDays, mondayOf, trainingDay } from '@/rules/days';
 import { rowBudget } from '@/rules/planner';
+import { countsForDay } from '@/rules/campaign-run';
 import type { Caller } from './auth';
 import { ConnectorError } from './errors';
 import { nextInput, page, PAGE_SIZE, readNext } from './limits';
@@ -209,7 +210,8 @@ async function getCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
     loadExercises(c.db),
   ]);
   const today = trainingDay(new Date(), c.me.time_zone);
-  const doneDays = new Set(sessions.map((s) => s.campaign_day_id));
+  const dayDate = new Map(dates.map((d) => [d.dayId, d.date]));
+  const doneDays = new Set(sessions.filter((s) => { const dd = dayDate.get(s.campaign_day_id); return !!dd && countsForDay(s.local_date, dd, start); }).map((s) => s.campaign_day_id));
   const ex = new Map<string, ExerciseRow>(exercises.map((e) => [e.id, e]));
   const workoutName = new Map(workoutsR.map((w) => [w.id, w.name]));
   const byDate = new Map(dates.map((d) => [d.date, d]));

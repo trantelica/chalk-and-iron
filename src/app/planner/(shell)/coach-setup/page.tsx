@@ -108,7 +108,7 @@ export default function CoachSetup() {
         <div className="muted">In a chat inside your coach project, send this. Your coach should reply with exactly one line:</div>
         <div className="row"><strong>&ldquo;check setup&rdquo;</strong><CopyButton text="check setup" label="Copy" /></div>
         <div className="row"><code aria-label="Expected reply">{CHECK_SETUP_REPLY}</code></div>
-        <div className="muted">If it replies with anything else, paste the instructions from step 3 into your coach project again, and send &ldquo;check setup&rdquo; once more.</div>
+        <div className="muted">If it replies with anything else, paste the instructions from step 3 into your coach project again, and send &ldquo;check setup&rdquo; once more. The most likely cause is stale instructions in the project: paste them again and start a new chat inside the project. ChatGPT may need you to say &ldquo;Use my project instructions&rdquo; once.</div>
       </section>
 
       <section className="pbox setup-step" aria-label="Step 5, the coach link">
