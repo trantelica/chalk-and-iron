@@ -534,7 +534,7 @@ This section is the plan, not the status. What is being worked on now is in `doc
 4. **Phase 3, planner.** Library for exercises, workouts and campaigns, the Vocabulary screen (in the planner only, never on the phone), the Plan view with per-day overrides, History (with set editing), and sending a day to the phone. When today already has a workout, the sent day's inbox card (Accept or Dismiss) is built in this phase; Phase 4 adds the coach's cards to the same inbox (Nate, 20 Nov).
 5. **Phase 4, coach.** The coach behaviour brief (Section 4) was approved by Nate on 24 Nov, before building. Then the full connector tool set, all nineteen tools (twenty with `get_guide`, 28 Nov), including the weekly summary, cardio and the proposal list, proposals and the inbox on both surfaces, coach setup pages with the coach intake, coach instructions, and profile and gym screens. Also the optional decline reason, the campaign's last-week note on Home, and the weekly check-in marks on Home (Nate, 24 Nov). Notifications for proposals wait for Phase 5; in Phase 4 the Coach button shows the count. The cardio tool is built now but returns entries only once cardio can be logged (Phase 5). The work runs in stages, one pull request each (`docs/TECHNICAL_DESIGN.md` Section 11), and the phase is offered for acceptance only after the coach behaviour evals pass (Section 8).
 6. **Phase 5, reach.** Notifications for rest and proposals, the daily workout reminder, cardio (including cardio rows inside a workout), export, the Arcade and Liquid Color skins, backgrounds and celebrations.
-7. **Phase 6, friends.** Onboarding polish for non-technical users, tested by one friend completing setup without help. Before the first friend is invited: either move Supabase to its paid plan or add a scheduled backup. (The permanent web address, `https://chalkandiron.vercel.app`, and the two account fixes from the Phase 1 review are already done.)
+7. **Phase 6, friends.** Onboarding polish for non-technical users, tested by one friend completing setup without help, Coach setup included (moved from Phase 4, Nate, 28 Nov). Before the first friend is invited: either move Supabase to its paid plan or add a scheduled backup. (The permanent web address, `https://chalkandiron.vercel.app`, and the two account fixes from the Phase 1 review are already done.)
 
 A native iPhone app follows the web version and is not part of this package. It adds what a home-screen web app cannot do well: a lock-screen rest timer, Apple Music controls, Apple Health for cardio, and alerts that never depend on a connection.
 
@@ -626,7 +626,7 @@ The build is accepted when every test below passes as an automated test, except 
 - [ ] Every guide a description, the instructions or the block names exists; each guide stays under 600 words and the block under 500; the guide files ship with the connector on the live app (code checks).
 - [ ] `get_guide` with no topic returns the list (topic, when to read it, version); with a topic, that guide and its version; with an unknown topic, `not_found` with the list. It reads nothing from the database. The call log notes the topic of a guide read and never other text.
 - [ ] With the guide check switched on, a campaign or workout card is refused until the same coach app has read its guide in the last 30 minutes, then accepted; with it off (the default), nothing is refused for it.
-- [ ] On a device: a person with no coach connected completes the intake, connects ChatGPT or Claude and passes the connection test using only the Coach setup page.
+- On a device, Coach setup completed alone: moved to the Phase 6 friend test under "Friends" (Nate, 28 Nov).
 
 ### Coach behaviour (evals)
 
@@ -671,6 +671,7 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 ### Friends
 
 - [ ] On a device: a new user registers, adds the app to their home screen and connects a coach using only the in-app instructions.
+- [ ] On a device: a person with no coach connected completes the intake, connects ChatGPT or Claude and passes the connection test using only the Coach setup page (moved here from Phase 4's coach tests, Nate, 28 Nov).
 
 ## 9. Open decisions
 
