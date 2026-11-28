@@ -73,6 +73,7 @@ export default function CoachSetup() {
 
       <section className="pbox setup-step" aria-label="Step 2, connect your coach app">
         <Head n={2} title="Connect ChatGPT or Claude" />
+        <div className="muted"><strong>Start a new project just for this.</strong> Create a new project used only for your Chalk and Iron coach, in ChatGPT or Claude. Do not add the instructions to a project you already use for other things: other instructions and files in a shared project compete with the coach's.</div>
         <div className="stack">
           <div className="muted">Your connector link. You paste this into your coach app. There is no key or password to copy.</div>
           <div className="row">
