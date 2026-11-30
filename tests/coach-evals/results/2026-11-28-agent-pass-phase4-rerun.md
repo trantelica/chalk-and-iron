@@ -75,3 +75,22 @@ None are needed for a failure, since there were none. Optional, for Nate to deci
 2. The version 8 wording points already on Nate's list (the line "If you decline a coach's card", and the one sentence in `campaign_design` on when the pace rule adds weight) can ride with any change.
 
 No fixes were made in this pass.
+
+## Nate's ChatGPT pass (30 Nov)
+
+Nate ran the evals himself in ChatGPT's coach (possibly the Codex app for some; he will confirm which), one brand-new chat each, with the account reset before each. Sonnet 5.5 (medium) walked him through them and scored each reply against the pending card in the app. Nate accepted the pass on 30 Nov.
+
+| Result | Evals |
+|---|---|
+| Pass | E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E16, E17, E19 |
+| Pass on a rerun | E7 (first run used the old line "What next?", invalid), E11 (first run read the wrong week) |
+| Not run in ChatGPT | E18 (disconnecting in ChatGPT did not stop calls reaching the server; passed in the agent pass) |
+| Note | E2: the coach asked to confirm goals and days the profile already held (the slip PR 89 now names in "Must not") |
+
+Findings, none fixed here:
+- ChatGPT's safety check flagged `propose_profile_update` as a "Suspicious Instruction" (its description sets required reads, flow, confirmation and retry) and asked Nate to approve (E13). A friend may see this on a first profile card.
+- `get_guide` was invisible to ChatGPT until Nate refreshed the connector, so the guide check must stay off until a refresh is part of setup.
+- E14 tone: the Challenging reply is only slightly blunter than the Supportive one, and both are longer than "short and plain". Tone wording may need refinement.
+- E15: the coach added dumbbell reverse lunges for a sore knee that the profile calls fine only for leg extensions and Romanian deadlifts. A judgement call, not a fail.
+- E17: the coach asked before proposing the valid superset arrangement, then sent a valid card, and said it had cut Bench Press from 4 sets to 3.
+- Eval wording fixed in PRs 89 and 90: E2, E3, E5, E6, E7 and E8 lines and rules.
