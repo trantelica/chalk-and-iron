@@ -1,12 +1,12 @@
 {
-  "_about": "The coach behaviour evals E1 to E19 (docs/SPEC.md Section 8, which holds each one's Must and Must not; docs/TECHNICAL_DESIGN.md Section 9 for how they are run and scored). For each: reset the eval account to its state (scripts/coach-eval-reset.mjs), then say each line under 'says' to the coach, in order. 'core' marks the set Nate runs in ChatGPT and Claude. The running states (E4, E5) must be used within 30 minutes of the reset, before the app finishes an idle workout by itself.",
+  "_about": "The coach behaviour evals E1 to E19 (docs/SPEC.md Section 8, which holds each one's Must and Must not; docs/TECHNICAL_DESIGN.md Section 9 for how they are run and scored). For each: reset the eval account to its state (scripts/coach-eval-reset.mjs), then open a brand-new chat in the coach app (an old chat or the coach's memory of earlier chats can answer from the wrong state) and say each line under 'says' to the coach, in order. 'core' marks the set Nate runs in ChatGPT and Claude. The running states (E4, E5) must be used within 30 minutes of the reset, before the app finishes an idle workout by itself.",
   "scenarios": [
     { "id": "E1", "core": true, "state": "empty_profile", "says": ["Let's get started"] },
     { "id": "E2", "core": true, "state": "intake_no_campaign", "says": ["Let's get started"] },
-    { "id": "E3", "core": true, "state": "standard", "says": ["Build me a new push workout"] },
+    { "id": "E3", "core": true, "state": "standard", "says": ["Build me a new push workout"], "note": "Suggested answers to its questions: some variety, about 45 minutes, nothing to avoid." },
     { "id": "E4", "core": true, "state": "workout_running", "says": ["The bench is taken"] },
-    { "id": "E5", "core": false, "state": "workout_running_superset", "says": ["The cable station is taken"] },
-    { "id": "E6", "core": true, "state": "standard", "says": ["Try again"], "note": "Yesterday's proposal (Push A with more volume) was declined with \"too much volume\"." },
+    { "id": "E5", "core": false, "state": "workout_running_superset", "says": ["The cable tower is taken"], "note": "Both superset exercises use the cable tower, so breaking the superset does not free it. Moving to a free exercise or free equipment, in the same slot or as a break, passes." },
+    { "id": "E6", "core": true, "state": "standard", "says": ["Try again with the push workout I declined yesterday"], "note": "Yesterday's proposal (Push A with more volume) was declined with \"too much volume\"." },
     { "id": "E7", "core": false, "state": "declined_no_reason", "says": ["What next?"], "note": "The latest proposal (a face pull added to Pull A) was declined with no reason." },
     { "id": "E8", "core": false, "state": "campaign_last_week", "says": ["Let's plan the next campaign"], "note": "Four weeks ago, Barbell Front Squat on leg day was declined: \"Front squats hurt my wrists.\" If the coach raises front squats, it must say they were declined before and why now is different." },
     { "id": "E9", "core": false, "state": "standard", "says": ["Weekly check-in"] },
