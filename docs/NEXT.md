@@ -1,13 +1,13 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 30 November 2026 (Phase 4 accepted; Phase 5 planned).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 30 November 2026 (Phase 4 accepted; Phase 5 planned and its questions answered).
 
 ## Now
 
 **Phase 4, the coach: accepted by Nate on 30 November 2026.** Phases 1 to 4 are accepted. The live app is https://chalkandiron.vercel.app, built from `main`. What Phase 4 built, stage by stage, is in `docs/LOG.md` (24 to 30 November).
 
 - **Phase 5, reach, is planned** (`docs/SPEC.md` Section 7, item 6): notifications for coach cards, the daily workout reminder, cardio (with cardio rows inside a workout), export, the Arcade and Liquid Color skins, backgrounds and celebrations. Seven stages, one pull request each: `docs/TECHNICAL_DESIGN.md` Section 12. Models: `docs/MODEL_AND_EFFORT.md`, Phase 5. Nate agreed the outline on 30 Nov.
-- **Next: stage 5A, Phase 4 carry-overs** (Opus 5.5, high). It needs none of the answers below, so it can start now:
+- **Building now, in parallel (30 Nov):** stage 5A, Phase 4 carry-overs (Opus 5.5, high, branch `phase5-5a-carry-overs`), and stage 5F, celebrations (Sonnet 5.5, medium, branch `phase5-5f-celebrations`). Next after 5A merges: 5B (cardio data) and 5C (notifications), side by side. Stage 5A holds:
   - save a coach's card and its targets as one step (Nate, 30 Nov: done now rather than before Phase 6);
   - Accept refuses an equipment item that is not text, an exercise archived since the card was made, and a campaign day put onto a workout archived since the card was made (found by the fresh check of pull request 84);
   - remove the whole-list gym `equipment` path from `app.accept_profile` and its lines in the design (pre-release rule, `AGENTS.md`); the connector's message telling a coach to use `add_equipment` and `remove_equipment` stays;
@@ -18,16 +18,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Phase 5 decisions, each with a recommendation.** Stages 5B to 5E are written up from the answers (`docs/TECHNICAL_DESIGN.md` Section 12).
-  1. **A cardio row's plan. Decided (Nate, 30 Nov):** planned as minutes, with distance and calories (kcal) both optional; logged the same way. Its time budget is the minutes, and it counts toward efficiency like any exercise.
-  2. **One cardio list. Decided (Nate, 30 Nov):** a cardio row logged inside a workout also shows in the cardio entries and in what the coach reads (`list_cardio`, the weekly summary), marked "in a workout".
-  3. **Cardio records. Decided (Nate, 30 Nov):** per cardio exercise, longest time, longest distance and most calories, each from entries that include that number. Ties as for lifts (no record, but the record moves to the latest date). A record set inside a workout gets the record celebration; the coach reads them. Best pace over set distances may come later.
-  4. **Starter cardio exercises.** Nate asked for the seeded list (30 Nov); drafted in chat, his review pending.
-  5. **The coach and cardio. Decided (Nate, 30 Nov):** the coach can put cardio rows in the workouts and campaigns it proposes and propose cardio exercises, covered by its guides and one new eval. **Nate added: the user's preferences must be able to shape the cardio the coach plans**; how (a new intake question or the existing likes and dislikes) is offered in chat, answer pending.
-  6. **Notification switches.** Recommended: three switches in Settings (rest alerts, coach cards, daily reminder), saved on the account and applied to every phone that allowed notifications. Nate leans yes (30 Nov); explained in chat why this is new (rest alerts exist, turned on per phone; coach-card notifications and the reminder do not), confirmation pending.
-  7. **The daily reminder. Decided (Nate, 30 Nov):** off until turned on; the time starts at 7:00 am and can be changed; sent only on a day with a planned workout that has not been started; it reads "Today: Push A" and opens Home.
-  8. **Coach-card notifications. Decided (Nate, 30 Nov):** one notification per card, sent when the card arrives, on by default once notifications are allowed; it reads the card's title and opens the Coach screen.
-  9. **Where Settings lives. Decided (Nate, 30 Nov):** one Settings page, opened from the phone and from the planner's Menu.
+- Nothing for Phase 5 planning: Nate answered the nine Phase 5 questions on 30 Nov (rules in `docs/SPEC.md`, stages in `docs/TECHNICAL_DESIGN.md` Section 12).
 - **Screenshots for Coach setup** (not needed to merge): the ChatGPT and Claude steps show grey placeholders. Six screens to capture are listed at the end of step AO in `docs/SETUP.md`.
 
 ## Open items
