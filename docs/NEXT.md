@@ -19,9 +19,9 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Waiting on Nate
 
 - **Phase 5 decisions, each with a recommendation.** Stages 5B to 5E are written up from the answers (`docs/TECHNICAL_DESIGN.md` Section 12).
-  1. **A cardio row's plan.** Recommended: a cardio row in a workout is planned as minutes (distance optional); its time budget is those minutes, and it counts toward efficiency like any exercise. Considered: no plan at all, logged only (dismissed: the dial and efficiency would have nothing to measure).
-  2. **One cardio list.** Recommended: a cardio row logged inside a workout also shows in the cardio entries and in what the coach reads (`list_cardio`, the weekly summary), marked "in a workout". Considered: two separate lists (dismissed: the coach would see half the cardio).
-  3. **Cardio records.** Recommended: none in Phase 5; revisit after real use. Considered: longest distance and fastest pace per cardio exercise (dismissed for now: pace depends on the machine and setting).
+  1. **A cardio row's plan. Decided (Nate, 30 Nov):** planned as minutes, with distance and calories (kcal) both optional; logged the same way. Its time budget is the minutes, and it counts toward efficiency like any exercise.
+  2. **One cardio list. Decided (Nate, 30 Nov):** a cardio row logged inside a workout also shows in the cardio entries and in what the coach reads (`list_cardio`, the weekly summary), marked "in a workout".
+  3. **Cardio records.** Nate asked for options (30 Nov); offered in chat, answer pending.
   4. **Starter cardio exercises.** Recommended: the agent drafts about twelve (treadmill run, outdoor run, incline walk, stationary bike, outdoor ride, rowing machine, elliptical, stair climber, swim, jump rope, ski erg, air bike) for Nate to review, as with the starter library.
   5. **The coach and cardio.** Recommended: the coach can put cardio rows in the workouts and campaigns it proposes, and propose cardio exercises; its guides and one new eval cover it. Considered: the coach reads cardio only (dismissed: a coach that cannot plan cardio cannot plan conditioning goals).
   6. **Notification switches.** Recommended: three switches in Settings (rest alerts, coach cards, daily reminder), saved on the account and applied to every phone that allowed notifications. Considered: per device, as rest alerts are now (dismissed: more to explain to friends, little gained with one phone each).
