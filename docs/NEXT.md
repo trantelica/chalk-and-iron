@@ -14,6 +14,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
   - the coach instructions' line "If you decline a coach's card" becomes "If I decline one of your cards" (version 8);
   - one sentence in `campaign_design` saying the pace rule decides when to add weight.
   Nate's part: one SQL step, then paste the version 8 instructions into both coach projects.
+- **Stage 5F, celebrations: built, in review** (Sonnet 5.5, medium; its own pull request, not merged). Dust on a logged set, the crack-and-shake record card in Arcade, the summary in Liquid Color, reduced-motion forms. Nate's part after the merge: `docs/SETUP.md` step BB on his iPhone.
 - **Rule 1 kept (Nate, 27 Nov):** the app makes no calls to any AI. The coach is the user's own ChatGPT or Claude project; Chalk and Iron receives its cards. Reasons are in `docs/LOG.md`; revisit after real use.
 
 ## Waiting on Nate
