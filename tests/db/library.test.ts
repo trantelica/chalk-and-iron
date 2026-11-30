@@ -2,7 +2,7 @@
 // supersets, day overrides, versions and out-of-date proposals, archiving.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { makeDb, starter, type Db } from './harness';
-import { fillAccount } from './fixtures';
+import { addCoachCard, fillAccount } from './fixtures';
 
 let db: Db;
 let u: string;
@@ -124,8 +124,7 @@ describe('versions and out-of-date proposals', () => {
   });
 
   it('the phone\'s lb/kg choice is not an edit to the exercise', async () => {
-    const [p] = await db.as<{ id: string }>(u, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'ChatGPT', 'exercise', 'library', '{"x"}', '{}') returning id`, [u], { coach: true });
-    await db.as(u, `insert into proposal_targets (user_id, proposal_id, record_kind, record_id, version_seen) values ($1, $2, 'exercises', $3, 1)`, [u, p.id, r.curl], { coach: true });
+    const p = { id: await addCoachCard(db, u, { kind: 'exercise', applies_to: 'library' }, [['exercises', r.curl, 1]]) };
     const v = (await db.as<{ version: number }>(u, `select version from exercises where id = $1`, [r.curl]))[0].version;
     await db.as(u, `insert into exercise_display_units (user_id, exercise_id, unit) values ($1, $2, 'kg') on conflict (user_id, exercise_id) do update set unit = 'kg'`, [u, r.curl]);
     expect((await db.as<{ version: number }>(u, `select version from exercises where id = $1`, [r.curl]))[0].version).toBe(v);

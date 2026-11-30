@@ -8,6 +8,8 @@
 export interface GuideGroup {
   id: string;
   title: string;
+  /** The group's name in the coach instructions, where "I" is the user, when the app's own title would read wrongly there. */
+  coachTitle?: string;
   /** A line before the examples, when the app can do something itself first. */
   intro?: string;
   /** The coach guides (get_guide topics) for these requests, named in the coach instructions. */
@@ -45,6 +47,7 @@ export const GUIDE_GROUPS: GuideGroup[] = [
   {
     id: 'declined',
     title: 'If you decline a coach\'s card',
+    coachTitle: 'If I decline one of your cards',
     examples: ['Try again with the push workout I declined yesterday.', 'Which of your cards are still waiting for me?'],
     coachGuides: ['after_decline'],
     next: 'Your coach reads why you declined and sends a new card. Nothing changes until you accept it.',
@@ -62,7 +65,7 @@ export const GUIDE_GROUPS: GuideGroup[] = [
 export const GUIDE_EXAMPLES: string[] = GUIDE_GROUPS.flatMap((g) => g.examples);
 
 /** The reply the coach gives to "check setup". The version rises with every change to the instructions. */
-export const COACH_INSTRUCTIONS_VERSION = 7;
+export const COACH_INSTRUCTIONS_VERSION = 8;
 export const CHECK_SETUP_REPLY = `Chalk and Iron coach ready, instructions version ${COACH_INSTRUCTIONS_VERSION}`;
 
 export const NO_COACH_LINK_LINE = 'No coach link is saved yet. Add it in Coach setup, step 5.';

@@ -5,9 +5,11 @@ import type { Caller } from './auth';
 // propose call repeated word for word within a minute returns the first
 // proposal, so a coach app that retries does not fill the inbox with copies.
 // Each proposal stores a fingerprint of the call that made it
-// (proposals.request_hash); the propose tools (tools-propose.ts) call addProposal.
-
-export const REPEAT_WINDOW_SECONDS = 60;
+// (proposals.request_hash). The propose tools (tools-propose.ts) call
+// addProposal, which hands the card, its targets and the fingerprint to one
+// guarded database step (add_coach_proposal, migration
+// 20261130000100_card_and_targets_in_one_step.sql): the card and its targets
+// are saved together or not at all, and the repeat check happens in the same step.
 
 /** The same value with object keys in a fixed order, so key order never makes two calls differ. */
 function canonical(v: unknown): unknown {
@@ -42,55 +44,25 @@ export interface AddedProposal {
   repeat: boolean;
 }
 
-const COLUMNS = 'id, status, applies_to, expires_at';
-type Row = { id: string; status: string; applies_to: string; expires_at: string | null };
-const shape = (r: Row, repeat: boolean): AddedProposal => ({ proposal_id: r.id, status: r.status, applies_to: r.applies_to, expires_at: r.expires_at, repeat });
-
-/** This person's proposal made by the same call in the last minute, if any. */
-export async function findRepeat(caller: Caller, hash: string, now = new Date()): Promise<AddedProposal | null> {
-  const since = new Date(now.getTime() - REPEAT_WINDOW_SECONDS * 1000).toISOString();
-  const { data, error } = await caller.db
-    .from('proposals')
-    .select(COLUMNS)
-    .eq('request_hash', hash)
-    .gte('created_at', since)
-    .order('created_at', { ascending: true })
-    .limit(1);
-  if (error) throw new Error('repeat check: ' + error.message);
-  return data && data.length ? shape(data[0] as Row, true) : null;
-}
-
 /**
- * Adds one pending proposal with its targets, unless the same call made one in
- * the last minute, in which case that one comes back. The database allows a
- * coach's pass to add exactly these rows and nothing else (the coach lock).
+ * Adds one pending proposal with its targets, in one step, unless the same call
+ * made one in the last minute, in which case that one comes back. The database
+ * allows a coach's pass to add a card only this way (the coach lock).
  */
 export async function addProposal(caller: Caller, tool: string, args: unknown, draft: ProposalDraft): Promise<AddedProposal> {
-  const hash = requestHash(tool, args);
-  const earlier = await findRepeat(caller, hash);
-  if (earlier) return earlier;
-  const { data, error } = await caller.db
-    .from('proposals')
-    .insert({
-      user_id: caller.userId,
+  const { data, error } = await caller.db.rpc('add_coach_proposal', {
+    p_card: {
       source: draft.source,
       kind: draft.kind,
       applies_to: draft.applies_to,
       summary_lines: draft.summary_lines,
       payload: draft.payload,
       expires_at: draft.expires_at ?? null,
-      request_hash: hash,
-    })
-    .select(COLUMNS)
-    .single();
-  if (error || !data) throw new Error('proposal insert: ' + (error?.message ?? 'nothing returned'));
-  const row = data as Row;
-  if (draft.targets?.length) {
-    // The card and its targets are two steps (design Section 3, "How the connector is built"): one more try before giving up, so a hiccup does not leave a card with no targets.
-    const rows = draft.targets.map((t) => ({ ...t, user_id: caller.userId, proposal_id: row.id }));
-    let { error: e2 } = await caller.db.from('proposal_targets').insert(rows);
-    if (e2) ({ error: e2 } = await caller.db.from('proposal_targets').insert(rows));
-    if (e2) throw new Error('proposal targets insert: ' + e2.message);
-  }
-  return shape(row, false);
+      request_hash: requestHash(tool, args),
+      targets: draft.targets ?? [],
+    },
+  });
+  if (error || !data) throw new Error('proposal add: ' + (error?.message ?? 'nothing returned'));
+  const r = data as { proposal_id: string; status: string; applies_to: string; expires_at: string | null; repeat: boolean };
+  return { proposal_id: r.proposal_id, status: r.status, applies_to: r.applies_to, expires_at: r.expires_at, repeat: r.repeat };
 }

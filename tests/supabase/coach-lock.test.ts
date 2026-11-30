@@ -67,13 +67,26 @@ describe('a real coach pass, through the API', () => {
     expect(notes).toEqual([{ n: 0 }]);
   });
 
-  it('adds a pending card, but not a decided one and not a decline reason', async () => {
-    const card = { user_id: person.id, source: 'Claude', kind: 'exercise', applies_to: 'library', summary_lines: ['Add one'], payload: {} };
-    const ok = await coach.from('proposals').insert(card).select('status');
+  it('adds a pending card with its targets in one step, and nothing else: no decided card, no decline reason, no direct rows', async () => {
+    const [bench] = await sql<{ id: string; version: number }>(`select id, version from public.exercises where user_id = $1 and name = 'Barbell Bench Press'`, [person.id]);
+    const card = { source: 'Claude', kind: 'exercise', applies_to: 'library', summary_lines: ['Edit one'], payload: { exercise_id: bench.id, note: 'x' } };
+    const ok = await coach.rpc('add_coach_proposal', { p_card: { ...card, status: 'accepted', decline_reason: 'x',
+      targets: [{ record_kind: 'exercises', record_id: bench.id, version_seen: bench.version }] } });
     expect(ok.error).toBeNull();
-    expect(ok.data).toEqual([{ status: 'pending' }]);
-    expect((await coach.from('proposals').insert({ ...card, status: 'accepted' })).error).not.toBeNull();
-    expect((await coach.from('proposals').insert({ ...card, decline_reason: 'x' })).error).not.toBeNull();
+    const id = (ok.data as { proposal_id: string }).proposal_id;
+    expect(await sql(`select status, decline_reason from public.proposals where id = $1`, [id])).toEqual([{ status: 'pending', decline_reason: null }]);
+    expect(await sql(`select record_id from public.proposal_targets where proposal_id = $1`, [id])).toEqual([{ record_id: bench.id }]);
+    // A target that is not this person's refuses the whole card: no card is left without its targets.
+    const before = await sql<{ n: number }>(`select count(*)::int as n from public.proposals where user_id = $1`, [person.id]);
+    const bad = await coach.rpc('add_coach_proposal', { p_card: { ...card, targets: [
+      { record_kind: 'exercises', record_id: bench.id, version_seen: bench.version }, { record_kind: 'exercises', record_id: crypto.randomUUID(), version_seen: 1 }] } });
+    expect(bad.error).not.toBeNull();
+    expect(await sql(`select count(*)::int as n from public.proposals where user_id = $1`, [person.id])).toEqual(before);
+    // The rows themselves cannot be written directly any more.
+    expect((await coach.from('proposals').insert({ ...card, user_id: person.id })).error).not.toBeNull();
+    expect((await coach.from('proposal_targets').insert({ user_id: person.id, proposal_id: id, record_kind: 'exercises', record_id: bench.id })).error).not.toBeNull();
+    // And the person's own sign-in cannot use the coach's step.
+    expect((await person.client.rpc('add_coach_proposal', { p_card: { ...card, targets: [] } })).error).not.toBeNull();
   });
 
   it('records one check-in per week, and the person\'s own sign-in cannot', async () => {

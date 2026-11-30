@@ -7,7 +7,7 @@
 // offline when it was accepted replays it rather than overwrite it.
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { makeDb, type Db } from './harness';
-import { fingerprint } from './fixtures';
+import { addCoachCard, fingerprint } from './fixtures';
 import { addDays, mondayOf, trainingDay, weekday } from '@/rules/days';
 import { breakSuperset, logSet, startExercise, startSession, type PlanItem, type Session } from '@/rules/session';
 import { sessionChanges, sessionFromRows, type NewChange, type SyncAnswer } from '@/rules/sync';
@@ -43,17 +43,14 @@ interface Answer { ok: boolean; status: string | null; code?: string; message: s
 
 /** A coach's card, added with a coach's pass, as the propose tools add them, with its targets. */
 async function coachCard(kind: string, applies: string, payload: unknown, targets: [string, string][] = [], user = a) {
-  const [row] = await db.as<{ id: string }>(user,
-    `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'ChatGPT', $2, $3, '{"One change"}', $4) returning id`,
-    [user, kind, applies, JSON.stringify(payload)], { coach: true });
+  const seen: Array<[string, string, number]> = [];
   for (const [t, id] of targets) {
     const v = t === 'coach_profiles'
       ? (await one<{ version: number }>(`select version from coach_profiles where user_id = $1`, [id])).version
       : (await one<{ version: number }>(`select version from ${t} where id = $1`, [id])).version;
-    await db.as(user, `insert into proposal_targets (user_id, proposal_id, record_kind, record_id, version_seen) values ($1, $2, $3, $4, $5)`,
-      [user, row.id, t, id, v], { coach: true });
+    seen.push([t, id, v]);
   }
-  return row.id;
+  return addCoachCard(db, user, { kind, applies_to: applies, payload }, seen);
 }
 
 async function decide(id: string, accept: boolean, opts: { reason?: string | null; today?: unknown; user?: string; coach?: boolean } = {}) {
@@ -232,6 +229,22 @@ describe('a workout card', () => {
     expect(await fingerprint(db)).toEqual(before);
   });
 
+  it('naming an exercise archived since the card was made makes it out of date, and applies nothing', async () => {
+    const lift = (await one<{ id: string }>(
+      `insert into exercises (user_id, name, muscle_group_id, equipment_id, default_unit, created_via) values ($1, 'Archive Me Press', $2, $3, 'lb', 'proposal') returning id`, [a, vocab.Chest, vocab.barbell])).id;
+    const id = await coachCard('workout', 'library', {
+      name: 'Push Archived', new_exercises: [{ ref: 'n1', ...newEx('Never Kept Fly') }],
+      items: [{ new_exercise: 'n1', sets: 3, reps: 10 }, { exercise_id: lift, sets: 3, reps: 8 }],
+    });
+    await db.server(`update exercises set archived_at = now() where id = $1`, [lift]);
+    const r = await decide(id, true);
+    expect(r).toMatchObject({ ok: false, code: 'out_of_date', status: 'out_of_date' });
+    expect(r.message).toBe('Archive Me Press was archived after your coach sent this card. Nothing was applied. Decline it and ask your coach again.');
+    expect(await db.server(`select id from workouts where user_id = $1 and name = 'Push Archived'`, [a])).toEqual([]);
+    expect(await exByName('Never Kept Fly')).toEqual([]);
+    expect((await decide(id, false)).status).toBe('rejected');
+  });
+
   it('an edit keeps the rows it keeps (and their campaign overrides), and a superset on a day follows the workout again', async () => {
     const w = (await one<{ id: string }>(`insert into workouts (user_id, name) values ($1, 'Pull A') returning id`, [a])).id;
     const rows = (await db.server<{ id: string }>(
@@ -313,6 +326,38 @@ describe('a campaign card', () => {
   });
 });
 
+describe('a campaign card, and what was archived since it was made', () => {
+  it('a day put onto a workout archived since makes it out of date, and applies nothing', async () => {
+    const w = (await one<{ id: string }>(`insert into workouts (user_id, name) values ($1, 'Legs Old') returning id`, [a])).id;
+    await db.server(`insert into workout_items (user_id, workout_id, position, exercise_id, sets, reps) values ($1, $2, 0, $3, 3, 8)`, [a, w, ex['Barbell Back Squat']]);
+    const c = (await one<{ id: string }>(`insert into campaigns (user_id, name, start_date, week_count) values ($1, 'Draft Y', '2026-12-07', 2) returning id`, [a])).id;
+    // A day with no overrides puts no target on the workout, so only Accept can see it was archived.
+    const id = await coachCard('campaign', 'campaign', { campaign_id: c, name: 'Draft Y+', days: [{ week: 1, weekday: 2, workout_id: w }] }, [['campaigns', c]]);
+    await db.server(`update workouts set archived_at = now() where id = $1`, [w]);
+    const r = await decide(id, true);
+    expect(r).toMatchObject({ ok: false, code: 'out_of_date', status: 'out_of_date' });
+    expect(r.message).toBe('Legs Old was archived after your coach sent this card. Nothing was applied. Decline it and ask your coach again.');
+    expect(await db.server(`select name from campaigns where id = $1`, [c])).toEqual([{ name: 'Draft Y' }]);
+    expect(await db.server(`select id from campaign_days where campaign_id = $1`, [c])).toEqual([]);
+  });
+
+  it('an override naming an exercise archived since makes it out of date, and applies nothing', async () => {
+    const w = (await one<{ id: string }>(`insert into workouts (user_id, name) values ($1, 'Legs Live') returning id`, [a])).id;
+    await db.server(`insert into workout_items (user_id, workout_id, position, exercise_id, sets, reps) values ($1, $2, 0, $3, 3, 8)`, [a, w, ex['Barbell Back Squat']]);
+    const swap = (await one<{ id: string }>(
+      `insert into exercises (user_id, name, muscle_group_id, equipment_id, default_unit, created_via) values ($1, 'Archive Me Squat', $2, $3, 'lb', 'proposal') returning id`, [a, vocab.Chest, vocab.barbell])).id;
+    const c = (await one<{ id: string }>(`insert into campaigns (user_id, name, start_date, week_count) values ($1, 'Draft Z', '2026-12-07', 2) returning id`, [a])).id;
+    const id = await coachCard('campaign', 'campaign', {
+      campaign_id: c, days: [{ week: 1, weekday: 2, workout_id: w, overrides: [{ item: 0, exercise_id: swap, reps: 5 }] }],
+    }, [['campaigns', c], ['workouts', w]]);
+    await db.server(`update exercises set archived_at = now() where id = $1`, [swap]);
+    const r = await decide(id, true);
+    expect(r).toMatchObject({ ok: false, code: 'out_of_date', status: 'out_of_date' });
+    expect(r.message).toMatch(/^Archive Me Squat was archived after your coach sent this card\./);
+    expect(await db.server(`select id from campaign_days where campaign_id = $1`, [c])).toEqual([]);
+  });
+});
+
 // ---------------------------------------------------------------- profile and gyms
 
 describe('a profile card', () => {
@@ -320,13 +365,13 @@ describe('a profile card', () => {
     const old = await one<{ id: string }>(`insert into gyms (user_id, name, is_default) values ($1, 'Old Gym', true) returning id`, [a]);
     const id = await coachCard('profile_update', 'profile', {
       profile: { progression_pace: 'moderate', priorities: [{ value: 'strength' }, { value: 'muscle' }], workout_minutes: 60, goals: 'Bench 225' },
-      gym: { name: 'Garage', equipment: ['barbell', 'dumbbell'], make_default: true },
+      gym: { name: 'Garage', add_equipment: ['barbell', 'dumbbell'], make_default: true },
     }, [['coach_profiles', a]]);
     expect(await decide(id, true)).toMatchObject({ ok: true, status: 'accepted', message: 'Accepted. Your coach profile and gym are updated.' });
     expect(await one(`select progression_pace, workout_minutes, goals, priorities from coach_profiles where user_id = $1`, [a]))
       .toEqual({ progression_pace: 'moderate', workout_minutes: 60, goals: 'Bench 225', priorities: [{ value: 'strength' }, { value: 'muscle' }] });
-    const gyms = await db.server<{ name: string; is_default: boolean }>(`select name, is_default from gyms where user_id = $1 order by name`, [a]);
-    expect(gyms).toEqual([{ name: 'Garage', is_default: true }, { name: 'Old Gym', is_default: false }]);
+    const gyms = await db.server<{ name: string; is_default: boolean; equipment: string[] }>(`select name, is_default, equipment from gyms where user_id = $1 order by name`, [a]);
+    expect(gyms).toEqual([{ name: 'Garage', is_default: true, equipment: ['barbell', 'dumbbell'] }, { name: 'Old Gym', is_default: false, equipment: [] }]);
     void old;
   });
 
@@ -369,9 +414,9 @@ describe('who may decide', () => {
 
 describe('a card for today expires at the 3:00 am rollover', () => {
   it('ends at the next rollover, however long the coach asked for; once past, Accept marks it expired and applies nothing', async () => {
-    const [row] = await db.as<{ id: string; expires_at: string }>(a,
-      `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload, expires_at) values ($1, 'ChatGPT', 'today_change', 'today', '{"x"}', $2, now() + interval '9 days') returning id, expires_at`,
-      [a, JSON.stringify({ local_date: today, changes: [] })], { coach: true });
+    const id = await addCoachCard(db, a, { kind: 'today_change', applies_to: 'today', payload: { local_date: today, changes: [] },
+      expires_at: new Date(Date.now() + 9 * 86400_000).toISOString() });
+    const row = await one<{ id: string; expires_at: string }>(`select id, expires_at from proposals where id = $1`, [id]);
     const ends = new Date(row.expires_at).getTime();
     expect(ends).toBeGreaterThan(Date.now());
     expect(ends - Date.now()).toBeLessThanOrEqual(24 * 3600 * 1000);
@@ -381,8 +426,7 @@ describe('a card for today expires at the 3:00 am rollover', () => {
   });
 
   it('the scheduled step marks every card past its end as expired, so the coach reads "expired"', async () => {
-    const [row] = await db.as<{ id: string }>(a,
-      `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'ChatGPT', 'today_change', 'today', '{"x"}', '{}') returning id`, [a], { coach: true });
+    const row = { id: await addCoachCard(db, a, { kind: 'today_change', applies_to: 'today' }) };
     await db.server(`update proposals set expires_at = now() - interval '1 second' where id = $1`, [row.id]);
     await db.server(`select app.expire_due_proposals()`);
     expect((await status(row.id)).status).toBe('expired');
