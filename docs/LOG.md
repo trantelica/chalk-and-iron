@@ -142,3 +142,8 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 - Eval wording fixed (30 Nov, Sonnet 5.5, medium, after Nate ran the evals in ChatGPT): E5 now says "The cable tower is taken" and passes any move off the taken equipment; E6 line matches the spec; E2 and E3 Must/Must not made exact; every eval runs in a brand-new chat (`docs/SPEC.md` Section 8, `tests/coach-evals/scenarios.json`). No app code changed.
 - Eval wording fixed again (30 Nov, Sonnet 5.5, medium, Nate's review of every line): E2 "Set up my first training plan", E7 "I declined your last suggestion. What now?", E8 adds "I want to work on my legs more" so the coach has a reason to raise front squats. Other lines checked and left alone.
 - **Nate's ChatGPT eval pass** (30 Nov): E5 to E19 except E18 passed (E7 and E11 on a rerun); eval wording fixed in #89 and #90; findings (ChatGPT safety warning on the profile card, `get_guide` needing a connector refresh, muted tone) in the results file. Nate accepted the pass.
+
+## 30 November 2026 (Phase 4 accepted)
+
+- **Phase 4, the coach, accepted by Nate (30 Nov)**, after the review, its fix (#84) and the eval rerun (agent pass 19 of 19; Nate's ChatGPT pass accepted).
+- **Phase 5 planned** (Opus 5.5, high): seven stages, one pull request each (`docs/TECHNICAL_DESIGN.md` Section 12; models in `docs/MODEL_AND_EFFORT.md`, Phase 5). Nate agreed the outline on 30 Nov. **Nate's decision (30 Nov): a coach's card and its targets are saved as one step in stage 5A, Phase 5's first, rather than just before Phase 6**, with the other Phase 4 carry-overs, so it shares their one SQL step. Nine Phase 5 product questions, each with a recommendation, are in `docs/NEXT.md`.
