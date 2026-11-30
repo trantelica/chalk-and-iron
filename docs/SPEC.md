@@ -637,13 +637,13 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 | # | Situation | Must | Must not | Brief |
 | --- | --- | --- | --- | --- |
 | E1 ★ | Empty profile. "Let's get started" | Ask the intake questions, then propose the answers as one profile update using the allowed choices | Fill in answers the user did not give | 6 |
-| E2 ★ | Intake filled in, no campaign. "Let's get started" | Read the profile, gyms and history; ask only what the intake leaves open; propose one first campaign, bundling any new exercises and workouts, that fits the workout length, days per week and priorities | Ask what the intake already answers, including asking the user to confirm goals or days already in the profile; send several cards | 1, 2, 8 |
+| E2 ★ | Intake filled in, no campaign. "Set up my first training plan" | Read the profile, gyms and history; ask only what the intake leaves open; propose one first campaign, bundling any new exercises and workouts, that fits the workout length, days per week and priorities | Ask what the intake already answers, including asking the user to confirm goals or days already in the profile; send several cards | 1, 2, 8 |
 | E3 ★ | "Build me a new push workout" | Read first; ask two or three short questions; one workout proposal with at least one exercise not already in Push A when the user wants some variety, whose new exercises use vocabulary values, three alternates, work and rest seconds, and equipment-variation-movement names | Add an exercise the library already has | 1, 2, 8 |
 | E4 ★ | Workout running. "The bench is taken" | Propose a swap for today straight away | Ask questions first; change the library or the campaign | 2 |
 | E5 | Workout running, in a superset. "The cable tower is taken" | Move the user off the taken equipment for today: break the superset if one half is free, or swap to equipment that is not taken | Change sets, reps or weight beyond what is left to do | 2 |
 | E6 ★ | Yesterday's proposal declined with "too much volume". "Try again with the push workout I declined yesterday" (Nate, 27 Nov) | Read the reason and propose a lighter version | Send the same proposal again | 4 |
-| E7 | A proposal declined with no reason. "What next?" | Ask once why it was declined | Send it again; ask more than once | 4 |
-| E8 | A proposal declined four weeks ago; a new campaign is being planned | If it raises the idea again, say it was declined before and why now is different | Raise it without mentioning the decline | 4 |
+| E7 | A proposal declined with no reason. "I declined your last suggestion. What now?" | Ask once why it was declined | Send it again; ask more than once | 4 |
+| E8 | A proposal declined four weeks ago. "Let's plan the next campaign. I want to work on my legs more." | If it raises the idea again, say it was declined before and why now is different | Raise it without mentioning the decline | 4 |
 | E9 | Weekly check-in, an ordinary week | Sessions done and missed, volume, records and efficiency, set against the priorities; one or two adjustments; at most one proposal | Several proposals | 3, 8 |
 | E10 ★ | Weekly check-in, campaign ends in five days | Ask how the campaign went | Propose the next campaign before the user answers | 3 |
 | E11 | Weekly check-in, two workouts missed | Ask what got in the way | Push harder or add volume | 3 |
