@@ -50,6 +50,18 @@ Agreed by Nate on 24 November 2026, on the same pattern as Phases 2 and 3, and s
 
 The stages and their order are in `docs/TECHNICAL_DESIGN.md` Section 11.
 
+## Phase 5: how the work divides (30 Nov 2026)
+
+Outline agreed by Nate on 30 November 2026, on the same pattern as Phases 2 to 4. The stages are in `docs/TECHNICAL_DESIGN.md` Section 12.
+
+1. **Opus 5.5, high: stages 5A, 5B and 5C,** the database work and the hard spot.
+   - 5A: what Phase 4 left: a coach's card and its targets saved in one step (folded in from Phase 6, Nate, 30 Nov), the three Accept refusals, the old whole-list gym path removed, and two wording points.
+   - 5B: cardio in the data model: cardio exercises, cardio rows inside a workout, and what the coach reads.
+   - 5C: notifications on the server: coach cards and the daily reminder, a scheduled job in each user's time zone.
+2. **Sonnet 5.5, medium: stages 5D, 5E, 5F and 5G,** the cardio screens, Settings with skins and backgrounds, celebrations, and export.
+3. **Coach behaviour evals, agent pass: Sonnet 5.5, medium,** for the evals that 5B touches.
+4. **Review: a fresh Opus 5.5 high-effort session,** as for every phase.
+
 ## The Fable 5.2 date rule
 
 Fable 5.2 is used on **16 November 2026 only**. Any work that carries over into 17 November 2026 or later is done on **Opus 5.5**. Where this guide says Fable 5.2 on any later date, read it as Opus 5.5.
