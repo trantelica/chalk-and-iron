@@ -805,9 +805,9 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
    **If the reply is not the exact line, the most likely cause is stale instructions in the project:** paste them again (Coach setup, step 3) and start a new chat inside the project. ChatGPT may need you to say "Use my project instructions" once.
 3. [x] Optional: in either coach, send "Which guides do you have?". It should call `get_guide` and list seven: after_decline, campaign_design, intake, ontology, today_change, weekly_checkin and workout_design. (Nate, 28 Nov)
 
-## 32. Phase 5, stage 5F: celebrations (30 November 2026)
+## 33. Phase 5, stage 5F: celebrations (30 November 2026)
 
-### BB. Celebrations on your iPhone, after the merge
+### BD. Celebrations on your iPhone, after the merge
 
 Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app on your iPhone, with the Reduce Motion setting **off** (Settings, Accessibility, Motion, Reduce Motion).
 

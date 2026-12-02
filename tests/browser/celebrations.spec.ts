@@ -7,6 +7,12 @@ import { expect, test, type Page } from '@playwright/test';
 import { randomBytes } from 'node:crypto';
 import pg from 'pg';
 
+// When one fails, print what the screen said, so the run's log shows why.
+test.afterEach(async ({ page }, info) => {
+  if (info.status === info.expectedStatus) return;
+  console.log(`--- ${info.title}\n` + (await page.locator('body').innerText({ timeout: 2000 }).catch(() => 'no screen')).slice(0, 1500));
+});
+
 async function sql(text: string, params: unknown[] = []) {
   const c = new pg.Client({ connectionString: process.env.SUPABASE_TEST_DB_URL });
   await c.connect();
@@ -31,7 +37,7 @@ async function register(page: Page, name: string) {
 async function movableClock(page: Page) {
   await page.addInitScript(() => {
     const Real = Date;
-    const off = () => (window as unknown as { __off?: number }).__off ?? 0;
+    const off = () => { try { return Number(localStorage.getItem('test-day-offset') ?? 0); } catch { return 0; } };
     class Moved extends Real {
       constructor(...a: unknown[]) { if (a.length) super(...(a as [number])); else super(Real.now() + off()); }
       static now() { return Real.now() + off(); }
@@ -39,7 +45,7 @@ async function movableClock(page: Page) {
     window.Date = Moved as unknown as DateConstructor;
   });
 }
-const moveDays = (page: Page, n: number) => page.evaluate((d) => { (window as unknown as { __off: number }).__off = d * 86400000; }, n);
+const moveDays = (page: Page, n: number) => page.evaluate((d) => localStorage.setItem('test-day-offset', String(d * 86400000)), n);
 
 async function startCurl(page: Page) {
   await page.goto('/app/workout');
@@ -75,6 +81,8 @@ test('a logged set puffs chalk dust from the main button, and the next puff diff
   await startCurl(page);
   await page.getByLabel('Weight in lb').fill('40');
   await page.getByLabel('Reps').fill('8');
+  await page.getByRole('button', { name: /^\+ Set/ }).click(); // plenty of sets to log
+  await page.getByRole('button', { name: /^\+ Set/ }).click();
   const sizes: string[] = [];
   for (let i = 0; i < 3; i++) {
     await logSet(page);
