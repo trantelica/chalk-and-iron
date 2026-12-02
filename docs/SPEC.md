@@ -104,6 +104,7 @@ Out of scope: nutrition, habit tracking, in-app messaging, payments, and any AI 
 - The Stats screen shows the workout's elapsed time, efficiency, volume, sets done and records, then the active exercise's graph, estimated one-rep max and records.
 - The graph clusters one bar per set by session. Bar height is weight and the number above is reps. A line shows session volume on a right-hand scale.
 - For a bodyweight exercise every bar is the same height (1 BW), with the reps above, and the line shows the session's total reps.
+- **Cardio records** (Nate, 30 Nov): per cardio exercise, longest time, longest distance and most calories, each counted only from entries that include that number. Ties follow the lifting rule: a tie is not a record, but the record moves to the latest date. A record set by a cardio row inside a workout gets the record celebration. Best pace over set distances may come later.
 - The browser History view shows past sessions by workout and by exercise. It is read-only.
 
 ### Quick-swap
@@ -125,8 +126,15 @@ Out of scope: nutrition, habit tracking, in-app messaging, payments, and any AI 
 
 ### Other
 
-- **Cardio:** logged separately from weights with type, duration, distance and notes. Entry is manual in the web version. **Cardio can also be a row inside a workout** (Nate, 19 Nov, option A): it is logged with time and distance instead of weight and reps, and cardio exercises carry a heart symbol so they stand out. Built with cardio in Phase 5. Today the app has no list of cardio exercises (the starter library holds none, and a cardio entry's type is free text); Phase 5 adds one.
-- **Daily workout reminder** (Nate, 19 Nov): a notification on days with a planned workout, at a time the user picks, with an on and off switch in Settings. Built in Phase 5 with the other notifications, since it needs the planner's campaigns (Phase 3).
+- **Cardio:** logged separately from weights with type, duration, distance and notes. Entry is manual in the web version. **Cardio can also be a row inside a workout** (Nate, 19 Nov, option A), and cardio exercises carry a heart symbol so they stand out. Built in Phase 5, with these rules (Nate, 30 Nov):
+  - A cardio row is planned as minutes, with distance and calories (kcal) both optional, and logged the same way. Its time budget is the minutes, and it counts toward efficiency like any exercise.
+  - One cardio list: a cardio row logged inside a workout also shows in the cardio entries and in what the coach reads (`list_cardio`, the weekly summary), marked "in a workout".
+  - Starter cardio exercises (approved by Nate, 30 Nov): Treadmill run, Outdoor run, Incline treadmill walk, Outdoor walk, Stationary bike, Outdoor ride, Rowing machine, Elliptical, Stair climber, Air bike, Ski erg, Swim, Jump rope. Equipment is "cardio machine" for the machines and "bodyweight" for the rest (the outdoor ride included, since the list has no bicycle).
+  - Swap alternates are optional for a cardio exercise, including one a coach proposes, because many are tied to one machine (Nate, 30 Nov). The rule of three alternates for a coach's new exercise applies to lifts only.
+  - The coach can put cardio rows in the workouts and campaigns it proposes, and propose cardio exercises, guided by the intake's cardio answer (Section 4, "Coach intake").
+- **Daily workout reminder** (Nate, 19 Nov): a notification on days with a planned workout, at a time the user picks, with an on and off switch in Settings. Built in Phase 5. Off until turned on; the time starts at 7:00 am; sent only on a day with a planned workout not yet started; it reads, for example, "Today: Push A" and opens Home (Nate, 30 Nov).
+- **Coach-card notifications** (Nate, 30 Nov): one notification per coach card, sent when the card arrives, on once notifications are allowed; it shows the card's title and opens the Coach screen.
+- **Notification switches** (Nate, 30 Nov): Settings has three, rest alerts, coach cards and the daily reminder, saved on the account and applied to every phone that allowed notifications.
 - **Weekly summary:** the coach reads the week's summary through the connector and writes it up in the user's own LLM project. The user can pass it on to an accountability partner themselves. An emailed summary and an in-app accountability partner are deferred to a later version.
 - **Music:** the app never interrupts audio from another app. In-app music controls wait for the native version.
 - **Look:** selectable skins, accent colors and backgrounds, with celebrations on a logged set, a record and a finished workout. Section 6 has the detail.
@@ -314,6 +322,7 @@ Asked on the Coach setup page before connecting a coach, and editable on Profile
 | Goals | Free text, such as "bench 225 by March" |
 | Injuries and limits | Free text |
 | Exercises I like, Exercises to avoid | Free text |
+| Cardio (Nate, 30 Nov) | How much cardio should your coach plan? None, Short warm-ups or finishers, or Sessions of its own. Exercises I like and Exercises to avoid apply to cardio types too |
 | Anything else about how to coach me | Free text |
 
 Gyms and their equipment are set on the same page, as before.
@@ -435,7 +444,7 @@ The main button reads Start exercise, then Log set, then Next exercise, then Fin
 | Sign in and register | Opening an invite link, name and email, passkey setup, sign-in, first-run setup steps |
 | Home | Today's workout with a Start button, pending proposals, the campaign week at a glance, and Start another workout (an off-plan workout: **Pick a workout**, a search box with recently used workouts first and then the rest A to Z, or **Ad-hoc workout**, choosing exercises from the library, with its Start workout button at the top). Below Today: the Inbox, then the Weekly check-ins panel. Today's workout is a day sent to the phone for today if there is one, otherwise the active campaign's day for today with its overrides. The week runs Monday to Sunday, each day marked Done, Missed, Today, upcoming or Rest. Built 19 Nov; the planner (Phase 3) and the coach (Phase 4) are what fill it, and the proposals inbox comes with the coach. During the active campaign's last week it shows a note "Ask your coach in ChatGPT or Claude for the next campaign" with the Open my coach link, and a Weekly check-ins panel (Phase 4): one box per finished week, labelled "Week of Nov 2" and ticked when the coach read that week's summary, enough weeks to cover the count (at least four, at most twelve), then "This week" greyed with "not over yet" (only finished weeks count), and a line such as "4 check-ins in a row, since the week of Oct 26." |
 | Cardio entry | Type, duration, distance, notes, and a list of recent entries |
-| Settings | Look (skin, accent, background), totals unit, notifications, coach link, sign out |
+| Settings | Look (skin, accent, background), totals unit, notifications (the three switches and the reminder time), coach link, sign out. One page, opened from the phone and from the planner's Menu (Nate, 30 Nov) |
 
 ### Browser planner (prototyped)
 
