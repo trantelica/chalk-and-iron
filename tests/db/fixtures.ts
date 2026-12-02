@@ -69,6 +69,7 @@ export async function fingerprint(db: Db): Promise<Record<string, string>> {
  * and, on Supabase's own local version, in tests/supabase/coach-lock.test.ts.
  */
 export const CALLABLE_BY_SIGNED_IN: Record<string, 'refuses a coach' | 'read only' | 'coach only'> = {
+  'add_coach_proposal(p_card jsonb)': 'coach only',
   'admin_cancel_link(p_invite uuid)': 'refuses a coach',
   'admin_create_invite(p_label text)': 'refuses a coach',
   'admin_list_accounts()': 'refuses a coach',
@@ -90,3 +91,21 @@ export const CALLABLE_BY_SIGNED_IN: Record<string, 'refuses a coach' | 'read onl
   'request_my_account_deletion()': 'refuses a coach',
   'save_workout(p_workout uuid, p_items jsonb, p_removed uuid[], p_day_sets jsonb)': 'refuses a coach',
 };
+
+/**
+ * Adds a coach's card and its targets the one way a coach's pass can: the
+ * guarded step add_coach_proposal (stage 5A). Targets are [record_kind,
+ * record_id, version_seen]. Returns the card's id.
+ */
+export async function addCoachCard(
+  db: Db, user: string,
+  card: { kind: string; applies_to: string; payload?: unknown; summary_lines?: string[]; source?: string; expires_at?: string | null },
+  targets: Array<[string, string, number | null]> = [],
+): Promise<string> {
+  const [row] = await db.as<{ r: { proposal_id: string } }>(user, `select add_coach_proposal($1) as r`, [JSON.stringify({
+    source: card.source ?? 'ChatGPT', kind: card.kind, applies_to: card.applies_to,
+    summary_lines: card.summary_lines ?? ['One change'], payload: card.payload ?? {}, expires_at: card.expires_at ?? null,
+    targets: targets.map(([record_kind, record_id, version_seen]) => ({ record_kind, record_id, version_seen })),
+  })], { coach: true });
+  return row.r.proposal_id;
+}

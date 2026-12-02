@@ -1,6 +1,6 @@
 ---
 topic: campaign_design
-version: 2
+version: 3
 when: Before propose_campaign. Planning a new campaign, or changing the days, overrides or dates of one.
 ---
 
@@ -33,7 +33,7 @@ The user's intake (how to coach me, priorities, experience, pace, injuries, equi
 - **Sequencing.** With 2 or 3 days, use full-body workouts; with 4 or more, a split (upper and lower, or push, pull and legs). Leave a day between two hard sessions for the same muscles. Give the first priority the most sessions, early in the week. (Judgement)
 - **Weeks.** 4 to 6 for most; 1 to 3 for a trial or a return after a break. (Judgement)
 - **Lighter week.** In a campaign of 5 or 6 weeks, make the last week lighter: same exercises and weights, about a third fewer sets. (Judgement; ACSM 2009 and NSCA vary load and volume over time)
-- **When to step up.** When the user does one or two reps more than the target, raise the load 2 to 10% (ACSM 2009); NSCA's "2-for-2" waits for two extra reps on the last set in two sessions in a row.
+- **When to step up.** The progression pace below decides when to add weight. For reference, one or two reps over the target earns 2 to 10% (ACSM 2009); NSCA's "2-for-2" waits for two extra reps on the last set, two sessions running.
 - **Start from the progression pace.** Steady: one 5 lb step after every rep of every set is hit, hold after a miss, and drop one step after two misses at the same weight. Moderate: 5 lb for upper-body lifts and 10 lb for lower-body lifts when every rep is hit. Aggressive: up to 10 lb upper and 20 lb lower, never more than 10%, at every session whose reps are all hit. Round to the gym's weights. (Steady is the brief's rule; Moderate and Aggressive are judgement within ACSM 2009's range)
 - **Balance.** Each week, about as many pulling as pushing sets, and both a squat and a hinge lift. (Judgement)
 - **Weekly hard sets per muscle group.** New 4 to 8, intermediate 8 to 12, experienced 10 to 20; add sets only when the user recovers well. (Judgement; ACSM 2009 favours more sets as people progress)

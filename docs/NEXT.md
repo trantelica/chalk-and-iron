@@ -7,13 +7,14 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 **Phase 4, the coach: accepted by Nate on 30 November 2026.** Phases 1 to 4 are accepted. The live app is https://chalkandiron.vercel.app, built from `main`. What Phase 4 built, stage by stage, is in `docs/LOG.md` (24 to 30 November).
 
 - **Phase 5, reach, is planned** (`docs/SPEC.md` Section 7, item 6): notifications for coach cards, the daily workout reminder, cardio (with cardio rows inside a workout), export, the Arcade and Liquid Color skins, backgrounds and celebrations. Seven stages, one pull request each: `docs/TECHNICAL_DESIGN.md` Section 12. Models: `docs/MODEL_AND_EFFORT.md`, Phase 5. Nate agreed the outline on 30 Nov.
-- **Building now, in parallel (30 Nov):** stage 5A, Phase 4 carry-overs (Opus 5.5, high, branch `phase5-5a-carry-overs`), and stage 5F, celebrations (Sonnet 5.5, medium, branch `phase5-5f-celebrations`). Next after 5A merges: 5B (cardio data) and 5C (notifications), side by side. Stage 5A holds:
-  - save a coach's card and its targets as one step (Nate, 30 Nov: done now rather than before Phase 6);
+- **Building in parallel (30 Nov):** stage 5A and stage 5F, celebrations (Sonnet 5.5, medium, branch `phase5-5f-celebrations`). Next after 5A merges: 5B (cardio data) and 5C (notifications), side by side.
+- **Stage 5A, Phase 4 carry-overs: built, waiting on Nate's SQL step** (Opus 5.5, high; its pull request is not merged yet):
+  - a coach's card and its targets are saved as one step (Nate, 30 Nov: done now rather than before Phase 6);
   - Accept refuses an equipment item that is not text, an exercise archived since the card was made, and a campaign day put onto a workout archived since the card was made (found by the fresh check of pull request 84);
-  - remove the whole-list gym `equipment` path from `app.accept_profile` and its lines in the design (pre-release rule, `AGENTS.md`); the connector's message telling a coach to use `add_equipment` and `remove_equipment` stays;
-  - the coach instructions' line "If you decline a coach's card" becomes "If I decline one of your cards" (version 8);
-  - one sentence in `campaign_design` saying the pace rule decides when to add weight.
-  Nate's part: one SQL step, then paste the version 8 instructions into both coach projects.
+  - the whole-list gym `equipment` path is removed from `app.accept_profile` and the design; the connector's message telling a coach to use `add_equipment` and `remove_equipment` stays;
+  - the coach instructions say "If I decline one of your cards" (version 8);
+  - `campaign_design` says the pace rule decides when to add weight (version 3).
+  Nate's part: run step BB in `docs/SETUP.md` (Supabase SQL Editor) just before saying yes to the merge, then step BC after it (paste the version 8 instructions into both coach projects and send "check setup").
 - **Rule 1 kept (Nate, 27 Nov):** the app makes no calls to any AI. The coach is the user's own ChatGPT or Claude project; Chalk and Iron receives its cards. Reasons are in `docs/LOG.md`; revisit after real use.
 
 ## Waiting on Nate

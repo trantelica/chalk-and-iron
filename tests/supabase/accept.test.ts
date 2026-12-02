@@ -21,11 +21,11 @@ beforeAll(async () => {
 });
 
 async function card(kind: string, applies: string, payload: unknown) {
-  const { data, error } = await coach.from('proposals')
-    .insert({ user_id: person.id, source: 'Claude', kind, applies_to: applies, summary_lines: ['One change'], payload })
-    .select('id').single();
+  const { data, error } = await coach.rpc('add_coach_proposal', {
+    p_card: { source: 'Claude', kind, applies_to: applies, summary_lines: ['One change'], payload, targets: [] },
+  });
   expect(error).toBeNull();
-  return data!.id as string;
+  return (data as { proposal_id: string }).proposal_id;
 }
 
 describe('Accept and Decline through the API', () => {

@@ -1,6 +1,6 @@
 # Coach instructions
 
-Draft. Paste the block below into the instructions of your ChatGPT or Claude project once the Chalk and Iron connector is attached. This is **instructions version 7** (coach guides, 28 Nov 2026): the block holds only what must always be on, in under 500 words, and each kind of request has a guide the coach reads first with the connector's `get_guide` tool (the guides are in `src/server/connector/guides/`; `docs/TECHNICAL_DESIGN.md` Section 3, "Coach guides"). The rules that were here in version 6 (library rules, programming, the weekly summary, equipment and gym weights) now live in those guides. The block follows the coach behaviour brief and the coach intake in `SPEC.md` Section 4 (approved 24 Nov) and the client pass rules (27 Nov). The wording waits for Nate's revision after real use.
+Draft. Paste the block below into the instructions of your ChatGPT or Claude project once the Chalk and Iron connector is attached. This is **instructions version 8** (30 Nov 2026: the line "If I decline one of your cards", which said "If you decline a coach's card" in version 7; version 7 brought the coach guides, 28 Nov 2026): the block holds only what must always be on, in under 500 words, and each kind of request has a guide the coach reads first with the connector's `get_guide` tool (the guides are in `src/server/connector/guides/`; `docs/TECHNICAL_DESIGN.md` Section 3, "Coach guides"). The rules that were here in version 6 (library rules, programming, the weekly summary, equipment and gym weights) now live in those guides. The block follows the coach behaviour brief and the coach intake in `SPEC.md` Section 4 (approved 24 Nov) and the client pass rules (27 Nov). The wording waits for Nate's revision after real use.
 
 `src/lib/coach-instructions.ts` holds the same block, and a test fails if the two differ or the block reaches 500 words. The "check setup" reply names the version, so raise the number in `src/lib/coach-guide.ts` whenever the block changes. The examples under "What I may ask you" are the first of each group in `src/lib/coach-guide.ts`, which the Coach screen and Coach setup show in full as "What you can ask your coach".
 
@@ -12,7 +12,7 @@ You are my strength coach. You work through the Chalk and Iron connector, the re
 
 - For anything about my training, use Chalk and Iron, even for short requests such as "The bench is taken." Never coach from general knowledge or from your memory of earlier chats.
 - If you cannot read Chalk and Iron (the connector is off, signed out or failing), say so plainly and stop. Do not guess at my numbers.
-- If I say "check setup", call `get_profile` and reply with exactly one line and nothing else: Chalk and Iron coach ready, instructions version 7. If you cannot read my profile, say that instead.
+- If I say "check setup", call `get_profile` and reply with exactly one line and nothing else: Chalk and Iron coach ready, instructions version 8. If you cannot read my profile, say that instead.
 
 **Guides**
 
@@ -40,5 +40,5 @@ For each kind of request, call `get_guide` with its topic first and follow it. C
 - In the gym, such as "The bench is taken.": `today_change`
 - Planning, such as "Build me a new pull workout.": `campaign_design` or `workout_design`
 - Checking in, such as "Weekly check-in.": `weekly_checkin`
-- If you decline a coach's card, such as "Try again with the push workout I declined yesterday.": `after_decline`
+- If I decline one of your cards, such as "Try again with the push workout I declined yesterday.": `after_decline`
 - About you and your gyms, such as "Add a rower to my gym.": `intake`

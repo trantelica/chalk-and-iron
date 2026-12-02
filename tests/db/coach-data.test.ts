@@ -6,6 +6,7 @@
 //   * Reading one week's summary twice records one check-in.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { makeDb, type Db } from './harness';
+import { addCoachCard } from './fixtures';
 import { addDays, trainingDay } from '@/rules/days';
 
 let db: Db;
@@ -95,11 +96,9 @@ describe('the coach intake', () => {
   });
 
   it('an edit to the intake makes a pending profile card out of date', async () => {
-    const [p] = await db.as<{ id: string }>(a, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload)
-      values ($1, 'Claude', 'profile_update', 'profile', '{"Pace becomes Moderate"}', '{}') returning id`, [a], { coach: true });
     const [{ version }] = await db.as<{ version: number }>(a, `select version from coach_profiles`);
-    await db.as(a, `insert into proposal_targets (user_id, proposal_id, record_kind, record_id, version_seen) values ($1, $2, 'coach_profiles', $1, $3)`,
-      [a, p.id, version], { coach: true });
+    const p = { id: await addCoachCard(db, a, { kind: 'profile_update', applies_to: 'profile', source: 'Claude', summary_lines: ['Pace becomes Moderate'] },
+      [['coach_profiles', a, version]]) };
     await intake(a, `progression_pace = 'aggressive'`);
     const [after] = await db.server<{ status: string }>(`select status from proposals where id = $1`, [p.id]);
     expect(after.status).toBe('out_of_date');
@@ -139,6 +138,10 @@ describe('the decline reason', () => {
     expect(seen).toEqual([{ status: 'rejected', decline_reason: 'too much volume' }]);
     await expect(db.as(a, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload, decline_reason)
       values ($1, 'ChatGPT', 'workout', 'library', '{"x"}', '{}', 'x')`, [a], { coach: true })).rejects.toThrow(/permission denied/);
+    // The one step a coach adds a card through takes no reason either: whatever it is sent, the card arrives pending with none.
+    const [sent] = await db.as<{ r: { proposal_id: string } }>(a, `select add_coach_proposal($1) as r`, [JSON.stringify({
+      source: 'ChatGPT', kind: 'workout', applies_to: 'library', summary_lines: ['x'], payload: {}, status: 'rejected', decline_reason: 'x' })], { coach: true });
+    expect(await db.server(`select status, decline_reason from proposals where id = $1`, [sent.r.proposal_id])).toEqual([{ status: 'pending', decline_reason: null }]);
     for (const coach of [true, false]) {
       const changed = await db.as(a, `update proposals set decline_reason = 'changed' where id = $1 returning 1`, [id], { coach }).catch(() => []);
       expect(changed).toEqual([]);

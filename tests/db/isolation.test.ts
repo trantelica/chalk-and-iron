@@ -3,7 +3,7 @@
 // test signs in as user A and tries to read and write user B's data.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { makeDb, starter, type Db } from './harness';
-import { fillAccount, OWNED_TABLES } from './fixtures';
+import { addCoachCard, fillAccount, OWNED_TABLES } from './fixtures';
 
 let db: Db;
 let a: string;
@@ -49,6 +49,12 @@ describe('every table is fenced off per person', () => {
   it('A cannot write a row owned by B', async () => {
     await expect(db.as(a, `insert into cardio_logs (user_id, local_date, type, duration_seconds) values ($1, '2026-11-17', 'Run', 60)`, [b])).rejects.toThrow();
     await expect(db.as(a, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'x', 'exercise', 'library', '{"x"}', '{}')`, [b], { coach: true })).rejects.toThrow();
+    // Through the coach's one step, a card always lands on A's own account, and cannot name B's records.
+    const [sent] = await db.as<{ r: { proposal_id: string } }>(a, `select add_coach_proposal($1) as r`, [JSON.stringify({
+      user_id: b, source: 'Claude', kind: 'exercise', applies_to: 'library', summary_lines: ['x'], payload: {} })], { coach: true });
+    expect(await db.server(`select user_id from proposals where id = $1`, [sent.r.proposal_id])).toEqual([{ user_id: a }]);
+    await expect(addCoachCard(db, a, { kind: 'exercise', applies_to: 'library' }, [['exercises', bRecords.bench, 1]])).rejects.toThrow(/its own person/);
+    await expect(addCoachCard(db, a, { kind: 'profile_update', applies_to: 'profile' }, [['coach_profiles', b, 1]])).rejects.toThrow(/its own person/);
   });
 
   it('A cannot point their own records at B\'s records', async () => {
@@ -85,12 +91,11 @@ describe('a coach sign-in can read and propose, nothing else', () => {
   });
 
   it('can add a pending proposal with its targets, but never an accepted one', async () => {
-    const [p] = await db.as<{ id: string; status: string }>(a,
-      `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'Claude', 'exercise', 'library', '{"Rename Barbell Curl"}', '{}') returning id, status`,
-      [a], { coach: true });
+    const pid = await addCoachCard(db, a, { kind: 'exercise', applies_to: 'library', source: 'Claude', summary_lines: ['Rename Barbell Curl'] },
+      [['exercises', aRecords.curl, 1]]);
+    const [p] = await db.as<{ id: string; status: string }>(a, `select id, status from proposals where id = $1`, [pid], { coach: true });
     expect(p.status).toBe('pending');
-    await db.as(a, `insert into proposal_targets (user_id, proposal_id, record_kind, record_id, version_seen) values ($1, $2, 'exercises', $3, 1)`,
-      [a, p.id, aRecords.curl], { coach: true });
+    expect(await db.as(a, `select record_id from proposal_targets where proposal_id = $1`, [pid], { coach: true })).toEqual([{ record_id: aRecords.curl }]);
     await expect(db.as(a, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload, status) values ($1, 'Claude', 'exercise', 'library', '{"x"}', '{}', 'accepted')`,
       [a], { coach: true })).rejects.toThrow();
     const accepted = await db.as(a, `update proposals set status = 'accepted' where id = $1 returning 1`, [p.id], { coach: true }).catch(() => []);

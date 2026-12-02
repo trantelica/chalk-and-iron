@@ -6,6 +6,7 @@
 // reopen or overwrite it.
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { makeDb, type Db } from './harness';
+import { addCoachCard } from './fixtures';
 import { addExercise, finishSession, goTo, logSet, startExercise, startSession, swapExercise, type PlanItem, type Session } from '@/rules/session';
 import { restChange, sessionChanges, type NewChange, type SyncAnswer } from '@/rules/sync';
 import { planItems, planName } from '@/rules/today';
@@ -318,7 +319,7 @@ describe('who may decide', () => {
     expect((await proposalRow(id)).status).toBe('pending');
     await expect(card(a, {}, { coach: true })).rejects.toThrow();
     // A coach's own today card is not one this step decides.
-    const coachCard = await card(a, {}, { coach: true, source: 'ChatGPT' });
+    const coachCard = await addCoachCard(db, a, { kind: 'today_change', applies_to: 'today', payload: payload({}) });
     expect(await decide(a, coachCard, true)).toMatchObject({ ok: false, code: 'not_planner' });
     expect((await proposalRow(coachCard)).status).toBe('pending');
   });
