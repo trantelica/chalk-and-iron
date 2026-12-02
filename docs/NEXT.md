@@ -16,9 +16,12 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
   - `campaign_design` says the pace rule decides when to add weight (version 3).
   Nate's part: run step BB in `docs/SETUP.md` (Supabase SQL Editor) just before saying yes to the merge, then step BC after it (paste the version 8 instructions into both coach projects and send "check setup").
 - **Stage 5F, celebrations: built, in review** (Sonnet 5.5, medium; its own pull request, not merged). Dust on a logged set, the crack-and-shake record card in Arcade, the summary in Liquid Color, reduced-motion forms. Nate's part after the merge: `docs/SETUP.md` step BD on his iPhone.
+- **Stage 5B, cardio data: built, waiting on Nate** (Opus 5.5, high; branch `phase5-5b-cardio-data`, pull request not merged). Cardio exercises with the thirteen starters in every account, cardio rows in workouts, campaign days, today's plan and running workouts (minutes, optional distance and calories; budget the minutes; in efficiency, never volume), one cardio list, cardio records, the intake's cardio question, and the coach reading and proposing all of it (`docs/TECHNICAL_DESIGN.md` Section 2, "Cardio", and Section 12). Screens only patched so nothing breaks; the real cardio screens are 5D, and what 5D needs is in Section 12. Nate's part: step BE in `docs/SETUP.md` just before saying yes to the merge, BF after it; approve eval E20's wording. Next: a Sonnet 5.5 medium agent pass on E3, E4, E9, E15, E16, E18 and E20 before the phase review.
 - **Rule 1 kept (Nate, 27 Nov):** the app makes no calls to any AI. The coach is the user's own ChatGPT or Claude project; Chalk and Iron receives its cards. Reasons are in `docs/LOG.md`; revisit after real use.
 
 ## Waiting on Nate
+
+- **Stage 5B:** approve the wording of the new cardio eval E20 (`docs/SPEC.md` Section 8; drafted 2 Dec), and the design's own choices listed under "Cardio" in `docs/TECHNICAL_DESIGN.md` Section 2.
 
 - Nothing for Phase 5 planning: Nate answered the nine Phase 5 questions on 30 Nov (rules in `docs/SPEC.md`, stages in `docs/TECHNICAL_DESIGN.md` Section 12).
 - **Screenshots for Coach setup** (not needed to merge): the ChatGPT and Claude steps show grey placeholders. Six screens to capture are listed at the end of step AO in `docs/SETUP.md`.
