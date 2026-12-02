@@ -31,7 +31,7 @@ export interface CardioLog {
 export type CardioRecordType = 'longest_time' | 'longest_distance' | 'most_calories';
 export const CARDIO_RECORDS: readonly CardioRecordType[] = ['longest_time', 'longest_distance', 'most_calories'];
 
-/** The limits the account holds (supabase/migrations/20261202000100_cardio.sql). */
+/** The limits the account holds (supabase/migrations/20261202000200_cardio.sql). */
 export const CARDIO_LIMITS = { minMinutes: 1, maxMinutes: 240, maxSeconds: 86400, minCalories: 1, maxCalories: 10000 } as const;
 
 /** A cardio exercise added with no plan (an ad-hoc add or a swap-in): this build's own default. */

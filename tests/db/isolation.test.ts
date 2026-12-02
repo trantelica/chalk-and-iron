@@ -25,7 +25,7 @@ describe('every table is fenced off per person', () => {
   it('covers every table in the public schema', async () => {
     const tables = (await db.server<{ t: string }>(
       `select tablename as t from pg_tables where schemaname = 'public' order by 1`)).map((r) => r.t);
-    const serverOnly = ['invites', 'admin_actions'];
+    const serverOnly = ['invites', 'admin_actions', 'notifications'];
     expect(tables.sort()).toEqual([...OWNED_TABLES.map(([t]) => t), ...serverOnly].sort());
     const noRls = await db.server(`select tablename from pg_tables where schemaname in ('public', 'app') and not rowsecurity`);
     expect(noRls).toEqual([]);

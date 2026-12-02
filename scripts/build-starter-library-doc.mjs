@@ -23,7 +23,7 @@ out.push('## History');
 out.push('');
 out.push('- **Version 1** (17 November 2026): 42 exercises drafted by the coding agent in Phase 1.');
 out.push('- **Version 2** (17 November 2026): an outside coach reviewed version 1, kept all 42, edited 19 of them (swaps, form notes, the leg press renamed "Plate-Loaded Machine Angled Leg Press", the barbell reverse curl filed under Biceps) and added 185. The coding agent then made 14 rest times consistent with the default rule; muscle groups and focus are as the coach set them. Nathan approved it for every account. Accounts made with version 1 are brought up to version 2 by `supabase/migrations/20261117000600_starter_library_v2.sql`.');
-out.push('- **Version 3** (2 December 2026, Phase 5 stage 5B): the thirteen starter cardio exercises Nate approved on 30 November 2026 (spec Section 2, "Other"). Accounts made before are given them by `supabase/migrations/20261202000100_cardio.sql`, unless they already have a live exercise of the same name.');
+out.push('- **Version 3** (2 December 2026, Phase 5 stage 5B): the thirteen starter cardio exercises Nate approved on 30 November 2026 (spec Section 2, "Other"). Accounts made before are given them by `supabase/migrations/20261202000200_cardio.sql`, unless they already have a live exercise of the same name.');
 out.push('');
 out.push('## How it is put together');
 out.push('');
