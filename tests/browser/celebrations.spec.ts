@@ -79,10 +79,10 @@ async function earlierWorkout(page: Page) {
 test('a logged set puffs chalk dust from the main button, and the next puff differs in size', async ({ page }) => {
   await register(page, 'Dust Dana');
   await startCurl(page);
+  await page.getByRole('button', { name: 'Add a set' }).click(); // plenty of sets to log; the + Set button hides while typing
+  await page.getByRole('button', { name: 'Add a set' }).click();
   await page.getByLabel('Weight in lb').fill('40');
   await page.getByLabel('Reps').fill('8');
-  await page.getByRole('button', { name: /^\+ Set/ }).click(); // plenty of sets to log
-  await page.getByRole('button', { name: /^\+ Set/ }).click();
   const sizes: string[] = [];
   for (let i = 0; i < 3; i++) {
     await logSet(page);
@@ -176,6 +176,9 @@ test('a celebration never blocks input: the next set logs through it, and nothin
   await page.getByLabel('Reps').fill('8');
   await page.getByLabel('Weight in lb').fill('60');
   const main = page.getByRole('button', { name: 'Log set' });
+  // The screen shrinks while a number box has the keyboard; measure with it closed.
+  const settle = async () => { await page.getByLabel('Reps').blur(); await page.getByLabel('Weight in lb').blur(); await page.waitForTimeout(600); };
+  await settle();
   const before = await main.boundingBox();
   await logSet(page);
   await expect(page.getByTestId('record-card')).toBeVisible();
@@ -186,6 +189,7 @@ test('a celebration never blocks input: the next set logs through it, and nothin
   await page.getByLabel('Weight in lb').fill('65');
   await logSet(page); // while the record card is still up
   await expect(page.getByText('2 · Done')).toBeVisible();
+  await settle();
   const after = await main.boundingBox();
   expect(Math.abs((after?.y ?? 0) - (before?.y ?? 0))).toBeLessThanOrEqual(2);
   expect(Math.abs((after?.height ?? 0) - (before?.height ?? 0))).toBeLessThanOrEqual(1);
