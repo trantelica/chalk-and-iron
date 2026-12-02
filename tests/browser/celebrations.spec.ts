@@ -81,10 +81,10 @@ test('a logged set puffs chalk dust from the main button, and the next puff diff
   await startCurl(page);
   await page.getByRole('button', { name: 'Add a set' }).click(); // plenty of sets to log; the + Set button hides while typing
   await page.getByRole('button', { name: 'Add a set' }).click();
-  await page.getByLabel('Weight in lb').fill('40');
-  await page.getByLabel('Reps').fill('8');
   const sizes: string[] = [];
   for (let i = 0; i < 3; i++) {
+    await page.getByLabel('Weight in lb').fill('40'); // each round starts a fresh entry
+    await page.getByLabel('Reps').fill('8');
     await logSet(page);
     const puff = page.getByTestId('dust-puff');
     await expect(puff).toHaveCount(1);
