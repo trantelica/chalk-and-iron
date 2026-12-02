@@ -573,7 +573,9 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     setUndo(e.key);
     setTimeout(() => setUndo((u) => (u === e.key ? null : u)), 6000);
     const name = celebrationName(out.earned);
-    if (name) flash(`New record: ${RECORD_LABEL[name]} on ${e.name}`);
+    fx.dust(document.getElementById('log-btn'));
+    // A cardio record in a workout gets the record celebration (spec Section 2).
+    if (name) { flash(`New record: ${RECORD_LABEL[name]} on ${e.name}`); fx.record({ label: RECORD_LABEL[name], detail: e.name }); }
   }
 
   function finish() {
