@@ -11,10 +11,17 @@
 
 import { addDays, campaignPosition, mondayOf } from './days';
 import { countsForDay } from './campaign-run';
+import { overridePlan, planFromRow, type CardioPlan } from './cardio';
 
 export interface TodayItem {
   exerciseId: string; sets: number; reps: number; rest: number | null; superset: string | null; weightLb: number | null;
+  /** A cardio row (stage 5B): its plan. Then sets is 1, reps 0, and rest, superset and weight are empty. */
+  cardio?: CardioPlan | null;
 }
+
+/** A cardio row of today's plan, with the fields a lifting row would have left neutral. */
+export const cardioItem = (exerciseId: string, cardio: CardioPlan): TodayItem =>
+  ({ exerciseId, sets: 1, reps: 0, rest: null, superset: null, weightLb: null, cardio });
 
 export interface TodayWorkout {
   name: string;
@@ -30,11 +37,13 @@ export interface ShiftRow { campaign_id: string; blank_week_starts_on: string }
 export interface OverrideRow {
   campaign_day_id: string; workout_item_id: string; exercise_id: string | null; sets: number | null; reps: number | null;
   weight_lb: number | string | null; rest_seconds: number | null;
+  minutes?: number | null; distance?: number | string | null; distance_unit?: string | null; calories?: number | null;
 }
 export interface WorkoutRow { id: string; name: string; archived_at?: string | null }
 export interface WorkoutItemRow {
-  id: string; workout_id: string; position: number; exercise_id: string; sets: number; reps: number;
+  id: string; workout_id: string; position: number; exercise_id: string; sets: number | null; reps: number | null;
   rest_seconds: number | null; superset_letter: string | null;
+  minutes?: number | null; distance?: number | string | null; distance_unit?: string | null; calories?: number | null;
 }
 export interface TodayPlanRow { id: string; local_date: string; workout_id: string | null; campaign_day_id: string | null; plan: unknown; consumed_at: string | null; created_at: string }
 export interface SessionRow { id: string; local_date: string; status: string; campaign_day_id: string | null; workout_name: string; finish_reason?: string | null }
@@ -71,10 +80,12 @@ export function dayWorkout(day: CampaignDayRow, input: Pick<TodayInput, 'workout
   if (!w) return null;
   const items = input.items.filter((i) => i.workout_id === w.id).sort((a, b) => a.position - b.position).map((i): TodayItem => {
     const o = input.overrides.find((x) => x.campaign_day_id === day.id && x.workout_item_id === i.id);
+    const cardio = planFromRow(i);
+    if (cardio) return cardioItem(o?.exercise_id ?? i.exercise_id, overridePlan(cardio, o));
     return {
       exerciseId: o?.exercise_id ?? i.exercise_id,
-      sets: o?.sets ?? i.sets,
-      reps: o?.reps ?? i.reps,
+      sets: o?.sets ?? i.sets ?? 1,
+      reps: o?.reps ?? i.reps ?? 1,
       rest: o?.rest_seconds ?? i.rest_seconds,
       superset: i.superset_letter,
       weightLb: num(o?.weight_lb),
@@ -86,13 +97,16 @@ export function dayWorkout(day: CampaignDayRow, input: Pick<TodayInput, 'workout
 /**
  * A prepared plan's list of exercises. Its format is this build's own choice
  * (nothing writes one before the planner and the coach arrive): a list of
- * { exercise_id, sets, reps, rest_seconds?, superset_letter?, weight_lb? }.
+ * { exercise_id, sets, reps, rest_seconds?, superset_letter?, weight_lb? }, or
+ * for a cardio row { exercise_id, minutes, distance?, distance_unit?, calories? }.
  */
 export function planItems(plan: unknown): TodayItem[] {
   const list = Array.isArray(plan) ? plan : Array.isArray((plan as { items?: unknown })?.items) ? (plan as { items: unknown[] }).items : [];
   return list.flatMap((r) => {
     const x = r as Record<string, unknown>;
     if (typeof x.exercise_id !== 'string') return [];
+    const cardio = planFromRow(x);
+    if (cardio) return [cardioItem(x.exercise_id, cardio)];
     return [{
       exerciseId: x.exercise_id, sets: Number(x.sets ?? 3), reps: Number(x.reps ?? 10), rest: num(x.rest_seconds),
       superset: typeof x.superset_letter === 'string' ? x.superset_letter : null, weightLb: num(x.weight_lb),

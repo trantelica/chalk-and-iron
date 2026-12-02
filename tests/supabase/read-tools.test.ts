@@ -29,7 +29,7 @@ beforeAll(async () => {
   bo = await registerAccount('Bo');
   annCoach = await connectCoach(ann.client);
   boCoach = await connectCoach(bo.client);
-  const [ex] = await sql<{ id: string }>(`select id from public.exercises where user_id = $1 and archived_at is null order by name limit 1`, [ann.id]);
+  const [ex] = await sql<{ id: string }>(`select id from public.exercises where user_id = $1 and archived_at is null and not is_cardio order by name limit 1`, [ann.id]);
   annBench = ex.id;
   const [s] = await sql<{ id: string }>(
     `insert into public.sessions (user_id, local_date, source_kind, workout_name, started_at, ended_at, status, finish_reason, clock_banked_seconds)
@@ -42,7 +42,18 @@ beforeAll(async () => {
      values ($1, $2, $3, $4, 'Ann lift', '{working}', 8, 120, 45, 'done') returning id`, [ann.id, s.id, b.id, annBench]);
   await sql(`insert into public.set_logs (user_id, session_exercise_id, set_number, weight_lb, entered_value, entered_unit, reps, set_type, logged_at)
              values ($1, $2, 1, 100, 100, 'lb', 8, 'working', '2026-11-09T17:10:00Z')`, [ann.id, se.id]);
-  await sql(`insert into public.cardio_logs (user_id, local_date, type, duration_seconds) values ($1, '2026-11-10', 'Run', 1800)`, [ann.id]);
+  await sql(`insert into public.cardio_logs (user_id, local_date, exercise_id, duration_seconds)
+             select $1, '2026-11-10', id, 1800 from public.exercises where user_id = $1 and name = 'Outdoor Run'`, [ann.id]);
+  // A cardio row logged inside Ann's workout is a cardio entry too (stage 5B).
+  const [row] = await sql<{ id: string }>(`select id from public.exercises where user_id = $1 and name = 'Rowing Machine'`, [ann.id]);
+  const [rb] = await sql<{ id: string }>(
+    `insert into public.session_blocks (user_id, session_id, position, time_budget_seconds, clock_started_at, clock_banked_seconds)
+     values ($1, $2, 1, 600, '2026-11-09T17:30:00Z', 650) returning id`, [ann.id, s.id]);
+  const [rse] = await sql<{ id: string }>(
+    `insert into public.session_exercises (user_id, session_id, block_id, exercise_id, exercise_name_then, planned_set_types, planned_minutes, planned_rest_seconds, work_seconds, state)
+     values ($1, $2, $3, $4, 'Rowing Machine', '{working}', 10, 0, 600, 'done') returning id`, [ann.id, s.id, rb.id, row.id]);
+  await sql(`insert into public.set_logs (user_id, session_exercise_id, set_number, duration_seconds, distance, distance_unit, set_type, logged_at)
+             values ($1, $2, 1, 650, 2.1, 'km', 'working', '2026-11-09T17:41:00Z')`, [ann.id, rse.id]);
   await sql(`insert into public.proposals (user_id, source, kind, applies_to, summary_lines, payload, status, decided_at, decline_reason)
              values ($1, 'Test coach', 'workout', 'library', '{Add a pull workout}', '{}', 'rejected', now(), 'too much volume')`, [ann.id]);
 });
@@ -52,7 +63,9 @@ describe('each person reads only their own data', () => {
     const a = await tool(annCoach.access, 'get_exercise_history', { exercise: annBench, from: '2026-11-01', to: '2026-11-30' });
     expect(a.structuredContent.sessions).toHaveLength(1);
     expect((await tool(annCoach.access, 'list_sessions')).structuredContent.sessions).toHaveLength(1);
-    expect((await tool(annCoach.access, 'list_cardio', { from: '2026-11-01', to: '2026-11-30' })).structuredContent.cardio).toHaveLength(1);
+    // One cardio list, through the real API and its row-level security: the run on its own and the rowing row inside the workout.
+    const cardio = (await tool(annCoach.access, 'list_cardio', { from: '2026-11-01', to: '2026-11-30' })).structuredContent.cardio as Array<Record<string, unknown>>;
+    expect(cardio.map((c) => [c.type, c.in_workout])).toEqual([['Outdoor Run', false], ['Rowing Machine', true]]);
     const props = (await tool(annCoach.access, 'list_proposals')).structuredContent.proposals as Array<Record<string, unknown>>;
     expect(props[0]).toMatchObject({ status: 'rejected', decline_reason: 'too much volume' });
 
@@ -72,7 +85,9 @@ describe('each person reads only their own data', () => {
     }
     const ex = (await tool(annCoach.access, 'list_exercises')).structuredContent.exercises as Array<{ name: string }>;
     expect(ex.length).toBeGreaterThan(10);
-    expect((await tool(annCoach.access, 'get_records')).structuredContent.exercises).toHaveLength(1);
+    // Ann's lift, and her two cardio exercises with entries (cardio records, stage 5B).
+    const recs = (await tool(annCoach.access, 'get_records')).structuredContent.exercises as Array<{ exercise: string }>;
+    expect(recs.map((r) => r.exercise).sort()).toEqual(['Outdoor Run', 'Rowing Machine', recs.find((r) => !['Outdoor Run', 'Rowing Machine'].includes(r.exercise))!.exercise].sort());
     expect((await tool(boCoach.access, 'get_records')).structuredContent.exercises).toHaveLength(0);
   });
 });

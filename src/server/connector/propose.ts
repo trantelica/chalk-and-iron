@@ -38,23 +38,32 @@ export const exerciseRefInput = z.string().trim().min(1, 'Give an exercise id or
 
 export const supersetInput = z.string().trim().regex(/^[A-Za-z]$/, 'A superset letter is one letter, A to Z.');
 
+// A cardio row (stage 5B): minutes, with distance and calories if wanted.
+export const minutesInput = whole('minutes', 1, 240).describe('A cardio row\'s minutes, 1 to 240. Its time budget is the minutes.');
+export const distanceInput = z.object({
+  value: z.number('distance.value must be a number.').gt(0, 'distance.value is above 0.').max(1000000, 'distance.value is too large.'),
+  unit: z.enum(['mi', 'km', 'm'], 'distance.unit is "mi", "km" or "m".'),
+}).strict().describe('Optional, for a cardio row: a distance with its unit, for example { "value": 5, "unit": "km" }.');
+export const caloriesInput = whole('calories', 1, 10000).describe('Optional, for a cardio row: calories (kcal), 1 to 10,000.');
+
 export const alternatesInput = z.object({
   bodyweight: z.string().trim().min(1, 'The bodyweight alternate needs a name.').max(120).optional(),
   basic_gym: z.string().trim().min(1, 'The basic gym alternate needs a name.').max(120).optional(),
   full_gym: z.string().trim().min(1, 'The full gym alternate needs a name.').max(120).optional(),
-}).strict().describe('Three alternates, by exercise name: bodyweight (needs no equipment), basic gym and full gym. A new exercise needs all three.');
+}).strict().describe('Three alternates, by exercise name: bodyweight (needs no equipment), basic gym and full gym. A new lift needs all three; for a cardio exercise they are optional.');
 
 /** The fields of one exercise, as propose_exercise and every "new_exercises" list take them. */
 export const exerciseFields = {
+  cardio: z.boolean().optional().describe('true for a cardio exercise (a run, a ride, the rower): planned and logged in minutes, with distance and calories; it needs no muscle group, weight or work and rest seconds, and its alternates are optional. Set only on a new exercise.'),
   name: z.string().trim().min(1, 'The exercise needs a name.').max(120, 'An exercise name is at most 120 characters.').describe('Equipment, then variation, then movement, for example "Cable Overhead Triceps Extension".'),
-  muscle_group: z.string().trim().min(1).max(60).describe('A muscle group from get_vocabulary.'),
+  muscle_group: z.string().trim().min(1).max(60).optional().describe('A muscle group from get_vocabulary. A new lift needs one; a cardio exercise does not.'),
   focus: z.string().trim().min(1).max(60).optional().describe('A focus value under that muscle group, from get_vocabulary.'),
   equipment: z.string().trim().min(1).max(60).describe('An equipment value from get_vocabulary.'),
-  default_unit: z.enum(['lb', 'kg', 'bw'], 'default_unit is "lb", "kg" or "bw" (bodyweight).'),
-  work_seconds: whole('work_seconds', 5, 600).describe('Seconds one set takes.'),
-  rest_seconds: whole('rest_seconds', 0, 600).describe('Rest after a set, in seconds.'),
+  default_unit: z.enum(['lb', 'kg', 'bw'], 'default_unit is "lb", "kg" or "bw" (bodyweight).').optional().describe('"lb", "kg" or "bw" (bodyweight). A new lift needs it; leave it out for a cardio exercise.'),
+  work_seconds: whole('work_seconds', 5, 600).optional().describe('Seconds one set takes. A new lift needs it; leave it out for a cardio exercise.'),
+  rest_seconds: whole('rest_seconds', 0, 600).optional().describe('Rest after a set, in seconds. A new lift needs it; leave it out for a cardio exercise.'),
   note: z.string().max(500, 'A note is at most 500 characters.').optional(),
-  alternates: alternatesInput,
+  alternates: alternatesInput.optional(),
 };
 export const newExerciseInput = z.object(exerciseFields).strict();
 export type NewExercise = z.infer<typeof newExerciseInput>;
@@ -142,6 +151,8 @@ export function nearDuplicate(name: string, field: string, library: Library, ign
 export interface ExercisePayload {
   name?: string; muscle_group_id?: string; focus_id?: string | null; equipment_id?: string; default_unit?: string;
   work_seconds?: number; rest_seconds?: number; note?: string; alternates?: Record<string, string>;
+  /** A new cardio exercise (stage 5B). */
+  is_cardio?: boolean;
 }
 
 /**
@@ -151,7 +162,20 @@ export interface ExercisePayload {
  */
 export function exercisePayload(x: Partial<NewExercise>, library: Library, at: string, mode: 'new' | 'edit', problems: Problems, edited?: ExerciseRow, others: string[] = []): ExercisePayload {
   const out: ExercisePayload = {};
-  if (mode === 'new') {
+  const cardio = mode === 'new' ? x.cardio === true : !!edited?.is_cardio;
+  if (mode === 'edit' && x.cardio !== undefined && x.cardio !== !!edited?.is_cardio) {
+    problems.add(`${at}cardio`, `Whether "${edited?.name}" is a cardio exercise cannot change. Leave "cardio" out, or propose a new exercise instead.`);
+  }
+  if (cardio) {
+    // A cardio exercise (Nate, 30 Nov): no weight, no work or rest seconds; muscle group and alternates optional.
+    for (const f of ['default_unit', 'work_seconds', 'rest_seconds'] as const) {
+      if (x[f] !== undefined) problems.add(`${at}${f}`, `A cardio exercise is planned in minutes and has no ${f}. Leave it out.`);
+    }
+    if (mode === 'new') {
+      for (const f of ['name', 'equipment'] as const) if (x[f] === undefined) problems.add(`${at}${f}`, `A new cardio exercise needs ${f}.`);
+      out.is_cardio = true;
+    }
+  } else if (mode === 'new') {
     for (const f of ['name', 'muscle_group', 'equipment', 'default_unit', 'work_seconds', 'rest_seconds'] as const) {
       if (x[f] === undefined) problems.add(`${at}${f}`, `A new exercise needs ${f}.`);
     }
@@ -227,6 +251,23 @@ export function checkSupersets(rows: Row[], at: string, problems: Problems) {
 }
 
 export const norm = (s: string) => s.trim().toLowerCase();
+
+/** A row's cardio plan as the card carries it (stage 5B). */
+export function cardioRowPayload(x: { minutes?: number; distance?: { value: number; unit: 'mi' | 'km' | 'm' }; calories?: number }) {
+  return {
+    minutes: x.minutes,
+    ...(x.distance ? { distance: x.distance.value, distance_unit: x.distance.unit } : {}),
+    ...(x.calories !== undefined ? { calories: x.calories } : {}),
+  };
+}
+
+/** Whether an exercise a row names is cardio: a library one, or one this proposal brings. */
+export const isCardioRef = (r: ReturnType<typeof resolveExercise>, newCardio: Set<string>) =>
+  (r.kind === 'library' ? r.row.is_cardio : newCardio.has(norm(r.name)));
+
+/** The lower-cased names of the new cardio exercises a proposal brings. */
+export const newCardioOf = (list: Array<{ name: string; cardio?: boolean }> | undefined) =>
+  new Set((list ?? []).filter((x) => x.cardio).map((x) => norm(x.name)));
 
 /** Looks up a new exercise (one this proposal brings) by name, or a library exercise by id or name. */
 export function resolveExercise(

@@ -2,7 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { loadSessionDetails, type SessionData, type SessionRowH } from '@/app/planner/history-data';
 import { summarizeSession } from '@/rules/planner';
 import { setVolume, type SetFacts } from '@/rules/workout';
-import { bodyweightOut, failed, fetchAll, inChunks, kindOf, totalOut, weightOut, type ExerciseRow } from './read';
+import { bodyweightOut, cardioLogOut, cardioPlanOut, failed, fetchAll, inChunks, kindOf, totalOut, weightOut, type ExerciseRow } from './read';
+import { logFromRow, type CardioLog } from '@/rules/cardio';
 
 // Sessions as the coach reads them (list_sessions, get_today's live session,
 // get_weekly_summary). They are read the way History reads them
@@ -63,7 +64,7 @@ export function shapeSession(sd: SessionData, row: SessionRowC, ctx: Ctx, live =
     clockBanked: row.clock_banked_seconds + (live && row.clock_running_since ? Math.max(0, Math.round((ctx.now - Date.parse(row.clock_running_since)) / 1000)) : 0),
     blocks: sd.blocks.map((b) => ({ ...b, clock_banked_seconds: b.clock_banked_seconds + (runningExtra.get(b.id) ?? 0) })),
     exercises: sd.exercises.map((e) => ({ id: e.id, block_id: e.block_id, exercise_id: e.exercise_id, state: e.state, planned: e.planned, sets_before_break: e.sets_before_break })),
-    sets: sd.sets.map((s) => ({ id: s.id, session_exercise_id: s.sessionExerciseId, lb: s.lb, reps: s.reps, type: s.type, records: s.records })),
+    sets: sd.sets.map((s) => ({ id: s.id, session_exercise_id: s.sessionExerciseId, lb: s.lb, reps: s.reps, type: s.type, records: s.records, cardio: !!s.cardio })),
     kind,
   });
   const blockOf = new Map(sd.blocks.map((b) => [b.id, b]));
@@ -72,6 +73,19 @@ export function shapeSession(sd: SessionData, row: SessionRowC, ctx: Ctx, live =
   const exercises = ordered.map((e) => {
     const unit = ctx.exercises.get(e.exercise_id)?.default_unit ?? 'lb';
     const block = blockOf.get(e.block_id);
+    const mineSets = sd.sets.filter((s) => s.sessionExerciseId === e.id).sort((a, b) => a.setNumber - b.setNumber);
+    if (e.cardio) {
+      // A cardio row (stage 5B): what was planned, and what was logged; no sets of weight and reps.
+      const log = mineSets.find((s) => s.cardio);
+      return {
+        exercise: e.exercise_name_then,
+        exercise_id: e.exercise_id,
+        cardio: true,
+        state: e.state,
+        planned: cardioPlanOut(e.cardio),
+        logged: log?.cardio ? { ...cardioLogOut(log.cardio), records: log.records } : null,
+      };
+    }
     return {
       exercise: e.exercise_name_then,
       exercise_id: e.exercise_id,
@@ -80,7 +94,7 @@ export function shapeSession(sd: SessionData, row: SessionRowC, ctx: Ctx, live =
       planned_sets: e.planned,
       superset: block?.superset_letter ?? null,
       ...(block && (block.broken_at || block.broken_from_block_id) ? { broken_out_of_superset: true } : {}),
-      sets: sd.sets.filter((s) => s.sessionExerciseId === e.id).sort((a, b) => a.setNumber - b.setNumber).map((s) => ({
+      sets: mineSets.map((s) => ({
         number: s.setNumber,
         weight: weightOut(s.lb, { value: s.enteredValue, unit: s.enteredUnit }, unit),
         reps: s.reps,
@@ -128,6 +142,8 @@ export async function loadAndShape(db: SupabaseClient, rows: SessionRowC[], ctx:
 export interface ExerciseSet {
   id: string; day: string; startedAt: string; sessionId: string; workoutName: string; setNumber: number;
   lb: number | null; enteredValue: number; enteredUnit: 'lb' | 'kg' | 'bw'; reps: number; type: SetFacts['type']; rpe: number | null; records: string[];
+  /** A cardio row's log (stage 5B). */
+  cardio?: CardioLog | null;
 }
 
 export interface ExerciseRun { sessionId: string; day: string; startedAt: string; workoutName: string; inProgress: boolean; state: string; sets: ExerciseSet[] }
@@ -137,6 +153,7 @@ interface SessRow { id: string; local_date: string; started_at: string; workout_
 interface SetRow {
   id: string; session_exercise_id: string; set_number: number; weight_lb: number | string | null; entered_value: number | string; entered_unit: 'lb' | 'kg' | 'bw';
   reps: number; set_type: SetFacts['type']; rpe: number | string | null; record_types: string[] | null;
+  duration_seconds: number | null; distance: number | string | null; distance_unit: string | null; calories: number | null;
 }
 
 /**
@@ -159,7 +176,7 @@ export async function loadRuns(db: SupabaseClient, opts: { exerciseId?: string; 
   });
   const ses = seAll.filter((e) => sessionOf.has(e.session_id));
   const setRows: SetRow[] = [];
-  const cols = 'id, session_exercise_id, set_number, weight_lb, entered_value, entered_unit, reps, set_type, rpe, record_types';
+  const cols = 'id, session_exercise_id, set_number, weight_lb, entered_value, entered_unit, reps, set_type, rpe, record_types, duration_seconds, distance, distance_unit, calories';
   if (opts.exerciseId || opts.from || opts.to) {
     setRows.push(...await inChunks<SetRow>('sets read', ses.map((e) => e.id), (c) => db.from('set_logs').select(cols).in('session_exercise_id', c).is('deleted_at', null) as never));
   } else {
@@ -181,7 +198,9 @@ export async function loadRuns(db: SupabaseClient, opts: { exerciseId?: string; 
     const e = seOf.get(r.session_exercise_id);
     const run = e ? runOf.get(e.id) : undefined;
     if (!run) continue;
+    const cardio = logFromRow(r);
     run.sets.push({
+      ...(cardio ? { cardio } : {}),
       id: r.id, day: run.day, startedAt: run.startedAt, sessionId: run.sessionId, workoutName: run.workoutName, setNumber: r.set_number,
       lb: r.weight_lb === null ? null : Number(r.weight_lb), enteredValue: Number(r.entered_value), enteredUnit: r.entered_unit, reps: r.reps,
       type: r.set_type, rpe: r.rpe === null ? null : Number(r.rpe), records: r.record_types ?? [],
@@ -197,7 +216,7 @@ export async function loadRuns(db: SupabaseClient, opts: { exerciseId?: string; 
 /** The sets of a list of runs as the rules want them: in order, so a tie goes to the newer set. */
 export function factsOf(runs: ExerciseRun[]): SetFacts[] {
   let order = 0;
-  return runs.flatMap((r) => r.sets.map((s) => ({ id: s.id, lb: s.lb, reps: s.reps, type: s.type, day: s.day, order: order++ })));
+  return runs.flatMap((r) => r.sets.filter((s) => !s.cardio).map((s) => ({ id: s.id, lb: s.lb, reps: s.reps ?? 0, type: s.type, day: s.day, order: order++ })));
 }
 
 /** Volume of one run, in pounds, and in reps for a bodyweight or assisted exercise. */
@@ -205,6 +224,7 @@ export function runVolume(run: ExerciseRun, kind: ReturnType<typeof kindOf>) {
   let lb = 0;
   let bw = 0;
   for (const s of run.sets) {
+    if (s.cardio) continue; // a cardio row is kept out of volume
     const v = setVolume({ id: s.id, lb: s.lb, reps: s.reps, type: s.type, day: s.day, order: 0 }, kind);
     if (kind.unit === 'bw' || kind.assisted || s.lb === null) bw += v; else lb += v;
   }

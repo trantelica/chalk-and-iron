@@ -5,6 +5,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { makeDb, starter, type Db } from './harness';
 import { addCoachCard, fillAccount, OWNED_TABLES } from './fixtures';
 
+// A cardio entry names a cardio exercise: the person's own Outdoor Run, looked up by the server.
+const outdoorRun = async (u: string) => (await db.server<{ id: string }>(`select id from exercises where user_id = $1 and name = 'Outdoor Run'`, [u]))[0].id;
 let db: Db;
 let a: string;
 let b: string;
@@ -47,7 +49,7 @@ describe('every table is fenced off per person', () => {
   }
 
   it('A cannot write a row owned by B', async () => {
-    await expect(db.as(a, `insert into cardio_logs (user_id, local_date, type, duration_seconds) values ($1, '2026-11-17', 'Run', 60)`, [b])).rejects.toThrow();
+    await expect(db.as(a, `insert into cardio_logs (user_id, local_date, exercise_id, duration_seconds) select $1, '2026-11-17', e.id, 60 from exercises e where e.name = 'Outdoor Run' limit 1`, [b])).rejects.toThrow();
     await expect(db.as(a, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'x', 'exercise', 'library', '{"x"}', '{}')`, [b], { coach: true })).rejects.toThrow();
     // Through the coach's one step, a card always lands on A's own account, and cannot name B's records.
     const [sent] = await db.as<{ r: { proposal_id: string } }>(a, `select add_coach_proposal($1) as r`, [JSON.stringify({
@@ -78,7 +80,7 @@ describe('a coach sign-in can read and propose, nothing else', () => {
     const writes = [
       `insert into exercises (user_id, name, default_unit, created_via) values ('${a}', 'Coach Lift', 'bw', 'swap')`,
       `insert into workouts (user_id, name) values ('${a}', 'Coach Workout')`,
-      `insert into cardio_logs (user_id, local_date, type, duration_seconds) values ('${a}', '2026-11-17', 'Run', 60)`,
+      `insert into cardio_logs (user_id, local_date, exercise_id, duration_seconds) select '${a}', '2026-11-17', e.id, 60 from exercises e where e.name = 'Outdoor Run' limit 1`,
       `insert into vocabulary_terms (user_id, kind, name) values ('${a}', 'equipment', 'sled')`,
     ];
     for (const sql of writes) await expect(db.as(a, sql, [], { coach: true })).rejects.toThrow();
@@ -118,7 +120,7 @@ describe('a deactivated account sees nothing', () => {
       const profile = await db.as(c, `select count(*)::int as n from profiles`, [], { coach });
       expect(profile[0]).toEqual({ n: 0 });
     }
-    await expect(db.as(c, `insert into cardio_logs (user_id, local_date, type, duration_seconds) values ($1, '2026-11-17', 'Run', 60)`, [c])).rejects.toThrow();
+    await expect(db.as(c, `insert into cardio_logs (user_id, local_date, exercise_id, duration_seconds) values ($1, '2026-11-17', $2, 60)`, [c, await outdoorRun(c)])).rejects.toThrow();
     const kept = await db.server<{ n: number }>(`select count(*)::int as n from exercises where user_id = $1`, [c]);
     expect(kept[0].n).toBe(starter.exercises.length);
     await db.as(a, `select admin_set_active($1, true)`, [c]);

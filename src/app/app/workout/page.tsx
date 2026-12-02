@@ -4,6 +4,7 @@ import { trainingDay } from '@/rules/days';
 import { WorkoutApp, type LibExercise, type LibWorkout } from './workout-app';
 import type { VocabTerm } from '@/rules/swap-made';
 import { loadToday } from '@/server/today';
+import { planFromRow } from '@/rules/cardio';
 
 // The phone's workout screens: start a workout, then the active workout with
 // its tray, stats and swap. The library and the saved lb/kg choices are read
@@ -16,11 +17,11 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
   if (!auth.user) redirect('/signin');
 
   const [ex, vocab, alts, wk, items, prof, units, used] = await Promise.all([
-    supabase.from('exercises').select('id, name, muscle_group_id, focus_id, equipment_id, default_unit, work_seconds, rest_seconds, note, assisted, load_count').is('archived_at', null).order('name'),
+    supabase.from('exercises').select('id, name, muscle_group_id, focus_id, equipment_id, default_unit, work_seconds, rest_seconds, note, assisted, load_count, is_cardio').is('archived_at', null).order('name'),
     supabase.from('vocabulary_terms').select('id, name, kind, parent_id, archived_at').order('sort_order'),
     supabase.from('exercise_alternates').select('exercise_id, tier, name'),
     supabase.from('workouts').select('id, name').is('archived_at', null).order('name'),
-    supabase.from('workout_items').select('workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter').order('position'),
+    supabase.from('workout_items').select('workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter, minutes, distance, distance_unit, calories').order('position'),
     supabase.from('profiles').select('time_zone').maybeSingle(),
     supabase.from('exercise_display_units').select('exercise_id, unit'),
     // When each saved workout was last started, for the chooser's "Recently used" list.
@@ -51,6 +52,7 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
     assisted: Boolean(e.assisted),
     loadCount: (e.load_count as number) ?? 1,
     alternates: altsBy.get(e.id as string) ?? [],
+    isCardio: Boolean(e.is_cardio),
   }));
   const workouts: LibWorkout[] = (wk.data ?? []).map((w) => ({
     id: w.id as string,
@@ -60,10 +62,12 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
       .filter((i) => i.workout_id === w.id)
       .map((i) => ({
         exerciseId: i.exercise_id as string,
-        sets: i.sets as number,
-        reps: i.reps as number,
+        sets: (i.sets as number | null) ?? 1,
+        reps: (i.reps as number | null) ?? 0,
         rest: (i.rest_seconds as number | null) ?? null,
         superset: (i.superset_letter as string | null) ?? null,
+        // A cardio row (stage 5B).
+        cardio: planFromRow(i),
       })),
   }));
   // The vocabulary, for the one-tap confirm of an exercise made by a swap.

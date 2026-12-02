@@ -57,7 +57,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     title: 'Get profile',
     description: [
       'The user\'s profile and coach intake: display name, goals, injuries and limits, weekly schedule, notes,',
-      'coach style, experience, priorities in rank order, progression pace, workout minutes, days per week, variety,',
+      'coach style, experience, priorities in rank order, progression pace, workout minutes, days per week, variety, how much cardio to plan (cardio_plan: none, short warm-ups or finishers, or sessions of its own),',
       'exercises liked, exercises to avoid and "how to coach me", with the totals unit, time zone, today\'s date and the default gym.',
       'Read this first, before proposing anything; a quick question needs only what it asks about.',
       'The coach style sets your tone (supportive, challenging or neutral), the progression pace sets how bold your steps are,',
@@ -110,6 +110,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     title: 'List exercises',
     description: [
       'The user\'s exercise library: each exercise with its id, name, muscle group, focus, equipment, default unit, work and rest seconds, note, its three alternates (bodyweight, basic gym, full gym), whether it is archived,',
+      'whether it is a cardio exercise ("cardio": planned and logged in minutes, with optional distance and calories; no weight, and its muscle group and alternates are optional),',
       'and an "incomplete" flag naming any empty fields. Filter by muscle group, equipment or part of a name.',
       'Look here before proposing an exercise so you never add one the library already has, and use only exercises that suit the user\'s gym.',
       'Leave out any exercise the user lists under exercises to avoid. At most 50 come back; pass "next" for more.',
@@ -123,6 +124,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
       'One exercise\'s sessions, newest first: date, workout, each set (number, weight, reps, type, RPE, records), the session\'s volume and whether it was skipped, with an estimated one-rep max.',
       'Defaults to the last 12 weeks and 20 sessions. Weights come back in the exercise\'s own unit, with the unit and pounds.',
       'Read this before proposing a weight, so a step follows what the user actually lifted, never a guess.',
+      'For a cardio exercise it gives its entries instead, from workouts and logged on their own: date, time, distance, calories, records, and the workout it was in.',
     ].join(' '),
     brief: [{ brief: 1, phrase: 'before proposing a weight' }],
   },
@@ -131,6 +133,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     title: 'Get records',
     description: [
       'The current records: the heaviest set, and the heaviest at 6 or more, 10 or more and 20 or more reps, each with weight, reps and date; for a bodyweight exercise, most reps.',
+      'For a cardio exercise: the longest time, longest distance and most calories, each from the entries that have it.',
       'Name an exercise, or leave out for all of them. Warm-ups never count. Read this before proposing a weight, so you do not set a target far from what the user has done.',
     ].join(' '),
     brief: [{ brief: 1, phrase: 'before proposing a weight' }],
@@ -139,7 +142,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     name: 'list_workouts',
     title: 'List workouts',
     description: [
-      'The user\'s workouts: each with its id, name and its exercises in order, with sets, reps, rest (and whether it is the exercise\'s default), superset letter and time budget.',
+      'The user\'s workouts: each with its id, name and its exercises in order, with sets, reps, rest (and whether it is the exercise\'s default), superset letter and time budget. A cardio row has minutes, distance and calories instead, and its time budget is the minutes.',
       'Read the workouts before proposing a workout or a campaign, so you reuse a workout the user already has instead of adding a copy.',
       'At most 50 come back; pass "next" for more.',
     ].join(' '),
@@ -149,7 +152,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     name: 'get_campaign',
     title: 'Get campaign',
     description: [
-      'The active campaign (or one draft, by id): name, status, start and end dates, shifted weeks and every day with its date, workout, state (upcoming, done, missed or rest) and that day\'s overrides. It also lists the draft campaigns by id and name.',
+      'The active campaign (or one draft, by id): name, status, start and end dates, shifted weeks and every day with its date, workout, state (upcoming, done, missed or rest) and that day\'s overrides (for a cardio row: its minutes, distance and calories). It also lists the draft campaigns by id and name.',
       'With no active campaign it says so, which is not an error. Read it before proposing a campaign or a change to one.',
       'If the campaign ends within 7 days, ask the user how it went before proposing the next one.',
       'What the Library designs and what Plan runs: get_guide(\'ontology\').',
@@ -162,6 +165,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     description: [
       'Today: the date, what is planned (with the day\'s changes applied) with each exercise\'s numbers from the last session, any missed workouts still available,',
       'the live session if one is running (elapsed time, efficiency, volume, current exercise, each exercise\'s logged sets and any Skipped or Replaced marks) and the pending proposals for today.',
+      'A cardio row shows its planned minutes, distance and calories, and what was logged.',
       'When the user reports something that happens now, such as a taken machine or a short night, read this and propose the change for today straight away.',
       'Check the pending proposals so you do not send the same change twice.',
     ].join(' '),
@@ -172,7 +176,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     title: 'List sessions',
     description: [
       'Past sessions, newest first: id, date, workout, source, gym, duration, volume, efficiency, records set, and each exercise with its sets and Skipped or Replaced marks.',
-      'Volume is in the user\'s totals unit; bodyweight volume is kept apart. Filter by date. Default 20, at most 50; pass "next" for more.',
+      'Volume is in the user\'s totals unit; bodyweight volume is kept apart, and cardio rows never count toward it (each shows its planned and logged minutes, distance and calories). Filter by date. Default 20, at most 50; pass "next" for more.',
       'Read recent sessions before proposing changes, and give weights in the user\'s units.',
     ].join(' '),
     brief: [{ brief: 1, phrase: 'read recent sessions before proposing' }, { brief: 7, phrase: 'weights in the user\'s units' }],
@@ -201,7 +205,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     name: 'list_cardio',
     title: 'List cardio',
     description: [
-      'Cardio the user logged, newest first: date, type, duration, distance with its unit and notes. Defaults to the last 12 weeks and 20 entries; at most 100; pass "next" for more.',
+      'The user\'s cardio as one list, newest first: cardio logged on its own and cardio rows logged inside a workout (marked in_workout, with the workout\'s name). Each entry: date, type (the cardio exercise), duration, distance with its unit, calories, notes and the records it set. Defaults to the last 12 weeks and 20 entries; at most 100; pass "next" for more.',
       'Weigh it when you judge how hard the user\'s week was before proposing more volume.',
     ].join(' '),
     brief: [{ brief: 1, phrase: 'before proposing more volume' }],
@@ -210,7 +214,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     name: 'get_weekly_summary',
     title: 'Get weekly summary',
     description: [
-      'One week (Monday to Sunday) in full: the sessions done with each exercise\'s sets, reps and weights, the planned days missed, total volume, records set, efficiency, cardio, and the check-ins in a row.',
+      'One week (Monday to Sunday) in full: the sessions done with each exercise\'s sets, reps and weights, the planned days missed, total volume, records set, efficiency, cardio (on its own and inside workouts, one list), and the check-ins in a row.',
       'Reading it records the week\'s check-in in the app. Leave out week_of for the most recent full week.',
       'Read get_guide(\'weekly_checkin\') first: it says what to report, when to ask before proposing, and the pace check.',
       'Use it for the weekly check-in, set against the user\'s priorities, with one or two adjustments and at most one proposal.',
@@ -228,6 +232,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     description: [
       'Propose a new exercise for the library, or changes to an existing one (give "exercise", its id or exact name). Nothing changes until the user accepts it in the app.',
       'A new exercise needs a name (equipment, then variation, then movement, for example "Cable Overhead Triceps Extension"), muscle_group, equipment, default_unit, work_seconds and rest_seconds, and all three alternates: bodyweight, basic_gym and full_gym.',
+      'A new cardio exercise ("cardio": true, such as a run or a rower) needs only a name and equipment: it has no default_unit, work or rest seconds, and its muscle group and alternates are optional. Whether an exercise is cardio cannot change later.',
       'Use muscle group, focus and equipment values exactly as get_vocabulary gives them. Look at list_exercises before proposing an exercise: one the library already has, or one too close in name, is refused.',
       'Read get_guide(\'workout_design\') first for how to name, place and set up a new exercise.',
       'Write summary_lines as one clear line per change. Related changes belong in one proposal, never several.',
@@ -250,7 +255,8 @@ export const TOOL_TEXT: Record<string, ToolText> = {
       'Read get_guide(\'workout_design\') first and follow it.',
       'Ask the user two or three short questions first (how the last block went, new aches, how long they have), fewer when the intake already answers them; read list_workouts, the gym and recent history before proposing.',
       'Each item names an exercise from the library, or one you bring in "new_exercises" in this same proposal, with sets, reps and optional rest and superset letter. A superset holds two or three exercises, each with the same number of sets.',
-      'Bundle every new exercise the workout needs into this proposal so the user approves it once. Each new exercise needs all three alternates and vocabulary values exactly as get_vocabulary gives them.',
+      'A cardio item has "minutes" (1 to 240) with optional distance and calories, and no sets, reps, rest or superset; plan cardio from the intake\'s cardio answer.',
+      'Bundle every new exercise the workout needs into this proposal so the user approves it once. Each new lift needs all three alternates (optional for a cardio exercise) and vocabulary values exactly as get_vocabulary gives them.',
       'Write summary_lines as one clear line per change. After it succeeds, tell the user it is waiting in the app for them to accept or decline. If it returns an error, fix the call and try again before telling the user.',
     ].join(' '),
     brief: [
@@ -270,7 +276,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
       'Propose a new campaign (1 to 6 weeks; it arrives as a draft the user starts from Plan), or changes to one (give "campaign_id"), or on its own "shift_forward_weeks": 1 to shift an existing campaign forward a week. Nothing changes until the user accepts it in the app.',
       'Read get_guide(\'campaign_design\') first and follow it.',
       'Ask the user two or three short questions first (how the last block went, new aches, days available), fewer when the intake already answers them; read the active campaign, list_workouts, the gym and recent history before proposing.',
-      'Each day gives its week, weekday (1 is Monday) and a workout or "rest": true, with optional per-day overrides of sets, reps, weight and rest. Bundle every new exercise and new workout the campaign needs into this one proposal, so the user approves it once; never send them as separate cards.',
+      'Each day gives its week, weekday (1 is Monday) and a workout or "rest": true, with optional per-day overrides of sets, reps, weight and rest (for a cardio row: minutes, distance and calories; plan cardio from the intake\'s cardio answer). Bundle every new exercise and new workout the campaign needs into this one proposal, so the user approves it once; never send them as separate cards.',
       'Keep each superset to two or three exercises with the same number of sets, on every day. Write summary_lines as one clear line per change.',
       'After it succeeds, tell the user it is waiting in the app for them to accept or decline. If it returns an error, fix the call and try again before telling the user.',
     ].join(' '),
@@ -291,7 +297,8 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     description: [
       'Propose a change to today\'s workout only: it never changes the library or the campaign, and never a set already logged. Nothing changes until the user accepts it in the app, and the card ends at the 3:00 am rollover.',
       'When the user tells you something that happens now, such as a taken machine, propose straight away, without questions: they are probably in the gym. Read get_today first for what is planned or running, and get_guide(\'today_change\').',
-      'Each change has an "action": swap (exercise, to_exercise), set_sets, set_reps, set_weight, set_rest, add, remove, reorder or break_superset. break_superset names the superset by its letter or by one member, and needs nothing else.',
+      'Each change has an "action": swap (exercise, to_exercise), set_sets, set_reps, set_weight, set_rest, set_cardio, add, remove, reorder or break_superset. break_superset names the superset by its letter or by one member, and needs nothing else.',
+      'A cardio row changes with set_cardio (minutes, distance, calories) and swaps only to another cardio exercise; add a cardio exercise with minutes instead of sets and reps.',
       'A set_sets on a superset member must be matched on every other member, or break the superset first in the same proposal. Bundle related changes in one proposal and write summary_lines as one clear line per change.',
       'After it succeeds, tell the user it is waiting in the app for them to accept or decline. If it returns an error, fix the call and try again before telling the user.',
     ].join(' '),
@@ -309,7 +316,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     name: 'propose_profile_update',
     title: 'Propose a profile update',
     description: [
-      'Propose changes to the user\'s coach profile (goals, injuries and limits, weekly schedule, notes and the intake: coach style, experience, priorities, progression pace, workout minutes, days per week, variety, exercises liked, exercises to avoid, how to coach me), and or to a gym (add one, or edit one with its id or exact name). Nothing changes until the user accepts it in the app.',
+      'Propose changes to the user\'s coach profile (goals, injuries and limits, weekly schedule, notes and the intake: coach style, experience, priorities, progression pace, workout minutes, days per week, variety, cardio_plan (none, short or sessions), exercises liked, exercises to avoid, how to coach me), and or to a gym (add one, or edit one with its id or exact name). Nothing changes until the user accepts it in the app.',
       'Read get_guide(\'intake\') first: it covers the intake, profile changes, gym equipment and gym weights.',
       'Run the intake as a short conversation, then propose the answers as one profile update. Leave out what the user did not answer.',
       'Change the progression pace only after a pace check: compare the chosen pace with what the history shows, say so to the user, and then propose it.',

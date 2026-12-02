@@ -121,7 +121,7 @@ describe('a swap to an alternate not yet in the library', () => {
 
 describe('two swaps in a superset with no connection, then a move in the tray (Phase 2 review)', () => {
   it('the account takes it all: every block, every set', async () => {
-    const ex = await db.server<{ id: string; name: string }>(`select id, name from exercises where user_id = $1 and archived_at is null order by name limit 5`, [a]);
+    const ex = await db.server<{ id: string; name: string }>(`select id, name from exercises where user_id = $1 and archived_at is null and not is_cardio order by name limit 5`, [a]);
     const [x, y, z, w, other] = ex.map((e) => item(e.id, e.name, { sets: 4 }));
     const p = phone(a);
     p.net.on = false;

@@ -35,9 +35,10 @@ export function suggestSwapMade(id: string, name: string, tier: Tier, from: Orig
 }
 
 /** The fields an exercise is missing, if any (design Section 2: incomplete). */
-export function missingFields(x: { muscle_group_id: string | null; equipment_id: string | null }): ('muscle group' | 'equipment')[] {
+export function missingFields(x: { muscle_group_id: string | null; equipment_id: string | null; is_cardio?: boolean }): ('muscle group' | 'equipment')[] {
   const out: ('muscle group' | 'equipment')[] = [];
-  if (!x.muscle_group_id) out.push('muscle group');
+  // A cardio exercise needs no muscle group (stage 5B).
+  if (!x.muscle_group_id && !x.is_cardio) out.push('muscle group');
   if (!x.equipment_id) out.push('equipment');
   return out;
 }

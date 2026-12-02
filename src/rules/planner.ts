@@ -6,6 +6,7 @@ import { findNearDuplicate, nameKey } from './names';
 import { supersetProblems } from './supersets';
 import { budgetSingle, budgetSuperset, efficiency, setVolume, type ExerciseKind } from './workout';
 import { fromPounds, KG_PER_LB } from './units';
+import { cardioBudget, overridePlan, planFromRow, type CardioPlan, type DistanceUnit } from './cardio';
 
 // ---------------------------------------------------------------- exercise names
 
@@ -55,6 +56,28 @@ export interface WorkoutRow {
   reps: number;
   rest: number | null;
   superset: string | null;
+  /**
+   * A cardio row (stage 5B): its plan. Its sets are then 1 and reps 0 here,
+   * and the account stores no sets, reps, rest or superset for it.
+   */
+  cardio?: CardioPlan | null;
+}
+
+/** A workout row from the account's row, cardio or not. */
+export function workoutRowFrom(i: { id: string; exercise_id: string; sets: number | null; reps: number | null; rest_seconds: number | null;
+  superset_letter: string | null; minutes?: number | null; distance?: number | string | null; distance_unit?: string | null; calories?: number | null }): WorkoutRow {
+  const cardio = planFromRow(i);
+  return cardio
+    ? { id: i.id, exerciseId: i.exercise_id, sets: 1, reps: 0, rest: null, superset: null, cardio }
+    : { id: i.id, exerciseId: i.exercise_id, sets: i.sets ?? 1, reps: i.reps ?? 1, rest: i.rest_seconds, superset: i.superset_letter };
+}
+
+/** A workout row as the account's columns (save_workout's p_items). */
+export function workoutRowFields(r: WorkoutRow) {
+  return r.cardio
+    ? { sets: null, reps: null, rest_seconds: null, superset_letter: null, minutes: r.cardio.minutes,
+        distance: r.cardio.distance, distance_unit: r.cardio.distance === null ? null : r.cardio.distanceUnit, calories: r.cardio.calories }
+    : { sets: r.sets, reps: r.reps, rest_seconds: r.rest, superset_letter: r.superset, minutes: null, distance: null, distance_unit: null, calories: null };
 }
 
 /**
@@ -168,11 +191,12 @@ export interface TimingExercise { work: number; rest: number }
 
 /** The time budget the planner shows beside a row (spec Section 3). */
 export function rowBudget(
-  rows: { exerciseId: string; sets: number; rest: number | null; superset: string | null }[],
+  rows: { exerciseId: string; sets: number; rest: number | null; superset: string | null; cardio?: CardioPlan | null }[],
   index: number,
   exercise: (id: string) => TimingExercise | undefined,
 ): number {
   const r = rows[index];
+  if (r.cardio) return cardioBudget(r.cardio); // a cardio row's budget is its minutes
   const ex = exercise(r.exerciseId);
   if (!ex) return 0;
   if (!r.superset) return budgetSingle(r.sets, ex.work, r.rest ?? ex.rest);
@@ -195,11 +219,16 @@ export interface OverrideRow {
   weightValue: number | null;
   weightUnit: 'lb' | 'kg' | null;
   rest: number | null;
+  /** A cardio row's day-level plan (stage 5B); empty means "not overridden". */
+  minutes?: number | null;
+  distance?: number | null;
+  distanceUnit?: DistanceUnit | null;
+  calories?: number | null;
 }
 
 export interface EffectiveRow extends WorkoutRow {
   /** The library's value for each field the day overrides, shown beside the override. */
-  library: { exerciseId?: string; sets?: number; reps?: number; rest?: number | null; weight?: true };
+  library: { exerciseId?: string; sets?: number; reps?: number; rest?: number | null; weight?: true; cardio?: CardioPlan };
   weightLb: number | null;
   weightValue: number | null;
   weightUnit: 'lb' | 'kg' | null;
@@ -215,8 +244,11 @@ export function effectiveRows(rows: WorkoutRow[], overrides: OverrideRow[]): Eff
     if (o?.reps !== null && o?.reps !== undefined && o.reps !== r.reps) library.reps = r.reps;
     if (o?.rest !== null && o?.rest !== undefined && o.rest !== r.rest) library.rest = r.rest;
     if (o?.weightLb !== null && o?.weightLb !== undefined) library.weight = true;
+    const cardio = r.cardio && o ? overridePlan(r.cardio, { minutes: o.minutes, distance: o.distance, distance_unit: o.distanceUnit, calories: o.calories }) : r.cardio;
+    if (r.cardio && cardio && JSON.stringify(cardio) !== JSON.stringify(r.cardio)) library.cardio = r.cardio;
     return {
       ...r,
+      ...(cardio ? { cardio } : {}),
       exerciseId: o?.exerciseId ?? r.exerciseId,
       sets: o?.sets ?? r.sets,
       reps: o?.reps ?? r.reps,
@@ -229,7 +261,7 @@ export function effectiveRows(rows: WorkoutRow[], overrides: OverrideRow[]): Eff
   });
 }
 
-export type OverrideField = 'exerciseId' | 'sets' | 'reps' | 'rest' | 'weight';
+export type OverrideField = 'exerciseId' | 'sets' | 'reps' | 'rest' | 'weight' | 'cardio';
 
 /**
  * The override rows to write when one field of one row changes on a day. A
@@ -246,7 +278,7 @@ export function overrideChange(
   dayId: string,
   itemId: string,
   field: OverrideField,
-  value: number | string | { lb: number; value: number; unit: 'lb' | 'kg' } | null,
+  value: number | string | { lb: number; value: number; unit: 'lb' | 'kg' } | CardioPlan | null,
 ): OverrideRow[] {
   const row = rows.find((r) => r.id === itemId);
   if (!row) return [];
@@ -265,6 +297,15 @@ export function overrideChange(
       const w = value as { lb: number; value: number; unit: 'lb' | 'kg' } | null;
       next.weightLb = w ? w.lb : null; next.weightValue = w ? w.value : null; next.weightUnit = w ? w.unit : null;
     }
+    if (field === 'cardio' && t.cardio) {
+      // A cardio row's minutes, distance and calories for the day; each equal to the workout's clears it.
+      const p = value as CardioPlan | null;
+      next.minutes = p && p.minutes !== t.cardio.minutes ? p.minutes : null;
+      const sameDistance = !p || (p.distance === t.cardio.distance && p.distanceUnit === t.cardio.distanceUnit) || p.distance === null;
+      next.distance = sameDistance ? null : p!.distance;
+      next.distanceUnit = sameDistance ? null : p!.distanceUnit;
+      next.calories = p && p.calories !== null && p.calories !== t.cardio.calories ? p.calories : null;
+    }
     upsert.push(next);
   }
   return upsert;
@@ -272,7 +313,8 @@ export function overrideChange(
 
 /** True when a row overrides anything at all. */
 export const overridesAny = (o: OverrideRow) =>
-  o.exerciseId !== null || o.sets !== null || o.reps !== null || o.rest !== null || o.weightLb !== null;
+  o.exerciseId !== null || o.sets !== null || o.reps !== null || o.rest !== null || o.weightLb !== null
+  || o.minutes != null || o.distance != null || o.calories != null;
 
 /** Removing a workout row. A superset left with one member stops being a superset. */
 export function removeRow<T extends { superset: string | null }>(rows: T[], index: number): T[] {
@@ -346,16 +388,26 @@ export function typedToPounds(value: number, view: ViewUnit): number {
 
 export interface PlanItemOut {
   exercise_id: string;
-  sets: number;
-  reps: number;
+  sets?: number;
+  reps?: number;
   rest_seconds?: number;
   superset_letter?: string;
   weight_lb?: number;
+  /** A cardio row (stage 5B). */
+  minutes?: number;
+  distance?: number;
+  distance_unit?: DistanceUnit;
+  calories?: number;
 }
 
 /** A day's rows as the plan a phone starts from (the `today_plans.plan` format, `src/rules/today.ts`). */
 export function planFromRows(rows: EffectiveRow[]): PlanItemOut[] {
-  return rows.map((r) => ({
+  return rows.map((r): PlanItemOut => (r.cardio ? {
+    exercise_id: r.exerciseId,
+    minutes: r.cardio.minutes,
+    ...(r.cardio.distance !== null && r.cardio.distanceUnit ? { distance: r.cardio.distance, distance_unit: r.cardio.distanceUnit } : {}),
+    ...(r.cardio.calories !== null ? { calories: r.cardio.calories } : {}),
+  } : {
     exercise_id: r.exerciseId,
     sets: r.sets,
     reps: r.reps,
@@ -402,7 +454,11 @@ export interface HBlock {
   sets_done_at_break: number | null; sets_planned_at_break: number | null;
 }
 export interface HExercise { id: string; block_id: string; exercise_id: string; state: string; planned: number; sets_before_break: number | null }
-export interface HSet { id: string; session_exercise_id: string; lb: number | null; reps: number; type: 'warm_up' | 'working' | 'drop'; records: string[] }
+export interface HSet {
+  id: string; session_exercise_id: string; lb: number | null; reps: number; type: 'warm_up' | 'working' | 'drop'; records: string[];
+  /** A cardio row's log (stage 5B): never counted in volume. */
+  cardio?: boolean;
+}
 
 export interface SessionSummary { elapsed: number; volumeLb: number; volumeBw: number; sets: number; records: number; efficiency: number | null }
 
@@ -423,10 +479,11 @@ export function summarizeSession(input: {
   for (const st of input.sets) {
     const e = exOf.get(st.session_exercise_id);
     if (!e) continue;
+    if (st.records.length) records += 1;
+    if (st.cardio) continue; // a cardio row is kept out of weight volume
     const kind = input.kind(e.exercise_id);
     const v = setVolume({ id: st.id, lb: st.lb, reps: st.reps, type: st.type, day: '', order: 0 }, kind);
     if (kind.unit === 'bw' || kind.assisted) volumeBw += v; else volumeLb += v;
-    if (st.records.length) records += 1;
   }
   const done = (id: string) => input.sets.filter((x) => x.session_exercise_id === id).length;
   const parts = input.blocks.filter((b) => b.clock_started_at).flatMap((b) => {

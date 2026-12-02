@@ -24,6 +24,7 @@ import {
   type SetType,
 } from './workout';
 import type { ExerciseUnit } from './units';
+import { cardioBudget, cardioRecordsEarned, defaultCardioPlan, type CardioFacts, type CardioLog, type CardioPlan } from './cardio';
 
 export interface LoggedSet {
   id: string;
@@ -35,6 +36,11 @@ export interface LoggedSet {
   rpe: number | null;
   loggedAt: number;
   records: RecordType[];
+  /**
+   * A cardio row's log (stage 5B): its time, with distance and calories if
+   * given. A cardio log has no weight and no reps (lb null, reps 0 here).
+   */
+  cardio?: CardioLog | null;
 }
 
 export interface SessionExercise {
@@ -63,6 +69,12 @@ export interface SessionExercise {
   alternates: { tier: 'bodyweight' | 'basic_gym' | 'full_gym'; name: string }[];
   origin?: 'plan' | 'added' | 'swap';
   swappedFrom?: string | null; // the library exercise a swap replaced
+  /**
+   * Set on a cardio row (stage 5B): what it plans, in minutes with distance and
+   * calories if wanted. A cardio row has one "set" (its one log), its work is
+   * the minutes and its rest 0, so its time budget is the minutes.
+   */
+  cardio?: CardioPlan | null;
 }
 
 export interface Block {
@@ -135,13 +147,14 @@ export const PAUSED_FINISH_MS = 2 * 60 * 60 * 1000;
 /** What the phone knows about an exercise's past sessions, newest last. */
 export interface PastSession {
   day: string;
-  sets: { lb: number | null; reps: number; type: SetType }[];
+  sets: { lb: number | null; reps: number; type: SetType; cardio?: CardioLog | null }[];
   sessionId?: string;
   startedAt?: number;
   /** Only record-holding sets from an older session: counted for records, not shown as a session. */
   extra?: boolean;
 }
 export type History = Record<string, PastSession[]>;
+// A past cardio row or entry is a session with one set that carries `cardio`.
 
 export interface PlanItem {
   exerciseId: string;
@@ -158,6 +171,10 @@ export interface PlanItem {
   weightLb?: number | null;
   superset?: string | null;
   alternates: SessionExercise['alternates'];
+  /** Set for a cardio exercise: its plan (stage 5B). Sets, reps and weight are then ignored. */
+  cardio?: CardioPlan | null;
+  /** True for a cardio exercise in the library, even before a plan is given. */
+  isCardio?: boolean;
 }
 
 /** A new random id, made on the phone. The prefix is only a reminder of what it names. */
@@ -181,6 +198,33 @@ export const realSessions = (h: History, exerciseId: string) => (h[exerciseId] ?
 
 export const kindOf = (e: SessionExercise): ExerciseKind => ({ unit: e.unit, assisted: e.assisted, loadCount: e.loadCount });
 
+/** Whether an exercise in the workout is a cardio row. */
+export const isCardio = (e: SessionExercise) => !!e.cardio;
+/** Whether a plan item is a cardio exercise. */
+export const planIsCardio = (it: PlanItem) => !!it.cardio || !!it.isCardio;
+/** A plan item's cardio plan, the default one if it gave none. */
+const cardioOf = (it: PlanItem): CardioPlan | null => (planIsCardio(it) ? it.cardio ?? defaultCardioPlan() : null);
+
+/**
+ * The fields of a new exercise in the workout from a plan item. A cardio row
+ * has one "set", work of its minutes and no rest, so its budget is its minutes.
+ */
+function freshFields(it: PlanItem, seedOf: (id: string, sets: number, assisted: boolean) => (number | null)[]) {
+  const cardio = cardioOf(it);
+  if (cardio) {
+    return {
+      unit: 'bw' as ExerciseUnit, assisted: false, loadCount: 1, work: cardioBudget(cardio), rest: 0, plannedReps: 0,
+      plannedWeightLb: null, seeds: [null], types: ['working' as SetType], cardio,
+    };
+  }
+  return {
+    unit: it.unit, assisted: it.assisted, loadCount: it.loadCount, work: it.work, rest: it.rest, plannedReps: it.reps,
+    plannedWeightLb: it.unit === 'bw' ? null : it.weightLb ?? null,
+    seeds: it.unit === 'bw' ? Array.from({ length: it.sets }, () => null) : seedOf(it.exerciseId, it.sets, it.assisted),
+    types: Array.from({ length: it.sets }, () => 'working' as SetType),
+  };
+}
+
 // ---------------------------------------------------------------- starting
 
 export function startSession(name: string, day: string, plan: PlanItem[], history: History, now: number, seedOf: (id: string, sets: number, assisted: boolean) => (number | null)[], workoutId: string | null = null): Session {
@@ -190,23 +234,21 @@ export function startSession(name: string, day: string, plan: PlanItem[], histor
   for (const it of plan) {
     const key = uid('x');
     exercises[key] = {
-      key, exerciseId: it.exerciseId, name: it.name, muscle: it.muscle, equipment: it.equipment, unit: it.unit,
-      assisted: it.assisted, loadCount: it.loadCount, work: it.work, rest: it.rest, plannedReps: it.reps,
-      plannedWeightLb: it.unit === 'bw' ? null : it.weightLb ?? null,
-      seeds: it.unit === 'bw' ? Array.from({ length: it.sets }, () => null) : seedOf(it.exerciseId, it.sets, it.assisted),
-      types: Array.from({ length: it.sets }, () => 'working' as SetType), logs: [], skipped: false, alternates: it.alternates,
-      origin: 'plan', swappedFrom: null,
+      key, exerciseId: it.exerciseId, name: it.name, muscle: it.muscle, equipment: it.equipment, ...freshFields(it, seedOf),
+      logs: [], skipped: false, alternates: it.alternates, origin: 'plan', swappedFrom: null,
     };
-    const existing = it.superset ? letterBlock.get(it.superset) : undefined;
+    // A cardio row is never in a superset (stage 5B).
+    const letter = planIsCardio(it) ? null : it.superset ?? null;
+    const existing = letter ? letterBlock.get(letter) : undefined;
     if (existing) {
       existing.members.push(key);
     } else {
       const b: Block = {
-        id: uid('b'), letter: it.superset ?? null, members: [key], clock: newClock(), started: false, stopped: false,
+        id: uid('b'), letter, members: [key], clock: newClock(), started: false, stopped: false,
         baseLogged: 0, closed: false, fixedBudget: null, closedDone: 0, closedPlanned: 0, brokenFrom: null, startedAt: null, stoppedAt: null, brokenAt: null,
       };
       blocks.push(b);
-      if (it.superset) letterBlock.set(it.superset, b);
+      if (letter) letterBlock.set(letter, b);
     }
   }
   void history;
@@ -278,12 +320,27 @@ export function efficiencyOf(s: Session, now: number): number | null {
 }
 
 export function factsFor(e: SessionExercise, day: string): SetFacts[] {
+  if (e.cardio) return []; // a cardio row has no weight or reps
   return e.logs.map((l, i) => ({ id: l.id, lb: l.lb, reps: l.reps, type: l.type, day, order: i }));
+}
+
+/** A cardio row's logs today, for cardio records. */
+export function cardioFactsFor(e: SessionExercise, day: string): CardioFacts[] {
+  return e.logs.flatMap((l, i) => (l.cardio ? [{ id: l.id, day, order: 1000 + i, log: l.cardio }] : []));
+}
+
+/** Past cardio entries of an exercise (from workouts and on their own), for cardio records. */
+export function pastCardioFacts(history: History, exerciseId: string): CardioFacts[] {
+  const out: CardioFacts[] = [];
+  (history[exerciseId] ?? []).forEach((ps, j) => ps.sets.forEach((x, i) => {
+    if (x.cardio) out.push({ id: `${ps.sessionId ?? ps.day}-${i}`, day: ps.day, order: (ps.startedAt ?? j) + i, log: x.cardio });
+  }));
+  return out;
 }
 
 export function pastFacts(history: History, exerciseId: string): SetFacts[] {
   const out: SetFacts[] = [];
-  (history[exerciseId] ?? []).forEach((ps) => ps.sets.forEach((x, i) => out.push({ id: `${ps.day}-${i}`, lb: x.lb, reps: x.reps, type: x.type, day: ps.day, order: i })));
+  (history[exerciseId] ?? []).forEach((ps) => ps.sets.forEach((x, i) => { if (!x.cardio) out.push({ id: `${ps.day}-${i}`, lb: x.lb, reps: x.reps, type: x.type, day: ps.day, order: i }); }));
   return out;
 }
 
@@ -291,6 +348,7 @@ export function volumeOf(s: Session): { lb: number; bw: number } {
   let lb = 0;
   let bw = 0;
   for (const e of Object.values(s.exercises)) {
+    // A cardio row never counts toward volume (stage 5B): factsFor gives it none.
     for (const f of factsFor(e, s.day)) {
       const v = setVolume(f, kindOf(e));
       if (e.unit === 'bw' || e.assisted) bw += v; else lb += v;
@@ -349,6 +407,8 @@ export function startExercise(s0: Session, now: number): Session {
 export interface LogInput { lb: number | null; enteredValue: number; enteredUnit: 'lb' | 'kg' | 'bw'; reps: number }
 
 export function logSet(s0: Session, input: LogInput, history: History, now: number): { session: Session; earned: RecordType[] } {
+  // A cardio row is logged as a time, with logCardio.
+  if (s0.exercises[s0.curMember]?.cardio) return { session: s0, earned: [] };
   const s = clone(s0);
   const b = blockOf(s, s.curBlock);
   const e = s.exercises[s.curMember];
@@ -378,6 +438,43 @@ export function logSet(s0: Session, input: LogInput, history: History, now: numb
   return { session: s, earned };
 }
 
+/**
+ * Logs the cardio row on screen (stage 5B): its time, with distance and
+ * calories if given. It is the row's one "set", so the row is then done and
+ * its clock stops; no rest follows. Cardio records are checked against every
+ * earlier entry of the exercise, from workouts and on their own.
+ */
+export function logCardio(s0: Session, log: CardioLog, history: History, now: number): { session: Session; earned: RecordType[] } {
+  const e0 = s0.exercises[s0.curMember];
+  if (!e0?.cardio || e0.logs.length >= e0.types.length) return { session: s0, earned: [] };
+  const s = clone(s0);
+  const b = blockOf(s, s.curBlock);
+  const e = s.exercises[s.curMember];
+  const id = uid('l');
+  const earned = cardioRecordsEarned([...pastCardioFacts(history, e.exerciseId), ...cardioFactsFor(e, s.day)], { id, day: s.day, order: 1000 + e.logs.length, log });
+  e.logs.push({ id, lb: null, enteredValue: 0, enteredUnit: 'bw', reps: 0, type: 'working', rpe: null, loggedAt: now, records: earned, cardio: { ...log } });
+  s.breakUndo = null;
+  s.lastActivityAt = now;
+  if (blockDone(s, b)) {
+    b.stopped = true;
+    b.stoppedAt = now;
+    b.clock = pauseClock(b.clock, now);
+    s.restEndsAt = null;
+  }
+  return { session: s, earned };
+}
+
+/** Edits a logged cardio row's time, distance and calories. Records are worked out again. */
+export function editCardio(s0: Session, key: string, index: number, log: CardioLog, history: History = {}, now = Date.now()): Session {
+  const e0 = s0.exercises[key];
+  if (!e0?.cardio || !e0.logs[index]) return s0;
+  const s = clone(s0);
+  s.exercises[key].logs[index].cardio = { ...log };
+  recheckToday(s, key, history);
+  s.lastActivityAt = now;
+  return s;
+}
+
 /** Undo for a few seconds after Log set: removes the last set logged on that exercise. */
 export function lastLoggedSetUndo(s0: Session, key: string, history: History = {}, now = Date.now()): Session {
   const e = s0.exercises[key];
@@ -397,6 +494,17 @@ export function lastLoggedSetUndo(s0: Session, key: string, history: History = {
 /** Works today's records out again for one exercise, after an edit or a delete. The server's answer still wins. */
 function recheckToday(s: Session, key: string, history: History) {
   const e = s.exercises[key];
+  if (e.cardio) {
+    const pastC = pastCardioFacts(history, e.exerciseId);
+    const todayC: CardioFacts[] = [];
+    e.logs.forEach((l, i) => {
+      if (!l.cardio) return;
+      const f: CardioFacts = { id: l.id, day: s.day, order: 1000 + i, log: l.cardio };
+      l.records = cardioRecordsEarned([...pastC, ...todayC], f);
+      todayC.push(f);
+    });
+    return;
+  }
   const past = pastFacts(history, e.exerciseId);
   const today: SetFacts[] = [];
   e.logs.forEach((l, i) => {
@@ -500,6 +608,7 @@ export function canDeleteSet(s: Session, key: string, index: number): boolean {
 
 /** Edits a logged set's weight and reps. Records are worked out again. */
 export function editSet(s0: Session, key: string, index: number, input: LogInput, history: History = {}, now = Date.now()): Session {
+  if (s0.exercises[key]?.cardio) return s0; // a cardio row is edited with editCardio
   const s = clone(s0);
   const e = s.exercises[key];
   const l = e.logs[index];
@@ -605,7 +714,7 @@ export function setBlockRest(s0: Session, blockId: string, seconds: number, now:
 export const blockRest = (s: Session, b: Block) => s.exercises[b.members[0]].rest;
 /** + Set is offered until an exercise has the 24 sets the account accepts. */
 export const canAddSet = (s: Session, b: Block) =>
-  !b.closed && !blockSkipped(s, b) && b.members.every((k) => s.exercises[k].types.length < MAX_SETS);
+  !b.closed && !blockSkipped(s, b) && b.members.every((k) => s.exercises[k].types.length < MAX_SETS && !s.exercises[k].cardio);
 export const canRemoveSet = (s: Session, b: Block) =>
   !b.closed && b.members.every((k) => s.exercises[k].types.length > Math.max(1, s.exercises[k].logs.length, baseOf(b, k) + 1));
 /** Sets (rounds, in a superset) shown in the tray: the most any member has. */
@@ -628,6 +737,8 @@ export function toggleSet(s0: Session, round: number, history?: History, now = D
 }
 
 function toggleIn(s0: Session, blockId: string, cur: string, round: number, history: History | undefined, now: number): Session {
+  // A cardio row has no warm-up.
+  if (blockOf(s0, blockId).members.some((k) => s0.exercises[k].cardio)) return s0;
   const s = clone(s0);
   const b = blockOf(s, blockId);
   const r = round - baseOf(b, cur);
@@ -657,6 +768,7 @@ function toggleIn(s0: Session, blockId: string, cur: string, round: number, hist
  * change the label.
  */
 export function setDetails(s0: Session, key: string, round: number, type: SetType, rpe: number | null, history: History = {}, now = Date.now()): Session {
+  if (s0.exercises[key]?.cardio && type !== 'working') return s0; // a cardio row is always a working "set"
   let base = s0;
   const old = s0.exercises[key].types[round];
   if ((old === 'warm_up') !== (type === 'warm_up')) {
@@ -724,11 +836,9 @@ export function addExercise(s0: Session, it: PlanItem, seedOf: (id: string, sets
   const s = clone(s0);
   const key = uid('x');
   s.exercises[key] = {
-    key, exerciseId: it.exerciseId, name: it.name, muscle: it.muscle, equipment: it.equipment, unit: it.unit, assisted: it.assisted,
-    loadCount: it.loadCount, work: it.work, rest: it.rest, plannedReps: it.reps, plannedWeightLb: null,
-    seeds: it.unit === 'bw' ? Array.from({ length: it.sets }, () => null) : seedOf(it.exerciseId, it.sets, it.assisted),
-    types: Array.from({ length: it.sets }, () => 'working' as SetType), logs: [], skipped: false, alternates: it.alternates,
-    origin: 'added', swappedFrom: null,
+    key, exerciseId: it.exerciseId, name: it.name, muscle: it.muscle, equipment: it.equipment,
+    ...freshFields(it, seedOf), plannedWeightLb: null,
+    logs: [], skipped: false, alternates: it.alternates, origin: 'added', swappedFrom: null,
   };
   s.blocks.push({ id: uid('b'), letter: null, members: [key], clock: newClock(), started: false, stopped: false, baseLogged: 0, closed: false, fixedBudget: null, closedDone: 0, closedPlanned: 0, brokenFrom: null, startedAt: null, stoppedAt: null, brokenAt: null });
   return s;
@@ -753,7 +863,22 @@ export function swapBlocked(s: Session, key: string): null | 'done' | 'skipped' 
   return null;
 }
 
+/**
+ * A cardio row swaps only to another cardio exercise, and a lift only to
+ * another lift (stage 5B): the two are planned and logged differently.
+ */
+export const swapKindMismatch = (e: SessionExercise, it: PlanItem) => !!e.cardio !== planIsCardio(it);
+
 function swappedIn(e: SessionExercise, it: PlanItem, key: string, types: SetType[], seedOf: SeedOf, rest: number): SessionExercise {
+  if (e.cardio) {
+    // A cardio row swaps only to another cardio exercise, and keeps its plan unless one is given.
+    const cardio = it.cardio ?? e.cardio;
+    return {
+      key, exerciseId: it.exerciseId, name: it.name, muscle: it.muscle, equipment: it.equipment, unit: 'bw', assisted: false,
+      loadCount: 1, work: cardioBudget(cardio), rest: 0, plannedReps: 0, plannedWeightLb: null, alternates: it.alternates,
+      types, logs: [], skipped: false, origin: 'swap', swappedFrom: e.swappedFrom ?? e.exerciseId, seeds: types.map(() => null), cardio,
+    };
+  }
   return {
     key, exerciseId: it.exerciseId, name: it.name, muscle: it.muscle, equipment: it.equipment, unit: it.unit, assisted: it.assisted,
     loadCount: it.loadCount, work: it.work, rest, plannedReps: e.plannedReps, plannedWeightLb: null, alternates: it.alternates,
@@ -786,7 +911,7 @@ const emptyBlock = (members: string[], letter: string | null = null): Block => (
  * A swap also ends Undo break.
  */
 export function swapExercise(s0: Session, key: string, it: PlanItem, seedOf: SeedOf, now = Date.now()): Session {
-  if (swapBlocked(s0, key)) return s0;
+  if (swapBlocked(s0, key) || swapKindMismatch(s0.exercises[key], it)) return s0;
   const s = clone(s0);
   const e = s.exercises[key];
   if (e.logs.length === 0) {
@@ -986,7 +1111,7 @@ export function toHistory(s: Session, into: History): History {
   for (const e of Object.values(s.exercises)) {
     if (!e.logs.length) continue;
     const list = (out[e.exerciseId] ??= []).filter((p) => p.sessionId !== s.id);
-    list.push({ day: s.day, sessionId: s.id, startedAt: s.startedAt, sets: e.logs.map((l) => ({ lb: l.lb, reps: l.reps, type: l.type })) });
+    list.push({ day: s.day, sessionId: s.id, startedAt: s.startedAt, sets: e.logs.map((l) => ({ lb: l.lb, reps: l.reps, type: l.type, ...(l.cardio ? { cardio: l.cardio } : {}) })) });
     out[e.exerciseId] = list;
   }
   return out;

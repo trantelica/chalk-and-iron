@@ -3,6 +3,7 @@ import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { fromPounds } from '@/rules/units';
 import { mmss, RECORD_LABEL, type RecordType } from '@/rules/workout';
+import { cardioText } from '@/rules/cardio';
 import { setsToDelete, summarizeSession, typedToPounds, viewWeight, volumeText, type ViewUnit } from '@/rules/planner';
 import { usePlanner } from '../../planner-data';
 import { loadSessions, loadWorkoutNames, type LoggedSet, type SessionData } from '../../history-data';
@@ -44,7 +45,7 @@ export default function History() {
       clockBanked: x.session.clock_banked_seconds,
       blocks: x.blocks.map((b) => ({ ...b })),
       exercises: x.exercises.map((e) => ({ id: e.id, block_id: e.block_id, exercise_id: e.exercise_id, state: e.state, planned: e.planned, sets_before_break: e.sets_before_break })),
-      sets: x.sets.map((s) => ({ id: s.id, session_exercise_id: s.sessionExerciseId, lb: s.lb, reps: s.reps, type: s.type, records: s.records })),
+      sets: x.sets.map((s) => ({ id: s.id, session_exercise_id: s.sessionExerciseId, lb: s.lb, reps: s.reps, type: s.type, records: s.records, cardio: !!s.cardio })),
       kind: kindOf,
     }),
   })), [list, kindOf]);
@@ -187,6 +188,17 @@ function SetRow({ set, view, locked, onSave, onDelete }: {
     if (ok) setEditing(false);
   }
   const badges = set.records.map((t) => <span key={t} className="tag on">{RECORD_LABEL[t as RecordType] ?? t}</span>);
+  if (set.cardio) {
+    // A cardio row's log (stage 5B): shown here; editing it comes with the cardio screens (stage 5D).
+    return (
+      <div className="row set-edit">
+        <span className="muted set-no">Cardio</span>
+        <span className="set-text">{cardioText(set.cardio)}</span>
+        {badges}
+        {!locked && <button className="btn small danger" onClick={onDelete}>Delete</button>}
+      </div>
+    );
+  }
   if (!editing) {
     return (
       <div className="row set-edit">

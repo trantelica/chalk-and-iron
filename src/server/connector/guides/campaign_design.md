@@ -1,6 +1,6 @@
 ---
 topic: campaign_design
-version: 3
+version: 4
 when: Before propose_campaign. Planning a new campaign, or changing the days, overrides or dates of one.
 ---
 
@@ -17,12 +17,12 @@ Read `ontology` first.
 
 ## Rules
 
-- One to six weeks, Monday to Sunday. Each day gives its week, weekday (1 is Monday) and a workout or `"rest": true`.
+- One to six weeks; each day holds a workout or `"rest": true`.
 - Reuse the user's workouts. Progression across weeks goes in per-day overrides, not near-identical workouts.
 - Bundle every new exercise and new workout the campaign needs into this one card. Never send them as separate cards. New exercises follow `workout_design`.
 - Supersets: two or three exercises, the same sets on every day.
 - Respect injuries, exercises to avoid, the gym's equipment and its "Weights:" line. Base weights on recent history.
-- Check every number in your summary against the card. One clear line per change. A new campaign arrives as a draft the user starts from Plan.
+- Check every number in your summary against the card. One clear line per change.
 
 ## Training principles
 
@@ -35,6 +35,7 @@ The user's intake (how to coach me, priorities, experience, pace, injuries, equi
 - **Lighter week.** In a campaign of 5 or 6 weeks, make the last week lighter: same exercises and weights, about a third fewer sets. (Judgement; ACSM 2009 and NSCA vary load and volume over time)
 - **When to step up.** The progression pace below decides when to add weight. For reference, one or two reps over the target earns 2 to 10% (ACSM 2009); NSCA's "2-for-2" waits for two extra reps on the last set, two sessions running.
 - **Start from the progression pace.** Steady: one 5 lb step after every rep of every set is hit, hold after a miss, and drop one step after two misses at the same weight. Moderate: 5 lb for upper-body lifts and 10 lb for lower-body lifts when every rep is hit. Aggressive: up to 10 lb upper and 20 lb lower, never more than 10%, at every session whose reps are all hit. Round to the gym's weights. (Steady is the brief's rule; Moderate and Aggressive are judgement within ACSM 2009's range)
+- **Cardio.** Follow the intake's cardio answer (`workout_design`). For sessions, aim for 150 to 300 moderate minutes a week. (PAG 2018)
 - **Balance.** Each week, about as many pulling as pushing sets, and both a squat and a hinge lift. (Judgement)
 - **Weekly hard sets per muscle group.** New 4 to 8, intermediate 8 to 12, experienced 10 to 20; add sets only when the user recovers well. (Judgement; ACSM 2009 favours more sets as people progress)
 - At a campaign's end, run the pace check (`weekly_checkin`) first.

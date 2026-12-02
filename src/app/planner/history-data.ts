@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { SetFacts } from '@/rules/workout';
+import { logFromRow, planFromRow, type CardioLog, type CardioPlan } from '@/rules/cardio';
 
 // Reads logged sets for the planner's graph, records and History, with the
 // person's own sign-in. Sets deleted from History are kept as markers by the
@@ -10,7 +11,11 @@ export interface LoggedSet {
   lb: number | null; enteredValue: number; enteredUnit: 'lb' | 'kg' | 'bw'; reps: number;
   type: 'warm_up' | 'working' | 'drop'; rpe: number | null; loggedAt: string; records: string[];
   day: string; startedAt: string;
+  /** A cardio row's log (stage 5B): then lb is null and reps 0. */
+  cardio?: CardioLog | null;
 }
+
+const SET_COLUMNS = 'id, session_exercise_id, set_number, weight_lb, entered_value, entered_unit, reps, set_type, rpe, logged_at, record_types, duration_seconds, distance, distance_unit, calories';
 
 const chunks = <T,>(list: T[], n = 80): T[][] => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
 
@@ -23,7 +28,7 @@ export async function loadExerciseSets(sb: SupabaseClient, exerciseId: string): 
   const [sess, sets] = await Promise.all([
     Promise.all(chunks(sessionIds).map((c) => sb.from('sessions').select('id, local_date, started_at').in('id', c))),
     Promise.all(chunks(exRows.map((x) => x.id)).map((c) => sb.from('set_logs')
-      .select('id, session_exercise_id, set_number, weight_lb, entered_value, entered_unit, reps, set_type, rpe, logged_at, record_types')
+      .select(SET_COLUMNS)
       .in('session_exercise_id', c).is('deleted_at', null))),
   ]);
   const sessionOf = new Map(sess.flatMap((r) => (r.data ?? []) as { id: string; local_date: string; started_at: string }[]).map((s) => [s.id, s]));
@@ -33,10 +38,11 @@ export async function loadExerciseSets(sb: SupabaseClient, exerciseId: string): 
     const sid = seSession.get(l.session_exercise_id as string)!;
     const s = sessionOf.get(sid);
     if (!s) continue;
+    const cardio = logFromRow(l);
     out.push({
       id: l.id as string, sessionExerciseId: l.session_exercise_id as string, sessionId: sid, exerciseId,
       setNumber: l.set_number as number, lb: l.weight_lb === null ? null : Number(l.weight_lb),
-      enteredValue: Number(l.entered_value), enteredUnit: l.entered_unit as LoggedSet['enteredUnit'], reps: l.reps as number,
+      enteredValue: cardio ? 0 : Number(l.entered_value), enteredUnit: (cardio ? 'bw' : l.entered_unit) as LoggedSet['enteredUnit'], reps: cardio ? 0 : l.reps as number, ...(cardio ? { cardio } : {}),
       type: l.set_type as LoggedSet['type'], rpe: l.rpe === null ? null : Number(l.rpe), loggedAt: l.logged_at as string,
       records: (l.record_types as string[]) ?? [], day: s.local_date.slice(0, 10), startedAt: s.started_at,
     });
@@ -72,6 +78,8 @@ export interface BlockRowH {
 export interface SeRowH {
   id: string; session_id: string; block_id: string; exercise_id: string; exercise_name_then: string; position_in_block: number;
   planned: number; state: string; sets_before_break: number | null;
+  /** A cardio row's plan (stage 5B). */
+  cardio?: CardioPlan | null;
 }
 export interface SessionData { session: SessionRowH; blocks: BlockRowH[]; exercises: SeRowH[]; sets: LoggedSet[] }
 
@@ -104,26 +112,28 @@ export async function loadSessionDetails(sb: SupabaseClient, sessions: SessionRo
   const ids = sessions.map((x) => x.id);
   const [bl, se] = await Promise.all([
     Promise.all(chunks(ids).map((c) => sb.from('session_blocks').select('id, session_id, position, superset_letter, time_budget_seconds, clock_started_at, clock_banked_seconds, broken_at, broken_from_block_id, sets_done_at_break, sets_planned_at_break').in('session_id', c))),
-    Promise.all(chunks(ids).map((c) => sb.from('session_exercises').select('id, session_id, block_id, exercise_id, exercise_name_then, position_in_block, planned_set_types, state, sets_before_break').in('session_id', c))),
+    Promise.all(chunks(ids).map((c) => sb.from('session_exercises').select('id, session_id, block_id, exercise_id, exercise_name_then, position_in_block, planned_set_types, state, sets_before_break, planned_minutes, planned_distance, planned_distance_unit, planned_calories').in('session_id', c))),
   ]);
   const blocks = bl.flatMap((r) => (r.data ?? []) as Record<string, unknown>[]).map((b) => ({ ...b, clock_banked_seconds: Number(b.clock_banked_seconds) })) as unknown as BlockRowH[];
   const exercises = se.flatMap((r) => (r.data ?? []) as Record<string, unknown>[]).map((e) => ({
     id: e.id, session_id: e.session_id, block_id: e.block_id, exercise_id: e.exercise_id, exercise_name_then: e.exercise_name_then,
     position_in_block: e.position_in_block, planned: ((e.planned_set_types as string[]) ?? []).length, state: e.state, sets_before_break: e.sets_before_break,
+    cardio: planFromRow({ minutes: e.planned_minutes, distance: e.planned_distance, distance_unit: e.planned_distance_unit, calories: e.planned_calories }),
   })) as unknown as SeRowH[];
   const seIds = exercises.map((e) => e.id);
   const sl = await Promise.all(chunks(seIds).map((c) => sb.from('set_logs')
-    .select('id, session_exercise_id, set_number, weight_lb, entered_value, entered_unit, reps, set_type, rpe, logged_at, record_types').in('session_exercise_id', c).is('deleted_at', null)));
+    .select(SET_COLUMNS).in('session_exercise_id', c).is('deleted_at', null)));
   const bySession = new Map(sessions.map((x) => [x.id, x]));
   const seInfo = new Map(exercises.map((e) => [e.id, e]));
   const sets: LoggedSet[] = [];
   for (const r of sl) for (const l of (r.data ?? []) as Record<string, unknown>[]) {
     const e = seInfo.get(l.session_exercise_id as string)!;
     const s = bySession.get(e.session_id)!;
+    const cardio = logFromRow(l);
     sets.push({
       id: l.id as string, sessionExerciseId: e.id, sessionId: s.id, exerciseId: e.exercise_id, setNumber: l.set_number as number,
-      lb: l.weight_lb === null ? null : Number(l.weight_lb), enteredValue: Number(l.entered_value), enteredUnit: l.entered_unit as LoggedSet['enteredUnit'],
-      reps: l.reps as number, type: l.set_type as LoggedSet['type'], rpe: l.rpe === null ? null : Number(l.rpe), loggedAt: l.logged_at as string,
+      lb: l.weight_lb === null ? null : Number(l.weight_lb), enteredValue: cardio ? 0 : Number(l.entered_value),
+      enteredUnit: (cardio ? 'bw' : l.entered_unit) as LoggedSet['enteredUnit'], reps: cardio ? 0 : l.reps as number, ...(cardio ? { cardio } : {}), type: l.set_type as LoggedSet['type'], rpe: l.rpe === null ? null : Number(l.rpe), loggedAt: l.logged_at as string,
       records: (l.record_types as string[]) ?? [], day: s.local_date, startedAt: s.started_at,
     });
   }

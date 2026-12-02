@@ -1,6 +1,6 @@
 # Starter library
 
-Version 2 · 227 exercises · Status: **approved by Nathan, 17 November 2026**
+Version 3 · 240 exercises (227 lifts and 13 cardio) · Status: **lifts approved by Nathan, 17 November 2026; cardio approved by Nate, 30 November 2026**
 
 Every new account starts with these exercises and the starter vocabulary. This page is made from `data/starter-library.json`, which is the copy the app actually uses, by `node scripts/build-starter-library-doc.mjs`. Do not edit this page by hand: change the data file and remake the page.
 
@@ -8,14 +8,15 @@ Every new account starts with these exercises and the starter vocabulary. This p
 
 - **Version 1** (17 November 2026): 42 exercises drafted by the coding agent in Phase 1.
 - **Version 2** (17 November 2026): an outside coach reviewed version 1, kept all 42, edited 19 of them (swaps, form notes, the leg press renamed "Plate-Loaded Machine Angled Leg Press", the barbell reverse curl filed under Biceps) and added 185. The coding agent then made 14 rest times consistent with the default rule; muscle groups and focus are as the coach set them. Nathan approved it for every account. Accounts made with version 1 are brought up to version 2 by `supabase/migrations/20261117000600_starter_library_v2.sql`.
+- **Version 3** (2 December 2026, Phase 5 stage 5B): the thirteen starter cardio exercises Nate approved on 30 November 2026 (spec Section 2, "Other"). Accounts made before are given them by `supabase/migrations/20261202000100_cardio.sql`, unless they already have a live exercise of the same name.
 
 ## How it is put together
 
 - Names follow the coach naming rule: equipment, then variation, then movement.
 - Units are pounds for weighted lifts and bodyweight (BW) for bodyweight and band ones.
 - Work is 45 seconds per set for every exercise. Rest is 120 seconds for multi-joint lifts and 90 for single-joint and core work, the spec's defaults (Section 9, row 3). These have no researched source yet (row 14).
-- Every exercise has three swaps: bodyweight (your own weight, may use a fixed bar or a stable bench), basic gym (dumbbells, bands, barbell, kettlebell) and full gym (machines and cables). Every swap is itself an exercise in this library, so the app links the two and a swap uses that exercise's own history.
-- By equipment: bodyweight 53, dumbbell 42, cable 39, selectorized machine 25, plate-loaded machine 23, barbell 18, band 14, Smith machine 10, kettlebell 3.
+- Every lift has three swaps: bodyweight (your own weight, may use a fixed bar or a stable bench), basic gym (dumbbells, bands, barbell, kettlebell) and full gym (machines and cables). Every swap is itself an exercise in this library, so the app links the two and a swap uses that exercise's own history.
+- By equipment: bodyweight 58, dumbbell 42, cable 39, selectorized machine 25, plate-loaded machine 23, barbell 18, band 14, Smith machine 10, cardio machine 8, kettlebell 3.
 
 ## Logging conventions from the coach
 
@@ -329,6 +330,26 @@ The load count is how many times the logged weight is moved in one rep. It is us
 |---|---|---|---|---|---|---|---|---|---|---|
 | Selectorized Machine Hip Abduction |  | selectorized machine | lb | 1 |  | 90 | Bodyweight Side-Lying Leg Raise | Band Lateral Walk | Cable Standing Hip Abduction |  |
 | Band Standing Hip Abduction |  | band | bw | 2 |  | 90 | Bodyweight Side-Lying Leg Raise | Band Lateral Walk | Selectorized Machine Hip Abduction | Keep your trunk still as your leg moves out. |
+
+### Cardio (13)
+
+Cardio exercises are planned and logged in minutes, with distance and calories if wanted. They have no muscle group, no weight (unit BW) and, for now, no swaps: swaps are optional for cardio (Nate, 30 November 2026). Equipment is "cardio machine" for the machines and "bodyweight" for the rest, the outdoor ride included, since the list has no bicycle.
+
+| Exercise | Equipment |
+|---|---|
+| Treadmill Run | cardio machine |
+| Outdoor Run | bodyweight |
+| Incline Treadmill Walk | cardio machine |
+| Outdoor Walk | bodyweight |
+| Stationary Bike | cardio machine |
+| Outdoor Ride | bodyweight |
+| Rowing Machine | cardio machine |
+| Elliptical | cardio machine |
+| Stair Climber | cardio machine |
+| Air Bike | cardio machine |
+| Ski Erg | cardio machine |
+| Swim | bodyweight |
+| Jump Rope | bodyweight |
 
 ## Vocabulary
 

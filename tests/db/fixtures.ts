@@ -29,7 +29,7 @@ export async function fillAccount(db: Db, user: string) {
     `insert into session_exercises (user_id, session_id, block_id, exercise_id, exercise_name_then, planned_set_types, planned_reps, planned_rest_seconds, work_seconds)
      values ($1, $2, $3, $4, 'Barbell Curl', '{working,working,working}', 8, 90, 45) returning id`, [user, session, block, curl]);
   await one(`insert into set_logs (user_id, session_exercise_id, set_number, weight_lb, entered_value, entered_unit, reps, logged_at) values ($1, $2, 1, 60, 60, 'lb', 8, now()) returning id`, [user, se]);
-  await one(`insert into cardio_logs (user_id, local_date, type, duration_seconds) values ($1, '2026-11-16', 'Rower', 600) returning id`, [user]);
+  await one(`insert into cardio_logs (user_id, local_date, exercise_id, duration_seconds) select $1, '2026-11-16', e.id, 600 from exercises e where e.user_id = $1 and e.name = 'Rowing Machine' returning id`, [user]);
   const proposal = await one(
     `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'ChatGPT', 'exercise', 'library', '{"Rename it"}', '{}') returning id`, [user]);
   await one(`insert into proposal_targets (user_id, proposal_id, record_kind, record_id, version_seen) values ($1, $2, 'exercises', $3, 1) returning id`, [user, proposal, bench]);

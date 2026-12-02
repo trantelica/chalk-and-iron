@@ -4,6 +4,7 @@ import { addDays } from '@/rules/days';
 import { displayWeight, KG_PER_LB, round3, type ExerciseUnit } from '@/rules/units';
 import type { ExerciseKind } from '@/rules/workout';
 import { ConnectorError } from './errors';
+import type { CardioLog, CardioPlan } from '@/rules/cardio';
 
 // Pieces the read tools share (design Section 3, "Rules shared by every
 // tool"): reading whole lists past the database's page size, weights and
@@ -93,6 +94,14 @@ export function totalOut(lb: number, unit: 'lb' | 'kg') {
   return { value: Math.round(unit === 'kg' ? lb * KG_PER_LB : lb), unit };
 }
 
+/** A cardio plan or log as the coach reads it (stage 5B): minutes or seconds, distance with its unit, calories. */
+export function cardioPlanOut(p: CardioPlan) {
+  return { minutes: p.minutes, distance: p.distance === null ? null : { value: p.distance, unit: p.distanceUnit }, calories: p.calories };
+}
+export function cardioLogOut(l: CardioLog) {
+  return { duration_seconds: l.seconds, distance: l.distance === null ? null : { value: l.distance, unit: l.distanceUnit }, calories: l.calories };
+}
+
 /** Bodyweight and assisted volume is reps, kept apart and never added to the weight total. */
 export const bodyweightOut = (reps: number) => ({ value: reps, unit: 'BW' });
 
@@ -102,17 +111,19 @@ export interface ExerciseRow {
   id: string; name: string; default_unit: ExerciseUnit; assisted: boolean; load_count: number; archived_at: string | null;
   muscle_group_id: string | null; focus_id: string | null; equipment_id: string | null;
   work_seconds: number; rest_seconds: number; note: string;
+  /** A cardio exercise (stage 5B): planned and logged in minutes, with distance and calories. */
+  is_cardio: boolean;
 }
 
 export async function loadExercises(db: SupabaseClient, includeArchived = true): Promise<ExerciseRow[]> {
   const rows = await fetchAll<ExerciseRow>('exercises read', (a, b) => {
     let q = db.from('exercises')
-      .select('id, name, default_unit, assisted, load_count, archived_at, muscle_group_id, focus_id, equipment_id, work_seconds, rest_seconds, note')
+      .select('id, name, default_unit, assisted, load_count, archived_at, muscle_group_id, focus_id, equipment_id, work_seconds, rest_seconds, note, is_cardio')
       .order('id');
     if (!includeArchived) q = q.is('archived_at', null);
     return q.range(a, b) as unknown as Result<ExerciseRow>;
   });
-  return rows.map((r) => ({ ...r, assisted: !!r.assisted, load_count: Number(r.load_count ?? 1) }));
+  return rows.map((r) => ({ ...r, assisted: !!r.assisted, load_count: Number(r.load_count ?? 1), is_cardio: !!r.is_cardio }));
 }
 
 export const kindOf = (e: Pick<ExerciseRow, 'default_unit' | 'assisted' | 'load_count'> | undefined): ExerciseKind =>

@@ -28,6 +28,7 @@ on:
           - style_supportive
           - style_challenging
           - knee_injury
+          - cardio_short
 permissions:
   contents: read
 concurrency:
