@@ -830,6 +830,19 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 2. [ ] In a new chat inside your coach project in ChatGPT, then in Claude, send **check setup**. Each replies with exactly this one line: "Chalk and Iron coach ready, instructions version 8". If one says version 7 or anything else, paste the instructions into that project again, start a new chat inside the project and try once more.
 3. [ ] Optional: in either coach, ask for a small change that makes a card, for example "Add a rower to my gym." A card appears in **Proposals**; accept or decline it. This shows a coach can send cards after step BB.
 
+## 33. Phase 5, stage 5F: celebrations (30 November 2026)
+
+### BD. Celebrations on your iPhone, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app on your iPhone, with the Reduce Motion setting **off** (Settings, Accessibility, Motion, Reduce Motion).
+
+1. [ ] **A set.** Start any workout, start its first exercise and tap **Log set** three times. **Passes:** each tap lets a small puff of chalk dust rise from the button, gone in under a second, and the puffs are not all the same size. **Fails:** no dust; dust that stays on the screen; two taps in a row with an identical puff.
+2. [ ] **A record.** Log a set that beats your best on an exercise you have done before (a heavier weight, or more reps at a weight). **Passes:** the screen cracks and shakes, then a purple Arcade card says "New personal record" with the record name in colors that keep changing, and it clears itself in about three seconds. Set a second record straight after: it looks different from the first. **Fails:** no card; a card that stays; the same look twice in a row.
+3. [ ] **Tapping through.** While a card or dust is on screen, tap **Log set** again. **Passes:** the tap logs a set at once, and nothing on the screen jumps. **Fails:** the tap does nothing, or the buttons move.
+4. [ ] **Finishing.** Finish the workout. **Passes:** the summary shows in the blue, pink and orange Liquid Color look, whichever skin you chose. **Fails:** the summary shows in plain black.
+5. [ ] **Reduce Motion on.** Open Settings, Accessibility, Motion and turn on **Reduce Motion**, then reopen the app and repeat steps 1 to 4. **Passes:** no dust and no shake; a record card fades in and out with no cracks and no cycling colors; taps still go through; the summary is unchanged. **Fails:** any dust, shake or cracks.
+6. [ ] Turn **Reduce Motion** back off if you want the effects again.
+
 ## 35. Phase 5, stage 5C: notifications, the server side (2 December 2026)
 
 Your account now has three notification switches: rest alerts (on), coach cards (on) and the daily reminder (off, at 7:00 am). When your coach sends a card, your phone gets a notification for it; with the reminder on, it gets "Today: <workout>" at your time on a day with a planned workout you have not started. The Settings page with the switches comes in stage 5E; until then they keep those starting values, and step BH turns the reminder on with one line in the SQL Editor. The design is in `docs/TECHNICAL_DESIGN.md` Section 7, "Notifications".

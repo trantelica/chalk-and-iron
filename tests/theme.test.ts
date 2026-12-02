@@ -47,3 +47,15 @@ describe('theme tokens', () => {
     expect(globals).not.toMatch(/font-family:(?!\s*var\()/);
   });
 });
+
+describe('the record card color cycle', () => {
+  it('takes its colors from the accents, so it adds no new colors', () => {
+    const { accents } = loadTokens();
+    const css = buildCss();
+    for (const a of accents.accents) expect(css).toContain(`--accent-${a.id}: ${a.value};`);
+    const globals = readFileSync(join(root, 'src', 'styles', 'globals.css'), 'utf8');
+    for (const name of globals.match(/var\(--accent-[a-z]+\)/g) ?? []) {
+      expect(accents.accents.map((a: { id: string }) => `var(--accent-${a.id})`)).toContain(name);
+    }
+  });
+});

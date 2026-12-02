@@ -16,6 +16,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
   - `campaign_design` says the pace rule decides when to add weight (version 3).
   Nate's part: run step BB in `docs/SETUP.md` (Supabase SQL Editor) just before saying yes to the merge, then step BC after it (paste the version 8 instructions into both coach projects and send "check setup").
 - **Stage 5C, notifications on the server: built, waiting on Nate's SQL step** (Opus 5.5, high; branch `phase5-5c-notifications`, its pull request not merged yet): three switches on the account (rest alerts on, coach cards on, daily reminder off at 7:00 am) with a settings API for stage 5E; one notification per coach's card, opening the Coach screen; the daily reminder "Today: <workout>" at the person's time in their own time zone, only on a day with a planned workout not started, at most once a day. Nate's part: run step BG in `docs/SETUP.md` (Supabase SQL Editor) before saying yes to the merge, then step BH on his iPhone after it.
+- **Stage 5F, celebrations: built, in review** (Sonnet 5.5, medium; its own pull request, not merged). Dust on a logged set, the crack-and-shake record card in Arcade, the summary in Liquid Color, reduced-motion forms. Nate's part after the merge: `docs/SETUP.md` step BD on his iPhone.
 - **Rule 1 kept (Nate, 27 Nov):** the app makes no calls to any AI. The coach is the user's own ChatGPT or Claude project; Chalk and Iron receives its cards. Reasons are in `docs/LOG.md`; revisit after real use.
 
 ## Waiting on Nate
