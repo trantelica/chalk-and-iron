@@ -30,6 +30,12 @@ export async function POST(req: Request) {
     const { data: claimed } = await admin.from('rest_alerts').update({ status: 'sent', sent_at: sentAt.toISOString() })
       .eq('id', id).eq('status', 'scheduled').select('id');
     if (!claimed?.length) return NextResponse.json({ skipped: true });
+    // The account's rest-alert switch (stage 5C): off, nothing is sent to any phone.
+    const { data: p } = await admin.from('profiles').select('notify_rest_alerts').eq('id', a.user_id).maybeSingle();
+    if (p && p.notify_rest_alerts === false) {
+      await admin.from('rest_alerts').update({ result: 'not sent: rest alerts are switched off' }).eq('id', id);
+      return NextResponse.json({ skipped: true });
+    }
     const r = await sendToPerson(a.user_id as string, {
       title: 'Rest over',
       body: 'Time for your next set.',

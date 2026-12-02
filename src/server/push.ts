@@ -17,8 +17,12 @@ function configure() {
 
 export type Push = { title: string; body: string; url?: string; tag?: string };
 
-/** Sends one notification to every phone the person has allowed. Returns how many it reached. */
-export async function sendToPerson(userId: string, push: Push): Promise<{ sent: number; failed: string[] }> {
+/**
+ * Sends one notification to every phone the person has allowed. Returns how
+ * many it reached. `ttl` is how long, in seconds, a phone that is off or out
+ * of signal may still receive it: two minutes for "Rest over" (the default).
+ */
+export async function sendToPerson(userId: string, push: Push, opts: { ttl?: number } = {}): Promise<{ sent: number; failed: string[] }> {
   configure();
   const admin = adminClient();
   const rows: { endpoint: string; subscription: PushSubscription }[] = [];
@@ -29,7 +33,7 @@ export async function sendToPerson(userId: string, push: Push): Promise<{ sent: 
   const failed: string[] = [];
   for (const row of rows) {
     try {
-      await sendNotification(row.subscription, JSON.stringify(push), { TTL: 120, urgency: 'high' });
+      await sendNotification(row.subscription, JSON.stringify(push), { TTL: opts.ttl ?? 120, urgency: 'high' });
       sent += 1;
       await admin.from('push_subscriptions').update({ last_success_at: new Date().toISOString() }).eq('user_id', userId).eq('endpoint', row.endpoint);
     } catch (e) {

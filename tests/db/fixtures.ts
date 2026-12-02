@@ -84,12 +84,14 @@ export const CALLABLE_BY_SIGNED_IN: Record<string, 'refuses a coach' | 'read onl
   'decide_proposal(p_proposal uuid, p_accept boolean, p_reason text, p_today jsonb)': 'refuses a coach',
   'dismiss_reset_notice()': 'refuses a coach',
   'exercise_memory(p_exclude uuid)': 'read only',
+  'get_notification_settings()': 'refuses a coach',
   'my_coach_app()': 'read only',
   'proposal_context(p_proposal uuid)': 'refuses a coach',
   'record_connector_call(p_client_name text, p_tool text, p_ok boolean, p_topic text)': 'coach only',
   'record_weekly_checkin(p_week_of date)': 'coach only',
   'request_my_account_deletion()': 'refuses a coach',
   'save_workout(p_workout uuid, p_items jsonb, p_removed uuid[], p_day_sets jsonb)': 'refuses a coach',
+  'set_notification_settings(p_settings jsonb)': 'refuses a coach',
 };
 
 /**
