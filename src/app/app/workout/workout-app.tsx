@@ -1320,8 +1320,7 @@ function StartScreen({ exercises, workouts, libById, summary, lastDone, now, syn
     const recs = Object.values(summary.exercises).flatMap((x) => x.logs.filter((l) => l.records.length).map((l) => `${x.name}: ${RECORD_LABEL[celebrationName(l.records) as RecordType]}`));
     const total = summary.endedAt ? readClock(summary.clock, summary.endedAt) : 0;
     return (
-      <main className="phone" data-skin="liquid">
-        <div className="skin-backdrop" aria-hidden="true" />
+      <main className="phone">
         <div className="lab">Workout complete</div>
         <h1 className="ex-name">{summary.name}</h1>
         <div className="grid3">

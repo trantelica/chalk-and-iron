@@ -15,7 +15,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
   - the coach instructions say "If I decline one of your cards" (version 8);
   - `campaign_design` says the pace rule decides when to add weight (version 3).
   Nate's part: run step BB in `docs/SETUP.md` (Supabase SQL Editor) just before saying yes to the merge, then step BC after it (paste the version 8 instructions into both coach projects and send "check setup").
-- **Stage 5F, celebrations: built, in review** (Sonnet 5.5, medium; its own pull request, not merged). Dust on a logged set, the crack-and-shake record card in Arcade, the summary in Liquid Color, reduced-motion forms. Nate's part after the merge: `docs/SETUP.md` step BD on his iPhone.
+- **Stage 5F, celebrations: merged (#92); step BD passed on iPhone 2 Dec; follow-up in review** (Sonnet 5.5, medium; branch `phase5-5f-followup`). Nate's feedback: the dust looked like styrofoam crumbs (now a soft smoke cloud); the finished-workout summary uses his own skin, not Liquid Color (skins are rewards to unlock); the six record looks were hard to tell apart (now clearly distinct). Idea recorded in `docs/SPEC.md` Section 10: earning skins and colors by using the app. Nate's part after the merge: `docs/SETUP.md` step BI on his iPhone.
 - **Rule 1 kept (Nate, 27 Nov):** the app makes no calls to any AI. The coach is the user's own ChatGPT or Claude project; Chalk and Iron receives its cards. Reasons are in `docs/LOG.md`; revisit after real use.
 
 ## Waiting on Nate

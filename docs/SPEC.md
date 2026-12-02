@@ -521,13 +521,13 @@ The accent overrides the skin's own default. Text on any accent is near-black.
 
 | Moment | What happens |
 | --- | --- |
-| A set is logged | A brief puff of chalk dust rises from the main button. Its size varies from set to set |
-| A record is set | The screen cracks and shakes, then opens to a record card in the Arcade skin with color-cycling text. It clears itself in about three seconds |
-| The workout is finished | The summary appears in the Liquid Color skin |
+| A set is logged | A soft cloud of chalk smoke billows up from the main button: a blurred haze with many fine specks, lingering for about one to two seconds, then fading. Its size varies from set to set (Nate, 2 Dec) |
+| A record is set | The screen cracks and shakes, then opens to a record card in the Arcade skin with color-cycling text. There are six looks, each with its own crack, backdrop and way the name arrives, so they are easy to tell apart. It clears itself in about three seconds |
+| The workout is finished | The summary appears in the user's own chosen skin, with its layout unchanged (Nate, 2 Dec: skins are rewards to unlock, not the look of a celebration). The record card stays in Arcade |
 
 - Celebrations vary and never play identically twice in a row.
 - They never block input. The user can keep tapping through any of them.
-- With reduced motion turned on in iOS, dust and shake are off and the record card fades in and out.
+- With reduced motion turned on in iOS, smoke and shake are off and the record card fades in and out.
 
 ## 7. Phased roadmap
 
@@ -689,7 +689,7 @@ Row 1 is answered. Row 4 was changed on 16 November. Row 5, hosting and stack, w
 | # | Decision | Default to build |
 | --- | --- | --- |
 | 1 | Can ChatGPT Pro propose through the connector? | Tested in Phase 0 on 16 Nov: yes. ChatGPT on the web, an existing project, the iPhone app and a Dot agent all read and proposed. The connector is the default path. The import link and a separate agent login are not needed |
-| 2 | Are Arcade and Liquid Color earned or given? | Given to everyone, behind a per-user setting |
+| 2 | Are Arcade and Liquid Color earned or given? | Given to everyone, behind a per-user setting. Earning them by using the app is a later enhancement (Section 10) |
 | 3 | Default work and rest seconds for new exercises | 45 work. Rest 120 for multi-joint lifts and 90 for single-joint. Editable per exercise |
 | 4 | Sign-in method (changed 16 Nov) | Passkey first, with no email sent by the app. A locked-out person is reset by an admin with a single-use link. If the passkey test at the start of Phase 1 fails: an emailed link and six-digit code, with a passkey offered after first sign-in |
 | 5 | Hosting and stack (approved 16 Nov) | Approved: one web app on Vercel, with Supabase for the Postgres database and sign-in. `docs/TECHNICAL_DESIGN.md` Section 1 has the detail |
@@ -801,3 +801,4 @@ These rules settle what happens outside the normal path. Nate decided them in re
 - View-only access for a friend to another person's workouts and results, without notes or account details.
 - The coach's tools showing each exercise's plan beside what was lifted, with a hit, beat or missed verdict and a weekly share of planned sets hit. The plan is already stored with each workout; until then the coach compares against earlier workouts (Nate, 24 Nov: not yet).
 - A weekly summary sent by email, and an accountability partner who receives it after confirming.
+- Earning skins and accent colors by using the app: credits that unlock additional colors and screens (Nate, 2 Dec). Not to be built now; Section 9 row 2 stays the default.

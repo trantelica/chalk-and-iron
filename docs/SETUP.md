@@ -842,3 +842,14 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 4. [ ] **Finishing.** Finish the workout. **Passes:** the summary shows in the blue, pink and orange Liquid Color look, whichever skin you chose. **Fails:** the summary shows in plain black.
 5. [ ] **Reduce Motion on.** Open Settings, Accessibility, Motion and turn on **Reduce Motion**, then reopen the app and repeat steps 1 to 4. **Passes:** no dust and no shake; a record card fades in and out with no cracks and no cycling colors; taps still go through; the summary is unchanged. **Fails:** any dust, shake or cracks.
 6. [ ] Turn **Reduce Motion** back off if you want the effects again.
+
+## 36. Phase 5, stage 5F follow-up: smoke, summary skin, record looks (2 December 2026)
+
+### BI. Recheck on your iPhone, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app on your iPhone, with Reduce Motion **off** (Settings, Accessibility, Motion, Reduce Motion).
+
+1. [ ] **Smoke.** Start a workout and tap **Log set** three times. **Passes:** each tap lets a soft smoke cloud billow up from the button, hazy with fine specks, fading over a second or two, and the three clouds are not the same size twice in a row. **Fails:** crumbs or dots instead of smoke; a cloud that stays; two identical clouds in a row.
+2. [ ] **Records.** Set two records in a row. **Passes:** the two record cards look clearly different (different cracks, backdrop and way the name arrives). **Fails:** they look alike.
+3. [ ] **Finishing.** Finish the workout. **Passes:** the summary shows in the skin you chose in Settings, not the blue, pink and orange Liquid Color look (unless Liquid Color is your skin). **Fails:** the summary switches to Liquid Color.
+

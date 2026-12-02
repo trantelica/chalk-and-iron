@@ -1,6 +1,6 @@
 // Celebrations vary and never play identically twice in a row (spec Section 6).
 import { describe, expect, it } from 'vitest';
-import { CRACK_VARIANTS, CYCLE_VARIANTS, DUST_VARIANTS, dustPuff, pickDifferent, recordLook, type RecordLook } from '../../src/rules/celebrations';
+import { DUST_VARIANTS, LOOK_VARIANTS, dustPuff, pickDifferent, recordLook, type RecordLook } from '../../src/rules/celebrations';
 
 describe('celebration variety', () => {
   it('never picks the last variant again, whatever the random numbers are', () => {
@@ -15,28 +15,39 @@ describe('celebration variety', () => {
     expect([...seen].sort()).toEqual([0, 1, 3]);
   });
 
-  it('two dust puffs in a row differ in size, and the grains stay inside the puff', () => {
+  it('two smoke clouds in a row differ in size, and the cloud rises and stays inside its reach', () => {
     let last: number | null = null;
     for (let i = 0; i < 200; i++) {
       const p = dustPuff(last, 300);
       expect(p.variant).not.toBe(last);
       expect(p.variant).toBeLessThan(DUST_VARIANTS);
-      for (const g of p.grains) expect(g.dy).toBeLessThanOrEqual(0); // rises
+      for (const b of p.blobs) expect(b.dy).toBeLessThan(0);
+      for (const k of p.specks) expect(k.y).toBeLessThanOrEqual(0);
       last = p.variant;
     }
-    const sizes = new Set<number>();
-    for (let v = 0; v < DUST_VARIANTS; v++) sizes.add(dustPuff(null, 300, () => (v + 0.5) / DUST_VARIANTS).grains.length);
-    expect(sizes.size).toBe(DUST_VARIANTS);
+    const cloud = (v: number) => dustPuff(null, 300, () => (v + 0.5) / DUST_VARIANTS);
+    const bigger = (a: number, b: number) => { expect(cloud(b).blobs.length).toBeGreaterThan(cloud(a).blobs.length); expect(cloud(b).specks.length).toBeGreaterThan(cloud(a).specks.length); };
+    for (let v = 1; v < DUST_VARIANTS; v++) bigger(v - 1, v);
   });
 
-  it('two record cards in a row never look the same', () => {
+  it('keeps the layer count low: a handful of blurred blobs and many fine specks', () => {
+    for (let v = 0; v < DUST_VARIANTS; v++) {
+      const p = dustPuff(null, 300, () => (v + 0.5) / DUST_VARIANTS);
+      expect(p.blobs.length).toBeLessThanOrEqual(8);
+      expect(p.specks.length).toBeGreaterThanOrEqual(10);
+    }
+  });
+
+  it('two record cards in a row never look the same, and all six looks can appear', () => {
     let last: RecordLook | null = null;
+    const seen = new Set<string>();
     for (let i = 0; i < 300; i++) {
       const l = recordLook(last);
       if (last) expect(l.key).not.toBe(last.key);
-      expect(l.crack).toBeLessThan(CRACK_VARIANTS);
-      expect(l.cycle).toBeLessThan(CYCLE_VARIANTS);
+      expect(l.index).toBeLessThan(LOOK_VARIANTS);
+      seen.add(l.key);
       last = l;
     }
+    expect(seen.size).toBe(LOOK_VARIANTS);
   });
 });
