@@ -829,3 +829,44 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 1. [ ] On your computer open https://chalkandiron.vercel.app/planner, click **Coach setup**, go to **Step 3, Give your coach its instructions**, and click **Copy the instructions**. Then, in ChatGPT and again in Claude, open your Chalk and Iron coach project's instructions (the same page's **Step 2** says where, for each app), select all the old text, paste the new text over it and save. The only change is one line near the end: "If I decline one of your cards" (it said "If you decline a coach's card").
 2. [ ] In a new chat inside your coach project in ChatGPT, then in Claude, send **check setup**. Each replies with exactly this one line: "Chalk and Iron coach ready, instructions version 8". If one says version 7 or anything else, paste the instructions into that project again, start a new chat inside the project and try once more.
 3. [ ] Optional: in either coach, ask for a small change that makes a card, for example "Add a rower to my gym." A card appears in **Proposals**; accept or decline it. This shows a coach can send cards after step BB.
+
+## 35. Phase 5, stage 5C: notifications, the server side (2 December 2026)
+
+Your account now has three notification switches: rest alerts (on), coach cards (on) and the daily reminder (off, at 7:00 am). When your coach sends a card, your phone gets a notification for it; with the reminder on, it gets "Today: <workout>" at your time on a day with a planned workout you have not started. The Settings page with the switches comes in stage 5E; until then they keep those starting values, and step BH turns the reminder on with one line in the SQL Editor. The design is in `docs/TECHNICAL_DESIGN.md` Section 7, "Notifications".
+
+### BG. Supabase SQL Editor, **before** merging
+
+**What it changes:** it adds the three switches and the reminder time to your account, a list of notifications waiting to be sent, the step that queues a notification when a coach adds a card, and two scheduled jobs: one every minute that looks for reminders that are due, and one every 5 seconds that hands waiting notifications to the app to send. It changes no data you already have, and rest alerts carry on as now. Until the merge, the queued notifications have nowhere to go and are simply not sent, so run it, then say yes to the merge.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [ ] [`20261202000100_notifications.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5c-notifications/supabase/migrations/20261202000100_notifications.sql) It should end with "Success. No rows returned". Safe to run more than once.
+
+Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261202000100_notifications.sql`.
+
+### BH. On your iPhone, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes). Your iPhone must already allow notifications from Chalk and Iron: if "Rest over" reaches you, it does. If not, start a workout, tap **Turn on rest alerts**, then **Allow**, and finish the test workout.
+
+1. [ ] **A coach card's notification.** Lock your iPhone. On your computer, in your Chalk and Iron coach project in ChatGPT or Claude, ask for a small change that makes a card, for example "Add a rower to my gym." Within about 10 seconds your iPhone shows a notification titled "Coach · Your profile and gyms" with the card's first line. Tap it: the app opens on the Coach screen with the card. Decline it.
+2. [ ] **Today needs a planned workout.** Open the app's Home. If **Today** shows a workout and you have not started one today, go to step 3. If today is a rest day, on your computer open https://chalkandiron.vercel.app/planner, click **Plan**, click any day of the campaign that has a workout, and click **Send to phone as today's workout**. Home's **Today** now shows it. Do not start it.
+3. [ ] **Turn the reminder on for 3 minutes from now** (until Settings arrives in stage 5E). In Supabase (**SQL Editor**, **New query**, as in step BG), paste the lines below, change `you@example.com` to the email you sign in with, and click **Run**:
+
+   ```sql
+   update public.profiles
+   set reminder_on = true,
+       reminder_time = date_trunc('minute', now() at time zone time_zone)::time + interval '3 minutes',
+       reminder_set_at = now()
+   where lower(email) = lower('you@example.com')
+   returning display_name, time_zone, reminder_time;
+   ```
+
+   It should show one row: your name, your time zone (for example `America/Denver`) and a time 3 minutes from now. If it shows no rows, the email does not match: check it and run it again. If the time zone is not yours, tell the coding agent.
+4. [ ] Lock your iPhone and wait. Within about a minute of that time, a notification reads "Today: " and the workout's name. Tap it: the app opens on Home.
+5. [ ] Leave the reminder on if you like it (it comes once a day, at that time, only on a day with a planned workout you have not started), or turn it off with:
+
+   ```sql
+   update public.profiles set reminder_on = false where lower(email) = lower('you@example.com') returning reminder_on;
+   ```
+
+   It should show `false`. From stage 5E you change all of this in Settings.

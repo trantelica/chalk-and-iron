@@ -110,6 +110,8 @@ describe('the doors, tried with a coach\'s pass', () => {
       'request_my_account_deletion()': [`select request_my_account_deletion()`, []],
       'save_workout(p_workout uuid, p_items jsonb, p_removed uuid[], p_day_sets jsonb)':
         [`select save_workout($1, '[]', '{}', '[]')`, [aRecords.workout]],
+      'get_notification_settings()': [`select get_notification_settings()`, []],
+      'set_notification_settings(p_settings jsonb)': [`select set_notification_settings('{"coach_cards": false}')`, []],
     };
     for (const [f, kind] of Object.entries(CALLABLE_BY_SIGNED_IN)) {
       if (kind !== 'refuses a coach' || f === 'dismiss_reset_notice()') continue;

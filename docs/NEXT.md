@@ -15,11 +15,13 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
   - the coach instructions say "If I decline one of your cards" (version 8);
   - `campaign_design` says the pace rule decides when to add weight (version 3).
   Nate's part: run step BB in `docs/SETUP.md` (Supabase SQL Editor) just before saying yes to the merge, then step BC after it (paste the version 8 instructions into both coach projects and send "check setup").
+- **Stage 5C, notifications on the server: built, waiting on Nate's SQL step** (Opus 5.5, high; branch `phase5-5c-notifications`, its pull request not merged yet): three switches on the account (rest alerts on, coach cards on, daily reminder off at 7:00 am) with a settings API for stage 5E; one notification per coach's card, opening the Coach screen; the daily reminder "Today: <workout>" at the person's time in their own time zone, only on a day with a planned workout not started, at most once a day. Nate's part: run step BG in `docs/SETUP.md` (Supabase SQL Editor) before saying yes to the merge, then step BH on his iPhone after it.
 - **Rule 1 kept (Nate, 27 Nov):** the app makes no calls to any AI. The coach is the user's own ChatGPT or Claude project; Chalk and Iron receives its cards. Reasons are in `docs/LOG.md`; revisit after real use.
 
 ## Waiting on Nate
 
 - Nothing for Phase 5 planning: Nate answered the nine Phase 5 questions on 30 Nov (rules in `docs/SPEC.md`, stages in `docs/TECHNICAL_DESIGN.md` Section 12).
+- **Stage 5C, one question (not needed to merge):** should a day sent from the planner (the "Sent from the planner" card) also send a notification? Built as no, the recommendation: you sent it yourself from the computer, usually just before picking up the phone. Saying yes is a one-line change.
 - **Screenshots for Coach setup** (not needed to merge): the ChatGPT and Claude steps show grey placeholders. Six screens to capture are listed at the end of step AO in `docs/SETUP.md`.
 
 ## Open items
