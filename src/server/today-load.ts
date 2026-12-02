@@ -4,20 +4,23 @@ import { addDays, mondayOf } from '@/rules/days';
 import { todayView, type TodayInput, type TodayView } from '@/rules/today';
 
 // Reads what the Today panel needs, with the signed-in person's own access,
-// so row-level security keeps each person to their own rows.
-export async function loadToday(supabase: SupabaseClient, date: string): Promise<TodayView & { pendingProposals: number }> {
+// so row-level security keeps each person to their own rows. The server's own
+// key sees everyone's rows, so the daily reminder (/api/notify-due) names the
+// person with `userId`, and every read is kept to their rows.
+export async function loadToday(supabase: SupabaseClient, date: string, userId?: string): Promise<TodayView & { pendingProposals: number }> {
+  const own = <Q,>(q: Q): Q => (userId ? (q as unknown as { eq(column: string, value: string): Q }).eq('user_id', userId) : q);
   const [camps, plans, pend] = await Promise.all([
-    supabase.from('campaigns').select('id, name, start_date, week_count, status').eq('status', 'active'),
-    supabase.from('today_plans').select('id, local_date, workout_id, campaign_day_id, plan, consumed_at, created_at').eq('local_date', date).is('consumed_at', null),
-    supabase.from('proposals').select('expires_at').eq('status', 'pending'),
+    own(supabase.from('campaigns').select('id, name, start_date, week_count, status').eq('status', 'active')),
+    own(supabase.from('today_plans').select('id, local_date, workout_id, campaign_day_id, plan, consumed_at, created_at').eq('local_date', date).is('consumed_at', null)),
+    own(supabase.from('proposals').select('expires_at').eq('status', 'pending')),
   ]);
   const campaigns = (camps.data ?? []) as TodayInput['campaigns'];
   const todayPlans = (plans.data ?? []) as TodayInput['todayPlans'];
   const campaignIds = campaigns.map((c) => c.id);
   const [days, shifts] = campaignIds.length
     ? await Promise.all([
-      supabase.from('campaign_days').select('id, campaign_id, week, weekday, workout_id').in('campaign_id', campaignIds),
-      supabase.from('campaign_shifts').select('campaign_id, blank_week_starts_on').in('campaign_id', campaignIds),
+      own(supabase.from('campaign_days').select('id, campaign_id, week, weekday, workout_id').in('campaign_id', campaignIds)),
+      own(supabase.from('campaign_shifts').select('campaign_id, blank_week_starts_on').in('campaign_id', campaignIds)),
     ])
     : [{ data: [] }, { data: [] }];
   const dayRows = (days.data ?? []) as TodayInput['days'];
@@ -25,11 +28,11 @@ export async function loadToday(supabase: SupabaseClient, date: string): Promise
   const workoutIds = [...new Set([...dayRows.map((d) => d.workout_id), ...todayPlans.flatMap((p) => (p.workout_id ? [p.workout_id] : []))])];
   const monday = mondayOf(date);
   const [overrides, workouts, items, weekSessions, daySessions] = await Promise.all([
-    dayIds.length ? supabase.from('campaign_day_overrides').select('campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, rest_seconds').in('campaign_day_id', dayIds) : { data: [] },
-    workoutIds.length ? supabase.from('workouts').select('id, name, archived_at').in('id', workoutIds) : { data: [] },
-    workoutIds.length ? supabase.from('workout_items').select('id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter').in('workout_id', workoutIds) : { data: [] },
-    supabase.from('sessions').select('id, local_date, status, campaign_day_id, workout_name, finish_reason').gte('local_date', monday).lte('local_date', addDays(monday, 6)),
-    dayIds.length ? supabase.from('sessions').select('id, local_date, status, campaign_day_id, workout_name, finish_reason').in('campaign_day_id', dayIds) : { data: [] },
+    dayIds.length ? own(supabase.from('campaign_day_overrides').select('campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, rest_seconds').in('campaign_day_id', dayIds)) : { data: [] },
+    workoutIds.length ? own(supabase.from('workouts').select('id, name, archived_at').in('id', workoutIds)) : { data: [] },
+    workoutIds.length ? own(supabase.from('workout_items').select('id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter').in('workout_id', workoutIds)) : { data: [] },
+    own(supabase.from('sessions').select('id, local_date, status, campaign_day_id, workout_name, finish_reason').gte('local_date', monday).lte('local_date', addDays(monday, 6))),
+    dayIds.length ? own(supabase.from('sessions').select('id, local_date, status, campaign_day_id, workout_name, finish_reason').in('campaign_day_id', dayIds)) : { data: [] },
   ]);
   const sessions = new Map<string, TodayInput['sessions'][number]>();
   for (const s of [...(weekSessions.data ?? []), ...(daySessions.data ?? [])] as TodayInput['sessions']) sessions.set(s.id, s);

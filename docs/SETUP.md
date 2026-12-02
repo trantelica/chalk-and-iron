@@ -810,7 +810,7 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 
 A coach's card is now saved together with the list of things it would change, in one step, so a card can never lose that list. Accept also refuses three kinds of bad card (an equipment item that is not text, and an exercise or workout you archived after the coach sent the card), the old way of replacing a gym's whole equipment list is gone, and the coach instructions change by one line (version 8). The design is in `docs/TECHNICAL_DESIGN.md` Section 3, "How the propose tools are built".
 
-### BB. Supabase SQL Editor, **before** merging
+### BB. Supabase SQL Editor, **before** merging (run by Nate on 2 Dec)
 
 **Run this just before you say yes to the merge.** From the moment it runs until the new app is live (about two minutes after the merge), a coach cannot send a card: the live app still saves cards the old way, which this step closes. Nothing else is affected, and nothing is lost: a coach whose card fails is told so and can send it again. Merge first and the same gap opens the other way round until you run it, so run it first and merge straight after.
 
@@ -818,30 +818,75 @@ A coach's card is now saved together with the list of things it would change, in
 
 **Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
 
-1. [ ] [`20261130000100_card_and_targets_in_one_step.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5a-carry-overs/supabase/migrations/20261130000100_card_and_targets_in_one_step.sql) It should end with "Success. No rows returned". Safe to run more than once.
+1. [x] [`20261130000100_card_and_targets_in_one_step.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5a-carry-overs/supabase/migrations/20261130000100_card_and_targets_in_one_step.sql) It should end with "Success. No rows returned". Safe to run more than once.
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261130000100_card_and_targets_in_one_step.sql`.
 
-### BC. Paste the version 8 instructions and "check setup", after the merge
+### BC. Paste the version 8 instructions and "check setup", after the merge (done by Nate on 2 Dec)
+
+**Passed (Nate, 2 Dec):** Claude replied with the version 8 line at once. ChatGPT first answered with a summary of the account (the chat seemed to be in a mode with its own workspace rather than a plain chat in the project); in a new plain chat inside the project, after "Use my project instructions", it gave the version 8 line. Item 3 was not run.
 
 Once the pull request is merged and the live app has rebuilt (about two minutes):
 
-1. [ ] On your computer open https://chalkandiron.vercel.app/planner, click **Coach setup**, go to **Step 3, Give your coach its instructions**, and click **Copy the instructions**. Then, in ChatGPT and again in Claude, open your Chalk and Iron coach project's instructions (the same page's **Step 2** says where, for each app), select all the old text, paste the new text over it and save. The only change is one line near the end: "If I decline one of your cards" (it said "If you decline a coach's card").
-2. [ ] In a new chat inside your coach project in ChatGPT, then in Claude, send **check setup**. Each replies with exactly this one line: "Chalk and Iron coach ready, instructions version 8". If one says version 7 or anything else, paste the instructions into that project again, start a new chat inside the project and try once more.
+1. [x] On your computer open https://chalkandiron.vercel.app/planner, click **Coach setup**, go to **Step 3, Give your coach its instructions**, and click **Copy the instructions**. Then, in ChatGPT and again in Claude, open your Chalk and Iron coach project's instructions (the same page's **Step 2** says where, for each app), select all the old text, paste the new text over it and save. The only change is one line near the end: "If I decline one of your cards" (it said "If you decline a coach's card").
+2. [x] In a new chat inside your coach project in ChatGPT, then in Claude, send **check setup**. Each replies with exactly this one line: "Chalk and Iron coach ready, instructions version 8". If one says version 7 or anything else, paste the instructions into that project again, start a new chat inside the project and try once more.
 3. [ ] Optional: in either coach, ask for a small change that makes a card, for example "Add a rower to my gym." A card appears in **Proposals**; accept or decline it. This shows a coach can send cards after step BB.
 
 ## 33. Phase 5, stage 5F: celebrations (30 November 2026)
 
-### BD. Celebrations on your iPhone, after the merge
+### BD. Celebrations on your iPhone, after the merge (done by Nate on 2 Dec)
+
+**Passed, with feedback (Nate, 2 Dec):** all five items passed. The dust looked like 12 to 20 "styrofoam crumbs" rather than chalk dust: Nate wants a soft smoke cloud and does not mind it lingering. The record looks could not be told apart. The finish screen should not switch to Liquid Color: skins are meant as rewards to unlock, not the look of a celebration, so the summary will use the user's own skin. Tapping through could not really be tested because the dust vanished so quickly. All three are being fixed in a follow-up, rechecked in step BI.
 
 Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app on your iPhone, with the Reduce Motion setting **off** (Settings, Accessibility, Motion, Reduce Motion).
 
-1. [ ] **A set.** Start any workout, start its first exercise and tap **Log set** three times. **Passes:** each tap lets a small puff of chalk dust rise from the button, gone in under a second, and the puffs are not all the same size. **Fails:** no dust; dust that stays on the screen; two taps in a row with an identical puff.
-2. [ ] **A record.** Log a set that beats your best on an exercise you have done before (a heavier weight, or more reps at a weight). **Passes:** the screen cracks and shakes, then a purple Arcade card says "New personal record" with the record name in colors that keep changing, and it clears itself in about three seconds. Set a second record straight after: it looks different from the first. **Fails:** no card; a card that stays; the same look twice in a row.
-3. [ ] **Tapping through.** While a card or dust is on screen, tap **Log set** again. **Passes:** the tap logs a set at once, and nothing on the screen jumps. **Fails:** the tap does nothing, or the buttons move.
-4. [ ] **Finishing.** Finish the workout. **Passes:** the summary shows in the blue, pink and orange Liquid Color look, whichever skin you chose. **Fails:** the summary shows in plain black.
-5. [ ] **Reduce Motion on.** Open Settings, Accessibility, Motion and turn on **Reduce Motion**, then reopen the app and repeat steps 1 to 4. **Passes:** no dust and no shake; a record card fades in and out with no cracks and no cycling colors; taps still go through; the summary is unchanged. **Fails:** any dust, shake or cracks.
-6. [ ] Turn **Reduce Motion** back off if you want the effects again.
+1. [x] **A set.** Start any workout, start its first exercise and tap **Log set** three times. **Passes:** each tap lets a small puff of chalk dust rise from the button, gone in under a second, and the puffs are not all the same size. **Fails:** no dust; dust that stays on the screen; two taps in a row with an identical puff.
+2. [x] **A record.** Log a set that beats your best on an exercise you have done before (a heavier weight, or more reps at a weight). **Passes:** the screen cracks and shakes, then a purple Arcade card says "New personal record" with the record name in colors that keep changing, and it clears itself in about three seconds. Set a second record straight after: it looks different from the first. **Fails:** no card; a card that stays; the same look twice in a row.
+3. [x] **Tapping through.** While a card or dust is on screen, tap **Log set** again. **Passes:** the tap logs a set at once, and nothing on the screen jumps. **Fails:** the tap does nothing, or the buttons move.
+4. [x] **Finishing.** Finish the workout. **Passes:** the summary shows in the blue, pink and orange Liquid Color look, whichever skin you chose. **Fails:** the summary shows in plain black.
+5. [x] **Reduce Motion on.** Open Settings, Accessibility, Motion and turn on **Reduce Motion**, then reopen the app and repeat steps 1 to 4. **Passes:** no dust and no shake; a record card fades in and out with no cracks and no cycling colors; taps still go through; the summary is unchanged. **Fails:** any dust, shake or cracks.
+6. [x] Turn **Reduce Motion** back off if you want the effects again.
+
+## 35. Phase 5, stage 5C: notifications, the server side (2 December 2026)
+
+Your account now has three notification switches: rest alerts (on), coach cards (on) and the daily reminder (off, at 7:00 am). When your coach sends a card, your phone gets a notification for it; with the reminder on, it gets "Today: <workout>" at your time on a day with a planned workout you have not started. The Settings page with the switches comes in stage 5E; until then they keep those starting values, and step BH turns the reminder on with one line in the SQL Editor. The design is in `docs/TECHNICAL_DESIGN.md` Section 7, "Notifications".
+
+### BG. Supabase SQL Editor, **before** merging (run by Nate on 2 Dec)
+
+**What it changes:** it adds the three switches and the reminder time to your account, a list of notifications waiting to be sent, the step that queues a notification when a coach adds a card, and two scheduled jobs: one every minute that looks for reminders that are due, and one every 5 seconds that hands waiting notifications to the app to send. It changes no data you already have, and rest alerts carry on as now. Until the merge, the queued notifications have nowhere to go and are simply not sent, so run it, then say yes to the merge.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [x] [`20261202000100_notifications.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5c-notifications/supabase/migrations/20261202000100_notifications.sql) It should end with "Success. No rows returned". Safe to run more than once.
+
+Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261202000100_notifications.sql`.
+
+### BH. On your iPhone, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes). Your iPhone must already allow notifications from Chalk and Iron: if "Rest over" reaches you, it does. If not, start a workout, tap **Turn on rest alerts**, then **Allow**, and finish the test workout.
+
+1. [ ] **A coach card's notification.** Lock your iPhone. On your computer, in your Chalk and Iron coach project in ChatGPT or Claude, ask for a small change that makes a card, for example "Add a rower to my gym." Within about 10 seconds your iPhone shows a notification titled "Coach · Your profile and gyms" with the card's first line. Tap it: the app opens on the Coach screen with the card. Decline it.
+2. [ ] **Today needs a planned workout.** Open the app's Home. If **Today** shows a workout and you have not started one today, go to step 3. If today is a rest day, on your computer open https://chalkandiron.vercel.app/planner, click **Plan**, click any day of the campaign that has a workout, and click **Send to phone as today's workout**. Home's **Today** now shows it. Do not start it.
+3. [ ] **Turn the reminder on for 3 minutes from now** (until Settings arrives in stage 5E). In Supabase (**SQL Editor**, **New query**, as in step BG), paste the lines below, change `you@example.com` to the email you sign in with, and click **Run**:
+
+   ```sql
+   update public.profiles
+   set reminder_on = true,
+       reminder_time = date_trunc('minute', now() at time zone time_zone)::time + interval '3 minutes',
+       reminder_set_at = now()
+   where lower(email) = lower('you@example.com')
+   returning display_name, time_zone, reminder_time;
+   ```
+
+   It should show one row: your name, your time zone (for example `America/Denver`) and a time 3 minutes from now. If it shows no rows, the email does not match: check it and run it again. If the time zone is not yours, tell the coding agent.
+4. [ ] Lock your iPhone and wait. Within about a minute of that time, a notification reads "Today: " and the workout's name. Tap it: the app opens on Home.
+5. [ ] Leave the reminder on if you like it (it comes once a day, at that time, only on a day with a planned workout you have not started), or turn it off with:
+
+   ```sql
+   update public.profiles set reminder_on = false where lower(email) = lower('you@example.com') returning reminder_on;
+   ```
+
+   It should show `false`. From stage 5E you change all of this in Settings.
 
 ## 36. Phase 5, stage 5F follow-up: smoke, summary skin, record looks (2 December 2026)
 
@@ -852,4 +897,3 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 1. [ ] **Smoke.** Start a workout and tap **Log set** three times. **Passes:** each tap lets a soft smoke cloud billow up from the button, hazy with fine specks, fading over a second or two, and the three clouds are not the same size twice in a row. **Fails:** crumbs or dots instead of smoke; a cloud that stays; two identical clouds in a row.
 2. [ ] **Records.** Set two records in a row. **Passes:** the two record cards look clearly different (different cracks, backdrop and way the name arrives). **Fails:** they look alike.
 3. [ ] **Finishing.** Finish the workout. **Passes:** the summary shows in the skin you chose in Settings, not the blue, pink and orange Liquid Color look (unless Liquid Color is your skin). **Fails:** the summary switches to Liquid Color.
-

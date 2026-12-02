@@ -31,6 +31,8 @@ import { useCelebrations } from './celebrations';
 import { missingFields, suggestSwapMade, type Tier, type VocabTerm } from '@/rules/swap-made';
 import type { TodayWorkout } from '@/rules/today';
 import { replayAccepted, type ExerciseFacts } from '@/rules/today-change';
+import { loadNotificationSettings } from '@/lib/notification-settings';
+import { browserClient } from '@/lib/supabase/browser';
 
 export interface LibExercise {
   id: string; name: string; muscle: string; equipment: string; unit: 'lb' | 'kg' | 'bw'; work: number; rest: number; note: string;
@@ -236,6 +238,8 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     refreshHistory(s && s.endedAt === null ? s.id : null);
     setAlertsOn(!pushSupported() || (Notification.permission === 'granted' && !!readStore(K('push'), '')));
     turnOnRestAlerts(userId, true).catch(() => {});
+    // The account's rest-alert switch (stage 5C): with rest alerts switched off, this screen does not offer to turn them on.
+    loadNotificationSettings(browserClient()).then((n) => { if (!n.rest_alerts) setAlertsOn(true); }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
