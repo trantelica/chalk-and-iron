@@ -610,9 +610,17 @@ describe('propose_profile_update: a gym\'s equipment, one item at a time', () =>
     const tooLong = await mk({ gym_id: gym, add_equipment: ['y'.repeat(61)] });
     const blank = await mk({ gym_id: gym, add_equipment: [' '] });
     const notList = await mk({ gym_id: gym, add_equipment: 'Rower' });
+    // An item that is not text: a number, a list, an object or an empty value, to add or to remove.
+    const notText = await Promise.all([[5], [['Rower']], [{ name: 'Rower' }], [null]].flatMap((bad) => [
+      mk({ gym_id: gym, add_equipment: ['Sled', ...bad] }), mk({ gym_id: gym, remove_equipment: bad }),
+      mk({ name: 'New With Bad Item', add_equipment: bad })]));
     const removed = await mk({ gym_id: gym, add_equipment: ['Sled'] });
     const before = await fingerprint(db);
     for (const c of [tooLong, blank, notList]) expect(await accept(c)).toMatchObject({ ok: false, code: 'invalid', status: 'pending' });
+    for (const c of notText) {
+      expect(await accept(c)).toMatchObject({ ok: false, code: 'invalid', status: 'pending',
+        message: 'An equipment item on this card is not text. Nothing was applied. You can decline it.' });
+    }
     expect(await fingerprint(db)).toEqual(before);
     const kept = await list();
     await db.server(`update gyms set archived_at = now() where id = $1`, [gym]);
@@ -633,6 +641,16 @@ describe('propose_profile_update: a gym\'s equipment, one item at a time', () =>
       [a, JSON.stringify({ gym: { gym_id: theirs, remove_equipment: ['Squat Rack'] } })])).id;
     expect(await accept(forged)).toMatchObject({ ok: false, code: 'invalid' });
     expect((await one<{ equipment: string[] }>(`select equipment from gyms where id = $1`, [theirs])).equipment).toEqual(['Squat Rack']);
+  });
+
+  it('there is no whole list any more: a stored "equipment" list is not applied', async () => {
+    const before = await list();
+    const card = (await one<{ id: string }>(
+      `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'ChatGPT', 'profile_update', 'profile', '{"x"}', $2) returning id`,
+      [a, JSON.stringify({ gym: { gym_id: gym, equipment: ['Only This'], notes: 'Notes still apply' } })])).id;
+    expect(await accept(card)).toMatchObject({ ok: true, status: 'accepted' });
+    expect(await list()).toEqual(before);
+    expect((await one<{ notes: string }>(`select notes from gyms where id = $1`, [gym])).notes).toBe('Notes still apply');
   });
 
   it('a card that does not touch the equipment leaves the list exactly as it is', async () => {

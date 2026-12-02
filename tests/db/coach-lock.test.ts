@@ -1,13 +1,16 @@
 // Stage 4A, the lock (design Section 3, "What the connector may not do"):
 // a coach's pass can read its person's rows, add a pending proposal with its
-// targets, record a weekly check-in and note a call in the call log. The
-// database refuses every other write, through every door: each table, and
-// each function a signed-in person can call. Checked two ways: by listing the
-// doors (so a new one cannot appear unnoticed), and by trying each one with a
-// coach's pass and comparing the whole database before and after.
+// targets, record a weekly check-in and note a call in the call log. Since
+// stage 5A each of these is one guarded step (add_coach_proposal,
+// record_weekly_checkin, record_connector_call): a coach's pass writes no
+// table directly. The database refuses every other write, through every door:
+// each table, and each function a signed-in person can call. Checked two
+// ways: by listing the doors (so a new one cannot appear unnoticed), and by
+// trying each one with a coach's pass and comparing the whole database before
+// and after.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { makeDb, type Db } from './harness';
-import { CALLABLE_BY_SIGNED_IN, fillAccount, fingerprint, OWNED_TABLES } from './fixtures';
+import { addCoachCard, CALLABLE_BY_SIGNED_IN, fillAccount, fingerprint, OWNED_TABLES } from './fixtures';
 
 let db: Db;
 let a: string;
@@ -24,9 +27,6 @@ beforeAll(async () => {
 });
 
 
-/** The only tables a coach's pass may add rows to directly. */
-const COACH_MAY_ADD_TO = ['proposals', 'proposal_targets'];
-
 describe('the doors, listed', () => {
   it('signed-in people can call exactly the listed functions, and signed-out people none', async () => {
     const rows = await db.server<{ f: string; auth: boolean; anon: boolean }>(
@@ -38,31 +38,31 @@ describe('the doors, listed', () => {
     expect(rows.filter((r) => r.anon).map((r) => r.f)).toEqual([]);
   });
 
-  it('every write rule outside proposals and their targets needs the app\'s own sign-in', async () => {
+  it('every write rule on every table needs the app\'s own sign-in, proposals and their targets included', async () => {
     const rules = await db.server<{ tablename: string; policyname: string; qual: string | null; with_check: string | null }>(
       `select tablename, policyname, qual, with_check from pg_policies
        where schemaname = 'public' and cmd <> 'SELECT' and permissive = 'PERMISSIVE'`);
-    const loose = rules.filter((r) => !COACH_MAY_ADD_TO.includes(r.tablename))
-      .filter((r) => ![r.qual, r.with_check].filter(Boolean).every((x) => x!.includes('app.can_write_uid()')));
+    const loose = rules.filter((r) => ![r.qual, r.with_check].filter(Boolean).every((x) => x!.includes('app.can_write_uid()')));
     expect(loose).toEqual([]);
-    const coachRules = rules.filter((r) => COACH_MAY_ADD_TO.includes(r.tablename)).map((r) => `${r.tablename}.${r.policyname}`);
-    expect(coachRules.sort()).toEqual(['proposal_targets.add_targets_to_pending', 'proposals.add_pending_proposal']);
+    // The only direct way in for a card: a day sent from the planner, by the person.
+    const cardRules = rules.filter((r) => ['proposals', 'proposal_targets'].includes(r.tablename)).map((r) => `${r.tablename}.${r.policyname}`);
+    expect(cardRules).toEqual(['proposals.add_planner_card']);
   });
 
-  it('a coach\'s pass may change or remove nothing in proposals', async () => {
+  it('nobody signed in may change or remove a card, or add a target directly', async () => {
     const grants = await db.server<{ table_name: string; privilege_type: string }>(
       `select table_name, privilege_type from information_schema.role_table_grants
-       where grantee = 'authenticated' and table_schema = 'public' and table_name = any ($1) and privilege_type in ('UPDATE', 'DELETE')`,
-      [COACH_MAY_ADD_TO]);
+       where grantee = 'authenticated' and table_schema = 'public'
+         and ((table_name = 'proposals' and privilege_type in ('UPDATE', 'DELETE'))
+              or (table_name = 'proposal_targets' and privilege_type <> 'SELECT'))`);
     expect(grants).toEqual([]);
   });
 });
 
 describe('the doors, tried with a coach\'s pass', () => {
-  it('adding to any table but proposals and their targets is refused', async () => {
+  it('adding to any table directly is refused, proposals and their targets included', async () => {
     const before = await fingerprint(db);
     for (const [table, owner] of OWNED_TABLES) {
-      if (COACH_MAY_ADD_TO.includes(table)) continue;
       // A copy of one of the person's own rows, under a new id where the table has one.
       const cols = (await db.server<{ c: string }>(
         `select column_name as c from information_schema.columns where table_schema = 'public' and table_name = $1
@@ -126,22 +126,52 @@ describe('the doors, tried with a coach\'s pass', () => {
     // A proposal or target for someone else, a check-in or a call logged for them: none of these can name them.
     await expect(db.as(a, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'Claude', 'exercise', 'library', '{"x"}', '{}')`,
       [b], { coach: true })).rejects.toThrow(/row-level security/);
-    const [mine] = await db.as<{ id: string }>(a, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'Claude', 'exercise', 'library', '{"x"}', '{}') returning id`,
-      [a], { coach: true });
-    await expect(db.as(a, `insert into proposal_targets (user_id, proposal_id, record_kind, record_id) values ($1, $2, 'exercises', $3)`,
-      [b, mine.id, aRecords.bench], { coach: true })).rejects.toThrow(/row-level security/);
-    await expect(db.as(a, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'planner', 'today_change', 'today', '{"x"}', '{}')`,
-      [a], { coach: true })).rejects.toThrow(/row-level security/);
-    const before = await db.server(`select count(*)::int as n from weekly_checkins where user_id = $1`, [b]);
+    const bBench = (await db.server<{ id: string }>(`select id from exercises where user_id = $1 and name = 'Barbell Bench Press'`, [b]))[0].id;
+    const before = await fingerprint(db);
+    await expect(addCoachCard(db, a, { kind: 'exercise', applies_to: 'library' }, [['exercises', bBench, 1]])).rejects.toThrow(/its own person/);
+    await expect(addCoachCard(db, a, { kind: 'today_change', applies_to: 'today', source: 'planner' })).rejects.toThrow(/planner/);
+    expect(await fingerprint(db)).toEqual(before);
+    const marks = await db.server(`select count(*)::int as n from weekly_checkins where user_id = $1`, [b]);
     await db.as(a, `select record_weekly_checkin('2026-10-12')`, [], { coach: true });
-    expect(await db.server(`select count(*)::int as n from weekly_checkins where user_id = $1`, [b])).toEqual(before);
+    expect(await db.server(`select count(*)::int as n from weekly_checkins where user_id = $1`, [b])).toEqual(marks);
   });
 
   it('the step that marks cards out of date does nothing with a coach\'s pass', async () => {
-    const [p] = await db.as<{ id: string }>(a, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'Claude', 'exercise', 'library', '{"x"}', '{}') returning id`,
-      [a], { coach: true });
-    await db.as(a, `insert into proposal_targets (user_id, proposal_id, record_kind, record_id) values ($1, $2, 'exercises', $3)`, [a, p.id, aRecords.curl], { coach: true });
+    const p = { id: await addCoachCard(db, a, { kind: 'exercise', applies_to: 'library' }, [['exercises', aRecords.curl, null]]) };
     await db.as(a, `select app.mark_proposals_out_of_date('exercises', $1)`, [aRecords.curl], { coach: true });
     expect(await db.server(`select status from proposals where id = $1`, [p.id])).toEqual([{ status: 'pending' }]);
+  });
+
+  it('a card and its targets arrive together or not at all, and a repeat within a minute adds nothing', async () => {
+    const card = (targets: unknown[], hash?: string) => db.as<{ r: { proposal_id: string; repeat: boolean } }>(a, `select add_coach_proposal($1) as r`, [JSON.stringify({
+      source: 'Claude', kind: 'workout', applies_to: 'library', summary_lines: ['Edit Push A'], payload: { workout_id: aRecords.workout }, targets, request_hash: hash })], { coach: true });
+    // A bad second target: neither the card nor its first target is kept.
+    const before = await fingerprint(db);
+    await expect(card([{ record_kind: 'workouts', record_id: aRecords.workout, version_seen: 1 }, { record_kind: 'workouts', record_id: crypto.randomUUID(), version_seen: 1 }]))
+      .rejects.toThrow(/its own person/);
+    await expect(card([{ record_kind: 'workouts', record_id: aRecords.workout, version_seen: 1 }, { record_kind: 'nonsense', record_id: aRecords.workout }])).rejects.toThrow();
+    expect(await fingerprint(db)).toEqual(before);
+    // A good one: the card with its target; the same call again returns it and adds nothing.
+    const hash = 'ab'.repeat(32);
+    const [first] = await card([{ record_kind: 'workouts', record_id: aRecords.workout, version_seen: 1 }], hash);
+    expect(first.r.repeat).toBe(false);
+    expect(await db.server(`select record_kind, record_id from proposal_targets where proposal_id = $1`, [first.r.proposal_id]))
+      .toEqual([{ record_kind: 'workouts', record_id: aRecords.workout }]);
+    const mid = await fingerprint(db);
+    const [again] = await card([{ record_kind: 'workouts', record_id: aRecords.workout, version_seen: 1 }], hash);
+    expect(again.r).toEqual({ ...first.r, repeat: true });
+    expect(await fingerprint(db)).toEqual(mid);
+    // After a minute, the same call adds a new card.
+    await db.server(`update proposals set created_at = now() - interval '61 seconds' where id = $1`, [first.r.proposal_id]);
+    const [later] = await card([], hash);
+    expect(later.r.repeat).toBe(false);
+    expect(later.r.proposal_id).not.toBe(first.r.proposal_id);
+  });
+
+  it('the person\'s own sign-in cannot add a coach\'s card, through the step or directly', async () => {
+    await expect(db.as(a, `select add_coach_proposal($1)`, [JSON.stringify({ source: 'Claude', kind: 'exercise', applies_to: 'library', summary_lines: ['x'], payload: {} })]))
+      .rejects.toThrow(/connected coach/);
+    await expect(db.as(a, `insert into proposals (user_id, source, kind, applies_to, summary_lines, payload) values ($1, 'Claude', 'exercise', 'library', '{"x"}', '{}')`, [a]))
+      .rejects.toThrow(/row-level security/);
   });
 });

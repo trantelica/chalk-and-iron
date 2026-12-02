@@ -9,6 +9,10 @@
 // coach guides (src/server/connector/guides/), which the coach fetches with
 // get_guide. The examples are the list in src/lib/coach-guide.ts, which the
 // Coach screen and Coach setup show too, each group with its guide.
+//
+// Version 8 (stage 5A, 30 Nov 2026): the group line "If you decline a coach's
+// card" reads "If I decline one of your cards" here, since "I" is the user in
+// this block. The app's own guide keeps its title.
 
 import { CHECK_SETUP_REPLY, GUIDE_GROUPS } from './coach-guide';
 
@@ -49,5 +53,5 @@ export const COACH_INSTRUCTIONS: string = [
   "",
   "**What I may ask you, and its guide**",
   "",
-  ...GUIDE_GROUPS.map((g) => `- ${g.title}, such as \"${g.examples[0]}\": ${guides(g.coachGuides)}`),
+  ...GUIDE_GROUPS.map((g) => `- ${g.coachTitle ?? g.title}, such as \"${g.examples[0]}\": ${guides(g.coachGuides)}`),
 ].join("\n");

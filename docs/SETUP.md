@@ -805,6 +805,31 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
    **If the reply is not the exact line, the most likely cause is stale instructions in the project:** paste them again (Coach setup, step 3) and start a new chat inside the project. ChatGPT may need you to say "Use my project instructions" once.
 3. [x] Optional: in either coach, send "Which guides do you have?". It should call `get_guide` and list seven: after_decline, campaign_design, intake, ontology, today_change, weekly_checkin and workout_design. (Nate, 28 Nov)
 
+
+## 32. Phase 5, stage 5A: what Phase 4 left (30 November 2026)
+
+A coach's card is now saved together with the list of things it would change, in one step, so a card can never lose that list. Accept also refuses three kinds of bad card (an equipment item that is not text, and an exercise or workout you archived after the coach sent the card), the old way of replacing a gym's whole equipment list is gone, and the coach instructions change by one line (version 8). The design is in `docs/TECHNICAL_DESIGN.md` Section 3, "How the propose tools are built".
+
+### BB. Supabase SQL Editor, **before** merging
+
+**Run this just before you say yes to the merge.** From the moment it runs until the new app is live (about two minutes after the merge), a coach cannot send a card: the live app still saves cards the old way, which this step closes. Nothing else is affected, and nothing is lost: a coach whose card fails is told so and can send it again. Merge first and the same gap opens the other way round until you run it, so run it first and merge straight after.
+
+**What it changes:** it adds the one step a coach now uses to send a card with its list of things it would change, and closes the old way in. It also makes Accept refuse, and change nothing, when a gym card has an equipment item that is not text, or when a card names an exercise or workout you have archived since it was sent (that card shows as out of date). It changes no data you already have.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [ ] [`20261130000100_card_and_targets_in_one_step.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5a-carry-overs/supabase/migrations/20261130000100_card_and_targets_in_one_step.sql) It should end with "Success. No rows returned". Safe to run more than once.
+
+Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261130000100_card_and_targets_in_one_step.sql`.
+
+### BC. Paste the version 8 instructions and "check setup", after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes):
+
+1. [ ] On your computer open https://chalkandiron.vercel.app/planner, click **Coach setup**, go to **Step 3, Give your coach its instructions**, and click **Copy the instructions**. Then, in ChatGPT and again in Claude, open your Chalk and Iron coach project's instructions (the same page's **Step 2** says where, for each app), select all the old text, paste the new text over it and save. The only change is one line near the end: "If I decline one of your cards" (it said "If you decline a coach's card").
+2. [ ] In a new chat inside your coach project in ChatGPT, then in Claude, send **check setup**. Each replies with exactly this one line: "Chalk and Iron coach ready, instructions version 8". If one says version 7 or anything else, paste the instructions into that project again, start a new chat inside the project and try once more.
+3. [ ] Optional: in either coach, ask for a small change that makes a card, for example "Add a rower to my gym." A card appears in **Proposals**; accept or decline it. This shows a coach can send cards after step BB.
+
 ## 33. Phase 5, stage 5F: celebrations (30 November 2026)
 
 ### BD. Celebrations on your iPhone, after the merge
