@@ -669,7 +669,7 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 
 - [ ] Switching skins changes no element's position or size on the active workout screen.
 - [x] No color or font value appears outside the theme token files.
-- [ ] With reduced motion on, no dust or shake plays.
+- [x] With reduced motion on, no dust or shake plays.
 
 ### Resilience
 

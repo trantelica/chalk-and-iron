@@ -180,6 +180,8 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .g-line { fill: none; stroke: var(--accent); stroke-width: 2; }
 .g-line-text { fill: var(--accent); font-size: 9px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* The record card's fade is the one motion kept with reduced motion (spec Section 6). */
+@media (prefers-reduced-motion: reduce) { .record-fx.reduced { animation: record-fade 3s linear forwards !important; } }
 
 /* Rest indicator: unmistakable while a rest is running (accent color, bold, underlined). */
 .rest-line { height: 22px; line-height: 22px; overflow: hidden; white-space: nowrap; font-size: 15px; color: var(--muted-text); }
@@ -422,3 +424,37 @@ textarea.is-saved { border-color: var(--accent); }
 .ci-week.done .ci-mark { color: var(--accent); }
 .ci-week.this-week { opacity: 0.55; border-style: dashed; }
 .ci-mark { font-size: 20px; line-height: 1; }
+
+/* Celebrations (spec Section 6). A fixed layer that takes no taps: nothing
+   moves, input is never blocked. Only transform and opacity animate. */
+.fx-layer { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.dust { position: fixed; border-radius: 50%; background: var(--text); opacity: 0; animation: dust 0.75s ease-out both; }
+@keyframes dust { 0% { opacity: 0.75; transform: none; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(2.2); } }
+.shake { animation: shake 0.45s linear; }
+@keyframes shake { 20% { transform: translate(-4px, 2px); } 40% { transform: translate(4px, -3px); } 60% { transform: translate(-3px, -2px); } 80% { transform: translate(3px, 3px); } }
+.record-fx { position: absolute; inset: 0; animation: record-out 0.35s 2.6s forwards; }
+.record-fx svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.record-fx path { stroke: var(--text); stroke-width: 2.5; fill: none; stroke-dasharray: 700; stroke-dashoffset: 700; animation: crack 0.45s ease-out forwards; }
+@keyframes crack { to { stroke-dashoffset: 0; } }
+.record-card {
+  position: absolute; inset: 0; background: var(--background); color: var(--text); font-family: var(--body-font);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px;
+  opacity: 0; animation: record-in 0.35s 0.45s forwards;
+}
+.record-title { margin: 0; font-family: var(--display-font); font-weight: var(--display-weight); font-size: 48px; line-height: 1.1; animation: cycle 1.2s linear infinite; }
+.record-title.cycle-1 { animation-direction: reverse; animation-duration: 0.9s; }
+.record-detail { font-size: 20px; font-weight: 700; }
+@keyframes record-in { to { opacity: 1; } }
+@keyframes record-out { to { opacity: 0; } }
+@keyframes record-fade { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cycle {
+  0% { color: var(--accent-yellow); } 16% { color: var(--accent-pink); } 33% { color: var(--accent-purple); } 50% { color: var(--accent-blue); }
+  66% { color: var(--accent-green); } 83% { color: var(--accent-ember); } 100% { color: var(--accent-yellow); }
+}
+.record-fx.reduced .record-card { opacity: 1; animation: none; }
+.record-fx.reduced .record-title { animation: none; color: var(--accent); }
+
+/* The finished-workout summary shows in Liquid Color whichever skin is chosen:
+   its own backdrop and text, behind the unchanged layout. */
+.skin-backdrop { position: fixed; inset: 0; z-index: -1; background: var(--background); }
+.phone[data-skin] { color: var(--text); font-family: var(--body-font); }

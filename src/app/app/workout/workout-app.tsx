@@ -27,6 +27,7 @@ import {
   RECORD_LABEL, celebrationName, currentRecords, dial, estimatedOneRepMax, mmss, readClock, seedWeights, setVolume,
   type RecordType, type SetType,
 } from '@/rules/workout';
+import { useCelebrations } from './celebrations';
 import { missingFields, suggestSwapMade, type Tier, type VocabTerm } from '@/rules/swap-made';
 import type { TodayWorkout } from '@/rules/today';
 import { replayAccepted, type ExerciseFacts } from '@/rules/today-change';
@@ -101,6 +102,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   const [detailRound, setDetailRound] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const [banner, setBanner] = useState('');
+  const fx = useCelebrations();
   const [typing, setTyping] = useState(false); // a weight or reps box has the keyboard (Nathan, 19 Nov)
   // While typing, the screen is short. An iPhone has already scrolled down to
   // show the box, which would leave empty space above it (Nathan, 19 Nov), so
@@ -554,7 +556,8 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     setUndo(e.key);
     setTimeout(() => setUndo((u) => (u === e.key ? null : u)), 6000);
     const name = celebrationName(out.earned);
-    if (name) flash(`New record: ${RECORD_LABEL[name]} on ${e.name}`);
+    fx.dust(document.getElementById('log-btn'));
+    if (name) { flash(`New record: ${RECORD_LABEL[name]} on ${e.name}`); fx.record({ label: RECORD_LABEL[name], detail: e.name }); }
   }
 
   function finish() {
@@ -631,7 +634,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   const typingOn = typing && !paused;
   return (
     <main
-      className={`phone ${typingOn ? 'typing' : ''}`}
+      className={`phone ${typingOn ? 'typing' : ''} ${fx.shaking ? 'shake' : ''}`}
       onFocus={(ev) => { if ((ev.target as HTMLElement).classList?.contains('num')) { if (typingTimer.current) clearTimeout(typingTimer.current); setTyping(true); } }}
       onBlur={(ev) => {
         if (!(ev.target as HTMLElement).classList?.contains('num')) return;
@@ -735,6 +738,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       </div>
 
       {banner && <div className="banner" role="status">{banner}</div>}
+      {fx.layer}
       {!alertsOn && pushSupported() && (
         <div className="row tight small-text hide-typing"><button className="btn small" onClick={allowAlerts}>Turn on rest alerts</button><span className="muted">{alertsMsg || 'So "Rest over" reaches you with the app in the background.'}</span></div>
       )}
@@ -1317,6 +1321,7 @@ function StartScreen({ exercises, workouts, libById, summary, lastDone, now, syn
     const total = summary.endedAt ? readClock(summary.clock, summary.endedAt) : 0;
     return (
       <main className="phone" data-skin="liquid">
+        <div className="skin-backdrop" aria-hidden="true" />
         <div className="lab">Workout complete</div>
         <h1 className="ex-name">{summary.name}</h1>
         <div className="grid3">
