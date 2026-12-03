@@ -10,6 +10,8 @@ body {
   font-size: 16px;
   line-height: 1.45;
 }
+/* The Chalkboard's frame (tokens/backgrounds.json) is drawn over the screen's edge and takes no room, so nothing moves. */
+body::after { content: ''; position: fixed; inset: 0; z-index: 60; pointer-events: none; border: var(--frame-size) solid var(--frame); }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--accent); }
 
@@ -107,6 +109,7 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .pull { min-width: 120px; min-height: 44px; background: transparent; border: 0; color: var(--muted-text); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; }
 .phone-head { height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .phone-head > .row { min-width: 0; }
+.phone-head .clock-text { width: 76px; text-align: right; } /* a fixed box: the digits' width follows the skin's font, the box does not (spec rule 6) */
 .phone-head .lab { width: 104px; height: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; }
 .clock-text { font-size: 20px; line-height: 24px; height: 24px; overflow: hidden; white-space: nowrap; }
 .display.big { font-size: 24px; line-height: 30px; height: 30px; overflow: hidden; white-space: nowrap; }
@@ -494,3 +497,15 @@ textarea.is-saved { border-color: var(--accent); }
 .record-fx.reduced .record-card { opacity: 1; animation: none; background-image: none; }
 .record-fx.reduced .record-title { animation: none; color: var(--accent); }
 .record-fx.reduced path { stroke: none; }
+
+/* Settings (stage 5E): every box has a fixed height, so a changed look or a
+   saved setting moves nothing on the page. */
+.settings { display: flex; flex-direction: column; gap: 14px; }
+.settings .status-line { height: 20px; font-size: 13px; color: var(--muted-text); }
+.setting-group { display: flex; flex-direction: column; gap: 6px; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.setting-row input[type='time'] { min-height: 44px; padding: 4px 8px; background: var(--sheet); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-small); }
+.btn.switch { min-width: 64px; }
+.btn.swatch { width: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.swatch-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border); }
+.fixed-note { min-height: 40px; }

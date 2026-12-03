@@ -146,6 +146,7 @@ export default async function PhoneHome() {
       <HomeActions passkeyCheck />
       <div className="row">
         <Link className="btn" href="/planner">Planner</Link>
+        <Link className="btn" href="/app/settings">Settings</Link>
         <Link className="btn" href="/planner/account">Account</Link>
         {p.is_admin && <Link className="btn" href="/planner/admin">Admin</Link>}
       </div>

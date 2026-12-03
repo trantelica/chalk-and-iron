@@ -16,8 +16,8 @@ export const PACES: Choice[] = [['steady', 'Steady'], ['moderate', 'Moderate'], 
 export const VARIETY: Choice[] = [['familiar', 'Keep it familiar'], ['some', 'Some variety'], ['lots', 'Lots of variety']];
 /**
  * "How much cardio should your coach plan?" (Nate, 30 Nov 2026; stage 5B,
- * `coach_profiles.cardio_plan`). The question is added to Coach setup and
- * Profile in stage 5E; the coach reads and proposes it from stage 5B.
+ * `coach_profiles.cardio_plan`). Asked on Coach setup and on Profile and gyms
+ * (stage 5E); the coach reads and proposes it.
  */
 export const CARDIO_PLANS: Choice[] = [['none', 'None'], ['short', 'Short warm-ups or finishers'], ['sessions', 'Sessions of its own']];
 
@@ -89,7 +89,7 @@ export function intakeProgress(i: Partial<Intake> | null): { answered: number; t
   const x = i ?? {};
   const checks = [
     !!x.coach_style, !!x.experience, Array.isArray(x.priorities) && x.priorities.length > 0, !!x.progression_pace,
-    x.workout_minutes != null, x.days_per_week != null, !!x.variety,
+    x.workout_minutes != null, x.days_per_week != null, !!x.variety, !!x.cardio_plan,
     !!x.goals?.trim(), !!x.injuries_and_limits?.trim(), !!x.exercises_liked?.trim(), !!x.exercises_to_avoid?.trim(), !!x.how_to_coach_me?.trim(),
   ];
   return { answered: checks.filter(Boolean).length, total: checks.length };
