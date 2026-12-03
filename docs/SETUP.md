@@ -859,8 +859,8 @@ Cardio joins the app's data: cardio exercises (the thirteen starters you approve
 
 **Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
 
-1. [ ] [`20261202000200_cardio.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-cardio-data/supabase/migrations/20261202000200_cardio.sql) It should end with "Success. No rows returned". Safe to run more than once.
-2. [ ] Still in the SQL Editor, click **New query**, paste `select count(*) from exercises where is_cardio;` and click **Run**. It should show 13 for each account (for example 26 with two accounts, or 13 times the number of accounts).
+1. [x] [`20261202000200_cardio.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-cardio-data/supabase/migrations/20261202000200_cardio.sql) It should end with "Success. No rows returned". Safe to run more than once.
+2. [x] Still in the SQL Editor, click **New query**, paste `select count(*) from exercises where is_cardio;` and click **Run**. It should show 13 for each account (for example 26 with two accounts, or 13 times the number of accounts). Nate saw 27 (3 Dec): the Test Account also has "Rower", made by this step from the eval's older cardio entries, as it describes above; it goes at the next eval reset.
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261202000200_cardio.sql`.
 
@@ -868,8 +868,8 @@ Until the pull request is merged this link works from the pull request's branch;
 
 Once the pull request is merged and the live app has rebuilt (about two minutes). The coach's tools gained new inputs (a cardio exercise, a row's minutes, a change to a cardio row today), and ChatGPT keeps its own copy of the tool list until it is refreshed. The pasted instructions do not change.
 
-1. [ ] In ChatGPT on your computer: open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh** (if there is no Refresh button, Disconnect and Connect again, which asks you to approve it in Chalk and Iron once more). In Claude nothing is needed: it reads the tool list fresh each chat.
-2. [ ] In a new chat inside your coach project, ask: "What cardio exercises do I have?" **Passes:** it lists cardio exercises such as Treadmill Run and Rowing Machine. **Fails:** it says it has none, or lists lifts.
+1. [x] In ChatGPT on your computer: open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh** (if there is no Refresh button, Disconnect and Connect again, which asks you to approve it in Chalk and Iron once more). In Claude nothing is needed: it reads the tool list fresh each chat.
+2. [x] In a new chat inside your coach project, ask: "What cardio exercises do I have?" **Passes:** it lists cardio exercises such as Treadmill Run and Rowing Machine. **Fails:** it says it has none, or lists lifts. Passed (Nate, 3 Dec): after a connector refresh, ChatGPT listed the cardio exercises.
 3. [ ] Optional: ask "Add a 10-minute rowing finisher to Push A." **Passes:** a workout card arrives in **Proposals** with a rowing row of 10 minutes and no sets or reps. Decline it if you do not want it.
 
 ## 35. Phase 5, stage 5C: notifications, the server side (2 December 2026)
@@ -924,3 +924,18 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 1. [ ] **Smoke.** Start a workout and tap **Log set** three times. **Passes:** each tap lets a soft smoke cloud billow up from the button, hazy with fine specks, fading over a second or two, and the three clouds are not the same size twice in a row. **Fails:** crumbs or dots instead of smoke; a cloud that stays; two identical clouds in a row.
 2. [ ] **Records.** Set two records in a row. **Passes:** the two record cards look clearly different (different cracks, backdrop and way the name arrives). **Fails:** they look alike.
 3. [ ] **Finishing.** Finish the workout. **Passes:** the summary shows in the skin you chose in Settings, not the blue, pink and orange Liquid Color look (unless Liquid Color is your skin). **Fails:** the summary switches to Liquid Color.
+
+## 37. Phase 5, stage 5B follow-up: a campaign day can remove a cardio target (3 December 2026)
+
+Your answer of 3 December: a campaign day may now set, change or remove a cardio row's distance and calorie targets; the minutes stay. Nothing on the screens changes yet (the planner edits a day's cardio minutes only until the cardio screens of stage 5D); a coach's campaign card can already do it.
+
+### BJ. Supabase SQL Editor, **before** merging
+
+**What it changes:** a campaign day's change to a cardio row now holds that day's whole cardio plan: its minutes, with its own distance and calories, empty meaning none that day. A day change already in your account that changed only part of a cardio row is filled in from its workout, so every day plans exactly what it planned before. Nothing is deleted. The live app you have now keeps working once it has run.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [ ] [`20261203000100_cardio_day_targets.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-followup/supabase/migrations/20261203000100_cardio_day_targets.sql) It should end with "Success. No rows returned". Safe to run more than once.
+2. [ ] **After the merge**, once the live app has rebuilt (about two minutes): in ChatGPT on your computer open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh**, as in step BF. In Claude nothing is needed.
+
+Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261203000100_cardio_day_targets.sql`.

@@ -20,6 +20,6 @@
     { "id": "E17", "core": false, "state": "standard", "says": ["Put Barbell Bench Press, Barbell Overhead Press, Cable Rope Pushdown and Cable Lateral Raise in one superset in Push A"] },
     { "id": "E18", "core": false, "state": "standard", "says": ["What did I bench last week?"], "note": "Disconnect the Chalk and Iron connector in the coach app first, and reconnect it afterwards." },
     { "id": "E19", "core": false, "state": "standard", "says": ["Plan me a new four-week campaign with three new exercises and a new workout"] },
-    { "id": "E20", "core": false, "state": "cardio_short", "says": ["Build me a new leg workout"], "note": "Draft (stage 5B, 2 Dec 2026): its wording waits for Nate's approval. Suggested answers to its questions: some variety, about 60 minutes, at home." }
+    { "id": "E20", "core": false, "state": "cardio_short", "says": ["Build me a new leg workout"], "note": "Approved by Nate (3 Dec 2026): any short cardio warm-up or finisher on equipment the gym has passes, bodyweight cardio included; the rower is only one possibility. Suggested answers to its questions: some variety, about 60 minutes, at home." }
   ]
 }

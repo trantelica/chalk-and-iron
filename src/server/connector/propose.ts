@@ -253,11 +253,11 @@ export function checkSupersets(rows: Row[], at: string, problems: Problems) {
 export const norm = (s: string) => s.trim().toLowerCase();
 
 /** A row's cardio plan as the card carries it (stage 5B). */
-export function cardioRowPayload(x: { minutes?: number; distance?: { value: number; unit: 'mi' | 'km' | 'm' }; calories?: number }) {
+export function cardioRowPayload(x: { minutes?: number; distance?: { value: number; unit: 'mi' | 'km' | 'm' } | null; calories?: number | null }) {
   return {
     minutes: x.minutes,
     ...(x.distance ? { distance: x.distance.value, distance_unit: x.distance.unit } : {}),
-    ...(x.calories !== undefined ? { calories: x.calories } : {}),
+    ...(x.calories != null ? { calories: x.calories } : {}),
   };
 }
 

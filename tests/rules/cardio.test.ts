@@ -3,7 +3,8 @@
 // planner and sync).
 import { describe, expect, it } from 'vitest';
 import { cardioRecordsEarned, currentCardioRecords, cardioText, metres, overridePlan, type CardioFacts } from '@/rules/cardio';
-import { addSetToBlock, logCardio, logSet, startExercise, startSession, swapExercise, toggleSet, type PlanItem } from '@/rules/session';
+import { addSetToBlock, allDone, efficiencyOf, logCardio, logSet, setsPlanned, skipBlock, startExercise, startSession, swapExercise, toggleSet, type PlanItem } from '@/rules/session';
+import { exerciseState } from '@/rules/sync';
 import { setRow } from '@/rules/sync';
 import { dayWorkout, planItems } from '@/rules/today';
 import { applyToPlan, applyToSession, planRows, type ExerciseFacts } from '@/rules/today-change';
@@ -59,6 +60,23 @@ describe('a cardio row in the workout', () => {
     expect(logCardio(s, { seconds: 700, distance: null, distanceUnit: null, calories: null }, history, t0).earned).toEqual(['longest_time']);
   });
 
+  it('can be skipped like any exercise (Nate, 3 Dec): marked Skipped, left out of efficiency and planned sets, and the workout moves on', () => {
+    const t1 = t0 + 600_000;
+    let s = startSession('W', '2026-11-30', [row, lift], {}, t0, noSeed);
+    s = startExercise(s, t0);
+    const rowBlock = s.blocks[0];
+    s = skipBlock(s, rowBlock.id, t1);
+    const e = s.exercises[rowBlock.members[0]];
+    expect(e.skipped).toBe(true);
+    expect(exerciseState(s, e)).toBe('skipped');
+    expect(s.curBlock).toBe(s.blocks[1].id);
+    expect(setsPlanned(s)).toBe(2); // the curl's two sets; the skipped cardio row plans none
+    expect(efficiencyOf(s, t1)).toBeNull(); // nothing done yet: the skipped row does not count
+    s = startExercise(s, t1);
+    for (let i = 0; i < 2; i++) s = logSet(s, { lb: 50, enteredValue: 50, enteredUnit: 'lb', reps: 8 }, {}, t1 + (i + 1) * 45_000).session;
+    expect(allDone(s)).toBe(true);
+  });
+
   it('swaps only to another cardio exercise, keeping its plan', () => {
     const s = start();
     expect(swapExercise(s, s.curMember, lift, noSeed)).toBe(s);
@@ -94,6 +112,21 @@ describe('a change to today with a cardio row', () => {
     const e = r.ok ? Object.values(r.session.exercises).find((x) => x.exerciseId === 'row')! : null;
     expect(e).toMatchObject({ cardio: { minutes: 20, calories: 100 }, work: 1200 });
   });
+
+  it('a coach\'s change can take a cardio row out of today, in the plan and in a running workout (skip; Nate, 3 Dec)', () => {
+    const items = planItems({ items: [{ exercise_id: 'curl', sets: 3, reps: 8 }, { exercise_id: 'row', minutes: 10 }] });
+    const p = applyToPlan(items, [{ action: 'remove', exercise_id: 'row' }], facts);
+    expect(p.ok && planRows(p.items)).toEqual([{ exercise_id: 'curl', sets: 3, reps: 8 }]);
+    const s = startSession('W', '2026-11-30', [lift, row], {}, 1, noSeed);
+    const r = applyToSession(s, [{ action: 'remove', exercise_id: 'row' }], facts, noSeed, 2, '00000000-0000-4000-8000-000000000001');
+    expect(r.ok && Object.values(r.session.exercises).map((x) => x.exerciseId)).toEqual(['curl']);
+  });
+
+  it('set_cardio can clear a distance target', () => {
+    const items = planItems({ items: [{ exercise_id: 'row', minutes: 10, distance: 2, distance_unit: 'km' }] });
+    const r = applyToPlan(items, [{ action: 'set_cardio', exercise_id: 'row', distance: null, distance_unit: null }], facts);
+    expect(r.ok && planRows(r.items)).toEqual([{ exercise_id: 'row', minutes: 10 }]);
+  });
 });
 
 describe('the planner and cardio rows', () => {
@@ -109,12 +142,24 @@ describe('the planner and cardio rows', () => {
 
   it('a day changes a cardio row\'s minutes; the change shows beside the library\'s, and the day is sent with it', () => {
     const ups = overrideChange(rows, [], 'd1', 'i2', 'cardio', { minutes: 15, distance: 2, distanceUnit: 'km', calories: 120 });
-    expect(ups[0]).toMatchObject({ minutes: 15, distance: null, calories: 120 }); // the same distance is not an override
+    expect(ups[0]).toMatchObject({ minutes: 15, distance: 2, distanceUnit: 'km', calories: 120 }); // the day's whole cardio plan
     const eff = effectiveRows(rows, ups);
     expect(eff[1].cardio).toEqual({ minutes: 15, distance: 2, distanceUnit: 'km', calories: 120 });
     expect(eff[1].library.cardio).toEqual(rows[1].cardio);
     expect(planFromRows(eff)[1]).toEqual({ exercise_id: 'row', minutes: 15, distance: 2, distance_unit: 'km', calories: 120 });
     expect(cardioText(eff[1].cardio!)).toBe('15 min · 2 km · 120 kcal');
+  });
+
+  it('a day can clear the workout\'s distance or calories (Nate, 3 Dec): its change is the day\'s whole cardio plan, and the workout\'s own plan clears it', () => {
+    const ups = overrideChange(rows, [], 'd1', 'i2', 'cardio', { minutes: 10, distance: null, distanceUnit: null, calories: null });
+    expect(ups[0]).toMatchObject({ minutes: 10, distance: null, distanceUnit: null, calories: null });
+    const eff = effectiveRows(rows, ups);
+    expect(eff[1].cardio).toEqual({ minutes: 10, distance: null, distanceUnit: null, calories: null });
+    expect(eff[1].library.cardio).toEqual(rows[1].cardio);
+    expect(planFromRows(eff)[1]).toEqual({ exercise_id: 'row', minutes: 10 });
+    const back = overrideChange(rows, ups, 'd1', 'i2', 'cardio', { minutes: 10, distance: 2, distanceUnit: 'km', calories: null });
+    expect(back[0]).toMatchObject({ minutes: null, distance: null, distanceUnit: null, calories: null });
+    expect(effectiveRows(rows, back)[1].library).toEqual({});
   });
 
   it('a campaign day\'s override reaches today\'s plan', () => {
@@ -124,7 +169,9 @@ describe('the planner and cardio rows', () => {
       overrides: [{ campaign_day_id: 'd1', workout_item_id: 'i2', exercise_id: null, sets: null, reps: null, weight_lb: null, rest_seconds: null, minutes: 25 }],
     });
     expect(w?.items[0]).toMatchObject({ exerciseId: 'row', sets: 1, cardio: { minutes: 25 } });
-    expect(overridePlan({ minutes: 10, distance: 1, distanceUnit: 'km', calories: null }, { distance: 3, distance_unit: 'mi' })).toEqual({ minutes: 10, distance: 3, distanceUnit: 'mi', calories: null });
+    const base = { minutes: 10, distance: 1, distanceUnit: 'km' as const, calories: 80 };
+    expect(overridePlan(base, { minutes: 12, distance: 3, distance_unit: 'mi' })).toEqual({ minutes: 12, distance: 3, distanceUnit: 'mi', calories: null });
+    expect(overridePlan(base, { minutes: null, exercise_id: 'ski' } as never)).toEqual(base); // a swap alone keeps the workout's plan
   });
 
   it('History keeps a cardio row out of volume but counts its record', () => {
