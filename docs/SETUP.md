@@ -868,8 +868,8 @@ Until the pull request is merged this link works from the pull request's branch;
 
 Once the pull request is merged and the live app has rebuilt (about two minutes). The coach's tools gained new inputs (a cardio exercise, a row's minutes, a change to a cardio row today), and ChatGPT keeps its own copy of the tool list until it is refreshed. The pasted instructions do not change.
 
-1. [ ] In ChatGPT on your computer: open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh** (if there is no Refresh button, Disconnect and Connect again, which asks you to approve it in Chalk and Iron once more). In Claude nothing is needed: it reads the tool list fresh each chat.
-2. [ ] In a new chat inside your coach project, ask: "What cardio exercises do I have?" **Passes:** it lists cardio exercises such as Treadmill Run and Rowing Machine. **Fails:** it says it has none, or lists lifts.
+1. [x] In ChatGPT on your computer: open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh** (if there is no Refresh button, Disconnect and Connect again, which asks you to approve it in Chalk and Iron once more). In Claude nothing is needed: it reads the tool list fresh each chat.
+2. [x] In a new chat inside your coach project, ask: "What cardio exercises do I have?" **Passes:** it lists cardio exercises such as Treadmill Run and Rowing Machine. **Fails:** it says it has none, or lists lifts. Passed (Nate, 3 Dec): after a connector refresh, ChatGPT listed the cardio exercises.
 3. [ ] Optional: ask "Add a 10-minute rowing finisher to Push A." **Passes:** a workout card arrives in **Proposals** with a rowing row of 10 minutes and no sets or reps. Decline it if you do not want it.
 
 ## 35. Phase 5, stage 5C: notifications, the server side (2 December 2026)
@@ -924,6 +924,6 @@ Your answer of 3 December: a campaign day may now set, change or remove a cardio
 **Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
 
 1. [ ] [`20261203000100_cardio_day_targets.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-followup/supabase/migrations/20261203000100_cardio_day_targets.sql) It should end with "Success. No rows returned". Safe to run more than once.
-2. [ ] **After the merge**, once the live app has rebuilt (about two minutes): in ChatGPT on your computer open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh**, as in step BF (if you have not done BF yet, doing it now covers both). In Claude nothing is needed.
+2. [ ] **After the merge**, once the live app has rebuilt (about two minutes): in ChatGPT on your computer open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh**, as in step BF. In Claude nothing is needed.
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261203000100_cardio_day_targets.sql`.
