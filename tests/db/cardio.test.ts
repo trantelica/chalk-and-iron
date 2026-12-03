@@ -8,7 +8,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { makeDb, starter, type Db } from './harness';
 import { pgClient } from './pg-client';
 import { fingerprint } from './fixtures';
-import { logCardio, startExercise, startSession, finishSession, volumeOf, efficiencyOf, type PlanItem, type Session } from '@/rules/session';
+import { logCardio, logSet, skipBlock, startExercise, startSession, finishSession, volumeOf, efficiencyOf, type PlanItem, type Session } from '@/rules/session';
 import { historyFromMemory, sessionChanges, sessionFromRows, type Change, type MemoryRow, type SyncAnswer } from '@/rules/sync';
 import { todayDecision, type ProposalContext } from '@/rules/decide';
 import { trainingDay } from '@/rules/days';
@@ -157,6 +157,21 @@ describe('a cardio row in a workout and on a campaign day', () => {
     await expect(ov('exercise_id', '$5', await idOf('Barbell Curl'))).rejects.toThrow(/another cardio exercise/);
     await ov('exercise_id, minutes', '$5, 15', await idOf('Ski Erg'));
   });
+
+  it('a campaign day may clear the workout\'s distance or calories, but always gives its minutes with them (Nate, 3 Dec)', async () => {
+    const day = (await one<{ id: string }>(`select d.id from campaign_days d join campaigns c on c.id = d.campaign_id where c.name = 'Cardio Block' and c.user_id = $1`, [a])).id;
+    const item = (await one<{ id: string }>(`select id from workout_items where workout_id = $1 and position = 0`, [w])).id; // 10 min, 2 km
+    const put = (minutes: number | null, distance: number | null, unit: string | null, calories: number | null) =>
+      db.as(a, `insert into campaign_day_overrides (user_id, campaign_day_id, workout_id, workout_item_id, minutes, distance, distance_unit, calories)
+                values ($1, $2, $3, $4, $5, $6, $7, $8) on conflict (campaign_day_id, workout_item_id) do update set exercise_id = null,
+                minutes = excluded.minutes, distance = excluded.distance, distance_unit = excluded.distance_unit, calories = excluded.calories`,
+        [a, day, w, item, minutes, distance, unit, calories]);
+    await put(10, null, null, null); // the day keeps 10 minutes and drops the 2 km target
+    expect(await one(`select minutes, distance, calories from campaign_day_overrides where campaign_day_id = $1 and workout_item_id = $2`, [day, item]))
+      .toEqual({ minutes: 10, distance: null, calories: null });
+    await expect(put(null, 3, 'km', null)).rejects.toThrow(/cardio_check/);
+    await expect(put(null, null, null, 200)).rejects.toThrow(/cardio_check/);
+  });
 });
 
 describe('a cardio row in a running workout, from the phone', () => {
@@ -191,6 +206,21 @@ describe('a cardio row in a running workout, from the phone', () => {
     const rowKey = s.blocks[1].members[0];
     expect(back.exercises[rowKey].cardio).toEqual({ minutes: 10, distance: 2, distanceUnit: 'km', calories: null });
     expect(back.exercises[rowKey].logs[0].cardio).toEqual({ seconds: 720, distance: 2.4, distanceUnit: 'km', calories: 180 });
+  });
+
+  it('a cardio row can be skipped like any exercise (Nate, 3 Dec): the account keeps it as Skipped, with nothing logged', async () => {
+    const t0 = Date.parse('2026-12-01T17:00:00Z');
+    const plan = [await planItem('Rowing Machine', { isCardio: true, cardio: { minutes: 10, distance: null, distanceUnit: null, calories: null } }), await planItem('Barbell Curl')];
+    let k = startSession('Row then Curl', '2026-12-01', plan, {}, t0, noSeed);
+    const rowKey = k.blocks[0].members[0];
+    k = skipBlock(startExercise(k, t0 + 1000), k.blocks[0].id, t0 + 60_000);
+    k = startExercise(k, t0 + 61_000);
+    for (let i = 0; i < 2; i++) k = logSet(k, { lb: 50, enteredValue: 50, enteredUnit: 'lb', reps: 8 }, {}, t0 + 61_000 + (i + 1) * 45_000).session;
+    k = finishSession(k, t0 + 200_000);
+    const answer = await send(a, sessionChanges(null, k));
+    expect(answer.rejected).toEqual([]);
+    expect(await one(`select state, planned_minutes from session_exercises where id = $1`, [rowKey])).toEqual({ state: 'skipped', planned_minutes: 10 });
+    expect((await one<{ n: string }>(`select count(*)::text as n from set_logs where session_exercise_id = $1`, [rowKey])).n).toBe('0');
   });
 
   it('refuses a lifting set on a cardio row, and a time on a lift', async () => {
@@ -317,9 +347,21 @@ describe('the coach and cardio', () => {
       { week: 1, weekday: 1, workout: 'Push and Finish', overrides: [{ exercise: 'Air Bike', minutes: 12, distance: { value: 4, unit: 'km' } }] }] });
     expect(r.isError, JSON.stringify(r.out)).toBeFalsy();
     expect(await accept(r.out.proposal_id)).toMatchObject({ ok: true });
-    const ov = await one<Record<string, unknown>>(`select o.minutes, o.distance::float as distance, o.distance_unit, o.sets from campaign_day_overrides o
-      join campaign_days d on d.id = o.campaign_day_id join campaigns c on c.id = d.campaign_id where c.name = 'Engine' and c.user_id = $1`, [a]);
-    expect(ov).toEqual({ minutes: 12, distance: 4, distance_unit: 'km', sets: null });
+    const ovOf = (name: string) => one<Record<string, unknown>>(`select o.minutes, o.distance::float as distance, o.distance_unit, o.calories, o.sets from campaign_day_overrides o
+      join campaign_days d on d.id = o.campaign_day_id join campaigns c on c.id = d.campaign_id where c.name = $2 and c.user_id = $1`, [a, name]);
+    // The day's whole cardio plan: the workout's 90 calories are kept, as nothing was said about them.
+    expect(await ovOf('Engine')).toEqual({ minutes: 12, distance: 4, distance_unit: 'km', calories: 90, sets: null });
+    // A day may clear a target the workout sets (Nate, 3 Dec); the minutes come from the workout.
+    const clear = await call('propose_campaign', { summary_lines: lines('New campaign: Easy Engine'), name: 'Easy Engine', start_date: '2026-12-07', week_count: 1, days: [
+      { week: 1, weekday: 1, workout: 'Push and Finish', overrides: [{ exercise: 'Air Bike', calories: null }] }] });
+    expect(clear.isError, JSON.stringify(clear.out)).toBeFalsy();
+    expect(await accept(clear.out.proposal_id)).toMatchObject({ ok: true });
+    expect(await ovOf('Easy Engine')).toEqual({ minutes: 8, distance: null, distance_unit: null, calories: null, sets: null });
+    const id = (await one<{ id: string }>(`select id from campaigns where user_id = $1 and name = 'Easy Engine'`, [a])).id;
+    const camp = await call('get_campaign', { campaign_id: id });
+    expect(camp.isError, JSON.stringify(camp.out)).toBeFalsy();
+    const bike = camp.out.campaign.days.flatMap((d: { overrides: Array<{ workout_exercise: string }> }) => d.overrides).find((o: { workout_exercise: string }) => o.workout_exercise === 'Air Bike');
+    expect(bike).toMatchObject({ minutes: 8, calories: null });
   });
 
   it('changes today\'s cardio row and adds one; Accept puts them in today\'s plan, and a swap across kinds is refused', async () => {
@@ -345,6 +387,20 @@ describe('the coach and cardio', () => {
     ]);
     const t = await call('get_today', {});
     expect(t.out.planned.items[1]).toMatchObject({ exercise: 'Treadmill Run', cardio: true, minutes: 20, distance: { value: 3, unit: 'km' } });
+  });
+
+  it('takes a cardio row out of today (skip; Nate, 3 Dec) and clears a distance target, and Accept applies both', async () => {
+    const r = await call('propose_today_change', { summary_lines: lines('Skip the rowing finisher', 'Run without a distance target'), changes: [
+      { action: 'remove', exercise: 'Rowing Machine' },
+      { action: 'set_cardio', exercise: 'Treadmill Run', distance: null },
+    ] });
+    expect(r.isError, JSON.stringify(r.out)).toBeFalsy();
+    expect(await accept(r.out.proposal_id)).toMatchObject({ ok: true, status: 'accepted' });
+    const plan = await one<{ plan: { items: Array<Record<string, unknown>> } }>(`select plan from today_plans where user_id = $1 and local_date = $2 and consumed_at is null order by created_at desc limit 1`, [a, today]);
+    expect(plan.plan.items).toEqual([
+      { exercise_id: await idOf('Barbell Bench Press'), sets: 3, reps: 8 },
+      { exercise_id: await idOf('Treadmill Run'), minutes: 20 },
+    ]);
   });
 
   it('reads the one cardio list, cardio history and cardio records', async () => {

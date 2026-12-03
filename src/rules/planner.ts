@@ -298,13 +298,16 @@ export function overrideChange(
       next.weightLb = w ? w.lb : null; next.weightValue = w ? w.value : null; next.weightUnit = w ? w.unit : null;
     }
     if (field === 'cardio' && t.cardio) {
-      // A cardio row's minutes, distance and calories for the day; each equal to the workout's clears it.
+      // A cardio row's plan for the day: its minutes, with that day's distance and calories (empty for none;
+      // Nate, 3 Dec). The workout's own plan clears the day's change.
       const p = value as CardioPlan | null;
-      next.minutes = p && p.minutes !== t.cardio.minutes ? p.minutes : null;
-      const sameDistance = !p || (p.distance === t.cardio.distance && p.distanceUnit === t.cardio.distanceUnit) || p.distance === null;
-      next.distance = sameDistance ? null : p!.distance;
-      next.distanceUnit = sameDistance ? null : p!.distanceUnit;
-      next.calories = p && p.calories !== null && p.calories !== t.cardio.calories ? p.calories : null;
+      const d = p && p.distance !== null && p.distanceUnit ? { distance: p.distance, unit: p.distanceUnit } : null;
+      const same = !p || (p.minutes === t.cardio.minutes && (d?.distance ?? null) === t.cardio.distance
+        && (d?.unit ?? null) === (t.cardio.distance === null ? null : t.cardio.distanceUnit) && p.calories === t.cardio.calories);
+      next.minutes = same ? null : p.minutes;
+      next.distance = same || !d ? null : d.distance;
+      next.distanceUnit = same || !d ? null : d.unit;
+      next.calories = same ? null : p.calories;
     }
     upsert.push(next);
   }

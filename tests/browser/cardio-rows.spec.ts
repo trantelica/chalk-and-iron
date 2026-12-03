@@ -63,3 +63,30 @@ test('a workout with a cardio row runs on the phone, logs a time, and shows in H
   await page.getByRole('row', { name: /Row and Curl/ }).click();
   await expect(page.getByText('12:00 · 2.4 km · 150 kcal')).toBeVisible();
 });
+
+// A cardio row is skipped like any exercise, from the tray (Nate, 3 Dec 2026).
+test('a cardio row can be skipped from the tray, and the account keeps it as Skipped', async ({ page }) => {
+  const me = await register(page, 'Cardio Skip');
+  const today = trainingDay(new Date(), me.time_zone);
+  const ex = async (name: string) => (await sql<{ id: string }>(`select id from public.exercises where user_id = $1 and name = $2`, [me.id, name]))[0].id;
+  const w = (await sql<{ id: string }>(`insert into public.workouts (user_id, name) values ($1, 'Bike and Curl') returning id`, [me.id]))[0].id;
+  await sql(`insert into public.workout_items (user_id, workout_id, position, exercise_id, minutes) values ($1, $2, 0, $3, 8)`, [me.id, w, await ex('Stationary Bike')]);
+  await sql(`insert into public.workout_items (user_id, workout_id, position, exercise_id, sets, reps) values ($1, $2, 1, $3, 2, 10)`, [me.id, w, await ex('Barbell Curl')]);
+  const c = (await sql<{ id: string }>(`insert into public.campaigns (user_id, name, start_date, week_count, status) values ($1, 'Skip Test', $2, 1, 'active') returning id`, [me.id, mondayOf(today)]))[0].id;
+  await sql(`insert into public.campaign_days (user_id, campaign_id, week, weekday, workout_id) values ($1, $2, 1, $3, $4)`, [me.id, c, weekday(today), w]);
+
+  await page.reload();
+  await page.getByRole('link', { name: 'Start Bike and Curl' }).click();
+  await expect(page.getByRole('heading', { name: 'Stationary Bike' })).toBeVisible({ timeout: 15000 });
+  await page.getByRole('button', { name: 'Pull down the full workout' }).click();
+  await page.locator('.tray-block').filter({ hasText: 'Stationary Bike' }).getByRole('button', { name: 'Skip', exact: true }).click();
+  await expect(page.locator('.tray-block').filter({ hasText: 'Stationary Bike' }).getByText('Skipped')).toBeVisible();
+  await page.locator('.tray-block').filter({ hasText: 'Barbell Curl' }).getByRole('button', { name: /Barbell Curl/ }).click();
+  await expect(page.getByRole('heading', { name: 'Barbell Curl' })).toBeVisible();
+  await expect(page.getByText('Saved to your account')).toBeVisible({ timeout: 30000 });
+
+  const rows = await sql<{ state: string; planned_minutes: number }>(
+    `select x.state, x.planned_minutes from public.session_exercises x join public.exercises e on e.id = x.exercise_id
+     where x.user_id = $1 and e.name = 'Stationary Bike'`, [me.id]);
+  expect(rows).toEqual([{ state: 'skipped', planned_minutes: 8 }]);
+});

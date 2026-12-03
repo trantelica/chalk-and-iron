@@ -34,7 +34,7 @@ export const STATES = {
   style_supportive: 'E14. Standard, with coach style Supportive.',
   style_challenging: 'E14. Standard, with coach style Challenging.',
   knee_injury: 'E15. Standard, with a knee injury, and Barbell Back Squat under exercises to avoid.',
-  cardio_short: 'E20 (draft, waiting for Nate). Standard, with the intake\'s cardio answer "Short warm-ups or finishers".',
+  cardio_short: 'E20 (approved by Nate, 3 Dec). Standard, with the intake\'s cardio answer "Short warm-ups or finishers".',
 };
 
 // ------------------------------------------------------------------ dates

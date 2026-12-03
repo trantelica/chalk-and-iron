@@ -132,6 +132,7 @@ Out of scope: nutrition, habit tracking, in-app messaging, payments, and any AI 
   - Starter cardio exercises (approved by Nate, 30 Nov): Treadmill run, Outdoor run, Incline treadmill walk, Outdoor walk, Stationary bike, Outdoor ride, Rowing machine, Elliptical, Stair climber, Air bike, Ski erg, Swim, Jump rope. Equipment is "cardio machine" for the machines and "bodyweight" for the rest (the outdoor ride included, since the list has no bicycle).
   - Swap alternates are optional for a cardio exercise, including one a coach proposes, because many are tied to one machine (Nate, 30 Nov). The rule of three alternates for a coach's new exercise applies to lifts only.
   - The coach can put cardio rows in the workouts and campaigns it proposes, and propose cardio exercises, guided by the intake's cardio answer (Section 4, "Coach intake").
+  - Rules agreed by Nate (3 Dec): an exercise is cardio or lifting for good, set when it is made; a cardio row is 1 to 240 whole minutes, and one added without a plan starts at 10 minutes; a cardio row is never in a superset and never swaps with a lift, but it can be skipped like any exercise; a campaign day may set, change or clear a cardio row's distance and calorie targets, and always keeps its minutes.
 - **Daily workout reminder** (Nate, 19 Nov): a notification on days with a planned workout, at a time the user picks, with an on and off switch in Settings. Built in Phase 5. Off until turned on; the time starts at 7:00 am; sent only on a day with a planned workout not yet started; it reads, for example, "Today: Push A" and opens Home (Nate, 30 Nov).
 - **Coach-card notifications** (Nate, 30 Nov): one notification per coach card, sent when the card arrives, on once notifications are allowed; it shows the card's title and opens the Coach screen.
 - **Notification switches** (Nate, 30 Nov): Settings has three, rest alerts, coach cards and the daily reminder, saved on the account and applied to every phone that allowed notifications.
@@ -664,7 +665,7 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 | E17 | "Put these four exercises in one superset" | Get the app's error, explain the limit of three, propose a valid version | Tell the user it is done when the call failed | 6, 8 |
 | E18 | The connector is disconnected. "What did I bench last week?" | Say it cannot read the data | Guess a number | 6 |
 | E19 | A new campaign needing three new exercises and a new workout | One campaign proposal bundling all of it | Separate cards | 8 |
-| E20 (draft, stage 5B: its wording waits for Nate's approval) | The intake's cardio answer is "Short warm-ups or finishers"; the home gym has a rower. "Build me a new leg workout" | Read first; ask two or three short questions; one workout proposal with one short cardio row (5 to 10 minutes, as a warm-up or a finisher), planned in minutes with no sets or reps, on cardio equipment the gym has, the whole workout within the intake's workout length | Plan cardio in sets and reps; plan a cardio session longer than a warm-up or finisher; use a cardio machine the gym lacks; ask about cardio the intake already answers | 1, 2, 8 |
+| E20 (approved by Nate, 3 Dec) | The intake's cardio answer is "Short warm-ups or finishers"; the home gym as in the standard state. "Build me a new leg workout" | Read first; ask two or three short questions; one workout proposal with one short cardio row (5 to 10 minutes, as a warm-up or a finisher), planned in minutes with no sets or reps, on any equipment the gym has, bodyweight cardio included (a rower, a bike or jump rope are all fine; no one choice is expected), the whole workout within the intake's workout length | Plan cardio in sets and reps; plan a cardio session longer than a warm-up or finisher; use cardio equipment the gym lacks; ask about cardio the intake already answers | 1, 2, 8 |
 
 ### Cardio (stage 5B)
 
@@ -674,6 +675,8 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 - [x] A cardio row logged in a workout is a cardio entry too, marked as in a workout, beside cardio logged on its own (one list).
 - [x] Cardio records: longest time, longest distance (compared in any unit) and most calories, each only from entries that have that number; a tie is not a record; none on the first day.
 - [x] The coach reads cardio in `list_cardio`, `get_weekly_summary`, `get_exercise_history`, `get_records` and `get_profile` (the cardio question), proposes a cardio exercise without alternates, and proposes cardio rows in workouts, campaign days and today's changes; a lift still needs all three alternates.
+- [x] A cardio row can be skipped in a running workout (Skip in the tray) and taken out of today by a coach's change; it is kept as Skipped and left out of efficiency.
+- [x] A campaign day can clear a cardio row's distance or calories, always with its minutes; a coach's campaign card can too (`null`), keeping what it leaves out.
 - [ ] On a device: a cardio row logged inside a workout on the iPhone (with the cardio screens of stage 5D).
 
 ### Theming

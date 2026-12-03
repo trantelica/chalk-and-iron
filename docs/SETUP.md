@@ -859,8 +859,8 @@ Cardio joins the app's data: cardio exercises (the thirteen starters you approve
 
 **Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
 
-1. [ ] [`20261202000200_cardio.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-cardio-data/supabase/migrations/20261202000200_cardio.sql) It should end with "Success. No rows returned". Safe to run more than once.
-2. [ ] Still in the SQL Editor, click **New query**, paste `select count(*) from exercises where is_cardio;` and click **Run**. It should show 13 for each account (for example 26 with two accounts, or 13 times the number of accounts).
+1. [x] [`20261202000200_cardio.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-cardio-data/supabase/migrations/20261202000200_cardio.sql) It should end with "Success. No rows returned". Safe to run more than once.
+2. [x] Still in the SQL Editor, click **New query**, paste `select count(*) from exercises where is_cardio;` and click **Run**. It should show 13 for each account (for example 26 with two accounts, or 13 times the number of accounts). Nate saw 27 (3 Dec): the Test Account also has "Rower", made by this step from the eval's older cardio entries, as it describes above; it goes at the next eval reset.
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261202000200_cardio.sql`.
 
@@ -912,3 +912,18 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
    ```
 
    It should show `false`. From stage 5E you change all of this in Settings.
+
+## 37. Phase 5, stage 5B follow-up: a campaign day can remove a cardio target (3 December 2026)
+
+Your answer of 3 December: a campaign day may now set, change or remove a cardio row's distance and calorie targets; the minutes stay. Nothing on the screens changes yet (the planner edits a day's cardio minutes only until the cardio screens of stage 5D); a coach's campaign card can already do it.
+
+### BJ. Supabase SQL Editor, **before** merging
+
+**What it changes:** a campaign day's change to a cardio row now holds that day's whole cardio plan: its minutes, with its own distance and calories, empty meaning none that day. A day change already in your account that changed only part of a cardio row is filled in from its workout, so every day plans exactly what it planned before. Nothing is deleted. The live app you have now keeps working once it has run.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [ ] [`20261203000100_cardio_day_targets.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-followup/supabase/migrations/20261203000100_cardio_day_targets.sql) It should end with "Success. No rows returned". Safe to run more than once.
+2. [ ] **After the merge**, once the live app has rebuilt (about two minutes): in ChatGPT on your computer open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh**, as in step BF (if you have not done BF yet, doing it now covers both). In Claude nothing is needed.
+
+Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261203000100_cardio_day_targets.sql`.
