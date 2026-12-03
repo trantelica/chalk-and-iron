@@ -1,6 +1,6 @@
 // Celebrations (spec Section 6) in a real browser against Supabase's local
-// version: dust on a logged set, the crack-and-shake record card, the finished
-// workout in Liquid Color; never blocking input, never the same twice in a row,
+// version: a smoke cloud on a logged set, the crack-and-shake record card, the finished
+// workout in the user's own skin; never blocking input, never the same twice in a row,
 // and the reduced-motion forms (acceptance test: "With reduced motion on, no
 // dust or shake plays"). How it looks and feels stays on the iPhone checklist.
 import { expect, test, type Page } from '@playwright/test';
@@ -76,7 +76,7 @@ async function earlierWorkout(page: Page) {
   await moveDays(page, 2);
 }
 
-test('a logged set puffs chalk dust from the main button, and the next puff differs in size', async ({ page }) => {
+test('a logged set puffs a smoke cloud from the main button, and the next puff differs in size', async ({ page }) => {
   await register(page, 'Dust Dana');
   await startCurl(page);
   await page.getByRole('button', { name: 'Add a set' }).click(); // plenty of sets to log; the + Set button hides while typing
@@ -89,7 +89,9 @@ test('a logged set puffs chalk dust from the main button, and the next puff diff
     const puff = page.getByTestId('dust-puff');
     await expect(puff).toHaveCount(1);
     sizes.push((await puff.getAttribute('data-variant')) ?? '');
-    expect(await page.locator('.dust').count()).toBeGreaterThan(5);
+    expect(await page.locator('.dust-blob').count()).toBeGreaterThanOrEqual(4);
+    expect(await page.locator('.dust-specks').count()).toBe(1);
+    expect(await puff.evaluate((el) => el.querySelectorAll('*').length)).toBeLessThanOrEqual(10); // cheap: a few layers, not many nodes
     await expect(puff).toHaveCount(0, { timeout: 3000 }); // it clears itself
   }
   expect(sizes[1]).not.toBe(sizes[0]);
@@ -105,7 +107,7 @@ test('with reduced motion on, no dust or shake plays', async ({ page }) => {
   await logSet(page);
   await page.waitForTimeout(300);
   await expect(page.getByTestId('dust-puff')).toHaveCount(0);
-  await expect(page.locator('.dust')).toHaveCount(0);
+  await expect(page.locator('.dust-blob')).toHaveCount(0);
   await expect(page.locator('main.phone.shake')).toHaveCount(0);
 });
 
@@ -195,7 +197,7 @@ test('a celebration never blocks input: the next set logs through it, and nothin
   expect(Math.abs((after?.height ?? 0) - (before?.height ?? 0))).toBeLessThanOrEqual(1);
 });
 
-test('the finished workout summary shows in Liquid Color whichever skin is chosen', async ({ page }) => {
+test('the finished workout summary shows in the user\'s own skin, not Liquid Color', async ({ page }) => {
   await register(page, 'Done Dee');
   await startCurl(page);
   await page.getByLabel('Weight in lb').fill('40');
@@ -203,7 +205,25 @@ test('the finished workout summary shows in Liquid Color whichever skin is chose
   await logSet(page);
   await finishWorkout(page);
   await expect(page.getByText('Workout complete')).toBeVisible();
-  await expect(page.locator('main.phone[data-skin="liquid"]')).toBeVisible();
-  const bg = await page.locator('.skin-backdrop').evaluate((el) => getComputedStyle(el).backgroundImage);
-  expect(bg).toContain('gradient');
+  await expect(page.locator('main.phone[data-skin="liquid"]')).toHaveCount(0);
+  await expect(page.locator('.skin-backdrop')).toHaveCount(0);
+  const skin = await page.evaluate(() => document.documentElement.dataset.skin);
+  expect(skin).not.toBe('liquid');
+  expect(await page.locator('main.phone').getAttribute('data-skin')).toBeNull();
+});
+
+test('a record card has one of six distinct looks', async ({ page }) => {
+  await register(page, 'Look Lou');
+  await earlierWorkout(page);
+  await finishWorkout(page);
+  await page.getByRole('button', { name: 'Done' }).click();
+  await startCurl(page);
+  await page.getByLabel('Reps').fill('8');
+  await page.getByLabel('Weight in lb').fill('60');
+  await logSet(page);
+  const fx = page.getByTestId('record-card');
+  await expect(fx).toHaveClass(/look-[0-5]/);
+  // Each look sets its own crack color and backdrop, so the six cannot read as one.
+  const css = await page.evaluate(() => [...document.styleSheets].flatMap((s) => [...s.cssRules]).map((r) => r.cssText).join('\n'));
+  for (let i = 0; i < 6; i++) expect(css).toContain(`.look-${i}`);
 });

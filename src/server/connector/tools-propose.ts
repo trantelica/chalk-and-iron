@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { trainingDay } from '@/rules/days';
+import { planFromRow, type CardioPlan } from '@/rules/cardio';
 import { ITEM_MAX, LIST_MAX } from '@/rules/gym-equipment';
 import { loadSessionDetails } from '@/app/planner/history-data';
 import { loadToday } from '@/server/today-load';
@@ -106,7 +107,8 @@ const newNamesOf = (list: NewExercise[] | undefined) => new Map((list ?? []).map
 interface CheckedItem { payload: Record<string, unknown>; row: Row; resolved: ReturnType<typeof resolveExercise>; cardio: boolean }
 
 /** A cardio row has minutes and none of a lift's fields; a lifting row has sets and reps and no minutes, distance or calories (stage 5B). */
-function checkRowKind(it: Partial<WorkoutItem>, name: string, cardio: boolean, at: string, problems: Problems, lift: Array<keyof WorkoutItem> = ['sets', 'reps']) {
+type RowFields = Omit<Partial<WorkoutItem>, 'distance' | 'calories'> & { distance?: WorkoutItem['distance'] | null; calories?: number | null };
+function checkRowKind(it: RowFields, name: string, cardio: boolean, at: string, problems: Problems, lift: Array<keyof RowFields> = ['sets', 'reps']) {
   if (cardio) {
     if (it.minutes === undefined) problems.add(`${at}.minutes`, `"${name}" is a cardio exercise: give its minutes (1 to 240), with distance and calories if you like.`);
     for (const f of ['sets', 'reps', 'rest_seconds', 'superset'] as const) {
@@ -204,9 +206,9 @@ const overrideInput = z.object({
   reps: repsInput.optional(),
   weight: weightInput.optional(),
   rest_seconds: restInput.optional(),
-  minutes: minutesInput.optional().describe('For a cardio row: that day\'s minutes.'),
-  distance: distanceInput.optional(),
-  calories: caloriesInput.optional(),
+  minutes: minutesInput.optional().describe('For a cardio row: that day\'s minutes. Left out: the workout\'s minutes.'),
+  distance: distanceInput.nullable().optional().describe('For a cardio row: that day\'s distance, for example { "value": 5, "unit": "km" }, or null for no distance target that day. Left out: the workout\'s distance.'),
+  calories: caloriesInput.nullable().optional().describe('For a cardio row: that day\'s calories (kcal), 1 to 10,000, or null for no calorie target that day. Left out: the workout\'s calories.'),
 }).strict();
 
 const campaignDayInput = z.object({
@@ -236,7 +238,10 @@ const campaignInput = z.object({
 }).strict();
 
 interface CampaignRow { id: string; name: string; status: string; week_count: number; version: number }
-interface ItemRow { id: string; workout_id: string; position: number; exercise_id: string; sets: number | null; superset_letter: string | null }
+interface ItemRow {
+  id: string; workout_id: string; position: number; exercise_id: string; sets: number | null; superset_letter: string | null;
+  minutes: number | null; distance: number | string | null; distance_unit: string | null; calories: number | null;
+}
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -306,7 +311,7 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
   });
   const libraryIds = [...new Set(resolvedDays.flatMap((r) => (r?.kind === 'library' ? [r.row.id] : [])))];
   const itemRows = await inChunks<ItemRow>('workout items read', libraryIds, (ids) =>
-    c.db.from('workout_items').select('id, workout_id, position, exercise_id, sets, superset_letter').in('workout_id', ids) as never);
+    c.db.from('workout_items').select('id, workout_id, position, exercise_id, sets, superset_letter, minutes, distance, distance_unit, calories').in('workout_id', ids) as never);
   const exerciseName = new Map(library.exercises.map((e) => [e.id, e.name]));
   const exerciseCardio = new Map(library.exercises.map((e) => [e.id, e.is_cardio]));
 
@@ -323,10 +328,11 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
     if (!wk) return { week: d.week, weekday: d.weekday };
 
     // The rows of that day's workout, in order.
-    const rows: Array<{ ref: { exercise_id?: string; new_exercise?: string }; name: string; sets: number; letter: string | null; cardio: boolean }> = wk.kind === 'new'
-      ? newWorkouts.find((w) => norm(w.name) === norm(wk.name))!.checked.map((x) => ({ ref: refOf(x.resolved), name: nameOfRef(x.resolved), sets: x.row.sets, letter: x.row.letter, cardio: x.cardio }))
+    // A cardio row brings its workout plan, which a day's cardio change starts from.
+    const rows: Array<{ ref: { exercise_id?: string; new_exercise?: string }; name: string; sets: number; letter: string | null; cardio: boolean; plan: CardioPlan | null }> = wk.kind === 'new'
+      ? newWorkouts.find((w) => norm(w.name) === norm(wk.name))!.checked.map((x) => ({ ref: refOf(x.resolved), name: nameOfRef(x.resolved), sets: x.row.sets, letter: x.row.letter, cardio: x.cardio, plan: planFromRow(x.payload) }))
       : itemRows.filter((r) => r.workout_id === wk.row.id).sort((p, q) => p.position - q.position)
-        .map((r) => ({ ref: { exercise_id: r.exercise_id }, name: exerciseName.get(r.exercise_id) ?? 'An exercise', sets: r.sets ?? 1, letter: r.superset_letter, cardio: !!exerciseCardio.get(r.exercise_id) }));
+        .map((r) => ({ ref: { exercise_id: r.exercise_id }, name: exerciseName.get(r.exercise_id) ?? 'An exercise', sets: r.sets ?? 1, letter: r.superset_letter, cardio: !!exerciseCardio.get(r.exercise_id), plan: planFromRow(r) }));
     const overrides: Array<Record<string, unknown>> = [];
     const setsAt = new Map<number, number>();
     const touched = new Set<number>();
@@ -358,9 +364,15 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
         for (const f of ['sets', 'reps', 'weight', 'rest_seconds'] as const) {
           if (o[f] !== undefined) problems.add(`${oat}.${f}`, `${label}: "${hit.r.name}" is a cardio row: change its minutes, distance or calories, not ${f}.`);
         }
-        if (o.minutes !== undefined) out.minutes = o.minutes;
-        if (o.distance !== undefined) Object.assign(out, { distance: o.distance.value, distance_unit: o.distance.unit });
-        if (o.calories !== undefined) out.calories = o.calories;
+        // The day's whole cardio plan (Nate, 3 Dec): each field given replaces the workout's, a null distance
+        // or calories means none that day, and the minutes are always there.
+        if (o.minutes !== undefined || o.distance !== undefined || o.calories !== undefined) {
+          const base = hit.r.plan;
+          const minutes = o.minutes ?? base?.minutes;
+          if (minutes === undefined) problems.add(`${oat}.minutes`, `${label}: give "${hit.r.name}" its minutes for that day (1 to 240).`);
+          const d = o.distance === undefined ? (base?.distance != null && base.distanceUnit ? { value: base.distance, unit: base.distanceUnit } : null) : o.distance;
+          Object.assign(out, { minutes, distance: d?.value ?? null, distance_unit: d?.unit ?? null, calories: o.calories === undefined ? base?.calories ?? null : o.calories });
+        }
       } else {
         for (const f of ['minutes', 'distance', 'calories'] as const) {
           if (o[f] !== undefined) problems.add(`${oat}.${f}`, `${label}: "${hit.r.name}" is not a cardio row, so it has no ${f}.`);
@@ -440,8 +452,8 @@ const changeInput = z.object({
   rest_seconds: restInput.optional(),
   position: z.number().int().min(1, 'position counts from 1.').max(40).optional().describe('For reorder and add: the place among today\'s exercises, from 1 (a superset counts once).'),
   minutes: minutesInput.optional().describe('For set_cardio, or add of a cardio exercise (needed then): the cardio row\'s minutes, 1 to 240.'),
-  distance: distanceInput.optional(),
-  calories: caloriesInput.optional(),
+  distance: distanceInput.nullable().optional().describe('For set_cardio or add of a cardio exercise: a distance, for example { "value": 5, "unit": "km" }; for set_cardio, null removes the distance target.'),
+  calories: caloriesInput.nullable().optional().describe('For set_cardio or add of a cardio exercise: calories (kcal), 1 to 10,000; for set_cardio, null removes the calorie target.'),
   superset: supersetInput.optional().describe('For break_superset: the superset\'s letter.'),
 }).strict();
 
@@ -570,7 +582,7 @@ async function proposeTodayChange(c: Caller, a: z.infer<typeof todayInput>) {
           problems.add(at, `set_cardio needs at least one of minutes, distance or calories for "${ex.name}".`);
         }
         Object.assign(row, ch.minutes !== undefined ? { minutes: ch.minutes } : {},
-          ch.distance ? { distance: ch.distance.value, distance_unit: ch.distance.unit } : {},
+          ch.distance !== undefined ? { distance: ch.distance?.value ?? null, distance_unit: ch.distance?.unit ?? null } : {},
           ch.calories !== undefined ? { calories: ch.calories } : {});
         break;
       case 'set_sets':

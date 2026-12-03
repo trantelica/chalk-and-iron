@@ -8,46 +8,51 @@ export function pickDifferent(n: number, last: number | null, rand: () => number
   return last === null || last < 0 || last >= n ? Math.floor(rand() * n) : pick >= last ? pick + 1 : pick;
 }
 
-export interface DustGrain { size: number; dx: number; dy: number; delay: number; left: number }
-export interface DustPuff { variant: number; grains: DustGrain[] }
+/** One soft, blurred haze blob of a smoke cloud, as offsets from the middle of the button. */
+export interface SmokeBlob { x: number; size: number; dx: number; dy: number; delay: number }
+/** One fine speck, as an offset from the middle of the button. */
+export interface Speck { x: number; y: number; r: number }
+export interface DustPuff { variant: number; blobs: SmokeBlob[]; specks: Speck[] }
 
-/** Three puff sizes: small, medium, large. Each has its own grain count and reach. */
+/** Three cloud sizes: small, medium, large. Each has its own blob count, reach and speck count. */
 const PUFFS = [
-  { count: 8, size: [4, 8], reach: [24, 50] },
-  { count: 13, size: [5, 11], reach: [34, 72] },
-  { count: 18, size: [6, 14], reach: [44, 100] },
+  { blobs: 4, specks: 12, size: [26, 40], reach: [26, 48], spread: 36 },
+  { blobs: 5, specks: 20, size: [34, 54], reach: [40, 76], spread: 56 },
+  { blobs: 6, specks: 30, size: [44, 72], reach: [56, 110], spread: 80 },
 ] as const;
 export const DUST_VARIANTS = PUFFS.length;
 
-/** The grains of one puff, as offsets from the middle of the button. */
+/** The smoke cloud of one logged set: a few blurred haze blobs and many fine specks, all rising. */
 export function dustPuff(last: number | null, width: number, rand: () => number = Math.random): DustPuff {
   const variant = pickDifferent(PUFFS.length, last, rand);
   const p = PUFFS[variant];
-  const grains: DustGrain[] = [];
-  for (let i = 0; i < p.count; i++) {
-    const angle = -Math.PI * (0.1 + 0.8 * rand());
+  const half = Math.min(width * 0.4, p.spread * 1.5);
+  const blobs: SmokeBlob[] = [];
+  for (let i = 0; i < p.blobs; i++) {
     const reach = p.reach[0] + rand() * (p.reach[1] - p.reach[0]);
-    grains.push({
+    blobs.push({
+      x: Math.round((rand() - 0.5) * 2 * half),
       size: Math.round(p.size[0] + rand() * (p.size[1] - p.size[0])),
-      dx: Math.round(Math.cos(angle) * reach),
-      dy: Math.round(Math.sin(angle) * reach),
-      delay: Math.round(rand() * 80),
-      left: Math.round((rand() - 0.5) * width * 0.8),
+      dx: Math.round((rand() - 0.5) * p.spread),
+      dy: -Math.round(reach),
+      delay: Math.round(rand() * 160),
     });
   }
-  return { variant, grains };
+  const specks: Speck[] = [];
+  for (let i = 0; i < p.specks; i++) {
+    specks.push({
+      x: Math.round((rand() - 0.5) * 2 * (half + p.spread * 0.3)),
+      y: -Math.round(rand() * p.reach[1] * 0.9),
+      r: 1 + Math.round(rand()),
+    });
+  }
+  return { variant, blobs, specks };
 }
 
-/** Record card looks: three crack patterns and two ways round the color cycle. */
-export const CRACK_VARIANTS = 3;
-export const CYCLE_VARIANTS = 2;
-export interface RecordLook { crack: number; cycle: number; key: string }
+/** Six record looks, each with its own crack pattern, backdrop and way the name arrives. */
+export const LOOK_VARIANTS = 6;
+export interface RecordLook { index: number; crack: number; cycle: number; key: string }
 export function recordLook(last: RecordLook | null, rand: () => number = Math.random): RecordLook {
-  // Three cracks and two cycles make six looks; the next one differs from the last in at least one part.
-  const total = CRACK_VARIANTS * CYCLE_VARIANTS;
-  const lastIndex = last ? last.crack * CYCLE_VARIANTS + last.cycle : null;
-  const i = pickDifferent(total, lastIndex, rand);
-  const crack = Math.floor(i / CYCLE_VARIANTS);
-  const cycle = i % CYCLE_VARIANTS;
-  return { crack, cycle, key: `${crack}-${cycle}` };
+  const index = pickDifferent(LOOK_VARIANTS, last ? last.index : null, rand);
+  return { index, crack: index, cycle: index % 2, key: String(index) };
 }

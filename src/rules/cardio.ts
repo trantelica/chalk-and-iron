@@ -76,19 +76,18 @@ export function logFromRow(r: { duration_seconds?: unknown; distance?: unknown; 
   return { seconds, distance: distanceUnit ? distance : null, distanceUnit, calories: num(r?.calories) };
 }
 
-/** A plan's day-level changes on top of the workout row's plan (a campaign day's override). */
+/**
+ * A campaign day's cardio plan (Nate, 3 Dec 2026). A day that changes a cardio
+ * row holds that day's whole cardio plan: its minutes, always, with its own
+ * distance and calories, empty meaning none that day. A day with no minutes
+ * changes nothing about the cardio and keeps the workout row's plan.
+ */
 export function overridePlan(base: CardioPlan, o: { minutes?: unknown; distance?: unknown; distance_unit?: unknown; calories?: unknown } | null | undefined): CardioPlan {
-  if (!o) return base;
-  const minutes = num(o.minutes);
+  const minutes = num(o?.minutes);
+  if (!o || minutes === null) return base;
   const distance = num(o.distance);
   const unit = unitOf(o.distance_unit);
-  const calories = num(o.calories);
-  return {
-    minutes: minutes ?? base.minutes,
-    distance: distance !== null && unit ? distance : base.distance,
-    distanceUnit: distance !== null && unit ? unit : base.distanceUnit,
-    calories: calories ?? base.calories,
-  };
+  return { minutes, distance: distance !== null && unit ? distance : null, distanceUnit: distance !== null && unit ? unit : null, calories: num(o.calories) };
 }
 
 const trim = (n: number) => String(Math.round(n * 100) / 100);
