@@ -10,6 +10,8 @@ body {
   font-size: 16px;
   line-height: 1.45;
 }
+/* The Chalkboard's frame (tokens/backgrounds.json) is drawn over the screen's edge and takes no room, so nothing moves. */
+body::after { content: ''; position: fixed; inset: 0; z-index: 60; pointer-events: none; border: var(--frame-size) solid var(--frame); }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--accent); }
 
@@ -458,3 +460,15 @@ textarea.is-saved { border-color: var(--accent); }
    its own backdrop and text, behind the unchanged layout. */
 .skin-backdrop { position: fixed; inset: 0; z-index: -1; background: var(--background); }
 .phone[data-skin] { color: var(--text); font-family: var(--body-font); }
+
+/* Settings (stage 5E): every box has a fixed height, so a changed look or a
+   saved setting moves nothing on the page. */
+.settings { display: flex; flex-direction: column; gap: 14px; }
+.settings .status-line { height: 20px; font-size: 13px; color: var(--muted-text); }
+.setting-group { display: flex; flex-direction: column; gap: 6px; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.setting-row input[type='time'] { min-height: 44px; padding: 4px 8px; background: var(--sheet); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-small); }
+.btn.switch { min-width: 64px; }
+.btn.swatch { width: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.swatch-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border); }
+.fixed-note { min-height: 40px; }

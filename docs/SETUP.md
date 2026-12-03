@@ -912,3 +912,24 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
    ```
 
    It should show `false`. From stage 5E you change all of this in Settings.
+
+## 38. Phase 5, stage 5E: Settings, skins and backgrounds (3 December 2026)
+
+One **Settings** page, opened from the phone's Home (the **Settings** button at the bottom) and from the planner's **Menu**. It holds the skin, accent and background, the totals unit, the three notification switches and the reminder time, the coach link and Sign out. The cardio question ("How much cardio should your coach plan?") is on **Coach setup** and **Profile and gyms**. No database step: everything it saves was already in your account. The design is in `docs/TECHNICAL_DESIGN.md` Sections 7, 8 and 12.
+
+### BK. On your iPhone, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes). Open https://chalkandiron.vercel.app, and if the old screen shows, close the app and open it again.
+
+1. [ ] **Open Settings.** On Home, tap **Settings** (at the bottom, beside **Planner**). Under **Look** you see three skins (Chalk and Iron, Arcade, Liquid Color), **Accent** (Skin's own and seven colors) and **Background**.
+2. [ ] **Skins change at once.** Tap **Arcade**: the whole page turns deep purple with the Arcade fonts, with no reload and nothing jumping. Tap **Liquid Color**, then **Chalk and Iron**. Pick **Back**, start any workout and look at it in each skin (change skin in Settings between looks): every button, number and line is in the same place in all three; only the colors, fonts and corner shapes change.
+3. [ ] **Accents.** Tap a few accents (for example Pink, Green): the buttons and highlights change color at once. Tap **Skin's own** to go back to the skin's own color.
+4. [ ] **Backgrounds.** With **Chalk and Iron** chosen, tap **Steel plate**: a dark diamond-tread pattern fills the screen. Tap **Chalkboard**: a smeared slate with a tan frame around the screen edge. Nothing moves when it changes. Tap **Flat black** to go back. With Arcade or Liquid Color chosen, the background buttons are greyed out and say "Chalk and Iron skin only".
+5. [ ] **It stays.** Close the app completely and open it again: your skin, accent and background are still there.
+6. [ ] **Notification switches.** Under **Notifications**, tap **Rest alerts** to **Off**, then back to **On**. Do the same for **Coach cards** and **Daily reminder**. Each shows **Saved** at the top. Close and reopen the app: each switch is where you left it. If the line says "This phone has not allowed notifications yet", tap **Allow on this phone** and **Allow**.
+7. [ ] **Switches really switch.** With **Rest alerts** off, start a workout, log a set and lock the phone: no "Rest over" notification arrives. Turn it back on in Settings and repeat: it arrives. With **Coach cards** off, ask your coach for a small change: the card arrives in the app but no notification does.
+8. [ ] **Reminder time.** Turn **Daily reminder** on. Tap **Reminder time**, set it to 3 minutes from now, and wait with the phone locked (you need a workout planned today that you have not started; step BH step 2 shows how to send one). A notification reads "Today: " and the workout's name. Then set the time you actually want, or turn the reminder off.
+9. [ ] **The cardio question.** On your computer, open https://chalkandiron.vercel.app/planner/profile, tap **Your answers**, and find **How much cardio should your coach plan?** Pick **Short warm-ups or finishers**: a tick appears. Reload the page: it still shows your answer. The same question is in step 1 of **Coach setup**. (Optional: ask your coach "What cardio do you plan for me?" and it answers from your pick.)
+10. [ ] **Planner.** On your computer, open the planner, click **Menu**, then **Settings**: the same page opens; change the skin and the planner changes at once.
+
+**Passes:** every change shows at once, nothing moves or resizes, and everything is kept after reopening. **Fails:** a layout that jumps when you switch a skin, a setting that comes back as it was, or a switch that does not stop its notification. Tell the coding agent which step.
