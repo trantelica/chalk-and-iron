@@ -109,6 +109,7 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .pull { min-width: 120px; min-height: 44px; background: transparent; border: 0; color: var(--muted-text); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; }
 .phone-head { height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .phone-head > .row { min-width: 0; }
+.phone-head .clock-text { width: 76px; text-align: right; } /* a fixed box: the digits' width follows the skin's font, the box does not (spec rule 6) */
 .phone-head .lab { width: 104px; height: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; }
 .clock-text { font-size: 20px; line-height: 24px; height: 24px; overflow: hidden; white-space: nowrap; }
 .display.big { font-size: 24px; line-height: 30px; height: 30px; overflow: hidden; white-space: nowrap; }
