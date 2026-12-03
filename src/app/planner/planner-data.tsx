@@ -12,15 +12,22 @@ export interface Ex {
   id: string; name: string; muscle_group_id: string | null; focus_id: string | null; equipment_id: string | null;
   default_unit: 'lb' | 'kg' | 'bw'; work_seconds: number; rest_seconds: number; note: string; assisted: boolean; load_count: number;
   created_via: string; archived_at: string | null;
+  /** A cardio exercise (stage 5B). */
+  is_cardio?: boolean;
 }
 export interface Alt { id: string; exercise_id: string; tier: 'bodyweight' | 'basic_gym' | 'full_gym'; name: string; alternate_exercise_id: string | null }
 export interface Wk { id: string; name: string; archived_at: string | null }
-export interface Item { id: string; workout_id: string; position: number; exercise_id: string; sets: number; reps: number; rest_seconds: number | null; superset_letter: string | null }
+export interface Item {
+  id: string; workout_id: string; position: number; exercise_id: string; sets: number | null; reps: number | null; rest_seconds: number | null; superset_letter: string | null;
+  /** A cardio row (stage 5B): minutes, with distance and calories; then sets and reps are empty. */
+  minutes?: number | null; distance?: number | null; distance_unit?: string | null; calories?: number | null;
+}
 export interface Camp { id: string; name: string; start_date: string; week_count: number; status: 'draft' | 'active' | 'finished'; updated_at: string }
 export interface Day { id: string; campaign_id: string; week: number; weekday: number; workout_id: string }
 export interface Ovr {
   id: string; campaign_day_id: string; workout_item_id: string; exercise_id: string | null; sets: number | null; reps: number | null;
   weight_lb: number | null; weight_entered_value: number | null; weight_entered_unit: 'lb' | 'kg' | null; rest_seconds: number | null;
+  minutes?: number | null; distance?: number | null; distance_unit?: string | null; calories?: number | null;
 }
 export interface Shift { id: string; campaign_id: string; blank_week_starts_on: string }
 
@@ -77,13 +84,13 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
       sb.auth.getUser(),
       sb.from('profiles').select('time_zone').maybeSingle(),
       sb.from('vocabulary_terms').select('id, kind, name, parent_id, sort_order, archived_at').order('sort_order'),
-      sb.from('exercises').select('id, name, muscle_group_id, focus_id, equipment_id, default_unit, work_seconds, rest_seconds, note, assisted, load_count, created_via, archived_at').order('name'),
+      sb.from('exercises').select('id, name, muscle_group_id, focus_id, equipment_id, default_unit, work_seconds, rest_seconds, note, assisted, load_count, created_via, archived_at, is_cardio').order('name'),
       sb.from('exercise_alternates').select('id, exercise_id, tier, name, alternate_exercise_id'),
       sb.from('workouts').select('id, name, archived_at').order('name'),
-      sb.from('workout_items').select('id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter').order('position'),
+      sb.from('workout_items').select('id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter, minutes, distance, distance_unit, calories').order('position'),
       sb.from('campaigns').select('id, name, start_date, week_count, status, updated_at').order('created_at'),
       sb.from('campaign_days').select('id, campaign_id, week, weekday, workout_id'),
-      sb.from('campaign_day_overrides').select('id, campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, weight_entered_value, weight_entered_unit, rest_seconds'),
+      sb.from('campaign_day_overrides').select('id, campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, weight_entered_value, weight_entered_unit, rest_seconds, minutes, distance, distance_unit, calories'),
       sb.from('campaign_shifts').select('id, campaign_id, blank_week_starts_on'),
     ]);
     const bad = [terms, ex, alts, wk, items, camps, days, ovr, shifts].find((r) => r.error);

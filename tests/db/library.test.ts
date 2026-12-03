@@ -28,9 +28,11 @@ describe('a new account is seeded', () => {
     const rows = await db.as<{ n: number; alts: number; incomplete: number }>(u, `
       select count(*)::int as n,
              (select count(*)::int from exercise_alternates) as alts,
-             count(*) filter (where muscle_group_id is null or equipment_id is null)::int as incomplete
+             count(*) filter (where (muscle_group_id is null and not is_cardio) or equipment_id is null)::int as incomplete
       from exercises where created_via = 'starter'`);
-    expect(rows[0]).toEqual({ n: starter.exercises.length, alts: starter.exercises.length * 3, incomplete: 0 });
+    // Cardio exercises need no muscle group and no alternates (Nate, 30 Nov 2026).
+    const lifts = starter.exercises.filter((e: { cardio?: boolean }) => !e.cardio).length;
+    expect(rows[0]).toEqual({ n: starter.exercises.length, alts: lifts * 3, incomplete: 0 });
   });
 
   it('links an alternate to the library exercise of the same name', async () => {
@@ -206,7 +208,9 @@ describe('the vocabulary', () => {
     const [x] = await db.as<{ name: string; archived: boolean }>(u,
       `select v.name, v.archived_at is not null as archived from exercises e join vocabulary_terms v on v.id = e.focus_id where e.name = 'Dumbbell Hammer Curl'`);
     expect(x).toEqual({ name: 'brachialis', archived: true });
-    await db.as(u, `delete from vocabulary_terms where kind = 'equipment' and name = 'cardio machine'`);
+    // Every starter term is in use since the cardio exercises (stage 5B), so a new one is added and removed.
+    await db.as(u, `insert into vocabulary_terms (user_id, kind, name) values ($1, 'equipment', 'battle ropes')`, [u]);
+    await db.as(u, `delete from vocabulary_terms where kind = 'equipment' and name = 'battle ropes'`);
   });
 
   it('an exercise must use a term of the right kind, and a focus of its own muscle group', async () => {

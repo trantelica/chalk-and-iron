@@ -5,6 +5,7 @@
 // the server.
 
 import type { ExerciseUnit } from './units';
+import type { CardioRecordType } from './cardio';
 
 // ---------------------------------------------------------------- clocks
 
@@ -98,7 +99,7 @@ export function efficiency(parts: EfficiencyPart[]): number | null {
 // ---------------------------------------------------------------- sets
 
 export type SetType = 'warm_up' | 'working' | 'drop';
-export type RecordType = 'heaviest' | '6_plus' | '10_plus' | '20_plus' | 'most_reps';
+export type RecordType = 'heaviest' | '6_plus' | '10_plus' | '20_plus' | 'most_reps' | CardioRecordType;
 
 export interface SetFacts {
   id: string;
@@ -130,6 +131,9 @@ export const RECORD_LABEL: Record<RecordType, string> = {
   '10_plus': '10+ rep record',
   '20_plus': '20+ rep record',
   most_reps: 'Most reps',
+  longest_time: 'Longest time',
+  longest_distance: 'Longest distance',
+  most_calories: 'Most calories',
 };
 
 const counts = (s: SetFacts) => s.type !== 'warm_up'; // warm-ups never count (spec decision 7)
@@ -159,7 +163,7 @@ export function recordsEarned(prior: SetFacts[], next: SetFacts, kind: ExerciseK
 
 /** The celebration names the highest rep threshold beaten. */
 export function celebrationName(earned: RecordType[]): RecordType | null {
-  for (const t of ['20_plus', '10_plus', '6_plus', 'heaviest', 'most_reps'] as RecordType[]) {
+  for (const t of ['20_plus', '10_plus', '6_plus', 'heaviest', 'most_reps', 'longest_distance', 'longest_time', 'most_calories'] as RecordType[]) {
     if (earned.includes(t)) return t;
   }
   return null;

@@ -11,7 +11,8 @@ import { addProposal, type ProposalDraft } from './repeat';
 import { loadSessionRows } from './sessions';
 import type { ToolDef } from './tools';
 import {
-  alternatesInput, checkSupersets, exerciseFields, exerciseRefInput, exercisePayload, liveExercise, loadLibrary, newExerciseInput, newExercisePayloads,
+  alternatesInput, caloriesInput, cardioRowPayload, checkSupersets, distanceInput, exerciseFields, exerciseRefInput, exercisePayload, isCardioRef, liveExercise,
+  loadLibrary, minutesInput, newCardioOf, newExerciseInput, newExercisePayloads,
   norm, priorityValues, Problems, repsInput, resolveExercise, restInput, setsInput, summaryLines, supersetInput, term, UUID, versionOf, weightInput, weightPounds,
   type Library, type NewExercise, type Row,
 } from './propose';
@@ -51,6 +52,7 @@ const nameOfRef = (r: ReturnType<typeof resolveExercise>) => (r.kind === 'new' ?
 const exerciseInput = z.object({
   summary_lines: summaryLines,
   exercise: exerciseRefInput.optional().describe('To edit an exercise, its id or exact name. Leave out to propose a new one.'),
+  cardio: exerciseFields.cardio,
   name: exerciseFields.name.optional(),
   muscle_group: exerciseFields.muscle_group.optional(),
   focus: exerciseFields.focus,
@@ -69,7 +71,7 @@ async function proposeExercise(c: Caller, a: z.infer<typeof exerciseInput>) {
   const edited = exercise === undefined ? undefined : liveExercise(library, exercise, 'exercise');
   const mode = edited ? 'edit' : 'new';
   if (edited && !Object.values(fields).some((v) => v !== undefined)) {
-    problems.add('(inputs)', `Say what to change about "${edited.name}": any of name, muscle_group, focus, equipment, default_unit, work_seconds, rest_seconds, note or alternates.`);
+    problems.add('(inputs)', `Say what to change about "${edited.name}": any of name, muscle_group, focus, equipment, ${edited.is_cardio ? '' : 'default_unit, work_seconds, rest_seconds, '}note or alternates.`);
   }
   const payload = exercisePayload(fields, library, '', mode, problems, edited);
   problems.check('propose_exercise');
@@ -84,10 +86,13 @@ async function proposeExercise(c: Caller, a: z.infer<typeof exerciseInput>) {
 
 const workoutItemInput = z.object({
   exercise: exerciseRefInput.describe('An exercise id or exact name from the library, or the name of one in new_exercises.'),
-  sets: setsInput,
-  reps: repsInput,
-  rest_seconds: restInput.optional().describe('Rest in seconds. Leave out to use the exercise\'s own rest.'),
-  superset: supersetInput.optional().describe('A letter shared by the two or three exercises that make a superset, each with the same number of sets.'),
+  sets: setsInput.optional().describe('For a lift (needed): sets, 1 to 12. A cardio row has none.'),
+  reps: repsInput.optional().describe('For a lift (needed): reps, 1 to 50. A cardio row has none.'),
+  rest_seconds: restInput.optional().describe('Rest in seconds. Leave out to use the exercise\'s own rest. Not for a cardio row.'),
+  superset: supersetInput.optional().describe('A letter shared by the two or three exercises that make a superset, each with the same number of sets. Not for a cardio row.'),
+  minutes: minutesInput.optional().describe('For a cardio exercise (needed): the row\'s minutes, 1 to 240. Its time budget is the minutes.'),
+  distance: distanceInput.optional(),
+  calories: caloriesInput.optional(),
 }).strict();
 type WorkoutItem = z.infer<typeof workoutItemInput>;
 
@@ -98,15 +103,36 @@ const newExercisesInput = z.array(newExerciseInput).max(20, 'At most 20 new exer
 /** Maps a new exercise's lower-cased name to its name, for rows that name one this proposal brings. */
 const newNamesOf = (list: NewExercise[] | undefined) => new Map((list ?? []).map((x) => [norm(x.name), x.name.trim()]));
 
-interface CheckedItem { payload: Record<string, unknown>; row: Row; resolved: ReturnType<typeof resolveExercise> }
+interface CheckedItem { payload: Record<string, unknown>; row: Row; resolved: ReturnType<typeof resolveExercise>; cardio: boolean }
 
-function checkItems(items: WorkoutItem[], library: Library, newNames: Map<string, string>, at: string, problems: Problems): CheckedItem[] {
+/** A cardio row has minutes and none of a lift's fields; a lifting row has sets and reps and no minutes, distance or calories (stage 5B). */
+function checkRowKind(it: Partial<WorkoutItem>, name: string, cardio: boolean, at: string, problems: Problems, lift: Array<keyof WorkoutItem> = ['sets', 'reps']) {
+  if (cardio) {
+    if (it.minutes === undefined) problems.add(`${at}.minutes`, `"${name}" is a cardio exercise: give its minutes (1 to 240), with distance and calories if you like.`);
+    for (const f of ['sets', 'reps', 'rest_seconds', 'superset'] as const) {
+      if (it[f] !== undefined) problems.add(`${at}.${f}`, `"${name}" is a cardio exercise: it has minutes, distance and calories, not ${f}. Leave it out.`);
+    }
+  } else {
+    for (const f of lift) if (it[f] === undefined) problems.add(`${at}.${f}`, `"${name}" needs ${f}.`);
+    for (const f of ['minutes', 'distance', 'calories'] as const) {
+      if (it[f] !== undefined) problems.add(`${at}.${f}`, `"${name}" is not a cardio exercise, so it has no ${f}. Plan it in sets and reps, or use a cardio exercise.`);
+    }
+  }
+}
+
+function checkItems(items: WorkoutItem[], library: Library, newNames: Map<string, string>, at: string, problems: Problems, newCardio: Set<string> = new Set()): CheckedItem[] {
   const out = items.map((it, i) => {
     const resolved = resolveExercise(library, newNames, it.exercise, `${at}[${i}].exercise`);
+    const cardio = isCardioRef(resolved, newCardio);
+    checkRowKind(it, nameOfRef(resolved), cardio, `${at}[${i}]`, problems);
+    if (cardio) {
+      return { resolved, cardio, row: { exercise: nameOfRef(resolved), letter: null, sets: 1 }, payload: { ...refOf(resolved), ...cardioRowPayload(it) } };
+    }
     const letter = it.superset ? it.superset.toUpperCase() : null;
     return {
       resolved,
-      row: { exercise: nameOfRef(resolved), letter, sets: it.sets },
+      cardio,
+      row: { exercise: nameOfRef(resolved), letter, sets: it.sets ?? 1 },
       payload: {
         ...refOf(resolved), sets: it.sets, reps: it.reps,
         ...(it.rest_seconds !== undefined ? { rest_seconds: it.rest_seconds } : {}),
@@ -156,7 +182,7 @@ async function proposeWorkout(c: Caller, a: z.infer<typeof workoutInput>) {
   }
   if (a.new_exercises?.length && a.items === undefined) problems.add('new_exercises', 'New exercises are used by the items. Give the items that name them.');
   const newExercises = newExercisePayloads(a.new_exercises, library, problems);
-  const items = a.items ? checkItems(a.items, library, newNamesOf(a.new_exercises), 'items', problems) : undefined;
+  const items = a.items ? checkItems(a.items, library, newNamesOf(a.new_exercises), 'items', problems, newCardioOf(a.new_exercises)) : undefined;
   problems.check('propose_workout');
   const payload = {
     ...(edited ? { workout_id: edited.id } : {}),
@@ -178,6 +204,9 @@ const overrideInput = z.object({
   reps: repsInput.optional(),
   weight: weightInput.optional(),
   rest_seconds: restInput.optional(),
+  minutes: minutesInput.optional().describe('For a cardio row: that day\'s minutes.'),
+  distance: distanceInput.optional(),
+  calories: caloriesInput.optional(),
 }).strict();
 
 const campaignDayInput = z.object({
@@ -207,7 +236,7 @@ const campaignInput = z.object({
 }).strict();
 
 interface CampaignRow { id: string; name: string; status: string; week_count: number; version: number }
-interface ItemRow { id: string; workout_id: string; position: number; exercise_id: string; sets: number; superset_letter: string | null }
+interface ItemRow { id: string; workout_id: string; position: number; exercise_id: string; sets: number | null; superset_letter: string | null }
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -250,13 +279,14 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
 
   const newExercises = newExercisePayloads(a.new_exercises, library, problems);
   const newNames = newNamesOf(a.new_exercises);
+  const newCardio = newCardioOf(a.new_exercises);
 
   // New workouts first: days and overrides can name them.
   const wnames = new Map<string, string>();
   const newWorkouts = (a.new_workouts ?? []).map((w, i) => {
     if (wnames.has(norm(w.name))) problems.add(`new_workouts[${i}].name`, `Two new workouts are named "${w.name}". Give each its own name.`);
     wnames.set(norm(w.name), w.name.trim());
-    const items = checkItems(w.items, library, newNames, `new_workouts[${i}].items`, problems);
+    const items = checkItems(w.items, library, newNames, `new_workouts[${i}].items`, problems, newCardio);
     return { name: w.name, checked: items, payload: { ref: w.name.trim(), name: w.name, items: items.map((x) => x.payload) } };
   });
 
@@ -278,6 +308,7 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
   const itemRows = await inChunks<ItemRow>('workout items read', libraryIds, (ids) =>
     c.db.from('workout_items').select('id, workout_id, position, exercise_id, sets, superset_letter').in('workout_id', ids) as never);
   const exerciseName = new Map(library.exercises.map((e) => [e.id, e.name]));
+  const exerciseCardio = new Map(library.exercises.map((e) => [e.id, e.is_cardio]));
 
   const weekCount = a.week_count ?? edited?.week_count ?? 6;
   const seen = new Set<string>();
@@ -292,17 +323,17 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
     if (!wk) return { week: d.week, weekday: d.weekday };
 
     // The rows of that day's workout, in order.
-    const rows: Array<{ ref: { exercise_id?: string; new_exercise?: string }; name: string; sets: number; letter: string | null }> = wk.kind === 'new'
-      ? newWorkouts.find((w) => norm(w.name) === norm(wk.name))!.checked.map((x) => ({ ref: refOf(x.resolved), name: nameOfRef(x.resolved), sets: x.row.sets, letter: x.row.letter }))
+    const rows: Array<{ ref: { exercise_id?: string; new_exercise?: string }; name: string; sets: number; letter: string | null; cardio: boolean }> = wk.kind === 'new'
+      ? newWorkouts.find((w) => norm(w.name) === norm(wk.name))!.checked.map((x) => ({ ref: refOf(x.resolved), name: nameOfRef(x.resolved), sets: x.row.sets, letter: x.row.letter, cardio: x.cardio }))
       : itemRows.filter((r) => r.workout_id === wk.row.id).sort((p, q) => p.position - q.position)
-        .map((r) => ({ ref: { exercise_id: r.exercise_id }, name: exerciseName.get(r.exercise_id) ?? 'An exercise', sets: r.sets, letter: r.superset_letter }));
+        .map((r) => ({ ref: { exercise_id: r.exercise_id }, name: exerciseName.get(r.exercise_id) ?? 'An exercise', sets: r.sets ?? 1, letter: r.superset_letter, cardio: !!exerciseCardio.get(r.exercise_id) }));
     const overrides: Array<Record<string, unknown>> = [];
     const setsAt = new Map<number, number>();
     const touched = new Set<number>();
     (d.overrides ?? []).forEach((o, k) => {
       const oat = `${at}.overrides[${k}]`;
-      if ([o.swap_to, o.sets, o.reps, o.weight, o.rest_seconds].every((v) => v === undefined)) {
-        problems.add(oat, `Say what changes for "${o.exercise}" that day: swap_to, sets, reps, weight or rest_seconds.`);
+      if ([o.swap_to, o.sets, o.reps, o.weight, o.rest_seconds, o.minutes, o.distance, o.calories].every((v) => v === undefined)) {
+        problems.add(oat, `Say what changes for "${o.exercise}" that day: swap_to, sets, reps, weight or rest_seconds (for a cardio row: swap_to, minutes, distance or calories).`);
       }
       const named = resolveExercise(library, newNamesOf(a.new_exercises), o.exercise, `${oat}.exercise`);
       const matches = rows.map((r, idx) => ({ r, idx })).filter(({ r }) => (named.kind === 'new' ? r.ref.new_exercise === named.name : r.ref.exercise_id === named.row.id));
@@ -322,7 +353,26 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
       if (touched.has(hit.idx)) problems.add(oat, `${label}: row ${hit.idx + 1} (${hit.r.name}) has two overrides. Give each row one.`);
       touched.add(hit.idx);
       const out: Record<string, unknown> = { item: hit.idx };
-      if (o.swap_to !== undefined) Object.assign(out, refOf(resolveExercise(library, newNamesOf(a.new_exercises), o.swap_to, `${oat}.swap_to`)));
+      // A cardio row changes its minutes, distance and calories; a lifting row its sets, reps, weight and rest (stage 5B).
+      if (hit.r.cardio) {
+        for (const f of ['sets', 'reps', 'weight', 'rest_seconds'] as const) {
+          if (o[f] !== undefined) problems.add(`${oat}.${f}`, `${label}: "${hit.r.name}" is a cardio row: change its minutes, distance or calories, not ${f}.`);
+        }
+        if (o.minutes !== undefined) out.minutes = o.minutes;
+        if (o.distance !== undefined) Object.assign(out, { distance: o.distance.value, distance_unit: o.distance.unit });
+        if (o.calories !== undefined) out.calories = o.calories;
+      } else {
+        for (const f of ['minutes', 'distance', 'calories'] as const) {
+          if (o[f] !== undefined) problems.add(`${oat}.${f}`, `${label}: "${hit.r.name}" is not a cardio row, so it has no ${f}.`);
+        }
+      }
+      if (o.swap_to !== undefined) {
+        const to = resolveExercise(library, newNamesOf(a.new_exercises), o.swap_to, `${oat}.swap_to`);
+        if (isCardioRef(to, newCardio) !== hit.r.cardio) {
+          problems.add(`${oat}.swap_to`, `${label}: a cardio row swaps only to another cardio exercise, and a lift only to another lift. "${nameOfRef(to)}" ${hit.r.cardio ? 'is not' : 'is'} cardio.`);
+        }
+        Object.assign(out, refOf(to));
+      }
       if (o.sets !== undefined) { out.sets = o.sets; setsAt.set(hit.idx, o.sets); }
       if (o.reps !== undefined) out.reps = o.reps;
       if (o.weight !== undefined) Object.assign(out, weightPounds(o.weight, `${oat}.weight`, problems) ?? {});
@@ -363,7 +413,7 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
 
 // ---------------------------------------------------------------- propose_today_change
 
-const ACTIONS = ['swap', 'set_sets', 'set_reps', 'set_weight', 'set_rest', 'add', 'remove', 'reorder', 'break_superset'] as const;
+const ACTIONS = ['swap', 'set_sets', 'set_reps', 'set_weight', 'set_rest', 'set_cardio', 'add', 'remove', 'reorder', 'break_superset'] as const;
 /** What each action takes besides "action" and "exercise". */
 const TAKES: Record<(typeof ACTIONS)[number], { needs: string[]; may: string[] }> = {
   swap: { needs: ['exercise', 'to_exercise'], may: [] },
@@ -371,7 +421,10 @@ const TAKES: Record<(typeof ACTIONS)[number], { needs: string[]; may: string[] }
   set_reps: { needs: ['exercise', 'reps'], may: [] },
   set_weight: { needs: ['exercise', 'weight'], may: [] },
   set_rest: { needs: ['exercise', 'rest_seconds'], may: [] },
-  add: { needs: ['exercise', 'sets', 'reps'], may: ['weight', 'rest_seconds', 'position'] },
+  // A cardio row's minutes, distance and calories (stage 5B).
+  set_cardio: { needs: ['exercise'], may: ['minutes', 'distance', 'calories'] },
+  // A lift needs sets and reps; a cardio exercise needs minutes instead (checked below).
+  add: { needs: ['exercise'], may: ['sets', 'reps', 'weight', 'rest_seconds', 'position', 'minutes', 'distance', 'calories'] },
   remove: { needs: ['exercise'], may: [] },
   reorder: { needs: ['exercise', 'position'], may: [] },
   break_superset: { needs: [], may: ['exercise', 'superset'] },
@@ -386,10 +439,13 @@ const changeInput = z.object({
   weight: weightInput.optional(),
   rest_seconds: restInput.optional(),
   position: z.number().int().min(1, 'position counts from 1.').max(40).optional().describe('For reorder and add: the place among today\'s exercises, from 1 (a superset counts once).'),
+  minutes: minutesInput.optional().describe('For set_cardio, or add of a cardio exercise (needed then): the cardio row\'s minutes, 1 to 240.'),
+  distance: distanceInput.optional(),
+  calories: caloriesInput.optional(),
   superset: supersetInput.optional().describe('For break_superset: the superset\'s letter.'),
 }).strict();
 
-interface TodayRow { id: string; name: string; state: string; logged: number; sets: number; letter: string | null }
+interface TodayRow { id: string; name: string; state: string; logged: number; sets: number; letter: string | null; cardio: boolean }
 
 /** Today's exercises as the change will meet them: the running workout if there is one, otherwise today's plan. */
 async function todayRows(c: Caller, library: Library): Promise<{ date: string; rows: TodayRow[]; live: boolean }> {
@@ -404,7 +460,7 @@ async function todayRows(c: Caller, library: Library): Promise<{ date: string; r
       .map((e) => {
         const b = blocks.get(e.block_id);
         return {
-          id: e.exercise_id, name: names.get(e.exercise_id) ?? e.exercise_name_then, state: e.state, sets: e.planned,
+          id: e.exercise_id, name: names.get(e.exercise_id) ?? e.exercise_name_then, state: e.state, sets: e.planned, cardio: !!e.cardio,
           logged: sd.sets.filter((s) => s.sessionExerciseId === e.id).length,
           letter: b && !b.broken_at && !b.broken_from_block_id ? b.superset_letter : null,
         };
@@ -417,7 +473,7 @@ async function todayRows(c: Caller, library: Library): Promise<{ date: string; r
       ? 'Today\'s workout is already finished, so there is nothing left to change today. If the user wants something different for a later day, propose it for the library or the campaign instead.'
       : 'There is no workout planned for today and none running, so there is nothing to change. If the user wants a workout today, ask them what they want, then use propose_workout or propose_campaign.');
   }
-  const rows = view.workout.items.map((i) => ({ id: i.exerciseId, name: names.get(i.exerciseId) ?? 'An exercise', state: 'open', logged: 0, sets: i.sets, letter: i.superset }));
+  const rows = view.workout.items.map((i) => ({ id: i.exerciseId, name: names.get(i.exerciseId) ?? 'An exercise', state: 'open', logged: 0, sets: i.sets, letter: i.superset, cardio: !!i.cardio }));
   return { date, rows, live: false };
 }
 
@@ -434,7 +490,7 @@ async function proposeTodayChange(c: Caller, a: z.infer<typeof todayInput>) {
   a.changes.forEach((ch, i) => {
     const at = `changes[${i}]`;
     const takes = TAKES[ch.action];
-    const given = (['exercise', 'to_exercise', 'sets', 'reps', 'weight', 'rest_seconds', 'position', 'superset'] as const).filter((k) => ch[k] !== undefined);
+    const given = (['exercise', 'to_exercise', 'sets', 'reps', 'weight', 'rest_seconds', 'position', 'superset', 'minutes', 'distance', 'calories'] as const).filter((k) => ch[k] !== undefined);
     for (const k of takes.needs) if (ch[k as keyof typeof ch] === undefined) problems.add(`${at}.${k}`, `${ch.action} needs "${k}".`);
     for (const k of given) if (!takes.needs.includes(k) && !takes.may.includes(k)) problems.add(`${at}.${k}`, `${ch.action} does not take "${k}". Leave it out.`);
     if (ch.action === 'break_superset' && ch.exercise === undefined && ch.superset === undefined) problems.add(at, 'break_superset needs the superset\'s letter, or any one of its members as "exercise".');
@@ -456,7 +512,18 @@ async function proposeTodayChange(c: Caller, a: z.infer<typeof todayInput>) {
     }
 
     const ex = liveExercise(library, ch.exercise!, `${at}.exercise`);
+    if (ch.action === 'add' && ex.is_cardio) {
+      // A cardio exercise is added as a cardio row: minutes, with distance and calories (stage 5B).
+      checkRowKind(ch, ex.name, true, at, problems);
+      if (ch.weight) problems.add(`${at}.weight`, `"${ex.name}" is a cardio exercise and takes no weight.`);
+      const row: Record<string, unknown> = { action: 'add', exercise_id: ex.id, ...cardioRowPayload(ch) };
+      if (ch.position !== undefined) row.position = ch.position;
+      rows.splice(Math.min((ch.position ?? rows.length + 1) - 1, rows.length), 0, { id: ex.id, name: ex.name, state: 'open', logged: 0, sets: 1, letter: null, cardio: true });
+      out.push(row);
+      return;
+    }
     if (ch.action === 'add') {
+      checkRowKind(ch, ex.name, false, at, problems);
       const row: Record<string, unknown> = { action: 'add', exercise_id: ex.id, sets: ch.sets, reps: ch.reps };
       if (ch.weight) {
         if (ex.default_unit === 'bw') problems.add(`${at}.weight`, `"${ex.name}" is a bodyweight exercise and takes no weight.`);
@@ -464,7 +531,7 @@ async function proposeTodayChange(c: Caller, a: z.infer<typeof todayInput>) {
       }
       if (ch.rest_seconds !== undefined) row.rest_seconds = ch.rest_seconds;
       if (ch.position !== undefined) row.position = ch.position;
-      rows.splice(Math.min((ch.position ?? rows.length + 1) - 1, rows.length), 0, { id: ex.id, name: ex.name, state: 'open', logged: 0, sets: ch.sets!, letter: null });
+      rows.splice(Math.min((ch.position ?? rows.length + 1) - 1, rows.length), 0, { id: ex.id, name: ex.name, state: 'open', logged: 0, sets: ch.sets ?? 1, letter: null, cardio: false });
       out.push(row);
       return;
     }
@@ -479,14 +546,33 @@ async function proposeTodayChange(c: Caller, a: z.infer<typeof todayInput>) {
       return;
     }
     const row: Record<string, unknown> = { action: ch.action, exercise_id: ex.id };
+    if (mine.cardio && ['set_sets', 'set_reps', 'set_weight', 'set_rest'].includes(ch.action)) {
+      problems.add(`${at}.action`, `"${ex.name}" is a cardio row: use set_cardio to change its minutes, distance or calories.`);
+      return;
+    }
+    if (!mine.cardio && ch.action === 'set_cardio') {
+      problems.add(`${at}.action`, `"${ex.name}" is not a cardio row: change its sets, reps, weight or rest instead.`);
+      return;
+    }
     switch (ch.action) {
       case 'swap': {
         const to = liveExercise(library, ch.to_exercise!, `${at}.to_exercise`);
         if (to.id === ex.id) problems.add(`${at}.to_exercise`, 'That is the same exercise. Swap to a different one.');
+        if (to.is_cardio !== mine.cardio) {
+          problems.add(`${at}.to_exercise`, `A cardio row swaps only to another cardio exercise, and a lift only to another lift. "${to.name}" ${mine.cardio ? 'is not' : 'is'} cardio: remove one and add the other instead.`);
+        }
         row.to_exercise_id = to.id;
         rows = rows.map((r) => (r === mine ? { ...r, id: to.id, name: to.name } : r));
         break;
       }
+      case 'set_cardio':
+        if (ch.minutes === undefined && ch.distance === undefined && ch.calories === undefined) {
+          problems.add(at, `set_cardio needs at least one of minutes, distance or calories for "${ex.name}".`);
+        }
+        Object.assign(row, ch.minutes !== undefined ? { minutes: ch.minutes } : {},
+          ch.distance ? { distance: ch.distance.value, distance_unit: ch.distance.unit } : {},
+          ch.calories !== undefined ? { calories: ch.calories } : {});
+        break;
       case 'set_sets':
         if (live && ch.sets! < mine.logged) problems.add(`${at}.sets`, `"${ex.name}" already has ${mine.logged} sets logged, so it cannot go down to ${ch.sets}. Use ${mine.logged} or more.`);
         row.sets = ch.sets;
@@ -580,6 +666,8 @@ const profileInput = z.object({
   workout_minutes: z.number().int('workout_minutes must be a whole number.').min(10, 'workout_minutes is at least 10.').max(240, 'workout_minutes is at most 240.').nullable().optional(),
   days_per_week: z.number().int('days_per_week must be a whole number.').min(1, 'days_per_week is 1 to 7.').max(7, 'days_per_week is 1 to 7.').nullable().optional(),
   variety: nullableEnum(['familiar', 'some', 'lots'], 'variety'),
+  // "How much cardio should your coach plan?" (stage 5B): none, short warm-ups or finishers, or sessions of its own.
+  cardio_plan: nullableEnum(['none', 'short', 'sessions'], 'cardio_plan'),
   exercises_liked: text('exercises_liked'),
   exercises_to_avoid: text('exercises_to_avoid'),
   how_to_coach_me: text('how_to_coach_me'),
@@ -588,7 +676,7 @@ const profileInput = z.object({
 
 const PROFILE_FIELDS = [
   'goals', 'injuries_and_limits', 'weekly_schedule', 'notes', 'coach_style', 'experience', 'priorities', 'progression_pace', 'workout_minutes',
-  'days_per_week', 'variety', 'exercises_liked', 'exercises_to_avoid', 'how_to_coach_me',
+  'days_per_week', 'variety', 'cardio_plan', 'exercises_liked', 'exercises_to_avoid', 'how_to_coach_me',
 ] as const;
 
 interface GymRow { id: string; name: string; archived_at: string | null; version: number }

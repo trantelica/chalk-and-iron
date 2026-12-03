@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { makeDb, starter, type Db } from './harness';
 import { fillAccount } from './fixtures';
 
+// A cardio entry names a cardio exercise: the person's own Outdoor Run, looked up by the server.
+const outdoorRun = async (u: string) => (await db.server<{ id: string }>(`select id from exercises where user_id = $1 and name = 'Outdoor Run'`, [u]))[0].id;
 let db: Db;
 let admin: string;
 
@@ -130,7 +132,7 @@ describe('resetting a locked-out person', () => {
       expect(await db.as(sam, `select count(*)::int as n from exercises`, [], { issuedAt: before, coach })).toEqual([{ n: 0 }]);
       expect(await db.as(sam, `select count(*)::int as n from profiles`, [], { issuedAt: before, coach })).toEqual([{ n: 0 }]);
     }
-    await expect(db.as(sam, `insert into cardio_logs (user_id, local_date, type, duration_seconds) values ($1, '2026-11-17', 'Run', 60)`, [sam], { issuedAt: before })).rejects.toThrow();
+    await expect(db.as(sam, `insert into cardio_logs (user_id, local_date, exercise_id, duration_seconds) values ($1, '2026-11-17', $2, 60)`, [sam, await outdoorRun(sam)], { issuedAt: before })).rejects.toThrow();
     // Opening the link works once, and a pass issued after it works again.
     const [{ who }] = await db.server<{ who: string }>(`select redeem_reset($1) as who`, [code]);
     expect(who).toBe(sam);
@@ -155,7 +157,7 @@ describe('resetting a locked-out person', () => {
       expect(await db.as(sam, `select count(*)::int as n from exercises`, [], { issuedAt: after, signedInAt: before, coach })).toEqual([{ n: 0 }]);
       expect(await db.as(sam, `select count(*)::int as n from profiles`, [], { issuedAt: after, signedInAt: before, coach })).toEqual([{ n: 0 }]);
     }
-    await expect(db.as(sam, `insert into cardio_logs (user_id, local_date, type, duration_seconds) values ($1, '2026-11-17', 'Run', 60)`, [sam], { issuedAt: after, signedInAt: before })).rejects.toThrow();
+    await expect(db.as(sam, `insert into cardio_logs (user_id, local_date, exercise_id, duration_seconds) values ($1, '2026-11-17', $2, 60)`, [sam, await outdoorRun(sam)], { issuedAt: after, signedInAt: before })).rejects.toThrow();
     // A pass issued in the same whole second as the reset, just before it, is refused too.
     const [{ cut }] = await db.server<{ cut: number }>(`select extract(epoch from sign_ins_cut_at)::int as cut from profiles where id = $1`, [sam]);
     expect(await db.as(sam, `select count(*)::int as n from profiles`, [], { issuedAt: cut - 1 })).toEqual([{ n: 0 }]);

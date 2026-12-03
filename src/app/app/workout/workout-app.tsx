@@ -11,9 +11,10 @@ import {
   recordsToday, reopenSession, setDetails, setsDone, setsPlanned, skipBlock, skipRest, startExercise, startSession, swapExercise,
   toggleSet, toHistory, undoBreak, volumeOf, lastLoggedSetUndo,
   addSetToBlock, removeSetFromBlock, canDeleteSet, blockOfKey, setBlockRest, blockRest, canRemoveSet, isPaused, pauseSession, resumeSession,
-  blockSetCount, pairedIndex, swapBlocked, canAddSet, baseOf,
+  blockSetCount, pairedIndex, swapBlocked, canAddSet, baseOf, logCardio, swapKindMismatch,
   type History, type LogInput, type PlanItem, type Session,
 } from '@/rules/session';
+import { cardioLogProblem, cardioText, defaultCardioPlan, logFromPlan, type CardioLog, type CardioPlan, type DistanceUnit } from '@/rules/cardio';
 import {
   applyServerRecords, exerciseConfirmChange, exerciseCreateChange, finishOtherChange, mergeHistory, noteChange, pendingChoices, restChange,
   idsToAskReplaced, sessionChanges, unitChange, wasReplaced, type LibraryFacts, type SwapMadeExercise,
@@ -38,6 +39,8 @@ export interface LibExercise {
   id: string; name: string; muscle: string; equipment: string; unit: 'lb' | 'kg' | 'bw'; work: number; rest: number; note: string;
   assisted: boolean; loadCount: number; alternates: { tier: 'bodyweight' | 'basic_gym' | 'full_gym'; name: string }[];
   muscleId: string | null; focusId: string | null; equipmentId: string | null;
+  /** A cardio exercise (stage 5B): planned and logged in minutes. */
+  isCardio?: boolean;
 }
 
 const termName = (vocab: VocabTerm[], id: string | null) => (id ? vocab.find((v) => v.id === id)?.name ?? '' : '');
@@ -53,15 +56,17 @@ function libFromMade(x: SwapMadeExercise, vocab: VocabTerm[]): LibExercise {
 export interface LibWorkout {
   id: string; name: string;
   /** When this workout was last started (ISO), for the chooser's "Recently used" list; null if never. */
-  lastUsed?: string | null; items: { exerciseId: string; sets: number; reps: number; rest: number | null; superset: string | null }[];
+  lastUsed?: string | null; items: { exerciseId: string; sets: number; reps: number; rest: number | null; superset: string | null; cardio?: CardioPlan | null }[];
 }
 
 const TIER: Record<string, string> = { bodyweight: 'Bodyweight', basic_gym: 'Basic gym', full_gym: 'Full gym' };
 
-function toPlan(e: LibExercise, sets: number, reps: number, rest: number | null, superset: string | null): PlanItem {
+function toPlan(e: LibExercise, sets: number, reps: number, rest: number | null, superset: string | null, cardio: CardioPlan | null = null): PlanItem {
   return {
     exerciseId: e.id, name: e.name, muscle: e.muscle, equipment: e.equipment, unit: e.unit, assisted: e.assisted, loadCount: e.loadCount,
     work: e.work, rest: rest ?? e.rest, sets, reps, superset, alternates: e.alternates,
+    // A cardio exercise is a cardio row: its plan, or the default minutes when none is given (stage 5B).
+    ...(e.isCardio ? { isCardio: true, cardio: cardio ?? defaultCardioPlan() } : {}),
   };
 }
 
@@ -405,7 +410,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   /** Today's planned workout, with that day's overrides, as the session's plan. */
   const todayPlan = useMemo(() => (todayWorkout?.items ?? []).flatMap((i) => {
     const x = libById.get(i.exerciseId);
-    return x ? [{ ...toPlan(x, i.sets, i.reps, i.rest, i.superset), weightLb: i.weightLb }] : [];
+    return x ? [{ ...toPlan(x, i.sets, i.reps, i.rest, i.superset, i.cardio ?? null), weightLb: i.weightLb }] : [];
   }), [todayWorkout, libById]);
   const startTodayNow = () => { if (todayWorkout) void begin(todayWorkout.name, todayPlan, todayWorkout.workoutId, todayWorkout); };
 
@@ -564,6 +569,19 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     if (name) { flash(`New record: ${RECORD_LABEL[name]} on ${e.name}`); fx.record({ label: RECORD_LABEL[name], detail: e.name }); }
   }
 
+  /** Logs the cardio row on screen (stage 5B; the cardio screens come in stage 5D). */
+  function onCardio(log: CardioLog) {
+    const t = Date.now();
+    const out = logCardio(s, log, history, t);
+    commit(out.session);
+    setUndo(e.key);
+    setTimeout(() => setUndo((u) => (u === e.key ? null : u)), 6000);
+    const name = celebrationName(out.earned);
+    fx.dust(document.getElementById('log-btn'));
+    // A cardio record in a workout gets the record celebration (spec Section 2).
+    if (name) { flash(`New record: ${RECORD_LABEL[name]} on ${e.name}`); fx.record({ label: RECORD_LABEL[name], detail: e.name }); }
+  }
+
   function finish() {
     const t = Date.now();
     const fin = finishSession(s, t);
@@ -592,17 +610,22 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
 
   function swapTo(target: LibExercise) {
     const sets = e.logs.length ? setsLeft : e.types.length;
-    commit(swapExercise(s, e.key, toPlan(target, sets, e.plannedReps, null, null), seedOf, Date.now()));
+    // A cardio row swaps only to another cardio exercise, and a lift only to another lift (stage 5B).
+    const plan = toPlan(target, sets, e.plannedReps, null, null, e.cardio ?? null);
+    if (swapKindMismatch(e, plan)) { flash(e.cardio ? 'A cardio row swaps only to another cardio exercise.' : 'A lift swaps only to another lift.'); return; }
+    commit(swapExercise(s, e.key, plan, seedOf, Date.now()));
     setSheet(null);
   }
 
   /** The alternate is not in the library: it joins it at once, then the swap goes ahead (spec Section 2, Quick-swap). */
   function makeAndSwap(tier: Tier, name: string) {
     const orig = libById.get(e.exerciseId);
-    const x = suggestSwapMade(crypto.randomUUID(), name, tier, {
-      muscleId: orig?.muscleId ?? null, focusId: orig?.focusId ?? null, unit: e.unit, work: e.work, rest: orig?.rest ?? e.rest,
+    const x0 = suggestSwapMade(crypto.randomUUID(), name, tier, {
+      muscleId: orig?.muscleId ?? null, focusId: orig?.focusId ?? null, unit: e.unit, work: e.cardio ? orig?.work ?? 45 : e.work, rest: orig?.rest ?? e.rest,
     }, vocabulary);
-    const lib = libFromMade(x, vocabulary);
+    // An alternate of a cardio exercise is a cardio exercise too (stage 5B).
+    const x = e.cardio ? { ...x0, is_cardio: true, default_unit: 'bw' as const } : x0;
+    const lib = { ...libFromMade(x, vocabulary), ...(e.cardio ? { isCardio: true } : {}) };
     box.addFirst(exerciseCreateChange(x)); // ahead of the workout change that names it
     setMade((m) => { const next = [...m, lib]; writeStore(K('made'), next); return next; });
     const from = e.name;
@@ -723,10 +746,16 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       />
 
       <div className="last-time muted hide-typing">
-        {lastSession ? `Last time: ${lastSession.sets.map((x) => `${unit === 'bw' || x.lb === null ? '1 BW' : displayNum(fromPounds(x.lb, unit))}${unit === 'bw' ? '' : ' ' + unit} × ${x.reps}`).join(' · ')}` : 'No history yet for this exercise'}
+        {lastSession ? `Last time: ${lastSession.sets.map((x) => x.cardio ? cardioText(x.cardio) : `${unit === 'bw' || x.lb === null ? '1 BW' : displayNum(fromPounds(x.lb, unit))}${unit === 'bw' ? '' : ' ' + unit} × ${x.reps}`).join(' · ')}` : 'No history yet for this exercise'}
       </div>
 
-      {!paused && <Entry
+      {!paused && e.cardio && <CardioEntry
+        key={`${e.key}-${round}`}
+        plan={e.cardio} disabled={!block.started || done} mainLabel={mainLabel}
+        onMain={() => onMain(null)} onLog={onCardio}
+        undo={undo === e.key ? () => { commit(lastLoggedSetUndo(s, e.key, history, Date.now())); setUndo(null); } : null}
+      />}
+      {!paused && !e.cardio && <Entry
         key={`${e.key}-${round}`}
         e={e} round={round} unit={unit}
         disabled={!block.started || done}
@@ -863,6 +892,7 @@ function DialView({ fill, red, rest }: { fill: number; red: boolean; rest: numbe
 // ------------------------------------------------------------------ set list
 /** The plan's target for a set not yet logged: reps, and the planned weight if the plan sets one. */
 function targetText(e: Session['exercises'][string], unit: WeightUnit | 'bw'): string {
+  if (e.cardio) return `Target ${cardioText(e.cardio)}`;
   const w = e.plannedWeightLb;
   if (unit === 'bw' || w === null) return `Target ${e.plannedReps} reps`;
   return `Target ${displayNum(fromPounds(w, unit))} ${unit} × ${e.plannedReps}`;
@@ -888,12 +918,65 @@ function SetList({ s, e, unit, round, onToggle, onDetail }: { s: Session; e: Ses
             onClick={() => { if (!long.current) onToggle(n); }}
           >
             <span>{n + 1} · {label}{lg?.records.length ? <span className="badge">{RECORD_LABEL[celebrationName(lg.records) as RecordType]}</span> : null}{lg?.rpe ? <span className="muted"> · RPE {lg.rpe}</span> : null}</span>
-            <span>{!lg ? targetText(e, unit) : `${lg.enteredUnit === 'bw' ? '1 BW' : `${displayNum(unit === 'bw' ? 0 : displayWeight({ lb: lg.lb ?? 0, enteredValue: lg.enteredValue, enteredUnit: lg.enteredUnit as WeightUnit }, unit))} ${unit}`} × ${lg.reps}`}</span>
+            <span>{!lg ? targetText(e, unit) : lg.cardio ? cardioText(lg.cardio) : `${lg.enteredUnit === 'bw' ? '1 BW' : `${displayNum(unit === 'bw' ? 0 : displayWeight({ lb: lg.lb ?? 0, enteredValue: lg.enteredValue, enteredUnit: lg.enteredUnit as WeightUnit }, unit))} ${unit}`} × ${lg.reps}`}</span>
           </button>
           <button className="set-more" aria-label={`Set ${n + 1} details`} onClick={() => onDetail(n)}>⋯</button>
           </div>
         );
       })}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ cardio entry
+/**
+ * A cardio row's log (stage 5B): minutes, with distance and calories if
+ * wanted, filled from the plan. A plain form so a cardio row can be logged
+ * before the cardio screens of stage 5D, which replace it.
+ */
+function CardioEntry({ plan, disabled, mainLabel, onMain, onLog, undo }: {
+  plan: CardioPlan; disabled: boolean; mainLabel: string; onMain: () => void; onLog: (log: CardioLog) => void; undo: (() => void) | null;
+}) {
+  const start = logFromPlan(plan);
+  const [minutes, setMinutes] = useState(String(Math.round(start.seconds / 60)));
+  const [distance, setDistance] = useState(start.distance === null ? '' : String(start.distance));
+  const [dUnit, setDUnit] = useState<DistanceUnit>(start.distanceUnit ?? 'km');
+  const [calories, setCalories] = useState(start.calories === null ? '' : String(start.calories));
+  const log: CardioLog = {
+    seconds: Math.round(Number(minutes) * 60),
+    distance: distance.trim() === '' ? null : Number(distance),
+    distanceUnit: distance.trim() === '' ? null : dUnit,
+    calories: calories.trim() === '' ? null : Math.round(Number(calories)),
+  };
+  const problem = cardioLogProblem(log);
+  const logging = mainLabel === 'Log set';
+  return (
+    <div className="entry">
+      <div className="muted small-text">Planned: {cardioText(plan)}</div>
+      <div className="entry-col">
+        <span className="lab">Minutes</span>
+        <input className="num" inputMode="decimal" aria-label="Minutes" value={minutes} onChange={(ev) => setMinutes(ev.target.value.replace(/[^0-9.]/g, ''))} />
+      </div>
+      <div className="entry-col">
+        <span className="lab">Distance (optional)</span>
+        <div className="row tight">
+          <input className="num" inputMode="decimal" aria-label="Distance" value={distance} onChange={(ev) => setDistance(ev.target.value.replace(/[^0-9.]/g, ''))} />
+          {(['km', 'mi', 'm'] as DistanceUnit[]).map((u) => (
+            <button key={u} className={`btn small ${dUnit === u ? 'selected' : ''}`} onClick={() => setDUnit(u)}>{u}</button>
+          ))}
+        </div>
+      </div>
+      <div className="entry-col">
+        <span className="lab">Calories (optional)</span>
+        <input className="num" inputMode="numeric" aria-label="Calories" value={calories} onChange={(ev) => setCalories(ev.target.value.replace(/[^0-9]/g, ''))} />
+      </div>
+      {logging && problem && <div className="muted small-text">{problem}</div>}
+      <button
+        className="btn primary main" id="log-btn"
+        disabled={logging ? !!problem : disabled && mainLabel === 'Log set'}
+        onClick={() => (logging ? onLog(log) : onMain())}
+      >{logging ? 'Log cardio' : mainLabel}</button>
+      {undo && <button className="btn small" onClick={undo}>Undo</button>}
     </div>
   );
 }
@@ -1008,7 +1091,7 @@ function Tray({ s, now, libById, onClose, onGo, onSkip, onMove, onBreak, onUndoB
                   </span>
                   <span className="row tight">
                     {x.types.map((t, n) => <span key={n} className={`box ${x.logs[n] ? 'on' : ''} ${t === 'warm_up' ? 'warm' : ''}`} />)}
-                    <span className="muted">{x.logs.length ? x.logs.map((l) => `${l.enteredUnit === 'bw' ? 'BW' : l.enteredValue}×${l.reps}`).join('  ') : `${x.plannedReps} reps planned`}</span>
+                    <span className="muted">{x.logs.length ? x.logs.map((l) => (l.cardio ? cardioText(l.cardio) : `${l.enteredUnit === 'bw' ? 'BW' : l.enteredValue}×${l.reps}`)).join('  ') : x.cardio ? `${cardioText(x.cardio)} planned` : `${x.plannedReps} reps planned`}</span>
                   </span>
                 </button>
               );
@@ -1396,7 +1479,7 @@ function StartScreen({ exercises, workouts, libById, summary, lastDone, now, syn
               <section key={g.title} aria-label={g.title} className="stack">
                 <div className="lab">{g.title}</div>
                 {g.items.map((w) => (
-                  <button key={w.id} className="btn opt" onClick={() => onStart(w.name, w.items.flatMap((i) => { const x = libById.get(i.exerciseId); return x ? [toPlan(x, i.sets, i.reps, i.rest, i.superset)] : []; }), w.id)}>
+                  <button key={w.id} className="btn opt" onClick={() => onStart(w.name, w.items.flatMap((i) => { const x = libById.get(i.exerciseId); return x ? [toPlan(x, i.sets, i.reps, i.rest, i.superset, i.cardio ?? null)] : []; }), w.id)}>
                     {w.name}<span className="muted">{w.items.length} exercise{w.items.length === 1 ? '' : 's'}</span>
                   </button>
                 ))}

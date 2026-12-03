@@ -14,6 +14,12 @@ export const PRIORITY_CHOICES: Choice[] = [
 ];
 export const PACES: Choice[] = [['steady', 'Steady'], ['moderate', 'Moderate'], ['aggressive', 'Aggressive']];
 export const VARIETY: Choice[] = [['familiar', 'Keep it familiar'], ['some', 'Some variety'], ['lots', 'Lots of variety']];
+/**
+ * "How much cardio should your coach plan?" (Nate, 30 Nov 2026; stage 5B,
+ * `coach_profiles.cardio_plan`). The question is added to Coach setup and
+ * Profile in stage 5E; the coach reads and proposes it from stage 5B.
+ */
+export const CARDIO_PLANS: Choice[] = [['none', 'None'], ['short', 'Short warm-ups or finishers'], ['sessions', 'Sessions of its own']];
 
 export const PRIORITY_SLOTS = 3;
 export const OTHER_MAX = 100;
@@ -73,7 +79,7 @@ export function priorityLabel(p: Priority): string {
 
 export type Intake = {
   coach_style: string | null; experience: string | null; priorities: unknown; progression_pace: string | null;
-  workout_minutes: number | null; days_per_week: number | null; variety: string | null;
+  workout_minutes: number | null; days_per_week: number | null; variety: string | null; cardio_plan?: string | null;
   goals: string; injuries_and_limits: string; weekly_schedule: string;
   exercises_liked: string; exercises_to_avoid: string; how_to_coach_me: string;
 };

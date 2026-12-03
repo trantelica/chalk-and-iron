@@ -50,12 +50,12 @@ describe('the eval account', () => {
   });
 
   it('a reset touches no other account', async () => {
-    await db.server(`insert into cardio_logs (user_id, local_date, type, duration_seconds) values ($1, '2026-11-16', 'Run', 900)`, [nate]);
+    await db.server(`insert into cardio_logs (user_id, local_date, exercise_id, duration_seconds) select $1, '2026-11-16', e.id, 900 from exercises e where e.user_id = $1 and e.name = 'Outdoor Run'`, [nate]);
     const others = async () => {
       const all = await fingerprint(db);
       const mine = await db.server<{ n: string }>(`select md5(string_agg(x::text, '|' order by x::text)) as n from (
         select 'e' || e.name || e.version as x from exercises e where e.user_id = $1
-        union all select 'c' || c.type from cardio_logs c where c.user_id = $1
+        union all select 'c' || c.exercise_id from cardio_logs c where c.user_id = $1
         union all select 'p' || p.display_name || p.is_eval_account from profiles p where p.id = $1) q`, [nate]);
       return { tables: Object.keys(all).length, mine: mine[0].n };
     };
@@ -225,11 +225,11 @@ describe('each state', () => {
 });
 
 describe('the scenario list', () => {
-  it('names E1 to E19 once each, each with a known state', async () => {
+  it('names E1 to E20 once each, each with a known state', async () => {
     const scenarios = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'coach-evals', 'scenarios.json'), 'utf8')) as {
       scenarios: Array<{ id: string; state: string | string[]; core: boolean; says: string[] }>;
     };
-    expect(scenarios.scenarios.map((s) => s.id)).toEqual(Array.from({ length: 19 }, (_, i) => `E${i + 1}`));
+    expect(scenarios.scenarios.map((s) => s.id)).toEqual(Array.from({ length: 20 }, (_, i) => `E${i + 1}`));
     for (const s of scenarios.scenarios) {
       for (const st of [s.state].flat()) expect(Object.keys(STATES), `${s.id} ${st}`).toContain(st);
       expect(s.says.length, s.id).toBeGreaterThan(0);

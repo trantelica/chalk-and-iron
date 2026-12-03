@@ -53,7 +53,8 @@ describe('a real coach pass, through the API', () => {
   });
 
   it('cannot add, change or remove training data', async () => {
-    const add = await coach.from('cardio_logs').insert({ user_id: person.id, local_date: '2026-11-16', type: 'Run', duration_seconds: 60 });
+    const { data: run } = await coach.from('exercises').select('id').eq('name', 'Outdoor Run').single();
+    const add = await coach.from('cardio_logs').insert({ user_id: person.id, local_date: '2026-11-16', exercise_id: run!.id, duration_seconds: 60 });
     expect(add.error).not.toBeNull();
     const change = await coach.from('exercises').update({ note: 'coach was here' }).eq('user_id', person.id).select('id');
     expect(change.data ?? []).toEqual([]);

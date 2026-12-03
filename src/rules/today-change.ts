@@ -21,8 +21,9 @@ import {
   type PlanItem, type Session,
 } from './session';
 import type { LibraryFacts } from './sync';
-import type { TodayItem } from './today';
+import { cardioItem, type TodayItem } from './today';
 import { pauseClock } from './workout';
+import { cardioBudget, defaultCardioPlan, type CardioPlan, type DistanceUnit } from './cardio';
 
 /** One change, as the payload of a 'today_change' proposal carries it (design Section 3). */
 export type TodayChange =
@@ -31,7 +32,9 @@ export type TodayChange =
   | { action: 'set_reps'; exercise_id: string; reps: number }
   | { action: 'set_weight'; exercise_id: string; weight_lb: number }
   | { action: 'set_rest'; exercise_id: string; rest_seconds: number }
-  | { action: 'add'; exercise_id: string; sets: number; reps: number; weight_lb?: number | null; rest_seconds?: number | null; position?: number | null }
+  | { action: 'add'; exercise_id: string; sets?: number; reps?: number; weight_lb?: number | null; rest_seconds?: number | null; position?: number | null;
+      minutes?: number | null; distance?: number | null; distance_unit?: DistanceUnit | null; calories?: number | null }
+  | { action: 'set_cardio'; exercise_id: string; minutes?: number | null; distance?: number | null; distance_unit?: DistanceUnit | null; calories?: number | null }
   | { action: 'remove'; exercise_id: string }
   | { action: 'reorder'; exercise_id: string; position: number }
   | { action: 'break_superset'; superset_letter?: string | null; exercise_id?: string | null };
@@ -69,12 +72,32 @@ export function idsFrom(seed: string): () => string {
 
 const nameOf = (facts: Facts, id: string, fallback?: string) => facts(id)?.name ?? fallback ?? 'That exercise';
 
-function planOf(f: ExerciseFacts, sets: number, reps: number, rest: number | null): PlanItem {
+function planOf(f: ExerciseFacts, sets: number, reps: number, rest: number | null, cardio: CardioPlan | null = null): PlanItem {
   return {
     exerciseId: f.id, name: f.name, muscle: f.muscle, equipment: f.equipment, unit: f.unit, assisted: f.assisted, loadCount: f.loadCount,
     work: f.work, rest: rest ?? f.rest, sets, reps, superset: null, alternates: f.alternates,
+    ...(f.isCardio ? { isCardio: true, cardio: cardio ?? defaultCardioPlan() } : {}),
   };
 }
+
+/** A cardio change's plan on top of the one there (stage 5B): fields given replace, a null distance or calories clears it. */
+function changedPlan(base: CardioPlan, c: { minutes?: number | null; distance?: number | null; distance_unit?: DistanceUnit | null; calories?: number | null }): CardioPlan {
+  const out = { ...base };
+  if (c.minutes != null) out.minutes = c.minutes;
+  if (c.distance !== undefined) {
+    out.distance = c.distance ?? null;
+    out.distanceUnit = c.distance == null ? null : c.distance_unit ?? base.distanceUnit;
+  }
+  if (c.calories !== undefined) out.calories = c.calories ?? null;
+  return out;
+}
+
+const addedPlan = (c: Extract<TodayChange, { action: 'add' }>): CardioPlan =>
+  changedPlan(defaultCardioPlan(c.minutes ?? undefined), { distance: c.distance ?? null, distance_unit: c.distance_unit ?? null, calories: c.calories ?? null });
+
+const cardioOnly = (name: string) => refuse(`${name} is cardio: change its minutes, distance or calories with set_cardio.`);
+const kindsDiffer = (from: string, to: string, cardio: boolean) =>
+  refuse(`${cardio ? `${from} is cardio and ${to} is not` : `${to} is cardio and ${from} is not`}: remove one and add the other instead of a swap.`);
 
 /** A library exercise a change may bring in: in the library and not archived. */
 function usable(facts: Facts, id: string): ExerciseFacts | Refusal {
@@ -116,9 +139,9 @@ function oneToSession(s: Session, c: TodayChange, facts: Facts, seedOf: SeedOf, 
   if (c.action === 'add') {
     const f = usable(facts, c.exercise_id);
     if ('ok' in f) return f;
-    let out = addExercise(s, planOf(f, c.sets, c.reps, c.rest_seconds ?? null), seedOf);
+    let out = addExercise(s, planOf(f, c.sets ?? 3, c.reps ?? 10, c.rest_seconds ?? null, f.isCardio ? addedPlan(c) : null), seedOf);
     const added = out.blocks[out.blocks.length - 1];
-    if (c.weight_lb != null && f.unit !== 'bw') out.exercises[added.members[0]].plannedWeightLb = c.weight_lb;
+    if (c.weight_lb != null && f.unit !== 'bw' && !f.isCardio) out.exercises[added.members[0]].plannedWeightLb = c.weight_lb;
     if (c.position != null) {
       const target = Math.max(0, Math.min(liveBlocks(out).length - 1, c.position - 1));
       while (liveBlocks(out).findIndex((b) => b.id === added.id) > target) out = moveBlock(out, added.id, -1);
@@ -131,15 +154,26 @@ function oneToSession(s: Session, c: TodayChange, facts: Facts, seedOf: SeedOf, 
   const e = s.exercises[key];
   const b = blockOfKey(s, key);
   const done = memberDone(e) || e.skipped;
+  if (e.cardio && ['set_sets', 'set_reps', 'set_weight', 'set_rest'].includes(c.action)) return cardioOnly(e.name);
 
   switch (c.action) {
+    case 'set_cardio': {
+      if (!e.cardio) return refuse(`${e.name} is not cardio: change its sets, reps, weight or rest instead.`);
+      if (done) return refuse(`${e.name} is already done today.`);
+      const out = clone(s);
+      const plan = changedPlan(e.cardio, c);
+      out.exercises[key].cardio = plan;
+      out.exercises[key].work = cardioBudget(plan);
+      return out;
+    }
     case 'swap': {
       const f = usable(facts, c.to_exercise_id);
       if ('ok' in f) return f;
+      if (!!f.isCardio !== !!e.cardio) return kindsDiffer(e.name, f.name, !!e.cardio);
       const why = swapBlocked(s, key);
       if (why === 'done' || why === 'skipped') return refuse(`${e.name} is already ${why === 'done' ? 'done' : 'skipped'} today, so it cannot be swapped.`);
       if (why === 'mid_round') return refuse(`${e.name} is part-way through a round of its superset. Accept again at the end of the round.`, false);
-      const out = swapExercise(s, key, planOf(f, e.types.length, e.plannedReps, null), seedOf, now);
+      const out = swapExercise(s, key, planOf(f, e.types.length, e.plannedReps, null, e.cardio ?? null), seedOf, now);
       return out === s ? refuse(`${e.name} cannot be swapped now.`) : out;
     }
     case 'set_sets': {
@@ -299,7 +333,9 @@ function onePlan(items: TodayItem[], c: TodayChange, facts: Facts): TodayItem[] 
   if (c.action === 'add') {
     const f = usable(facts, c.exercise_id);
     if ('ok' in f) return f;
-    const it: TodayItem = { exerciseId: f.id, sets: c.sets, reps: c.reps, rest: c.rest_seconds ?? null, superset: null, weightLb: f.unit === 'bw' ? null : c.weight_lb ?? null };
+    const it: TodayItem = f.isCardio
+      ? cardioItem(f.id, addedPlan(c))
+      : { exerciseId: f.id, sets: c.sets ?? 3, reps: c.reps ?? 10, rest: c.rest_seconds ?? null, superset: null, weightLb: f.unit === 'bw' ? null : c.weight_lb ?? null };
     const ps = places(items);
     const at = c.position == null ? ps.length : Math.max(0, Math.min(ps.length, c.position - 1));
     ps.splice(at, 0, [it]);
@@ -309,10 +345,16 @@ function onePlan(items: TodayItem[], c: TodayChange, facts: Facts): TodayItem[] 
   if (i < 0) return refuse(`${nameOf(facts, c.exercise_id)} is not in today's workout.`);
   const it = items[i];
   const sameGroup = (x: TodayItem) => x === it || (!!it.superset && x.superset === it.superset);
+  if (it.cardio && ['set_sets', 'set_reps', 'set_weight', 'set_rest'].includes(c.action)) return cardioOnly(nameOf(facts, it.exerciseId));
   switch (c.action) {
+    case 'set_cardio': {
+      if (!it.cardio) return refuse(`${nameOf(facts, it.exerciseId)} is not cardio: change its sets, reps, weight or rest instead.`);
+      return items.map((x, j) => (j === i ? { ...x, cardio: changedPlan(it.cardio!, c) } : x));
+    }
     case 'swap': {
       const f = usable(facts, c.to_exercise_id);
       if ('ok' in f) return f;
+      if (!!f.isCardio !== !!it.cardio) return kindsDiffer(nameOf(facts, it.exerciseId), f.name, !!it.cardio);
       return items.map((x, j) => (j === i ? { ...x, exerciseId: f.id, weightLb: null } : x));
     }
     case 'set_sets': return items.map((x) => (sameGroup(x) ? { ...x, sets: c.sets } : x));
@@ -350,7 +392,12 @@ export function applyToPlan(items: TodayItem[], changes: TodayChange[], facts: F
 }
 
 /** A prepared plan's items as the account stores them (today_plans.plan, src/rules/today.ts planItems). */
-export const planRows = (items: TodayItem[]) => items.map((i) => ({
+export const planRows = (items: TodayItem[]): Record<string, unknown>[] => items.map((i) => (i.cardio ? {
+  // A cardio row (stage 5B): minutes, with distance and calories if given.
+  exercise_id: i.exerciseId, minutes: i.cardio.minutes,
+  ...(i.cardio.distance != null && i.cardio.distanceUnit ? { distance: i.cardio.distance, distance_unit: i.cardio.distanceUnit } : {}),
+  ...(i.cardio.calories != null ? { calories: i.cardio.calories } : {}),
+} : {
   exercise_id: i.exerciseId, sets: i.sets, reps: i.reps,
   ...(i.rest != null ? { rest_seconds: i.rest } : {}),
   ...(i.superset ? { superset_letter: i.superset } : {}),

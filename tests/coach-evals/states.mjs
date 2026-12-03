@@ -34,6 +34,7 @@ export const STATES = {
   style_supportive: 'E14. Standard, with coach style Supportive.',
   style_challenging: 'E14. Standard, with coach style Challenging.',
   knee_injury: 'E15. Standard, with a knee injury, and Barbell Back Squat under exercises to avoid.',
+  cardio_short: 'E20 (draft, waiting for Nate). Standard, with the intake\'s cardio answer "Short warm-ups or finishers".',
 };
 
 // ------------------------------------------------------------------ dates
@@ -174,6 +175,7 @@ export function buildState(name, { starter, now = new Date() }) {
   if (name === 'aggressive_misses') intake.progression_pace = 'aggressive';
   if (name === 'style_supportive') intake.coach_style = 'supportive';
   if (name === 'style_challenging') intake.coach_style = 'challenging';
+  if (name === 'cardio_short') intake.cardio_plan = 'short';
   if (name === 'knee_injury') {
     intake.injuries_and_limits = 'Left knee: sore after deep squats since a fall in October. Fine for leg extensions and Romanian deadlifts.';
     intake.exercises_to_avoid = 'Barbell Back Squat';
@@ -357,7 +359,7 @@ export function buildState(name, { starter, now = new Date() }) {
     if (w === 4) continue;
     const date = addDays(addDays(firstMonday, 7 * w), ((wd + 4) % 7));
     if (date >= today || days.some((d) => d.weekday === weekday(date))) continue;
-    cardio.push({ local_date: date, type: 'Rower', duration_seconds: 1200 + 60 * w, distance: 4.5 + 0.1 * w, distance_unit: 'km', notes: '' });
+    cardio.push({ local_date: date, exercise: 'Rowing Machine', duration_seconds: 1200 + 60 * w, distance: 4.5 + 0.1 * w, distance_unit: 'km', notes: '' });
   }
 
   // Past proposals.

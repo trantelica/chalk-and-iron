@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { addDays, mondayOf, trainingDay } from '@/rules/days';
 import { rowBudget } from '@/rules/planner';
+import { overridePlan, planFromRow } from '@/rules/cardio';
 import { countsForDay } from '@/rules/campaign-run';
 import type { Caller } from './auth';
 import { ConnectorError } from './errors';
 import { nextInput, page, PAGE_SIZE, readNext } from './limits';
-import { failed, fetchAll, inChunks, loadExercises, loadVocabularyNames, weightOut, type ExerciseRow } from './read';
+import { cardioPlanOut, failed, fetchAll, inChunks, loadExercises, loadVocabularyNames, weightOut, type ExerciseRow } from './read';
 import type { ToolDef } from './tools';
 
 // The library read tools (design Section 3, "Read tools"): list_exercises,
@@ -60,10 +61,13 @@ async function listExercises(c: Caller, a: z.infer<typeof listExercisesInput>) {
   const { items, next } = page(list.slice(offset, offset + 51), offset);
   return {
     exercises: items.map((e) => {
-      const incomplete = [e.muscle_group_id ? '' : 'muscle_group', e.equipment_id ? '' : 'equipment'].filter(Boolean);
+      // A cardio exercise needs no muscle group (stage 5B).
+      const incomplete = [e.muscle_group_id || e.is_cardio ? '' : 'muscle_group', e.equipment_id ? '' : 'equipment'].filter(Boolean);
       return {
         id: e.id,
         name: e.name,
+        // Cardio: planned and logged in minutes, with distance and calories; no weight, and alternates are optional.
+        cardio: e.is_cardio,
         muscle_group: names.get(e.muscle_group_id ?? '') ?? null,
         focus: names.get(e.focus_id ?? '') ?? null,
         equipment: names.get(e.equipment_id ?? '') ?? null,
@@ -91,7 +95,11 @@ const listWorkoutsInput = z.object({
   next: nextInput,
 }).strict();
 
-interface ItemRow { id: string; workout_id: string; position: number; exercise_id: string; sets: number; reps: number; rest_seconds: number | null; superset_letter: string | null }
+interface ItemRow {
+  id: string; workout_id: string; position: number; exercise_id: string; sets: number | null; reps: number | null; rest_seconds: number | null; superset_letter: string | null;
+  minutes: number | null; distance: number | string | null; distance_unit: string | null; calories: number | null;
+}
+const ITEM_COLUMNS = 'id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter, minutes, distance, distance_unit, calories';
 
 async function listWorkouts(c: Caller, a: z.infer<typeof listWorkoutsInput>) {
   const offset = readNext(a.next);
@@ -103,13 +111,13 @@ async function listWorkouts(c: Caller, a: z.infer<typeof listWorkoutsInput>) {
   const [exercises, itemRows] = await Promise.all([
     loadExercises(c.db),
     inChunks<ItemRow>('workout items read', items.map((w) => w.id), (ids) =>
-      c.db.from('workout_items').select('id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter').in('workout_id', ids) as never),
+      c.db.from('workout_items').select(ITEM_COLUMNS).in('workout_id', ids) as never),
   ]);
   const ex = new Map(exercises.map((e) => [e.id, e]));
   return {
     workouts: items.map((w) => {
       const mine = itemRows.filter((i) => i.workout_id === w.id).sort((x, y) => x.position - y.position);
-      const shaped = mine.map((i) => ({ exerciseId: i.exercise_id, sets: i.sets, rest: i.rest_seconds, superset: i.superset_letter }));
+      const shaped = mine.map((i) => ({ exerciseId: i.exercise_id, sets: i.sets ?? 1, rest: i.rest_seconds, superset: i.superset_letter, cardio: planFromRow(i) }));
       const timing = (id: string) => { const e = ex.get(id); return e ? { work: e.work_seconds, rest: e.rest_seconds } : undefined; };
       const seen = new Set<string>();
       return {
@@ -121,6 +129,14 @@ async function listWorkouts(c: Caller, a: z.infer<typeof listWorkoutsInput>) {
           // A superset's budget covers the whole superset and is on its first member.
           const first = !i.superset_letter || !seen.has(i.superset_letter);
           if (i.superset_letter) seen.add(i.superset_letter);
+          const cardio = planFromRow(i);
+          if (cardio) {
+            // A cardio row (stage 5B): minutes, with distance and calories if planned. Its budget is the minutes.
+            return {
+              item_id: i.id, exercise: e?.name ?? null, exercise_id: i.exercise_id, cardio: true, ...cardioPlanOut(cardio),
+              time_budget_seconds: rowBudget(shaped, n, timing),
+            };
+          }
           return {
             item_id: i.id,
             exercise: e?.name ?? null,
@@ -201,10 +217,11 @@ async function getCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
   const [workoutsR, items, overrides, sessions, exercises] = await Promise.all([
     inChunks<{ id: string; name: string }>('workouts read', workoutIds, (ids) => c.db.from('workouts').select('id, name').in('id', ids) as never),
     inChunks<ItemRow>('workout items read', workoutIds, (ids) =>
-      c.db.from('workout_items').select('id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter').in('workout_id', ids) as never),
-    inChunks<{ campaign_day_id: string; workout_item_id: string; exercise_id: string | null; sets: number | null; reps: number | null; weight_lb: number | string | null; weight_entered_value: number | string | null; weight_entered_unit: 'lb' | 'kg' | null; rest_seconds: number | null }>(
+      c.db.from('workout_items').select(ITEM_COLUMNS).in('workout_id', ids) as never),
+    inChunks<{ campaign_day_id: string; workout_item_id: string; exercise_id: string | null; sets: number | null; reps: number | null; weight_lb: number | string | null; weight_entered_value: number | string | null; weight_entered_unit: 'lb' | 'kg' | null; rest_seconds: number | null;
+      minutes: number | null; distance: number | string | null; distance_unit: string | null; calories: number | null }>(
       'overrides read', dayIds, (ids) => c.db.from('campaign_day_overrides')
-        .select('campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, weight_entered_value, weight_entered_unit, rest_seconds').in('campaign_day_id', ids) as never),
+        .select('campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, weight_entered_value, weight_entered_unit, rest_seconds, minutes, distance, distance_unit, calories').in('campaign_day_id', ids) as never),
     inChunks<{ campaign_day_id: string; local_date: string; status: string }>('sessions read', dayIds, (ids) =>
       c.db.from('sessions').select('campaign_day_id, local_date, status').in('campaign_day_id', ids).eq('status', 'finished').gte('local_date', start) as never),
     loadExercises(c.db),
@@ -240,6 +257,17 @@ async function getCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
           overrides: d ? overrides.filter((o) => o.campaign_day_id === d.dayId).map((o) => {
             const base = items.find((i) => i.id === o.workout_item_id);
             const effective = ex.get(o.exercise_id ?? base?.exercise_id ?? '');
+            const baseCardio = planFromRow(base);
+            if (baseCardio) {
+              // A cardio row's day plan: the workout's, with this day's changes on top (stage 5B).
+              return {
+                item_id: o.workout_item_id,
+                workout_exercise: ex.get(base?.exercise_id ?? '')?.name ?? null,
+                exercise: o.exercise_id ? ex.get(o.exercise_id)?.name ?? null : null,
+                cardio: true,
+                ...cardioPlanOut(overridePlan(baseCardio, o)),
+              };
+            }
             return {
               item_id: o.workout_item_id,
               workout_exercise: ex.get(base?.exercise_id ?? '')?.name ?? null,

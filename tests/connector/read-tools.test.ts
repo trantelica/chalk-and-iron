@@ -47,7 +47,7 @@ function memoryDb(tables: Tables, rpc: (name: string, args: Row) => unknown = ()
 }
 
 const U = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
-const BENCH = U(1), SQUAT = U(2), CURL = U(3);
+const BENCH = U(1), SQUAT = U(2), CURL = U(3), RUN = U(4), ROW = U(5);
 const W1 = U(10);
 const TODAY = (() => { const d = new Date(); return d.toISOString().slice(0, 10); })();
 
@@ -62,12 +62,16 @@ function data(): Tables {
       { id: BENCH, name: 'Barbell Bench Press', default_unit: 'kg', assisted: false, load_count: 1, archived_at: null, muscle_group_id: U(20), focus_id: null, equipment_id: U(22), work_seconds: 45, rest_seconds: 120, note: '' },
       { id: SQUAT, name: 'Barbell Back Squat', default_unit: 'lb', assisted: false, load_count: 1, archived_at: null, muscle_group_id: U(21), focus_id: null, equipment_id: U(22), work_seconds: 45, rest_seconds: 150, note: '' },
       { id: CURL, name: 'Mystery curl', default_unit: 'lb', assisted: false, load_count: 1, archived_at: null, muscle_group_id: null, focus_id: null, equipment_id: null, work_seconds: 40, rest_seconds: 60, note: '' },
+      // Cardio exercises (stage 5B): no muscle group, and that does not make them incomplete.
+      { id: RUN, name: 'Outdoor Run', default_unit: 'bw', assisted: false, load_count: 1, archived_at: null, muscle_group_id: null, focus_id: null, equipment_id: U(22), work_seconds: 45, rest_seconds: 0, note: '', is_cardio: true },
+      { id: ROW, name: 'Rowing Machine', default_unit: 'bw', assisted: false, load_count: 1, archived_at: null, muscle_group_id: null, focus_id: null, equipment_id: U(22), work_seconds: 45, rest_seconds: 0, note: '', is_cardio: true },
     ],
     exercise_alternates: [{ id: U(30), exercise_id: BENCH, tier: 'bodyweight', name: 'Push-up' }],
     workouts: [{ id: W1, name: 'Push', archived_at: null }, { id: U(11), name: 'Old', archived_at: '2026-01-01' }],
     workout_items: [
       { id: U(40), workout_id: W1, position: 0, exercise_id: BENCH, sets: 3, reps: 8, rest_seconds: null, superset_letter: null },
       { id: U(41), workout_id: W1, position: 1, exercise_id: CURL, sets: 2, reps: 12, rest_seconds: 45, superset_letter: null },
+      { id: U(42), workout_id: W1, position: 2, exercise_id: ROW, sets: null, reps: null, rest_seconds: null, superset_letter: null, minutes: 10, distance: 2, distance_unit: 'km', calories: null },
     ],
     sessions: [
       { id: U(50), local_date: '2026-11-02', workout_name: 'Push', started_at: '2026-11-02T17:00:00Z', ended_at: '2026-11-02T18:00:00Z', status: 'finished', finish_reason: 'user', clock_banked_seconds: 3000, source_kind: 'ad_hoc', gym_id: null, campaign_day_id: null, current_session_exercise_id: null, clock_running_since: null },
@@ -87,8 +91,11 @@ function data(): Tables {
       { id: U(82), session_exercise_id: U(71), set_number: 2, weight_lb: 66.139, entered_value: 30, entered_unit: 'kg', reps: 12, set_type: 'warm_up', rpe: null, logged_at: '2026-11-09T17:15:00Z', record_types: [], deleted_at: null },
     ],
     gyms: [],
-    cardio_logs: [
-      { id: U(90), local_date: '2026-11-10', type: 'Run', duration_seconds: 1800, distance: 3, distance_unit: 'mi', notes: 'easy', created_at: '2026-11-10T20:00:00Z' },
+    // The one cardio list (the cardio_entries view): logged on its own, and a cardio row logged in a workout.
+    cardio_entries: [
+      { id: U(90), local_date: '2026-11-10', exercise_id: RUN, duration_seconds: 1800, distance: 3, distance_unit: 'mi', calories: null, notes: 'easy', record_types: [], from_workout: false, session_id: null, workout_name: null, logged_at: '2026-11-10T20:00:00Z' },
+      { id: U(91), local_date: '2026-11-03', exercise_id: RUN, duration_seconds: 1500, distance: 5, distance_unit: 'km', calories: 300, notes: '', record_types: [], from_workout: false, session_id: null, workout_name: null, logged_at: '2026-11-03T20:00:00Z' },
+      { id: U(92), local_date: '2026-11-09', exercise_id: ROW, duration_seconds: 600, distance: 2.1, distance_unit: 'km', calories: 120, notes: '', record_types: [], from_workout: true, session_id: U(51), workout_name: 'Push', logged_at: '2026-11-09T17:40:00Z' },
     ],
     proposals: [
       { id: U(100), source: 'ChatGPT', kind: 'workout', applies_to: 'library', summary_lines: ['Add a pull workout'], status: 'rejected', expires_at: null, created_at: '2026-11-03T20:00:00Z', decided_at: '2026-11-04T10:00:00Z', decline_reason: 'too much volume' },
@@ -128,7 +135,10 @@ describe('the library tools', () => {
   it('list_exercises gives every field, the alternates and the incomplete flag', async () => {
     const r = await setup()('list_exercises');
     const list = r.structuredContent.exercises as Array<Record<string, any>>;
-    expect(list.map((e) => e.name)).toEqual(['Barbell Back Squat', 'Barbell Bench Press', 'Mystery curl']);
+    expect(list.map((e) => e.name)).toEqual(['Barbell Back Squat', 'Barbell Bench Press', 'Mystery curl', 'Outdoor Run', 'Rowing Machine']);
+    // A cardio exercise is marked, and needs no muscle group to be complete (stage 5B).
+    expect(list.find((e) => e.id === RUN)).toMatchObject({ cardio: true, incomplete: false, empty_fields: [] });
+    expect(list.find((e) => e.id === BENCH)).toMatchObject({ cardio: false });
     const bench = list.find((e) => e.id === BENCH)!;
     expect(bench).toMatchObject({ muscle_group: 'Chest', equipment: 'Barbell', default_unit: 'kg', incomplete: false });
     expect(bench.alternates).toEqual({ bodyweight: 'Push-up', basic_gym: null, full_gym: null });
@@ -151,6 +161,8 @@ describe('the library tools', () => {
     expect(w.map((x) => x.name)).toEqual(['Push']);
     expect(w[0].items[0]).toMatchObject({ exercise: 'Barbell Bench Press', rest_seconds: 120, rest_is_exercise_default: true, time_budget_seconds: 3 * 45 + 2 * 120 });
     expect(w[0].items[1]).toMatchObject({ rest_seconds: 45, rest_is_exercise_default: false });
+    // A cardio row: minutes, distance and calories; its budget is the minutes.
+    expect(w[0].items[2]).toEqual({ item_id: U(42), exercise: 'Rowing Machine', exercise_id: ROW, cardio: true, minutes: 10, distance: { value: 2, unit: 'km' }, calories: null, time_budget_seconds: 600 });
   });
 
   it('get_campaign with none active says so and is not an error', async () => {
@@ -209,7 +221,7 @@ describe('the history tools', () => {
   it('get_records gives the four records with a tie moved to the newer set, and leaves out warm-ups', async () => {
     const r = await setup()('get_records');
     const list = r.structuredContent.exercises as Array<Record<string, any>>;
-    expect(list.map((e) => e.exercise)).toEqual(['Barbell Bench Press']);
+    expect(list.map((e) => e.exercise)).toEqual(['Barbell Bench Press', 'Outdoor Run', 'Rowing Machine']);
     expect(list[0].records.heaviest).toMatchObject({ reps: 8, date: '2026-11-09', weight: { value: 55, unit: 'kg' } });
     expect(list[0].records['10_plus']).toBeUndefined();
   });
@@ -227,7 +239,33 @@ describe('the history tools', () => {
 
   it('list_cardio gives entries with distance and unit', async () => {
     const r = await setup()('list_cardio', { from: '2026-11-01', to: '2026-11-30' });
-    expect(r.structuredContent.cardio).toEqual([{ id: U(90), date: '2026-11-10', type: 'Run', duration_seconds: 1800, distance: { value: 3, unit: 'mi' }, notes: 'easy' }]);
+    expect(r.structuredContent.cardio[0]).toEqual({
+      id: U(90), date: '2026-11-10', type: 'Outdoor Run', exercise_id: RUN, duration_seconds: 1800, distance: { value: 3, unit: 'mi' }, calories: null,
+      notes: 'easy', in_workout: false, workout: null, records: [],
+    });
+    // One list: a cardio row logged in a workout is a cardio entry too, marked as in a workout.
+    expect(r.structuredContent.cardio.map((x: Row) => [x.date, x.type, x.in_workout, x.workout])).toEqual([
+      ['2026-11-10', 'Outdoor Run', false, null], ['2026-11-09', 'Rowing Machine', true, 'Push'], ['2026-11-03', 'Outdoor Run', false, null],
+    ]);
+    expect(r.structuredContent.cardio[1]).toMatchObject({ duration_seconds: 600, distance: { value: 2.1, unit: 'km' }, calories: 120 });
+  });
+
+  it('get_exercise_history for a cardio exercise gives its entries, newest first, with no volume', async () => {
+    const r = await setup()('get_exercise_history', { exercise: 'Outdoor Run', from: '2026-11-01', to: '2026-11-30' });
+    expect(r.structuredContent.exercise).toMatchObject({ name: 'Outdoor Run', cardio: true });
+    expect(r.structuredContent.entries.map((e: Row) => [e.date, e.duration_seconds])).toEqual([['2026-11-10', 1800], ['2026-11-03', 1500]]);
+    expect(r.structuredContent).not.toHaveProperty('estimated_one_rep_max');
+  });
+
+  it('get_records gives cardio records: longest time, longest distance (in any unit) and most calories, each from entries that have it', async () => {
+    const r = await setup()('get_records', { exercise: 'Outdoor Run' });
+    const recs = r.structuredContent.exercises[0].records;
+    expect(recs.longest_time).toMatchObject({ name: 'Longest time', duration_seconds: 1800, date: '2026-11-10' });
+    // 3 mi (4.83 km) is shorter than 5 km.
+    expect(recs.longest_distance).toMatchObject({ distance: { value: 5, unit: 'km' }, date: '2026-11-03' });
+    expect(recs.most_calories).toMatchObject({ calories: 300, date: '2026-11-03' });
+    const all = (await setup()('get_records')).structuredContent.exercises.map((e: Row) => e.exercise);
+    expect(all).toEqual(expect.arrayContaining(['Outdoor Run', 'Rowing Machine', 'Barbell Bench Press']));
   });
 });
 
@@ -285,7 +323,8 @@ describe('get_weekly_summary', () => {
     expect(s.sessions_done).toBe(1);
     expect(s.sessions[0].exercises[0].sets[0].weight).toMatchObject({ value: 55, unit: 'kg' });
     expect(s.records_set).toBe(1);
-    expect(s.cardio).toHaveLength(1);
+    // The week's cardio: the run on its own and the rowing row inside Push, marked as in a workout.
+    expect(s.cardio.map((x: Row) => [x.type, x.in_workout])).toEqual([['Rowing Machine', true], ['Outdoor Run', false]]);
     expect(s.total_volume).toEqual({ value: 970, unit: 'lb' });
     expect(s.check_in).toEqual({ week_starts: '2026-11-09', recorded_by_this_read: true, recorded: true });
     expect(recorded).toEqual([{ name: 'record_weekly_checkin', p_week_of: '2026-11-09' }]);

@@ -1,6 +1,6 @@
 ---
 topic: ontology
-version: 1
+version: 2
 when: Any planning request. What an exercise, a workout and a campaign are, what the Library designs and Plan runs, off-plan workouts, and what each kind of card changes.
 ---
 
@@ -9,6 +9,7 @@ when: Any planning request. What an exercise, a workout and a campaign are, what
 ## The library
 
 - **Exercise:** one movement, such as Incline Dumbbell Press, with its muscle group, focus and equipment (values from `get_vocabulary` only), default unit, work and rest seconds, and three alternates (bodyweight, basic gym, full gym).
+- **Cardio exercise** (`cardio`: true), such as Treadmill Run: no weight; muscle group and alternates optional. A cardio row has minutes, optional distance and calories, and no sets, reps, rest or superset. It counts toward time and efficiency, never volume.
 - **Workout:** an ordered list of exercises, each with sets, reps, an optional rest that overrides the exercise's default, and an optional superset letter.
 - **Superset:** two or three exercises done in alternation. Every member has the same number of sets; reps can differ.
 - **Campaign:** one to six weeks in a row, Monday to Sunday. Each day holds a workout or is a rest day. Week 1 is the week holding its start date.

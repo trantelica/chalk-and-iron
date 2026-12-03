@@ -208,7 +208,7 @@ describe('saving a workout with the day overrides that keep supersets even', () 
   it('a save the database refuses keeps none of it', async () => {
     const before = await db.as(u, `select to_jsonb(i) as j from workout_items i where workout_id = $1 order by position`, [w]);
     const ovBefore = await daySets();
-    const [ex4] = await db.as<{ id: string }>(u, `select id from exercises where user_id = $1 and archived_at is null and id <> all($2) limit 1`, [u, [r.bench, r.row, r.curl]]);
+    const [ex4] = await db.as<{ id: string }>(u, `select id from exercises where user_id = $1 and archived_at is null and not is_cardio and id <> all($2) limit 1`, [u, [r.bench, r.row, r.curl]]);
     const four = [...rows, { id: crypto.randomUUID(), exerciseId: ex4.id, sets: 3, reps: 8, rest: null, superset: 'A' }];
     await expect(db.as(u, `select save_workout($1, $2::jsonb, '{}', '[]')`, [w,
       JSON.stringify(four.map((q, i) => ({ id: q.id, position: i, exercise_id: q.exerciseId, sets: q.sets, reps: q.reps, rest_seconds: q.rest, superset_letter: q.superset })))])).rejects.toThrow(/two or three/);

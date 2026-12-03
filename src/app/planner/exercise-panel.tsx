@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { currentRecords, estimatedOneRepMax, RECORD_LABEL, type RecordType } from '@/rules/workout';
 import { viewWeight } from '@/rules/planner';
+import { CARDIO_RECORDS, cardioText, currentCardioRecords } from '@/rules/cardio';
 import { missingFields } from '@/rules/swap-made';
 import { usePlanner } from './planner-data';
 import { loadExerciseSets, sessionsOf, toFacts, type LoggedSet } from './history-data';
@@ -59,10 +60,26 @@ export function ExercisePanel() {
               ) : null;
             })}
           <div className="lab topline">History</div>
-          {sets === null ? <div className="muted">Loading…</div> : <Stats sets={sets} kind={kind} view={view} />}
+          {sets === null ? <div className="muted">Loading…</div> : ex.is_cardio ? <CardioStats sets={sets} /> : <Stats sets={sets} kind={kind} view={view} />}
         </>
       )}
     </aside>
+  );
+}
+
+/** A cardio exercise's rows logged in workouts and its records (stage 5B); the full cardio views come in stage 5D. */
+function CardioStats({ sets }: { sets: LoggedSet[] }) {
+  const logged = sets.filter((s) => s.cardio);
+  const recs = currentCardioRecords(logged.map((s, i) => ({ id: s.id, day: s.day, order: i, log: s.cardio! })));
+  return (
+    <div className="stack">
+      {logged.length === 0 ? <div className="muted">No cardio rows logged in a workout yet.</div>
+        : logged.slice(-6).reverse().map((s) => <div key={s.id} className="row spread small-text"><span className="muted">{s.day}</span><span>{cardioText(s.cardio!)}</span></div>)}
+      {CARDIO_RECORDS.map((t) => {
+        const r = recs[t];
+        return <div key={t} className="row spread small-text"><span className="muted">{RECORD_LABEL[t]}</span><b>{r ? `${cardioText(r.log)} · ${r.day}` : '—'}</b></div>;
+      })}
+    </div>
   );
 }
 

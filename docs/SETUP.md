@@ -847,6 +847,31 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 5. [x] **Reduce Motion on.** Open Settings, Accessibility, Motion and turn on **Reduce Motion**, then reopen the app and repeat steps 1 to 4. **Passes:** no dust and no shake; a record card fades in and out with no cracks and no cycling colors; taps still go through; the summary is unchanged. **Fails:** any dust, shake or cracks.
 6. [x] Turn **Reduce Motion** back off if you want the effects again.
 
+## 34. Phase 5, stage 5B: cardio data (2 December 2026)
+
+Cardio joins the app's data: cardio exercises (the thirteen starters you approved, from Treadmill Run to Jump Rope, now in every account), cardio rows inside a workout planned in minutes with optional distance and calories, one list of cardio entries (logged on their own, or inside a workout and marked so), cardio records, and the intake's new question "How much cardio should your coach plan?". The coach reads all of it and can propose cardio exercises and cardio rows. The real cardio screens come in stage 5D; until then the phone shows a plain box to log a cardio row, and the planner shows a cardio row's minutes. The design is in `docs/TECHNICAL_DESIGN.md` Section 2 ("Cardio") and Section 3.
+
+### BE. Supabase SQL Editor, **before** merging
+
+**Run this just before you say yes to the merge.** The new app needs the new columns, so run this first and merge straight after. The live app you have now keeps working once it has run: it simply never writes a cardio row.
+
+**What it changes:** it adds the thirteen starter cardio exercises to every account (an account that already has an exercise with one of those names keeps its own and gets no second one), the cardio columns on workout rows, a campaign day's changes, a running workout's rows and logged sets, calories and records on cardio entries, the one cardio list, cardio records, and the intake's cardio question (empty until answered). A cardio entry already in an account (only the coach eval account has any) is linked to the cardio exercise of the same name, and one is made if there is none. Nothing is deleted.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [ ] [`20261202000200_cardio.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-cardio-data/supabase/migrations/20261202000200_cardio.sql) It should end with "Success. No rows returned". Safe to run more than once.
+2. [ ] Still in the SQL Editor, click **New query**, paste `select count(*) from exercises where is_cardio;` and click **Run**. It should show 13 for each account (for example 26 with two accounts, or 13 times the number of accounts).
+
+Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261202000200_cardio.sql`.
+
+### BF. Refresh the coach connector, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes). The coach's tools gained new inputs (a cardio exercise, a row's minutes, a change to a cardio row today), and ChatGPT keeps its own copy of the tool list until it is refreshed. The pasted instructions do not change.
+
+1. [ ] In ChatGPT on your computer: open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh** (if there is no Refresh button, Disconnect and Connect again, which asks you to approve it in Chalk and Iron once more). In Claude nothing is needed: it reads the tool list fresh each chat.
+2. [ ] In a new chat inside your coach project, ask: "What cardio exercises do I have?" **Passes:** it lists cardio exercises such as Treadmill Run and Rowing Machine. **Fails:** it says it has none, or lists lifts.
+3. [ ] Optional: ask "Add a 10-minute rowing finisher to Push A." **Passes:** a workout card arrives in **Proposals** with a rowing row of 10 minutes and no sets or reps. Decline it if you do not want it.
+
 ## 35. Phase 5, stage 5C: notifications, the server side (2 December 2026)
 
 Your account now has three notification switches: rest alerts (on), coach cards (on) and the daily reminder (off, at 7:00 am). When your coach sends a card, your phone gets a notification for it; with the reminder on, it gets "Today: <workout>" at your time on a day with a planned workout you have not started. The Settings page with the switches comes in stage 5E; until then they keep those starting values, and step BH turns the reminder on with one line in the SQL Editor. The design is in `docs/TECHNICAL_DESIGN.md` Section 7, "Notifications".

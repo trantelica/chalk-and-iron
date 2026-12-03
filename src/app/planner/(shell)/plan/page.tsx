@@ -4,11 +4,12 @@ import { browserClient } from '@/lib/supabase/browser';
 import { trainingDay, nextRollover } from '@/rules/days';
 import { mmss } from '@/rules/workout';
 import {
-  activationNeedsConfirm, campaignEndDate, campaignIsOver, nextBlankWeek, dateOfCampaignDay, effectiveRows, maxPlanWeight, overrideChange, overridesAny, planFromRows, rowBudget, sendSummary, typedToPounds, viewWeight,
+  workoutRowFrom, activationNeedsConfirm, campaignEndDate, campaignIsOver, nextBlankWeek, dateOfCampaignDay, effectiveRows, maxPlanWeight, overrideChange, overridesAny, planFromRows, rowBudget, sendSummary, typedToPounds, viewWeight,
   type OverrideField, type OverrideRow, type WorkoutRow,
 } from '@/rules/planner';
 import { fromPounds } from '@/rules/units';
 import { plainError, usePlanner, type Ovr } from '../../planner-data';
+import { cardioText } from '@/rules/cardio';
 import { NumCell } from '../../fields';
 import { ExercisePanel } from '../../exercise-panel';
 import { ProposalCards } from '@/components/proposal-cards';
@@ -20,6 +21,8 @@ const pretty = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-
 const toOverride = (o: Ovr): OverrideRow => ({
   id: o.id, campaignDayId: o.campaign_day_id, workoutItemId: o.workout_item_id, exerciseId: o.exercise_id, sets: o.sets, reps: o.reps,
   weightLb: o.weight_lb, weightValue: o.weight_entered_value, weightUnit: o.weight_entered_unit, rest: o.rest_seconds,
+  minutes: o.minutes ?? null, distance: o.distance === null || o.distance === undefined ? null : Number(o.distance),
+  distanceUnit: (o.distance_unit as OverrideRow['distanceUnit']) ?? null, calories: o.calories ?? null,
 });
 
 // Plan (spec Section 5): running a campaign. At the top, what is running (shift,
@@ -52,7 +55,7 @@ export default function Plan() {
   const day = c ? data.days.find((d) => d.campaign_id === c.id && d.week === week && d.weekday === weekday) : undefined;
   const workout = day ? data.workouts.find((w) => w.id === day.workout_id) : undefined;
   const lib: WorkoutRow[] = useMemo(() => (workout ? data.items.filter((i) => i.workout_id === workout.id).sort((a, b) => a.position - b.position)
-    .map((i) => ({ id: i.id, exerciseId: i.exercise_id, sets: i.sets, reps: i.reps, rest: i.rest_seconds, superset: i.superset_letter })) : []), [workout, data.items]);
+    .map((i) => workoutRowFrom(i)) : []), [workout, data.items]);
   const ovrs = useMemo(() => (day ? data.overrides.filter((o) => o.campaign_day_id === day.id).map(toOverride) : []), [day, data.overrides]);
   const eff = useMemo(() => effectiveRows(lib, ovrs), [lib, ovrs]);
   const exById = useMemo(() => new Map(data.exercises.map((e) => [e.id, e])), [data.exercises]);
@@ -66,6 +69,7 @@ export default function Plan() {
     const r = await sb.from('campaign_day_overrides').upsert(ups.map((o) => ({
       user_id: data.userId, campaign_day_id: day.id, workout_id: workout.id, workout_item_id: o.workoutItemId, exercise_id: o.exerciseId, sets: o.sets, reps: o.reps,
       weight_lb: o.weightLb, weight_entered_value: o.weightValue, weight_entered_unit: o.weightUnit, rest_seconds: o.rest,
+      minutes: o.minutes ?? null, distance: o.distance ?? null, distance_unit: o.distanceUnit ?? null, calories: o.calories ?? null,
     })), { onConflict: 'campaign_day_id,workout_item_id' });
     if (r.error) setMsg(plainError(r.error.message));
     await reload();
@@ -247,12 +251,23 @@ export default function Plan() {
                           <td>
                             <div className="row tight">
                             <select aria-label={`Exercise ${i + 1} for this day`} className={libEx ? 'ov-input' : undefined} value={r.exerciseId} onChange={(e) => change(r.id, 'exerciseId', e.target.value)}>
-                              {data.exercises.filter((e) => !e.archived_at || e.id === r.exerciseId).map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
+                              {/* A day swaps a cardio row only for another cardio exercise, and a lift for another lift (stage 5B). */}
+                              {data.exercises.filter((e) => (!e.archived_at || e.id === r.exerciseId) && !!e.is_cardio === !!r.cardio).map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
                             </select>
                             <button className="btn small" onClick={() => showInPanel(r.exerciseId)}>Details</button>
                             </div>
                             {libEx && <div className="override-note">library: {libEx.name}</div>}
                           </td>
+                          {r.cardio ? (
+                            // A cardio row (stage 5B): this day's minutes; distance and calories come with the cardio screens (stage 5D).
+                            <td colSpan={4}>
+                              <div className="row tight">
+                                <NumCell value={r.cardio.minutes} label={`Minutes of row ${i + 1} this day`} min={1} max={240} onSave={(v) => change(r.id, 'cardio', { ...r.cardio!, minutes: v ?? r.cardio!.minutes })} />
+                                <span className="muted">{cardioText(r.cardio).replace(/^\d+ min/, 'min')} (cardio)</span>
+                              </div>
+                              {r.library.cardio && <div className="override-note">library: {cardioText(r.library.cardio)}</div>}
+                            </td>
+                          ) : (<>
                           <td>
                             <NumCell value={r.sets} label={`Sets of row ${i + 1} this day`} min={1} max={12} onSave={(v) => change(r.id, 'sets', v)} />
                             {r.library.sets !== undefined && <div className="override-note">library: {r.library.sets}</div>}
@@ -272,6 +287,7 @@ export default function Plan() {
                             <NumCell value={r.rest} blank label={`Rest of row ${i + 1} this day`} min={0} max={600} placeholder={ex ? String(ex.rest_seconds) : ''} onSave={(v) => change(r.id, 'rest', v)} />
                             {r.library.rest !== undefined && <div className="override-note">library: {r.library.rest ?? `${ex?.rest_seconds ?? ''} (exercise)`}</div>}
                           </td>
+                          </>)}
                           <td>{r.superset ?? 'None'}</td>
                           <td>{ex ? mmss(rowBudget(eff, i, (id) => { const e = exById.get(id); return e ? { work: e.work_seconds, rest: e.rest_seconds } : undefined; })) : '—'}</td>
                         </tr>
