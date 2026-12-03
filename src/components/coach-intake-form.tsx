@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { AreaCell, NumCell, Tick, useMark } from '@/app/planner/fields';
 import {
-  buildPriorities, COACH_STYLES, DAYS_RANGE, EXPERIENCE, FREE_TEXT_MAX, intakeProgress, MINUTES_RANGE, OTHER_MAX, PACES,
+  buildPriorities, CARDIO_PLANS, COACH_STYLES, DAYS_RANGE, EXPERIENCE, FREE_TEXT_MAX, intakeProgress, MINUTES_RANGE, OTHER_MAX, PACES,
   PRIORITY_CHOICES, PRIORITY_SLOTS, slotsFromPriorities, VARIETY, type Choice, type Intake, type PrioritySlot,
 } from '@/rules/coach-intake';
 
@@ -12,7 +12,7 @@ import {
 // saved on its own, as it is picked or when the person leaves the box, and the
 // database refuses any answer outside its list.
 
-const COLUMNS = 'coach_style, experience, priorities, progression_pace, workout_minutes, days_per_week, variety, goals, injuries_and_limits, weekly_schedule, exercises_liked, exercises_to_avoid, how_to_coach_me';
+const COLUMNS = 'coach_style, experience, priorities, progression_pace, workout_minutes, days_per_week, variety, cardio_plan, goals, injuries_and_limits, weekly_schedule, exercises_liked, exercises_to_avoid, how_to_coach_me';
 
 function Pick({ label, value, choices, onSave }: { label: string; value: string | null; choices: Choice[]; onSave: (v: string | null) => void | Promise<void> }) {
   const { mark, run } = useMark();
@@ -137,6 +137,7 @@ export function IntakeForm({ intake }: { intake: ReturnType<typeof useIntake> })
       </div>
       {text('weekly_schedule', 'Which days', 'For example: Monday, Wednesday and Saturday mornings', 2)}
       <Pick label="Variety" value={data.variety ?? null} choices={VARIETY} onSave={(v) => save({ variety: v })} />
+      <Pick label="How much cardio should your coach plan?" value={data.cardio_plan ?? null} choices={CARDIO_PLANS} onSave={(v) => save({ cardio_plan: v })} />
       {text('goals', 'Goals', 'For example: bench 225 by March')}
       {text('injuries_and_limits', 'Injuries and limits', 'For example: a sore left shoulder, no overhead pressing')}
       {text('exercises_liked', 'Exercises I like', 'For example: deadlifts, pull-ups')}

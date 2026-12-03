@@ -1,0 +1,18 @@
+import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import { serverClient } from '@/lib/supabase/server';
+import { SettingsPanel } from '@/components/settings-panel';
+
+// Settings on the phone (spec Section 5). The planner's Menu opens the same page.
+export default async function PhoneSettings() {
+  const supabase = await serverClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) redirect('/signin');
+  return (
+    <main className="page">
+      <h1>Settings</h1>
+      <SettingsPanel />
+      <Link className="btn link-btn" href="/app">Back</Link>
+    </main>
+  );
+}

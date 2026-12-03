@@ -8,15 +8,17 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 - **Phase 5, reach, is planned** (`docs/SPEC.md` Section 7, item 6): notifications for coach cards, the daily workout reminder, cardio (with cardio rows inside a workout), export, the Arcade and Liquid Color skins, backgrounds and celebrations. Seven stages, one pull request each: `docs/TECHNICAL_DESIGN.md` Section 12. Models: `docs/MODEL_AND_EFFORT.md`, Phase 5. Nate agreed the outline on 30 Nov.
 - **Stage 5A, Phase 4 carry-overs: merged** (#93, 2 Dec). Nate ran step BB before the merge and step BC after it: both coaches answer "check setup" with version 8 (ChatGPT needed a plain chat inside the project and "Use my project instructions").
-- **Stage 5F, celebrations: merged** (#92, 2 Dec). Nate's step BD passed with feedback; the follow-up (smoke instead of crumbs, more distinct record looks, the summary in the user's own skin) is **merged** (#96, 3 Dec). Nate's part: step BI on his iPhone.
-- **Stage 5B, cardio data: merged** (#97). Nate ran steps BE and BF on 3 Dec (BE: 27 cardio exercises: 13 in each account plus "Rower" in the Test Account, made by the migration from the eval's old cardio entries; it goes at the next eval reset; BF passed) and answered its questions on 3 Dec. **Follow-up built, waiting on Nate** (Opus 5.5, high; branch `phase5-5b-followup`, pull request not merged): E20 reworded and approved; Skip confirmed for a cardio row, with tests; a campaign day (and a coach's campaign card) may now clear a cardio row's distance or calories. Nate's part: step BJ in `docs/SETUP.md` just before saying yes to the merge, its item 2 after it. Next: a Sonnet 5.5 medium agent pass on E3, E4, E9, E15, E16, E18 and E20 before the phase review.
+- **Stage 5F, celebrations: merged** (#92, 2 Dec). Nate's step BD passed with feedback; the follow-up (smoke instead of crumbs, more distinct record looks, the summary in the user's own skin) is **merged** (#96, 3 Dec). Step BI passed (Nate, 3 Dec).
+- **Stage 5B, cardio data: merged** (#97). Nate ran steps BE and BF on 3 Dec (BE: 27 cardio exercises: 13 in each account plus "Rower" in the Test Account, made by the migration from the eval's old cardio entries; it goes at the next eval reset; BF passed) and answered its questions on 3 Dec. **Follow-up merged** (#99, 3 Dec; Nate ran step BJ before the merge): E20 reworded and approved; Skip confirmed for a cardio row, with tests; a campaign day (and a coach's campaign card) may now clear a cardio row's distance or calories. Nate's part: step BJ item 2 (refresh the ChatGPT connector). Next: a Sonnet 5.5 medium agent pass on E3, E4, E9, E15, E16, E18 and E20 before the phase review.
 - **Stage 5D, cardio screens: built, waiting on Nate** (Sonnet 5.5, medium; pull request not merged). The phone's Cardio screen, cardio rows in the workout screen with edit, the heart symbol, and the planner's cardio boxes and Add cardio exercise. No database change. Nate's part: step BL in `docs/SETUP.md` after the merge.
 - **Stage 5C, notifications on the server: merged** (#95, 2 Dec). Three switches on the account, one notification per coach card, and the daily reminder. Nate ran step BG; step BH accepted on 3 Dec (see Open items on the one-reminder-a-day rule).
+- **Stage 5E, Settings, skins and backgrounds: merged** (#98, 3 Dec; Sonnet 5.5, medium; no database step). One Settings page from Home and the planner's Menu (skin, accent, background, totals unit, the three notification switches and reminder time, coach link, sign out), Steel plate and Chalkboard as pictures, Arcade and Liquid Color usable everywhere, and the intake's cardio question on Coach setup and Profile and gyms. Nate's step BK is pending (`docs/SETUP.md`, on his iPhone).
 - **Rule 1 kept (Nate, 27 Nov):** the app makes no calls to any AI. The coach is the user's own ChatGPT or Claude project; Chalk and Iron receives its cards. Reasons are in `docs/LOG.md`; revisit after real use.
 
 ## Waiting on Nate
 
-- **Stage 5B follow-up:** say yes or no to the merge, after step BJ.
+- **Stage 5E:** step BK on the iPhone.
+- **Stage 5D:** say yes or no to the merge (#100); then step BL.
 
 - Nothing for Phase 5 planning: Nate answered the nine Phase 5 questions on 30 Nov (rules in `docs/SPEC.md`, stages in `docs/TECHNICAL_DESIGN.md` Section 12).
 - **Stage 5C, one question (not needed to merge):** should a day sent from the planner (the "Sent from the planner" card) also send a notification? Built as no, the recommendation: you sent it yourself from the computer, usually just before picking up the phone. Saying yes is a one-line change.
@@ -24,6 +26,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Open items
 
+- **Celebration cleanup (Nate, 3 Dec):** remove the larger round "balls" from the Log set smoke and make the smoke much bigger and denser. Nate likes the smoke. For a later cleanup pass, not 5D.
 - **Daily reminder (Nate, 3 Dec):** once a day's reminder is held back (a workout already started), changing the time the same day does not send another. Not worth changing now; revisit after real use.
 - The coach eval account is Nate's Phase 1 test account, "Test Account" (Nate, 25 Nov). Nothing to make; each eval reset replaces its library, history, plans, cards, gyms and coach profile (`docs/SETUP.md` step AH, run by Nate on 25 Nov).
 - **Open from the Phase 4 eval rerun (30 Nov):** ChatGPT's "Suspicious Instruction" warning on `propose_profile_update`, and the coach tone wording. The guide check `COACH_GUIDES_REQUIRED` stays **off**: ChatGPT could not see `get_guide` until Nate refreshed the connector.

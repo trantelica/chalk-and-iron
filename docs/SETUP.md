@@ -921,9 +921,9 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 
 Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app on your iPhone, with Reduce Motion **off** (Settings, Accessibility, Motion, Reduce Motion).
 
-1. [ ] **Smoke.** Start a workout and tap **Log set** three times. **Passes:** each tap lets a soft smoke cloud billow up from the button, hazy with fine specks, fading over a second or two, and the three clouds are not the same size twice in a row. **Fails:** crumbs or dots instead of smoke; a cloud that stays; two identical clouds in a row.
-2. [ ] **Records.** Set two records in a row. **Passes:** the two record cards look clearly different (different cracks, backdrop and way the name arrives). **Fails:** they look alike.
-3. [ ] **Finishing.** Finish the workout. **Passes:** the summary shows in the skin you chose in Settings, not the blue, pink and orange Liquid Color look (unless Liquid Color is your skin). **Fails:** the summary switches to Liquid Color.
+1. [x] (passed, Nate, 3 Dec) **Smoke.** Start a workout and tap **Log set** three times. **Passes:** each tap lets a soft smoke cloud billow up from the button, hazy with fine specks, fading over a second or two, and the three clouds are not the same size twice in a row. **Fails:** crumbs or dots instead of smoke; a cloud that stays; two identical clouds in a row.
+2. [x] (passed, Nate, 3 Dec) **Records.** Set two records in a row. **Passes:** the two record cards look clearly different (different cracks, backdrop and way the name arrives). **Fails:** they look alike.
+3. [x] (passed, Nate, 3 Dec) **Finishing.** Finish the workout. **Passes:** the summary shows in the skin you chose in Settings, not the blue, pink and orange Liquid Color look (unless Liquid Color is your skin). **Fails:** the summary switches to Liquid Color.
 
 ## 37. Phase 5, stage 5B follow-up: a campaign day can remove a cardio target (3 December 2026)
 
@@ -935,11 +935,31 @@ Your answer of 3 December: a campaign day may now set, change or remove a cardio
 
 **Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
 
-1. [ ] [`20261203000100_cardio_day_targets.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-followup/supabase/migrations/20261203000100_cardio_day_targets.sql) It should end with "Success. No rows returned". Safe to run more than once.
-2. [ ] **After the merge**, once the live app has rebuilt (about two minutes): in ChatGPT on your computer open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh**, as in step BF. In Claude nothing is needed.
+1. [x] (run by Nate on 3 Dec) [`20261203000100_cardio_day_targets.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-followup/supabase/migrations/20261203000100_cardio_day_targets.sql) It should end with "Success. No rows returned". Safe to run more than once.
+2. [x] (done, Nate, 3 Dec) **After the merge**, once the live app has rebuilt (about two minutes): in ChatGPT on your computer open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh**, as in step BF. In Claude nothing is needed.
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261203000100_cardio_day_targets.sql`.
 
+## 38. Phase 5, stage 5E: Settings, skins and backgrounds (3 December 2026)
+
+One **Settings** page, opened from the phone's Home (the **Settings** button at the bottom) and from the planner's **Menu**. It holds the skin, accent and background, the totals unit, the three notification switches and the reminder time, the coach link and Sign out. The cardio question ("How much cardio should your coach plan?") is on **Coach setup** and **Profile and gyms**. No database step: everything it saves was already in your account. The design is in `docs/TECHNICAL_DESIGN.md` Sections 7, 8 and 12.
+
+### BK. On your iPhone, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes). Open https://chalkandiron.vercel.app, and if the old screen shows, close the app and open it again.
+
+1. [ ] **Open Settings.** On Home, tap **Settings** (at the bottom, beside **Planner**). Under **Look** you see three skins (Chalk and Iron, Arcade, Liquid Color), **Accent** (Skin's own and seven colors) and **Background**.
+2. [ ] **Skins change at once.** Tap **Arcade**: the whole page turns deep purple with the Arcade fonts, with no reload and nothing jumping. Tap **Liquid Color**, then **Chalk and Iron**. Pick **Back**, start any workout and look at it in each skin (change skin in Settings between looks): every button, number and line is in the same place in all three; only the colors, fonts and corner shapes change.
+3. [ ] **Accents.** Tap a few accents (for example Pink, Green): the buttons and highlights change color at once. Tap **Skin's own** to go back to the skin's own color.
+4. [ ] **Backgrounds.** With **Chalk and Iron** chosen, tap **Steel plate**: a dark diamond-tread pattern fills the screen. Tap **Chalkboard**: a smeared slate with a tan frame around the screen edge. Nothing moves when it changes. Tap **Flat black** to go back. With Arcade or Liquid Color chosen, the background buttons are greyed out and say "Chalk and Iron skin only".
+5. [ ] **It stays.** Close the app completely and open it again: your skin, accent and background are still there.
+6. [ ] **Notification switches.** Under **Notifications**, tap **Rest alerts** to **Off**, then back to **On**. Do the same for **Coach cards** and **Daily reminder**. Each shows **Saved** at the top. Close and reopen the app: each switch is where you left it. If the line says "This phone has not allowed notifications yet", tap **Allow on this phone** and **Allow**.
+7. [ ] **Switches really switch.** With **Rest alerts** off, start a workout, log a set and lock the phone: no "Rest over" notification arrives. Turn it back on in Settings and repeat: it arrives. With **Coach cards** off, ask your coach for a small change: the card arrives in the app but no notification does.
+8. [ ] **Reminder time.** Turn **Daily reminder** on. Tap **Reminder time**, set it to 3 minutes from now, and wait with the phone locked (you need a workout planned today that you have not started; step BH step 2 shows how to send one). A notification reads "Today: " and the workout's name. Then set the time you actually want, or turn the reminder off.
+9. [ ] **The cardio question.** On your computer, open https://chalkandiron.vercel.app/planner/profile, tap **Your answers**, and find **How much cardio should your coach plan?** Pick **Short warm-ups or finishers**: a tick appears. Reload the page: it still shows your answer. The same question is in step 1 of **Coach setup**. (Optional: ask your coach "What cardio do you plan for me?" and it answers from your pick.)
+10. [ ] **Planner.** On your computer, open the planner, click **Menu**, then **Settings**: the same page opens; change the skin and the planner changes at once.
+
+**Passes:** every change shows at once, nothing moves or resizes, and everything is kept after reopening. **Fails:** a layout that jumps when you switch a skin, a setting that comes back as it was, or a switch that does not stop its notification. Tell the coding agent which step.
 ## 39. Phase 5, stage 5D: the cardio screens (3 December 2026)
 
 Nothing to run in Supabase for this stage. The checks below are on your iPhone and your computer, after the merge.

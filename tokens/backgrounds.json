@@ -1,5 +1,5 @@
 {
-  "_about": "Backgrounds for the Chalk and Iron skin. Steel plate and Chalkboard are pre-rendered images (spec Section 6), added in Phase 5. Until then they fall back to their base color.",
+  "_about": "Backgrounds for the Chalk and Iron skin. Steel plate and Chalkboard are pre-rendered images in public/backgrounds/ (spec Section 6; drawn by scripts/make-backgrounds.mjs). The picture sits behind the base color; steel repeats every \"tile\" pixels, the chalkboard fills the screen. The chalkboard's frame is drawn over the screen without taking any room.",
   "skin": "chalk",
   "backgrounds": [
     {
@@ -12,6 +12,7 @@
       "id": "steel",
       "name": "Steel plate",
       "image": "backgrounds/steel-plate.webp",
+      "tile": 48,
       "tokens": {
         "background": "#1d2126",
         "muted-text": "#c3c9cf",
@@ -26,6 +27,7 @@
       "name": "Chalkboard",
       "image": "backgrounds/chalkboard.webp",
       "frame": "#a98b5d",
+      "frame-size": "5px",
       "tokens": {
         "background": "#222b2a",
         "muted-text": "#d2cdc0",

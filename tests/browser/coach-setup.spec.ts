@@ -45,7 +45,7 @@ test('Coach setup: the intake saves, the link is kept, the test turns Connected,
   await page.keyboard.press('Escape');
 
   // Step 1: the intake. Each answer is saved as it is given.
-  await expect(page.getByText(/0 of 12 answered/)).toBeVisible();
+  await expect(page.getByText(/0 of 13 answered/)).toBeVisible();
   await page.getByRole('combobox', { name: 'Coach style' }).selectOption('challenging');
   await page.getByRole('combobox', { name: 'Experience' }).selectOption('returning');
   await page.getByRole('combobox', { name: 'Priority 1st' }).selectOption('strength');
@@ -60,7 +60,7 @@ test('Coach setup: the intake saves, the link is kept, the test turns Connected,
   await page.getByRole('combobox', { name: 'Variety' }).selectOption('some');
   await page.getByRole('textbox', { name: 'Goals', exact: true }).fill('Bench 225 by March');
   await page.getByRole('textbox', { name: 'Goals', exact: true }).blur();
-  await expect(page.getByText(/8 of 12 answered/)).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText(/8 of 13 answered/)).toBeVisible({ timeout: 15000 });
   const saved = await coachRow(me);
   expect(saved).toMatchObject({
     coach_style: 'challenging', experience: 'returning', progression_pace: 'steady', workout_minutes: 45, days_per_week: 3, variety: 'some', goals: 'Bench 225 by March',
@@ -132,7 +132,7 @@ test('Profile and gyms: the intake answers are there, and a large gym can be rev
   await sql(`update public.coach_profiles set coach_style = 'neutral', how_to_coach_me = 'Keep it short' where user_id = $1`, [me]);
   await page.goto('/planner/profile');
   // Sections start closed, each with a one-line summary; open one to use it.
-  await expect(page.locator('summary', { hasText: 'Your answers' })).toContainText('2 of 12 answered');
+  await expect(page.locator('summary', { hasText: 'Your answers' })).toContainText('2 of 13 answered');
   await expect(page.getByRole('combobox', { name: 'Coach style' })).toBeHidden();
   await page.locator('summary', { hasText: 'Your answers' }).click();
   await expect(page.getByRole('combobox', { name: 'Coach style' })).toHaveValue('neutral');

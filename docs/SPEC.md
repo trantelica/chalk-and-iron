@@ -681,7 +681,7 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 
 ### Theming
 
-- [ ] Switching skins changes no element's position or size on the active workout screen.
+- [x] Switching skins changes no element's position or size on the active workout screen (browser test `tests/browser/theming.spec.ts`; stage 5E).
 - [x] No color or font value appears outside the theme token files.
 - [x] With reduced motion on, no dust or shake plays.
 

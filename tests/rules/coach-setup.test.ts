@@ -40,7 +40,7 @@ describe('the ranked priorities', () => {
 
 describe('how much of the intake is answered', () => {
   it('counts what is filled in; every field may stay empty', () => {
-    expect(intakeProgress(null)).toEqual({ answered: 0, total: 12 });
+    expect(intakeProgress(null)).toEqual({ answered: 0, total: 13 });
     expect(intakeProgress({ coach_style: 'neutral', priorities: [{ value: 'habit' }], workout_minutes: 45, goals: '  ' }).answered).toBe(3);
   });
 });
