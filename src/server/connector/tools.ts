@@ -33,7 +33,7 @@ function failed(what: string, e: { message: string } | null): never {
 
 const INTAKE_FIELDS = [
   'coach_style', 'experience', 'priorities', 'progression_pace', 'workout_minutes', 'days_per_week',
-  'variety', 'exercises_liked', 'exercises_to_avoid', 'how_to_coach_me',
+  'variety', 'cardio_plan', 'exercises_liked', 'exercises_to_avoid', 'how_to_coach_me',
 ] as const;
 
 async function getProfile(caller: Caller) {
@@ -53,6 +53,8 @@ async function getProfile(caller: Caller) {
     workout_minutes: c.workout_minutes ?? null,
     days_per_week: c.days_per_week ?? null,
     variety: c.variety ?? null,
+    // "How much cardio should your coach plan?" (stage 5B): none, short (warm-ups or finishers) or sessions (of its own).
+    cardio_plan: c.cardio_plan ?? null,
     exercises_liked: text('exercises_liked'),
     exercises_to_avoid: text('exercises_to_avoid'),
     how_to_coach_me: text('how_to_coach_me'),

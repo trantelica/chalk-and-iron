@@ -185,7 +185,7 @@ describe('propose_exercise', () => {
   });
 
   it('cannot reach another person\'s exercise', async () => {
-    const theirs = await one<{ id: string }>(`select id from exercises where user_id = $1 limit 1`, [b]);
+    const theirs = await one<{ id: string }>(`select id from exercises where user_id = $1 and not is_cardio limit 1`, [b]);
     const r = await call('propose_exercise', { summary_lines: lines('x'), exercise: theirs.id, note: 'hi' });
     expect(r.code).toBe('not_found');
   });
@@ -247,7 +247,7 @@ describe('propose_workout', () => {
     const twins = await call('propose_workout', { summary_lines: lines('x'), name: 'Big', items: [{ exercise: 'Hammer Thing', sets: 3, reps: 8 }], new_exercises: [newEx('Hammer Thing'), newEx('hammer things')] });
     expect(twins.code).toBe('near_duplicate_name');
     const archived = await one<{ id: string }>(`insert into exercises (user_id, name, muscle_group_id, equipment_id, default_unit, created_via, archived_at)
-      select $1, 'Retired Lift', muscle_group_id, equipment_id, 'lb', 'planner', now() from exercises where user_id = $1 limit 1 returning id`, [a]);
+      select $1, 'Retired Lift', muscle_group_id, equipment_id, 'lb', 'planner', now() from exercises where user_id = $1 and not is_cardio limit 1 returning id`, [a]);
     expect(archived.id).toBeTruthy();
     const arch = await call('propose_workout', { summary_lines: lines('x'), name: 'Big', items: [{ exercise: 'Retired Lift', sets: 3, reps: 8 }] });
     expect(arch.code).toBe('invalid_input');

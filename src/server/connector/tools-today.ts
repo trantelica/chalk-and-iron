@@ -8,7 +8,8 @@ import type { Caller } from './auth';
 import { ConnectorError } from './errors';
 import { nextInput, readNext, writeNext } from './limits';
 import { bodyweightOut, dateInput, dateRange, failed, fetchAll, inChunks, limitInput, loadExercises, totalOut, weightOut } from './read';
-import { cardioOut, type CardioRow } from './tools-history';
+import { cardioEntryOut, loadCardioEntries } from './tools-history';
+import { cardioPlanOut } from './read';
 import { campaignDates } from './tools-library';
 import { loadAndShape, loadGymNames, loadSessionRows, type Ctx } from './sessions';
 import type { ToolDef } from './tools';
@@ -147,6 +148,10 @@ async function getToday(c: Caller) {
         const ex = ctx.exercises.get(i.exerciseId);
         const unit = ex?.default_unit ?? 'lb';
         const prev = last.get(i.exerciseId);
+        if (i.cardio) {
+          // A cardio row (stage 5B): minutes, with distance and calories if planned.
+          return { exercise: ex?.name ?? null, exercise_id: i.exerciseId, cardio: true, ...cardioPlanOut(i.cardio) };
+        }
         return {
           exercise: ex?.name ?? null,
           exercise_id: i.exerciseId,
@@ -229,9 +234,11 @@ async function getWeeklySummary(c: Caller, a: z.infer<typeof weeklyInput>) {
   }
   planned.sort((x, y) => (x.date < y.date ? -1 : 1));
 
-  const cardio = await c.db.from('cardio_logs').select('id, local_date, type, duration_seconds, distance, distance_unit, notes')
-    .gte('local_date', monday).lte('local_date', sunday).order('local_date').order('created_at');
-  if (cardio.error) failed('cardio read', cardio.error);
+  // The one cardio list (stage 5B): cardio logged on its own and cardio rows logged in this week's workouts.
+  const cardio = await loadCardioEntries(c.db, { from: monday, to: sunday });
+  const names = new Map([...ctx.exercises.values()].map((e) => [e.id, e.name]));
+  const cardioOut = cardio.map((r) => cardioEntryOut(r, names));
+  const ownRecords = cardioOut.filter((r) => !r.in_workout && r.records.length);
 
   const finished = sessions.filter((s) => s.status === 'finished');
   const efficiencies = sessions.map((s) => s.efficiency_percent).filter((e): e is number => e !== null);
@@ -243,13 +250,19 @@ async function getWeeklySummary(c: Caller, a: z.infer<typeof weeklyInput>) {
     planned_days_missed: planned.filter((p) => p.missed).map((p) => ({ date: p.date, workout: p.workout })),
     total_volume: totalOut(sessions.reduce((n, s) => n + s.volume.value, 0), c.me.totals_unit),
     total_bodyweight_volume: bodyweightOut(sessions.reduce((n, s) => n + s.bodyweight_volume.value, 0)),
-    records_set: sessions.reduce((n, s) => n + s.records_set, 0),
-    records: sessions.flatMap((s) => s.exercises.flatMap((e) => e.sets.filter((x) => x.records.length).map((x) => ({
-      date: s.date, exercise: e.exercise, weight: x.weight, reps: x.reps, records: x.records,
-    })))),
+    records_set: sessions.reduce((n, s) => n + s.records_set, 0) + ownRecords.length,
+    records: [
+      ...sessions.flatMap((s) => s.exercises.flatMap((e) => ('sets' in e ? e.sets : []).filter((x) => x.records.length).map((x) => ({
+        date: s.date, exercise: e.exercise, weight: x.weight, reps: x.reps, records: x.records,
+      })))),
+      // Cardio records (longest time, distance, most calories), from workouts and on their own.
+      ...cardioOut.filter((r) => r.records.length).map((r) => ({
+        date: r.date, exercise: r.type, cardio: true, duration_seconds: r.duration_seconds, distance: r.distance, calories: r.calories, records: r.records,
+      })),
+    ],
     // The average of the sessions' own efficiency; null when none has one.
     average_efficiency_percent: efficiencies.length ? Math.round(efficiencies.reduce((x, y) => x + y, 0) / efficiencies.length) : null,
-    cardio: ((cardio.data ?? []) as CardioRow[]).map(cardioOut),
+    cardio: cardioOut,
     check_ins_in_a_row: inARow,
     check_in: { week_starts: monday, recorded_by_this_read: added, recorded: !recorded.error },
   };

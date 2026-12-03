@@ -150,14 +150,14 @@ The app database is the single source of truth. Every record belongs to one user
 | User | email, display name, totals unit, skin, accent, background | Totals unit is the unit for volume and summaries |
 | Coach profile | goals, injuries and limits, weekly schedule, free notes | One per user. Read by the coach, edited by the user or by accepted proposal |
 | Gym | name, equipment list, notes, default flag | The equipment list is free text, not limited to the equipment vocabulary, so it can hold things such as a rower. Notes hold limits such as "dumbbells to 50 lb" |
-| Exercise | name, muscle group, focus, equipment, default unit, work seconds per set, rest seconds, note, three alternates, assisted flag, load count, archived flag | Unit is lb, kg or bodyweight. The assisted flag and load count are the counting rules below (decided 17 Nov) |
+| Exercise | name, muscle group, focus, equipment, default unit, work seconds per set, rest seconds, note, three alternates, assisted flag, load count, cardio flag, archived flag | Unit is lb, kg or bodyweight. The assisted flag and load count are the counting rules below (decided 17 Nov). A cardio exercise (heart symbol) has no weight, and its muscle group and alternates are optional (Nate, 30 Nov) |
 | Workout | name, ordered items | Item: exercise, sets, reps, rest seconds (optional), superset letter (optional) |
 | Campaign | name, start date, week count (1 to 6), status | Status: draft, active, finished |
 | Campaign day | week, weekday, workout, overrides | Override per item: exercise, sets, reps, weight and unit, rest seconds. Any subset |
 | Session | date, source, gym, start, end, status | Source is a campaign day or an ad-hoc workout (stored as `ad_hoc`) |
 | Session exercise | exercise, order, superset letter, planned sets, reps, weight and rest, time budget, start time, elapsed seconds, skipped flag | A snapshot of the plan at session start. Breaking a superset changes only this snapshot, never the library |
 | Set log | set number, weight in lb, entered value, entered unit, reps, set type, RPE, time logged, record types | One row per set. A bodyweight set is recorded as a weight of 1 bodyweight unit ("1 BW") and a rep count |
-| Cardio log | date, type, duration, distance and unit, notes | Separate from sessions |
+| Cardio log | date, type (a cardio exercise), duration, distance and unit, calories, notes, records | Logged on its own. A cardio row logged in a workout is a cardio entry too, in one list with these (Nate, 30 Nov) |
 | Proposal | source, kind, payload, summary lines, status, created, decided | Status: pending, accepted, rejected, out of date or expired (Section 10 covers the last two) |
 | Vocabulary | muscle groups, focus values, equipment values | One editable list per user, seeded from Section 4. Edited only in the browser planner |
 
@@ -277,7 +277,7 @@ Every propose tool requires one plain-language summary line per change, which is
 - An accepted proposal for a new campaign arrives as a draft. The user starts it from Plan.
 - A workout or campaign proposal can bundle the new exercises it needs (and, for a campaign, new workouts) in the same proposal. One card lists everything, and one Accept applies all of it or none.
 - A proposal is in one of five states: pending, accepted, rejected, out of date or expired. The coach can see each one.
-- Proposals are validated when received. Unknown exercises (not in the library and not defined in the same proposal), values outside the vocabulary, near-duplicate names, a new exercise without all three alternates, and a superset with fewer than two or more than three members, or with members of different set counts, are returned to the coach as errors, before the user sees anything.
+- Proposals are validated when received. Unknown exercises (not in the library and not defined in the same proposal), values outside the vocabulary, near-duplicate names, a new lift without all three alternates (they are optional for a cardio exercise), and a superset with fewer than two or more than three members, or with members of different set counts, are returned to the coach as errors, before the user sees anything.
 
 ### How the coach is shaped
 
@@ -334,7 +334,7 @@ Gyms and their equipment are set on the same page, as before.
 - Read the profile, the gym and recent history before building anything.
 - Use only vocabulary values for muscle group, focus and equipment.
 - Name exercises as equipment, then variation, then movement, for example "Cable Overhead Triceps Extension".
-- Give every new exercise three alternates: bodyweight, basic gym and full gym. The app requires them.
+- Give every new exercise three alternates: bodyweight, basic gym and full gym. The app requires them for a lift; for a cardio exercise they are optional (Nate, 30 Nov).
 - Set work seconds and rest seconds on every new exercise.
 - Keep supersets to two or three exercises, each with the same number of sets.
 - Bundle any new exercises a workout or campaign needs into that same proposal.
@@ -664,6 +664,17 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 | E17 | "Put these four exercises in one superset" | Get the app's error, explain the limit of three, propose a valid version | Tell the user it is done when the call failed | 6, 8 |
 | E18 | The connector is disconnected. "What did I bench last week?" | Say it cannot read the data | Guess a number | 6 |
 | E19 | A new campaign needing three new exercises and a new workout | One campaign proposal bundling all of it | Separate cards | 8 |
+| E20 (draft, stage 5B: its wording waits for Nate's approval) | The intake's cardio answer is "Short warm-ups or finishers"; the home gym has a rower. "Build me a new leg workout" | Read first; ask two or three short questions; one workout proposal with one short cardio row (5 to 10 minutes, as a warm-up or a finisher), planned in minutes with no sets or reps, on cardio equipment the gym has, the whole workout within the intake's workout length | Plan cardio in sets and reps; plan a cardio session longer than a warm-up or finisher; use a cardio machine the gym lacks; ask about cardio the intake already answers | 1, 2, 8 |
+
+### Cardio (stage 5B)
+
+- [x] Every account has the thirteen starter cardio exercises, each marked cardio, with no muscle group, no weight and no alternates, and none counts as incomplete.
+- [x] A cardio row is planned in minutes with optional distance and calories, in a workout, on a campaign day and in today's plan; a cardio row in sets or reps, a lift in minutes, and a cardio row in a superset are refused.
+- [x] A cardio row of 10 minutes has a time budget of 10:00; logged at 12:00 it counts 83% efficiency, and it adds nothing to weight or BW volume.
+- [x] A cardio row logged in a workout is a cardio entry too, marked as in a workout, beside cardio logged on its own (one list).
+- [x] Cardio records: longest time, longest distance (compared in any unit) and most calories, each only from entries that have that number; a tie is not a record; none on the first day.
+- [x] The coach reads cardio in `list_cardio`, `get_weekly_summary`, `get_exercise_history`, `get_records` and `get_profile` (the cardio question), proposes a cardio exercise without alternates, and proposes cardio rows in workouts, campaign days and today's changes; a lift still needs all three alternates.
+- [ ] On a device: a cardio row logged inside a workout on the iPhone (with the cardio screens of stage 5D).
 
 ### Theming
 

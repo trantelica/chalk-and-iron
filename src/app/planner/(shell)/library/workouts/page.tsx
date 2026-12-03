@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
-import { copyName, daySetsForSupersets, moveRow, removeRow, startSuperset, rowBudget, setRowSets, setRowSuperset, workoutProblems, type WorkoutRow } from '@/rules/planner';
+import { workoutRowFields, workoutRowFrom, copyName, daySetsForSupersets, moveRow, removeRow, startSuperset, rowBudget, setRowSets, setRowSuperset, workoutProblems, type WorkoutRow } from '@/rules/planner';
+import { cardioText, defaultCardioPlan } from '@/rules/cardio';
 import { mmss } from '@/rules/workout';
 import { plainError, usePlanner } from '../../../planner-data';
 import { NumCell, TextCell } from '../../../fields';
@@ -23,7 +24,7 @@ export default function Workouts() {
   useEffect(() => { if (w && w.id !== sel) setSel(w.id); }, [w, sel]);
 
   const rows: WorkoutRow[] = useMemo(() => (w ? data.items.filter((i) => i.workout_id === w.id).sort((a, b) => a.position - b.position)
-    .map((i) => ({ id: i.id, exerciseId: i.exercise_id, sets: i.sets, reps: i.reps, rest: i.rest_seconds, superset: i.superset_letter })) : []), [w, data.items]);
+    .map((i) => workoutRowFrom(i)) : []), [w, data.items]);
   const exById = useMemo(() => new Map(data.exercises.map((e) => [e.id, e])), [data.exercises]);
   const pickable = data.exercises.filter((e) => !e.archived_at);
   const usedBy = (id: string) => data.days.filter((d) => d.workout_id === id).length;
@@ -41,9 +42,7 @@ export default function Workouts() {
     setMsg('');
     // A row being removed first leaves its superset, in the same step, so the database never sees a superset of one.
     const leaving = rows.filter((r) => removed.includes(r.id)).map((r) => ({ ...r, superset: null }));
-    const items = [...next, ...leaving].map((r, i) => ({
-      id: r.id, position: i, exercise_id: r.exerciseId, sets: r.sets, reps: r.reps, rest_seconds: r.rest, superset_letter: r.superset,
-    }));
+    const items = [...next, ...leaving].map((r, i) => ({ id: r.id, position: i, exercise_id: r.exerciseId, ...workoutRowFields(r) }));
     const dayIds = data.days.filter((d) => d.workout_id === w.id).map((d) => d.id);
     const daySets = daySetsForSupersets(rows, next, dayIds,
       data.overrides.map((o) => ({ campaignDayId: o.campaign_day_id, workoutItemId: o.workout_item_id, sets: o.sets })), startedBy);
@@ -70,7 +69,7 @@ export default function Workouts() {
     const newId = r.data.id as string;
     if (rows.length) {
       const ins = await sb.from('workout_items').insert(rows.map((x, i) => ({
-        user_id: data.userId, workout_id: newId, position: i, exercise_id: x.exerciseId, sets: x.sets, reps: x.reps, rest_seconds: x.rest, superset_letter: x.superset,
+        user_id: data.userId, workout_id: newId, position: i, exercise_id: x.exerciseId, ...workoutRowFields(x),
       })));
       if (ins.error) setMsg(plainError(ins.error.message));
     }
@@ -86,8 +85,18 @@ export default function Workouts() {
   async function addRow(exerciseId: string) {
     const ex = exById.get(exerciseId);
     if (!ex) return;
-    await save([...rows, { id: crypto.randomUUID(), exerciseId, sets: 3, reps: 10, rest: null, superset: null }]);
+    await save([...rows, freshRow(exerciseId)]);
   }
+  /** A new row for an exercise: a cardio row with the default minutes, or 3 sets of 10 (stage 5B). */
+  const freshRow = (exerciseId: string, id: string = crypto.randomUUID()): WorkoutRow => (exById.get(exerciseId)?.is_cardio
+    ? { id, exerciseId, sets: 1, reps: 0, rest: null, superset: null, cardio: defaultCardioPlan() }
+    : { id, exerciseId, sets: 3, reps: 10, rest: null, superset: null });
+  /** Changing a row's exercise keeps its numbers, unless the kind changes (a lift and a cardio row are planned differently). */
+  const changeExercise = (i: number, exerciseId: string) => {
+    const r = rows[i];
+    const kindChanges = !!exById.get(exerciseId)?.is_cardio !== !!r.cardio;
+    return kindChanges ? save(rows.map((x, k) => (k === i ? freshRow(exerciseId, r.id) : x))) : patch(i, { exerciseId });
+  };
 
   return (
     <div className="cols">
@@ -126,12 +135,21 @@ export default function Workouts() {
                         <td>{i + 1}</td>
                         <td>
                           <div className="row tight">
-                          <select aria-label={`Exercise ${i + 1}`} value={r.exerciseId} onChange={(e) => patch(i, { exerciseId: e.target.value })}>
+                          <select aria-label={`Exercise ${i + 1}`} value={r.exerciseId} onChange={(e) => changeExercise(i, e.target.value)}>
                             {pickable.concat(ex && ex.archived_at ? [ex] : []).map((e) => <option key={e.id} value={e.id}>{e.name}{e.archived_at ? ' (archived)' : ''}</option>)}
                           </select>
                           <button className="btn small" onClick={() => showInPanel(r.exerciseId)}>Details</button>
                           </div>
                         </td>
+                        {r.cardio ? (
+                          // A cardio row (stage 5B): its minutes here; distance and calories are edited in the cardio screens (stage 5D).
+                          <td colSpan={4}>
+                            <div className="row tight">
+                              <NumCell value={r.cardio.minutes} label={`Minutes of row ${i + 1}`} min={1} max={240} onSave={(v) => patch(i, { cardio: { ...r.cardio!, minutes: v ?? r.cardio!.minutes } })} />
+                              <span className="muted">min{r.cardio.distance !== null || r.cardio.calories !== null ? ` · ${cardioText(r.cardio).split(' · ').slice(1).join(' · ')}` : ''} (cardio)</span>
+                            </div>
+                          </td>
+                        ) : (<>
                         <td><NumCell value={r.sets} label={`Sets of row ${i + 1}`} min={1} max={12} onSave={(v) => save(setRowSets(rows, i, v ?? r.sets))} /></td>
                         <td><NumCell value={r.reps} label={`Reps of row ${i + 1}`} min={1} max={50} onSave={(v) => patch(i, { reps: v ?? r.reps })} /></td>
                         <td><NumCell value={r.rest} blank placeholder={ex ? String(ex.rest_seconds) : ''} label={`Rest of row ${i + 1}, blank uses the exercise's rest`} min={0} max={600} onSave={(v) => patch(i, { rest: v })} /></td>
@@ -147,6 +165,7 @@ export default function Workouts() {
                           </select>
                           {r.superset && members < 2 && <div className="muted">needs a partner</div>}
                         </td>
+                        </>)}
                         <td>{ex ? mmss(rowBudget(rows, i, (id) => { const e = exById.get(id); return e ? { work: e.work_seconds, rest: e.rest_seconds } : undefined; })) : '—'}</td>
                         <td>
                           <div className="row tight">

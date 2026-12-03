@@ -11,6 +11,7 @@
 import { baseOf, blockBudget, uid, type Block, type History, type PastSession, type Session, type SessionExercise } from './session';
 import type { ExerciseUnit } from './units';
 import type { SetType } from './workout';
+import { logFromRow, planFromRow, planRow } from './cardio';
 
 export type ChangeKind = 'session.put' | 'set.put' | 'set.delete' | 'session.finish_other' | 'rest.set' | 'display_unit.put' | 'note.put'
   | 'exercise.create' | 'exercise.confirm';
@@ -93,8 +94,13 @@ export function sessionRows(s: Session) {
       exercise_name_then: e.name,
       position_in_block: Math.max(0, b.members.indexOf(e.key)),
       planned_set_types: e.types,
-      planned_reps: e.plannedReps,
-      planned_weight_lb: e.plannedWeightLb,
+      // A cardio row plans minutes, distance and calories, not reps (stage 5B).
+      planned_reps: e.cardio ? null : e.plannedReps,
+      planned_weight_lb: e.cardio ? null : e.plannedWeightLb,
+      planned_minutes: e.cardio ? e.cardio.minutes : null,
+      planned_distance: e.cardio ? planRow(e.cardio).distance : null,
+      planned_distance_unit: e.cardio ? planRow(e.cardio).distance_unit : null,
+      planned_calories: e.cardio ? e.cardio.calories : null,
       seed_weights_lb: e.seeds.some((x) => x !== null) ? e.seeds : null,
       planned_rest_seconds: e.rest,
       work_seconds: e.work,
@@ -110,6 +116,25 @@ export function sessionRows(s: Session) {
 /** One logged set as a set_logs row. Records are left to the server. */
 export function setRow(e: SessionExercise, index: number) {
   const l = e.logs[index];
+  if (l.cardio) {
+    // A cardio row's log: its time, with distance and calories; no weight or reps (stage 5B).
+    return {
+      id: l.id,
+      session_exercise_id: e.key,
+      set_number: index + 1,
+      weight_lb: null,
+      entered_value: null,
+      entered_unit: null,
+      reps: null,
+      set_type: 'working',
+      rpe: l.rpe,
+      logged_at: iso(l.loggedAt),
+      duration_seconds: Math.round(l.cardio.seconds),
+      distance: l.cardio.distance,
+      distance_unit: l.cardio.distance === null ? null : l.cardio.distanceUnit,
+      calories: l.cardio.calories,
+    };
+  }
   return {
     id: l.id,
     session_exercise_id: e.key,
@@ -178,6 +203,8 @@ export const noteChange = (exerciseId: string, note: string): NewChange => ({
 export interface SwapMadeExercise {
   id: string; name: string; muscle_group_id: string | null; focus_id: string | null; equipment_id: string | null;
   default_unit: ExerciseUnit; work_seconds: number; rest_seconds: number;
+  /** Made by swapping a cardio row: a cardio exercise too (stage 5B). */
+  is_cardio?: boolean;
 }
 
 /**
@@ -292,6 +319,8 @@ export function applyServerRecords(s: Session, records: Record<string, string[]>
 export interface LibraryFacts {
   name: string; muscle: string; equipment: string; unit: ExerciseUnit; assisted: boolean; loadCount: number;
   alternates: SessionExercise['alternates'];
+  /** A cardio exercise (stage 5B). */
+  isCardio?: boolean;
 }
 
 type Row = Record<string, unknown>;
@@ -314,17 +343,22 @@ export function sessionFromRows(
     const key = String(x.id);
     const facts = lib(String(x.exercise_id));
     const types = (x.planned_set_types as SetType[]) ?? [];
-    const logs = (setsBy.get(key) ?? []).sort((a, b) => Number(a.set_number) - Number(b.set_number)).map((l) => ({
-      id: String(l.id),
-      lb: num(l.weight_lb),
-      enteredValue: Number(l.entered_value),
-      enteredUnit: l.entered_unit as 'lb' | 'kg' | 'bw',
-      reps: Number(l.reps),
-      type: l.set_type as SetType,
-      rpe: num(l.rpe),
-      loggedAt: ms(l.logged_at) ?? 0,
-      records: ((l.record_types as string[]) ?? []) as SessionExercise['logs'][number]['records'],
-    }));
+    const cardio = planFromRow({ minutes: x.planned_minutes, distance: x.planned_distance, distance_unit: x.planned_distance_unit, calories: x.planned_calories });
+    const logs = (setsBy.get(key) ?? []).sort((a, b) => Number(a.set_number) - Number(b.set_number)).map((l) => {
+      const c = logFromRow(l as Parameters<typeof logFromRow>[0]);
+      return {
+        id: String(l.id),
+        lb: num(l.weight_lb),
+        enteredValue: c ? 0 : Number(l.entered_value),
+        enteredUnit: (c ? 'bw' : l.entered_unit) as 'lb' | 'kg' | 'bw',
+        reps: c ? 0 : Number(l.reps),
+        type: l.set_type as SetType,
+        rpe: num(l.rpe),
+        loggedAt: ms(l.logged_at) ?? 0,
+        records: ((l.record_types as string[]) ?? []) as SessionExercise['logs'][number]['records'],
+        ...(c ? { cardio: c } : {}),
+      };
+    });
     exOut[key] = {
       key,
       exerciseId: String(x.exercise_id),
@@ -336,7 +370,7 @@ export function sessionFromRows(
       loadCount: facts?.loadCount ?? 1,
       work: Number(x.work_seconds),
       rest: Number(x.planned_rest_seconds),
-      plannedReps: Number(x.planned_reps),
+      plannedReps: cardio ? 0 : Number(x.planned_reps),
       plannedWeightLb: num(x.planned_weight_lb),
       seeds: x.seed_weights_lb ? (x.seed_weights_lb as unknown[]).map(num) : types.map(() => null),
       types,
@@ -347,6 +381,7 @@ export function sessionFromRows(
       alternates: facts?.alternates ?? [],
       origin: (x.origin as SessionExercise['origin']) ?? 'plan',
       swappedFrom: (x.swapped_from_exercise_id as string | null) ?? null,
+      ...(cardio ? { cardio } : {}),
     };
   }
   const ordered = blocks.slice().sort((a, b) => Number(a.position) - Number(b.position));
@@ -413,7 +448,9 @@ export function sessionFromRows(
 /** A row of public.exercise_memory(). */
 export interface MemoryRow {
   exercise_id: string; session_id: string; local_date: string | Date; started_at: string | Date; set_number: number;
-  weight_lb: number | string | null; entered_value: number | string; entered_unit: string; reps: number; set_type: string; recent: boolean;
+  weight_lb: number | string | null; entered_value: number | string | null; entered_unit: string | null; reps: number | null; set_type: string; recent: boolean;
+  /** A cardio log (stage 5B): its time, distance and calories. Null for a lifting set. */
+  duration_seconds?: number | null; distance?: number | string | null; distance_unit?: string | null; calories?: number | null;
 }
 
 /**
@@ -432,7 +469,8 @@ export function historyFromMemory(rows: MemoryRow[]): History {
       groups.set(k, g);
       (out[r.exercise_id] ??= []).push(g);
     }
-    g.sets.push({ lb: num(r.weight_lb), reps: Number(r.reps), type: r.set_type as SetType });
+    const c = logFromRow(r);
+    g.sets.push({ lb: num(r.weight_lb), reps: c ? 0 : Number(r.reps), type: r.set_type as SetType, ...(c ? { cardio: c } : {}) });
   }
   for (const list of Object.values(out)) list.sort((a, b) => (a.day === b.day ? (a.startedAt ?? 0) - (b.startedAt ?? 0) : a.day < b.day ? -1 : 1));
   return out;

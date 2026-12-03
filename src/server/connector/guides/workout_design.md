@@ -1,12 +1,12 @@
 ---
 topic: workout_design
-version: 2
+version: 3
 when: Before propose_workout, or before adding exercises with propose_exercise. Building a new workout or changing one.
 ---
 
 # Designing a workout
 
-For a one-day need (a taken machine, a short day), do not change the workout: use `today_change`.
+For a one-day need, do not change the workout: use `today_change`.
 
 ## Steps
 
@@ -16,7 +16,7 @@ For a one-day need (a taken machine, a short day), do not change the workout: us
 
 ## The workout
 
-- Each item names a library exercise, or one in `new_exercises` in this card, with sets, reps and an optional rest and superset letter. To change a workout, give `workout`; `items` is then the whole new list.
+- Each item names a library exercise, or one in `new_exercises`. A lift has sets, reps and an optional rest and superset letter; a cardio row has minutes, with optional distance and calories. To change a workout, give `workout`; `items` is then the whole new list.
 - A superset holds two or three exercises with the same number of sets; reps can differ.
 - Respect injuries, exercises to avoid, the gym's equipment and its "Weights:" line. Base weights on recent history.
 - Vary focus on purpose within a muscle group across the week, for example different triceps heads.
@@ -25,7 +25,7 @@ For a one-day need (a taken machine, a short day), do not change the workout: us
 
 - Call `list_exercises` first and reuse the same movement; a duplicate or a name too close is refused. Use only `get_vocabulary` values.
 - Name it equipment, then variation, then movement: "Cable Overhead Triceps Extension".
-- Give three alternates (bodyweight, basic gym, full gym) that train the same muscle; work and rest seconds; a default unit matching the gym.
+- Give three alternates (bodyweight, basic gym, full gym) that train the same muscle; work and rest seconds; a default unit matching the gym. A cardio exercise needs none of these.
 - Bundle every new exercise the workout needs into this card.
 
 ## Equipment
@@ -49,4 +49,5 @@ The user's intake (how to coach me, priorities, experience, injuries, equipment 
   - Lose fat: the sources set no lifting range for it; use the muscle ranges with shorter rest and supersets. (Judgement)
 - **Time.** Each exercise takes about sets × (work seconds + rest seconds). Keep the total within the workout minutes: cut single-joint sets first, then pair exercises in supersets. (Judgement)
 - **Supersets.** Pair exercises that do not work the same muscles, such as a push with a pull. (Judgement)
+- **Cardio.** By the intake's cardio answer: none, only when asked; short, a 5 to 10 minute warm-up or finisher; sessions, 20 to 45 minute rows. Cardio minutes count toward workout minutes. (Judgement)
 - **Starting weight.** A new exercise starts at a weight the user can lift for the top of the rep range with one or two reps to spare. (Judgement)

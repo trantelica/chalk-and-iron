@@ -22,7 +22,8 @@ describe('gym presets', () => {
   it('the commercial list covers every kind of equipment the starter exercises use', () => {
     const text = presetItems(GYM_PRESETS[0]).join(' ').toLowerCase();
     for (const kind of ['dumbbell', 'barbell', 'cable', 'selectorized', 'plate-loaded', 'smith machine', 'kettlebell', 'band']) expect(text, kind).toContain(kind);
-    expect(starter.exercises.length).toBe(227);
+    // 227 lifts and, since version 3 (stage 5B), 13 cardio exercises; the cardio machines are in the preset's Cardio group.
+    expect(starter.exercises.length).toBe(240);
   });
   it('applying only adds: the current list stays, repeats are skipped, unticked items stay out', () => {
     const home = GYM_PRESETS[1];

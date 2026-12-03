@@ -18,6 +18,7 @@ type Row = Record<string, unknown>;
 export interface ContextExercise {
   id: string; name: string; muscle: string; equipment: string; unit: 'lb' | 'kg' | 'bw'; assisted: boolean; load_count: number;
   work_seconds: number; rest_seconds: number; archived: boolean; alternates: ExerciseFacts['alternates'];
+  is_cardio?: boolean;
 }
 
 /** What `proposal_context` answers. */
@@ -47,6 +48,7 @@ export function factsFrom(library: ContextExercise[]): Facts {
     return e && {
       id: e.id, name: e.name, muscle: e.muscle, equipment: e.equipment, unit: e.unit, assisted: e.assisted, loadCount: e.load_count,
       alternates: e.alternates ?? [], work: e.work_seconds, rest: e.rest_seconds, archived: e.archived,
+      ...(e.is_cardio ? { isCardio: true } : {}),
     };
   };
 }
