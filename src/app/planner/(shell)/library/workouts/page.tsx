@@ -2,7 +2,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { workoutRowFields, workoutRowFrom, copyName, daySetsForSupersets, moveRow, removeRow, startSuperset, rowBudget, setRowSets, setRowSuperset, workoutProblems, type WorkoutRow } from '@/rules/planner';
-import { cardioText, defaultCardioPlan } from '@/rules/cardio';
+import { heartText } from '@/components/heart';
+import { defaultCardioPlan } from '@/rules/cardio';
+import { CardioPlanCells } from '../../../cardio-cells';
 import { mmss } from '@/rules/workout';
 import { plainError, usePlanner } from '../../../planner-data';
 import { NumCell, TextCell } from '../../../fields';
@@ -136,18 +138,15 @@ export default function Workouts() {
                         <td>
                           <div className="row tight">
                           <select aria-label={`Exercise ${i + 1}`} value={r.exerciseId} onChange={(e) => changeExercise(i, e.target.value)}>
-                            {pickable.concat(ex && ex.archived_at ? [ex] : []).map((e) => <option key={e.id} value={e.id}>{e.name}{e.archived_at ? ' (archived)' : ''}</option>)}
+                            {pickable.concat(ex && ex.archived_at ? [ex] : []).map((e) => <option key={e.id} value={e.id}>{heartText(e.name, e.is_cardio)}{e.archived_at ? ' (archived)' : ''}</option>)}
                           </select>
                           <button className="btn small" onClick={() => showInPanel(r.exerciseId)}>Details</button>
                           </div>
                         </td>
                         {r.cardio ? (
-                          // A cardio row (stage 5B): its minutes here; distance and calories are edited in the cardio screens (stage 5D).
+                          // A cardio row: its minutes, distance and calories (stage 5D).
                           <td colSpan={4}>
-                            <div className="row tight">
-                              <NumCell value={r.cardio.minutes} label={`Minutes of row ${i + 1}`} min={1} max={240} onSave={(v) => patch(i, { cardio: { ...r.cardio!, minutes: v ?? r.cardio!.minutes } })} />
-                              <span className="muted">min{r.cardio.distance !== null || r.cardio.calories !== null ? ` · ${cardioText(r.cardio).split(' · ').slice(1).join(' · ')}` : ''} (cardio)</span>
-                            </div>
+                            <CardioPlanCells plan={r.cardio} label={`row ${i + 1}`} onSave={(p) => patch(i, { cardio: p })} />
                           </td>
                         ) : (<>
                         <td><NumCell value={r.sets} label={`Sets of row ${i + 1}`} min={1} max={12} onSave={(v) => save(setRowSets(rows, i, v ?? r.sets))} /></td>
@@ -183,7 +182,7 @@ export default function Workouts() {
             <div className="row">
               <select aria-label="Add an exercise to this workout" value="" onChange={(e) => e.target.value && addRow(e.target.value)}>
                 <option value="">Add exercise…</option>
-                {pickable.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
+                {pickable.map((e) => <option key={e.id} value={e.id}>{heartText(e.name, e.is_cardio)}</option>)}
               </select>
             </div>
             <div className="muted">Blank rest uses the exercise&apos;s own rest. Rows sharing a superset letter are bound together: two or three exercises, always the same number of sets. A day in a campaign follows this workout until it is performed.</div>

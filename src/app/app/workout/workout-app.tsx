@@ -11,10 +11,12 @@ import {
   recordsToday, reopenSession, setDetails, setsDone, setsPlanned, skipBlock, skipRest, startExercise, startSession, swapExercise,
   toggleSet, toHistory, undoBreak, volumeOf, lastLoggedSetUndo,
   addSetToBlock, removeSetFromBlock, canDeleteSet, blockOfKey, setBlockRest, blockRest, canRemoveSet, isPaused, pauseSession, resumeSession,
-  blockSetCount, pairedIndex, swapBlocked, canAddSet, baseOf, logCardio, swapKindMismatch,
+  blockSetCount, pairedIndex, swapBlocked, canAddSet, baseOf, logCardio, editCardio, cardioFactsFor, pastCardioFacts, swapKindMismatch,
   type History, type LogInput, type PlanItem, type Session,
 } from '@/rules/session';
-import { cardioLogProblem, cardioText, defaultCardioPlan, logFromPlan, type CardioLog, type CardioPlan, type DistanceUnit } from '@/rules/cardio';
+import { CARDIO_RECORDS, cardioText, currentCardioRecords, defaultCardioPlan, logFromPlan, type CardioLog, type CardioPlan } from '@/rules/cardio';
+import { useCardioFields } from '@/components/cardio-fields';
+import { ExName, Heart } from '@/components/heart';
 import {
   applyServerRecords, exerciseConfirmChange, exerciseCreateChange, finishOtherChange, mergeHistory, noteChange, pendingChoices, restChange,
   idsToAskReplaced, sessionChanges, unitChange, wasReplaced, type LibraryFacts, type SwapMadeExercise,
@@ -693,7 +695,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         <div className="lab accent-text">{phase}</div>
         {/* In a superset, a bracket joins this exercise to its partners (Nathan, 19 Nov). */}
         <div className={block.letter ? 'ss-pair' : undefined}>
-          <h1 className="ex-name">{e.name}</h1>
+          <h1 className="ex-name">{e.cardio ? <><Heart />{' '}</> : null}{e.name}</h1>
           <div className="muted fixed-line hide-typing">{subline}</div>
         </div>
         {block.members.length > 1 && canBreak(s, block) && (
@@ -819,7 +821,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
             return (
               <button key={tier} className="btn opt" disabled={!!swapWhy} onClick={() => (target ? swapTo(target) : makeAndSwap(tier, a.name))}>
                 <span className="lab">{TIER[tier]}</span>
-                <span>{a.name}{target ? '' : <span className="muted"> · new: adds it to your library</span>}</span>
+                <span>{target?.isCardio ? <Heart /> : null}{target?.isCardio ? ' ' : ''}{a.name}{target ? '' : <span className="muted"> · new: adds it to your library</span>}</span>
               </button>
             );
           })}
@@ -830,7 +832,12 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         const x = exercises.find((m) => m.id === confirmFor.id);
         return x ? <ConfirmSheet x={x} from={confirmFor.from} vocabulary={vocabulary} onClose={() => { setSheet(null); setConfirmFor(null); }} onConfirm={confirmMade} /> : null;
       })()}
-      {sheet === 'detail' && (
+      {sheet === 'detail' && e.cardio && (
+        <CardioDetailSheet e={e} round={detailRound} onClose={() => setSheet(null)}
+          onSave={(log) => { commit(editCardio(s, e.key, detailRound, log, history, Date.now())); setSheet(null); }}
+          onDelete={() => { commit(deleteSet(s, e.key, detailRound, history, Date.now())); setSheet(null); }} />
+      )}
+      {sheet === 'detail' && !e.cardio && (
         <DetailSheet s={s} e={e} round={detailRound} unit={unit} onClose={() => setSheet(null)}
           onSave={(type, rpe, edit) => {
             let next = setDetails(s, e.key, detailRound, type, rpe, history);
@@ -930,47 +937,19 @@ function SetList({ s, e, unit, round, onToggle, onDetail }: { s: Session; e: Ses
 
 // ------------------------------------------------------------------ cardio entry
 /**
- * A cardio row's log (stage 5B): minutes, with distance and calories if
- * wanted, filled from the plan. A plain form so a cardio row can be logged
- * before the cardio screens of stage 5D, which replace it.
+ * A cardio row's log (stage 5D): minutes, with distance and calories if
+ * wanted, filled from the plan (the same boxes as the Cardio screen).
  */
 function CardioEntry({ plan, disabled, mainLabel, onMain, onLog, undo }: {
   plan: CardioPlan; disabled: boolean; mainLabel: string; onMain: () => void; onLog: (log: CardioLog) => void; undo: (() => void) | null;
 }) {
-  const start = logFromPlan(plan);
-  const [minutes, setMinutes] = useState(String(Math.round(start.seconds / 60)));
-  const [distance, setDistance] = useState(start.distance === null ? '' : String(start.distance));
-  const [dUnit, setDUnit] = useState<DistanceUnit>(start.distanceUnit ?? 'km');
-  const [calories, setCalories] = useState(start.calories === null ? '' : String(start.calories));
-  const log: CardioLog = {
-    seconds: Math.round(Number(minutes) * 60),
-    distance: distance.trim() === '' ? null : Number(distance),
-    distanceUnit: distance.trim() === '' ? null : dUnit,
-    calories: calories.trim() === '' ? null : Math.round(Number(calories)),
-  };
-  const problem = cardioLogProblem(log);
+  const { fields, log, problem } = useCardioFields(logFromPlan(plan), plan.distanceUnit ?? 'km');
   const logging = mainLabel === 'Log set';
   return (
     <div className="entry">
-      <div className="muted small-text">Planned: {cardioText(plan)}</div>
-      <div className="entry-col">
-        <span className="lab">Minutes</span>
-        <input className="num" inputMode="decimal" aria-label="Minutes" value={minutes} onChange={(ev) => setMinutes(ev.target.value.replace(/[^0-9.]/g, ''))} />
-      </div>
-      <div className="entry-col">
-        <span className="lab">Distance (optional)</span>
-        <div className="row tight">
-          <input className="num" inputMode="decimal" aria-label="Distance" value={distance} onChange={(ev) => setDistance(ev.target.value.replace(/[^0-9.]/g, ''))} />
-          {(['km', 'mi', 'm'] as DistanceUnit[]).map((u) => (
-            <button key={u} className={`btn small ${dUnit === u ? 'selected' : ''}`} onClick={() => setDUnit(u)}>{u}</button>
-          ))}
-        </div>
-      </div>
-      <div className="entry-col">
-        <span className="lab">Calories (optional)</span>
-        <input className="num" inputMode="numeric" aria-label="Calories" value={calories} onChange={(ev) => setCalories(ev.target.value.replace(/[^0-9]/g, ''))} />
-      </div>
-      {logging && problem && <div className="muted small-text">{problem}</div>}
+      <div className="muted small-text cardio-planned">Planned: {cardioText(plan)}</div>
+      {fields}
+      <div className="muted small-text cardio-problem">{logging && problem ? problem : ''}</div>
       <button
         className="btn primary main" id="log-btn"
         disabled={logging ? !!problem : disabled && mainLabel === 'Log set'}
@@ -1086,7 +1065,7 @@ function Tray({ s, now, libById, onClose, onGo, onSkip, onMove, onBreak, onUndoB
               return (
                 <button key={k} className="btn opt" onClick={() => onGo(b.id, k)}>
                   <span className="row spread full">
-                    <span>{b.letter && <span className="lab accent-text">{b.letter}{b.members.indexOf(k) + 1} </span>}{x.name}</span>
+                    <span>{b.letter && <span className="lab accent-text">{b.letter}{b.members.indexOf(k) + 1} </span>}<ExName name={x.name} cardio={!!x.cardio} /></span>
                     <span className="lab">{state}</span>
                   </span>
                   <span className="row tight">
@@ -1139,6 +1118,30 @@ function Sheet({ title, onClose, children, closeLabel = 'Close' }: { title: stri
         <button className="btn" onClick={onClose}>{closeLabel}</button>
       </div>
     </div>
+  );
+}
+
+/** A logged cardio row's edit and delete (stage 5D): minutes, distance and calories. */
+function CardioDetailSheet({ e, round, onClose, onSave, onDelete }: {
+  e: Session['exercises'][string]; round: number; onClose: () => void; onSave: (log: CardioLog) => void; onDelete: () => void;
+}) {
+  const lg = e.logs[round];
+  const { fields, log, problem } = useCardioFields(lg?.cardio ?? null, lg?.cardio?.distanceUnit ?? e.cardio?.distanceUnit ?? 'km');
+  const [sure, setSure] = useState(false);
+  return (
+    <Sheet title={`${e.name}: cardio details`} onClose={onClose}>
+      {lg ? (
+        <>
+          <div className="lab">Logged</div>
+          <div className="entry">{fields}</div>
+          <div className="muted small-text cardio-problem">{problem ?? ''}</div>
+          <button className="btn primary" disabled={!!problem} onClick={() => onSave(log)}>Save</button>
+          {sure
+            ? <button className="btn" onClick={onDelete}>Yes, delete this cardio log</button>
+            : <button className="btn" onClick={() => setSure(true)}>Delete this cardio log</button>}
+        </>
+      ) : <div className="muted">Log the row first, then its details can be changed here.</div>}
+    </Sheet>
   );
 }
 
@@ -1262,7 +1265,7 @@ function SwapSearch({ exercises, current, disabled, onPick }: {
         <div className="pick-list">
           {list.map((x) => (
             <button key={x.id} className="btn opt" disabled={disabled} onClick={() => onPick(x)}>
-              {x.name}<span className="muted">{[x.muscle, x.equipment].filter(Boolean).join(' · ')}</span>
+              <ExName name={x.name} cardio={x.isCardio} /><span className="muted">{[x.muscle, x.equipment].filter(Boolean).join(' · ')}</span>
             </button>
           ))}
         </div>
@@ -1278,7 +1281,7 @@ function AddSheet({ exercises, onClose, onPick }: { exercises: LibExercise[]; on
   return (
     <Sheet title="Add exercise" onClose={onClose}>
       <input type="text" placeholder="Search your library" aria-label="Search your library" value={q} onChange={(ev) => setQ(ev.target.value)} />
-      <div className="pick-list">{list.map((x) => <button key={x.id} className="btn opt" onClick={() => onPick(x)}>{x.name}<span className="muted">{[x.muscle, x.equipment].filter(Boolean).join(' · ')}</span></button>)}</div>
+      <div className="pick-list">{list.map((x) => <button key={x.id} className="btn opt" onClick={() => onPick(x)}><ExName name={x.name} cardio={x.isCardio} /><span className="muted">{[x.muscle, x.equipment].filter(Boolean).join(' · ')}</span></button>)}</div>
     </Sheet>
   );
 }
@@ -1287,6 +1290,26 @@ function AddSheet({ exercises, onClose, onPick }: { exercises: LibExercise[]; on
 function StatsBody({ s, e, unit, history, now, records }: { s: Session; e: Session['exercises'][string]; unit: WeightUnit | 'bw'; history: History; now: number; records: ReturnType<typeof currentRecords> }) {
   const eff = efficiencyOf(s, now);
   const vol = volumeOf(s);
+  if (e.cardio) {
+    // A cardio row's records and recent entries (stage 5D); lift records do not apply.
+    const entries = [...pastCardioFacts(history, e.exerciseId), ...cardioFactsFor(e, s.day)];
+    const cr = currentCardioRecords(entries);
+    return (
+      <>
+        <div className="lab accent-text">This workout</div>
+        <div className="grid3">
+          <div><span className="lab">Elapsed</span><b>{mmss(readClock(s.clock, now))}</b></div>
+          <div><span className="lab">Efficiency</span><b>{eff === null ? 'n/a' : `${eff}%`}</b></div>
+          <div><span className="lab">Records today</span><b>{recordsToday(s)}</b></div>
+        </div>
+        <div className="lab accent-text topline"><ExName name={e.name} cardio /></div>
+        {CARDIO_RECORDS.map((t) => {
+          const r = cr[t];
+          return <div key={t} className="row spread small-text"><span className="muted">{RECORD_LABEL[t]}</span><b>{r ? `${cardioText(r.log)} · ${r.day}` : '—'}</b></div>;
+        })}
+      </>
+    );
+  }
   const kind = kindOf(e);
   const facts = [...pastFacts(history, e.exerciseId), ...factsFor(e, s.day)];
   const e1 = estimatedOneRepMax(facts, kind);
@@ -1496,7 +1519,7 @@ function StartScreen({ exercises, workouts, libById, summary, lastDone, now, syn
           <div className="muted">Pick exercises from your library. Each starts at 3 sets of 10, and you can change that in the planner later.</div>
           {picked.map((x, i) => (
             <div key={x.id} className="row spread panel">
-              <span>{i + 1}. {x.name}</span>
+              <span>{i + 1}. <ExName name={x.name} cardio={x.isCardio} /></span>
               <button className="btn small" onClick={() => setPicked(picked.filter((p) => p.id !== x.id))}>Remove</button>
             </div>
           ))}
@@ -1504,7 +1527,7 @@ function StartScreen({ exercises, workouts, libById, summary, lastDone, now, syn
           <div className="pick-list">
             {list.map((x) => (
               <button key={x.id} className="btn opt" disabled={picked.some((p) => p.id === x.id)} onClick={() => { setPicked([...picked, x]); setQ(''); }}>
-                {x.name}<span className="muted">{[x.muscle, x.equipment].filter(Boolean).join(' · ')}</span>
+                <ExName name={x.name} cardio={x.isCardio} /><span className="muted">{[x.muscle, x.equipment].filter(Boolean).join(' · ')}</span>
               </button>
             ))}
           </div>

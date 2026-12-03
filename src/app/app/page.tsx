@@ -100,6 +100,7 @@ export default async function PhoneHome() {
           </div>
         )}
         {!running && <Link className={`btn link-btn ${!w || today.doneToday ? 'primary' : ''}`} href="/app/workout">Start another workout</Link>}
+        <Link className="btn link-btn" href="/app/cardio">Log cardio</Link>
       </section>
       {c && (
         <section className="panel" aria-label="This week">

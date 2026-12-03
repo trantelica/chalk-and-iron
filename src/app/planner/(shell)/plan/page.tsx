@@ -10,6 +10,8 @@ import {
 import { fromPounds } from '@/rules/units';
 import { plainError, usePlanner, type Ovr } from '../../planner-data';
 import { cardioText } from '@/rules/cardio';
+import { heartText } from '@/components/heart';
+import { CardioPlanCells } from '../../cardio-cells';
 import { NumCell } from '../../fields';
 import { ExercisePanel } from '../../exercise-panel';
 import { ProposalCards } from '@/components/proposal-cards';
@@ -252,19 +254,16 @@ export default function Plan() {
                             <div className="row tight">
                             <select aria-label={`Exercise ${i + 1} for this day`} className={libEx ? 'ov-input' : undefined} value={r.exerciseId} onChange={(e) => change(r.id, 'exerciseId', e.target.value)}>
                               {/* A day swaps a cardio row only for another cardio exercise, and a lift for another lift (stage 5B). */}
-                              {data.exercises.filter((e) => (!e.archived_at || e.id === r.exerciseId) && !!e.is_cardio === !!r.cardio).map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
+                              {data.exercises.filter((e) => (!e.archived_at || e.id === r.exerciseId) && !!e.is_cardio === !!r.cardio).map((e) => <option key={e.id} value={e.id}>{heartText(e.name, e.is_cardio)}</option>)}
                             </select>
                             <button className="btn small" onClick={() => showInPanel(r.exerciseId)}>Details</button>
                             </div>
                             {libEx && <div className="override-note">library: {libEx.name}</div>}
                           </td>
                           {r.cardio ? (
-                            // A cardio row (stage 5B): this day's minutes; distance and calories come with the cardio screens (stage 5D).
+                            // A cardio row: this day's minutes, distance and calories (stage 5D). Clearing a box clears it for this day.
                             <td colSpan={4}>
-                              <div className="row tight">
-                                <NumCell value={r.cardio.minutes} label={`Minutes of row ${i + 1} this day`} min={1} max={240} onSave={(v) => change(r.id, 'cardio', { ...r.cardio!, minutes: v ?? r.cardio!.minutes })} />
-                                <span className="muted">{cardioText(r.cardio).replace(/^\d+ min/, 'min')} (cardio)</span>
-                              </div>
+                              <CardioPlanCells plan={r.cardio} label={`row ${i + 1} this day`} onSave={(p) => change(r.id, 'cardio', p)} />
                               {r.library.cardio && <div className="override-note">library: {cardioText(r.library.cardio)}</div>}
                             </td>
                           ) : (<>

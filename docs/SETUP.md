@@ -939,3 +939,16 @@ Your answer of 3 December: a campaign day may now set, change or remove a cardio
 2. [ ] **After the merge**, once the live app has rebuilt (about two minutes): in ChatGPT on your computer open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh**, as in step BF. In Claude nothing is needed.
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261203000100_cardio_day_targets.sql`.
+
+## 39. Phase 5, stage 5D: the cardio screens (3 December 2026)
+
+Nothing to run in Supabase for this stage. The checks below are on your iPhone and your computer, after the merge.
+
+### BL. Cardio on your iPhone and computer, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app on your iPhone.
+
+1. [ ] **Log cardio on its own.** On Home tap **Log cardio**. Pick **Outdoor Run** in **Type**, enter **30** minutes, **5** distance (leave **km**), **320** calories, a note, and tap **Log cardio**. **Passes:** the entry appears under **Recent entries** as "30:00 · 5 km · 320 kcal", with a heart beside Outdoor Run. Tap **Edit**, change the minutes to **35**, tap **Save changes**, then tap **Delete** and **Yes, delete**. **Fails:** an error, an entry that does not change, or one that stays after Yes, delete.
+2. [ ] **A workout with a cardio row.** In the planner (https://chalkandiron.vercel.app/planner), open **Library**, **Workouts**, make a workout with one cardio exercise (for example **Rowing Machine**) and one lift, and send it to the phone (or add the cardio exercise on the phone with **Add exercise**). Start it on the iPhone. **Passes:** the cardio exercise has a heart beside its name, the screen shows **Minutes**, **Calories** and **Distance** boxes (the plan's numbers filled in), **Log cardio** logs it, the tray (pull down) shows the heart on that row only, and **Skip** in the tray skips it. Tap the **⋯** beside the logged row, change the minutes, tap **Save**. **Passes:** the new time shows. After the workout, open **Log cardio** on Home: the row is listed as "In a workout" with no Edit or Delete. **Fails:** no heart, a lift showing a heart, or the row editable from the Cardio screen.
+3. [ ] **The planner's cardio boxes.** On your computer open https://chalkandiron.vercel.app/planner, **Library**, **Workouts**, and pick a workout with a cardio row. **Passes:** the row shows boxes for minutes, distance (with mi, km or m) and kcal, and each saves as you leave the box (a tick shows). Then open **Plan**, pick a day of a running campaign with that workout, and change the distance and clear the kcal box for that day. **Passes:** the day shows the new distance and no kcal, with "library: ..." underneath showing the workout's own plan. **Fails:** a box that does not save, or a day that changes the workout itself.
+4. [ ] **A cardio exercise of your own.** In the planner, **Library**, **Exercises**, **Add exercise**, tick **Cardio exercise**, name it, pick equipment, and tap **Add to library**. **Passes:** it appears with a heart and a Cardio tag, and its unit cannot be changed. **Fails:** it asks for a muscle group or weight.

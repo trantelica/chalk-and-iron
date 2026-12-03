@@ -494,3 +494,11 @@ textarea.is-saved { border-color: var(--accent); }
 .record-fx.reduced .record-card { opacity: 1; animation: none; background-image: none; }
 .record-fx.reduced .record-title { animation: none; color: var(--accent); }
 .record-fx.reduced path { stroke: none; }
+
+/* Cardio (stage 5D): the heart on a cardio exercise, and the cardio boxes. Fixed heights so nothing jumps. */
+.heart { vertical-align: -0.125em; color: var(--accent); }
+.entry-col.wide { grid-column: 1 / -1; }
+.cardio-planned, .cardio-problem { grid-column: 1 / -1; min-height: 18px; }
+.cardio-list { display: flex; flex-direction: column; gap: 8px; }
+.cardio-row { display: flex; flex-direction: column; gap: 4px; min-height: 64px; }
+.cardio-type { width: 100%; height: 48px; }
