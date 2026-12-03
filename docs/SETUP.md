@@ -935,7 +935,7 @@ Your answer of 3 December: a campaign day may now set, change or remove a cardio
 
 **Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
 
-1. [ ] [`20261203000100_cardio_day_targets.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-followup/supabase/migrations/20261203000100_cardio_day_targets.sql) It should end with "Success. No rows returned". Safe to run more than once.
+1. [x] (run by Nate on 3 Dec) [`20261203000100_cardio_day_targets.sql`](https://github.com/trantelica/chalk-and-iron/blob/phase5-5b-followup/supabase/migrations/20261203000100_cardio_day_targets.sql) It should end with "Success. No rows returned". Safe to run more than once.
 2. [ ] **After the merge**, once the live app has rebuilt (about two minutes): in ChatGPT on your computer open **Settings**, then **Apps** (or **Connectors**), click **Chalk and Iron**, then **Refresh**, as in step BF. In Claude nothing is needed.
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261203000100_cardio_day_targets.sql`.
