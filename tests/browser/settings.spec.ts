@@ -149,7 +149,7 @@ test('the three notification switches and the reminder time round-trip through t
 
 test('Settings opens from the planner Menu, and Sign out leaves', async ({ page }) => {
   await register(page, 'Menu Mia');
-  await page.goto('/planner');
+  await page.goto('/planner/plan'); // /planner itself redirects here, which would close a menu opened too soon
   await page.getByRole('button', { name: 'Menu' }).click();
   await page.getByRole('group', { name: 'Planner menu' }).getByRole('link', { name: 'Settings', exact: true }).click();
   await page.waitForURL('**/planner/settings');
