@@ -21,10 +21,12 @@ type Box = { who: string; box: boolean; x: number; y: number; w: number; h: numb
 
 async function measure(page: Page): Promise<Box[]> {
   await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.dust')).toHaveCount(0, { timeout: 5000 }); // the celebration clears itself; it moves on purpose
   return page.evaluate(() => {
     const out: { who: string; box: boolean; x: number; y: number; w: number; h: number }[] = [];
     const all = [document.querySelector('main.phone'), ...document.querySelectorAll('main.phone *')].filter(Boolean) as Element[];
     all.forEach((el, i) => {
+      if (el.closest('.fx-layer')) return; // celebrations are effects, not layout
       const cs = getComputedStyle(el);
       if (cs.display === 'inline' || cs.display === 'none' || cs.display === 'contents') return;
       const r = el.getBoundingClientRect();
