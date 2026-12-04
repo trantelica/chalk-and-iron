@@ -10,12 +10,14 @@ const clear = (c: string | null) => !c || c === 'transparent' || /^rgba\(\s*\d+,
 
 test('the planner Menu and the phone Type box have their own opaque backing in every skin', async ({ page }) => {
   await register(page, 'Opaque Olga');
-  await page.goto('/planner');
+  await page.goto('/planner/active'); // /planner itself redirects here, which would close a menu opened too soon
   await page.getByRole('button', { name: 'Menu' }).click();
   const menu = page.locator('.menu-list');
+  await expect(menu).toBeVisible();
   for (const skin of ['chalk', 'arcade', 'liquid']) {
     await page.evaluate((s) => document.documentElement.setAttribute('data-skin', s), skin);
-    expect(clear(await menu.evaluate((el) => getComputedStyle(el).backgroundColor)), `Menu backing in ${skin}`).toBe(false);
+    const bg = await menu.evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(clear(bg), `Menu backing in ${skin} was ${bg}`).toBe(false);
   }
   await page.goto('/app/cardio');
   const type = page.getByLabel('Type');
@@ -34,7 +36,7 @@ test('a cardio exercise with no muscle group is not flagged, and Home says why S
   await expect(run).toHaveValue('');
   await expect(run).not.toHaveClass(/flag/);
   const bench = (await sql<{ id: string }>(`select id from public.exercises where user_id = $1 and name = 'Barbell Bench Press'`, [u.id]))[0].id;
-  await sql(`update public.exercises set muscle_group_id = null where id = $1`, [bench]);
+  await sql(`update public.exercises set muscle_group_id = null, focus_id = null where id = $1`, [bench]);
   await page.reload();
   await expect(page.getByLabel('Muscle group of Barbell Bench Press')).toHaveClass(/flag/);
 
@@ -84,7 +86,7 @@ test('New… in the exercise pickers makes the term in place and selects it', as
   // The same name again is refused, as on the Vocabulary screen.
   answer = 'sled';
   await form.getByLabel('Equipment').selectOption({ label: 'New…' });
-  await expect(page.getByRole('alert')).toContainText('already in this list');
+  await expect(page.locator('.error[role=alert]')).toContainText('already in this list');
   await expect(form.getByLabel('Name')).toHaveValue('Sled Push');
   await form.getByRole('button', { name: 'Add to library' }).click();
   await expect.poll(async () => Number((await sql<{ n: string }>(`select count(*) n from public.exercises where user_id = $1 and name = 'Sled Push'`, [u.id]))[0].n)).toBe(1);
