@@ -4,6 +4,7 @@ import { browserClient } from '@/lib/supabase/browser';
 import { fromPounds } from '@/rules/units';
 import { mmss, RECORD_LABEL, type RecordType } from '@/rules/workout';
 import { cardioText } from '@/rules/cardio';
+import { ExName } from '@/components/heart';
 import { setsToDelete, summarizeSession, typedToPounds, viewWeight, volumeText, type ViewUnit } from '@/rules/planner';
 import { usePlanner } from '../../planner-data';
 import { loadSessions, loadWorkoutNames, type LoggedSet, type SessionData } from '../../history-data';
@@ -111,6 +112,8 @@ function SessionDetail({ s, view, onDetails, apply }: {
   s: SessionData; view: ViewUnit; onDetails: (id: string) => void;
   apply: (c: { kind: string; data: Record<string, unknown> }[]) => Promise<boolean>;
 }) {
+  const { data } = usePlanner();
+  const cardioIds = useMemo(() => new Set(data.exercises.filter((x) => x.is_cardio).map((x) => x.id)), [data.exercises]);
   const running = s.session.status === 'active';
   const blockOf = (seId: string) => {
     const e = s.exercises.find((x) => x.id === seId);
@@ -138,7 +141,7 @@ function SessionDetail({ s, view, onDetails, apply }: {
         return (
           <div key={e.id} className="stack">
             <div className="row">
-              <b>{e.exercise_name_then}</b>
+              <b><ExName name={e.exercise_name_then} cardio={cardioIds.has(e.exercise_id)} /></b>
               {blockLetter && <span className="tag">Superset {blockLetter}</span>}
               {e.state === 'skipped' && <span className="tag">Skipped</span>}
               {e.state === 'replaced' && <span className="tag">Replaced</span>}
@@ -189,7 +192,7 @@ function SetRow({ set, view, locked, onSave, onDelete }: {
   }
   const badges = set.records.map((t) => <span key={t} className="tag on">{RECORD_LABEL[t as RecordType] ?? t}</span>);
   if (set.cardio) {
-    // A cardio row's log (stage 5B): shown here; editing it comes with the cardio screens (stage 5D).
+    // A cardio row's log (stage 5B): shown and deleted here; it is edited on the phone.
     return (
       <div className="row set-edit">
         <span className="muted set-no">Cardio</span>

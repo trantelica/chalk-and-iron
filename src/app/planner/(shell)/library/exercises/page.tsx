@@ -5,6 +5,7 @@ import { checkExerciseName, nearDuplicateGroups } from '@/rules/planner';
 import { missingFields } from '@/rules/swap-made';
 import { plainError, usePlanner, type Ex, type Term } from '../../../planner-data';
 import { NumCell, TextCell } from '../../../fields';
+import { Heart } from '@/components/heart';
 
 type Tier = 'bodyweight' | 'basic_gym' | 'full_gym';
 const TIERS: [Tier, string][] = [['bodyweight', 'Bodyweight swap'], ['basic_gym', 'Basic gym swap'], ['full_gym', 'Full gym swap']];
@@ -87,6 +88,7 @@ export default function Exercises() {
                   <td>
                     <TextCell value={x.name} label={`Name of ${x.name}`} width={200} onSave={(v) => rename(x, v)} />
                     <div className="row tight">
+                      {x.is_cardio && <span className="tag"><Heart /> Cardio</span>}
                       {x.archived_at && <span className="tag">Archived</span>}
                       {miss.length > 0 && <span className="tag on" title="The flag never blocks use of the exercise">Incomplete</span>}
                       {dupes.has(x.id) && <span className="tag" title={`Looks like ${dupes.get(x.id)!.join(', ')}`}>Near-duplicate</span>}
@@ -114,7 +116,7 @@ export default function Exercises() {
                     </select>
                   </td>
                   <td>
-                    <select aria-label={`Unit of ${x.name}`} value={x.default_unit}
+                    <select aria-label={`Unit of ${x.name}`} value={x.default_unit} disabled={!!x.is_cardio}
                       onChange={(e) => update(x.id, e.target.value === 'bw' ? { default_unit: 'bw', assisted: false } : { default_unit: e.target.value })}>
                       <option value="lb">lb</option><option value="kg">kg</option><option value="bw">bodyweight</option>
                     </select>
@@ -122,10 +124,10 @@ export default function Exercises() {
                   <td><NumCell value={x.work_seconds} label={`Work seconds of ${x.name}`} min={5} max={600} onSave={(v) => update(x.id, { work_seconds: v })} /></td>
                   <td><NumCell value={x.rest_seconds} label={`Rest seconds of ${x.name}`} min={0} max={600} onSave={(v) => update(x.id, { rest_seconds: v })} /></td>
                   <td>
-                    <select aria-label={`Load count of ${x.name}`} value={x.load_count} onChange={(e) => update(x.id, { load_count: Number(e.target.value) })}>
+                    <select aria-label={`Load count of ${x.name}`} value={x.load_count} disabled={!!x.is_cardio} onChange={(e) => update(x.id, { load_count: Number(e.target.value) })}>
                       <option value={1}>1×</option><option value={2}>2×</option><option value={4}>4×</option>
                     </select>
-                    {x.default_unit !== 'bw' && (
+                    {x.default_unit !== 'bw' && !x.is_cardio && (
                       <label className="check"><input type="checkbox" checked={x.assisted} onChange={(e) => update(x.id, { assisted: e.target.checked })} /> Assisted</label>
                     )}
                   </td>
@@ -160,18 +162,19 @@ function AddExercise({ onDone, muscles, equipment, terms, named, userId, setMsg 
   const [focus, setFocus] = useState('');
   const [eq, setEq] = useState('');
   const [unit, setUnit] = useState<'lb' | 'kg' | 'bw'>('lb');
+  const [cardio, setCardio] = useState(false);
   const [work, setWork] = useState(45);
   const [rest, setRest] = useState(120);
   const check = checkExerciseName(name, named);
   const live = (list: Term[]) => list.filter((t) => !t.archived_at);
   async function save() {
     if (check.error) { setMsg(check.error); return; }
-    if (!mg || !eq) { setMsg('Pick a muscle group and equipment. (Only an exercise made by a swap on the phone may start without them.)'); return; }
+    if (!eq || (!cardio && !mg)) { setMsg('Pick equipment, and a muscle group for a lift. (Only an exercise made by a swap on the phone may start without them.)'); return; }
     if (check.warning && !window.confirm(`${check.warning}\n\nAdd it anyway?`)) return;
     const r = await sb.from('exercises').insert({
-      user_id: userId, name: name.trim(), muscle_group_id: mg, focus_id: focus || null, equipment_id: eq,
-      default_unit: unit,
-      work_seconds: work, rest_seconds: rest, created_via: 'planner',
+      user_id: userId, name: name.trim(), muscle_group_id: mg || null, focus_id: mg ? focus || null : null, equipment_id: eq,
+      default_unit: cardio ? 'bw' : unit, is_cardio: cardio,
+      work_seconds: cardio ? 45 : work, rest_seconds: cardio ? 0 : rest, created_via: 'planner',
     }).select('id').single();
     if (r.error) { setMsg(plainError(r.error.message)); return; }
     await onDone(r.data.id as string);
@@ -180,18 +183,19 @@ function AddExercise({ onDone, muscles, equipment, terms, named, userId, setMsg 
     <div className="panel" role="group" aria-label="Add an exercise">
       <div className="lab">New exercise</div>
       <label>Name<input type="text" value={name} onChange={(e) => setName(e.target.value)} /></label>
+      <label className="check"><input type="checkbox" checked={cardio} onChange={(e) => { setCardio(e.target.checked); if (e.target.checked) { setMg(''); setFocus(''); } }} /> Cardio exercise (shown with a heart, planned in minutes; this cannot be changed later)</label>
       {check.warning && <div className="notice-soft">{check.warning} You can still add it.</div>}
       {check.error && name.trim() && <div className="error">{check.error}</div>}
       <div className="row">
-        <label>Muscle group<select value={mg} onChange={(e) => { setMg(e.target.value); setFocus(''); }}><option value="">Pick one</option>{live(muscles).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+        <label>Muscle group{cardio ? ' (optional)' : ''}<select value={mg} onChange={(e) => { setMg(e.target.value); setFocus(''); }}><option value="">Pick one</option>{live(muscles).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
         <label>Focus<select value={focus} disabled={!mg} onChange={(e) => setFocus(e.target.value)}><option value="">None</option>{live(terms.filter((t) => t.kind === 'focus' && t.parent_id === mg)).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
         <label>Equipment<select value={eq} onChange={(e) => setEq(e.target.value)}><option value="">Pick one</option>{live(equipment).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
-        <label>Unit<select value={unit} onChange={(e) => setUnit(e.target.value as 'lb' | 'kg' | 'bw')}><option value="lb">lb</option><option value="kg">kg</option><option value="bw">bodyweight</option></select></label>
+        {!cardio && <label>Unit<select value={unit} onChange={(e) => setUnit(e.target.value as 'lb' | 'kg' | 'bw')}><option value="lb">lb</option><option value="kg">kg</option><option value="bw">bodyweight</option></select></label>}
       </div>
-      <div className="row">
+      {!cardio && <div className="row">
         <label>Work seconds per set<NumCell value={work} label="Work seconds" min={5} max={600} onSave={(v) => setWork(v ?? 45)} /></label>
         <label>Rest seconds<NumCell value={rest} label="Rest seconds" min={0} max={600} onSave={(v) => setRest(v ?? 120)} /></label>
-      </div>
+      </div>}
       <div className="row"><button className="btn primary small-primary" onClick={save}>Add to library</button><button className="btn" onClick={() => onDone(null)}>Cancel</button></div>
     </div>
   );

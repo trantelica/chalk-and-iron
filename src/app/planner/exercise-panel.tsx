@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { currentRecords, estimatedOneRepMax, RECORD_LABEL, type RecordType } from '@/rules/workout';
 import { viewWeight } from '@/rules/planner';
+import { ExName, heartText } from '@/components/heart';
 import { CARDIO_RECORDS, cardioText, currentCardioRecords } from '@/rules/cardio';
 import { missingFields } from '@/rules/swap-made';
 import { usePlanner } from './planner-data';
@@ -37,11 +38,11 @@ export function ExercisePanel() {
       <div className="lab">Exercise</div>
       <select value={panelId ?? ''} onChange={(e) => showInPanel(e.target.value || null)} aria-label="Exercise shown in this panel">
         <option value="">Pick an exercise</option>
-        {live.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+        {live.map((x) => <option key={x.id} value={x.id}>{heartText(x.name, x.is_cardio)}</option>)}
       </select>
       {!ex || !kind ? <div className="muted">Pick an exercise, or press Details on a row, to see its swaps, graph and records.</div> : (
         <>
-          <div className="display big-name">{ex.name}</div>
+          <div className="display big-name"><ExName name={ex.name} cardio={ex.is_cardio} /></div>
           <div className="fixed-line"><b>{term(ex.muscle_group_id) ?? 'No muscle group'}</b>{term(ex.focus_id) ? ` · ${term(ex.focus_id)}` : ''}</div>
           <div className="muted">{term(ex.equipment_id) ?? 'No equipment'} · unit {ex.default_unit === 'bw' ? 'bodyweight' : ex.default_unit} · {ex.work_seconds}s work per set · {ex.rest_seconds}s rest{ex.assisted ? ' · assisted' : ''}{ex.load_count > 1 ? ` · counts ${ex.load_count}×` : ''}</div>
           {missingFields(ex).length > 0 && <div><span className="tag">Incomplete</span> <span className="muted">missing {missingFields(ex).join(' and ')}</span></div>}
@@ -67,7 +68,7 @@ export function ExercisePanel() {
   );
 }
 
-/** A cardio exercise's rows logged in workouts and its records (stage 5B); the full cardio views come in stage 5D. */
+/** A cardio exercise's rows logged in workouts and its records (stage 5B). */
 function CardioStats({ sets }: { sets: LoggedSet[] }) {
   const logged = sets.filter((s) => s.cardio);
   const recs = currentCardioRecords(logged.map((s, i) => ({ id: s.id, day: s.day, order: i, log: s.cardio! })));
