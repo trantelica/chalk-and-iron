@@ -36,7 +36,7 @@ test('a cardio exercise with no muscle group is not flagged, and Home says why S
   await expect(run).toHaveValue('');
   await expect(run).not.toHaveClass(/flag/);
   const bench = (await sql<{ id: string }>(`select id from public.exercises where user_id = $1 and name = 'Barbell Bench Press'`, [u.id]))[0].id;
-  await sql(`update public.exercises set muscle_group_id = null, focus_id = null where id = $1`, [bench]);
+  await sql(`update public.exercises set created_via = 'swap', muscle_group_id = null, focus_id = null where id = $1`, [bench]);
   await page.reload();
   await expect(page.getByLabel('Muscle group of Barbell Bench Press')).toHaveClass(/flag/);
 
