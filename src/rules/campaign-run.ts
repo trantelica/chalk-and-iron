@@ -1,5 +1,5 @@
 // Running a campaign (Nate, 27 Nov 2026): the Library holds a campaign's
-// design; Plan runs it. These are the plain words both screens use.
+// design; Active runs it. These are the plain words both screens use.
 
 import { mondayOf } from './days';
 

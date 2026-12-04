@@ -2,7 +2,7 @@
 // Cardio screen (log, edit, delete, recent entries), a cardio row in a workout
 // (heart, log, edit its log), and the planner (a cardio exercise made on the
 // Exercises screen, a cardio row's distance and calories on Workouts and on a
-// day of the Plan).
+// day of Active).
 import { expect, test, type Page } from '@playwright/test';
 import { randomBytes } from 'node:crypto';
 import pg from 'pg';
@@ -137,10 +137,10 @@ test('the planner makes a cardio exercise and edits a cardio row\'s distance and
   await page.getByLabel('Calories of row 1').blur();
   await expect.poll(async () => (await sql(`select distance::text d, distance_unit u, calories c from public.workout_items where workout_id = $1`, [w]))[0], { timeout: 20000 }).toEqual({ d: '2.500', u: 'mi', c: 150 });
 
-  // Plan: a day changes the distance and clears the calories.
+  // Active: a day changes the distance and clears the calories.
   const c = (await sql<{ id: string }>(`insert into public.campaigns (user_id, name, start_date, week_count, status) values ($1, 'Row Run', $2, 1, 'active') returning id`, [me.id, mondayOf(today)]))[0].id;
   await sql(`insert into public.campaign_days (user_id, campaign_id, week, weekday, workout_id) values ($1, $2, 1, $3, $4)`, [me.id, c, weekday(today), w]);
-  await page.goto('/planner/plan');
+  await page.goto('/planner/active');
   await page.getByRole('button', { name: /Row Day/ }).click();
   await page.getByLabel('Distance of row 1 this day').fill('4');
   await page.getByLabel('Distance of row 1 this day').blur();

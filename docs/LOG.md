@@ -170,3 +170,7 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 - Pull requests #96 (5F follow-up) and #99 (5B follow-up) merged on Nate's yes (3 Dec); Nate ran step BJ before #99. Stage 5D started (Sonnet 5.5, medium).
 - #98 (stage 5E) merged on Nate's yes; step BI passed; ChatGPT connector refreshed (step BJ item 2).
 - Step BK (stage 5E) passed, all ten items including the reminder time (Nate, 3 Dec).
+
+## 4 December 2026
+
+- **Stage 5D merged (#100); step BL run by Nate** (items 1 to 3 passed). **Fixes built** (Sonnet 5.5, medium; pull request pending; no database change): opaque Menu and Type box in every skin; no red flag on a cardio exercise's muscle group; Home line "Finish or discard this workout to start another." while a workout runs (decision 4a); a finished campaign editable in the Library like any other (rule 6: a campaign is a reusable design); "New…" at the end of the muscle group, focus and equipment pickers (decision 8a). The planner's Plan screen renamed **Active** (Nate, 4 Dec: "plan" reads like the Library's job), with the coach's guides and tool descriptions updated and instructions version 9. Step BN.

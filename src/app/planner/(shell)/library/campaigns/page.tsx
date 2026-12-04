@@ -12,7 +12,7 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 // Library, Campaigns (Nate, 27 Nov): the DESIGN of a campaign only, which
 // workout (or rest) goes on which day of which week. Running one (start date,
-// start, shift, end) lives in Plan. A copy is a new draft with the same days.
+// start, shift, end) lives in Active. A copy is a new draft with the same days.
 export default function Campaigns() {
   const { data, reload } = usePlanner();
   const sb = browserClient();
@@ -92,16 +92,15 @@ export default function Campaigns() {
           <div className="row">
             <label>Name<TextCell value={c.name} label="Campaign name" width={220} onSave={async (v) => { if (v.trim()) await run(() => sb.from('campaigns').update({ name: v.trim() }).eq('id', c.id)); }} /></label>
             <label>Weeks
-              <select value={c.week_count} onChange={(e) => setWeeks(Number(e.target.value))} disabled={c.status === 'finished'}>
+              <select value={c.week_count} onChange={(e) => setWeeks(Number(e.target.value))}>
                 {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
             </label>
             <span className="tag on" role="status" aria-label="Campaign status">{campaignStatusLine(c, data.timeZone)}</span>
           </div>
           {c.status === 'active' && (
-            <div className="muted">This campaign is running; changes to its days apply from today on. <Link href="/planner/plan">Open Plan</Link> to shift it, end it or change a day&apos;s sets, reps, weight and rest.</div>
+            <div className="muted">This campaign is running; changes to its days apply from today on. <Link href="/planner/active">Open Active</Link> to shift it, end it or change a day&apos;s sets, reps, weight and rest.</div>
           )}
-          {c.status === 'finished' && <div className="muted">This campaign is finished, so its days are read-only. Copy it for a new draft, or start it again from <Link href="/planner/plan">Plan</Link>.</div>}
           <div className="scroll">
             <table>
               <thead><tr><th>Week</th>{DAYS.map((d) => <th key={d}>{d}</th>)}</tr></thead>
@@ -114,7 +113,7 @@ export default function Campaigns() {
                       const wk = day ? wkName(day.workout_id) : undefined;
                       return (
                         <td key={d}>
-                          <select aria-label={`Week ${w} ${d}`} value={day?.workout_id ?? ''} disabled={c.status === 'finished'} onChange={(e) => setDay(w, k + 1, e.target.value)}>
+                          <select aria-label={`Week ${w} ${d}`} value={day?.workout_id ?? ''} onChange={(e) => setDay(w, k + 1, e.target.value)}>
                             <option value="">Rest day</option>
                             {data.workouts.filter((x) => !x.archived_at || x.id === day?.workout_id).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
                           </select>
@@ -127,7 +126,7 @@ export default function Campaigns() {
               </tbody>
             </table>
           </div>
-          <div className="muted">This is the campaign&apos;s design: which workout goes on which day. The workouts hold their exercises and default sets and reps. Starting, shifting and ending a campaign, and this run&apos;s sets, reps, weight and rest, are in Plan. Changing a day&apos;s workout here clears that day&apos;s overrides in Plan.</div>
+          <div className="muted">This is the campaign&apos;s design: which workout goes on which day. The workouts hold their exercises and default sets and reps. Starting, shifting and ending a campaign, and this run&apos;s sets, reps, weight and rest, are in Active. Changing a day&apos;s workout here clears that day&apos;s overrides in Active.</div>
         </div>
       )}
     </>
