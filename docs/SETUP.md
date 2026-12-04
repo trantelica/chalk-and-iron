@@ -972,3 +972,18 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 2. [ ] **A workout with a cardio row.** In the planner (https://chalkandiron.vercel.app/planner), open **Library**, **Workouts**, make a workout with one cardio exercise (for example **Rowing Machine**) and one lift, and send it to the phone (or add the cardio exercise on the phone with **Add exercise**). Start it on the iPhone. **Passes:** the cardio exercise has a heart beside its name, the screen shows **Minutes**, **Calories** and **Distance** boxes (the plan's numbers filled in), **Log cardio** logs it, the tray (pull down) shows the heart on that row only, and **Skip** in the tray skips it. Tap the **⋯** beside the logged row, change the minutes, tap **Save**. **Passes:** the new time shows. After the workout, open **Log cardio** on Home: the row is listed as "In a workout" with no Edit or Delete. **Fails:** no heart, a lift showing a heart, or the row editable from the Cardio screen.
 3. [ ] **The planner's cardio boxes.** On your computer open https://chalkandiron.vercel.app/planner, **Library**, **Workouts**, and pick a workout with a cardio row. **Passes:** the row shows boxes for minutes, distance (with mi, km or m) and kcal, and each saves as you leave the box (a tick shows). Then open **Plan**, pick a day of a running campaign with that workout, and change the distance and clear the kcal box for that day. **Passes:** the day shows the new distance and no kcal, with "library: ..." underneath showing the workout's own plan. **Fails:** a box that does not save, or a day that changes the workout itself.
 4. [ ] **A cardio exercise of your own.** In the planner, **Library**, **Exercises**, **Add exercise**, tick **Cardio exercise**, name it, pick equipment, and tap **Add to library**. **Passes:** it appears with a heart and a Cardio tag, and its unit cannot be changed. **Fails:** it asks for a muscle group or weight.
+
+## 40. Phase 5, stage 5G: the data export (4 December 2026)
+
+Nothing to run in Supabase for this stage. The check is on your Mac, after the merge.
+
+### BM. Download your export on your Mac, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app/planner/account on your Mac and sign in if asked.
+
+1. [ ] **Download.** Under **Export**, click **Download my data**. **Passes:** a file called `chalk-and-iron-export-` and today's date, ending `.zip`, lands in your Downloads folder, and the button's line says "Downloaded." **Fails:** an error line, or no file.
+2. [ ] **Open the files.** Double-click the zip in Downloads. A folder opens. Double-click `exercises.csv` (it opens in Numbers), then `sets.csv`. **Passes:** `exercises.csv` has a row for each exercise in your library with a `name` column and an `is_cardio` column (true for the heart ones), and `sets.csv` has your logged sets. `cardio_logs.csv` has your cardio entries. **Fails:** garbled letters, a missing file, or nothing in a file you know has data.
+3. [ ] **The complete file.** Open `everything.json` (right-click, **Open With**, **TextEdit**). **Passes:** it is long text starting with your export date and holding the same lists. `README.txt` says what each file is.
+4. [ ] **Offered before deleting.** On the same page click **Delete my account**. **Passes:** it now shows **Download my data first**, **Yes, delete my account after 14 days** and **Keep my account**. Click **Keep my account** (do not delete). **Fails:** it asks to delete in one step.
+5. [ ] **From Settings.** On your iPhone or Mac open **Settings** and scroll to **Account**. **Passes:** **Download my data** is there and works.
+

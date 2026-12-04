@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 30 November 2026 (Phase 4 accepted; Phase 5 planned and its questions answered).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 4 December 2026 (stage 5G built).
 
 ## Now
 
@@ -10,14 +10,16 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 - **Stage 5A, Phase 4 carry-overs: merged** (#93, 2 Dec). Nate ran step BB before the merge and step BC after it: both coaches answer "check setup" with version 8 (ChatGPT needed a plain chat inside the project and "Use my project instructions").
 - **Stage 5F, celebrations: merged** (#92, 2 Dec). Nate's step BD passed with feedback; the follow-up (smoke instead of crumbs, more distinct record looks, the summary in the user's own skin) is **merged** (#96, 3 Dec). Step BI passed (Nate, 3 Dec).
 - **Stage 5B, cardio data: merged** (#97). Nate ran steps BE and BF on 3 Dec (BE: 27 cardio exercises: 13 in each account plus "Rower" in the Test Account, made by the migration from the eval's old cardio entries; it goes at the next eval reset; BF passed) and answered its questions on 3 Dec. **Follow-up merged** (#99, 3 Dec; Nate ran step BJ before the merge): E20 reworded and approved; Skip confirmed for a cardio row, with tests; a campaign day (and a coach's campaign card) may now clear a cardio row's distance or calories. Nate's part: step BJ item 2 (refresh the ChatGPT connector). Next: a Sonnet 5.5 medium agent pass on E3, E4, E9, E15, E16, E18 and E20 before the phase review.
-- **Stage 5D, cardio screens: built, waiting on Nate** (Sonnet 5.5, medium; pull request not merged). The phone's Cardio screen, cardio rows in the workout screen with edit, the heart symbol, and the planner's cardio boxes and Add cardio exercise. No database change. Nate's part: step BL in `docs/SETUP.md` after the merge.
+- **Stage 5D, cardio screens: merged** (#100, 4 Dec; Sonnet 5.5, medium; no database step). The phone's Cardio screen, cardio rows in the workout screen with edit, the heart symbol, and the planner's cardio boxes and Add cardio exercise. Nate's part: step BL in `docs/SETUP.md`, pending.
+- **Stage 5G, export: built, waiting on Nate** (Sonnet 5.5, medium; pull request not merged; no database change). A **Download my data** button on Account and Settings, offered again before an account deletion is confirmed: one zip with a spreadsheet file per kind of record, `records.csv` and a complete `everything.json`. Nate's part: step BM in `docs/SETUP.md` after the merge. After 5G the phase review (fresh Opus 5.5, high) is next, with the Sonnet agent pass on E3, E4, E9, E15, E16, E18 and E20.
 - **Stage 5C, notifications on the server: merged** (#95, 2 Dec). Three switches on the account, one notification per coach card, and the daily reminder. Nate ran step BG; step BH accepted on 3 Dec (see Open items on the one-reminder-a-day rule).
 - **Stage 5E, Settings, skins and backgrounds: merged** (#98, 3 Dec; Sonnet 5.5, medium; no database step). One Settings page from Home and the planner's Menu (skin, accent, background, totals unit, the three notification switches and reminder time, coach link, sign out), Steel plate and Chalkboard as pictures, Arcade and Liquid Color usable everywhere, and the intake's cardio question on Coach setup and Profile and gyms. Nate's step BK passed on 3 Dec.
 - **Rule 1 kept (Nate, 27 Nov):** the app makes no calls to any AI. The coach is the user's own ChatGPT or Claude project; Chalk and Iron receives its cards. Reasons are in `docs/LOG.md`; revisit after real use.
 
 ## Waiting on Nate
 
-- **Stage 5D:** say yes or no to the merge (#100); then step BL.
+- **Stage 5D:** step BL (the cardio screens on the iPhone and computer).
+- **Stage 5G:** say yes or no to the merge; then step BM.
 
 - Nothing for Phase 5 planning: Nate answered the nine Phase 5 questions on 30 Nov (rules in `docs/SPEC.md`, stages in `docs/TECHNICAL_DESIGN.md` Section 12).
 - **Stage 5C, one question (not needed to merge):** should a day sent from the planner (the "Sent from the planner" card) also send a notification? Built as no, the recommendation: you sent it yourself from the computer, usually just before picking up the phone. Saying yes is a one-line change.

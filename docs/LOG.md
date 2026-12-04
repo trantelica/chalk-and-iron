@@ -170,3 +170,8 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 - Pull requests #96 (5F follow-up) and #99 (5B follow-up) merged on Nate's yes (3 Dec); Nate ran step BJ before #99. Stage 5D started (Sonnet 5.5, medium).
 - #98 (stage 5E) merged on Nate's yes; step BI passed; ChatGPT connector refreshed (step BJ item 2).
 - Step BK (stage 5E) passed, all ten items including the reminder time (Nate, 3 Dec).
+
+## 4 December 2026
+
+- #100 (stage 5D) merged on Nate's yes; step BL pending.
+- **Stage 5G, the data export, built** (Sonnet 5.5, medium; pull request pending; no database change): **Download my data** on Account and Settings and again before a deletion is confirmed; one zip with a CSV per kind of record (cardio and every Phase 5 field included), `records.csv`, a README and a complete `everything.json`, read in the browser with the person's own sign-in. Tests read every file back and check nothing of another person's is in it. Step BM in `docs/SETUP.md`.
