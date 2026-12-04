@@ -91,7 +91,7 @@ describe('editing a logged set in History', () => {
   });
 });
 
-describe('overrides written from the Plan screen', () => {
+describe('overrides written from the Active screen', () => {
   it('upserting one row per superset member in a single request changes only that day, and the library stays', async () => {
     const [d2] = await db.as<{ id: string }>(u, `insert into campaign_days (user_id, campaign_id, week, weekday, workout_id) values ($1, $2, 2, 3, $3) returning id`, [u, r.campaign, r.workout]);
     await db.as(u, `

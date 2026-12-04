@@ -13,6 +13,10 @@
 // Version 8 (stage 5A, 30 Nov 2026): the group line "If you decline a coach's
 // card" reads "If I decline one of your cards" here, since "I" is the user in
 // this block. The app's own guide keeps its title.
+//
+// Version 9 (4 Dec 2026): the planner's Plan screen is now Active; the block's
+// words are unchanged, the guides and the connector's descriptions say Active,
+// and the version rises so "check setup" shows the coach has the new text.
 
 import { CHECK_SETUP_REPLY, GUIDE_GROUPS } from './coach-guide';
 

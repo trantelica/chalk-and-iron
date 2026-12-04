@@ -65,7 +65,7 @@ export const GUIDE_GROUPS: GuideGroup[] = [
 export const GUIDE_EXAMPLES: string[] = GUIDE_GROUPS.flatMap((g) => g.examples);
 
 /** The reply the coach gives to "check setup". The version rises with every change to the instructions. */
-export const COACH_INSTRUCTIONS_VERSION = 8;
+export const COACH_INSTRUCTIONS_VERSION = 9;
 export const CHECK_SETUP_REPLY = `Chalk and Iron coach ready, instructions version ${COACH_INSTRUCTIONS_VERSION}`;
 
 export const NO_COACH_LINK_LINE = 'No coach link is saved yet. Add it in Coach setup, step 5.';

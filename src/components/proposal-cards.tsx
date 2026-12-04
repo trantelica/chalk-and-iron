@@ -16,7 +16,7 @@ import { dropLocalCopyOf, outboxFor } from '@/lib/phone-store';
 // applies the whole card or none of it; the account does the deciding, so the
 // person's own sign-in is checked.
 //
-// mode "waiting": only the cards waiting for a decision (Home, the Plan screen).
+// mode "waiting": only the cards waiting for a decision (Home, the Active screen).
 // mode "all": newest first, every state, so a decided, out of date or expired
 // card stays in view (the Coach screen on the phone, Proposals in the planner).
 

@@ -12,7 +12,7 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 // Library, Campaigns (Nate, 27 Nov): the DESIGN of a campaign only, which
 // workout (or rest) goes on which day of which week. Running one (start date,
-// start, shift, end) lives in Plan. A copy is a new draft with the same days.
+// start, shift, end) lives in Active. A copy is a new draft with the same days.
 export default function Campaigns() {
   const { data, reload } = usePlanner();
   const sb = browserClient();
@@ -99,7 +99,7 @@ export default function Campaigns() {
             <span className="tag on" role="status" aria-label="Campaign status">{campaignStatusLine(c, data.timeZone)}</span>
           </div>
           {c.status === 'active' && (
-            <div className="muted">This campaign is running; changes to its days apply from today on. <Link href="/planner/plan">Open Plan</Link> to shift it, end it or change a day&apos;s sets, reps, weight and rest.</div>
+            <div className="muted">This campaign is running; changes to its days apply from today on. <Link href="/planner/active">Open Active</Link> to shift it, end it or change a day&apos;s sets, reps, weight and rest.</div>
           )}
           <div className="scroll">
             <table>
@@ -126,7 +126,7 @@ export default function Campaigns() {
               </tbody>
             </table>
           </div>
-          <div className="muted">This is the campaign&apos;s design: which workout goes on which day. The workouts hold their exercises and default sets and reps. Starting, shifting and ending a campaign, and this run&apos;s sets, reps, weight and rest, are in Plan. Changing a day&apos;s workout here clears that day&apos;s overrides in Plan.</div>
+          <div className="muted">This is the campaign&apos;s design: which workout goes on which day. The workouts hold their exercises and default sets and reps. Starting, shifting and ending a campaign, and this run&apos;s sets, reps, weight and rest, are in Active. Changing a day&apos;s workout here clears that day&apos;s overrides in Active.</div>
         </div>
       )}
     </>

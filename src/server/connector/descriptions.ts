@@ -155,7 +155,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
       'The active campaign (or one draft, by id): name, status, start and end dates, shifted weeks and every day with its date, workout, state (upcoming, done, missed or rest) and that day\'s overrides (for a cardio row: its minutes, distance and calories). It also lists the draft campaigns by id and name.',
       'With no active campaign it says so, which is not an error. Read it before proposing a campaign or a change to one.',
       'If the campaign ends within 7 days, ask the user how it went before proposing the next one.',
-      'What the Library designs and what Plan runs: get_guide(\'ontology\').',
+      'What the Library designs and what Active runs: get_guide(\'ontology\').',
     ].join(' '),
     brief: [{ brief: 1, phrase: 'read it before proposing a campaign' }, { brief: 3, phrase: 'ask the user how it went before proposing the next one' }],
   },
@@ -273,7 +273,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     name: 'propose_campaign',
     title: 'Propose a campaign',
     description: [
-      'Propose a new campaign (1 to 6 weeks; it arrives as a draft the user starts from Plan), or changes to one (give "campaign_id"), or on its own "shift_forward_weeks": 1 to shift an existing campaign forward a week. Nothing changes until the user accepts it in the app.',
+      'Propose a new campaign (1 to 6 weeks; it arrives as a draft the user starts from Active), or changes to one (give "campaign_id"), or on its own "shift_forward_weeks": 1 to shift an existing campaign forward a week. Nothing changes until the user accepts it in the app.',
       'Read get_guide(\'campaign_design\') first and follow it.',
       'Ask the user two or three short questions first (how the last block went, new aches, days available), fewer when the intake already answers them; read the active campaign, list_workouts, the gym and recent history before proposing.',
       'Each day gives its week, weekday (1 is Monday) and a workout or "rest": true, with optional per-day overrides of sets, reps, weight and rest (for a cardio row: minutes, distance and calories, where null removes that day\'s distance or calorie target and a field left out keeps the workout\'s; plan cardio from the intake\'s cardio answer). Bundle every new exercise and new workout the campaign needs into this one proposal, so the user approves it once; never send them as separate cards.',
