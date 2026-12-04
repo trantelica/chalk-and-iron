@@ -92,7 +92,7 @@ export default function Campaigns() {
           <div className="row">
             <label>Name<TextCell value={c.name} label="Campaign name" width={220} onSave={async (v) => { if (v.trim()) await run(() => sb.from('campaigns').update({ name: v.trim() }).eq('id', c.id)); }} /></label>
             <label>Weeks
-              <select value={c.week_count} onChange={(e) => setWeeks(Number(e.target.value))} disabled={c.status === 'finished'}>
+              <select value={c.week_count} onChange={(e) => setWeeks(Number(e.target.value))}>
                 {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
             </label>
@@ -101,7 +101,6 @@ export default function Campaigns() {
           {c.status === 'active' && (
             <div className="muted">This campaign is running; changes to its days apply from today on. <Link href="/planner/plan">Open Plan</Link> to shift it, end it or change a day&apos;s sets, reps, weight and rest.</div>
           )}
-          {c.status === 'finished' && <div className="muted">This campaign is finished, so its days are read-only. Copy it for a new draft, or start it again from <Link href="/planner/plan">Plan</Link>.</div>}
           <div className="scroll">
             <table>
               <thead><tr><th>Week</th>{DAYS.map((d) => <th key={d}>{d}</th>)}</tr></thead>
@@ -114,7 +113,7 @@ export default function Campaigns() {
                       const wk = day ? wkName(day.workout_id) : undefined;
                       return (
                         <td key={d}>
-                          <select aria-label={`Week ${w} ${d}`} value={day?.workout_id ?? ''} disabled={c.status === 'finished'} onChange={(e) => setDay(w, k + 1, e.target.value)}>
+                          <select aria-label={`Week ${w} ${d}`} value={day?.workout_id ?? ''} onChange={(e) => setDay(w, k + 1, e.target.value)}>
                             <option value="">Rest day</option>
                             {data.workouts.filter((x) => !x.archived_at || x.id === day?.workout_id).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
                           </select>

@@ -6,6 +6,7 @@ import { missingFields } from '@/rules/swap-made';
 import { plainError, usePlanner, type Ex, type Term } from '../../../planner-data';
 import { NumCell, TextCell } from '../../../fields';
 import { Heart } from '@/components/heart';
+import { NEW_TERM, addTermInPlace } from '../../../new-term';
 
 type Tier = 'bodyweight' | 'basic_gym' | 'full_gym';
 const TIERS: [Tier, string][] = [['bodyweight', 'Bodyweight swap'], ['basic_gym', 'Basic gym swap'], ['full_gym', 'Full gym swap']];
@@ -33,6 +34,14 @@ export default function Exercises() {
     const r = await sb.from('exercises').update(patch).eq('id', id);
     if (r.error) setMsg(plainError(r.error.message));
     await reload();
+  }
+  // "New…" on a row's picker: make the term, then put it on this exercise.
+  async function newTermFor(x: Ex, kind: Term['kind']) {
+    setMsg('');
+    const r = await addTermInPlace(data.userId, data.terms, kind, kind === 'focus' ? x.muscle_group_id : null);
+    if (r && 'error' in r) setMsg(r.error);
+    else if (r) await update(x.id, kind === 'muscle_group' ? { muscle_group_id: r.id, focus_id: null } : kind === 'focus' ? { focus_id: r.id } : { equipment_id: r.id });
+    else await reload();
   }
   async function rename(x: Ex, name: string) {
     const c = checkExerciseName(name, named, x.id);
@@ -72,7 +81,7 @@ export default function Exercises() {
         <span className="muted">{rows.length} shown</span>
       </div>
       {msg && <div className="error" role="alert">{msg}</div>}
-      {adding && <AddExercise onDone={async (made) => { setAdding(false); await reload(); if (made) showInPanel(made); }} muscles={muscles} equipment={equipment} terms={data.terms} named={named} userId={data.userId} setMsg={setMsg} />}
+      {adding && <AddExercise onDone={async (made) => { setAdding(false); await reload(); if (made) showInPanel(made); }} muscles={muscles} equipment={equipment} terms={data.terms} named={named} userId={data.userId} setMsg={setMsg} reload={reload} />}
       <div className="pbox scroll">
         <table>
           <thead>
@@ -95,24 +104,27 @@ export default function Exercises() {
                     </div>
                   </td>
                   <td>
-                    <select aria-label={`Muscle group of ${x.name}`} className={!x.muscle_group_id ? 'flag' : undefined} value={x.muscle_group_id ?? ''}
-                      onChange={(e) => update(x.id, { muscle_group_id: e.target.value || null, focus_id: null })}>
+                    <select aria-label={`Muscle group of ${x.name}`} className={!x.muscle_group_id && !x.is_cardio ? 'flag' : undefined} value={x.muscle_group_id ?? ''}
+                      onChange={(e) => e.target.value === NEW_TERM ? newTermFor(x, 'muscle_group') : update(x.id, { muscle_group_id: e.target.value || null, focus_id: null })}>
                       <option value="">(empty)</option>
                       {opt(muscles, x.muscle_group_id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+                      <option value={NEW_TERM}>New…</option>
                     </select>
                   </td>
                   <td>
                     <select aria-label={`Focus of ${x.name}`} value={x.focus_id ?? ''} disabled={!x.muscle_group_id}
-                      onChange={(e) => update(x.id, { focus_id: e.target.value || null })}>
+                      onChange={(e) => e.target.value === NEW_TERM ? newTermFor(x, 'focus') : update(x.id, { focus_id: e.target.value || null })}>
                       <option value="">None</option>
                       {foci.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+                      <option value={NEW_TERM}>New…</option>
                     </select>
                   </td>
                   <td>
                     <select aria-label={`Equipment of ${x.name}`} className={!x.equipment_id ? 'flag' : undefined} value={x.equipment_id ?? ''}
-                      onChange={(e) => update(x.id, { equipment_id: e.target.value || null })}>
+                      onChange={(e) => e.target.value === NEW_TERM ? newTermFor(x, 'equipment') : update(x.id, { equipment_id: e.target.value || null })}>
                       <option value="">(empty)</option>
                       {opt(equipment, x.equipment_id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+                      <option value={NEW_TERM}>New…</option>
                     </select>
                   </td>
                   <td>
@@ -153,8 +165,8 @@ export default function Exercises() {
   );
 }
 
-function AddExercise({ onDone, muscles, equipment, terms, named, userId, setMsg }: {
-  onDone: (madeId: string | null) => void | Promise<void>; muscles: Term[]; equipment: Term[]; terms: Term[]; named: { id: string; name: string; archived: boolean }[]; userId: string; setMsg: (m: string) => void;
+function AddExercise({ onDone, muscles, equipment, terms, named, userId, setMsg, reload }: {
+  onDone: (madeId: string | null) => void | Promise<void>; muscles: Term[]; equipment: Term[]; terms: Term[]; named: { id: string; name: string; archived: boolean }[]; userId: string; setMsg: (m: string) => void; reload: () => Promise<void> | void;
 }) {
   const sb = browserClient();
   const [name, setName] = useState('');
@@ -167,6 +179,15 @@ function AddExercise({ onDone, muscles, equipment, terms, named, userId, setMsg 
   const [rest, setRest] = useState(120);
   const check = checkExerciseName(name, named);
   const live = (list: Term[]) => list.filter((t) => !t.archived_at);
+  // "New…" at the end of a picker: make the term here, select it, stay in the form.
+  async function pickNew(kind: Term['kind'], set: (id: string) => void) {
+    setMsg('');
+    const r = await addTermInPlace(userId, terms, kind, kind === 'focus' ? mg : null);
+    if (r && 'error' in r) { setMsg(r.error); return; }
+    if (!r) return;
+    await reload();
+    set(r.id);
+  }
   async function save() {
     if (check.error) { setMsg(check.error); return; }
     if (!eq || (!cardio && !mg)) { setMsg('Pick equipment, and a muscle group for a lift. (Only an exercise made by a swap on the phone may start without them.)'); return; }
@@ -187,9 +208,9 @@ function AddExercise({ onDone, muscles, equipment, terms, named, userId, setMsg 
       {check.warning && <div className="notice-soft">{check.warning} You can still add it.</div>}
       {check.error && name.trim() && <div className="error">{check.error}</div>}
       <div className="row">
-        <label>Muscle group{cardio ? ' (optional)' : ''}<select value={mg} onChange={(e) => { setMg(e.target.value); setFocus(''); }}><option value="">Pick one</option>{live(muscles).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
-        <label>Focus<select value={focus} disabled={!mg} onChange={(e) => setFocus(e.target.value)}><option value="">None</option>{live(terms.filter((t) => t.kind === 'focus' && t.parent_id === mg)).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
-        <label>Equipment<select value={eq} onChange={(e) => setEq(e.target.value)}><option value="">Pick one</option>{live(equipment).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+        <label>Muscle group{cardio ? ' (optional)' : ''}<select value={mg} onChange={(e) => { if (e.target.value === NEW_TERM) { void pickNew('muscle_group', (id) => { setMg(id); setFocus(''); }); return; } setMg(e.target.value); setFocus(''); }}><option value="">Pick one</option>{live(muscles).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}<option value={NEW_TERM}>New…</option></select></label>
+        <label>Focus<select value={focus} disabled={!mg} onChange={(e) => { if (e.target.value === NEW_TERM) { void pickNew('focus', setFocus); return; } setFocus(e.target.value); }}><option value="">None</option>{live(terms.filter((t) => t.kind === 'focus' && t.parent_id === mg)).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}<option value={NEW_TERM}>New…</option></select></label>
+        <label>Equipment<select value={eq} onChange={(e) => { if (e.target.value === NEW_TERM) { void pickNew('equipment', setEq); return; } setEq(e.target.value); }}><option value="">Pick one</option>{live(equipment).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}<option value={NEW_TERM}>New…</option></select></label>
         {!cardio && <label>Unit<select value={unit} onChange={(e) => setUnit(e.target.value as 'lb' | 'kg' | 'bw')}><option value="lb">lb</option><option value="kg">kg</option><option value="bw">bodyweight</option></select></label>}
       </div>
       {!cardio && <div className="row">
