@@ -28,7 +28,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Open items
 
-- **Review follow-ups (Nate, 5 Dec):** a draft campaign's day overrides cannot be edited until it is started, since Active shows only the running one; Nate is deciding whether to keep drafts visible on Active.
+- **Active with nothing running (Nate, 5 Dec):** shows the next pending campaign (the draft picked in the Start panel) so its days can be adjusted before it starts; built in the review-fixes pull request.
 - **Capitalization (Nate, 5 Dec):** a rule that gives names (Vocabulary terms, then exercises, workouts and campaigns) normal capitalization on entry. Deferred by Nate; recommendation was "capitalise each word", on entry only.
 - **Celebration cleanup (Nate, 3 Dec):** remove the larger round "balls" from the Log set smoke and make the smoke much bigger and denser. Nate likes the smoke. For a later cleanup pass, not 5D.
 - **Daily reminder (Nate, 3 Dec):** once a day's reminder is held back (a workout already started), changing the time the same day does not send another. Not worth changing now; revisit after real use.

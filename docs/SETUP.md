@@ -1012,7 +1012,7 @@ Nate's side note on step BN item 5. Nothing to run in Supabase.
 
 ### BO. On your computer, after the merge
 
-1. [ ] Open https://chalkandiron.vercel.app/planner/active with a campaign running and at least one draft or finished campaign in **Library**, **Campaigns**. **Passes:** the screen shows only the running campaign (no campaign picker, no draft or finished names), with its weeks and days. Click **End campaign**: the screen shows **Start a campaign** and "Nothing is running." Start one again. **Fails:** a draft or finished campaign listed on this screen.
+1. [ ] Open https://chalkandiron.vercel.app/planner/active with a campaign running and at least one draft or finished campaign in **Library**, **Campaigns**. **Passes:** the screen shows only the running campaign, with its weeks and days. Click **End campaign**: the screen shows **Start a campaign** and, below it, the next pending campaign (a draft) marked "Next up: ..., not started", with its days, which you can adjust; there is no **Send to phone** button until it runs. Pick a finished one in the Start picker: no days show. Start one again. **Fails:** a draft or finished campaign listed on this screen.
 
 ## 43. Review fixes: Finished status and New… (5 December 2026)
 
