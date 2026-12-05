@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { isApplePhone, isHomeScreenApp } from '@/lib/setup-steps';
 import { readCodeFromLink, signInWithTokenAndCreatePasskey } from '@/components/passkey';
 
 export default function Register() {
@@ -30,7 +31,8 @@ export default function Register() {
     if (r.error) { setError(r.error); setState('ok'); return; }
     const problem = await signInWithTokenAndCreatePasskey(r.tokenHash);
     if (problem) setError(problem);
-    window.location.assign('/app');
+    // On an iPhone in Safari the app must be added to the home screen before notifications can work.
+    window.location.assign(isApplePhone() && !isHomeScreenApp() ? '/register/add-to-home' : '/app');
   }
 
   return (
@@ -43,6 +45,11 @@ export default function Register() {
           <label>Your name<input type="text" value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} autoComplete="name" /></label>
           <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={200} autoComplete="email" /></label>
           <p className="muted">Your email is kept as a contact detail. The app never sends you email. Next you create a passkey with Face ID or Touch ID.</p>
+          <div className="muted" aria-label="Privacy">
+            <div>The admin sees only your name, email and the date you joined, never your workouts or coach notes.</div>
+            <div>Your coach sees only what you allow.</div>
+            <div>You can download or delete everything at any time.</div>
+          </div>
           <button className="btn primary" disabled={state === 'busy'}>{state === 'busy' ? 'Setting up…' : 'Create passkey'}</button>
         </form>
       )}

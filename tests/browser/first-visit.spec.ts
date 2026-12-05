@@ -1,0 +1,130 @@
+// Stage 6B (design Section 13): the first visit on the phone, in a real
+// browser against Supabase's own local version. The Join page's privacy note;
+// the Add to Home Screen page after the passkey (iPhone in Safari only); the
+// Get set up panel on Home, each step ticking from real state, hiding when
+// closed or finished, and coming back from Settings; the empty Today pointing
+// to step 3; the Focus mode how-to in Settings. How it looks on a real iPhone
+// stays on the checklist in docs/SETUP.md (steps BT and BU).
+import { expect, test, type Page } from '@playwright/test';
+import { randomBytes } from 'node:crypto';
+import { profileRow, register, sql } from './helpers';
+
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+
+async function authenticator(page: Page) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('WebAuthn.enable');
+  await cdp.send('WebAuthn.addVirtualAuthenticator', {
+    options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true },
+  });
+}
+async function newInvite(name: string) {
+  const code = randomBytes(24).toString('hex');
+  await sql(`insert into public.invites (code_hash, purpose, label) values (app.hash_code($1), 'invite', $2)`, [code, name]);
+  return code;
+}
+const panel = (page: Page) => page.getByRole('region', { name: 'Get set up' });
+const step = (page: Page, n: number, name: string, state: 'done' | 'to do') => expect(panel(page).getByRole('listitem', { name: `Step ${n}, ${name}, ${state}` })).toBeVisible();
+const setupDone = async (email: string) => ((await profileRow(email)).setup_done as string[]).slice().sort();
+
+test('the Join page says in three lines what the admin and the coach can see', async ({ page }) => {
+  await page.goto(`/register#code=${await newInvite('Privacy Pat')}`);
+  const note = page.getByLabel('Privacy', { exact: true });
+  await expect(note).toContainText('The admin sees only your name, email and the date you joined, never your workouts or coach notes.');
+  await expect(note).toContainText('Your coach sees only what you allow.');
+  await expect(note).toContainText('You can download or delete everything at any time.');
+});
+
+test.describe('on an iPhone in Safari', () => {
+  test.use({ userAgent: IPHONE });
+  test('after the passkey, the Add to Home Screen page comes before Home', async ({ page }) => {
+    await authenticator(page);
+    await page.goto(`/register#code=${await newInvite('Safari Sam')}`);
+    await page.getByLabel('Email').fill(`safari${Date.now()}@example.test`);
+    await page.getByRole('button', { name: 'Create passkey' }).click();
+    await page.waitForURL('**/register/add-to-home');
+    await expect(page.getByRole('heading', { name: 'Add to Home Screen' })).toBeVisible();
+    for (const t of ['Share', 'Add to Home Screen', 'open Chalk and Iron from your home screen']) await expect(page.locator('main')).toContainText(t);
+    await page.getByRole('link', { name: 'Skip for now' }).click();
+    await page.waitForURL('**/app');
+    await expect(panel(page)).toBeVisible();
+  });
+});
+
+test.describe('on an iPhone from the home screen', () => {
+  test.use({ userAgent: IPHONE });
+  test('the passkey goes straight to Home, and step 1 is ticked', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+    await authenticator(page);
+    await page.goto(`/register#code=${await newInvite('Home Hana')}`);
+    await page.getByLabel('Email').fill(`homes${Date.now()}@example.test`);
+    await page.getByRole('button', { name: 'Create passkey' }).click();
+    await page.waitForURL('**/app');
+    await step(page, 1, 'add to Home Screen', 'done');
+  });
+});
+
+test('Get set up: four steps from real state, kept, hidden when closed, and shown again from Settings', async ({ page }) => {
+  const email = await register(page, 'Setup Sue');
+  const me = (await profileRow(email)).id as string;
+
+  // A new account: nothing done, the computer steps are spelled out, and Today points to step 3.
+  await expect(panel(page)).toBeVisible();
+  await step(page, 1, 'add to Home Screen', 'to do');
+  await step(page, 2, 'allow notifications', 'to do');
+  await step(page, 3, 'set up your coach on a computer', 'to do');
+  await step(page, 4, 'ask your coach for your first plan', 'to do');
+  await expect(panel(page)).toContainText('/planner/coach-setup');
+  await expect(panel(page)).toContainText('Settings app, tap Focus');
+  await expect(panel(page).getByRole('button', { name: 'Allow notifications' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Today' })).toContainText('see step 3 of Get set up');
+
+  // Step 4 ticks from a first accepted plan, and is kept.
+  await sql(
+    `insert into public.proposals (user_id, source, kind, applies_to, summary_lines, payload, status, decided_at)
+     values ($1, 'ChatGPT', 'campaign', 'campaign', array['A plan'], '{}'::jsonb, 'accepted', now())`, [me]);
+  await page.reload();
+  await step(page, 4, 'ask your coach for your first plan', 'done');
+  await expect.poll(async () => await setupDone(email)).toEqual(['plan']);
+
+  // Step 2 ticks when this phone has allowed notifications and its address is saved.
+  await page.context().grantPermissions(['notifications']);
+  await page.evaluate((id) => localStorage.setItem(`ci2:${id}:push`, JSON.stringify('https://push.example.test/x')), me);
+  await page.reload();
+  await step(page, 2, 'allow notifications', 'done');
+
+  // Step 1 ticks when the app runs from the home screen; step 3 stays kept once seen.
+  await sql(`update public.profiles set setup_done = setup_done || array['coach'] where id = $1`, [me]);
+  await page.reload();
+  await step(page, 3, 'set up your coach on a computer', 'done');
+  await step(page, 1, 'add to Home Screen', 'to do');
+
+  // Closing it hides it, and it stays hidden.
+  await panel(page).getByRole('button', { name: 'Hide' }).click();
+  await expect(panel(page)).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByText('Hi, Setup Sue')).toBeVisible();
+  await expect(panel(page)).toHaveCount(0);
+  expect(await setupDone(email)).toContain('dismissed');
+
+  // Settings > Account > Show setup steps brings it back.
+  await page.getByRole('link', { name: 'Settings' }).click();
+  await page.waitForURL('**/app/settings');
+  await expect(page.locator('main')).toContainText('Settings app, tap Focus');
+  await page.getByRole('button', { name: 'Show setup steps' }).click();
+  await expect(page.getByText('The setup steps are back on Home.')).toBeVisible();
+  expect(await setupDone(email)).not.toContain('dismissed');
+  await page.goto('/app');
+  await expect(panel(page)).toBeVisible();
+});
+
+test('the panel disappears by itself when all four steps are done', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+  const email = await register(page, 'Done Dee');
+  const me = (await profileRow(email)).id as string;
+  await sql(`update public.profiles set setup_done = array['notifications','coach','plan'] where id = $1`, [me]);
+  await page.reload();
+  await expect(page.getByText('Hi, Done Dee')).toBeVisible();
+  await expect(panel(page)).toHaveCount(0);
+  await expect.poll(async () => await setupDone(email)).toContain('home_screen');
+});

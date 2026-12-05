@@ -1380,7 +1380,13 @@ A fresh Opus 5.5 high-effort session that built none of Phase 5 reviewed everyth
 
 **Stage 6A as built.** Not built yet.
 
-**Stage 6B as built.** Not built yet.
+**Stage 6B as built (5 Dec 2026, Sonnet 5.5, medium).**
+- **Join page** (`src/app/register/page.tsx`): a three-line privacy note above the button. After the passkey, an iPhone or iPad **in Safari** goes to `/register/add-to-home` (Share, Add to Home Screen, Add, open it from there; a "Skip for now" link goes to Home). Any other device, and the home-screen app, goes straight to Home. Only Apple phones get the page because only there is the home screen needed for notifications, and it keeps desktop sign-ups and the existing browser tests unchanged. The home screen is detected by `navigator.standalone` or `display-mode: standalone` (`src/lib/setup-steps.ts`).
+- **Get set up panel** (`src/components/setup-panel.tsx`, placed just under the greeting on Home). Four steps tick from real state read in the browser: home-screen app; notifications allowed and this phone's address saved (as Settings reads it); a coach app connected (`auth.oauth.listGrants`); a first plan (an accepted `workout` or `campaign` card). Each step once seen done is written to `profiles.setup_done` (`home_screen`, `notifications`, `coach`, `plan`), so it stays ticked in Safari after the home-screen app saw it. **Hide** adds `dismissed` to the same list; the panel also disappears when all four are done. Settings > Account > **Show setup steps** (`ShowSetupSteps`, same file) removes `dismissed`. No migration: the column and its update right already existed.
+- **Empty Today** for an account with no campaign, no day sent and no `plan` kept says to see step 3 of Get set up.
+- **Invite text** (`src/lib/link-text.ts`) step 5 now says coach setup needs a computer, gives the address, and says to sign in by scanning the code with the iPhone.
+- **Focus how-to** (one string, `FOCUS_HOWTO`) is used in the panel and in Settings' Notifications section: Settings, Focus, the Focus, Apps under Allow Notifications From, Add, Chalk and Iron, Done. Written from Apple's iPhone User Guide; Nate's iPhone check (SETUP step BU) confirms the wording.
+- **Tests:** `tests/browser/first-visit.spec.ts` (privacy note; Add to Home Screen page in Safari and not from the home screen; each step's state; kept ticks; Hide and Show setup steps; all done hides it) and an invite-text unit test. A coach connection is tested through its kept tick, not a real OAuth grant.
 
 **Stage 6C as built.** Not built yet.
 
