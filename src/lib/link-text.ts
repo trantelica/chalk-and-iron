@@ -24,7 +24,7 @@ export function inviteText(name: string, link: string, expires: Date): string {
     '2. Type your name and email, then create a passkey with Face ID. There is no password.',
     '3. Add the app to your home screen: tap Share, then "Add to Home Screen".',
     '4. Open it from the home screen and allow notifications when it asks.',
-    '5. Follow the steps in the app to connect your coach.',
+    '5. The app shows a short list of setup steps. Setting up your coach needs a computer: on it, open https://chalkandiron.vercel.app/planner/coach-setup, choose Sign in, and use the passkey on your iPhone by scanning the code the computer shows.',
     '',
     `The link stops working on ${formatDay(expires)}. If it expires, ask me for a new one.`,
   ].join('\n');

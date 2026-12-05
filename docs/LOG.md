@@ -188,3 +188,4 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 - **Nate's last Phase 6 answers (5 Dec):** the free nightly backup to a private GitHub repository agreed; the time zone choice is in stage 6A; his wife meets the requirements. Builds 6A to 6D started side by side, with set places in the documents for each stage (design Section 13, "How the stages share documents").
 - **Phase 6 plan merged** (#110, on Nate's yes, 5 Dec).
 - **Stage 6D merged** (#111, on Nate's yes, 5 Dec; Sonnet 5.5, medium): typed names capitalized on entry (`src/rules/capitalize.ts`), and the bigger, denser Log set smoke without the round balls. Steps BX and BY.
+- **Stage 6B merged** (#113, on Nate's yes, 5 Dec; Sonnet 5.5, medium): the Join page's privacy note, the Add to Home Screen page, Home's Get set up panel with the Focus mode how-to, and the invite's computer step. Steps BT and BU.

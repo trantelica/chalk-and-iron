@@ -518,3 +518,9 @@ textarea.is-saved { border-color: var(--accent); }
 .cardio-type { width: 100%; height: 48px; padding: 4px 10px; background: var(--sheet); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-small); font-size: 16px; }
 
 .resume-note { min-height: 20px; }
+
+/* Stage 6B: first visit (Get set up panel, Add to Home Screen page). Tokens only. */
+.steps, .setup-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+.setup-steps { list-style: none; padding-left: 0; }
+.setup-steps ol { padding-left: 18px; margin: 4px 0; display: flex; flex-direction: column; gap: 4px; }
+.setup-steps li > .btn { margin-top: 6px; }
