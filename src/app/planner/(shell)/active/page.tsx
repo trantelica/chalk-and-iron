@@ -46,10 +46,15 @@ export default function Active() {
   const [coachLink, setCoachLink] = useState<string | null>(null);
   useEffect(() => { void sb.from('profiles').select('coach_link').maybeSingle().then((r) => setCoachLink((r.data as { coach_link?: string } | null)?.coach_link ?? null)); }, [sb]);
 
-  // Active shows only the running campaign (Nate, 5 Dec); drafts and finished ones live in the Library.
-  const c = data.campaigns.find((x) => x.status === 'active') ?? null;
+  // Active shows the running campaign, or, when nothing runs, the next pending one: the draft picked in
+  // the Start panel (Nate, 5 Dec). Finished campaigns live in the Library.
+  const running = data.campaigns.find((x) => x.status === 'active') ?? null;
+  const startable = data.campaigns.filter((x) => x.status !== 'active');
+  const startPick = startable.find((x) => x.id === startId) ?? startable.find((x) => x.status === 'draft') ?? startable[0] ?? null;
+  const pending = !running && startPick?.status === 'draft' ? startPick : null;
+  const c = running ?? pending;
   const blank = useMemo(() => (c ? data.shifts.filter((s) => s.campaign_id === c.id).map((s) => s.blank_week_starts_on.slice(0, 10)) : []), [c, data.shifts]);
-  const dateOf = (w: number, d: number) => (c ? dateOfCampaignDay(c.start_date.slice(0, 10), w, d, blank) : '');
+  const dateOf = (w: number, d: number) => (c ? dateOfCampaignDay(running ? c.start_date.slice(0, 10) : startOn, w, d, blank) : '');
   useEffect(() => { if (c && week > c.week_count) setWeek(1); }, [c, week]);
 
   const day = c ? data.days.find((d) => d.campaign_id === c.id && d.week === week && d.weekday === weekday) : undefined;
@@ -82,10 +87,7 @@ export default function Active() {
   }
 
   // ---- running a campaign (Nate, 27 Nov)
-  const running = data.campaigns.find((x) => x.status === 'active') ?? null;
   const runBlank = useMemo(() => (running ? data.shifts.filter((s) => s.campaign_id === running.id).map((s) => s.blank_week_starts_on.slice(0, 10)) : []), [running, data.shifts]);
-  const startable = data.campaigns.filter((x) => x.status !== 'active');
-  const startPick = startable.find((x) => x.id === startId) ?? startable.find((x) => x.status === 'draft') ?? startable[0] ?? null;
   const runOver = running ? campaignIsOver(today, running.start_date.slice(0, 10), running.week_count, runBlank) : false;
 
   async function step(fn: () => PromiseLike<{ error: { message: string } | null }>) {
@@ -208,7 +210,7 @@ export default function Active() {
       <h1 className="tight-h2">Active campaign</h1>
       <ProposalCards key={inboxKey} />
       {runPanel}
-      <div className="muted">What you are going to do: pick a week and a day of the running campaign, and adjust that day for this run.</div>
+      <div className="muted">{running ? 'What you are going to do: pick a week and a day of the running campaign, and adjust that day for this run.' : `Next up: ${c.name}, not started. Dates show when it would run if started on the date above. A change to a day is kept when you start it.`}</div>
       <div className="row">
         {Array.from({ length: c.week_count }, (_, i) => i + 1).map((w) => (
           <button key={w} className={`btn small ${w === week ? 'selected' : ''}`} aria-pressed={w === week} onClick={() => setWeek(w)}>Week {w}</button>
@@ -221,7 +223,7 @@ export default function Active() {
           const date = dateOf(week, i + 1);
           return (
             <button key={d} className={`wk-day plan-day ${weekday === i + 1 ? 'is-today' : ''}`} aria-pressed={weekday === i + 1} onClick={() => setWeekday(i + 1)}>
-              <b>{d}{date === today ? ' · today' : ''}</b><span className="wk-name">{name ?? 'Rest day'}</span><span className="lab">{pretty(date)}</span>
+              <b>{d}{running && date === today ? ' · today' : ''}</b><span className="wk-name">{name ?? 'Rest day'}</span><span className="lab">{pretty(date)}</span>
             </button>
           );
         })}
@@ -292,7 +294,7 @@ export default function Active() {
                 </table>
               </div>
               <div className="row">
-                <button className="btn primary small-primary" onClick={send}>Send to phone as today&apos;s workout</button>
+                {running && <button className="btn primary small-primary" onClick={send}>Send to phone as today&apos;s workout</button>}
                 <button className="btn" onClick={clearAll} disabled={!overrideCount}>Clear this day&apos;s overrides{overrideCount ? ` (${overrideCount})` : ''}</button>
               </div>
               <div className="muted">Anything changed here (exercise, sets, reps, weight, rest) applies only to {DAYS[weekday - 1]} of week {week} in this run of the campaign; starting it again begins from the workouts' own sets and reps. A blank weight uses your last weight. Changing the sets of one superset exercise changes them all. The library workout and exercises stay as they are.</div>

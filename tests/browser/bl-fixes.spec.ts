@@ -83,11 +83,19 @@ test('New… in the exercise pickers makes the term in place and selects it', as
   const terms = await sql<{ kind: string; name: string; parent_id: string | null }>(`select kind, name, parent_id from public.vocabulary_terms where user_id = $1 and name in ('Sled', 'Drive') order by kind`, [u.id]);
   expect(terms.map((t) => [t.kind, t.name])).toEqual([['equipment', 'Sled'], ['focus', 'Drive'], ['muscle_group', 'Sled']]);
   expect(terms.find((t) => t.kind === 'focus')!.parent_id).not.toBeNull();
-  // The same name again is refused, as on the Vocabulary screen.
-  answer = 'sled';
+  // The same name again (any capitals) selects the existing term and makes no second one.
+  answer = 'sLED';
   await form.getByLabel('Equipment').selectOption({ label: 'New…' });
-  await expect(page.locator('.error[role=alert]')).toContainText('already in this list');
+  await expect(form.getByLabel('Equipment').locator('option:checked')).toHaveText('Sled');
+  expect(Number((await sql<{ n: string }>(`select count(*) n from public.vocabulary_terms where user_id = $1 and kind = 'equipment' and lower(name) = 'sled'`, [u.id]))[0].n)).toBe(1);
   await expect(form.getByLabel('Name')).toHaveValue('Sled Push');
   await form.getByRole('button', { name: 'Add to library' }).click();
   await expect.poll(async () => Number((await sql<{ n: string }>(`select count(*) n from public.exercises where user_id = $1 and name = 'Sled Push'`, [u.id]))[0].n)).toBe(1);
+
+  // An archived name is explained, since the picker does not list it.
+  await sql(`update public.vocabulary_terms set archived_at = now() where user_id = $1 and kind = 'equipment' and name = 'Sled'`, [u.id]);
+  await page.reload();
+  await page.getByRole('button', { name: 'Add exercise' }).click();
+  await page.getByRole('group', { name: 'Add an exercise' }).getByLabel('Equipment').selectOption({ label: 'New…' });
+  await expect(page.locator('.error[role=alert]')).toContainText('is archived');
 });

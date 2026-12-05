@@ -116,4 +116,7 @@ test('Active shows only the running campaign, not drafts or finished ones', asyn
   await page.getByRole('button', { name: 'End campaign' }).click();
   await expect(page.getByRole('heading', { name: 'Start a campaign' })).toBeVisible();
   await expect(page.getByText('Nothing is running.')).toHaveCount(1);
+  // With nothing running, the next pending campaign (the draft) is shown, not started, with no send button.
+  await expect(page.getByText(/Next up: Old Draft, not started/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /Send to phone/ })).toHaveCount(0);
 });
