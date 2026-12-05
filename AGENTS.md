@@ -4,7 +4,7 @@ Briefing for every agent. One copy in the GitHub repository, one in Nate's proje
 
 ## Working with Nate
 
-- Nate is the product owner, not a developer. Speak plainly; explain any unavoidable technical term in a few words.
+- Nate is the product owner, not a developer. Speak plainly; explain any unavoidable technical term in a few words. Write in American English (Nate, 5 Dec): "color", "capitalize", "gray".
 - Any step Nate must do gives the exact link, menu path and button.
 - Merging: when a pull request is ready, say so plainly ("This is ready to merge" or "Not ready yet", and why), above all before asking Nate to test anything on his iPhone (the live app builds only from `main`). Nate says yes or no. On yes, the agent merges it on GitHub itself. Never merge without his yes; never ask him to click Merge.
 - Ask before anything else hard to undo: deleting, publishing, sending.
