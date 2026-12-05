@@ -76,7 +76,7 @@ async function earlierWorkout(page: Page) {
   await moveDays(page, 2);
 }
 
-test('a logged set puffs a smoke cloud from the main button, and the next puff differs in size', async ({ page }) => {
+test('a logged set puffs a big dense smoke cloud with no round balls from the main button, and the next puff differs in size', async ({ page }) => {
   await register(page, 'Dust Dana');
   await startCurl(page);
   await page.getByRole('button', { name: 'Add a set' }).click(); // plenty of sets to log; the + Set button hides while typing
@@ -89,13 +89,33 @@ test('a logged set puffs a smoke cloud from the main button, and the next puff d
     const puff = page.getByTestId('dust-puff');
     await expect(puff).toHaveCount(1);
     sizes.push((await puff.getAttribute('data-variant')) ?? '');
-    expect(await page.locator('.dust-blob').count()).toBeGreaterThanOrEqual(4);
+    expect(await page.locator('.dust-wisp').count()).toBeGreaterThanOrEqual(10);
+    expect(await page.locator('.dust-blob').count()).toBe(0); // the old round balls are gone
+    // Each wisp is a big soft blur with no round edge; none is a ball.
+    const looks = await page.locator('.dust-wisp').evaluateAll((els) => els.map((el) => { const s = getComputedStyle(el); return { radius: s.borderTopLeftRadius, blur: s.filter, w: parseFloat(s.width) }; }));
+    for (const l of looks) { expect(l.radius).toBe('0px'); expect(l.blur).toContain('blur'); expect(l.w).toBeGreaterThanOrEqual(70); }
     expect(await page.locator('.dust-specks').count()).toBe(1);
-    expect(await puff.evaluate((el) => el.querySelectorAll('*').length)).toBeLessThanOrEqual(10); // cheap: a few layers, not many nodes
+    expect(await puff.evaluate((el) => el.querySelectorAll('*').length)).toBeLessThanOrEqual(24); // cheap: wisps plus one layer of specks, not hundreds of nodes
     await expect(puff).toHaveCount(0, { timeout: 3000 }); // it clears itself
   }
   expect(sizes[1]).not.toBe(sizes[0]);
   expect(sizes[2]).not.toBe(sizes[1]);
+});
+
+test('the smoke never blocks a tap: its layer takes none, and the button under it still logs a set', async ({ page }) => {
+  await register(page, 'Tap Tobi');
+  await startCurl(page);
+  await page.getByRole('button', { name: 'Add a set' }).click();
+  await page.getByLabel('Weight in lb').fill('40');
+  await page.getByLabel('Reps').fill('8');
+  await logSet(page);
+  await expect(page.getByTestId('dust-puff')).toHaveCount(1);
+  expect(await page.getByTestId('celebrations').evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
+  const hit = await page.evaluate(() => { const b = document.getElementById('log-btn')!.getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)?.id; });
+  expect(hit).toBe('log-btn');
+  await page.getByLabel('Weight in lb').fill('45');
+  await logSet(page); // while the smoke is still up
+  await expect(page.getByText('2 · Done')).toBeVisible();
 });
 
 test('with reduced motion on, no dust or shake plays', async ({ page }) => {
@@ -107,7 +127,7 @@ test('with reduced motion on, no dust or shake plays', async ({ page }) => {
   await logSet(page);
   await page.waitForTimeout(300);
   await expect(page.getByTestId('dust-puff')).toHaveCount(0);
-  await expect(page.locator('.dust-blob')).toHaveCount(0);
+  await expect(page.locator('.dust-wisp')).toHaveCount(0);
   await expect(page.locator('main.phone.shake')).toHaveCount(0);
 });
 

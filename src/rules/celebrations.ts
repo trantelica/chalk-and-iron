@@ -8,34 +8,34 @@ export function pickDifferent(n: number, last: number | null, rand: () => number
   return last === null || last < 0 || last >= n ? Math.floor(rand() * n) : pick >= last ? pick + 1 : pick;
 }
 
-/** One soft, blurred haze blob of a smoke cloud, as offsets from the middle of the button. */
-export interface SmokeBlob { x: number; size: number; dx: number; dy: number; delay: number }
+/** One soft, blurred wisp of a smoke cloud (never a round ball), as offsets from the middle of the button. */
+export interface SmokeWisp { x: number; size: number; dx: number; dy: number; delay: number }
 /** One fine speck, as an offset from the middle of the button. */
 export interface Speck { x: number; y: number; r: number }
-export interface DustPuff { variant: number; blobs: SmokeBlob[]; specks: Speck[] }
+export interface DustPuff { variant: number; wisps: SmokeWisp[]; specks: Speck[] }
 
-/** Three cloud sizes: small, medium, large. Each has its own blob count, reach and speck count. */
+/** Three cloud sizes: small, medium, large. Each has its own wisp count, reach and speck count. Big and dense (Nate, 3 Dec). */
 const PUFFS = [
-  { blobs: 4, specks: 12, size: [26, 40], reach: [26, 48], spread: 36 },
-  { blobs: 5, specks: 20, size: [34, 54], reach: [40, 76], spread: 56 },
-  { blobs: 6, specks: 30, size: [44, 72], reach: [56, 110], spread: 80 },
+  { wisps: 10, specks: 30, size: [70, 110], reach: [60, 110], spread: 110 },
+  { wisps: 14, specks: 50, size: [95, 150], reach: [90, 170], spread: 160 },
+  { wisps: 18, specks: 70, size: [120, 200], reach: [130, 250], spread: 220 },
 ] as const;
 export const DUST_VARIANTS = PUFFS.length;
 
-/** The smoke cloud of one logged set: a few blurred haze blobs and many fine specks, all rising. */
+/** The smoke cloud of one logged set: many big blurred wisps that overlap into one cloud, and many fine specks, all rising. */
 export function dustPuff(last: number | null, width: number, rand: () => number = Math.random): DustPuff {
   const variant = pickDifferent(PUFFS.length, last, rand);
   const p = PUFFS[variant];
-  const half = Math.min(width * 0.4, p.spread * 1.5);
-  const blobs: SmokeBlob[] = [];
-  for (let i = 0; i < p.blobs; i++) {
+  const half = Math.min(width * 0.45, p.spread * 1.2);
+  const wisps: SmokeWisp[] = [];
+  for (let i = 0; i < p.wisps; i++) {
     const reach = p.reach[0] + rand() * (p.reach[1] - p.reach[0]);
-    blobs.push({
+    wisps.push({
       x: Math.round((rand() - 0.5) * 2 * half),
       size: Math.round(p.size[0] + rand() * (p.size[1] - p.size[0])),
       dx: Math.round((rand() - 0.5) * p.spread),
       dy: -Math.round(reach),
-      delay: Math.round(rand() * 160),
+      delay: Math.round(rand() * 220),
     });
   }
   const specks: Speck[] = [];
@@ -46,7 +46,7 @@ export function dustPuff(last: number | null, width: number, rand: () => number 
       r: 1 + Math.round(rand()),
     });
   }
-  return { variant, blobs, specks };
+  return { variant, wisps, specks };
 }
 
 /** Six record looks, each with its own crack pattern, backdrop and way the name arrives. */

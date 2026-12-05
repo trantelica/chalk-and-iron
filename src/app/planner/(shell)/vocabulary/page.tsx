@@ -1,4 +1,5 @@
 'use client';
+import { capitalizeName } from '@/rules/capitalize';
 import { useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { canDeleteTerm, nameTaken, termUsage } from '@/rules/vocabulary';
@@ -21,15 +22,17 @@ export default function Vocabulary() {
     if (r.error) setMsg(plainError(r.error.message));
     await reload();
   }
-  const rename = (t: Term, name: string) => {
+  const rename = (t: Term, typed: string) => {
+    const name = capitalizeName(typed);
     const sib = data.terms.filter((x) => x.kind === t.kind && x.parent_id === t.parent_id);
     if (!name.trim()) return;
     if (nameTaken(name, sib, t.id)) { setMsg(`"${name.trim()}" is already in this list.`); return reload(); }
     return run(() => sb.from('vocabulary_terms').update({ name: name.trim() }).eq('id', t.id));
   };
   const add = (kind: Term['kind'], parent: string | null) => {
-    const name = window.prompt(kind === 'focus' ? 'New focus value' : kind === 'muscle_group' ? 'New muscle group' : 'New equipment value');
-    if (!name?.trim()) return;
+    const typed = window.prompt(kind === 'focus' ? 'New focus value' : kind === 'muscle_group' ? 'New muscle group' : 'New equipment value');
+    if (!typed?.trim()) return;
+    const name = capitalizeName(typed);
     const sib = data.terms.filter((x) => x.kind === kind && x.parent_id === parent);
     if (nameTaken(name, sib)) { setMsg(`"${name.trim()}" is already in this list.`); return; }
     const order = Math.max(0, ...sib.map((s) => s.sort_order)) + 1;

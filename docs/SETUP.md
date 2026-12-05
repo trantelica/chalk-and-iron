@@ -1037,7 +1037,18 @@ Not built yet. Steps BV and BW are kept for this stage.
 
 ## 47. Phase 6, stage 6D: capitalized names and the Log set smoke
 
-Not built yet. Steps BX and BY are kept for this stage.
+After this stage is merged and the live app has updated, on your iPhone (Settings of the phone's home-screen app, or the planner on a computer for BY).
+
+### BX. Log a set and watch the smoke
+
+1. [ ] On your iPhone open Chalk and Iron, then **Start workout**, pick any workout (or **Ad-hoc workout**), tap **Start exercise**, type a weight and reps and tap **Log set**. Do it three or four times. **Passes:** each set sends up a big, thick cloud of smoke from the Log set button, with no separate round balls inside it, and the clouds differ in size from set to set. **Fails:** you can see round balls, or the cloud is small or thin. Say which. Also tap **Log set** again while a cloud is still showing: **Passes:** it logs the next set at once.
+2. [ ] Optional: on the iPhone turn on **Settings, Accessibility, Motion, Reduce Motion**, log a set, and turn it off again. **Passes:** no smoke at all.
+
+### BY. Type a new exercise name in lowercase
+
+1. [ ] On a computer open https://chalkandiron.vercel.app/planner, then **Library**, **Exercises**, **Add exercise**. In **Name** type `landmine press` in all lowercase, pick a muscle group and equipment, and tap **Add to library**. **Passes:** it appears in the table as **Landmine Press**. **Fails:** it appears in lowercase.
+2. [ ] Then **Menu**, **Vocabulary**, **Add equipment value**, and type `kettle bell` in lowercase. **Passes:** it appears as **Kettle Bell**. Names you saved before today stay as they were.
+3. [ ] Add an exercise named `RDL with EZ-bar`. **Passes:** it is kept exactly as typed.
 
 ## 48. Phase 6: the full coach eval pass, and E18 by Nate
 

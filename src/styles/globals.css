@@ -432,15 +432,15 @@ textarea.is-saved { border-color: var(--accent); }
    moves, input is never blocked. Only transform and opacity animate. */
 .fx-layer { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
 .dust-puff { position: fixed; width: 0; height: 0; }
-.dust-blob {
-  position: absolute; border-radius: 50%; opacity: 0; filter: blur(9px);
-  background: radial-gradient(circle, var(--text) 0%, transparent 70%);
-  animation: smoke 1.7s ease-out both;
+.dust-wisp {
+  position: absolute; opacity: 0; filter: blur(16px);
+  background: radial-gradient(closest-side, var(--text) 0%, transparent 100%);
+  animation: smoke 1.9s ease-out both;
 }
 @keyframes smoke {
   0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
-  25% { opacity: 0.32; }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.9); }
+  25% { opacity: 0.4; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(2.2); }
 }
 .dust-specks { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border-radius: 50%; opacity: 0; animation: specks 1.6s ease-out both; }
 @keyframes specks {
