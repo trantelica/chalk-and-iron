@@ -198,7 +198,7 @@ export function SettingsPanel() {
       </div>
 
       <h2>Account</h2>
-      <div className="pbox"><ExportButton /><div className="muted">Everything you own, as a zip. To delete your account, open <a href="/planner/account">Account</a>.</div></div>
+      <div className="pbox"><ExportButton /><div className="muted">Everything you own, as a zip. To delete your account, open <a href="/planner/account">Account</a>.</div><ShowSetupSteps /></div>
       <div className="row"><SignOutButton /></div>
     </div>
   );
