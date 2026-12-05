@@ -1298,7 +1298,7 @@ What already exists, so is not rebuilt: rest alerts in the background (Phase 2, 
 
 ### Phase 5 review (5 Dec 2026)
 
-A fresh Opus 5.5 high-effort session that built none of Phase 5 reviewed everything merged for it: pull requests #91 to #105 (stages 5A to 5G, their follow-ups and fixes), against `docs/SPEC.md` Sections 1, 7 and 8 and this section. Fixes are on one branch, `phase5-review`, in one pull request, not merged.
+A fresh Opus 5.5 high-effort session that built none of Phase 5 reviewed everything merged for it: pull requests #91 to #105 (stages 5A to 5G, their follow-ups and fixes), against `docs/SPEC.md` Sections 1, 7 and 8 and this section. Fixes are on one branch, `phase5-review`, in pull request 107.
 
 **Headline: ready to accept once the review pull request has its fresh check** (must fix 1 below). The code is sound: the eight rules hold, each person's data stays their own everywhere Phase 5 added, and each stage's test is met and proved by tests. The coach eval rerun for stage 5B, which this review first found missing, had in fact run on 4 Dec and merged while the review was under way (pull request 106, 7 of 7, E18 simulated); it ran again on 5 Dec at Nate's request (pull request 108: E3, E4, E9, E15, E16 and E20 passed, E18 not run).
 

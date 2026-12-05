@@ -74,6 +74,9 @@ describe('export', () => {
     expect(held.n).toBeGreaterThan(1);
     expect(rec.length - 1).toBe(held.n);
     expect(new Set(rec.slice(1).map((r) => r[0]))).toEqual(new Set(['cardio', 'lift']));
+    // A cardio entry's record says which unit its distance is in (Phase 5 review).
+    const entry = rec.slice(1).find((r) => r[rec[0].indexOf('cardio_log_id')]);
+    expect(entry?.[rec[0].indexOf('distance_unit')]).toBe('km');
 
     // The complete file round-trips to what was read.
     const json = JSON.parse(files['everything.json']);
