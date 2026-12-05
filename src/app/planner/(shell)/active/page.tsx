@@ -29,7 +29,7 @@ const toOverride = (o: Ovr): OverrideRow => ({
 
 // Active (spec Section 5): running a campaign. At the top, what is running (shift,
 // undo shift, end) or Start a campaign (Nate, 27 Nov: the Library holds the
-// design, Active runs it). Below, pick a campaign, a week and a day. The
+// design, Active runs it). Below, pick a week and a day of the running campaign. The
 // workout pane lists that day's rows, where the exercise, sets, reps, weight
 // and rest can be overridden for that day only; an override shows the library
 // value beside it. A button sends the day to the phone.
@@ -202,7 +202,7 @@ export default function Active() {
       )}
     </div>
   );
-  if (!c) return <><h1 className="tight-h2">Active campaign</h1>{runPanel}{msg && <div className="error" role="alert">{msg}</div>}<div className="muted">Nothing is running. Make or edit a campaign under Library, Campaigns, then start it from here.</div></>;
+  if (!c) return <><h1 className="tight-h2">Active campaign</h1><ProposalCards key={inboxKey} />{runPanel}{msg && <div className="error" role="alert">{msg}</div>}</>;
   return (
     <>
       <h1 className="tight-h2">Active campaign</h1>

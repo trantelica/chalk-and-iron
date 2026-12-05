@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import { serverClient } from '@/lib/supabase/server';
 import { PlannerShell } from './shell';
 
-// The browser planner (spec Section 5): Plan, Library, History and Proposals tabs,
+// The browser planner (spec Section 5): Active, Library, History and Proposals tabs,
 // and a Menu for the rest (with the pounds or kilograms view switch). Signed-in people only.
 export default async function PlannerLayout({ children }: { children: React.ReactNode }) {
   const supabase = await serverClient();
