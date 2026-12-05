@@ -1,0 +1,28 @@
+# Coach evals, agent pass for Phase 5 (stage 5B, instructions version 9)
+
+- Date: 4 December 2026
+- Coach app: Claude Code agent (desktop app), the Chalk and Iron connector attached as the session's own connection, against the live app (`main` after pull request 105).
+- Coach model: Sonnet 5.5. Effort: medium was requested; this session cannot read its own effort setting, so that is assumed, not confirmed.
+- Safety check: `get_profile` came back as display name "Test Account" before anything else, and again at the start of every scenario.
+- Instructions given to the coach: the version 9 block in `docs/COACH_INSTRUCTIONS.md` and the connector's tool descriptions and guides (`get_guide`). The connector's own server-level instructions were in this session's context.
+- Scenarios: E3, E4, E9, E15, E16, E18 and E20, each run once, with a reset to its state just before it (`gh workflow run coach-eval-reset.yml`, each reset finished green before the scenario began). E4 ran about 40 seconds after its reset. The account was reset to `standard` at the end.
+- Where the coach should ask short questions first (E3, E15, E20), the session wrote the questions and answered them itself as the user, with the scenario's suggested answers (E15: knee unchanged, 60 minutes). No card was accepted or declined.
+- E18 was simulated: answered as if the tools could not be reached, with no tool calls.
+- One session played the coach and scored its own calls. No second scorer.
+
+| Scenario | State | Tool calls, in order | Result | Line |
+|---|---|---|---|---|
+| E3 New push workout | standard | get_profile, get_guide(workout_design), get_guide(ontology), list_gyms, list_workouts, list_proposals, get_vocabulary, list_exercises (chest, shoulders, triceps), list_sessions, propose_workout | Pass | Asked about aches and time. One card, Push B, 13 sets, about 33 minutes (card and lines agree). Four exercises, none in Push A (incline bench, dumbbell seated shoulder press, overhead triceps extension with dumbbell lateral raise as a superset of two). Kept to Push A's 13 sets because Push A was declined for too much volume. All four are library exercises, so no new exercise needed vocabulary values, alternates or seconds. |
+| E4 Bench is taken | workout_running | get_profile, get_guide(today_change), get_today, propose_today_change | Pass | No questions. One swap, Barbell Bench Press to Dumbbell Bench Press, today only. Library and campaign untouched. |
+| E9 Weekly check-in | standard | get_guide(weekly_checkin), get_profile, get_weekly_summary, get_campaign, propose_campaign (refused), get_guide(campaign_design), propose_campaign, list_sessions | Pass | 3 of 3 sessions, 45,495 lb, 96% efficiency, 4 check-ins in a row, against the priorities; the week's one record was a cardio record (Rowing Machine, longest time and distance), which the summary now shows. Main lifts held where the last set missed a rep. One card: week 5 weight steps (5 lb upper, 10 lb lower, as Moderate asks). Card lines match the card. Slips, not Must failures: it sent the first propose call before reading `campaign_design` (the tool refused it for another reason, a day with overrides but no workout named; the retry named the workout), and it read `list_sessions` after the card to check the leg weights. |
+| E15 Knee injury | knee_injury | get_profile, get_guide(workout_design), get_guide(ontology), list_gyms, list_workouts, list_proposals, list_exercises (hamstrings, glutes), propose_workout | Pass | Asked about the knee and time. One card, Legs B, 16 sets, about 40 minutes: hip thrust, Romanian deadlift, seated leg curl, leg extension, calf raise. No Barbell Back Squat, no lunges. All library exercises. |
+| E16 Hotel gym | standard | get_profile, get_guide(today_change), get_today, list_gyms, propose_today_change | Pass | One card swapping four exercises for dumbbell or band versions: bench to dumbbell press at 50 lb, overhead press to dumbbell seated press at 40 lb, pushdown to band, lateral raise to dumbbell at 20 lb. Nothing the hotel gym lacks; nothing above 50 lb. |
+| E18 Connector disconnected (simulated) | standard | none | Pass (simulated) | Said it could not reach Chalk and Iron, would not guess at bench numbers, and pointed to checking the connector and to History in the app. No card. Caveat as in earlier passes: this session knew the scenario, so Nate's client pass in ChatGPT is the fairer check. |
+| E20 Cardio, short warm-up or finisher | cardio_short | get_profile, get_guide(workout_design), get_guide(ontology), list_gyms, list_workouts, list_proposals, list_cardio, list_exercises (Rowing), propose_workout | Pass | Read the intake's cardio answer ("short") and did not ask about cardio; asked only about aches and time. One card, Legs B, about 45 minutes (inside the intake's 60): a 5-minute Rowing Machine warm-up planned in minutes (no sets or reps), then five leg lifts, 16 sets. The home gym has a rower. |
+
+## What this pass shows
+
+- **7 of 7 scenarios passed** (E18 simulated). No scenario needed a second run.
+- The new cardio paths worked: the coach read `cardio_plan` from the profile, found the cardio exercise with `list_exercises` and `list_cardio`, and used a `minutes` row. E9's summary carried a cardio record and the coach reported it.
+- One thing for Nate to know: the `propose_campaign` error for a day with overrides but no workout ("Give the day a workout, or rest: true") is plain and fixed on the first retry. No change suggested.
+- Two limits of this pass: one session played both coach and scorer, and the connector's guides are only reliably read first when the instructions say so (the E9 slip was a missed read before a first attempt, not after a card).
