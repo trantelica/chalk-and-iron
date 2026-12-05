@@ -96,7 +96,7 @@ export default function Campaigns() {
                 {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
             </label>
-            <span className="tag on" role="status" aria-label="Campaign status">{campaignStatusLine(c, data.timeZone)}</span>
+            <span className="tag on" role="status" aria-label="Campaign status">{campaignStatusLine(c)}</span>
           </div>
           {c.status === 'active' && (
             <div className="muted">This campaign is running; changes to its days apply from today on. <Link href="/planner/active">Open Active</Link> to shift it, end it or change a day&apos;s sets, reps, weight and rest.</div>

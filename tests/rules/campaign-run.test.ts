@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { campaignStatusLine, countsForDay, startQuestion } from '../../src/rules/campaign-run';
 
 describe('the plain status line of a campaign (Library)', () => {
-  it('says Draft, Running since, and Finished on', () => {
-    expect(campaignStatusLine({ status: 'draft', start_date: '2026-11-23' }, 'America/Denver')).toBe('Draft');
-    expect(campaignStatusLine({ status: 'active', start_date: '2026-11-23' }, 'America/Denver')).toBe('Running since Nov 23');
-    expect(campaignStatusLine({ status: 'finished', start_date: '2026-11-23', updated_at: '2026-12-21T15:00:00Z' }, 'America/Denver')).toBe('Finished on Dec 21');
+  it('says Draft, Running since, and plain Finished', () => {
+    expect(campaignStatusLine({ status: 'draft', start_date: '2026-11-23' })).toBe('Draft');
+    expect(campaignStatusLine({ status: 'active', start_date: '2026-11-23' })).toBe('Running since Nov 23');
+    expect(campaignStatusLine({ status: 'finished', start_date: '2026-11-23' })).toBe('Finished');
   });
 });
 

@@ -19,7 +19,8 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Waiting on Nate
 
 - **Stage 5D follow-up** (#103, merged 5 Dec): step BO on your computer (Active shows only the running campaign).
-- **Stage 5G:** say yes or no to the merge; then step BM.
+- **Stage 5G** (#101, merged 5 Dec): step BM on your Mac.
+- **Review fixes** (pull request below): say yes or no to the merge; then step BP.
 
 - Nothing for Phase 5 planning: Nate answered the nine Phase 5 questions on 30 Nov (rules in `docs/SPEC.md`, stages in `docs/TECHNICAL_DESIGN.md` Section 12).
 - **Stage 5C, one question (not needed to merge):** should a day sent from the planner (the "Sent from the planner" card) also send a notification? Built as no, the recommendation: you sent it yourself from the computer, usually just before picking up the phone. Saying yes is a one-line change.
@@ -27,6 +28,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Open items
 
+- **Review follow-ups (Nate, 5 Dec):** a draft campaign's day overrides cannot be edited until it is started, since Active shows only the running one; Nate is deciding whether to keep drafts visible on Active.
 - **Capitalization (Nate, 5 Dec):** a rule that gives names (Vocabulary terms, then exercises, workouts and campaigns) normal capitalization on entry. Deferred by Nate; recommendation was "capitalise each word", on entry only.
 - **Celebration cleanup (Nate, 3 Dec):** remove the larger round "balls" from the Log set smoke and make the smoke much bigger and denser. Nate likes the smoke. For a later cleanup pass, not 5D.
 - **Daily reminder (Nate, 3 Dec):** once a day's reminder is held back (a workout already started), changing the time the same day does not send another. Not worth changing now; revisit after real use.

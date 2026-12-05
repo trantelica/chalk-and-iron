@@ -1013,3 +1013,12 @@ Nate's side note on step BN item 5. Nothing to run in Supabase.
 ### BO. On your computer, after the merge
 
 1. [ ] Open https://chalkandiron.vercel.app/planner/active with a campaign running and at least one draft or finished campaign in **Library**, **Campaigns**. **Passes:** the screen shows only the running campaign (no campaign picker, no draft or finished names), with its weeks and days. Click **End campaign**: the screen shows **Start a campaign** and "Nothing is running." Start one again. **Fails:** a draft or finished campaign listed on this screen.
+
+## 43. Review fixes: Finished status and New… (5 December 2026)
+
+Nothing to run in Supabase.
+
+### BP. On your computer, after the merge
+
+1. [ ] **Finished.** Open https://chalkandiron.vercel.app/planner, **Library**, **Campaigns**, and pick a finished campaign. Change a day's workout. **Passes:** the status line says just **Finished**, before and after. **Fails:** a date on it.
+2. [ ] **New… with a name that exists.** **Library**, **Exercises**, **Add exercise**. In **Equipment** choose **New…** and type an equipment name already in the list, in different capitals (for example `barbell` for Barbell). **Passes:** the existing one is selected and nothing new appears under **Vocabulary**. Archive a term under **Vocabulary**, then try its name in **New…**: **Passes:** a message says it is archived and to restore it on the Vocabulary screen. **Fails:** a second term made, or "already in this list" for a name you can see.
