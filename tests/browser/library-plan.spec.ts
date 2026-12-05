@@ -102,3 +102,17 @@ test('a second run starts with none of the last run\'s overrides', async ({ page
   expect(await status(c)).toBe('active');
   expect(await overrideCount(c)).toBe(0);
 });
+
+test('Active shows only the running campaign, not drafts or finished ones', async ({ page }) => {
+  const me = await register(page, 'Only Running Ora');
+  await seed(me, 'active', false);
+  await sql(`insert into public.campaigns (user_id, name, start_date, week_count, status) values ($1, 'Old Draft', current_date, 1, 'draft'), ($1, 'Old Finished', current_date - 60, 1, 'finished')`, [me.id]);
+  await page.goto('/planner/active');
+  await expect(page.getByRole('heading', { name: 'Running: Test Block' })).toBeVisible();
+  await expect(page.getByLabel('Campaign', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Old Draft')).toHaveCount(0);
+  await expect(page.getByText('Old Finished')).toHaveCount(0);
+  await page.getByRole('button', { name: 'End campaign' }).click();
+  await expect(page.getByRole('heading', { name: 'Start a campaign' })).toBeVisible();
+  await expect(page.getByText('Nothing is running.')).toBeVisible();
+});
