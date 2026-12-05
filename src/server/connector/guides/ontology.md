@@ -1,6 +1,6 @@
 ---
 topic: ontology
-version: 2
+version: 3
 when: Any planning request. What an exercise, a workout and a campaign are, what the Library designs and Active runs, off-plan workouts, and what each kind of card changes.
 ---
 

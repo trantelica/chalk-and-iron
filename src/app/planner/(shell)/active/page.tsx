@@ -29,7 +29,7 @@ const toOverride = (o: Ovr): OverrideRow => ({
 
 // Active (spec Section 5): running a campaign. At the top, what is running (shift,
 // undo shift, end) or Start a campaign (Nate, 27 Nov: the Library holds the
-// design, Active runs it). Below, pick a campaign, a week and a day. The
+// design, Active runs it). Below, pick a week and a day of the running campaign. The
 // workout pane lists that day's rows, where the exercise, sets, reps, weight
 // and rest can be overridden for that day only; an override shows the library
 // value beside it. A button sends the day to the phone.
@@ -37,7 +37,6 @@ export default function Active() {
   const { data, reload, showInPanel, view } = usePlanner();
   const sb = browserClient();
   const today = trainingDay(new Date(), data.timeZone);
-  const [cid, setCid] = useState<string | null>(null);
   const [week, setWeek] = useState(1);
   const [weekday, setWeekday] = useState(1);
   const [msg, setMsg] = useState('');
@@ -47,9 +46,8 @@ export default function Active() {
   const [coachLink, setCoachLink] = useState<string | null>(null);
   useEffect(() => { void sb.from('profiles').select('coach_link').maybeSingle().then((r) => setCoachLink((r.data as { coach_link?: string } | null)?.coach_link ?? null)); }, [sb]);
 
-  const campaigns = data.campaigns.filter((c) => c.status !== 'finished' || c.id === cid);
-  const c = data.campaigns.find((x) => x.id === cid) ?? data.campaigns.find((x) => x.status === 'active') ?? campaigns[0] ?? null;
-  useEffect(() => { if (c && c.id !== cid) setCid(c.id); }, [c, cid]);
+  // Active shows only the running campaign (Nate, 5 Dec); drafts and finished ones live in the Library.
+  const c = data.campaigns.find((x) => x.status === 'active') ?? null;
   const blank = useMemo(() => (c ? data.shifts.filter((s) => s.campaign_id === c.id).map((s) => s.blank_week_starts_on.slice(0, 10)) : []), [c, data.shifts]);
   const dateOf = (w: number, d: number) => (c ? dateOfCampaignDay(c.start_date.slice(0, 10), w, d, blank) : '');
   useEffect(() => { if (c && week > c.week_count) setWeek(1); }, [c, week]);
@@ -116,7 +114,7 @@ export default function Active() {
     const ok = await step(() => sb.from('campaigns').update({ status: 'active', start_date: startOn }).eq('id', startPick.id));
     if (!ok) { await rollBack(); return; }
     if (data.shifts.some((x) => x.campaign_id === startPick.id)) await step(() => sb.from('campaign_shifts').delete().eq('campaign_id', startPick.id));
-    setCid(startPick.id); setWeek(1);
+    setWeek(1);
     setNote(`${startPick.name} is running from ${pretty(startOn)}.`);
   }
   async function finish() {
@@ -204,17 +202,14 @@ export default function Active() {
       )}
     </div>
   );
-  if (!c) return <><h1 className="tight-h2">Active campaign</h1>{runPanel}{msg && <div className="error" role="alert">{msg}</div>}<div className="muted">No campaigns yet. Make one under Library, Campaigns, then set its days here, and start it from here.</div></>;
+  if (!c) return <><h1 className="tight-h2">Active campaign</h1><ProposalCards key={inboxKey} />{runPanel}{msg && <div className="error" role="alert">{msg}</div>}</>;
   return (
     <>
       <h1 className="tight-h2">Active campaign</h1>
       <ProposalCards key={inboxKey} />
       {runPanel}
-      <div className="muted">What you are going to do: pick a campaign, a week and a day, and adjust that day for this run.</div>
+      <div className="muted">What you are going to do: pick a week and a day of the running campaign, and adjust that day for this run.</div>
       <div className="row">
-        <select aria-label="Campaign" value={c.id} onChange={(e) => { setCid(e.target.value); setWeek(1); }}>
-          {data.campaigns.map((x) => <option key={x.id} value={x.id}>{x.name} ({x.status})</option>)}
-        </select>
         {Array.from({ length: c.week_count }, (_, i) => i + 1).map((w) => (
           <button key={w} className={`btn small ${w === week ? 'selected' : ''}`} aria-pressed={w === week} onClick={() => setWeek(w)}>Week {w}</button>
         ))}
