@@ -1,4 +1,5 @@
 'use client';
+import { capitalizeName } from '@/rules/capitalize';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { browserClient } from '@/lib/supabase/browser';
@@ -38,7 +39,7 @@ export default function Campaigns() {
   async function create() {
     const name = window.prompt('Name of the new campaign');
     if (!name?.trim()) return;
-    const r = await sb.from('campaigns').insert({ user_id: data.userId, name: name.trim(), start_date: today, week_count: 4, status: 'draft' }).select('id').single();
+    const r = await sb.from('campaigns').insert({ user_id: data.userId, name: capitalizeName(name), start_date: today, week_count: 4, status: 'draft' }).select('id').single();
     if (r.error) { setMsg(plainError(r.error.message)); return; }
     await reload(); setSel(r.data.id as string);
   }
@@ -90,7 +91,7 @@ export default function Campaigns() {
       {!c ? <div className="muted">No campaigns yet. Press New campaign, then pick a workout for each day.</div> : (
         <div className="pbox">
           <div className="row">
-            <label>Name<TextCell value={c.name} label="Campaign name" width={220} onSave={async (v) => { if (v.trim()) await run(() => sb.from('campaigns').update({ name: v.trim() }).eq('id', c.id)); }} /></label>
+            <label>Name<TextCell value={c.name} label="Campaign name" width={220} onSave={async (v) => { if (v.trim()) await run(() => sb.from('campaigns').update({ name: capitalizeName(v) }).eq('id', c.id)); }} /></label>
             <label>Weeks
               <select value={c.week_count} onChange={(e) => setWeeks(Number(e.target.value))}>
                 {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}

@@ -1,4 +1,5 @@
 import { browserClient } from '@/lib/supabase/browser';
+import { capitalizeName } from '@/rules/capitalize';
 import { nameTaken } from '@/rules/vocabulary';
 import { plainError, type Term } from './planner-data';
 
@@ -12,8 +13,9 @@ const ASK: Record<Term['kind'], string> = { focus: 'New focus value', muscle_gro
 export async function addTermInPlace(
   userId: string, terms: Term[], kind: Term['kind'], parent: string | null,
 ): Promise<{ id: string } | { error: string } | null> {
-  const name = window.prompt(ASK[kind]);
-  if (!name?.trim()) return null;
+  const typed = window.prompt(ASK[kind]);
+  if (!typed?.trim()) return null;
+  const name = capitalizeName(typed);
   const sib = terms.filter((x) => x.kind === kind && x.parent_id === parent);
   // A name already in the list is not made twice (the database keeps names unique, ignoring capitals): a live one is
   // selected as it is, an archived one is explained, since the pickers do not show it (review, 5 Dec).

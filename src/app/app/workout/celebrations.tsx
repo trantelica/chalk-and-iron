@@ -1,5 +1,5 @@
 'use client';
-// Celebrations on the workout screen (spec Section 6): a soft cloud of chalk smoke on
+// Celebrations on the workout screen (spec Section 6): a big, dense cloud of chalk smoke on
 // a logged set, a cracked screen and record card on a record. Everything draws
 // in a fixed layer above the page that takes no taps, so nothing moves and
 // input is never blocked. Only transform, opacity and a fixed blur on a few layers animate, to stay cheap.
@@ -72,9 +72,9 @@ export function useCelebrations() {
     <div className="fx-layer" aria-hidden="true" data-testid="celebrations">
       {puffs.map(({ id, x, y, puff }) => (
         <div key={id} className="dust-puff" data-testid="dust-puff" data-variant={puff.variant} style={{ left: x, top: y }}>
-          {puff.blobs.map((b, i) => (
+          {puff.wisps.map((b, i) => (
             <span
-              key={i} className="dust-blob"
+              key={i} className="dust-wisp"
               style={{ left: b.x - b.size / 2, top: -b.size / 2, width: b.size, height: b.size, animationDelay: `${b.delay}ms`, ['--dx' as string]: `${b.dx}px`, ['--dy' as string]: `${b.dy}px` }}
             />
           ))}
