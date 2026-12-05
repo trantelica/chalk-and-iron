@@ -15,7 +15,7 @@ test('a typed Vocabulary term, workout and campaign are saved capitalized', asyn
   await page.goto('/planner/vocabulary');
   answerWith(page, 'resistance band');
   await page.getByRole('button', { name: 'Add equipment value' }).click();
-  await expect(page.getByText('Resistance Band')).toBeVisible();
+  await expect(page.locator('input[value="Resistance Band"]')).toBeVisible();
   expect(await names('vocabulary_terms', email)).toContain('Resistance Band');
 
   await page.goto('/planner/library/workouts');
