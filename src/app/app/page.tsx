@@ -10,6 +10,7 @@ import { safeCoachLink } from '@/rules/coach-intake';
 import { SetupPanel } from '@/components/setup-panel';
 import { loadToday } from '@/server/today';
 import type { DayState } from '@/rules/today';
+import { TimeZoneNotice } from '@/components/time-zone-notice';
 
 const STATE: Record<DayState, string> = { done: 'Done', missed: 'Missed', today: 'Today', upcoming: '', rest: 'Rest', off: '' };
 
@@ -71,6 +72,7 @@ export default async function PhoneHome() {
           }
         />
       )}
+      <TimeZoneNotice userId={auth.user.id} accountZone={timeZone} />
       {p.delete_requested_at && (
         <div className="notice">Your account is set to be deleted. <Link href="/planner/account">Cancel deletion</Link></div>
       )}

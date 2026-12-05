@@ -524,3 +524,14 @@ textarea.is-saved { border-color: var(--accent); }
 .setup-steps { list-style: none; padding-left: 0; }
 .setup-steps ol { padding-left: 18px; margin: 4px 0; display: flex; flex-direction: column; gap: 4px; }
 .setup-steps li > .btn { margin-top: 6px; }
+
+/* Time zone (stage 6A): the choice in Settings and the notice on Home. The
+   list scrolls inside a fixed height, so a search moves nothing below it. */
+.tz-current { display: block; }
+.tz-panel { display: flex; flex-direction: column; gap: 8px; }
+.tz-here { align-self: stretch; text-align: left; }
+.tz-search { min-height: 44px; padding: 4px 10px; background: var(--sheet); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-small); font-size: 16px; }
+.tz-list { list-style: none; margin: 0; padding: 0; height: 264px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-small); }
+.tz-option { display: block; width: 100%; min-height: 44px; padding: 6px 10px; text-align: left; background: none; color: var(--text); border: 0; border-bottom: 1px solid var(--border); font: inherit; }
+.tz-option.selected { color: var(--accent); font-weight: 700; }
+.tz-none { padding: 10px; }
