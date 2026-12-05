@@ -1,12 +1,12 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 5 December 2026 (Phase 5 accepted; Phase 6 being planned).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 5 December 2026 (Phase 5 accepted; Phase 6 planned).
 
 ## Now
 
 **Phase 5, reach: accepted by Nate on 5 December 2026**, on the seven coach evals stage 5B touches (he waived the full E1 to E20 pass that `docs/TECHNICAL_DESIGN.md` Section 9 asks for after tool or instruction changes). Phases 1 to 5 are accepted. The live app is https://chalkandiron.vercel.app, built from `main`. Next: Phase 6, friends (`docs/SPEC.md` Section 7, item 7).
 
-- **Phase 6, friends, is being planned** (5 Dec; Opus 5.5, high; outline **not yet agreed**, nothing built). Six stages, one pull request each, then the review: 6A backup and time zone (Opus 5.5, high); 6B the first visit on the phone, 6C a Coach setup a newcomer can follow (with one full coach eval pass), 6D Nate's queued cleanups (Sonnet 5.5, medium); 6E Nate's dry run on a fresh account; 6F the friend test, which is the phase's acceptance test. Detail: `docs/TECHNICAL_DESIGN.md` Section 13. Models: `docs/MODEL_AND_EFFORT.md`, Phase 6 (proposed). Waits on Nate's answers below.
+- **Phase 6, friends, is planned** (5 Dec; Opus 5.5, high). Nate agreed the outline on 5 Dec, but without a paid Supabase plan; the free backup approach waits on his yes. Nothing is built yet. Six stages, one pull request each, then the review: 6A a free nightly backup (Opus 5.5, high); 6B the first visit on the phone, 6C a Coach setup a newcomer can follow (with one full coach eval pass), 6D Nate's queued cleanups (Sonnet 5.5, medium); 6E Nate's dry run on a fresh account; 6F the friend test with Nate's wife, which is the phase's acceptance test. Detail: `docs/TECHNICAL_DESIGN.md` Section 13. Models: `docs/MODEL_AND_EFFORT.md`, Phase 6. 6B, 6C and 6D can start now; 6A waits on question A below.
 
 - **Phase 5 review (5 Dec; fresh Opus 5.5, high): done, and its fresh Opus 5.5 high-effort check passed (5 Dec).** Nate dropped Home's "or discard" and accepted the phase on the seven evals (5 Dec). The eight rules hold, each person's data stays their own in every new table, view, function and the export, and every stage's test is met. One small export bug fixed (`records.csv` listed a cardio record set inside a workout as a lift's); documents brought up to date. Findings: `docs/TECHNICAL_DESIGN.md` Section 12, "Phase 5 review". Fixes: #107, merged on Nate's yes (5 Dec).
 - **Phase 5, reach, is planned** (`docs/SPEC.md` Section 7, item 6): notifications for coach cards, the daily workout reminder, cardio (with cardio rows inside a workout), export, the Arcade and Liquid Color skins, backgrounds and celebrations. Seven stages, one pull request each: `docs/TECHNICAL_DESIGN.md` Section 12. Models: `docs/MODEL_AND_EFFORT.md`, Phase 5. Nate agreed the outline on 30 Nov.
@@ -21,30 +21,20 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-**Phase 6 questions, each with a recommendation** (5 Dec). "All as recommended" is a full answer; the stages in `docs/TECHNICAL_DESIGN.md` Section 13 assume it.
+Nate answered the Phase 6 questions on 5 Dec (recorded in `docs/TECHNICAL_DESIGN.md` Section 13, "Nate's answers"). Two are left:
 
-1. **The outline.** Six stages (6A to 6F) in the order in Section 13, then the review. Recommended: agree it.
-2. **Backup before the first friend.** Recommended: move Supabase to its paid plan (about $25 a month; the price is to confirm on Supabase's pricing page when you do it), which keeps daily backups with nothing to build or look after. Considered: a free nightly backup job (dismissed: something new to build and watch, restoring is by hand, and this repository is public, so the backup could not be kept in GitHub).
-3. **Time zone.** Recommended: a time zone choice in Settings, plus a notice on the phone when the phone's zone differs from the account's ("Your phone is on Eastern time; your account is on Mountain time. Switch?"). A change takes effect at once, never with two reminders for one day. Considered: only the Settings choice (dismissed: after a move nobody thinks to look).
-4. **First visit on the phone.** Recommended: after the passkey, if the page is still in Safari, an "Add to Home Screen" page instead of Home; then a **Get set up** panel on Home with four steps that tick themselves (Add to Home Screen, Allow notifications with the Focus mode how-to, Set up your coach on a computer, Ask your coach for your first plan), hidden when done or dismissed, and shown again from Settings.
-5. **Coach setup needs a computer.** Recommended: say so plainly in the invite and on the phone, and build no phone-only route (ChatGPT's and Claude's connector settings are on their web sites).
-6. **A privacy note on the Join page.** Recommended: three short lines: you as admin see only their name, email and date joined, never their workouts or coach notes; their coach sees only what they allow; they can download or delete everything at any time. Wording shown to you in stage 6B.
-7. **Coach setup screenshots.** Recommended: you capture the six screens during stage 6C (the list is at the end of step AO in `docs/SETUP.md`); a newcomer needs pictures more than you did.
-8. **ChatGPT's "Suspicious Instruction" warning** on a profile card. Recommended: reword that tool's description to say only what it does, and move its how-to rules into the coach's `intake` guide; anything ChatGPT still shows gets a line on Coach setup.
-9. **Coach evals.** Recommended: one full agent pass (E1 to E20) after stage 6C, the first since Phase 4, and you run E18 for real yourself in ChatGPT with the connector switched off (about five minutes; it has only been simulated).
-10. **Your two queued cleanups.** Recommended: put both in stage 6D now, since friends are the first people other than you to type names and see the smoke: capitalize each word of a name when it is entered (nothing saved is changed), and the bigger, denser Log set smoke without the round "balls".
-11. **A dry run first.** Recommended: before the friend, you join as a stranger on a fresh account (a second email address of yours) using only the invite text, and every stall is fixed in one pull request.
-12. **The friend.** Who will it be? Recommended: someone with an iPhone on iOS 18.4 or later, a computer, and a ChatGPT or Claude plan that can add a connector (stage 6C checks which plans can); you watch without helping and note every stall.
-13. **"Sent from the planner" notification** (open since stage 5C). Recommended: no, as built: you sent it yourself, usually just before picking up the phone.
-14. **Two review notes.** Recommended: leave both until after real use: a notification that could not be handed over is not retried (the card still arrives in the inbox), and the scheduled jobs post to the written-in live address (matters only if the address changes).
+- **A. The backup (stage 6A).** No paid plan (Nate, 5 Dec). Recommended free route: a nightly job on GitHub's free servers copies the whole database, locks it with a password only Nate keeps, and saves it to a new private GitHub repository only he can see, keeping 30 nights, with one practice restore to prove it works. Nate's part: say yes to the private repository, then paste two secrets by exact steps.
+- **B. A time zone choice in Settings.** Recommended: leave it out for now. The app takes the time zone from the phone when an account is made. It decides when "today" rolls over (3:00 am), when the daily reminder comes and when today's coach cards expire. It only goes wrong after someone moves for good or travels for weeks: the reminder then comes at the old zone's hour. Nate and his wife share one zone.
+- **Screenshots for Coach setup:** Nate captures the six screens during stage 6C (list at the end of step AO in `docs/SETUP.md`).
+
 ## Open items
 
-- **Capitalization (Nate, 5 Dec):** a rule that gives names (Vocabulary terms, then exercises, workouts and campaigns) normal capitalization on entry. Deferred by Nate; recommendation was "capitalize each word", on entry only. Proposed for stage 6D (question 10).
-- **Celebration cleanup (Nate, 3 Dec):** remove the larger round "balls" from the Log set smoke and make the smoke much bigger and denser. Nate likes the smoke. For a later cleanup pass; proposed for stage 6D (question 10).
-- **Time zone (Phase 5 review, 5 Dec):** taken from the browser when an account is made and shown beside the reminder time in Settings, but it cannot be changed; after a move, the reminder and the training day follow the old zone. Planned for stage 6A (question 3).
+- **Capitalization (Nate, 5 Dec):** a rule that gives names (Vocabulary terms, then exercises, workouts and campaigns) normal capitalization on entry. Deferred by Nate; recommendation was "capitalize each word", on entry only. In stage 6D (Nate, 5 Dec).
+- **Celebration cleanup (Nate, 3 Dec):** remove the larger round "balls" from the Log set smoke and make the smoke much bigger and denser. Nate likes the smoke. For a later cleanup pass; in stage 6D (Nate, 5 Dec).
+- **Time zone (Phase 5 review, 5 Dec):** taken from the browser when an account is made and shown beside the reminder time in Settings, but it cannot be changed; after a move, the reminder and the training day follow the old zone. Recommended to leave out for now (question B under Waiting on Nate).
 - **Daily reminder (Nate, 3 Dec):** once a day's reminder is held back (a workout already started), changing the time the same day does not send another. Not worth changing now; revisit after real use.
 - The coach eval account is Nate's Phase 1 test account, "Test Account" (Nate, 25 Nov). Nothing to make; each eval reset replaces its library, history, plans, cards, gyms and coach profile (`docs/SETUP.md` step AH, run by Nate on 25 Nov).
-- **Open from the Phase 4 eval rerun (30 Nov):** ChatGPT's "Suspicious Instruction" warning on `propose_profile_update` (planned for stage 6C, question 8), and the coach tone wording. The guide check `COACH_GUIDES_REQUIRED` stays **off**: ChatGPT could not see `get_guide` until Nate refreshed the connector.
+- **Open from the Phase 4 eval rerun (30 Nov):** ChatGPT's "Suspicious Instruction" warning on `propose_profile_update` (fixed in stage 6C by rewording the tool), and the coach tone wording. The guide check `COACH_GUIDES_REQUIRED` stays **off**: ChatGPT could not see `get_guide` until Nate refreshed the connector.
 - Opening ChatGPT inside the coach project: the Open my coach link opens the saved project link; the Coach setup note tells ChatGPT users to start chats inside the project. Revisit after real use.
 - Default work and rest seconds have no researched source (`docs/SPEC.md` Section 9, rows 3 and 14).
 - The coach instructions in `docs/COACH_INSTRUCTIONS.md` are a parked draft. Nate will revise them after using the coach for real.
@@ -58,4 +48,4 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Decided, not yet built
 
-- **Before the first friend is invited (Phase 6):** move Supabase to its paid plan or add a scheduled backup (stage 6A, question 2). Setup must tell users that a Focus mode can hold back rest alerts, and how to let Chalk and Iron through (stage 6B).
+- **Before the first friend is invited (Phase 6):** a free scheduled backup, no paid plan (Nate, 5 Dec; stage 6A, question A). Setup must tell users that a Focus mode can hold back rest alerts, and how to let Chalk and Iron through (stage 6B).
