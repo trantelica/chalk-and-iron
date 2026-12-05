@@ -981,11 +981,11 @@ Nothing to run in Supabase for this stage. The check is on your Mac, after the m
 
 Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app/planner/account on your Mac and sign in if asked.
 
-1. [ ] **Download.** Under **Export**, click **Download my data**. **Passes:** a file called `chalk-and-iron-export-` and today's date, ending `.zip`, lands in your Downloads folder, and the button's line says "Downloaded." **Fails:** an error line, or no file.
-2. [ ] **Open the files.** Double-click the zip in Downloads. A folder opens. Double-click `exercises.csv` (it opens in Numbers), then `sets.csv`. **Passes:** `exercises.csv` has a row for each exercise in your library with a `name` column and an `is_cardio` column (true for the heart ones), and `sets.csv` has your logged sets. `cardio_logs.csv` has your cardio entries. **Fails:** garbled letters, a missing file, or nothing in a file you know has data.
-3. [ ] **The complete file.** Open `everything.json` (right-click, **Open With**, **TextEdit**). **Passes:** it is long text starting with your export date and holding the same lists. `README.txt` says what each file is.
-4. [ ] **Offered before deleting.** On the same page click **Delete my account**. **Passes:** it now shows **Download my data first**, **Yes, delete my account after 14 days** and **Keep my account**. Click **Keep my account** (do not delete). **Fails:** it asks to delete in one step.
-5. [ ] **From Settings.** On your iPhone or Mac open **Settings** and scroll to **Account**. **Passes:** **Download my data** is there and works.
+1. [x] (passed, Nate, 5 Dec) **Download.** Under **Export**, click **Download my data**. **Passes:** a file called `chalk-and-iron-export-` and today's date, ending `.zip`, lands in your Downloads folder, and the button's line says "Downloaded." **Fails:** an error line, or no file.
+2. [x] (passed, Nate, 5 Dec) **Open the files.** Double-click the zip in Downloads. A folder opens. Double-click `exercises.csv` (it opens in Numbers), then `sets.csv`. **Passes:** `exercises.csv` has a row for each exercise in your library with a `name` column and an `is_cardio` column (true for the heart ones), and `sets.csv` has your logged sets. `cardio_logs.csv` has your cardio entries. **Fails:** garbled letters, a missing file, or nothing in a file you know has data.
+3. [x] (passed, Nate, 5 Dec) **The complete file.** Open `everything.json` (right-click, **Open With**, **TextEdit**). **Passes:** it is long text starting with your export date and holding the same lists. `README.txt` says what each file is.
+4. [x] (passed, Nate, 5 Dec) **Offered before deleting.** On the same page click **Delete my account**. **Passes:** it now shows **Download my data first**, **Yes, delete my account after 14 days** and **Keep my account**. Click **Keep my account** (do not delete). **Fails:** it asks to delete in one step.
+5. [x] (passed, Nate, 5 Dec) **From Settings.** On your iPhone or Mac open **Settings** and scroll to **Account**. **Passes:** **Download my data** is there and works.
 
 ## 41. Phase 5, stage 5D fixes: what you found in step BL (4 December 2026)
 
@@ -1012,7 +1012,7 @@ Nate's side note on step BN item 5. Nothing to run in Supabase.
 
 ### BO. On your computer, after the merge
 
-1. [ ] Open https://chalkandiron.vercel.app/planner/active with a campaign running and at least one draft or finished campaign in **Library**, **Campaigns**. **Passes:** the screen shows only the running campaign, with its weeks and days. Click **End campaign**: the screen shows **Start a campaign** and, below it, the next pending campaign (a draft) marked "Next up: ..., not started", with its days, which you can adjust; there is no **Send to phone** button until it runs. Pick a finished one in the Start picker: no days show. Start one again. **Fails:** a draft or finished campaign listed on this screen.
+1. [x] (passed, Nate, 5 Dec) Open https://chalkandiron.vercel.app/planner/active with a campaign running and at least one draft or finished campaign in **Library**, **Campaigns**. **Passes:** the screen shows only the running campaign, with its weeks and days. Click **End campaign**: the screen shows **Start a campaign** and, below it, the next pending campaign (a draft) marked "Next up: ..., not started", with its days, which you can adjust; there is no **Send to phone** button until it runs. Pick a finished one in the Start picker: no days show. Start one again. **Fails:** a draft or finished campaign listed on this screen.
 
 ## 43. Review fixes: Finished status and New… (5 December 2026)
 
@@ -1020,5 +1020,5 @@ Nothing to run in Supabase.
 
 ### BP. On your computer, after the merge
 
-1. [ ] **Finished.** Open https://chalkandiron.vercel.app/planner, **Library**, **Campaigns**, and pick a finished campaign. Change a day's workout. **Passes:** the status line says just **Finished**, before and after. **Fails:** a date on it.
-2. [ ] **New… with a name that exists.** **Library**, **Exercises**, **Add exercise**. In **Equipment** choose **New…** and type an equipment name already in the list, in different capitals (for example `barbell` for Barbell). **Passes:** the existing one is selected and nothing new appears under **Vocabulary**. Archive a term under **Vocabulary**, then try its name in **New…**: **Passes:** a message says it is archived and to restore it on the Vocabulary screen. **Fails:** a second term made, or "already in this list" for a name you can see.
+1. [x] (passed, Nate, 5 Dec) **Finished.** Open https://chalkandiron.vercel.app/planner, **Library**, **Campaigns**, and pick a finished campaign. Change a day's workout. **Passes:** the status line says just **Finished**, before and after. **Fails:** a date on it.
+2. [x] (passed, Nate, 5 Dec) **New… with a name that exists.** **Library**, **Exercises**, **Add exercise**. In **Equipment** choose **New…** and type an equipment name already in the list, in different capitals (for example `barbell` for Barbell). **Passes:** the existing one is selected and nothing new appears under **Vocabulary**. Archive a term under **Vocabulary**, then try its name in **New…**: **Passes:** a message says it is archived and to restore it on the Vocabulary screen. **Fails:** a second term made, or "already in this list" for a name you can see.
