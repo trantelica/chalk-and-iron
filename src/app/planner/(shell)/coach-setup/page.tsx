@@ -22,8 +22,8 @@ type Step = { text: string; shot?: Shot };
 // shows a plainly marked placeholder. No app screen is drawn or invented here.
 const CHATGPT: Step[] = [
   { text: 'Open ChatGPT on the web (chatgpt.com) and sign in. Click your name at the bottom left, then Settings.' },
-  { text: 'Open Plugins (older versions call it Apps) and click the plus button.', shot: { file: null, caption: 'ChatGPT: Plugins, with the plus button for adding your own connector' } },
-  { text: 'Click Add custom MCP server (older versions: Create). Name it Chalk and Iron, paste the connector link from above, and choose OAuth (sign-in) if it asks how it signs in. Tick the box saying you understand the risk, then click Create.', shot: { file: null, caption: 'ChatGPT: the new app form with the connector link pasted' } },
+  { text: 'Click Plugins, then Browse directory (top right). On that page click Add (top right), then Add custom MCP server.', shot: { file: 'chatgpt-1-add-app.png', caption: 'ChatGPT: Plugins, Browse directory, then Add and Add custom MCP server' } },
+  { text: 'Fill in the form. Name: Chalk and Iron. Description: leave it empty or write anything. Connection: choose Server URL and paste the connector link from above. Authentication: choose OAuth, and leave Advanced OAuth settings alone. Below it ChatGPT says Custom MCP servers introduce risk: tick I understand and want to continue, then click Create.', shot: { file: 'chatgpt-2-new-app-form.png', caption: 'ChatGPT: the new custom MCP server form with the connector link pasted' } },
   { text: 'ChatGPT opens a Chalk and Iron page. Sign in with your passkey if it asks (see the box above if you are on a computer), then press Allow.', shot: { file: null, caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
   { text: 'Open your coach project in ChatGPT (or make one: Projects, New project). In the project, open its instructions and paste the instructions from step 3. In a chat inside the project, add Chalk and Iron from the tools or + menu so the coach can use it.', shot: { file: null, caption: 'ChatGPT: a project with the instructions pasted and Chalk and Iron switched on' } },
 ];

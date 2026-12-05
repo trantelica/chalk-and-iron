@@ -90,7 +90,7 @@ test('Coach setup: the intake saves, the link is kept, the test turns Connected,
   // Step 2: the connector link and one set of steps for each coach app, with marked placeholders for screenshots.
   await expect(page.getByRole('textbox', { name: 'Connector link' })).toHaveValue('http://localhost:3000/mcp');
   await expect(page.getByRole('list', { name: 'Steps for ChatGPT' })).toBeVisible();
-  await expect(page.getByRole('figure', { name: 'Screenshot placeholder' }).first()).toContainText('Screenshot to come');
+  await expect(page.locator('figure.shot').first()).toBeVisible(); // a real screenshot, or a marked placeholder until it arrives
   await page.getByRole('button', { name: 'Claude', exact: true }).click();
   await expect(page.getByRole('list', { name: 'Steps for Claude' })).toBeVisible();
 
