@@ -851,7 +851,7 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 
 Cardio joins the app's data: cardio exercises (the thirteen starters you approved, from Treadmill Run to Jump Rope, now in every account), cardio rows inside a workout planned in minutes with optional distance and calories, one list of cardio entries (logged on their own, or inside a workout and marked so), cardio records, and the intake's new question "How much cardio should your coach plan?". The coach reads all of it and can propose cardio exercises and cardio rows. The real cardio screens come in stage 5D; until then the phone shows a plain box to log a cardio row, and the planner shows a cardio row's minutes. The design is in `docs/TECHNICAL_DESIGN.md` Section 2 ("Cardio") and Section 3.
 
-### BE. Supabase SQL Editor, **before** merging
+### BE. Supabase SQL Editor, **before** merging (run by Nate on 3 Dec)
 
 **Run this just before you say yes to the merge.** The new app needs the new columns, so run this first and merge straight after. The live app you have now keeps working once it has run: it simply never writes a cardio row.
 
@@ -864,7 +864,7 @@ Cardio joins the app's data: cardio exercises (the thirteen starters you approve
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261202000200_cardio.sql`.
 
-### BF. Refresh the coach connector, after the merge
+### BF. Refresh the coach connector, after the merge (passed, Nate, 3 Dec)
 
 Once the pull request is merged and the live app has rebuilt (about two minutes). The coach's tools gained new inputs (a cardio exercise, a row's minutes, a change to a cardio row today), and ChatGPT keeps its own copy of the tool list until it is refreshed. The pasted instructions do not change.
 
@@ -917,7 +917,7 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 
 ## 36. Phase 5, stage 5F follow-up: smoke, summary skin, record looks (2 December 2026)
 
-### BI. Recheck on your iPhone, after the merge
+### BI. Recheck on your iPhone, after the merge (passed, Nate, 3 Dec)
 
 Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app on your iPhone, with Reduce Motion **off** (Settings, Accessibility, Motion, Reduce Motion).
 
@@ -929,7 +929,7 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 
 Your answer of 3 December: a campaign day may now set, change or remove a cardio row's distance and calorie targets; the minutes stay. Nothing on the screens changes yet (the planner edits a day's cardio minutes only until the cardio screens of stage 5D); a coach's campaign card can already do it.
 
-### BJ. Supabase SQL Editor, **before** merging
+### BJ. Supabase SQL Editor, **before** merging (run by Nate on 3 Dec)
 
 **What it changes:** a campaign day's change to a cardio row now holds that day's whole cardio plan: its minutes, with its own distance and calories, empty meaning none that day. A day change already in your account that changed only part of a cardio row is filled in from its workout, so every day plans exactly what it planned before. Nothing is deleted. The live app you have now keeps working once it has run.
 
@@ -964,20 +964,20 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 
 Nothing to run in Supabase for this stage. The checks below are on your iPhone and your computer, after the merge.
 
-### BL. Cardio on your iPhone and computer, after the merge
+### BL. Cardio on your iPhone and computer, after the merge (passed, Nate, 4 Dec, with item 4 in step BN)
 
 Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app on your iPhone.
 
 1. [x] (passed, Nate, 4 Dec, except the unreadable Type box: fixed in step BN) **Log cardio on its own.** On Home tap **Log cardio**. Pick **Outdoor Run** in **Type**, enter **30** minutes, **5** distance (leave **km**), **320** calories, a note, and tap **Log cardio**. **Passes:** the entry appears under **Recent entries** as "30:00 · 5 km · 320 kcal", with a heart beside Outdoor Run. Tap **Edit**, change the minutes to **35**, tap **Save changes**, then tap **Delete** and **Yes, delete**. **Fails:** an error, an entry that does not change, or one that stays after Yes, delete.
 2. [x] (passed, Nate, 4 Dec) **A workout with a cardio row.** In the planner (https://chalkandiron.vercel.app/planner), open **Library**, **Workouts**, make a workout with one cardio exercise (for example **Rowing Machine**) and one lift, and send it to the phone (or add the cardio exercise on the phone with **Add exercise**). Start it on the iPhone. **Passes:** the cardio exercise has a heart beside its name, the screen shows **Minutes**, **Calories** and **Distance** boxes (the plan's numbers filled in), **Log cardio** logs it, the tray (pull down) shows the heart on that row only, and **Skip** in the tray skips it. Tap the **⋯** beside the logged row, change the minutes, tap **Save**. **Passes:** the new time shows. After the workout, open **Log cardio** on Home: the row is listed as "In a workout" with no Edit or Delete. **Fails:** no heart, a lift showing a heart, or the row editable from the Cardio screen.
 3. [x] (passed, Nate, 4 Dec; its wording about the Campaign view was confusing, reworded in step BN) **The planner's cardio boxes.** On your computer open https://chalkandiron.vercel.app/planner, **Library**, **Workouts**, and pick a workout with a cardio row. **Passes:** the row shows boxes for minutes, distance (with mi, km or m) and kcal, and each saves as you leave the box (a tick shows). Then open **Plan**, pick a day of a running campaign with that workout, and change the distance and clear the kcal box for that day. **Passes:** the day shows the new distance and no kcal, with "library: ..." underneath showing the workout's own plan. **Fails:** a box that does not save, or a day that changes the workout itself.
-4. [ ] (not passed on 4 Dec until the muscle-group flag was fixed; recheck in step BN item 3) **A cardio exercise of your own.** In the planner, **Library**, **Exercises**, **Add exercise**, tick **Cardio exercise**, name it, pick equipment, and tap **Add to library**. **Passes:** it appears with a heart and a Cardio tag, and its unit cannot be changed. **Fails:** it asks for a muscle group or weight.
+4. [x] (not passed on 4 Dec until the muscle-group flag was fixed; passed as step BN item 3, Nate, 4 Dec) **A cardio exercise of your own.** In the planner, **Library**, **Exercises**, **Add exercise**, tick **Cardio exercise**, name it, pick equipment, and tap **Add to library**. **Passes:** it appears with a heart and a Cardio tag, and its unit cannot be changed. **Fails:** it asks for a muscle group or weight.
 
 ## 40. Phase 5, stage 5G: the data export (4 December 2026)
 
 Nothing to run in Supabase for this stage. The check is on your Mac, after the merge.
 
-### BM. Download your export on your Mac, after the merge
+### BM. Download your export on your Mac, after the merge (passed, Nate, 5 Dec)
 
 Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app/planner/account on your Mac and sign in if asked.
 
@@ -1010,7 +1010,7 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 
 Nate's side note on step BN item 5. Nothing to run in Supabase.
 
-### BO. On your computer, after the merge
+### BO. On your computer, after the merge (passed, Nate, 5 Dec)
 
 1. [x] (passed, Nate, 5 Dec) Open https://chalkandiron.vercel.app/planner/active with a campaign running and at least one draft or finished campaign in **Library**, **Campaigns**. **Passes:** the screen shows only the running campaign, with its weeks and days. Click **End campaign**: the screen shows **Start a campaign** and, below it, the next pending campaign (a draft) marked "Next up: ..., not started", with its days, which you can adjust; there is no **Send to phone** button until it runs. Pick a finished one in the Start picker: no days show. Start one again. **Fails:** a draft or finished campaign listed on this screen.
 
@@ -1018,7 +1018,7 @@ Nate's side note on step BN item 5. Nothing to run in Supabase.
 
 Nothing to run in Supabase.
 
-### BP. On your computer, after the merge
+### BP. On your computer, after the merge (passed, Nate, 5 Dec)
 
 1. [x] (passed, Nate, 5 Dec) **Finished.** Open https://chalkandiron.vercel.app/planner, **Library**, **Campaigns**, and pick a finished campaign. Change a day's workout. **Passes:** the status line says just **Finished**, before and after. **Fails:** a date on it.
 2. [x] (passed, Nate, 5 Dec) **New… with a name that exists.** **Library**, **Exercises**, **Add exercise**. In **Equipment** choose **New…** and type an equipment name already in the list, in different capitals (for example `barbell` for Barbell). **Passes:** the existing one is selected and nothing new appears under **Vocabulary**. Archive a term under **Vocabulary**, then try its name in **New…**: **Passes:** a message says it is archived and to restore it on the Vocabulary screen. **Fails:** a second term made, or "already in this list" for a name you can see.
