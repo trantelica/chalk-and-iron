@@ -1041,7 +1041,7 @@ Use your computer, not the iPhone. Use the Test Account or your own account; the
 
 1. [ ] Open https://chalkandiron.vercel.app/planner/coach-setup in your browser. In another tab open ChatGPT (https://chatgpt.com) and, in a third, Claude (https://claude.ai).
 2. [ ] To take a picture on a Mac: press **Shift, Command and 4**, then drag over the part of the window to capture. It saves to your Desktop as "Screenshot ….png". Take these six, one after the other, and rename each file as shown (right-click the file, **Rename**):
-   - `chatgpt-1-add-app.png`: ChatGPT's **Settings**, then **Apps** (or **Plugins**), showing where you add your own connector. If you see **Advanced settings** with **Developer mode** switched on, capture that instead.
+   - `chatgpt-1-add-app.png`: ChatGPT's **Plugins** page, showing the plus button where you add your own connector. 
    - `chatgpt-2-new-app-form.png`: ChatGPT's new-app form with the connector link pasted (name **Chalk and Iron**).
    - `approval-page.png`: the Chalk and Iron page that shows **Allow** and **Deny** (it opens when you connect from either ChatGPT or Claude; one picture serves both).
    - `chatgpt-3-project.png`: a ChatGPT project with the instructions pasted and Chalk and Iron switched on.
