@@ -677,7 +677,7 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 - [x] The coach reads cardio in `list_cardio`, `get_weekly_summary`, `get_exercise_history`, `get_records` and `get_profile` (the cardio question), proposes a cardio exercise without alternates, and proposes cardio rows in workouts, campaign days and today's changes; a lift still needs all three alternates.
 - [x] A cardio row can be skipped in a running workout (Skip in the tray) and taken out of today by a coach's change; it is kept as Skipped and left out of efficiency.
 - [x] A campaign day can clear a cardio row's distance or calories, always with its minutes; a coach's campaign card can too (`null`), keeping what it leaves out.
-- [ ] On a device: a cardio row logged inside a workout on the iPhone (with the cardio screens of stage 5D).
+- [x] On a device: a cardio row logged inside a workout on the iPhone (with the cardio screens of stage 5D; `docs/SETUP.md` step BL item 2, passed by Nate on 4 Dec).
 
 ### Theming
 

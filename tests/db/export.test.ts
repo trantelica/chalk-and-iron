@@ -4,7 +4,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { makeDb, type Db } from './harness';
 import { fillAccount } from './fixtures';
-import { buildExportZip, EXPORT_TABLES, NOT_EXPORTED, parseCsv, readExport, readZip, type ReadTable, type Row } from '@/lib/export';
+import { buildExportZip, EXPORT_TABLES, NOT_EXPORTED, parseCsv, readExport, readZip, workOutRecords, type ReadTable, type Row } from '@/lib/export';
 
 let db: Db;
 let a: string;
@@ -99,5 +99,24 @@ describe('export', () => {
     const [n] = await db.server<{ n: number }>(`select count(*)::int as n from set_logs where user_id = $1`, [a]);
     expect(data.tables.sets.length).toBe(n.n);
     for (const u of [b]) expect((await readExport(readAs(u))).tables.sessions.every((s) => s.user_id === u)).toBe(true);
+  });
+  it('lists a cardio record set inside a workout as cardio, with its time, distance and calories (Phase 5 review)', () => {
+    const tables: Record<string, Row[]> = {
+      sessions: [{ id: 's1', local_date: '2026-12-01' }],
+      session_exercises: [{ id: 'se1', session_id: 's1', exercise_id: 'row' }, { id: 'se2', session_id: 's1', exercise_id: 'bench' }],
+      exercises: [{ id: 'row', name: 'Rowing Machine' }, { id: 'bench', name: 'Bench Press' }],
+      sets: [
+        { id: 'l1', session_exercise_id: 'se1', duration_seconds: 900, distance: 3, distance_unit: 'km', calories: 150,
+          weight_lb: null, reps: null, record_types: ['longest_time', 'most_calories'] },
+        { id: 'l2', session_exercise_id: 'se2', duration_seconds: null, weight_lb: 185, reps: 5, record_types: ['heaviest'] },
+      ],
+      cardio_logs: [],
+    };
+    const rec = workOutRecords(tables);
+    expect(rec).toEqual([
+      { kind: 'cardio', record: 'longest_time', exercise: 'Rowing Machine', local_date: '2026-12-01', duration_seconds: 900, distance: 3, distance_unit: 'km', calories: 150, set_id: 'l1' },
+      { kind: 'cardio', record: 'most_calories', exercise: 'Rowing Machine', local_date: '2026-12-01', duration_seconds: 900, distance: 3, distance_unit: 'km', calories: 150, set_id: 'l1' },
+      { kind: 'lift', record: 'heaviest', exercise: 'Bench Press', local_date: '2026-12-01', weight_lb: 185, reps: 5, set_id: 'l2' },
+    ]);
   });
 });
