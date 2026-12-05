@@ -62,6 +62,15 @@ Outline agreed by Nate on 30 November 2026, on the same pattern as Phases 2 to 4
 3. **Coach behaviour evals, agent pass: Sonnet 5.5, medium,** for the evals that 5B touches.
 4. **Review: a fresh Opus 5.5 high-effort session,** as for every phase.
 
+## Phase 6: how the work divides (5 Dec 2026)
+
+Outline agreed by Nate on 5 December 2026, on the same pattern as Phases 2 to 5, with no paid Supabase plan. The stages are in `docs/TECHNICAL_DESIGN.md` Section 13.
+
+1. **Opus 5.5, high: stage 6A,** the free nightly backup and the time zone, because the backup handles the live database's password (and a backup that does not restore is found out only when it is needed), and a time zone change moves the training day and the daily reminder (the notification job is a hard spot).
+2. **Sonnet 5.5, medium: stages 6B, 6C and 6D,** the first visit on the phone, Coach setup for a newcomer (including one tool description and the `intake` guide), and Nate's queued cleanups; and the fixes after Nate's dry run (6E) and the friend test (6F).
+3. **Coach behaviour evals, agent pass: Sonnet 5.5, medium,** the full E1 to E20 once after 6C; Nate runs E18 himself with the connector off.
+4. **Review: a fresh Opus 5.5 high-effort session,** as for every phase.
+
 ## The Fable 5.2 date rule
 
 Fable 5.2 is used on **16 November 2026 only**. Any work that carries over into 17 November 2026 or later is done on **Opus 5.5**. Where this guide says Fable 5.2 on any later date, read it as Opus 5.5.

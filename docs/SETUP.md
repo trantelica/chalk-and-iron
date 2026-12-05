@@ -1022,3 +1022,23 @@ Nothing to run in Supabase.
 
 1. [x] (passed, Nate, 5 Dec) **Finished.** Open https://chalkandiron.vercel.app/planner, **Library**, **Campaigns**, and pick a finished campaign. Change a day's workout. **Passes:** the status line says just **Finished**, before and after. **Fails:** a date on it.
 2. [x] (passed, Nate, 5 Dec) **New… with a name that exists.** **Library**, **Exercises**, **Add exercise**. In **Equipment** choose **New…** and type an equipment name already in the list, in different capitals (for example `barbell` for Barbell). **Passes:** the existing one is selected and nothing new appears under **Vocabulary**. Archive a term under **Vocabulary**, then try its name in **New…**: **Passes:** a message says it is archived and to restore it on the Vocabulary screen. **Fails:** a second term made, or "already in this list" for a name you can see.
+
+## 44. Phase 6, stage 6A: the nightly backup and the time zone
+
+Not built yet. Steps BQ to BS are kept for this stage.
+
+## 45. Phase 6, stage 6B: the first visit on the phone
+
+Not built yet. Steps BT and BU are kept for this stage.
+
+## 46. Phase 6, stage 6C: Coach setup for a newcomer
+
+Not built yet. Steps BV and BW are kept for this stage.
+
+## 47. Phase 6, stage 6D: capitalized names and the Log set smoke
+
+Not built yet. Steps BX and BY are kept for this stage.
+
+## 48. Phase 6: the full coach eval pass, and E18 by Nate
+
+Not run yet. Step BZ is kept for it.
