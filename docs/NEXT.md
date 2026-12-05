@@ -1,12 +1,12 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 5 December 2026 (Phase 5 review).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 5 December 2026 (Phase 5 accepted).
 
 ## Now
 
-**Phase 4, the coach: accepted by Nate on 30 November 2026.** Phases 1 to 4 are accepted. The live app is https://chalkandiron.vercel.app, built from `main`. What Phase 4 built, stage by stage, is in `docs/LOG.md` (24 to 30 November).
+**Phase 5, reach: accepted by Nate on 5 December 2026**, on the seven coach evals stage 5B touches (he waived the full E1 to E20 pass that `docs/TECHNICAL_DESIGN.md` Section 9 asks for after tool or instruction changes). Phases 1 to 5 are accepted. The live app is https://chalkandiron.vercel.app, built from `main`. Next: Phase 6, friends (`docs/SPEC.md` Section 7, item 7), not started.
 
-- **Phase 5 review (5 Dec; fresh Opus 5.5, high): done, and its fresh Opus 5.5 high-effort check passed (5 Dec).** Nate's answer on the full coach eval pass is under Waiting on Nate; Home's "or discard" dropped on his word (5 Dec). The eight rules hold, each person's data stays their own in every new table, view, function and the export, and every stage's test is met. One small export bug fixed (`records.csv` listed a cardio record set inside a workout as a lift's); documents brought up to date. Findings: `docs/TECHNICAL_DESIGN.md` Section 12, "Phase 5 review". Fixes: #107, merged on Nate's yes (5 Dec).
+- **Phase 5 review (5 Dec; fresh Opus 5.5, high): done, and its fresh Opus 5.5 high-effort check passed (5 Dec).** Nate dropped Home's "or discard" and accepted the phase on the seven evals (5 Dec). The eight rules hold, each person's data stays their own in every new table, view, function and the export, and every stage's test is met. One small export bug fixed (`records.csv` listed a cardio record set inside a workout as a lift's); documents brought up to date. Findings: `docs/TECHNICAL_DESIGN.md` Section 12, "Phase 5 review". Fixes: #107, merged on Nate's yes (5 Dec).
 - **Phase 5, reach, is planned** (`docs/SPEC.md` Section 7, item 6): notifications for coach cards, the daily workout reminder, cardio (with cardio rows inside a workout), export, the Arcade and Liquid Color skins, backgrounds and celebrations. Seven stages, one pull request each: `docs/TECHNICAL_DESIGN.md` Section 12. Models: `docs/MODEL_AND_EFFORT.md`, Phase 5. Nate agreed the outline on 30 Nov.
 - **Stage 5A, Phase 4 carry-overs: merged** (#93, 2 Dec). Nate ran step BB before the merge and step BC after it: both coaches answer "check setup" with version 8 (ChatGPT needed a plain chat inside the project and "Use my project instructions").
 - **Stage 5F, celebrations: merged** (#92, 2 Dec). Nate's step BD passed with feedback; the follow-up (smoke instead of crumbs, more distinct record looks, the summary in the user's own skin) is **merged** (#96, 3 Dec). Step BI passed (Nate, 3 Dec).
@@ -19,7 +19,6 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Phase 5 review, one answer:** design Section 9 asks for the full coach eval pass (E1 to E20) before acceptance, as 5B and 5D changed tool descriptions and instructions; only the seven 5B touches have run: run the other thirteen (recommended) or accept on the seven.
 - Nothing for Phase 5 planning: Nate answered the nine Phase 5 questions on 30 Nov (rules in `docs/SPEC.md`, stages in `docs/TECHNICAL_DESIGN.md` Section 12).
 - **Stage 5C, one question (not needed to merge):** should a day sent from the planner (the "Sent from the planner" card) also send a notification? Built as no, the recommendation: you sent it yourself from the computer, usually just before picking up the phone. Saying yes is a one-line change.
 - **Screenshots for Coach setup** (not needed to merge): the ChatGPT and Claude steps show grey placeholders. Six screens to capture are listed at the end of step AO in `docs/SETUP.md`.
