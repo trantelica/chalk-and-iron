@@ -88,7 +88,8 @@ test('Get set up: four steps from real state, kept, hidden when closed, and show
   await expect.poll(async () => await setupDone(email)).toEqual(['plan']);
 
   // Step 2 ticks when this phone has allowed notifications and its address is saved.
-  await page.context().grantPermissions(['notifications']);
+  // The test browser cannot be asked; stand in for "allowed" the way an iPhone would answer.
+  await page.addInitScript(() => Object.defineProperty(Notification, 'permission', { get: () => 'granted' }));
   await page.evaluate((id) => localStorage.setItem(`ci2:${id}:push`, JSON.stringify('https://push.example.test/x')), me);
   await page.reload();
   await step(page, 2, 'allow notifications', 'done');

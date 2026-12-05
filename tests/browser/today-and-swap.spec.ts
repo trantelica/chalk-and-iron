@@ -31,7 +31,7 @@ async function register(page: Page, name: string) {
 
 test("the Today panel starts today's workout, and a part-way swap adds a new alternate", async ({ page }) => {
   const me = await register(page, 'Today Tess');
-  await expect(page.getByText('No workout planned for today.')).toBeVisible();
+  await expect(page.getByText('Nothing planned yet.')).toBeVisible();
 
   // A campaign with today's day holding "Test Push" (bench press, 3 × 8).
   // The account's own time zone decides what "today" is.
