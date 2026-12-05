@@ -41,11 +41,11 @@ test('a cardio exercise with no muscle group is not flagged, and Home says why S
   await expect(page.getByLabel('Muscle group of Barbell Bench Press')).toHaveClass(/flag/);
 
   await page.goto('/app');
-  await expect(page.getByText('Finish or discard this workout to start another.')).toHaveCount(0);
+  await expect(page.getByText('Finish this workout to start another.')).toHaveCount(0);
   await sql(`insert into public.sessions (user_id, local_date, source_kind, workout_name, started_at, status) values ($1, current_date, 'ad_hoc', 'Quick Push', now(), 'active')`, [u.id]);
   await page.reload();
   await expect(page.getByRole('link', { name: /Resume Quick Push/ })).toBeVisible();
-  await expect(page.getByText('Finish or discard this workout to start another.')).toBeVisible();
+  await expect(page.getByText('Finish this workout to start another.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Start another workout' })).toHaveCount(0);
 });
 
