@@ -83,6 +83,7 @@ export default async function PhoneHome() {
             <div className="display big">{running.workout_name}</div>
             <div className="muted">In progress.</div>
             <Link className="btn primary link-btn" href="/app/workout">Resume {running.workout_name}</Link>
+            <div className="muted small-text resume-note">Finish or discard this workout to start another.</div>
           </>
         ) : w ? (
           <>

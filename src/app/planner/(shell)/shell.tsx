@@ -7,7 +7,7 @@ import { SaveStatusLine } from '../save-status-line';
 import { useWaitingCount } from '@/components/coach-count';
 
 // Four tabs only, so they stay on one line at any width. The rest live in the Menu (Nate, 27 Nov).
-const TABS: [string, string][] = [['/planner/plan', 'Plan'], ['/planner/library', 'Library'], ['/planner/history', 'History'], ['/planner/proposals', 'Proposals']];
+const TABS: [string, string][] = [['/planner/active', 'Active'], ['/planner/library', 'Library'], ['/planner/history', 'History'], ['/planner/proposals', 'Proposals']];
 const MENU_LINKS: [string, string][] = [['/planner/vocabulary', 'Vocabulary'], ['/planner/coach-setup', 'Coach setup'], ['/planner/profile', 'Profile and gyms'], ['/planner/settings', 'Settings'], ['/planner/account', 'Account']];
 
 // These two read and save their own rows, so they open without waiting for the library to load.

@@ -12,7 +12,7 @@ describe('the guide to what you can ask your coach', () => {
       expect(GUIDE_EXAMPLES).toContain(x);
     }
   });
-  it('the coach instructions name each group with its first example and its guide (version 8)', () => {
+  it('the coach instructions name each group with its first example and its guide (version 9)', () => {
     for (const g of GUIDE_GROUPS) {
       expect(COACH_INSTRUCTIONS).toContain(`- ${g.coachTitle ?? g.title}, such as "${g.examples[0]}":`);
       for (const topic of g.coachGuides) expect(COACH_INSTRUCTIONS).toContain('`' + topic + '`');
@@ -30,9 +30,9 @@ describe('the coach instructions (client pass rules)', () => {
     expect(CHECK_SETUP_REPLY).toBe(`Chalk and Iron coach ready, instructions version ${COACH_INSTRUCTIONS_VERSION}`);
     expect(COACH_INSTRUCTIONS).toContain(CHECK_SETUP_REPLY);
     expect(COACH_INSTRUCTIONS).toContain('check setup');
-    expect(COACH_INSTRUCTIONS_VERSION).toBe(8);
+    expect(COACH_INSTRUCTIONS_VERSION).toBe(9);
   });
-  it('speak to the coach as the user: "If I decline one of your cards" (version 8)', () => {
+  it('speak to the coach as the user: "If I decline one of your cards" (version 9)', () => {
     expect(COACH_INSTRUCTIONS).toContain('- If I decline one of your cards, such as "Try again with the push workout I declined yesterday.": `after_decline`');
     expect(COACH_INSTRUCTIONS).not.toContain("If you decline a coach's card");
   });

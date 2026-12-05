@@ -1,5 +1,5 @@
 // In a real browser against Supabase's local version: the Library's Campaigns
-// tab is design only (no run controls), and Plan runs a campaign: Start a
+// tab is design only (no run controls), and Active runs a campaign: Start a
 // campaign, Shift forward a week, Undo last shift, End campaign, and a second
 // run that starts with none of the last run's overrides (Nate, 27 Nov).
 import { expect, test, type Page } from '@playwright/test';
@@ -52,7 +52,7 @@ test('the Library has no run controls, and says a running campaign is running', 
   await expect(page.getByLabel('Week 1 Mon')).toBeVisible();
   await expect(page.getByRole('status', { name: 'Campaign status' })).toContainText('Running since');
   await expect(page.getByText('This campaign is running; changes to its days apply from today on')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Open Plan' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open Active' })).toBeVisible();
   for (const name of ['Activate', 'Shift forward a week', 'Undo last shift', 'End campaign', 'Mark it finished', 'Run again', 'Start']) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
   }
@@ -61,22 +61,22 @@ test('the Library has no run controls, and says a running campaign is running', 
   await expect(page.getByRole('button', { name: 'Copy this one' })).toBeVisible();
 });
 
-test('Start a campaign from Plan', async ({ page }) => {
+test('Start a campaign from Active', async ({ page }) => {
   page.on('dialog', (d) => d.accept());
   const me = await register(page, 'Start Stan');
   const c = await seed(me, 'draft', false);
-  await page.goto('/planner/plan');
+  await page.goto('/planner/active');
   await expect(page.getByRole('heading', { name: 'Start a campaign' })).toBeVisible();
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Running: Test Block' })).toBeVisible();
   expect(await status(c)).toBe('active');
 });
 
-test('Shift forward, Undo last shift and End campaign from Plan', async ({ page }) => {
+test('Shift forward, Undo last shift and End campaign from Active', async ({ page }) => {
   page.on('dialog', (d) => d.accept());
   const me = await register(page, 'Shift Shay');
   const c = await seed(me, 'active', false);
-  await page.goto('/planner/plan');
+  await page.goto('/planner/active');
   await expect(page.getByRole('heading', { name: 'Running: Test Block' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Undo last shift' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Shift forward a week' }).click();
@@ -93,7 +93,7 @@ test('a second run starts with none of the last run\'s overrides', async ({ page
   page.on('dialog', (d) => d.accept());
   const me = await register(page, 'Again Ana');
   const c = await seed(me, 'active', true);
-  await page.goto('/planner/plan');
+  await page.goto('/planner/active');
   await page.getByRole('button', { name: 'End campaign' }).click();
   await expect(page.getByRole('heading', { name: 'Start a campaign' })).toBeVisible();
   expect(await overrideCount(c)).toBe(1); // ending keeps the last run's overrides until a new run starts

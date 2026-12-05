@@ -119,9 +119,9 @@ for (const [label, size] of [['laptop', { width: 1280, height: 800 }], ['phone',
   test(`the planner keeps four tabs on one line and the rest in the Menu (${label})`, async ({ page }) => {
     await page.setViewportSize(size);
     await register(page, `Menu ${label}`);
-    await page.goto('/planner/plan');
+    await page.goto('/planner/active');
     const tabs = page.getByRole('navigation', { name: 'Planner' }).getByRole('link');
-    await expect(tabs).toHaveText([/^Plan$/, /^Library$/, /^History$/, /^Proposals/]);
+    await expect(tabs).toHaveText([/^Active$/, /^Library$/, /^History$/, /^Proposals/]);
     const ys = await Promise.all([0, 1, 2, 3].map(async (i) => (await box(page, tabs.nth(i))).y));
     expect(Math.max(...ys) - Math.min(...ys)).toBeLessThanOrEqual(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
