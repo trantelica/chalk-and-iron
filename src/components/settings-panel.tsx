@@ -8,6 +8,7 @@ import { checkCoachLink } from '@/rules/coach-intake';
 import { ACCENTS, BACKGROUNDS, backgroundApplies, skinsFor, type Look } from '@/rules/look';
 import { reminderTimeText, validReminderTime, type NotificationSettings, type NotificationSettingsChange } from '@/rules/notifications';
 import { SignOutButton } from '@/components/sign-out';
+import { ExportButton } from '@/components/export-button';
 
 // Settings (spec Section 5): Look (skin, accent, background), totals unit,
 // notifications (the three switches and the reminder time), the coach link,
@@ -195,6 +196,7 @@ export function SettingsPanel() {
       </div>
 
       <h2>Account</h2>
+      <div className="pbox"><ExportButton /><div className="muted">Everything you own, as a zip. To delete your account, open <a href="/planner/account">Account</a>.</div></div>
       <div className="row"><SignOutButton /></div>
     </div>
   );

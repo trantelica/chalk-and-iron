@@ -973,6 +973,20 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 3. [x] (passed, Nate, 4 Dec; its wording about the Campaign view was confusing, reworded in step BN) **The planner's cardio boxes.** On your computer open https://chalkandiron.vercel.app/planner, **Library**, **Workouts**, and pick a workout with a cardio row. **Passes:** the row shows boxes for minutes, distance (with mi, km or m) and kcal, and each saves as you leave the box (a tick shows). Then open **Plan**, pick a day of a running campaign with that workout, and change the distance and clear the kcal box for that day. **Passes:** the day shows the new distance and no kcal, with "library: ..." underneath showing the workout's own plan. **Fails:** a box that does not save, or a day that changes the workout itself.
 4. [ ] (not passed on 4 Dec until the muscle-group flag was fixed; recheck in step BN item 3) **A cardio exercise of your own.** In the planner, **Library**, **Exercises**, **Add exercise**, tick **Cardio exercise**, name it, pick equipment, and tap **Add to library**. **Passes:** it appears with a heart and a Cardio tag, and its unit cannot be changed. **Fails:** it asks for a muscle group or weight.
 
+## 40. Phase 5, stage 5G: the data export (4 December 2026)
+
+Nothing to run in Supabase for this stage. The check is on your Mac, after the merge.
+
+### BM. Download your export on your Mac, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes), open https://chalkandiron.vercel.app/planner/account on your Mac and sign in if asked.
+
+1. [ ] **Download.** Under **Export**, click **Download my data**. **Passes:** a file called `chalk-and-iron-export-` and today's date, ending `.zip`, lands in your Downloads folder, and the button's line says "Downloaded." **Fails:** an error line, or no file.
+2. [ ] **Open the files.** Double-click the zip in Downloads. A folder opens. Double-click `exercises.csv` (it opens in Numbers), then `sets.csv`. **Passes:** `exercises.csv` has a row for each exercise in your library with a `name` column and an `is_cardio` column (true for the heart ones), and `sets.csv` has your logged sets. `cardio_logs.csv` has your cardio entries. **Fails:** garbled letters, a missing file, or nothing in a file you know has data.
+3. [ ] **The complete file.** Open `everything.json` (right-click, **Open With**, **TextEdit**). **Passes:** it is long text starting with your export date and holding the same lists. `README.txt` says what each file is.
+4. [ ] **Offered before deleting.** On the same page click **Delete my account**. **Passes:** it now shows **Download my data first**, **Yes, delete my account after 14 days** and **Keep my account**. Click **Keep my account** (do not delete). **Fails:** it asks to delete in one step.
+5. [ ] **From Settings.** On your iPhone or Mac open **Settings** and scroll to **Account**. **Passes:** **Download my data** is there and works.
+
 ## 41. Phase 5, stage 5D fixes: what you found in step BL (4 December 2026)
 
 Seven changes. Nothing to run in Supabase. Item 7 renames the planner's **Plan** screen to **Active**; you do not need to retest the coach's behaviour for it.
