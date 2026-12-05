@@ -52,7 +52,7 @@ export async function readExport(read: ReadTable, now = new Date()): Promise<Exp
   return { exported_at: now.toISOString(), tables, records: workOutRecords(tables) };
 }
 
-/** One row per record held: a lift's set that holds one, or a cardio entry that does. */
+/** One row per record held: a lift's set that holds one, a cardio row logged in a workout that does, or a cardio entry that does. */
 export function workOutRecords(tables: Record<string, Row[]>): Row[] {
   const out: Row[] = [];
   const session = new Map(tables.sessions.map((s) => [s.id, s]));
@@ -63,11 +63,14 @@ export function workOutRecords(tables: Record<string, Row[]>): Row[] {
     if (!types.length) continue;
     const ex = se.get(s.session_exercise_id);
     const sess = ex ? session.get(ex.session_id) : undefined;
+    const exercise = (ex && (name.get(ex.exercise_id) ?? ex.exercise_name_then)) ?? '';
+    const local_date = sess?.local_date ?? '';
+    // A cardio row logged in a workout is a set with a time (stage 5B): its records are cardio ones.
+    const cardio = s.duration_seconds !== null && s.duration_seconds !== undefined;
     for (const record of types) {
-      out.push({
-        kind: 'lift', record, exercise: (ex && (name.get(ex.exercise_id) ?? ex.exercise_name_then)) ?? '',
-        local_date: sess?.local_date ?? '', weight_lb: s.weight_lb ?? '', reps: s.reps ?? '', set_id: s.id,
-      });
+      out.push(cardio
+        ? { kind: 'cardio', record, exercise, local_date, duration_seconds: s.duration_seconds, distance: s.distance ?? '', distance_unit: s.distance_unit ?? '', calories: s.calories ?? '', set_id: s.id }
+        : { kind: 'lift', record, exercise, local_date, weight_lb: s.weight_lb ?? '', reps: s.reps ?? '', set_id: s.id });
     }
   }
   for (const c of tables.cardio_logs) {
@@ -75,7 +78,7 @@ export function workOutRecords(tables: Record<string, Row[]>): Row[] {
     for (const record of types) {
       out.push({
         kind: 'cardio', record, exercise: name.get(c.exercise_id) ?? '', local_date: c.local_date ?? '',
-        duration_seconds: c.duration_seconds ?? '', distance: c.distance ?? '', calories: c.calories ?? '', cardio_log_id: c.id,
+        duration_seconds: c.duration_seconds ?? '', distance: c.distance ?? '', distance_unit: c.distance_unit ?? '', calories: c.calories ?? '', cardio_log_id: c.id,
       });
     }
   }
