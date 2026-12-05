@@ -6,7 +6,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 **Phase 5, reach: accepted by Nate on 5 December 2026**, on the seven coach evals stage 5B touches (he waived the full E1 to E20 pass that `docs/TECHNICAL_DESIGN.md` Section 9 asks for after tool or instruction changes). Phases 1 to 5 are accepted. The live app is https://chalkandiron.vercel.app, built from `main`. Next: Phase 6, friends (`docs/SPEC.md` Section 7, item 7).
 
-- **Phase 6, friends, is planned** (5 Dec; Opus 5.5, high). Nate agreed the outline on 5 Dec, but without a paid Supabase plan; the free backup approach waits on his yes. Nothing is built yet. Six stages, one pull request each, then the review: 6A a free nightly backup (Opus 5.5, high); 6B the first visit on the phone, 6C a Coach setup a newcomer can follow (with one full coach eval pass), 6D Nate's queued cleanups (Sonnet 5.5, medium); 6E Nate's dry run on a fresh account; 6F the friend test with Nate's wife, which is the phase's acceptance test. Detail: `docs/TECHNICAL_DESIGN.md` Section 13. Models: `docs/MODEL_AND_EFFORT.md`, Phase 6. 6B, 6C and 6D can start now; 6A waits on question A below.
+- **Phase 6, friends, is planned** (5 Dec; Opus 5.5, high). Nate agreed the outline and answered every question on 5 Dec: no paid Supabase plan, a free nightly backup instead; the time zone choice is in; the test friend is his wife. He told the builds to start (5 Dec). Six stages, one pull request each, then the review: 6A a free nightly backup and the time zone (Opus 5.5, high); 6B the first visit on the phone, 6C a Coach setup a newcomer can follow (with one full coach eval pass), 6D Nate's queued cleanups (Sonnet 5.5, medium); 6E Nate's dry run on a fresh account; 6F the friend test with Nate's wife, which is the phase's acceptance test. Detail: `docs/TECHNICAL_DESIGN.md` Section 13. Models: `docs/MODEL_AND_EFFORT.md`, Phase 6. 6A to 6D run side by side, each in its own session; how they share documents is in Section 13. Only the coordinating session writes this file and `docs/LOG.md`.
 
 - **Phase 5 review (5 Dec; fresh Opus 5.5, high): done, and its fresh Opus 5.5 high-effort check passed (5 Dec).** Nate dropped Home's "or discard" and accepted the phase on the seven evals (5 Dec). The eight rules hold, each person's data stays their own in every new table, view, function and the export, and every stage's test is met. One small export bug fixed (`records.csv` listed a cardio record set inside a workout as a lift's); documents brought up to date. Findings: `docs/TECHNICAL_DESIGN.md` Section 12, "Phase 5 review". Fixes: #107, merged on Nate's yes (5 Dec).
 - **Phase 5, reach, is planned** (`docs/SPEC.md` Section 7, item 6): notifications for coach cards, the daily workout reminder, cardio (with cardio rows inside a workout), export, the Arcade and Liquid Color skins, backgrounds and celebrations. Seven stages, one pull request each: `docs/TECHNICAL_DESIGN.md` Section 12. Models: `docs/MODEL_AND_EFFORT.md`, Phase 5. Nate agreed the outline on 30 Nov.
@@ -21,17 +21,14 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-Nate answered the Phase 6 questions on 5 Dec (recorded in `docs/TECHNICAL_DESIGN.md` Section 13, "Nate's answers"). Two are left:
-
-- **A. The backup (stage 6A).** No paid plan (Nate, 5 Dec). Recommended free route: a nightly job on GitHub's free servers copies the whole database, locks it with a password only Nate keeps, and saves it to a new private GitHub repository only he can see, keeping 30 nights, with one practice restore to prove it works. Nate's part: say yes to the private repository, then paste two secrets by exact steps.
-- **B. A time zone choice in Settings.** Recommended: leave it out for now. The app takes the time zone from the phone when an account is made. It decides when "today" rolls over (3:00 am), when the daily reminder comes and when today's coach cards expire. It only goes wrong after someone moves for good or travels for weeks: the reminder then comes at the old zone's hour. Nate and his wife share one zone.
+- **Merge the Phase 6 plan** (pull request #110), so the stage builds start from it.
 - **Screenshots for Coach setup:** Nate captures the six screens during stage 6C (list at the end of step AO in `docs/SETUP.md`).
 
 ## Open items
 
 - **Capitalization (Nate, 5 Dec):** a rule that gives names (Vocabulary terms, then exercises, workouts and campaigns) normal capitalization on entry. Deferred by Nate; recommendation was "capitalize each word", on entry only. In stage 6D (Nate, 5 Dec).
 - **Celebration cleanup (Nate, 3 Dec):** remove the larger round "balls" from the Log set smoke and make the smoke much bigger and denser. Nate likes the smoke. For a later cleanup pass; in stage 6D (Nate, 5 Dec).
-- **Time zone (Phase 5 review, 5 Dec):** taken from the browser when an account is made and shown beside the reminder time in Settings, but it cannot be changed; after a move, the reminder and the training day follow the old zone. Recommended to leave out for now (question B under Waiting on Nate).
+- **Time zone (Phase 5 review, 5 Dec):** taken from the browser when an account is made and shown beside the reminder time in Settings, but it cannot be changed; after a move, the reminder and the training day follow the old zone. Being built in stage 6A (Nate, 5 Dec).
 - **Daily reminder (Nate, 3 Dec):** once a day's reminder is held back (a workout already started), changing the time the same day does not send another. Not worth changing now; revisit after real use.
 - The coach eval account is Nate's Phase 1 test account, "Test Account" (Nate, 25 Nov). Nothing to make; each eval reset replaces its library, history, plans, cards, gyms and coach profile (`docs/SETUP.md` step AH, run by Nate on 25 Nov).
 - **Open from the Phase 4 eval rerun (30 Nov):** ChatGPT's "Suspicious Instruction" warning on `propose_profile_update` (fixed in stage 6C by rewording the tool), and the coach tone wording. The guide check `COACH_GUIDES_REQUIRED` stays **off**: ChatGPT could not see `get_guide` until Nate refreshed the connector.
@@ -48,4 +45,4 @@ Nate answered the Phase 6 questions on 5 Dec (recorded in `docs/TECHNICAL_DESIGN
 
 ## Decided, not yet built
 
-- **Before the first friend is invited (Phase 6):** a free scheduled backup, no paid plan (Nate, 5 Dec; stage 6A, question A). Setup must tell users that a Focus mode can hold back rest alerts, and how to let Chalk and Iron through (stage 6B).
+- **Before the first friend is invited (Phase 6):** a free nightly backup to a private GitHub repository, no paid plan (Nate, 5 Dec; stage 6A). Setup must tell users that a Focus mode can hold back rest alerts, and how to let Chalk and Iron through (stage 6B).
