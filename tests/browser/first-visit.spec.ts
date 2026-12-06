@@ -40,7 +40,7 @@ test('the Join page says the email is only the account name, and in three lines 
 
 test.describe('on an iPhone in Safari', () => {
   test.use({ userAgent: IPHONE });
-  test('after the passkey: account ready, then Add to Home Screen one step per screen, before Home', async ({ page }) => {
+  test('after the passkey: account ready, then Add to Home Screen one step per screen (six), before Home', async ({ page }) => {
     await authenticator(page);
     await page.goto(`/register#code=${await newInvite('Safari Sam')}`);
     await page.getByLabel('Email').fill(`safari${Date.now()}@example.test`);
@@ -57,22 +57,24 @@ test.describe('on an iPhone in Safari', () => {
     await expect(page.getByRole('heading', { name: 'Add to Home Screen' })).toBeVisible();
     const main = page.locator('main');
     const lines = [
-      ['Step 1 of 5', 'Tap ••• at the bottom right.'],
-      ['Step 2 of 5', 'Tap Share.'],
-      ['Step 3 of 5', 'Tap Add to Home Screen.'],
-      ['Step 4 of 5', 'Keep Open as Web App on. Tap Add.'],
-      ['Step 5 of 5', 'Find Chalk and Iron on your Home Screen. Tap it.'],
+      ['Step 1 of 6', 'Tap the three-line button at the bottom left.'],
+      ['Step 2 of 6', 'Tap Share.'],
+      ['Step 3 of 6', 'Tap View More.'],
+      ['Step 4 of 6', 'Tap Add to Home Screen.'],
+      ['Step 5 of 6', 'Keep Open as Web App on. Tap Add.'],
+      ['Step 6 of 6', 'Find Chalk and Iron on your Home Screen. Tap it.'],
     ];
     for (const [i, [count, line]] of lines.entries()) {
       await expect(main).toContainText(count);
       await expect(main.locator('.lead')).toHaveText(line);
       await expect(main.getByRole('img')).toHaveCount(1); // one picture per step
+      if (i < 5) await expect.poll(() => main.locator('.walk-shot img').evaluate((e) => (e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0); // Nate's screenshot loads, steps 1 to 5
       if (i < lines.length - 1) await page.getByRole('button', { name: 'Next' }).click();
     }
     await expect(main).toContainText("It asks for Face ID one last time. That's expected.");
     await expect(page.getByRole('button', { name: 'Next' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Back' }).click();
-    await expect(main).toContainText('Step 4 of 5');
+    await expect(main).toContainText('Step 5 of 6');
 
     await page.getByRole('link', { name: 'Skip for now' }).click();
     await page.waitForURL('**/app');
