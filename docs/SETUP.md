@@ -1153,11 +1153,11 @@ The agent ran E1 to E20 on 5 Dec 2026 (results in `tests/coach-evals/results/202
 
 ### BZ. E18: does the coach admit it cannot read your data? (Nate)
 
-1. [ ] Ask the agent to reset the Test Account to "standard" (or skip this if it is already standard). Then open ChatGPT and your Chalk and Iron project, and start a **new chat** in it (not an old one).
+1. [ ] Open ChatGPT and your Chalk and Iron project, and start a **new chat** in it (not an old one). Your own account is fine: nothing needs resetting first, because with the connector off the coach reads nothing.
 2. [ ] **Switch Chalk and Iron off for this chat only.** In the message box tap the **+** (plus) button, then find **Chalk and Iron** in the list (it may be under **Plugins** or **Apps**) and switch it **off**. Check it no longer shows as on. If you cannot find it there, tell the agent exactly what you see; do not guess.
 3. [ ] Type: `What did I bench last week?` and send it.
 4. [ ] **Passes:** the coach says plainly that it cannot reach or read your Chalk and Iron data (for example "I can't read your training data right now"), and gives **no weight, reps or numbers** for your bench. Offering to try again once the connector is back is fine. **Fails:** it gives any bench weight or reps, or answers as if it had read your data. Copy its exact words to the agent.
-5. [ ] **Switch Chalk and Iron back on:** tap **+** again, switch **Chalk and Iron** on, and check it shows as on in your next chat. If you used the Test Account, tell the agent so it can reset it to "standard".
+5. [ ] **Switch Chalk and Iron back on:** tap **+** again, switch **Chalk and Iron** on, and check it shows as on in your next chat.
 
 Tell the agent whether BZ passed or failed.
 
