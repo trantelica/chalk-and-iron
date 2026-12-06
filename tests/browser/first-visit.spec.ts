@@ -171,8 +171,6 @@ test('no plan that works: Go without a coach makes steps 3 and 4 not needed, the
   const email = await register(page, 'Free Fay');
   const me = (await profileRow(email)).id as string;
   await expect.poll(async () => await setupDone(email)).toEqual(['home_screen']); // the first visit's own save has landed
-  await sql(`update public.profiles set setup_done = array['notifications','home_screen'] where id = $1`, [me]);
-  await page.reload();
   await expect(panel(page)).toBeVisible();
   await panel(page).getByText('No ChatGPT or Claude plan that works?').click();
   await expect(panel(page)).toContainText('Without a coach you won');
@@ -182,7 +180,8 @@ test('no plan that works: Go without a coach makes steps 3 and 4 not needed, the
   await step(page, 4, 'ask your coach for your first plan', 'not needed');
   expect(await setupDone(email)).toContain('no_coach');
   await expect(page.getByRole('region', { name: 'Today' })).toContainText('Build a workout or campaign in the planner');
-  // Step 1 ticks from the home-screen app, step 2 was kept: every step is done or not needed, so the panel goes.
+  // Step 1 ticks from the home-screen app; once step 2 is done too, every step is done or not needed, so the panel goes.
+  await sql(`update public.profiles set setup_done = setup_done || array['notifications'] where id = $1`, [me]);
   await page.reload();
   await expect(page.getByText('Hi, Free Fay')).toBeVisible();
   await expect(panel(page)).toHaveCount(0);
