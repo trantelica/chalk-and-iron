@@ -67,7 +67,7 @@ export default function AddToHome() {
   return (
     <main className="page walk">
       <h1>Add to Home Screen</h1>
-      <p className="lead walk-for">{IPHONE_IN_SAFARI}</p>
+      <p className="walk-for">{IPHONE_IN_SAFARI}</p>
       <div className="lab" aria-live="polite">Step {at + 1} of {STEPS.length}</div>
       <Picture shot={step.shot} />
       <p className="lead walk-line">{step.line}</p>

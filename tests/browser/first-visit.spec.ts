@@ -170,7 +170,8 @@ test('no plan that works: Go without a coach makes steps 3 and 4 not needed, the
   await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
   const email = await register(page, 'Free Fay');
   const me = (await profileRow(email)).id as string;
-  await sql(`update public.profiles set setup_done = array['notifications'] where id = $1`, [me]);
+  await expect.poll(async () => await setupDone(email)).toEqual(['home_screen']); // the first visit's own save has landed
+  await sql(`update public.profiles set setup_done = array['notifications','home_screen'] where id = $1`, [me]);
   await page.reload();
   await expect(panel(page)).toBeVisible();
   await panel(page).getByText('No ChatGPT or Claude plan that works?').click();
