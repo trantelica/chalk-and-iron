@@ -26,7 +26,7 @@ async function newInvite(name: string) {
   return code;
 }
 const panel = (page: Page) => page.getByRole('region', { name: 'Get set up' });
-const step = (page: Page, n: number, name: string, state: 'done' | 'to do') => expect(panel(page).getByRole('listitem', { name: `Step ${n}, ${name}, ${state}` })).toBeVisible();
+const step = (page: Page, n: number, name: string, state: 'done' | 'to do' | 'not needed') => expect(panel(page).getByRole('listitem', { name: `Step ${n}, ${name}, ${state}` })).toBeVisible();
 const setupDone = async (email: string) => ((await profileRow(email)).setup_done as string[]).slice().sort();
 
 test('the Join page says the email is only the account name, and in three lines what the admin and the coach can see', async ({ page }) => {
@@ -55,6 +55,8 @@ test.describe('on an iPhone in Safari', () => {
 
     await page.waitForURL('**/register/add-to-home');
     await expect(page.getByRole('heading', { name: 'Add to Home Screen' })).toBeVisible();
+    await expect(page.locator('main')).toContainText('iPhone, in Safari');
+    await expect(page.locator('main')).toContainText('Or bookmark this page and come back any time.');
     const main = page.locator('main');
     const lines = [
       ['Step 1 of 6', 'Tap the three-line button at the bottom left.'],
@@ -79,8 +81,14 @@ test.describe('on an iPhone in Safari', () => {
     await page.getByRole('link', { name: 'Skip for now' }).click();
     await page.waitForURL('**/app');
     await expect(panel(page)).toBeVisible();
+    await expect(panel(page)).toContainText('iPhone, in Safari');
     await panel(page).getByRole('link', { name: 'Show me how' }).click();
     await page.waitForURL('**/register/add-to-home');
+    // It has its own address that works any time, even signed out (a bookmark, or Skip for now and back).
+    await page.context().clearCookies();
+    await page.goto('/register/add-to-home');
+    await expect(page.getByRole('heading', { name: 'Add to Home Screen' })).toBeVisible();
+    await expect(page.locator('main')).toContainText('Step 1 of 6');
   });
 });
 
@@ -145,15 +153,42 @@ test('Get set up: four steps from real state, kept, hidden when closed, and show
   await expect(panel(page)).toHaveCount(0);
   expect(await setupDone(email)).toContain('dismissed');
 
-  // Settings > Account > Show setup steps brings it back.
+  // Settings > Getting started > Show setup steps brings it back.
   await page.getByRole('link', { name: 'Settings' }).click();
   await page.waitForURL('**/app/settings');
   await expect(page.locator('main')).toContainText('Settings app, tap Focus');
+  await expect(page.getByRole('heading', { name: 'Getting started' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Account' })).toHaveCount(0); // "Account" is the planner's page for deleting
   await page.getByRole('button', { name: 'Show setup steps' }).click();
   await expect(page.getByText('The setup steps are back on Home.')).toBeVisible();
   expect(await setupDone(email)).not.toContain('dismissed');
   await page.goto('/app');
   await expect(panel(page)).toBeVisible();
+});
+
+test('no plan that works: Go without a coach makes steps 3 and 4 not needed, the panel finishes, and it can be undone', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+  const email = await register(page, 'Free Fay');
+  const me = (await profileRow(email)).id as string;
+  await sql(`update public.profiles set setup_done = array['notifications'] where id = $1`, [me]);
+  await page.reload();
+  await expect(panel(page)).toBeVisible();
+  await panel(page).getByText('No ChatGPT or Claude plan that works?').click();
+  await expect(panel(page)).toContainText('Without a coach you won');
+  await expect(panel(page)).toContainText('Still works:');
+  await panel(page).getByRole('button', { name: 'Go without a coach' }).click();
+  await step(page, 3, 'set up your coach on a computer', 'not needed');
+  await step(page, 4, 'ask your coach for your first plan', 'not needed');
+  expect(await setupDone(email)).toContain('no_coach');
+  await expect(page.getByRole('region', { name: 'Today' })).toContainText('Build a workout or campaign in the planner');
+  // Step 1 ticks from the home-screen app, step 2 was kept: every step is done or not needed, so the panel goes.
+  await page.reload();
+  await expect(page.getByText('Hi, Free Fay')).toBeVisible();
+  await expect(panel(page)).toHaveCount(0);
+  // Undo from Coach setup, so a coach can still be set up later.
+  await page.goto('/planner/coach-setup');
+  await page.getByRole('button', { name: 'Set up a coach after all' }).click();
+  await expect.poll(async () => await setupDone(email)).not.toContain('no_coach');
 });
 
 test('the panel disappears by itself when all four steps are done', async ({ page }) => {

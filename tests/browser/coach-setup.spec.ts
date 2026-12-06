@@ -81,18 +81,26 @@ test('Coach setup: the intake saves, the link is kept, the test turns Connected,
   await expect(page.getByRole('textbox', { name: 'Your own priority 3rd' })).toHaveCount(0);
   expect((await coachRow(me)).priorities).toEqual([{ value: 'strength' }, { value: 'other', text: 'Rock climbing' }]);
 
-  // The plain lines at the top: a computer, the plans, the passkey code, ChatGPT's warning.
+  // The plain lines at the top: where the coach is connected, the plans, ChatGPT's warning.
+  // Nothing tells a signed-in person to open this page or how to sign in (the phone's Get set up and the invite do).
+  await expect(page.getByText('You connect your coach in step 2.')).toBeVisible();
+  await expect(page.getByRole('note', { name: 'Open on a computer' })).toBeHidden(); // a computer-sized screen
   const before = page.getByRole('region', { name: 'Before you start' });
-  await expect(before).toContainText('Do this on a computer');
   await expect(before).toContainText('Which plan you need');
-  await expect(before).toContainText('scan');
   await expect(before).toContainText("ChatGPT's warning");
+  await expect(before).not.toContainText('Do this on a computer');
+  await expect(before).not.toContainText('scan');
 
   // Step 2: the connector link and one set of steps for each coach app, with marked placeholders for screenshots.
   await expect(page.getByRole('textbox', { name: 'Connector link' })).toHaveValue('http://localhost:3000/mcp');
+  // Each app's steps sit under a heading that opens and closes, closed at first.
+  await expect(page.getByRole('list', { name: 'Steps for ChatGPT' })).toBeHidden();
+  await page.getByText('ChatGPT, step by step').click();
   await expect(page.getByRole('list', { name: 'Steps for ChatGPT' })).toBeVisible();
   await expect(page.locator('figure.shot').first()).toBeVisible(); // a real screenshot, or a marked placeholder until it arrives
-  await page.getByRole('button', { name: 'Claude', exact: true }).click();
+  await page.getByText('ChatGPT, step by step').click();
+  await expect(page.getByRole('list', { name: 'Steps for ChatGPT' })).toBeHidden();
+  await page.getByText('Claude, step by step').click();
   await expect(page.getByRole('list', { name: 'Steps for Claude' })).toBeVisible();
 
   // Step 3: the instructions to copy.
@@ -348,4 +356,28 @@ test('Gym weights on a phone: set with taps, kept in the notes beside other note
   await expect(page.getByRole('checkbox', { name: /typical weights/ })).toBeChecked();
   await page.getByRole('button', { name: /^Add gym with \d+ items$/ }).click();
   await expect.poll(() => notesOf('Hotel gym')).toContain('Weights: Dumbbells 5 to 50 lb in 5 lb steps. Kettlebells none. Plates none.');
+});
+
+test('on a phone-sized screen Coach setup says to use a computer', async ({ page }) => {
+  await register(page, 'Phone Pat');
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/planner/coach-setup');
+  await expect(page.getByRole('note', { name: 'Open on a computer' })).toContainText('Open this page on a computer');
+});
+
+test('no plan that works: go without a coach, kept as no_coach, finishes Get set up, and can be undone', async ({ page }) => {
+  const me = await register(page, 'No Coach Nia');
+  const kept = async () => (await sql<{ setup_done: string[] }>(`select setup_done from public.profiles where id = $1`, [me]))[0].setup_done;
+  await page.goto('/planner/coach-setup');
+  const box = page.getByRole('region', { name: 'No coach' });
+  await box.getByText('No ChatGPT or Claude plan that works?').click();
+  await expect(box).toContainText('Plans written for you.');
+  await expect(box).toContainText('The weekly check-in.');
+  await expect(box).toContainText('Log workouts and cardio on the phone, with rest alerts.');
+  await box.getByRole('button', { name: 'Go without a coach' }).click();
+  await expect(box).toContainText('You chose to go without a coach.');
+  await expect.poll(kept).toContain('no_coach');
+  await box.getByRole('button', { name: 'Set up a coach after all' }).click();
+  await expect(box.getByText('No ChatGPT or Claude plan that works?')).toBeVisible();
+  await expect.poll(kept).not.toContain('no_coach');
 });

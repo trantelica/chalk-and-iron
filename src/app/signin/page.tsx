@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { signInWithPasskey } from '@/components/passkey';
 import { browserClient } from '@/lib/supabase/browser';
 import { safeNext } from '@/lib/return-path';
-import { COACH_SETUP_PATH, COMPUTER_SIGN_IN, isComputer, isHomeScreenApp } from '@/lib/setup-steps';
+import { COACH_SETUP_PATH, COMPUTER_SIGN_IN, NO_COACH, isComputer, isHomeScreenApp } from '@/lib/setup-steps';
 
 type Where = 'phone' | 'home-screen' | 'computer';
 
@@ -17,7 +17,7 @@ async function landing(): Promise<string> {
     sb.from('profiles').select('setup_done').maybeSingle(),
   ]);
   const kept = ((prof.data as { setup_done?: string[] } | null)?.setup_done) ?? [];
-  const connected = kept.includes('coach') || (!!grants && !grants.error && (grants.data ?? []).length > 0);
+  const connected = kept.includes('coach') || kept.includes(NO_COACH) || (!!grants && !grants.error && (grants.data ?? []).length > 0);
   return connected ? '/planner' : COACH_SETUP_PATH;
 }
 

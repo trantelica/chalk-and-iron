@@ -2,14 +2,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { keyFor, pushSupported, readStore, turnOnRestAlerts } from '@/lib/phone-store';
-import { COACH_SETUP_PATH, COMPUTER_SIGN_IN, FOCUS_HOWTO, SETUP_DISMISSED, SETUP_STEPS, isHomeScreenApp, type SetupStep } from '@/lib/setup-steps';
+import { NoCoachContent } from '@/components/no-coach';
+import { COACH_SETUP_PATH, COMPUTER_SIGN_IN, FOCUS_HOWTO, IPHONE_IN_SAFARI, NO_COACH, SETUP_DISMISSED, SETUP_STEPS, isHomeScreenApp, type SetupStep } from '@/lib/setup-steps';
 
 // Home's "Get set up" panel (stage 6B, spec Section 5). Four steps that tick
 // themselves from real state: the app running from the home screen, this
 // phone allowed to send notifications, a coach app connected, and a first plan
 // accepted. A step once seen done is kept in profiles.setup_done, so it stays
 // ticked. The panel hides when all four are done or when closed; Settings >
-// Show setup steps brings it back.
+// Getting started > Show setup steps brings it back. A person with no plan that
+// can add a connector can choose to go without a coach (`no_coach`): steps 3 and
+// 4 then count as not needed, so the panel can finish.
 
 type Done = Record<SetupStep, boolean>;
 
@@ -60,7 +63,9 @@ export function SetupPanel() {
   }, [live, kept, userId, save]);
 
   if (!live || kept === null) return null;
-  const done = (s: SetupStep) => live[s] || kept.includes(s);
+  const have = kept;
+  const noCoach = have.includes(NO_COACH);
+  const done = (s: SetupStep) => live[s] || kept.includes(s) || (noCoach && (s === 'coach' || s === 'plan'));
   if (kept.includes(SETUP_DISMISSED) || SETUP_STEPS.every(done)) return null;
 
   async function allow() {
@@ -68,7 +73,11 @@ export function SetupPanel() {
     try { setMsg(await turnOnRestAlerts(userId)); await read(userId); } catch (e) { setMsg((e as Error).message); }
   }
   const mark = (s: SetupStep) => <span aria-hidden="true">{done(s) ? '✓' : '○'}</span>;
-  const state = (s: SetupStep) => (done(s) ? 'done' : 'to do');
+  const state = (s: SetupStep) => (noCoach && (s === 'coach' || s === 'plan') && !live[s] && !kept.includes(s) ? 'not needed' : done(s) ? 'done' : 'to do');
+  async function chooseNoCoach(on: boolean) {
+    const list = on ? [...have.filter((k) => k !== NO_COACH), NO_COACH] : have.filter((k) => k !== NO_COACH);
+    await save(list);
+  }
 
   return (
     <section className="panel setup" aria-label="Get set up">
@@ -80,7 +89,7 @@ export function SetupPanel() {
       <ol className="setup-steps">
         <li aria-label={`Step 1, add to Home Screen, ${state('home_screen')}`}>
           {mark('home_screen')} <strong>Add to Home Screen.</strong>
-          {!done('home_screen') && <div className="muted">Rest alerts need it. <a href="/register/add-to-home">Show me how</a></div>}
+          {!done('home_screen') && <div className="muted"><strong>{IPHONE_IN_SAFARI}.</strong> Rest alerts need it. <a href="/register/add-to-home">Show me how</a></div>}
         </li>
         <li aria-label={`Step 2, allow notifications, ${state('notifications')}`}>
           {mark('notifications')} <strong>Allow notifications.</strong>
@@ -100,6 +109,11 @@ export function SetupPanel() {
               <div>{COMPUTER_SIGN_IN}</div>
             </div>
           )}
+          {!live.coach && !kept.includes('coach') && (
+            noCoach
+              ? <div className="muted">Not needed: you chose no coach. <button type="button" className="btn small" onClick={() => void chooseNoCoach(false)}>Set up a coach after all</button></div>
+              : <NoCoachContent on={false} onChange={(on) => void chooseNoCoach(on)} />
+          )}
         </li>
         <li aria-label={`Step 4, ask your coach for your first plan, ${state('plan')}`}>
           {mark('plan')} <strong>Ask your coach for your first plan.</strong>
@@ -110,7 +124,7 @@ export function SetupPanel() {
   );
 }
 
-/** Settings > Account: brings the panel back on Home. */
+/** Settings > Getting started: brings the panel back on Home. */
 export function ShowSetupSteps() {
   const sb = browserClient();
   const [msg, setMsg] = useState('');

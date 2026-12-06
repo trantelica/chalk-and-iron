@@ -7,7 +7,8 @@ import { CoachLinkBox, ConnectedApps, ConnectionTest, useCoachLink } from '@/com
 import { COACH_INSTRUCTIONS } from '@/lib/coach-instructions';
 import { CHECK_SETUP_REPLY } from '@/lib/coach-guide';
 import { CoachGuide } from '@/components/coach-guide';
-import { COACH_SETUP_PATH, COMPUTER_SIGN_IN } from '@/lib/setup-steps';
+import { Collapsible } from '@/components/collapsible';
+import { NoCoachBox } from '@/components/no-coach';
 
 // Coach setup (spec Section 5, "Browser planner: new screens"), in order: the
 // coach intake, connecting ChatGPT or Claude, the coach instructions to copy,
@@ -57,10 +58,8 @@ export default function CoachSetup() {
   const intake = useIntake();
   const coachLink = useCoachLink();
   const [origin, setOrigin] = useState('');
-  const [app, setApp] = useState<'chatgpt' | 'claude'>('chatgpt');
   useEffect(() => setOrigin(window.location.origin), []);
   const connector = `${origin}/mcp`;
-  const steps = app === 'chatgpt' ? CHATGPT : CLAUDE;
 
   return (
     <>
@@ -68,11 +67,14 @@ export default function CoachSetup() {
         Set up your coach in order. Your coach is your own ChatGPT or Claude project: you talk to it there, not inside Chalk and Iron. Chalk and Iron receives the coach&apos;s cards for you to accept or decline. It reads your training in Chalk and Iron and can only propose changes: nothing changes until you accept it in the app. Nothing on this page calls an AI service.
       </div>
 
+      <div className="notice phone-only" role="note" aria-label="Open on a computer">Open this page on a computer. ChatGPT and Claude add connectors only on their websites.</div>
+      <div><strong>You connect your coach in step 2.</strong></div>
+
+      <NoCoachBox />
+
       <section className="pbox setup-step" aria-label="Before you start">
         <h2>Before you start</h2>
         <ul className="how-list">
-          <li><strong>Do this on a computer.</strong> ChatGPT and Claude can add a connector only on their websites (chatgpt.com and claude.ai), not in their phone apps. Open <strong>{origin ? `${origin}${COACH_SETUP_PATH}` : 'this page'}</strong> in your computer&apos;s browser.</li>
-          <li><strong>Signing in on the computer.</strong> {COMPUTER_SIGN_IN} Nothing to type.</li>
           <li><strong>Which plan you need.</strong> Claude: every plan, including Free, can add a custom connector (on Team and Enterprise, an owner adds it for everyone). ChatGPT: Pro works (read and propose, tested by the app&apos;s builder). Business, Enterprise and Edu plans can add connectors, per ChatGPT&apos;s help pages. Plus is not stated, so try it: if ChatGPT will not let you add a connector, use Claude. Free ChatGPT cannot.</li>
           <li><strong>ChatGPT&apos;s warning.</strong> When you add a connector of your own, ChatGPT shows a risk warning (with a box to tick) saying that an unknown connector could be unsafe. That is ChatGPT&apos;s standard message for every connector you add yourself. This one is your own Chalk and Iron, so it is safe to continue. It can only read your training and send cards that wait for your OK. If ChatGPT also asks you to approve a card from your coach, choose to allow it.</li>
         </ul>
@@ -94,18 +96,19 @@ export default function CoachSetup() {
             <CopyButton text={connector} label="Copy the link" />
           </div>
         </div>
-        <div className="app-pick" role="group" aria-label="Which coach app">
-          <button className={`btn ${app === 'chatgpt' ? 'selected' : ''}`} aria-pressed={app === 'chatgpt'} onClick={() => setApp('chatgpt')}>ChatGPT</button>
-          <button className={`btn ${app === 'claude' ? 'selected' : ''}`} aria-pressed={app === 'claude'} onClick={() => setApp('claude')}>Claude</button>
-        </div>
-        <ol className="how-list" aria-label={`Steps for ${app === 'chatgpt' ? 'ChatGPT' : 'Claude'}`}>
-          {steps.map((s, i) => (
-            <li key={i}>
-              <div>{s.text}</div>
-              {s.shot && <Screenshot shot={s.shot} />}
-            </li>
-          ))}
-        </ol>
+        <div><strong>Open the one you use:</strong></div>
+        {([['ChatGPT', CHATGPT], ['Claude', CLAUDE]] as [string, Step[]][]).map(([name, list]) => (
+          <Collapsible key={name} className="coll-box" title={`${name}, step by step`} summary={`${list.length} steps, with pictures`}>
+            <ol className="how-list" aria-label={`Steps for ${name}`}>
+              {list.map((s, i) => (
+                <li key={i}>
+                  <div>{s.text}</div>
+                  {s.shot && <Screenshot shot={s.shot} />}
+                </li>
+              ))}
+            </ol>
+          </Collapsible>
+        ))}
         <div className="muted">The apps change their menus now and then. If a name differs a little, look for the closest one. Connecting needs a plan that allows your own connectors (see Before you start).</div>
       </section>
 

@@ -102,7 +102,9 @@ export default async function PhoneHome() {
           </>
         ) : (
           <div className="muted">
-            {!c && !((p as { setup_done?: string[] }).setup_done ?? []).includes('plan')
+            {!c && ((p as { setup_done?: string[] }).setup_done ?? []).includes('no_coach')
+              ? 'Nothing planned yet. Build a workout or campaign in the planner on a computer, or start another workout below.'
+              : !c && !((p as { setup_done?: string[] }).setup_done ?? []).includes('plan')
               ? 'Nothing planned yet. Your coach makes your plans, and connecting it takes a computer: see step 3 of Get set up (Settings > Show setup steps brings it back).'
               : c ? 'Nothing planned today: a rest day in your campaign.' : 'No workout planned for today. Planned days arrive with the planner and your coach.'}
           </div>

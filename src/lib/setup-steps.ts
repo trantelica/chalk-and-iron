@@ -6,6 +6,10 @@ export const SETUP_STEPS = ['home_screen', 'notifications', 'coach', 'plan'] as 
 export type SetupStep = (typeof SETUP_STEPS)[number];
 /** Kept in profiles.setup_done beside the step names: the person closed the panel. */
 export const SETUP_DISMISSED = 'dismissed';
+/** Kept in profiles.setup_done: the person has no ChatGPT or Claude plan that can add a
+ *  connector and chose to go without a coach. Steps 3 and 4 then count as not needed.
+ *  Removing it brings them back. */
+export const NO_COACH = 'no_coach';
 
 /** True when the app runs from the home screen rather than in a Safari tab. */
 export function isHomeScreenApp(): boolean {
@@ -42,3 +46,20 @@ export const COACH_SETUP_PATH = '/planner/coach-setup';
  *  shows only when the computer has no passkey of its own (a Mac on the same
  *  Apple Account already has it through iCloud and uses Touch ID). */
 export const COMPUTER_SIGN_IN = 'Sign in with your passkey. If a code appears, scan it with your iPhone.';
+
+/** The words every newcomer screen uses for who the walk-through is for. */
+export const IPHONE_IN_SAFARI = 'iPhone, in Safari';
+
+/** What a person goes without if they have no coach (spec Section 4: the coach is the only
+ *  thing that writes plans, sends cards and makes the weekly check-in). */
+export const NO_COACH_LOSE = [
+  'Plans written for you.',
+  'Coach cards: the coach\'s suggested changes.',
+  'The weekly check-in.',
+];
+/** What still works, all built and not needing a coach. */
+export const NO_COACH_KEEP = [
+  'Build your own exercises, workouts and campaigns in the planner on a computer.',
+  'Log workouts and cardio on the phone, with rest alerts.',
+  'Your records, history and graphs.',
+];
