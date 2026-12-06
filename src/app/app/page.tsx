@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { signInPath } from '@/lib/return-path';
 import Link from 'next/link';
 import { serverClient } from '@/lib/supabase/server';
 import { HomeActions } from './home-actions';
@@ -22,7 +23,7 @@ const STATE: Record<DayState, string> = { done: 'Done', missed: 'Missed', today:
 export default async function PhoneHome() {
   const supabase = await serverClient();
   const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) redirect('/signin');
+  if (!auth.user) redirect(signInPath('/app'));
   const { data: p } = await supabase
     .from('profiles')
     .select('display_name, is_admin, reset_notice_at, delete_requested_at, time_zone, coach_link, setup_done')

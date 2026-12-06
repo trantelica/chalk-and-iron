@@ -26,6 +26,7 @@ async function register(page: Page, name: string) {
   await page.goto(`/register#code=${code}`);
   await page.getByLabel('Email').fill(email);
   await page.getByRole('button', { name: 'Create passkey' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
   await page.waitForURL('**/app');
   return (await sql<{ id: string; time_zone: string }>(`select id, time_zone from public.profiles where email = $1`, [email]))[0];
 }

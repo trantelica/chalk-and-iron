@@ -1075,23 +1075,27 @@ Once the pull request is merged and the live app has rebuilt (about two minutes)
 
 ## 45. Phase 6, stage 6B: the first visit on the phone
 
-Pull request: stage 6B. **No SQL to run:** `profiles.setup_done` already exists. Takes effect after the merge, when Vercel has built `main`.
+Pull requests: stage 6B, and its fix after the first friend test (5 Dec 2026). **No SQL to run:** `profiles.setup_done` already exists. Takes effect after the merge, when Vercel has built `main`. Your iPhone already has a Chalk and Iron icon for your own account: these steps add a second icon for a second, test account. Whenever Face ID offers a choice of passkey, pick the test account's (its name is the second email).
 
 ### BT. On your iPhone, a second email address of yours, after the merge
 
-1. [ ] On a computer, open https://chalkandiron.vercel.app/planner/admin, create an invite, and send its text to yourself. **Passes:** the text's step 5 says setting up your coach needs a computer and gives the address https://chalkandiron.vercel.app/planner/coach-setup.
-2. [ ] On the iPhone, open the invite link in **Safari**. **Passes:** under the email box there are three lines: the admin sees only your name, email and join date; your coach sees only what you allow; you can download or delete everything.
-3. [ ] Type a name and your second email, tap **Create passkey**, approve with Face ID. **Passes:** a page titled **Add to Home Screen** appears (not Home), saying Share, then Add to Home Screen, then open it from the home screen. **Fails:** you land on Home.
-4. [ ] Follow it: tap the **Share** button in Safari, **Add to Home Screen**, **Add**. Open **Chalk and Iron** from the home screen and sign in. **Passes:** Home shows **Get set up** under "Hi, your name", with four steps, and step 1 is ticked.
-5. [ ] Under Today, an empty account says to see step 3 of Get set up.
+1. [ ] **The invite text.** On a computer, open https://chalkandiron.vercel.app/planner/admin, click **Make invite**, and send the text that appears to yourself. **Passes:** the text is short, its step 2 says nothing is emailed, and its step 3 gives the address https://chalkandiron.vercel.app/planner/coach-setup and says "Sign in with your passkey. If a code appears, scan it with your iPhone."
+2. [ ] **The Join page.** On the iPhone, open the invite link in **Safari**. **Passes:** the page is titled **Join**; right under the **Email** box one line says "Just your account name. Nothing is emailed to you."; below it, three lines say what the admin and the coach can see.
+3. [ ] **Account ready.** Type a name and your second email, tap **Create passkey**, and approve with Face ID. **Passes:** the whole screen shows a big check mark in the middle with "Your account is ready." and "You're signed in." under it, a smaller "No email needed" line, and one big **Next** button at the bottom. **Fails:** you land anywhere else first.
+4. [ ] **Add to Home Screen, one step per screen.** Tap **Next**. **Passes:** the page is titled **Add to Home Screen**; under the title a small line says **Step 1 of 5**; below that one picture, one short line, and a big **Next** button. Tap **Next** through all five and read each: 1 "Tap ••• at the bottom right.", 2 "Tap Share.", 3 "Tap Add to Home Screen.", 4 "Keep Open as Web App on. Tap Add.", 5 "Find Chalk and Iron on your Home Screen. Tap it." with "It asks for Face ID one last time. That's expected." Step 5 has no Next. **Back** (small, bottom left) goes back one step.
+5. [ ] **Do the steps.** Go back to **Step 1** and follow them in Safari: the **•••** button at the bottom right of Safari, then **Share**, then **Add to Home Screen** (if you don't see it, tap **More** or scroll down), keep **Open as Web App** on, then **Add** at the top right. **Passes:** each picture matches what Safari shows (tell the coding agent any word that differs), and a new **Chalk and Iron** icon appears on your Home Screen.
+6. [ ] **The last Face ID.** Tap the new icon. **Passes:** the first words at the top are "One last Face ID and you're in."; tap **Sign in** and approve with Face ID. You land on Home.
+7. [ ] **Home.** **Passes:** at the top, "Hi, your name"; just under it a box headed **Get set up** with four steps, and step 1 (**Add to Home Screen**) shows a check mark.
+8. [ ] **The Today card.** Below the Get set up box is the **Today** card (the one headed "Today"). **Passes:** for this new account it starts "Nothing planned yet" and says to see step 3 of Get set up.
 
-### BU. On your iPhone, from the home-screen app
+### BU. On your iPhone, from the home-screen app (the test account)
 
-1. [ ] On Home, tap **Allow notifications** in step 2 and allow. **Passes:** step 2 ticks. Read the Focus mode lines: open **Settings** (the iPhone's gray gear), tap **Focus**, tap the Focus you use, tap **Apps** under Allow Notifications From, tap **Add**. **Passes:** Chalk and Iron is in the list and the written path matches your screens. Tell the agent any word that differs.
-2. [ ] Read step 3. **Passes:** it says to open https://chalkandiron.vercel.app/planner/coach-setup on a computer, choose Sign in, and scan the code with the iPhone. Try it on a computer. **Passes:** it signs you in.
-3. [ ] Tap **Hide** on the panel. **Passes:** it disappears and stays gone after you close and reopen the app.
-4. [ ] Open **Settings** (the button at the bottom of Home), scroll to **Account**, tap **Show setup steps**, then go back to Home. **Passes:** the panel is back. Settings, Notifications also shows the Focus lines.
-5. [ ] Delete the second account from the admin page when you are done.
+1. [ ] **Step 2, notifications.** In the **Get set up** box on Home, step 2 (**Allow notifications**) has a button of the same name: tap it and choose **Allow**. **Passes:** step 2 shows a check mark. Then, under where step 2 was, tap **Use a Focus mode?** (if you allowed first and it disappeared, find the same lines in **Settings**, under **Notifications**). Follow the lines on the iPhone: open the **Settings** app (the gray gear), tap **Focus**, tap the Focus you use, tap **Apps** under Allow Notifications From, tap **Add**. **Passes:** Chalk and Iron is in the list and the written path matches your screens. Tell the coding agent any word that differs.
+2. [ ] **Step 3, the computer.** Read step 3 (**Set up your coach on a computer**) in the Get set up box. **Passes:** it says to open https://chalkandiron.vercel.app/planner/coach-setup on a computer, and "Sign in with your passkey. If a code appears, scan it with your iPhone." On your Mac, open that address in Safari. **Passes:** the sign-in page says the same line; click **Sign in**; your Mac either signs in with Touch ID (its iCloud Keychain already has the passkey) or shows a code to scan with the iPhone's camera. Either way you land on **Coach setup** (the page with the **Before you start** box), not the phone screens. **Fails:** you land on Home with the phone layout.
+3. [ ] **Signing in on the computer without an address.** On the Mac, click **Menu** (top right of the planner), then **Settings**, then **Sign out** (at the bottom of Settings). On the sign-in page, click **Sign in** again. **Passes:** you land on Coach setup again (no coach is connected yet).
+4. [ ] **Hide.** Back on the iPhone, tap **Hide** (top right of the Get set up box). **Passes:** the box disappears and stays gone after you close and reopen the app.
+5. [ ] **Show it again.** On Home, tap **Settings** (the button at the bottom of Home), scroll to **Account**, tap **Show setup steps**, then go back to Home. **Passes:** the Get set up box is back under "Hi, your name". In Settings, the **Notifications** section also shows the Focus lines.
+6. [ ] **Clean up.** Delete the test account from https://chalkandiron.vercel.app/planner/admin when you are done, and remove its icon from your Home Screen (press and hold the icon, **Remove App**, **Delete from Home Screen**).
 
 ## 46. Phase 6, stage 6C: Coach setup for a newcomer
 
@@ -1114,7 +1118,7 @@ Use your computer, not the iPhone. Use the Test Account or your own account; the
 
 ### BW. On your computer and iPhone, after the merge (Nate)
 
-1. [ ] Open https://chalkandiron.vercel.app/planner/coach-setup. **Passes:** at the top a **Before you start** box says to do this on a computer, which plans can add a connector, how to sign in on a computer by scanning the code with your iPhone, and what ChatGPT's warning means.
+1. [ ] Open https://chalkandiron.vercel.app/planner/coach-setup. **Passes:** at the top a **Before you start** box says to do this on a computer, which plans can add a connector, how to sign in on a computer ("Sign in with your passkey. If a code appears, scan it with your iPhone."), and what ChatGPT's warning means.
 2. [ ] **Refresh the ChatGPT connector** (the coach's tool wording changed): in ChatGPT go to your name, **Settings**, **Apps** (or **Plugins**), **Chalk and Iron**, then **Refresh**.
 3. [ ] **Run E13 in ChatGPT.** Use an empty coach profile (ask the agent to reset the Test Account to "empty profile" first). In a chat inside your coach project say "Let's get started" and answer the intake. **Passes:** the first profile card arrives in **Proposals** and ChatGPT shows **no "Suspicious Instruction" warning**. **Fails:** it still shows one; copy its exact words to the agent. (If ChatGPT only asks you once to allow the tool, that is its normal permission question, not the warning.)
 

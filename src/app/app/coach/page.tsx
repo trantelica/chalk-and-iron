@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { signInPath } from '@/lib/return-path';
 import Link from 'next/link';
 import { serverClient } from '@/lib/supabase/server';
 import { BackToWorkout } from '@/components/back-to-workout';
@@ -13,7 +14,7 @@ import { CoachGuide } from '@/components/coach-guide';
 export default async function CoachScreen() {
   const supabase = await serverClient();
   const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) redirect('/signin');
+  if (!auth.user) redirect(signInPath('/app/coach'));
   const { data: p } = await supabase.from('profiles').select('coach_link').maybeSingle();
   const link = safeCoachLink((p as { coach_link?: string | null } | null)?.coach_link);
   return (

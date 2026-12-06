@@ -45,15 +45,18 @@ test('register with a passkey, sign in with it, and a reset refuses the old one 
   await page.goto(`/register#code=${await invite('Robin')}`);
   await page.getByLabel('Email').fill(email);
   await page.getByRole('button', { name: 'Create passkey' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
   await page.waitForURL('**/app');
   await expect(page.getByText('Hi, Robin')).toBeVisible();
   expect(await passkeys.count()).toBe(1);
   await expect(page.getByText('You have no passkey yet')).toHaveCount(0);
 
-  // Sign out, and back in with the passkey alone.
+  // Sign out, and back in with the passkey alone. On a computer, with no coach
+  // connected yet, sign-in opens Coach setup.
   await signOut(page);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await page.waitForURL('**/app');
+  await page.waitForURL('**/planner/coach-setup');
+  await page.goto('/app');
   await expect(page.getByText('Hi, Robin')).toBeVisible();
 
   // Robin is made an admin and resets their own sign-in through the app's server,
@@ -84,8 +87,9 @@ test('register with a passkey, sign in with it, and a reset refuses the old one 
   await expect(page.getByText('Action required: reconnect your coach.')).toBeVisible();
   expect(await passkeys.count()).toBe(1);
 
-  // And the new passkey signs in.
+  // And the new passkey signs in, back to the page asked for.
   await signOut(page);
+  await page.goto('/signin?next=%2Fapp');
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL('**/app');
   await expect(page.getByText('Hi, Robin')).toBeVisible();

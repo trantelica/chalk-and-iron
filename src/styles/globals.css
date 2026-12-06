@@ -524,6 +524,47 @@ textarea.is-saved { border-color: var(--accent); }
 .setup-steps { list-style: none; padding-left: 0; }
 .setup-steps ol { padding-left: 18px; margin: 4px 0; display: flex; flex-direction: column; gap: 4px; }
 .setup-steps li > .btn { margin-top: 6px; }
+.setup-steps details { margin-top: 4px; }
+.setup-steps summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+
+/* The 6B fix (5 Dec 2026): big, plain first-visit screens. One short line in
+   large type; the account-ready check; and the Add to Home Screen walk-through,
+   one picture per step. Sizes are fixed, so no skin moves anything. */
+.lead { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; color: var(--text); }
+.ready { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 24px 0 8px; }
+.ready-mark { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; margin-bottom: 8px; }
+.walk .btn.primary { width: 100%; }
+/* The line and the tip keep the same room on every step, so Next never moves. */
+.walk-line { min-height: 56px; }
+.walk-hint { margin: 0; min-height: 40px; }
+.walk-shot { margin: 0; min-height: 300px; display: flex; justify-content: center; align-items: center; }
+.walk-shot img { max-width: 100%; max-height: 52dvh; width: auto; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+/* The drawn stand-in for a screenshot: a phone outline with plain bars. */
+.mock-phone { position: relative; width: 168px; height: 300px; border: 3px solid var(--border); border-radius: 26px; background: var(--sheet); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-size: 11px; line-height: 14px; color: var(--text); }
+.mock-page { position: absolute; top: 28px; left: 14px; right: 14px; display: flex; flex-direction: column; gap: 10px; }
+.mock-bar { display: block; height: 10px; border-radius: 5px; background: var(--line); }
+.mock-bar.short { width: 60%; }
+.mock-address { margin: 0 8px 12px; height: 30px; border-radius: 15px; background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 12px; }
+.mock-url { color: var(--muted-text); }
+.mock-dots { min-width: 30px; height: 24px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.mock-target { outline: 3px solid var(--accent); outline-offset: 1px; color: var(--accent); font-weight: 700; }
+.mock-menu { position: relative; align-self: flex-end; width: 110px; margin: 0 8px 6px; padding: 6px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.mock-sheet { position: relative; margin: 0 4px 4px; padding: 10px 8px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.mock-sheet.tall { flex: 1; margin-top: 24px; justify-content: flex-start; }
+.mock-row { display: flex; align-items: center; gap: 6px; min-height: 22px; padding: 0 6px; border-radius: 6px; background: var(--sheet); }
+.mock-row.named, .mock-row.switch-row { min-height: 30px; }
+.mock-row.switch-row { justify-content: space-between; }
+.mock-sheet-top { display: flex; justify-content: space-between; padding: 0 2px 6px; }
+.mock-word { padding: 1px 4px; border-radius: 4px; }
+.mock-switch { width: 28px; height: 16px; border-radius: 8px; background: var(--line); }
+.mock-switch.on { background: var(--accent); }
+.mock-home { justify-content: flex-start; padding: 30px 14px; }
+.mock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; }
+.mock-app { display: block; width: 28px; height: 28px; border-radius: 8px; background: var(--line); }
+.mock-app.mine { background: var(--accent); }
+.mock-app.small { width: 18px; height: 18px; border-radius: 5px; }
+.mock-app-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; grid-column: span 2; }
+.mock-app-name { font-size: 10px; white-space: nowrap; }
 
 /* Time zone (stage 6A): the choice in Settings and the notice on Home. The
    list scrolls inside a fixed height, so a search moves nothing below it. */

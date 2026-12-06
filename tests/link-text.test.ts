@@ -9,11 +9,15 @@ describe('ready-to-paste invite and reset text', () => {
   });
   it('an invite covers registering, the home screen, notifications and the coach', () => {
     const t = inviteText('Sam', 'https://x/register#code=1', when);
-    for (const part of ['Hi Sam', 'https://x/register#code=1', 'passkey', 'Add to Home Screen', 'notifications', 'coach', 'November 24']) expect(t).toContain(part);
+    for (const part of ['Hi Sam', 'https://x/register#code=1', 'passkey', 'Add to Home Screen', 'notifications', 'coach', 'nothing emailed', 'November 24']) expect(t).toContain(part);
   });
-  it('an invite says plainly that the coach is set up on a computer', () => {
-    const t = inviteText('Sam', 'https://x/register#code=1', when);
-    for (const part of ['needs a computer', 'https://chalkandiron.vercel.app/planner/coach-setup', 'scanning the code']) expect(t).toContain(part);
+  it('an invite sends the computer step to Coach setup on the same site, and a code only if one appears', () => {
+    const t = inviteText('Sam', 'https://chalk.example/register#code=1', when);
+    for (const part of ['on a computer', 'https://chalk.example/planner/coach-setup', 'Sign in with your passkey. If a code appears, scan it with your iPhone.']) expect(t).toContain(part);
+    expect(t).not.toContain('/signin');
+  });
+  it('an invite stays short', () => {
+    expect(inviteText('Sam', 'https://x/register#code=1', when).split('\n').length).toBeLessThanOrEqual(11);
   });
   it('a reset says the old sign-in is already off, and history is kept', () => {
     const t = resetText('Sam', 'https://x/reset#code=1', when);
