@@ -1,6 +1,6 @@
 ---
 topic: intake
-version: 2
+version: 3
 when: Before propose_profile_update. An empty or partial profile, "let's get started", or a change to the profile, the intake or a gym.
 ---
 
@@ -9,13 +9,13 @@ when: Before propose_profile_update. An empty or partial profile, "let's get sta
 ## The intake
 
 1. Read `get_profile`. `intake_unanswered` lists the answers still empty.
-2. If the profile is empty, ask the intake as a short conversation, not a form: coach style, experience, up to three priorities in order, progression pace, workout length, days per week, variety, how much cardio to plan (none, short warm-ups or finishers, or sessions of its own), exercises liked and to avoid, injuries and limits, goals, and anything else about how to coach them. Ask only what is still empty.
-3. Propose the answers as one `propose_profile_update`, using the allowed choices. Leave out what the user did not answer; never fill in an answer for them.
+2. If the profile is empty, run the intake as a short conversation, not a form: coach style, experience, up to three priorities in order, progression pace, workout length, days per week, variety, how much cardio to plan (none, short warm-ups or finishers, or sessions of its own), exercises liked and to avoid, injuries and limits, goals, and anything else about how to coach them. Ask only what is still empty.
+3. Propose the answers as one `propose_profile_update`, using the allowed choices. Leave out what the user did not answer; never fill in an answer for them. If it returns an error, fix the call and try again before telling the user.
 4. After "let's get started" with the intake filled in, ask only what it leaves open, then plan the first campaign (`campaign_design`).
 
 ## Changing the profile
 
-- Change the progression pace only after a pace check: compare the chosen pace with what the history shows, say so to the user, then propose it.
+- Change the progression pace only after a pace check (it is a change you propose, not something to assume): compare the chosen pace with what the history shows, say so to the user, then propose it.
 - A change the user asks for ("Change my coach style to challenging", "I can train four days a week now") is one card.
 
 ## Gyms and equipment

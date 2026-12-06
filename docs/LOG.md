@@ -189,3 +189,4 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 - **Phase 6 plan merged** (#110, on Nate's yes, 5 Dec).
 - **Stage 6D merged** (#111, on Nate's yes, 5 Dec; Sonnet 5.5, medium): typed names capitalized on entry (`src/rules/capitalize.ts`), and the bigger, denser Log set smoke without the round balls. Steps BX and BY.
 - **Stage 6B merged** (#113, on Nate's yes, 5 Dec; Sonnet 5.5, medium): the Join page's privacy note, the Add to Home Screen page, Home's Get set up panel with the Focus mode how-to, and the invite's computer step. Steps BT and BU.
+- **Stage 6C merged** (#112, on Nate's yes, 5 Dec; Sonnet 5.5, medium): Coach setup's Before you start box, ChatGPT's and Claude's new Plugins paths, Nate's six screenshots (captured 5 Dec), and `propose_profile_update` reworded with its rules in the `intake` guide. ChatGPT Pro is stated as working (read and propose), as tested by Nate. Step BW.

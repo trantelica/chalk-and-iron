@@ -317,20 +317,15 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     title: 'Propose a profile update',
     description: [
       'Propose changes to the user\'s coach profile (goals, injuries and limits, weekly schedule, notes and the intake: coach style, experience, priorities, progression pace, workout minutes, days per week, variety, cardio_plan (none, short or sessions), exercises liked, exercises to avoid, how to coach me), and or to a gym (add one, or edit one with its id or exact name). Nothing changes until the user accepts it in the app.',
-      'Read get_guide(\'intake\') first: it covers the intake, profile changes, gym equipment and gym weights.',
-      'Run the intake as a short conversation, then propose the answers as one profile update. Leave out what the user did not answer.',
-      'Change the progression pace only after a pace check: compare the chosen pace with what the history shows, say so to the user, and then propose it.',
-      'A gym\'s equipment is free text in the user\'s own words, not get_vocabulary values, and a gym can be large. Change it one item at a time with add_equipment and remove_equipment (never the whole list), after reading the gym with list_gyms. They are applied to the gym\'s list when the user accepts, so nothing added in the meantime is lost. When the user confirms they have equipment the gym does not list, add it to the gym here.',
-      'Write summary_lines as one clear line per change, for example "Add Rower and Sandbag to Big Gym" or "Remove Spin Bike from Big Gym". For a long list say how many, for example "Add 40 items to Big Gym: Rower, Sandbag and 38 more".',
-      'After it succeeds, tell the user it is waiting in the app for them to accept or decline. If it returns an error, fix the call and try again before telling the user.',
+      'For how to run the intake, change the progression pace, and work with gym equipment and gym weights, see get_guide(\'intake\').',
+      'A gym\'s equipment is free text in the user\'s own words, not get_vocabulary values. Use add_equipment and remove_equipment to add or remove single items (up to 500 each); they are applied to the gym\'s list when the user accepts, so nothing added in the meantime is lost. There is no whole-list field.',
+      'summary_lines is one clear line per change, for example "Add Rower and Sandbag to Big Gym" or "Remove Spin Bike from Big Gym". For a long list say how many, for example "Add 40 items to Big Gym: Rower, Sandbag and 38 more".',
+      'On success the card is waiting in the app for the user to accept or decline. On an invalid_input or not_found error the message says what to correct.',
     ].join(' '),
     brief: [
       { brief: 2, phrase: 'nothing changes until the user accepts it in the app' },
-      { brief: 6, phrase: 'run the intake as a short conversation' },
-      { brief: 5, phrase: 'only after a pace check' },
       { brief: 7, phrase: 'one clear line per change' },
       { brief: 2, phrase: 'waiting in the app' },
-      { brief: 6, phrase: 'fix the call and try again' },
     ],
   },
 };
@@ -374,9 +369,10 @@ export const GUIDE_BRIEF: Record<string, BriefItem[]> = {
     { brief: 7, phrase: 'weights in the user\'s units' },
   ],
   intake: [
-    { brief: 6, phrase: 'ask the intake as a short conversation' },
+    { brief: 6, phrase: 'run the intake as a short conversation' },
+    { brief: 6, phrase: 'fix the call and try again' },
     { brief: 6, phrase: 'propose the answers as one `propose_profile_update`' },
-    { brief: 5, phrase: 'change the progression pace only after a pace check' },
+    { brief: 5, phrase: 'only after a pace check' },
   ],
   after_decline: [
     { brief: 4, phrase: 'read the reason' },

@@ -22,16 +22,18 @@ type Step = { text: string; shot?: Shot };
 // shows a plainly marked placeholder. No app screen is drawn or invented here.
 const CHATGPT: Step[] = [
   { text: 'Open ChatGPT on the web (chatgpt.com) and sign in. Click your name at the bottom left, then Settings.' },
-  { text: 'Open Apps (it may be named Connectors), then Advanced settings, and switch on Developer mode. Developer mode is what lets ChatGPT use a connector you add yourself.', shot: { file: null, caption: 'ChatGPT: Settings, Apps, Advanced settings, Developer mode switched on' } },
-  { text: 'Go back to Apps and click Create (or Add). Name it Chalk and Iron, paste the connector link from above, and choose OAuth (sign-in) if it asks how it signs in. Click Create.', shot: { file: null, caption: 'ChatGPT: the new app form with the connector link pasted' } },
-  { text: 'ChatGPT opens a Chalk and Iron page. Sign in with your passkey if it asks, then press Allow.', shot: { file: null, caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
-  { text: 'Open your coach project in ChatGPT (or make one: Projects, New project). In the project, open its instructions and paste the instructions from step 3. In a chat inside the project, add Chalk and Iron from the tools or + menu so the coach can use it.', shot: { file: null, caption: 'ChatGPT: a project with the instructions pasted and Chalk and Iron switched on' } },
+  { text: 'Click Plugins, then Browse directory (top right). On that page click Add (top right), then Add custom MCP server.', shot: { file: 'chatgpt-1-add-app.png', caption: 'ChatGPT: Plugins, Browse directory, then Add and Add custom MCP server' } },
+  { text: 'Fill in the form. Name: Chalk and Iron. Description: leave what ChatGPT fills in. Connection: choose Server URL and paste the connector link from above. Authentication: choose OAuth, and leave Advanced OAuth settings alone. Below it ChatGPT says Custom MCP servers introduce risk: tick I understand and want to continue, then click Create.', shot: { file: 'chatgpt-2-new-app-form.png', caption: 'ChatGPT: the new custom MCP server form with the connector link pasted' } },
+  { text: 'ChatGPT opens a Chalk and Iron page. Sign in with your passkey if it asks (see the box above if you are on a computer), then press Allow.', shot: { file: 'approval-page.png', caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
+  { text: 'Open your coach project in ChatGPT (or make one: Projects, New project). Click the arrow beside the project\'s name, then Project settings, and paste the instructions from step 3 into Instructions.', shot: { file: 'chatgpt-3-project.png', caption: 'ChatGPT: Project settings, Instructions' } },
+  { text: 'In a chat inside the project, add Chalk and Iron from the tools or + menu so the coach can use it.' },
 ];
 const CLAUDE: Step[] = [
-  { text: 'Open Claude on the web (claude.ai) and sign in. Click your name, then Settings, then Connectors.' },
-  { text: 'Click Add custom connector. Name it Chalk and Iron, paste the connector link from above, and click Add.', shot: { file: null, caption: 'Claude: Add custom connector with the connector link pasted' } },
-  { text: 'Click Connect beside Chalk and Iron. Claude opens a Chalk and Iron page. Sign in with your passkey if it asks, then press Allow.', shot: { file: null, caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
-  { text: 'Open your coach project in Claude (or make one: Projects, New project). Open the project\'s instructions and paste the instructions from step 3. In a chat inside the project, make sure Chalk and Iron is switched on in the tools menu.', shot: { file: null, caption: 'Claude: a project with the instructions pasted and Chalk and Iron switched on' } },
+  { text: 'Open Claude on the web (claude.ai) and sign in. Click Plugins in the left menu (or your name, then Settings, then Plugins).' },
+  { text: 'Click Add (top right), then Add custom connector. Paste the connector link from above into Server URL and click Continue.', shot: { file: 'claude-1-add-connector.png', caption: 'Claude: Plugins, Add, Add custom connector with the connector link pasted' } },
+  { text: 'Click Connect beside Chalk and Iron. Claude opens a Chalk and Iron page. Sign in with your passkey if it asks, then press Allow.', shot: { file: 'approval-page.png', caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
+  { text: 'Open Projects in Claude and your coach project (or make one: Projects, New project). On the right, beside Instructions, click Edit. A box called Set project instructions opens: paste the instructions from step 3 and click Save instructions.', shot: { file: 'claude-2-project.png', caption: 'Claude: a project, Instructions, Edit' } },
+  { text: 'In a chat inside the project, make sure Chalk and Iron is switched on in the tools menu.' },
 ];
 
 function Screenshot({ shot }: { shot: Shot }) {
@@ -65,6 +67,16 @@ export default function CoachSetup() {
         Set up your coach in order. Your coach is your own ChatGPT or Claude project: you talk to it there, not inside Chalk and Iron. Chalk and Iron receives the coach&apos;s cards for you to accept or decline. It reads your training in Chalk and Iron and can only propose changes: nothing changes until you accept it in the app. Nothing on this page calls an AI service.
       </div>
 
+      <section className="pbox setup-step" aria-label="Before you start">
+        <h2>Before you start</h2>
+        <ul className="how-list">
+          <li><strong>Do this on a computer.</strong> ChatGPT and Claude can add a connector only on their websites (chatgpt.com and claude.ai), not in their phone apps. Open <strong>{origin ? `${origin}/signin` : 'this site'}</strong> in your computer&apos;s browser.</li>
+          <li><strong>Signing in on the computer.</strong> Choose to sign in with your passkey. If the computer has none, it shows a code to scan: point your iPhone&apos;s camera at it, then approve with Face ID. Nothing to type.</li>
+          <li><strong>Which plan you need.</strong> Claude: every plan, including Free, can add a custom connector (on Team and Enterprise, an owner adds it for everyone). ChatGPT: Pro works (read and propose, tested by the app&apos;s builder). Business, Enterprise and Edu plans can add connectors, per ChatGPT&apos;s help pages. Plus is not stated, so try it: if ChatGPT will not let you add a connector, use Claude. Free ChatGPT cannot.</li>
+          <li><strong>ChatGPT&apos;s warning.</strong> When you add a connector of your own, ChatGPT shows a risk warning (with a box to tick) saying that an unknown connector could be unsafe. That is ChatGPT&apos;s standard message for every connector you add yourself. This one is your own Chalk and Iron, so it is safe to continue. It can only read your training and send cards that wait for your OK. If ChatGPT also asks you to approve a card from your coach, choose to allow it.</li>
+        </ul>
+      </section>
+
       <section className="pbox setup-step" aria-label="Step 1, the coach intake">
         <Head n={1} title="Tell your coach about you" />
         <IntakeForm intake={intake} />
@@ -93,7 +105,7 @@ export default function CoachSetup() {
             </li>
           ))}
         </ol>
-        <div className="muted">The apps change their menus now and then. If a name differs a little, look for the closest one. Connecting needs a ChatGPT or Claude plan that allows your own connectors.</div>
+        <div className="muted">The apps change their menus now and then. If a name differs a little, look for the closest one. Connecting needs a plan that allows your own connectors (see Before you start).</div>
       </section>
 
       <section className="pbox setup-step" aria-label="Step 3, the coach instructions">

@@ -80,10 +80,17 @@ test('Coach setup: the intake saves, the link is kept, the test turns Connected,
   await expect(page.getByRole('textbox', { name: 'Your own priority 3rd' })).toHaveCount(0);
   expect((await coachRow(me)).priorities).toEqual([{ value: 'strength' }, { value: 'other', text: 'Rock climbing' }]);
 
+  // The plain lines at the top: a computer, the plans, the passkey code, ChatGPT's warning.
+  const before = page.getByRole('region', { name: 'Before you start' });
+  await expect(before).toContainText('Do this on a computer');
+  await expect(before).toContainText('Which plan you need');
+  await expect(before).toContainText('scan');
+  await expect(before).toContainText("ChatGPT's warning");
+
   // Step 2: the connector link and one set of steps for each coach app, with marked placeholders for screenshots.
   await expect(page.getByRole('textbox', { name: 'Connector link' })).toHaveValue('http://localhost:3000/mcp');
   await expect(page.getByRole('list', { name: 'Steps for ChatGPT' })).toBeVisible();
-  await expect(page.getByRole('figure', { name: 'Screenshot placeholder' }).first()).toContainText('Screenshot to come');
+  await expect(page.locator('figure.shot').first()).toBeVisible(); // a real screenshot, or a marked placeholder until it arrives
   await page.getByRole('button', { name: 'Claude', exact: true }).click();
   await expect(page.getByRole('list', { name: 'Steps for Claude' })).toBeVisible();
 
