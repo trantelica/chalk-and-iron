@@ -7,6 +7,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 **Phase 5, reach: accepted by Nate on 5 December 2026**, on the seven coach evals stage 5B touches (he waived the full E1 to E20 pass that `docs/TECHNICAL_DESIGN.md` Section 9 asks for after tool or instruction changes). Phases 1 to 5 are accepted. The live app is https://chalkandiron.vercel.app, built from `main`. Next: Phase 6, friends (`docs/SPEC.md` Section 7, item 7).
 
 - **Phase 6, friends, is planned** (5 Dec; Opus 5.5, high). Nate agreed the outline and answered every question on 5 Dec: no paid Supabase plan, a free nightly backup instead; the time zone choice is in; the test friend is his wife. He told the builds to start and merged this plan, #110 (5 Dec). Six stages, one pull request each, then the review: 6A a free nightly backup and the time zone (Opus 5.5, high); 6B the first visit on the phone, 6C a Coach setup a newcomer can follow (with one full coach eval pass), 6D Nate's queued cleanups (Sonnet 5.5, medium); 6E Nate's dry run on a fresh account; 6F the friend test with Nate's wife, which is the phase's acceptance test. Detail: `docs/TECHNICAL_DESIGN.md` Section 13. Models: `docs/MODEL_AND_EFFORT.md`, Phase 6. 6A to 6D run side by side, each in its own session; how they share documents is in Section 13. Only the coordinating session writes this file and `docs/LOG.md`.
+- **Stage 6A, the nightly backup and the time zone: merged** (#114, 5 Dec; Opus 5.5, high). Every night a GitHub job copies the whole live database, locks it with Nate's backup password and keeps 30 nights in the private repository https://github.com/trantelica/chalk-and-iron-backups, with a practice restore each time (first live backup green on 5 Dec: 62 tables, 4,443 rows; restore steps in its `RESTORE.md`). Settings can change the time zone (real zone names only), and Home offers to switch when the phone's zone differs. Nate ran steps BQ and BR (5 Dec). Nate's part: step BS on the iPhone.
 - **Stage 6C, Coach setup a newcomer can follow: merged** (#112, 5 Dec; Sonnet 5.5, medium; no database change). A Before you start box (a computer is needed, which plans work, signing in on a computer with the iPhone's passkey, ChatGPT's warning); ChatGPT's steps from Plugins, Browse directory, Add, Add custom MCP server; Claude's from Plugins, Add, Add custom connector; Nate's six screenshots; `propose_profile_update` reworded with its rules moved to the `intake` guide. Nate's part: step BW in `docs/SETUP.md` (refresh the ChatGPT connector, run E13). **Next: the full coach eval pass (E1 to E20) and Nate's own E18** (Sonnet 5.5, medium).
 - **Stage 6B, the first visit on the phone: merged** (#113, 5 Dec; Sonnet 5.5, medium; no database change). A privacy note on the Join page; an Add to Home Screen page after the passkey in Safari; Home's Get set up panel (Add to Home Screen, Allow notifications with the Focus mode how-to, Set up your coach on a computer, Ask your coach for your first plan), shown again from Settings; the invite text names the computer step. Nate's part: steps BT and BU in `docs/SETUP.md`, after the live app updates.
 - **Stage 6D, capitalized names and the Log set smoke: merged** (#111, 5 Dec; Sonnet 5.5, medium; no database change). A typed name gets each word capitalized (words with a capital stay as typed; coach names kept as sent); the smoke is bigger and denser, without the round balls. Nate's part: steps BX and BY in `docs/SETUP.md`, after the live app updates.
@@ -24,11 +25,10 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- Nothing waiting on a decision. Steps to run when convenient: BT and BU (6B), BW (6C), BX and BY (6D).
+- Nothing waiting on a decision. Steps to run when convenient: BS (6A), BT and BU (6B), BW (6C), BX and BY (6D). The eval pass needs the Chalk and Iron connector switched on in its session, signed in as Test Account.
 
 ## Open items
 
-- **Time zone (Phase 5 review, 5 Dec):** taken from the browser when an account is made and shown beside the reminder time in Settings, but it cannot be changed; after a move, the reminder and the training day follow the old zone. Being built in stage 6A (Nate, 5 Dec).
 - **Daily reminder (Nate, 3 Dec):** once a day's reminder is held back (a workout already started), changing the time the same day does not send another. Not worth changing now; revisit after real use.
 - The coach eval account is Nate's Phase 1 test account, "Test Account" (Nate, 25 Nov). Nothing to make; each eval reset replaces its library, history, plans, cards, gyms and coach profile (`docs/SETUP.md` step AH, run by Nate on 25 Nov).
 - **Open from the Phase 4 eval rerun (30 Nov):** ChatGPT's "Suspicious Instruction" warning on `propose_profile_update` (reworded in stage 6C, #112; Nate checks it in step BW), and the coach tone wording. The guide check `COACH_GUIDES_REQUIRED` stays **off**: ChatGPT could not see `get_guide` until Nate refreshed the connector.
@@ -45,4 +45,4 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Decided, not yet built
 
-- **Before the first friend is invited (Phase 6):** a free nightly backup to a private GitHub repository, no paid plan (Nate, 5 Dec; stage 6A). The Focus mode how-to is built (stage 6B, #113).
+- Nothing.
