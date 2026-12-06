@@ -24,14 +24,16 @@ const CHATGPT: Step[] = [
   { text: 'Open ChatGPT on the web (chatgpt.com) and sign in. Click your name at the bottom left, then Settings.' },
   { text: 'Click Plugins, then Browse directory (top right). On that page click Add (top right), then Add custom MCP server.', shot: { file: 'chatgpt-1-add-app.png', caption: 'ChatGPT: Plugins, Browse directory, then Add and Add custom MCP server' } },
   { text: 'Fill in the form. Name: Chalk and Iron. Description: leave what ChatGPT fills in. Connection: choose Server URL and paste the connector link from above. Authentication: choose OAuth, and leave Advanced OAuth settings alone. Below it ChatGPT says Custom MCP servers introduce risk: tick I understand and want to continue, then click Create.', shot: { file: 'chatgpt-2-new-app-form.png', caption: 'ChatGPT: the new custom MCP server form with the connector link pasted' } },
-  { text: 'ChatGPT opens a Chalk and Iron page. Sign in with your passkey if it asks (see the box above if you are on a computer), then press Allow.', shot: { file: null, caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
-  { text: 'Open your coach project in ChatGPT (or make one: Projects, New project). In the project, open its instructions and paste the instructions from step 3. In a chat inside the project, add Chalk and Iron from the tools or + menu so the coach can use it.', shot: { file: null, caption: 'ChatGPT: a project with the instructions pasted and Chalk and Iron switched on' } },
+  { text: 'ChatGPT opens a Chalk and Iron page. Sign in with your passkey if it asks (see the box above if you are on a computer), then press Allow.', shot: { file: 'approval-page.png', caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
+  { text: 'Open your coach project in ChatGPT (or make one: Projects, New project). Click the arrow beside the project\'s name, then Project settings, and paste the instructions from step 3 into Instructions.', shot: { file: 'chatgpt-3-project.png', caption: 'ChatGPT: Project settings, Instructions' } },
+  { text: 'In a chat inside the project, add Chalk and Iron from the tools or + menu so the coach can use it.' },
 ];
 const CLAUDE: Step[] = [
-  { text: 'Open Claude on the web (claude.ai) and sign in. Click your name, then Settings, then Connectors.' },
-  { text: 'Click Add custom connector. Name it Chalk and Iron, paste the connector link from above, and click Add.', shot: { file: null, caption: 'Claude: Add custom connector with the connector link pasted' } },
-  { text: 'Click Connect beside Chalk and Iron. Claude opens a Chalk and Iron page. Sign in with your passkey if it asks, then press Allow.', shot: { file: null, caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
-  { text: 'Open your coach project in Claude (or make one: Projects, New project). Open the project\'s instructions and paste the instructions from step 3. In a chat inside the project, make sure Chalk and Iron is switched on in the tools menu.', shot: { file: null, caption: 'Claude: a project with the instructions pasted and Chalk and Iron switched on' } },
+  { text: 'Open Claude on the web (claude.ai) and sign in. Click Plugins in the left menu (or your name, then Settings, then Plugins).' },
+  { text: 'Click Add (top right), then Add custom connector. Paste the connector link from above into Server URL and click Continue.', shot: { file: 'claude-1-add-connector.png', caption: 'Claude: Plugins, Add, Add custom connector with the connector link pasted' } },
+  { text: 'Click Connect beside Chalk and Iron. Claude opens a Chalk and Iron page. Sign in with your passkey if it asks, then press Allow.', shot: { file: 'approval-page.png', caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
+  { text: 'Open Projects in Claude and your coach project (or make one: Projects, New project). On the right, beside Instructions, click Edit. A box called Set project instructions opens: paste the instructions from step 3 and click Save instructions.', shot: { file: 'claude-2-project.png', caption: 'Claude: a project, Instructions, Edit' } },
+  { text: 'In a chat inside the project, make sure Chalk and Iron is switched on in the tools menu.' },
 ];
 
 function Screenshot({ shot }: { shot: Shot }) {

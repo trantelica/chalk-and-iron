@@ -1035,20 +1035,20 @@ Not built yet. Steps BT and BU are kept for this stage.
 
 Nothing to run in Supabase. Do these after the pull request is merged (step BW) and, for BV, any time before it.
 
-### BV. Capture the six screenshots on your computer and send them (Nate)
+### BV. Capture the six screenshots on your computer and send them (done by Nate, 5 Dec)
 
 Use your computer, not the iPhone. Use the Test Account or your own account; the pictures must not show your private details, so the connector link (it holds no secret) and the coach instructions are fine.
 
-1. [ ] Open https://chalkandiron.vercel.app/planner/coach-setup in your browser. In another tab open ChatGPT (https://chatgpt.com) and, in a third, Claude (https://claude.ai).
-2. [ ] To take a picture on a Mac: press **Shift, Command and 4**, then drag over the part of the window to capture. It saves to your Desktop as "Screenshot ….png". Take these six, one after the other, and rename each file as shown (right-click the file, **Rename**):
+1. [x] Open https://chalkandiron.vercel.app/planner/coach-setup in your browser. In another tab open ChatGPT (https://chatgpt.com) and, in a third, Claude (https://claude.ai).
+2. [x] To take a picture on a Mac: press **Shift, Command and 4**, then drag over the part of the window to capture. It saves to your Desktop as "Screenshot ….png". Take these six, one after the other, and rename each file as shown (right-click the file, **Rename**):
    - `chatgpt-1-add-app.png`: ChatGPT's **Plugins**, **Browse directory**, **Add** and **Add custom MCP server** (placed, 5 Dec). 
    - `chatgpt-2-new-app-form.png`: ChatGPT's new-app form with the connector link pasted (name **Chalk and Iron**).
    - `approval-page.png`: the Chalk and Iron page that shows **Allow** and **Deny** (it opens when you connect from either ChatGPT or Claude; one picture serves both).
    - `chatgpt-3-project.png`: a ChatGPT project with the instructions pasted and Chalk and Iron switched on.
-   - `claude-1-add-connector.png`: Claude's **Settings**, **Connectors**, **Add custom connector** form with the link pasted.
+   - `claude-1-add-connector.png`: Claude's **Plugins**, **Add**, **Add custom connector** form with the link pasted.
    - `claude-2-project.png`: a Claude project with the instructions pasted and Chalk and Iron switched on.
-3. [ ] Send all six to the agent: in this Claude chat, drag the six files into the message box and press Enter. The agent puts them in `public/coach-setup/` and changes one line for each picture (the `file` name in `src/app/planner/(shell)/coach-setup/page.tsx`).
-4. [ ] If you cannot take one (for example Claude shows a different screen), send the others and say which is missing: the grey "Screenshot to come" box stays for that one.
+3. [x] Send all six to the agent: in this Claude chat, drag the six files into the message box and press Enter. The agent puts them in `public/coach-setup/` and changes one line for each picture (the `file` name in `src/app/planner/(shell)/coach-setup/page.tsx`).
+4. [x] If you cannot take one (for example Claude shows a different screen), send the others and say which is missing: the grey "Screenshot to come" box stays for that one.
 
 ### BW. On your computer and iPhone, after the merge (Nate)
 
