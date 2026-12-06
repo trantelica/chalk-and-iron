@@ -21,20 +21,22 @@ describe('celebration variety', () => {
       const p = dustPuff(last, 300);
       expect(p.variant).not.toBe(last);
       expect(p.variant).toBeLessThan(DUST_VARIANTS);
-      for (const b of p.blobs) expect(b.dy).toBeLessThan(0);
+      for (const b of p.wisps) expect(b.dy).toBeLessThan(0);
       for (const k of p.specks) expect(k.y).toBeLessThanOrEqual(0);
       last = p.variant;
     }
     const cloud = (v: number) => dustPuff(null, 300, () => (v + 0.5) / DUST_VARIANTS);
-    const bigger = (a: number, b: number) => { expect(cloud(b).blobs.length).toBeGreaterThan(cloud(a).blobs.length); expect(cloud(b).specks.length).toBeGreaterThan(cloud(a).specks.length); };
+    const bigger = (a: number, b: number) => { expect(cloud(b).wisps.length).toBeGreaterThan(cloud(a).wisps.length); expect(cloud(b).specks.length).toBeGreaterThan(cloud(a).specks.length); };
     for (let v = 1; v < DUST_VARIANTS; v++) bigger(v - 1, v);
   });
 
-  it('keeps the layer count low: a handful of blurred blobs and many fine specks', () => {
+  it('is big and dense but still cheap: at most 20 blurred wisps, many fine specks drawn as one layer', () => {
     for (let v = 0; v < DUST_VARIANTS; v++) {
       const p = dustPuff(null, 300, () => (v + 0.5) / DUST_VARIANTS);
-      expect(p.blobs.length).toBeLessThanOrEqual(8);
-      expect(p.specks.length).toBeGreaterThanOrEqual(10);
+      expect(p.wisps.length).toBeLessThanOrEqual(20);
+      expect(p.wisps.length).toBeGreaterThanOrEqual(10);
+      expect(p.specks.length).toBeGreaterThanOrEqual(30);
+      for (const w of p.wisps) expect(w.size).toBeGreaterThanOrEqual(70);
     }
   });
 

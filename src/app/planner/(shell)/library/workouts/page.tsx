@@ -1,4 +1,5 @@
 'use client';
+import { capitalizeName } from '@/rules/capitalize';
 import { useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { workoutRowFields, workoutRowFrom, copyName, daySetsForSupersets, moveRow, removeRow, startSuperset, rowBudget, setRowSets, setRowSuperset, workoutProblems, type WorkoutRow } from '@/rules/planner';
@@ -60,7 +61,7 @@ export default function Workouts() {
   async function newWorkout() {
     const name = window.prompt('Name of the new workout');
     if (!name?.trim()) return;
-    const r = await sb.from('workouts').insert({ user_id: data.userId, name: name.trim() }).select('id').single();
+    const r = await sb.from('workouts').insert({ user_id: data.userId, name: capitalizeName(name) }).select('id').single();
     if (r.error) { setMsg(plainError(r.error.message)); return; }
     await reload(); setSel(r.data.id as string);
   }
@@ -117,7 +118,7 @@ export default function Workouts() {
             <div className="row">
               <label>Name<TextCell value={w.name} label="Workout name" width={240} onSave={async (v) => {
                 if (!v.trim()) return;
-                const r = await sb.from('workouts').update({ name: v.trim() }).eq('id', w.id);
+                const r = await sb.from('workouts').update({ name: capitalizeName(v) }).eq('id', w.id);
                 if (r.error) setMsg(plainError(r.error.message));
                 await reload();
               }} /></label>

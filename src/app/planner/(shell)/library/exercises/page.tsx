@@ -1,4 +1,5 @@
 'use client';
+import { capitalizeName } from '@/rules/capitalize';
 import { useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { checkExerciseName, nearDuplicateGroups } from '@/rules/planner';
@@ -44,10 +45,10 @@ export default function Exercises() {
     else await reload();
   }
   async function rename(x: Ex, name: string) {
-    const c = checkExerciseName(name, named, x.id);
+    const c = checkExerciseName(capitalizeName(name), named, x.id);
     if (c.error) { setMsg(c.error); await reload(); return; }
     if (c.warning && !window.confirm(`${c.warning}\n\nRename anyway? All of this exercise's history stays with it.`)) { await reload(); return; }
-    await update(x.id, { name: name.trim() });
+    await update(x.id, { name: capitalizeName(name) });
   }
   async function saveAlt(x: Ex, tier: Tier, name: string) {
     setMsg('');
@@ -177,7 +178,7 @@ function AddExercise({ onDone, muscles, equipment, terms, named, userId, setMsg,
   const [cardio, setCardio] = useState(false);
   const [work, setWork] = useState(45);
   const [rest, setRest] = useState(120);
-  const check = checkExerciseName(name, named);
+  const check = checkExerciseName(capitalizeName(name), named);
   const live = (list: Term[]) => list.filter((t) => !t.archived_at);
   // "New…" at the end of a picker: make the term here, select it, stay in the form.
   async function pickNew(kind: Term['kind'], set: (id: string) => void) {
@@ -193,7 +194,7 @@ function AddExercise({ onDone, muscles, equipment, terms, named, userId, setMsg,
     if (!eq || (!cardio && !mg)) { setMsg('Pick equipment, and a muscle group for a lift. (Only an exercise made by a swap on the phone may start without them.)'); return; }
     if (check.warning && !window.confirm(`${check.warning}\n\nAdd it anyway?`)) return;
     const r = await sb.from('exercises').insert({
-      user_id: userId, name: name.trim(), muscle_group_id: mg || null, focus_id: mg ? focus || null : null, equipment_id: eq,
+      user_id: userId, name: capitalizeName(name), muscle_group_id: mg || null, focus_id: mg ? focus || null : null, equipment_id: eq,
       default_unit: cardio ? 'bw' : unit, is_cardio: cardio,
       work_seconds: cardio ? 45 : work, rest_seconds: cardio ? 0 : rest, created_via: 'planner',
     }).select('id').single();

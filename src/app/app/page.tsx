@@ -7,6 +7,7 @@ import { trainingDay, addDays, mondayOf } from '@/rules/days';
 import { checkInWeeks, checkInLine } from '@/rules/checkins';
 import { OpenCoachLink } from '@/components/coach-guide';
 import { safeCoachLink } from '@/rules/coach-intake';
+import { SetupPanel } from '@/components/setup-panel';
 import { loadToday } from '@/server/today';
 import type { DayState } from '@/rules/today';
 
@@ -23,7 +24,7 @@ export default async function PhoneHome() {
   if (!auth.user) redirect('/signin');
   const { data: p } = await supabase
     .from('profiles')
-    .select('display_name, is_admin, reset_notice_at, delete_requested_at, time_zone, coach_link')
+    .select('display_name, is_admin, reset_notice_at, delete_requested_at, time_zone, coach_link, setup_done')
     .maybeSingle();
   if (!p) {
     return (
@@ -74,6 +75,7 @@ export default async function PhoneHome() {
         <div className="notice">Your account is set to be deleted. <Link href="/planner/account">Cancel deletion</Link></div>
       )}
       <div className="display">Hi, {p.display_name}</div>
+      <SetupPanel />
       {/* A card waiting for a decision sits above Today, so it cannot be missed (Nate, 21 Nov). */}
       <ProposalCards className="panel cards inbox-top" />
       <section className="panel today" aria-label="Today">
@@ -97,7 +99,9 @@ export default async function PhoneHome() {
           </>
         ) : (
           <div className="muted">
-            {c ? 'Nothing planned today: a rest day in your campaign.' : 'No workout planned for today. Planned days arrive with the planner and your coach.'}
+            {!c && !((p as { setup_done?: string[] }).setup_done ?? []).includes('plan')
+              ? 'Nothing planned yet. Your coach makes your plans, and connecting it takes a computer: see step 3 of Get set up (Settings > Show setup steps brings it back).'
+              : c ? 'Nothing planned today: a rest day in your campaign.' : 'No workout planned for today. Planned days arrive with the planner and your coach.'}
           </div>
         )}
         {!running && <Link className={`btn link-btn ${!w || today.doneToday ? 'primary' : ''}`} href="/app/workout">Start another workout</Link>}

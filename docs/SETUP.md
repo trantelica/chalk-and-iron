@@ -1029,7 +1029,23 @@ Not built yet. Steps BQ to BS are kept for this stage.
 
 ## 45. Phase 6, stage 6B: the first visit on the phone
 
-Not built yet. Steps BT and BU are kept for this stage.
+Pull request: stage 6B. **No SQL to run:** `profiles.setup_done` already exists. Takes effect after the merge, when Vercel has built `main`.
+
+### BT. On your iPhone, a second email address of yours, after the merge
+
+1. [ ] On a computer, open https://chalkandiron.vercel.app/planner/admin, create an invite, and send its text to yourself. **Passes:** the text's step 5 says setting up your coach needs a computer and gives the address https://chalkandiron.vercel.app/planner/coach-setup.
+2. [ ] On the iPhone, open the invite link in **Safari**. **Passes:** under the email box there are three lines: the admin sees only your name, email and join date; your coach sees only what you allow; you can download or delete everything.
+3. [ ] Type a name and your second email, tap **Create passkey**, approve with Face ID. **Passes:** a page titled **Add to Home Screen** appears (not Home), saying Share, then Add to Home Screen, then open it from the home screen. **Fails:** you land on Home.
+4. [ ] Follow it: tap the **Share** button in Safari, **Add to Home Screen**, **Add**. Open **Chalk and Iron** from the home screen and sign in. **Passes:** Home shows **Get set up** under "Hi, your name", with four steps, and step 1 is ticked.
+5. [ ] Under Today, an empty account says to see step 3 of Get set up.
+
+### BU. On your iPhone, from the home-screen app
+
+1. [ ] On Home, tap **Allow notifications** in step 2 and allow. **Passes:** step 2 ticks. Read the Focus mode lines: open **Settings** (the iPhone's gray gear), tap **Focus**, tap the Focus you use, tap **Apps** under Allow Notifications From, tap **Add**. **Passes:** Chalk and Iron is in the list and the written path matches your screens. Tell the agent any word that differs.
+2. [ ] Read step 3. **Passes:** it says to open https://chalkandiron.vercel.app/planner/coach-setup on a computer, choose Sign in, and scan the code with the iPhone. Try it on a computer. **Passes:** it signs you in.
+3. [ ] Tap **Hide** on the panel. **Passes:** it disappears and stays gone after you close and reopen the app.
+4. [ ] Open **Settings** (the button at the bottom of Home), scroll to **Account**, tap **Show setup steps**, then go back to Home. **Passes:** the panel is back. Settings, Notifications also shows the Focus lines.
+5. [ ] Delete the second account from the admin page when you are done.
 
 ## 46. Phase 6, stage 6C: Coach setup for a newcomer
 
@@ -1060,7 +1076,18 @@ Tell the agent which items pass or fail.
 
 ## 47. Phase 6, stage 6D: capitalized names and the Log set smoke
 
-Not built yet. Steps BX and BY are kept for this stage.
+After this stage is merged and the live app has updated, on your iPhone (Settings of the phone's home-screen app, or the planner on a computer for BY).
+
+### BX. Log a set and watch the smoke
+
+1. [ ] On your iPhone open Chalk and Iron, then **Start workout**, pick any workout (or **Ad-hoc workout**), tap **Start exercise**, type a weight and reps and tap **Log set**. Do it three or four times. **Passes:** each set sends up a big, thick cloud of smoke from the Log set button, with no separate round balls inside it, and the clouds differ in size from set to set. **Fails:** you can see round balls, or the cloud is small or thin. Say which. Also tap **Log set** again while a cloud is still showing: **Passes:** it logs the next set at once.
+2. [ ] Optional: on the iPhone turn on **Settings, Accessibility, Motion, Reduce Motion**, log a set, and turn it off again. **Passes:** no smoke at all.
+
+### BY. Type a new exercise name in lowercase
+
+1. [ ] On a computer open https://chalkandiron.vercel.app/planner, then **Library**, **Exercises**, **Add exercise**. In **Name** type `landmine press` in all lowercase, pick a muscle group and equipment, and tap **Add to library**. **Passes:** it appears in the table as **Landmine Press**. **Fails:** it appears in lowercase.
+2. [ ] Then **Menu**, **Vocabulary**, **Add equipment value**, and type `kettle bell` in lowercase. **Passes:** it appears as **Kettle Bell**. Names you saved before today stay as they were.
+3. [ ] Add an exercise named `RDL with EZ-bar`. **Passes:** it is kept exactly as typed.
 
 ## 48. Phase 6: the full coach eval pass, and E18 by Nate
 
