@@ -179,11 +179,11 @@ test('no plan that works: Go without a coach makes steps 3 and 4 not needed, the
   await step(page, 3, 'set up your coach on a computer', 'not needed');
   await step(page, 4, 'ask your coach for your first plan', 'not needed');
   await expect.poll(async () => await setupDone(email)).toContain('no_coach');
-  await expect(page.getByRole('region', { name: 'Today' })).toContainText('Build a workout or campaign in the planner');
   // Step 1 ticks from the home-screen app; once step 2 is done too, every step is done or not needed, so the panel goes.
   await sql(`update public.profiles set setup_done = setup_done || array['notifications'] where id = $1`, [me]);
   await page.reload();
   await expect(page.getByText('Hi, Free Fay')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Today' })).toContainText('Build a workout or campaign in the planner');
   await expect(panel(page)).toHaveCount(0);
   // Undo from Coach setup, so a coach can still be set up later.
   await page.goto('/planner/coach-setup');
