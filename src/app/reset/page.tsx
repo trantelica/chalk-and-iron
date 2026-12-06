@@ -11,7 +11,7 @@ export default function Reset() {
     const r = await fetch('/api/reset', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: readCodeFromLink() }) })
       .then((x) => x.json()).catch(() => ({ error: 'No connection. Try again.' }));
     if (r.error) { setError(r.error); setBusy(false); return; }
-    const problem = await signInWithTokenAndCreatePasskey(r.tokenHash);
+    const { problem } = await signInWithTokenAndCreatePasskey(r.tokenHash);
     if (problem) setError(problem);
     window.location.assign('/app');
   }

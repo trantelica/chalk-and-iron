@@ -30,6 +30,7 @@ async function register(page: Page, name: string) {
   await page.goto(`/register#code=${code}`);
   await page.getByLabel('Email').fill(`cel${Date.now()}${Math.floor(Math.random() * 1e6)}@example.test`);
   await page.getByRole('button', { name: 'Create passkey' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
   await page.waitForURL('**/app');
 }
 

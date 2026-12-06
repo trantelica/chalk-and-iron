@@ -7,6 +7,7 @@ import { CoachLinkBox, ConnectedApps, ConnectionTest, useCoachLink } from '@/com
 import { COACH_INSTRUCTIONS } from '@/lib/coach-instructions';
 import { CHECK_SETUP_REPLY } from '@/lib/coach-guide';
 import { CoachGuide } from '@/components/coach-guide';
+import { COACH_SETUP_PATH, COMPUTER_SIGN_IN } from '@/lib/setup-steps';
 
 // Coach setup (spec Section 5, "Browser planner: new screens"), in order: the
 // coach intake, connecting ChatGPT or Claude, the coach instructions to copy,
@@ -70,8 +71,8 @@ export default function CoachSetup() {
       <section className="pbox setup-step" aria-label="Before you start">
         <h2>Before you start</h2>
         <ul className="how-list">
-          <li><strong>Do this on a computer.</strong> ChatGPT and Claude can add a connector only on their websites (chatgpt.com and claude.ai), not in their phone apps. Open <strong>{origin ? `${origin}/signin` : 'this site'}</strong> in your computer&apos;s browser.</li>
-          <li><strong>Signing in on the computer.</strong> Choose to sign in with your passkey. If the computer has none, it shows a code to scan: point your iPhone&apos;s camera at it, then approve with Face ID. Nothing to type.</li>
+          <li><strong>Do this on a computer.</strong> ChatGPT and Claude can add a connector only on their websites (chatgpt.com and claude.ai), not in their phone apps. Open <strong>{origin ? `${origin}${COACH_SETUP_PATH}` : 'this page'}</strong> in your computer&apos;s browser.</li>
+          <li><strong>Signing in on the computer.</strong> {COMPUTER_SIGN_IN} Nothing to type.</li>
           <li><strong>Which plan you need.</strong> Claude: every plan, including Free, can add a custom connector (on Team and Enterprise, an owner adds it for everyone). ChatGPT: Pro works (read and propose, tested by the app&apos;s builder). Business, Enterprise and Edu plans can add connectors, per ChatGPT&apos;s help pages. Plus is not stated, so try it: if ChatGPT will not let you add a connector, use Claude. Free ChatGPT cannot.</li>
           <li><strong>ChatGPT&apos;s warning.</strong> When you add a connector of your own, ChatGPT shows a risk warning (with a box to tick) saying that an unknown connector could be unsafe. That is ChatGPT&apos;s standard message for every connector you add yourself. This one is your own Chalk and Iron, so it is safe to continue. It can only read your training and send cards that wait for your OK. If ChatGPT also asks you to approve a card from your coach, choose to allow it.</li>
         </ul>

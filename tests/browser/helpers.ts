@@ -23,6 +23,7 @@ export async function register(page: Page, name: string): Promise<string> {
   const email = `set${Date.now()}${Math.floor(Math.random() * 1e6)}@example.test`;
   await page.getByLabel('Email').fill(email);
   await page.getByRole('button', { name: 'Create passkey' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
   await page.waitForURL('**/app');
   return email;
 }

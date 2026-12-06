@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { keyFor, pushSupported, readStore, turnOnRestAlerts } from '@/lib/phone-store';
-import { COACH_SETUP_PATH, FOCUS_HOWTO, SETUP_DISMISSED, SETUP_STEPS, isHomeScreenApp, type SetupStep } from '@/lib/setup-steps';
+import { COACH_SETUP_PATH, COMPUTER_SIGN_IN, FOCUS_HOWTO, SETUP_DISMISSED, SETUP_STEPS, isHomeScreenApp, type SetupStep } from '@/lib/setup-steps';
 
 // Home's "Get set up" panel (stage 6B, spec Section 5). Four steps that tick
 // themselves from real state: the app running from the home screen, this
@@ -76,36 +76,34 @@ export function SetupPanel() {
         <div className="lab">Get set up</div>
         <button type="button" className="btn small" onClick={() => void save([...kept.filter((k) => k !== SETUP_DISMISSED), SETUP_DISMISSED])}>Hide</button>
       </div>
-      <div className="muted">Four steps to your first plan. Each ticks itself when it is done.</div>
+      <div className="muted">Each step ticks itself when done.</div>
       <ol className="setup-steps">
         <li aria-label={`Step 1, add to Home Screen, ${state('home_screen')}`}>
           {mark('home_screen')} <strong>Add to Home Screen.</strong>
-          {!done('home_screen') && <div className="muted">In Safari, tap Share, then Add to Home Screen, then open Chalk and Iron from your home screen.</div>}
+          {!done('home_screen') && <div className="muted">Rest alerts need it. <a href="/register/add-to-home">Show me how</a></div>}
         </li>
         <li aria-label={`Step 2, allow notifications, ${state('notifications')}`}>
           {mark('notifications')} <strong>Allow notifications.</strong>
           {!done('notifications') && (
             <>
-              <div className="muted">Rest alerts and your daily reminder need this. {FOCUS_HOWTO}</div>
               <button type="button" className="btn small" onClick={() => void allow()}>Allow notifications</button>
               {msg && <div className="muted" role="status">{msg}</div>}
+              <details className="muted"><summary>Use a Focus mode?</summary>{FOCUS_HOWTO}</details>
             </>
           )}
         </li>
         <li aria-label={`Step 3, set up your coach on a computer, ${state('coach')}`}>
           {mark('coach')} <strong>Set up your coach on a computer.</strong>
           {!done('coach') && (
-            <ol className="muted">
-              <li>On a computer, open {origin}{COACH_SETUP_PATH}</li>
-              <li>Choose Sign in. The computer shows a code to scan.</li>
-              <li>Point your iPhone camera at the code, tap the link it shows, and approve with Face ID.</li>
-              <li>Follow the steps on that page to connect ChatGPT or Claude.</li>
-            </ol>
+            <div className="muted">
+              <div>On a computer, open <strong>{origin}{COACH_SETUP_PATH}</strong></div>
+              <div>{COMPUTER_SIGN_IN}</div>
+            </div>
           )}
         </li>
         <li aria-label={`Step 4, ask your coach for your first plan, ${state('plan')}`}>
           {mark('plan')} <strong>Ask your coach for your first plan.</strong>
-          {!done('plan') && <div className="muted">In your coach chat, say hello and ask for a plan. The card it sends arrives on Home; tap Accept.</div>}
+          {!done('plan') && <div className="muted">Accept the card it sends here.</div>}
         </li>
       </ol>
     </section>

@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { PATH_HEADER } from '@/lib/return-path';
 
 // Keeps the app's sign-in fresh on every page load (Supabase's standard
 // pattern for Next.js). It reads nothing else.
@@ -14,6 +15,9 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(request.nextUrl.pathname + request.nextUrl.search, origin), 308);
   }
 
+  // The page's own path, for a signed-out visit to a planner page to pass to
+  // sign-in (layouts cannot read it). Always set here, never taken from the visitor.
+  request.headers.set(PATH_HEADER, request.nextUrl.pathname + request.nextUrl.search);
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;

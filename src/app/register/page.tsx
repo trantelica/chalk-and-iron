@@ -5,7 +5,8 @@ import { readCodeFromLink, signInWithTokenAndCreatePasskey } from '@/components/
 
 export default function Register() {
   const [code, setCode] = useState('');
-  const [state, setState] = useState<'checking' | 'ok' | 'bad' | 'busy'>('checking');
+  const [state, setState] = useState<'checking' | 'ok' | 'bad' | 'busy' | 'ready'>('checking');
+  const [next, setNext] = useState('/app');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
@@ -29,22 +30,42 @@ export default function Register() {
       body: JSON.stringify({ code, name, email, timeZone, register: true }),
     }).then((x) => x.json()).catch(() => ({ error: 'No connection. Try again.' }));
     if (r.error) { setError(r.error); setState('ok'); return; }
-    const problem = await signInWithTokenAndCreatePasskey(r.tokenHash);
-    if (problem) setError(problem);
-    // On an iPhone in Safari the app must be added to the home screen before notifications can work.
-    window.location.assign(isApplePhone() && !isHomeScreenApp() ? '/register/add-to-home' : '/app');
+    const out = await signInWithTokenAndCreatePasskey(r.tokenHash);
+    if (!out.signedIn) { setError(out.problem ?? ''); setState('bad'); return; }
+    if (out.problem) setError(out.problem);
+    // On an iPhone in Safari the app must be added to the home screen before
+    // notifications can work. Without a passkey the Home Screen app could not
+    // sign in, so then Home comes first, where it offers to make one.
+    setNext(!out.problem && isApplePhone() && !isHomeScreenApp() ? '/register/add-to-home' : '/app');
+    setState('ready');
+  }
+
+  // Right after Face ID, before anything else: say plainly it worked (stage 6B fix).
+  if (state === 'ready') {
+    return (
+      <main className="page">
+        <section className="ready" aria-label="Your account is ready">
+          <div className="ready-mark" aria-hidden="true">✓</div>
+          <p className="lead">Your account is ready.</p>
+          <p className="lead">You&apos;re signed in.</p>
+          <p className="muted">No email needed: there is nothing to check.</p>
+        </section>
+        {error && <div className="error">{error}</div>}
+        <button type="button" className="btn primary" onClick={() => window.location.assign(next)}>Next</button>
+      </main>
+    );
   }
 
   return (
     <main className="page">
       <h1>Join</h1>
       {state === 'checking' && <p className="muted">Checking your invite…</p>}
-      {state === 'bad' && <div className="error">This invite link is not valid. It may be used, expired or cancelled. Ask the person who invited you for a new one.</div>}
+      {state === 'bad' && !error && <div className="error">This invite link is not valid. It may be used, expired or cancelled. Ask the person who invited you for a new one.</div>}
       {(state === 'ok' || state === 'busy') && (
         <form onSubmit={submit} className="panel">
           <label>Your name<input type="text" value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} autoComplete="name" /></label>
-          <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={200} autoComplete="email" /></label>
-          <p className="muted">Your email is kept as a contact detail. The app never sends you email. Next you create a passkey with Face ID or Touch ID.</p>
+          <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={200} autoComplete="email" aria-describedby="email-note" /></label>
+          <p className="muted" id="email-note">Just your account name. Nothing is emailed to you.</p>
           <div className="muted" aria-label="Privacy">
             <div>The admin sees only your name, email and the date you joined, never your workouts or coach notes.</div>
             <div>Your coach sees only what you allow.</div>

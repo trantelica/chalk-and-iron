@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { signInPath } from '@/lib/return-path';
 import { serverClient } from '@/lib/supabase/server';
 import { trainingDay } from '@/rules/days';
 import { WorkoutApp, type LibExercise, type LibWorkout } from './workout-app';
@@ -14,7 +15,7 @@ import { planFromRow } from '@/rules/cardio';
 export default async function WorkoutPage({ searchParams }: { searchParams: Promise<{ start?: string }> }) {
   const supabase = await serverClient();
   const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) redirect('/signin');
+  if (!auth.user) redirect(signInPath((await searchParams).start === 'today' ? '/app/workout?start=today' : '/app/workout'));
 
   const [ex, vocab, alts, wk, items, prof, units, used] = await Promise.all([
     supabase.from('exercises').select('id, name, muscle_group_id, focus_id, equipment_id, default_unit, work_seconds, rest_seconds, note, assisted, load_count, is_cardio').is('archived_at', null).order('name'),
