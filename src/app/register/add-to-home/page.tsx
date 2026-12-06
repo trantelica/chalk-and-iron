@@ -1,10 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { isHomeScreenApp } from '@/lib/setup-steps';
+import { IPHONE_IN_SAFARI, isHomeScreenApp } from '@/lib/setup-steps';
 
 // Add to Home Screen (stage 6B, redesigned after the first friend test, 5 Dec
 // 2026). Shown after the passkey when the Join page was open in Safari, and
-// from Home's Get set up panel. Notifications work only from the home screen.
+// from Home's Get set up panel. The page needs no sign-in and has its own
+// address, so "Skip for now" or a bookmark can bring a person back to it later
+// (6E fix: it says iPhone, in Safari, at the top, and offers the bookmark). Notifications work only from the home screen.
 // One step per screen: one picture, a few words, a big Next. The steps follow
 // Nate's own iPhone on iOS 26 in Safari's default layout (his screenshots,
 // 5 Dec): the three-line button at the left of the address bar, Share, View
@@ -65,6 +67,7 @@ export default function AddToHome() {
   return (
     <main className="page walk">
       <h1>Add to Home Screen</h1>
+      <p className="walk-for">{IPHONE_IN_SAFARI}</p>
       <div className="lab" aria-live="polite">Step {at + 1} of {STEPS.length}</div>
       <Picture shot={step.shot} />
       <p className="lead walk-line">{step.line}</p>
@@ -74,6 +77,7 @@ export default function AddToHome() {
         {at > 0 ? <button type="button" className="btn small" onClick={() => setAt(at - 1)}>Back</button> : <span />}
         <a className="btn small link-btn" href="/app">Skip for now</a>
       </div>
+      <p className="muted walk-later">Or bookmark this page and come back any time.</p>
     </main>
   );
 }

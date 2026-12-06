@@ -199,8 +199,11 @@ export function SettingsPanel() {
         <div className="muted">The Coach button opens this link. Leave it empty to clear it.</div>
       </div>
 
-      <h2>Account</h2>
-      <div className="pbox"><ExportButton /><div className="muted">Everything you own, as a zip. To delete your account, open <a href="/planner/account">Account</a>.</div><ShowSetupSteps /></div>
+      <h2>Your data</h2>
+      <div className="pbox"><ExportButton /><div className="muted">Everything you own, as a zip. To delete your account, open <a href="/planner/account">Account</a>.</div></div>
+
+      <h2>Getting started</h2>
+      <div className="pbox"><ShowSetupSteps /></div>
       <div className="row"><SignOutButton /></div>
     </div>
   );
