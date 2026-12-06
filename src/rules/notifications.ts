@@ -14,12 +14,12 @@ export interface NotificationSettings {
   daily_reminder: boolean;
   /** 24-hour "HH:MM" in the person's own time zone. Starts at "07:00". */
   reminder_time: string;
-  /** The person's time zone (read only here; it is changed on the profile). */
+  /** The person's time zone: a real IANA name (stage 6A). The training day and the reminder follow it. */
   time_zone: string;
 }
 
 /** What set_notification_settings takes: only what changes. */
-export type NotificationSettingsChange = Partial<Pick<NotificationSettings, 'rest_alerts' | 'coach_cards' | 'daily_reminder' | 'reminder_time'>>;
+export type NotificationSettingsChange = Partial<Pick<NotificationSettings, 'rest_alerts' | 'coach_cards' | 'daily_reminder' | 'reminder_time' | 'time_zone'>>;
 
 export const DEFAULT_SETTINGS: Omit<NotificationSettings, 'time_zone'> = {
   rest_alerts: true, coach_cards: true, daily_reminder: false, reminder_time: '07:00',

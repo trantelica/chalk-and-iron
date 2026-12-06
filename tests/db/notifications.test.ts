@@ -110,7 +110,9 @@ describe('the daily reminder: when it is due', () => {
   beforeAll(async () => {
     for (const z of zones) {
       const id = await db.register(`${z.replace('/', '-').toLowerCase()}@example.test`, z.split('/')[1], { inviter: a });
-      await db.server(`update profiles set time_zone = $2, reminder_on = true, reminder_time = '07:00', reminder_set_at = '2026-01-01' where id = $1`, [id, z]);
+      // The zone first: changing it starts the reminder afresh (stage 6A), so the start moment is set after it.
+      await db.server(`update profiles set time_zone = $2 where id = $1`, [id, z]);
+      await db.server(`update profiles set reminder_on = true, reminder_time = '07:00', reminder_set_at = '2026-01-01' where id = $1`, [id]);
       await phone(id);
       people[z] = id;
     }
@@ -211,18 +213,17 @@ describe('the daily reminder: when it is due', () => {
     expect(await queued(b, 'reminder')).toEqual([tomorrow.day]);
   });
 
-  it('is not queued with the reminder off, no phone, an inactive account, or a time zone the database does not know', async () => {
+  it('is not queued with the reminder off, no phone, or an inactive account; a time zone that is not real cannot be saved', async () => {
     const off = await db.register('off@example.test', 'Off', { inviter: a });
     const nophone = await db.register('nophone@example.test', 'NoPhone', { inviter: a });
     const inactive = await db.register('inactive@example.test', 'Inactive', { inviter: a });
-    const badzone = await db.register('badzone@example.test', 'BadZone', { inviter: a });
-    for (const id of [off, inactive, badzone]) await phone(id);
-    await db.server(`update profiles set reminder_on = true, reminder_set_at = '2026-01-01' where id = any($1)`, [[nophone, inactive, badzone]]);
+    for (const id of [off, inactive]) await phone(id);
+    await db.server(`update profiles set reminder_on = true, reminder_set_at = '2026-01-01' where id = any($1)`, [[nophone, inactive]]);
     await db.server(`update profiles set account_status = 'inactive' where id = $1`, [inactive]);
-    await db.server(`update profiles set time_zone = 'Mars/Olympus' where id = $1`, [badzone]);
+    // Stage 6A: a zone name that is not real is refused outright (tests/db/time-zone.test.ts).
+    await expect(db.server(`update profiles set time_zone = 'Mars/Olympus' where id = $1`, [off])).rejects.toThrow(/time_zone_is_real/);
     await queue('2026-12-02T14:00:00Z');
-    for (const id of [off, nophone, inactive, badzone]) expect(await queued(id, 'reminder')).toEqual([]);
-    // Everyone else was still queued: one bad time zone does not stop the job.
+    for (const id of [off, nophone, inactive]) expect(await queued(id, 'reminder')).toEqual([]);
     expect(await due('America/Denver')).toEqual(['2026-12-02']);
   });
 

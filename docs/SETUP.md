@@ -1023,9 +1023,55 @@ Nothing to run in Supabase.
 1. [x] (passed, Nate, 5 Dec) **Finished.** Open https://chalkandiron.vercel.app/planner, **Library**, **Campaigns**, and pick a finished campaign. Change a day's workout. **Passes:** the status line says just **Finished**, before and after. **Fails:** a date on it.
 2. [x] (passed, Nate, 5 Dec) **New… with a name that exists.** **Library**, **Exercises**, **Add exercise**. In **Equipment** choose **New…** and type an equipment name already in the list, in different capitals (for example `barbell` for Barbell). **Passes:** the existing one is selected and nothing new appears under **Vocabulary**. Archive a term under **Vocabulary**, then try its name in **New…**: **Passes:** a message says it is archived and to restore it on the Vocabulary screen. **Fails:** a second term made, or "already in this list" for a name you can see.
 
-## 44. Phase 6, stage 6A: the nightly backup and the time zone
+## 44. Phase 6, stage 6A: the nightly backup and the time zone (5 December 2026)
 
-Not built yet. Steps BQ to BS are kept for this stage.
+Two things. **The backup:** every night a job on GitHub copies the whole live database, locks the copy with a backup password only you hold, keeps it in a new private repository, https://github.com/trantelica/chalk-and-iron-backups (only your GitHub account can see it), and proves the copy restores. It keeps the newest 30 nights. How to restore is in that repository's `RESTORE.md`. **The time zone:** Settings, under Notifications, can now change your account's time zone, and Home offers to switch when your phone's zone differs.
+
+Steps BQ and BR are done **before** the pull request is merged; step BS after.
+
+### BQ. The backup's two secrets, then the first backup, **before** merging
+
+You paste two secrets into the private repository. Nobody, not even you, can read a secret back once it is saved; the job uses them without showing them.
+
+**1. Make the backup password.** In your password manager, make a new password of at least 20 characters and save it as **Chalk and Iron backup password**. Without it no backup can ever be opened, so keep it there for good.
+
+**2. Get the database's connection string.**
+1. Open https://supabase.com/dashboard and click the project `chalk-and-iron`.
+2. Click **Connect** at the top of the page. Under **Connection String**, set **Type** to **URI** and **Method** to **Session pooler** (not Direct connection: GitHub's machines cannot reach that one). Click the copy button beside the line that starts `postgresql://postgres.`.
+3. Paste it into a note for a moment. It holds `[YOUR-PASSWORD]`: replace that, square brackets included, with your database password.
+4. If you do not know the database password: in the left-hand menu click **Project Settings** (the gear), then **Database**, then **Reset database password**, **Generate a password**, copy it, and click **Reset password**. Save it in your password manager as **Chalk and Iron database password**. This is safe: the app does not use this password, only the backup does.
+
+**3. Paste the two secrets.**
+1. Open https://github.com/trantelica/chalk-and-iron-backups/settings/secrets/actions (or, in the repository: **Settings**, then **Secrets and variables**, then **Actions**).
+2. Click **New repository secret**. **Name:** `SUPA_DB_URL`. **Secret:** the connection string from part 2, with your password in it. Click **Add secret**.
+3. Click **New repository secret** again. **Name:** `BACKUP_PASSPHRASE`. **Secret:** the backup password from part 1. Click **Add secret**.
+4. Delete the note from part 2.
+
+**4. Make sure GitHub emails you when a night fails.** Open https://github.com/settings/notifications, scroll to **System**, and find **Actions**. Set it to notify you by **Email**, and tick **Only notify for failed workflows**. Then a failed night reaches your inbox. (Until the secrets are in, each night's run fails and emails you; that stops once they are in.)
+
+**5. The first backup.** Tell the coding agent "the backup secrets are in". It starts the first backup and reads you the result. Or do it yourself: open https://github.com/trantelica/chalk-and-iron-backups/actions/workflows/nightly.yml, click **Run workflow**, then the green **Run workflow**; after about five minutes the run shows a green tick.
+
+**Passes:** the run is green, and **Releases** (https://github.com/trantelica/chalk-and-iron-backups/releases) shows a backup whose notes end "Practice restore passed: all N tables came back with the live row counts". That is the practice restore: the copy was unlocked with your password, restored into an empty, throwaway Supabase, and every table came back with the live database's row count. **Fails:** a red cross. Open the run, and tell the coding agent the line in red (it never shows your secrets).
+
+### BR. Supabase SQL Editor, **before** merging
+
+**What it changes:** your account's time zone can be changed from Settings. Only a real time zone name is kept (for example America/Denver); anything else is refused. A change starts the daily reminder afresh, as turning it on does, so a reminder time already past in the new zone is not sent late, and one training day still never gets two reminders. Someone joining with an odd phone setting starts on America/Denver. Any account whose zone is not a real name (there should be none) is set to America/Denver. Nothing is deleted. The live app you have now keeps working once it has run. Safe to run more than once.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+https://github.com/trantelica/chalk-and-iron/blob/phase6a-backup-timezone/supabase/migrations/20261205000100_time_zone.sql
+
+**Passes:** "Success. No rows returned". **Fails:** a red error. Copy it to the coding agent.
+
+### BS. The time zone on your iPhone, after the merge
+
+Once the pull request is merged and the live app has rebuilt (about two minutes), close the app on your iPhone and open it again from the home screen. The steps assume you and your iPhone are on Denver time; if not, read your own city for Denver.
+
+1. [ ] **Settings.** Tap **Settings** and scroll to **Notifications**. **Passes:** a **Time zone** line shows "Denver (America/Denver), UTC−7". Tap **Change time zone**. **Passes:** the first button is "This phone: Denver (America/Denver)", then a search box and a list. Type `chicago` and tap **Chicago (America/Chicago)**. **Passes:** "Saved" shows at the top, the line now says Chicago, and nothing else on the page moved. If the daily reminder is on, its line says "(America/Chicago)". **Fails:** an error, or the line not changing.
+2. [ ] **Home's notice, Switch.** Go back to Home. **Passes:** just under the top, a notice says "This phone is on Denver time (America/Denver). Your account is on Chicago time (America/Chicago)." with **Switch to Denver** and **Keep Chicago**. Tap **Switch to Denver**. **Passes:** the notice goes, and Settings shows Denver again. **Fails:** no notice, or the zone not changing.
+3. [ ] **Home's notice, Keep.** In Settings, change to Chicago again, go to Home, and tap **Keep Chicago**. **Passes:** the notice goes and stays gone after you close and reopen the app. Then put it back: **Settings**, **Change time zone**, **This phone: Denver**. **Passes:** no notice on Home.
+
+**Passes:** all three. **Fails:** tell the coding agent which item.
 
 ## 45. Phase 6, stage 6B: the first visit on the phone
 

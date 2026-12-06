@@ -11,6 +11,7 @@ import { SignOutButton } from '@/components/sign-out';
 import { ExportButton } from '@/components/export-button';
 import { ShowSetupSteps } from '@/components/setup-panel';
 import { FOCUS_HOWTO } from '@/lib/setup-steps';
+import { TimeZoneChoice } from '@/components/time-zone-choice';
 
 // Settings (spec Section 5): Look (skin, accent, background), totals unit,
 // notifications (the three switches and the reminder time), the coach link,
@@ -176,6 +177,7 @@ export function SettingsPanel() {
                   if (validReminderTime(e.target.value) && e.target.value !== notes.reminder_time) void changeNotes({ reminder_time: e.target.value });
                 }} />
             </div>
+            <TimeZoneChoice zone={notes.time_zone} onChange={(z) => void changeNotes({ time_zone: z })} />
             <div className="muted fixed-note">{notes.daily_reminder ? `Sent at ${reminderTimeText(notes.reminder_time)} (${notes.time_zone}), only on a day with a workout planned that you have not started.` : 'The reminder is off.'}</div>
           </>
         ) : <div className="muted">Loading…</div>}
