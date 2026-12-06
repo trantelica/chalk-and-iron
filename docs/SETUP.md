@@ -1043,7 +1043,7 @@ You paste two secrets into the private repository. Nobody, not even you, can rea
 
 **3. Paste the two secrets.**
 1. Open https://github.com/trantelica/chalk-and-iron-backups/settings/secrets/actions (or, in the repository: **Settings**, then **Secrets and variables**, then **Actions**).
-2. Click **New repository secret**. **Name:** `SUPABASE_DB_URL`. **Secret:** the connection string from part 2, with your password in it. Click **Add secret**.
+2. Click **New repository secret**. **Name:** `SUPA_DB_URL`. **Secret:** the connection string from part 2, with your password in it. Click **Add secret**.
 3. Click **New repository secret** again. **Name:** `BACKUP_PASSPHRASE`. **Secret:** the backup password from part 1. Click **Add secret**.
 4. Delete the note from part 2.
 
