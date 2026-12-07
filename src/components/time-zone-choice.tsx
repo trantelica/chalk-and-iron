@@ -37,7 +37,7 @@ export function TimeZoneChoice({ zone, onChange }: { zone: string; onChange: (zo
         <div className="tz-panel">
           {here && (
             <button type="button" className={`btn tz-here ${here === zone ? 'selected' : ''}`} aria-pressed={here === zone} onClick={() => pick(here)}>
-              This phone: {zonePlace(here)} ({here})
+              This device: {zonePlace(here)} ({here})
             </button>
           )}
           <input type="search" className="tz-search" aria-label="Search time zones" placeholder="Type a city, for example Chicago"

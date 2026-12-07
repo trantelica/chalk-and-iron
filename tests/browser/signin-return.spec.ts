@@ -61,6 +61,14 @@ test('on a computer with no return path: Coach setup until a coach is connected,
   await page.waitForURL((u) => u.pathname.startsWith('/planner') && !u.pathname.startsWith('/planner/coach-setup'));
 });
 
+test('on a computer, someone who chose to go without a coach opens the planner, not Coach setup', async ({ page }) => {
+  const email = await register(page, 'Solo Sam');
+  await sql(`update public.profiles set setup_done = array['no_coach'] where id = $1`, [(await profileRow(email)).id]);
+  await signOut(page);
+  await signIn(page);
+  await page.waitForURL((u) => u.pathname.startsWith('/planner') && !u.pathname.startsWith('/planner/coach-setup'));
+});
+
 test.describe('on an iPhone', () => {
   test.use({ userAgent: IPHONE, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 

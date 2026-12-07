@@ -34,6 +34,7 @@ test('the Join page says the email is only the account name, and in three lines 
   await expect(page.locator('#email-note')).toHaveText('Just your account name. Nothing is emailed to you.');
   const note = page.getByLabel('Privacy', { exact: true });
   await expect(note).toContainText('The admin sees only your name, email and the date you joined, never your workouts or coach notes.');
+  await expect(note).toContainText("The app's owner keeps an encrypted nightly backup for 30 days and does not look at it.");
   await expect(note).toContainText('Your coach sees only what you allow.');
   await expect(note).toContainText('You can download or delete everything at any time.');
 });

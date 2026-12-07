@@ -37,7 +37,7 @@ export default function Account() {
             <button className="btn" onClick={() => setSure(true)}>Delete my account</button>
           ) : (
             <>
-              <div>Before you delete: download your data. After the 14 days it cannot be brought back.</div>
+              <div>Before you delete: download your data. After the 14 days it cannot be brought back. Nightly encrypted backups keep it up to 30 more days, then it is gone for good.</div>
               <ExportButton label="Download my data first" />
               <button className="btn" onClick={async () => {
                 const r = await sb.rpc('request_my_account_deletion');
