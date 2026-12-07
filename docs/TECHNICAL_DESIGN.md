@@ -1417,6 +1417,81 @@ A fresh Opus 5.5 high-effort session that built none of Phase 5 reviewed everyth
 
 **Friend test (6F): passed** (6 Dec 2026, Nate's daughter, with ChatGPT; Nate watched). Part 1 (the phone: join, Add to Home Screen, the last Face ID, Home) and Part 2 (the computer: sign-in with the iPhone's passkey, Coach setup's seven steps, the connection test, the intake) passed without help, so both Friends tests in spec Section 8 are ticked. ChatGPT showed only its standard "Custom MCP servers introduce risk" box when adding the connector, which Coach setup's Before you start box already explains, and no "Suspicious Instruction" warning on the profile card (step BW passed). One note, not a blocker: ChatGPT's steps assumed she knew what a project is and how to make one. Fixed in the same change that records this test: ChatGPT's and Claude's steps each gain a "Make a project for your coach" step with where to click, and step 2 says in one line what a project is.
 
+### Phase 6 review (6 Dec 2026)
+
+A fresh Opus 5.5 high-effort session that built none of Phase 6 reviewed everything merged for it: pull requests #110 to #119 (the plan, stages 6A to 6D, the eval pass, the fixes after the first friend test and after Nate's dry run, and the records of 6E and 6F), against `docs/SPEC.md` Sections 1, 7 and 8 and this section. It also read the private backup repository, `trantelica/chalk-and-iron-backups`, which holds the backup job. This review changes documents only: it adds this part and fixes no code.
+
+**Headline: ready to accept.** Nothing must be fixed first. The eight rules hold, each person's data stays their own, the sign-in return path cannot send anyone to another website, the backup keeps nothing readable anywhere public, and both friend tests passed. Two small wording points are worth fixing before the next friend joins (should fix 1 and 2).
+
+**Tests run.** Unit suite 789 of 789 and the type check pass locally, on `main` at commit `cbbfeee` (pull request 119). The style check (rule 7) and the no-AI check (rule 1) pass. This Mac has no Docker, so the browser suite and Supabase's local version could not run here; GitHub's checks passed both on every Phase 6 merge from #115 to #119, the last on `main` at `cbbfeee`. The private repository's last runs are green: the drill on 6 Dec, the first live backup on 6 Dec (62 tables, 4,443 rows, every count back) and the first scheduled night on 6 Dec.
+
+**1. Section 1's eight rules.** All hold.
+- Rule 1, no AI in the app: no AI library or address was added. Coach setup names no vendor address, so the no-AI check passes.
+- Rule 2, no silent coach changes: the connector changed only one tool description (`propose_profile_update`) and one guide (`intake`, version 3). A coach's card still waits for Accept.
+- Rule 3, the library is never changed by use: capitalizing a name runs only when a person types one (`src/rules/capitalize.ts`). It never touches a coach's name, a copy or saved data.
+- Rules 4 and 5: no unit or history change in this phase.
+- Rules 6 and 7: every new style uses theme tokens only (`src/styles/globals.css`, the 6A, 6B and 6E blocks: `--line`, `--sheet`, `--accent` and the rest are all defined). The Add to Home Screen box, line and tip keep fixed room, so nothing moves between skins or steps. The smoke still animates only movement and fading, is off with reduced motion and takes no taps.
+- Rule 8, built for non-technical people: a friend's setup is all in the browser. Only Nate has developer steps (the backup's two secrets, step BQ).
+- No secrets in this public repository. The backup's connection string and password live only in the private repository's secrets; SETUP names them and shows where to paste them, and holds no value.
+
+**2. Each person's data stays their own.** No new table, view or function lets one person read another's data.
+- `profiles.setup_done` (the Get set up ticks and the `dismissed` and `no_coach` entries) is the owner's own column, already writable only by its owner since Phase 1. A wrong entry there changes only that person's own panel.
+- The time zone: `set_notification_settings` takes the person's own sign-in and refuses a coach's pass, as before. The new check `time_zone_is_real` refuses a made-up zone however it is written. The trigger that restarts the reminder after a change touches only that person's row (`supabase/migrations/20261205000100_time_zone.sql`). Joining with an unknown phone zone falls back to America/Denver instead of failing.
+- Sign-in on a computer reads only the person's own grants and own profile (`src/app/signin/page.tsx`, `landing`).
+
+**3. The sign-in return path is safe** (`src/lib/return-path.ts`). `safeNext` accepts only a path on this site: one leading `/`, never `//` or `/\`, no backslash and no control character anywhere (which also rules out a tab or new line that browsers would quietly drop), at most 500 characters, and not `/signin` itself. Tried by reading: `//evil.com`, `/\evil.com`, `/%5Cevil.com` and `%2F%2Fevil.com` (decoded once, then refused), `https://…`, `javascript:…`. None gets through. A value encoded twice stays a path on this site. The planner's path comes from a header the proxy always sets itself (`src/proxy.ts`, line 20), never from the visitor, and it passes through the same check. The unit test and `tests/browser/signin-return.spec.ts` cover the disguises.
+
+**4. The backup keeps nothing readable in public.** Nothing of the backup is in this public repository except the plan, SETUP's steps and these lines. In the private repository:
+- The database is copied, packed and encrypted with AES-256 (`scripts/backup.sh`). The unencrypted folder is deleted before anything is kept.
+- Only the encrypted file and its checksum are kept, as releases of the private repository.
+- The password is handed to the encryption program through a private channel, not on its command line. Neither secret is ever printed (GitHub also hides secret values in logs).
+- The logs and the run summary hold only table names and row counts.
+- The practice restore works in a temporary folder that is removed at the end. The drill uses a throwaway password and stand-in accounts.
+- Old copies are deleted only after a night whose practice restore passed.
+
+**5. The `no_coach` entry behaves as described.**
+- **Go without a coach** (in Get set up step 3 or on Coach setup) keeps `no_coach` in `setup_done`. Steps 3 and 4 then show "not needed", and the panel can finish.
+- An empty Today says to build a plan in the planner.
+- Sign-in on a computer opens the planner instead of Coach setup.
+- **Set up a coach after all** removes it.
+- If a coach is connected later anyway, step 3 ticks from the real grant, as it should.
+- The words in `NO_COACH_LOSE` and `NO_COACH_KEEP` (`src/lib/setup-steps.ts`) match the built app: without a coach, nothing writes plans, sends cards or makes the weekly check-in, and everything listed under "Still works" works.
+
+**6. Each stage's test.** Met, and the tests prove it:
+- 6A: `tests/db/time-zone.test.ts`, `tests/rules/time-zone.test.ts` and `tests/browser/time-zone.spec.ts`; the backup's drill and live nights.
+- 6B, with its fix and the 6E fixes: `tests/browser/first-visit.spec.ts`, `signin-return.spec.ts`, `tests/return-path.test.ts` and `tests/link-text.test.ts`.
+- 6C: `coach-setup.spec.ts` and the description check.
+- 6D: `capitalized-names.spec.ts`, `celebrations.spec.ts` and the rule tests.
+- The full coach eval pass: 19 of 19 for the agent, and E18 run by Nate.
+- 6E and 6F: Nate's dry run and his daughter's friend test, both passed, with both Friends lines in spec Section 8 ticked.
+
+**7. Documents.** SPEC (Sections 5, 6, 7 and 8), this section, SETUP sections 44 to 48 and the README agree with what was built, apart from the points under "Should fix" and "Notes" below. The README points to `docs/NEXT.md` for status and repeats none of it.
+
+**Must fix before acceptance.** None.
+
+**Should fix (small; best done before the next friend joins).**
+1. **Deleted accounts stay in the nightly backups for up to 30 more nights. A decision for Nate.** The planner's Account page promises "After the 14 days it cannot be brought back" (`src/app/planner/account/page.tsx`, line 40). Spec Section 10, Accounts, says "removed permanently after a 14-day grace period" (`docs/SPEC.md`, line 810). Since 6A, an encrypted copy of a deleted account stays in the private backups for up to 30 nights after it is removed from the app. Also, restoring an older backup would bring back accounts deleted since that night. The private repository's `RESTORE.md` does not say to delete them again. Two ways to settle it:
+   - **Recommended: say so.** Add one line on the Account page and in the spec, for example "Nightly encrypted backups keep it up to 30 more days, then it is gone for good." Add a step to `RESTORE.md`: after a restore, delete again any account deleted since that backup.
+   - **Or leave the wording as it is.** The promise stays slightly untrue for up to 30 days.
+
+   On the same theme, the Join page's line "The admin sees only your name, email and the date you joined, never your workouts or coach notes" (`src/app/register/page.tsx`, line 70) is true of the admin page. But Nate, who runs the app, can also reach the database and holds the backup password. Nate may want a line saying so, for example "Nate keeps an encrypted nightly backup for 30 days and does not look at it", or he may keep the line as it is.
+2. **A pointer on Coach setup leads nowhere.** ChatGPT's step 4 says "Sign in with your passkey if it asks (see the box above if you are on a computer)" (`src/app/planner/(shell)/coach-setup/page.tsx`, line 29). The 6E fix removed the computer sign-in line from the Before you start box, so the box above no longer says how. Drop the bracket, or add `COMPUTER_SIGN_IN` there in its place. Claude's step 3 has no such pointer.
+
+**Notes (not blocking).**
+- **A test is missing: sign-in on a computer with `no_coach`.** It should open the planner. The code does so (`src/app/signin/page.tsx`, line 19), and the design says so. But `signin-return.spec.ts` tests only the `coach` tick. One more case would cover it.
+- **The Get set up panel says nothing when a save fails.** **Hide**, **Go without a coach** and the automatic ticks write `setup_done` without checking the result (`src/components/setup-panel.tsx`, line 56). On a failed save the panel looks changed but comes back on the next visit. Coach setup's own box does report a failed save.
+- **If the grant lookup fails, the panel stays blank for that visit** (`src/components/setup-panel.tsx`, line 30). This happens when the lookup throws, for example with no connection. Sign-in already catches the same failure.
+- **The panel's ticks can be undone from another device.** Each save writes the whole list as this screen last read it. For example: Coach setup is open on the computer, and the phone ticks a step meanwhile. Choosing "Go without a coach" on the computer would then drop the phone's tick. A real step ticks itself again on that device's next visit, so the only harm is a step shown undone for a while.
+- **"This phone:" also shows on a computer.** The time zone choice's first button says "This phone: …" (`src/components/time-zone-choice.tsx`, line 40). Settings opens from the planner too, where "This computer" or "This device" would read better.
+- **The backup job uses outside GitHub building blocks by version name** (`actions/checkout@v4`, `supabase/setup-cli@v1`). The job holds a connection string that reaches everyone's data. Pinning each block to its exact release (a commit id) would stop a changed release from seeing it. This is common hardening, and nothing suggests a problem.
+- **A failed practice restore can print one row of data in the private run log.** The database tool shows the line it stopped on. The log is visible only to Nate, so this is fine as it is. Say so in `RESTORE.md` if it ever matters.
+- **GitHub runs nightly jobs late when busy.** The first scheduled night started at 17:50 universal time instead of 9:17. The before and after counts allow for changes during the copy, so a late run is still checked correctly. A night GitHub skipped altogether would send no failure email; Nate would see it only as a gap in the releases.
+- **Small slips in the records:**
+  - `docs/SETUP.md` step BS's three boxes are unticked (lines 1070 to 1072), although `docs/NEXT.md` says BS passed on 5 Dec.
+  - This section's "6E fixes as built" heading says "5 Dec 2026, Sonnet 5.5, medium" (line 1398). `docs/LOG.md` and `docs/NEXT.md` say #117 was merged on 6 Dec by Opus 5.5 at high effort.
+  - SETUP section 24's old note about the screenshots (step AO) still describes grey placeholders and Developer mode. It is a historical record and was replaced by section 46.
+- **Already recorded, unchanged:** a notification that cannot be handed over is not retried; the jobs post to the written-in live address; a day sent from the planner sends no notification (all agreed by Nate, 5 Dec).
+
 ## What happens next
 
 1. Nate answered every row of the decisions table on 16 November, and Section 10 on 17 November. Both sets of answers are recorded in this document, and the spec is updated wherever an answer changes a product rule.
