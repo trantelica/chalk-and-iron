@@ -1,10 +1,10 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 6 December 2026 (Phase 6 complete, waiting for Nate's acceptance).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 6 December 2026 (Phase 6 accepted).
 
 ## Now
 
-**Phase 6, friends: complete and reviewed; waiting for Nate to accept it.** Phases 1 to 5 are accepted (Phase 5 on 5 Dec). The live app is https://chalkandiron.vercel.app, built from `main`. Plan and detail: `docs/TECHNICAL_DESIGN.md` Section 13; history: `docs/LOG.md`, 5 and 6 Dec.
+**Phase 6, friends: accepted by Nate on 6 December 2026.** Phases 1 to 6, every phase in `docs/SPEC.md` Section 7, are accepted. The live app is https://chalkandiron.vercel.app, built from `main`. Plan and detail: `docs/TECHNICAL_DESIGN.md` Section 13; history: `docs/LOG.md`, 5 and 6 Dec.
 
 - **Built and merged:** 6A, the free nightly backup to the private repository https://github.com/trantelica/chalk-and-iron-backups and the time zone choice (#114); 6B, the first visit on the phone (#113), redesigned after Nate's wife's first test failed (#116); 6C, Coach setup a newcomer can follow (#112); 6D, capitalized names and the Log set smoke (#111); the dry run fixes, including the no-coach path (#117); and a "Make a project for your coach" step after the friend test (#119).
 - **Tested:** Nate's dry run (6E: BT and BU) passed on 6 Dec. The friend test (6F) passed on 6 Dec: Nate's daughter, with ChatGPT, joined and finished Coach setup without help, so both Friends tests in `docs/SPEC.md` Section 8 are ticked. The full coach eval pass, E1 to E20, passed (#115; E18 run by Nate). Steps BS, BW, BX, BY and BZ passed.
@@ -13,7 +13,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Accept Phase 6.** The review (#120) found it ready, with nothing that must be fixed; the review's fixes are merged (#121). Nate waived the fresh check of those fixes (6 Dec).
+- **What comes next is Nate's call.** Phase 6 was the last planned phase. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below. Deleting the test accounts made in Phase 6 waits on Nate's yes.
 
 ## Open items
 

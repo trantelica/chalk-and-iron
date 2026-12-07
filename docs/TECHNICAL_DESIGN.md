@@ -1492,6 +1492,8 @@ A fresh Opus 5.5 high-effort session that built none of Phase 6 reviewed everyth
   - SETUP section 24's old note about the screenshots (step AO) still describes grey placeholders and Developer mode. It is a historical record and was replaced by section 46.
 - **Already recorded, unchanged:** a notification that cannot be handed over is not retried; the jobs post to the written-in live address; a day sent from the planner sends no notification (all agreed by Nate, 5 Dec).
 
+**Accepted by Nate (6 Dec 2026).** On the review's "ready to accept", after its fixes (#121, the fresh check waived) and the re-delete step in the backups repository's `RESTORE.md`.
+
 ## What happens next
 
 1. Nate answered every row of the decisions table on 16 November, and Section 10 on 17 November. Both sets of answers are recorded in this document, and the spec is updated wherever an answer changes a product rule.
