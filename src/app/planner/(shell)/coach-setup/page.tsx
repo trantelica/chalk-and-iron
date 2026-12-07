@@ -27,14 +27,16 @@ const CHATGPT: Step[] = [
   { text: 'Click Plugins, then Browse directory (top right). On that page click Add (top right), then Add custom MCP server.', shot: { file: 'chatgpt-1-add-app.png', caption: 'ChatGPT: Plugins, Browse directory, then Add and Add custom MCP server' } },
   { text: 'Fill in the form. Name: Chalk and Iron. Description: leave what ChatGPT fills in. Connection: choose Server URL and paste the connector link from above. Authentication: choose OAuth, and leave Advanced OAuth settings alone. Below it ChatGPT says Custom MCP servers introduce risk: tick I understand and want to continue, then click Create.', shot: { file: 'chatgpt-2-new-app-form.png', caption: 'ChatGPT: the new custom MCP server form with the connector link pasted' } },
   { text: 'ChatGPT opens a Chalk and Iron page. Sign in with your passkey if it asks (see the box above if you are on a computer), then press Allow.', shot: { file: 'approval-page.png', caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
-  { text: 'Open your coach project in ChatGPT (or make one: Projects, New project). Click the arrow beside the project\'s name, then Project settings, and paste the instructions from step 3 into Instructions.', shot: { file: 'chatgpt-3-project.png', caption: 'ChatGPT: Project settings, Instructions' } },
+  { text: 'Make a project for your coach. A project is a folder in ChatGPT that keeps the coach\'s chats and instructions together. In the left menu, under Projects, click New project. Name it Chalk and Iron coach and click Create project.' },
+  { text: 'Open the project (left menu, under Projects). Click the arrow beside the project\'s name, then Project settings, and paste the instructions from step 3 into Instructions.', shot: { file: 'chatgpt-3-project.png', caption: 'ChatGPT: Project settings, Instructions' } },
   { text: 'In a chat inside the project, add Chalk and Iron from the tools or + menu so the coach can use it.' },
 ];
 const CLAUDE: Step[] = [
   { text: 'Open Claude on the web (claude.ai) and sign in. Click Plugins in the left menu (or your name, then Settings, then Plugins).' },
   { text: 'Click Add (top right), then Add custom connector. Paste the connector link from above into Server URL and click Continue.', shot: { file: 'claude-1-add-connector.png', caption: 'Claude: Plugins, Add, Add custom connector with the connector link pasted' } },
   { text: 'Click Connect beside Chalk and Iron. Claude opens a Chalk and Iron page. Sign in with your passkey if it asks, then press Allow.', shot: { file: 'approval-page.png', caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
-  { text: 'Open Projects in Claude and your coach project (or make one: Projects, New project). On the right, beside Instructions, click Edit. A box called Set project instructions opens: paste the instructions from step 3 and click Save instructions.', shot: { file: 'claude-2-project.png', caption: 'Claude: a project, Instructions, Edit' } },
+  { text: 'Make a project for your coach. A project is a space in Claude that keeps the coach\'s chats and instructions together. Click Projects in the left menu, then New project (top right). Name it Chalk and Iron coach and click Create project.' },
+  { text: 'Open the project (Projects, in the left menu). On the right, beside Instructions, click Edit. A box called Set project instructions opens: paste the instructions from step 3 and click Save instructions.', shot: { file: 'claude-2-project.png', caption: 'Claude: a project, Instructions, Edit' } },
   { text: 'In a chat inside the project, make sure Chalk and Iron is switched on in the tools menu.' },
 ];
 
@@ -88,7 +90,7 @@ export default function CoachSetup() {
 
       <section className="pbox setup-step" aria-label="Step 2, connect your coach app">
         <Head n={2} title="Connect ChatGPT or Claude" />
-        <div className="muted"><strong>Start a new project just for this.</strong> Create a new project used only for your Chalk and Iron coach, in ChatGPT or Claude. Do not add the instructions to a project you already use for other things: other instructions and files in a shared project compete with the coach's.</div>
+        <div className="muted"><strong>Start a new project just for this.</strong> A project is a folder in ChatGPT or Claude that keeps your coach&apos;s chats and instructions together; the steps below show how to make one. Use it only for your Chalk and Iron coach. Do not add the instructions to a project you already use for other things: other instructions and files in a shared project compete with the coach's.</div>
         <div className="stack">
           <div className="muted">Your connector link. You paste this into your coach app. There is no key or password to copy.</div>
           <div className="row">
