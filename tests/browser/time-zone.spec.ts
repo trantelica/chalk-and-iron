@@ -73,7 +73,7 @@ test('Settings: the phone\'s zone first, then a searchable list; each choice sav
   await group.getByRole('button', { name: 'Change time zone' }).click();
   const options = group.getByRole('list', { name: 'Time zones' });
   // The phone's zone comes first, before the search box.
-  await expect(group.getByRole('button', { name: 'This phone: Tokyo (Asia/Tokyo)' })).toBeVisible();
+  await expect(group.getByRole('button', { name: 'This device: Tokyo (Asia/Tokyo)' })).toBeVisible();
   await group.getByRole('searchbox', { name: 'Search time zones' }).fill('chica');
   await expect(options.getByRole('button')).toHaveCount(1);
   await options.getByRole('button', { name: /^Chicago \(America\/Chicago\), UTC−[56]$/ }).click();
@@ -86,7 +86,7 @@ test('Settings: the phone\'s zone first, then a searchable list; each choice sav
   await group.getByRole('searchbox', { name: 'Search time zones' }).fill('Atlantis');
   await expect(options).toContainText('No time zone matches “Atlantis”.');
   // The phone's zone, in one tap.
-  await group.getByRole('button', { name: 'This phone: Tokyo (Asia/Tokyo)' }).click();
+  await group.getByRole('button', { name: 'This device: Tokyo (Asia/Tokyo)' }).click();
   await saved(page);
   await expect.poll(async () => (await profileRow(email)).time_zone).toBe('Asia/Tokyo');
 

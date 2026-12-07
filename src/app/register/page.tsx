@@ -68,6 +68,7 @@ export default function Register() {
           <p className="muted" id="email-note">Just your account name. Nothing is emailed to you.</p>
           <div className="muted" aria-label="Privacy">
             <div>The admin sees only your name, email and the date you joined, never your workouts or coach notes.</div>
+            <div>The app&apos;s owner keeps an encrypted nightly backup for 30 days and does not look at it.</div>
             <div>Your coach sees only what you allow.</div>
             <div>You can download or delete everything at any time.</div>
           </div>
