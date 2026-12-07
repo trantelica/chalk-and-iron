@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 6 December 2026 (Phase 6 accepted).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 7 December 2026 (test accounts deleted, Nate's account reset).
 
 ## Now
 
@@ -13,14 +13,15 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **What comes next is Nate's call.** Phase 6 was the last planned phase. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below. Deleting the test accounts made in Phase 6 waits on Nate's yes.
+- **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
+- **Before the next coach eval:** make a new eval account and mark it (see Open items).
 
 ## Open items
 
 - **From the Phase 6 review (6 Dec), not blocking:** the Get set up panel does not say when a save fails, and stays blank for a visit if the grant lookup throws (`src/components/setup-panel.tsx`); ticks saved from two devices at once can undo each other for a while; the backup job could pin its GitHub building blocks to exact commits; a skipped GitHub night sends no failure email. Details in design Section 13, "Phase 6 review", Notes.
 - **Flaky browser tests (6 Dec):** three different browser tests each failed once and passed on a rerun with no change: on #120 (documents only) `tests/browser/cardio-screens.spec.ts` line 152 and `tests/browser/coach-setup.spec.ts` line 207; on #121 `tests/browser/bl-fixes.spec.ts` line 79. Each looks like a save the test checks before it lands. Worth a look if it keeps happening.
 - **Daily reminder (Nate, 3 Dec):** once a day's reminder is held back (a workout already started), changing the time the same day does not send another. Not worth changing now; revisit after real use.
-- The coach eval account is Nate's Phase 1 test account, "Test Account" (Nate, 25 Nov). Nothing to make; each eval reset replaces its library, history, plans, cards, gyms and coach profile (`docs/SETUP.md` step AH, run by Nate on 25 Nov).
+- **No coach eval account now (7 Dec).** The old one, "Test Account", was deleted with the other test accounts at Nate's request, so the eval reset (`.github/workflows/coach-eval-reset.yml`) fails until there is one. Before the next eval: Nate invites and joins a new account named "Test Account", runs `docs/SETUP.md` step AH again to mark it, and reconnects a coach to it.
 - **Open from the Phase 4 eval rerun (30 Nov):** the coach tone wording. (ChatGPT's "Suspicious Instruction" warning is gone: none appeared in the friend test, 6 Dec.) The guide check `COACH_GUIDES_REQUIRED` stays **off**: ChatGPT could not see `get_guide` until Nate refreshed the connector.
 - Opening ChatGPT inside the coach project: the Open my coach link opens the saved project link; the Coach setup note tells ChatGPT users to start chats inside the project. Revisit after real use.
 - Default work and rest seconds have no researched source (`docs/SPEC.md` Section 9, rows 3 and 14).

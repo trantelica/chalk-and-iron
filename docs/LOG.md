@@ -202,3 +202,7 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 - **Review fixes** (#121, 6 Dec; Opus 5.5, high, as the coordinating session): those wording changes, Coach setup's dead pointer, "This device" on the time zone button, a sign-in test for `no_coach`, BS's boxes ticked, the 6E heading's date and model, and section 24's old screenshot note marked historical.
 - **Backups repository:** `RESTORE.md` step 7 now says to delete again any account deleted after the backup (trantelica/chalk-and-iron-backups#1, on Nate's yes, 6 Dec). **NEXT tidied** to one screen for Phase 6 (6 Dec).
 - **Phase 6 accepted by Nate** (6 Dec), on the review's "ready to accept" after its fixes. Every phase in spec Section 7 is now accepted.
+
+## 7 December 2026
+
+- **Live app reset to a clean state** (Nate, 7 Dec; run by Nate in the Supabase SQL Editor from a one-off script the coordinating session wrote, kept off the repository because it names accounts). Deleted at once, not after 14 days: Nate's wife's account, two dry-run test accounts and the coach eval account "Test Account". Nate's account reset to brand-new: every workout, plan, campaign, card, gym, own exercise, coach profile, notification sign-up and setting removed, the starter library loaded fresh; sign-in, name and admin role kept. His daughter's account untouched. The eval reset needs a new eval account before it runs again (NEXT, Open items).
