@@ -209,4 +209,4 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 
 ## 10 December 2026
 
-- **New chalkboard background** (Nate, 10 Dec): the Chalkboard is now a photo of a smeared gray slate Nate chose, in place of the drawn green-gray one. Its base, sheet, line, border and dial colors moved to neutral gray to match; the tan frame is unchanged. The photo is 288 by 512 pixels, so it looks a little soft when stretched to a phone screen; a larger copy can replace the file with no other change.
+- **New chalkboard background** (Nate, 10 Dec): the Chalkboard is now a photo of a smeared gray slate Nate chose, in place of the drawn green-gray one. Its base, sheet, line, border and dial colors moved to neutral gray to match; the tan frame is unchanged.
