@@ -1,5 +1,5 @@
 {
-  "_about": "Backgrounds for the Chalk and Iron skin. Steel plate and Chalkboard are pre-rendered images in public/backgrounds/ (spec Section 6; drawn by scripts/make-backgrounds.mjs). The picture sits behind the base color; steel repeats every \"tile\" pixels, the chalkboard fills the screen. The chalkboard's frame is drawn over the screen without taking any room.",
+  "_about": "Backgrounds for the Chalk and Iron skin. Steel plate and Chalkboard are pre-rendered images in public/backgrounds/ (spec Section 6): steel is drawn by scripts/make-backgrounds.mjs, the chalkboard is a photo Nate chose (10 Dec 2026). The picture sits behind the base color; steel repeats every \"tile\" pixels, the chalkboard fills the screen. The chalkboard's frame is drawn over the screen without taking any room.",
   "skin": "chalk",
   "backgrounds": [
     {
@@ -29,12 +29,12 @@
       "frame": "#a98b5d",
       "frame-size": "5px",
       "tokens": {
-        "background": "#222b2a",
+        "background": "#2a292e",
         "muted-text": "#d2cdc0",
-        "line": "#46504e",
-        "border": "#8d948f",
-        "dial-fill": "#465250",
-        "sheet": "#222b2a"
+        "line": "#4a4a50",
+        "border": "#909096",
+        "dial-fill": "#4c4b51",
+        "sheet": "#2a292e"
       }
     }
   ]

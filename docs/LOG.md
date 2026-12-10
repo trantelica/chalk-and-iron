@@ -206,3 +206,7 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 ## 7 December 2026
 
 - **Live app reset to a clean state** (Nate, 7 Dec; run by Nate in the Supabase SQL Editor from a one-off script the coordinating session wrote, kept off the repository because it names accounts). Deleted at once, not after 14 days: Nate's wife's account, two dry-run test accounts and the coach eval account "Test Account". Nate's account reset to brand-new: every workout, plan, campaign, card, gym, own exercise, coach profile, notification sign-up and setting removed, the starter library loaded fresh; sign-in, name and admin role kept. His daughter's account untouched. The eval reset needs a new eval account before it runs again (NEXT, Open items).
+
+## 10 December 2026
+
+- **New chalkboard background** (Nate, 10 Dec): the Chalkboard is now a photo of a smeared gray slate Nate chose, in place of the drawn green-gray one. Its base, sheet, line, border and dial colors moved to neutral gray to match; the tan frame is unchanged. The photo is 288 by 512 pixels, so it looks a little soft when stretched to a phone screen; a larger copy can replace the file with no other change.
