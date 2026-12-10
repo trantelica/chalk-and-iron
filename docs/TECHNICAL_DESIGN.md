@@ -1000,7 +1000,7 @@ Every skin defines the same token names. Values below are the prototype's.
 
 ### The app icon
 
-- One fixed icon for now (Nate, 25 Nov): the chalk handprint gripping a dumbbell in ember on near-black, with no words. The original, 1024 pixels square, is `docs/app-icon-source.jpg`.
+- One fixed icon for now: since 10 Dec 2026 (Nate), an iron C with a knurled dumbbell through it, ember glow and chalk dust on slate, with no words (it replaced the 25 Nov chalk handprint). The original, 1024 pixels square, is `docs/app-icon-source.jpg`: Nate's picture cropped to its square, with the corners outside its own rounded edge filled in its own colors, so the iPhone's rounding shows no dark slivers.
 - The iPhone uses `src/app/apple-icon.png` (180 pixels); the browser tab uses `src/app/icon.png`; the web app manifest lists `public/icons/icon-192.png` and `icon-512.png` for other phones. All are made from the original.
 - The icon is a picture, not a style, so the token rule does not apply to it. The sign-in check lets these files through without signing in, since the iPhone fetches the icon before anyone is signed in.
 - A home-screen web app cannot change its own icon: the iPhone keeps the copy it took at Add to Home Screen. An icon that follows the chosen skin would mean serving that skin's icon and the user adding the app to the home screen again. Not planned; Phase 5 at the earliest, with the skin picker.

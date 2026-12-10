@@ -1164,3 +1164,18 @@ Tell the agent whether BZ passed or failed.
 ### What the agent tested, so you need not
 
 E1 to E17, E19 and E20 all passed. E14's tone (the same question to a Supportive and then a Challenging coach) is yours to judge: the two replies are in the results file.
+
+## 49. New icon and chalkboard (10 December 2026)
+
+The app has a new icon (the iron C with a dumbbell, ember glow and chalk dust) and a new Chalkboard background (a smeared gray slate). An iPhone keeps the icon it took when the app was added to the home screen, so the new icon shows only after adding it again.
+
+### CA. On your iPhone, after the merge
+
+1. [ ] Press and hold the Chalk and Iron icon on your home screen, tap **Remove App**, then **Delete from Home Screen**. Your passkey and data are unaffected.
+2. [ ] Open https://chalkandiron.vercel.app in Safari, tap the **Share** button (the square with an arrow pointing up), then **Add to Home Screen**, then **Add**.
+3. [ ] The home screen shows the new iron C icon, with clean rounded corners (no dark slivers), named Chalk and Iron. Open it from there and you land in the app, signed in.
+4. [ ] Rest alerts: removing the icon also removes this phone's notification permission. Start a workout; when **Turn on rest alerts** shows, tap it, then **Allow**.
+5. [ ] On the app's start screen, tap **Settings**. With the Chalk and Iron skin chosen, under **Background** tap **Chalkboard**. The screen shows the gray slate, sharp, with the tan frame, and the text is easy to read.
+
+Tell the agent which steps passed.
+
