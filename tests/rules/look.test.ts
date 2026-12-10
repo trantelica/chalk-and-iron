@@ -38,7 +38,7 @@ describe('the pre-rendered backgrounds', () => {
   it('are pictures kept in the app, behind the base color, for the Chalk and Iron skin only', () => {
     for (const f of ['steel-plate.webp', 'chalkboard.webp']) expect(existsSync(join(root, 'public', 'backgrounds', f))).toBe(true);
     expect(css).toMatch(/\[data-skin="chalk"\]\[data-bg="steel"\] \{\n  --background: url\('\/backgrounds\/steel-plate\.webp'\) 0 0 \/ 48px 48px, #1d2126;/);
-    expect(css).toMatch(/\[data-skin="chalk"\]\[data-bg="board"\] \{\n  --background: url\('\/backgrounds\/chalkboard\.webp'\) center \/ cover, #222b2a;/);
+    expect(css).toMatch(/\[data-skin="chalk"\]\[data-bg="board"\] \{\n  --background: url\('\/backgrounds\/chalkboard\.webp'\) center \/ cover, #2a292e;/);
     expect(css).not.toMatch(/\[data-skin="(arcade|liquid)"\]\[data-bg/);
   });
   it('adjust only the tokens backgrounds.json names; the frame takes no room and is off by default', () => {
