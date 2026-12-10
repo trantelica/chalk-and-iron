@@ -210,4 +210,4 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 ## 10 December 2026
 
 - **New chalkboard background** (Nate, 10 Dec): the Chalkboard is now a photo of a smeared gray slate Nate chose, in place of the drawn green-gray one. Its base, sheet, line, border and dial colors moved to neutral gray to match; the tan frame is unchanged.
-- **New app icon** (Nate, 10 Dec): an iron C with a dumbbell, ember glow and chalk dust, in place of the chalk handprint. Made from Nate's picture for the iPhone, the browser tab and the manifest; the iPhone shows it only after the app is added to the home screen again (`docs/SETUP.md` step CA).
+- **New app icon** (Nate, 10 Dec): an iron C with a dumbbell, ember glow and chalk dust, in place of the chalk handprint. Made from Nate's picture for the iPhone, the browser tab and the manifest; the iPhone shows it only after the app is added to the home screen again (`docs/SETUP.md` step CA, optional: Nate decided no formal check is needed). Merged on Nate's yes (#124).
