@@ -1183,13 +1183,13 @@ Nothing to report back unless something looks wrong.
 
 From Nate's first real workout: the chalkboard's frame is gone and every background is pinned to the screen; the week on Home and on the planner's Active screen is a strip of readable day cards that scrolls sideways; the planner has a Home button beside its Menu; Home's screen links moved to the top and the library count is gone; Skip followed by logging the exercise no longer leaves it marked Skipped; Steel plate is a new photo and Plate stack is a new background.
 
-### CB. Supabase SQL Editor, **before** merging
+### CB. Supabase SQL Editor, **before** merging (run by Nate on 11 Dec)
 
 **Run this just before you say yes to the merge.** It lets an account save the new Plate stack background. The live app you have now keeps working once it has run.
 
 **Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
 
-1. [ ] [`20261211000100_plate_stack_background.sql`](https://github.com/trantelica/chalk-and-iron/blob/claude/beautiful-cori-14pr9d/supabase/migrations/20261211000100_plate_stack_background.sql) It should end with "Success. No rows returned". Safe to run more than once.
+1. [x] [`20261211000100_plate_stack_background.sql`](https://github.com/trantelica/chalk-and-iron/blob/main/supabase/migrations/20261211000100_plate_stack_background.sql) It should end with "Success. No rows returned". Safe to run more than once. **Run by Nate on 11 December 2026.**
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261211000100_plate_stack_background.sql`.
 

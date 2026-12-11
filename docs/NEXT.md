@@ -13,7 +13,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Fixes from the first real workout (#125):** run `docs/SETUP.md` step CB in the Supabase SQL Editor just before saying yes to the merge; step CC on the iPhone afterwards is optional.
+- **Fixes from the first real workout (#125, merged 11 Dec):** step CC in `docs/SETUP.md` on the iPhone is optional; nothing to report unless something looks wrong.
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
 
