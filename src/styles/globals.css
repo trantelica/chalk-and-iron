@@ -260,7 +260,10 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .tabs.one-line .btn { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 8px; white-space: nowrap; }
 @media (min-width: 700px) { .tabs.one-line .btn { flex: 0 0 auto; padding: 0 16px; } }
 .planner-head { position: relative; }
-.menu-wrap { position: relative; margin-left: auto; }
+.menu-wrap { position: relative; margin-left: auto; display: flex; }
+/* Home and Menu side by side: same height, text in the middle, styled the way the tabs are, which Safari centers (Nate, 11 Dec). */
+.planner-head > .row.tight { align-items: stretch; }
+.planner-head .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; line-height: 1; }
 .menu-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 220px; display: flex; flex-direction: column; background: var(--sheet); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; }
 .menu-item { display: flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: inherit; border-radius: var(--radius-small); }
 .menu-item:hover, .menu-item[aria-current='page'] { background: var(--selected-fill); color: var(--on-selected); }

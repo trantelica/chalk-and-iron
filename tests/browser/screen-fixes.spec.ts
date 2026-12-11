@@ -130,7 +130,13 @@ for (const [label, size] of [['laptop', { width: 1280, height: 800 }], ['phone',
     // Home sits beside the Menu, on the same line, and the header fits the screen (Nate, 11 Dec).
     const home = page.locator('.planner-head').getByRole('link', { name: 'Home', exact: true });
     await expect(home).toBeVisible();
-    expect(Math.abs((await box(page, home)).y - (await box(page, page.getByRole('button', { name: 'Menu' }))).y)).toBeLessThanOrEqual(1);
+    const hb = await box(page, home);
+    const mb = await box(page, page.getByRole('button', { name: 'Menu' }));
+    expect(Math.abs(hb.y - mb.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(hb.height - mb.height)).toBeLessThanOrEqual(1);
+    // Its label sits in the middle of the button, as the Menu's does.
+    const mid = await home.evaluate((el) => { const r = document.createRange(); r.selectNodeContents(el); const t = r.getBoundingClientRect(); const b = el.getBoundingClientRect(); return (t.top + t.bottom) / 2 - (b.top + b.bottom) / 2; });
+    expect(Math.abs(mid)).toBeLessThanOrEqual(2);
     const menu = page.getByRole('button', { name: 'Menu' });
     await expect(menu).toHaveAttribute('aria-expanded', 'false');
     await menu.click();
