@@ -10,8 +10,11 @@ body {
   font-size: 16px;
   line-height: 1.45;
 }
-/* The Chalkboard's frame (tokens/backgrounds.json) is drawn over the screen's edge and takes no room, so nothing moves. */
-body::after { content: ''; position: fixed; inset: 0; z-index: 60; pointer-events: none; border: var(--frame-size) solid var(--frame); }
+/* The background picture is pinned to the screen, like a phone's wallpaper: it
+   fills the screen at its own size and stays still while the page scrolls over
+   it (Nate, 11 Dec). Painted on the page itself, a picture would be stretched to
+   the whole page's length, so a long page showed a blown-up part of it. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--background); }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--accent); }
 
@@ -222,9 +225,24 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 
 /* Home: the Today panel and the campaign week at a glance (spec Section 5). */
 .link-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-.week-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.wk-day { border: 1px solid var(--line); border-radius: var(--radius-small); padding: 6px 4px; min-height: 64px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted-text); overflow: hidden; }
-.wk-day .wk-name { overflow-wrap: anywhere; line-height: 1.2; }
+/* The week strip (src/components/week-strip.tsx): readable day cards that
+   scroll sideways when seven do not fit, with a fade at the edge where more
+   days wait (Nate, 11 Dec). */
+.week-row {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(96px, 1fr); gap: 6px;
+  position: relative; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.week-row::-webkit-scrollbar { display: none; }
+.week-row > * { scroll-snap-align: start; }
+.week-row.more-right { -webkit-mask-image: linear-gradient(to right, var(--text) calc(100% - 40px), transparent); mask-image: linear-gradient(to right, var(--text) calc(100% - 40px), transparent); }
+.week-row.more-left { -webkit-mask-image: linear-gradient(to left, var(--text) calc(100% - 40px), transparent); mask-image: linear-gradient(to left, var(--text) calc(100% - 40px), transparent); }
+.week-row.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, var(--text) 40px, var(--text) calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, var(--text) 40px, var(--text) calc(100% - 40px), transparent); }
+.wk-day { border: 1px solid var(--line); border-radius: var(--radius-small); padding: 8px; min-height: 76px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted-text); overflow: hidden; }
+.wk-day b { font-size: 14px; }
+.wk-day .wk-name { font-size: 15px; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; line-height: 1.25; }
+/* Home's screen links: one line of equal buttons under the greeting (Nate, 11 Dec). */
+.screens { flex-wrap: nowrap; }
+.screens .btn { flex: 1 1 0; min-width: 0; padding: 0 6px; white-space: nowrap; }
 .wk-day.is-today { border-color: var(--accent); color: var(--text); }
 .wk-day.done { color: var(--text); }
 .wk-day.done .lab { color: var(--accent); }
@@ -242,7 +260,10 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .tabs.one-line .btn { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 8px; white-space: nowrap; }
 @media (min-width: 700px) { .tabs.one-line .btn { flex: 0 0 auto; padding: 0 16px; } }
 .planner-head { position: relative; }
-.menu-wrap { position: relative; margin-left: auto; }
+.menu-wrap { position: relative; margin-left: auto; display: flex; }
+/* Home and Menu side by side: same height, text in the middle, styled the way the tabs are, which Safari centers (Nate, 11 Dec). */
+.planner-head > .row.tight { align-items: stretch; }
+.planner-head .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; line-height: 1; }
 .menu-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 220px; display: flex; flex-direction: column; background: var(--sheet); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; }
 .menu-item { display: flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: inherit; border-radius: var(--radius-small); }
 .menu-item:hover, .menu-item[aria-current='page'] { background: var(--selected-fill); color: var(--on-selected); }

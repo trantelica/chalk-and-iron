@@ -42,7 +42,7 @@ function Menu({ isAdmin }: { isAdmin: boolean }) {
     document.addEventListener('mousedown', away);
     return () => { document.removeEventListener('keydown', key); document.removeEventListener('mousedown', away); };
   }, [open]);
-  const links: [string, string][] = [...MENU_LINKS, ...(isAdmin ? [['/planner/admin', 'Admin'] as [string, string]] : []), ['/app', 'Phone home']];
+  const links: [string, string][] = [...MENU_LINKS, ...(isAdmin ? [['/planner/admin', 'Admin'] as [string, string]] : [])];
   return (
     <div className="menu-wrap" ref={wrap}>
       <button ref={button} type="button" className="btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>Menu</button>
@@ -72,7 +72,8 @@ function Body({ children, isAdmin }: { children: React.ReactNode; isAdmin: boole
   const own = OWN_DATA.some((h) => path === h || path.startsWith(h + '/'));
   return (
     <main className="page wide planner">
-      <div className="row spread planner-head"><h1>Planner</h1><SaveStatusLine /><Menu isAdmin={isAdmin} /></div>
+      {/* Home sits beside the Menu, one tap from every planner screen (Nate, 11 Dec). */}
+      <div className="row spread planner-head"><h1>Planner</h1><SaveStatusLine /><div className="row tight"><Link className="btn link-btn" href="/app">Home</Link><Menu isAdmin={isAdmin} /></div></div>
       <Tabs tabs={TABS} label="Planner" badges={{ '/planner/proposals': waiting }} />
       {p?.error && !own && <div className="error" role="alert">{p.error}</div>}
       {own || p?.data ? children : !p?.error && <div className="muted">Loading your library…</div>}

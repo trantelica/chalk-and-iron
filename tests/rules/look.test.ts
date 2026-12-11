@@ -36,22 +36,30 @@ describe('the look choices', () => {
 describe('the pre-rendered backgrounds', () => {
   const css: string = buildCss();
   it('are pictures kept in the app, behind the base color, for the Chalk and Iron skin only', () => {
-    for (const f of ['steel-plate.webp', 'chalkboard.webp']) expect(existsSync(join(root, 'public', 'backgrounds', f))).toBe(true);
-    expect(css).toMatch(/\[data-skin="chalk"\]\[data-bg="steel"\] \{\n  --background: url\('\/backgrounds\/steel-plate\.webp'\) 0 0 \/ 48px 48px, #1d2126;/);
+    for (const f of ['steel-plate.webp', 'plate-stack.webp', 'chalkboard.webp']) expect(existsSync(join(root, 'public', 'backgrounds', f))).toBe(true);
+    expect(css).toMatch(/\[data-skin="chalk"\]\[data-bg="steel"\] \{\n  --background: url\('\/backgrounds\/steel-plate\.webp'\) center \/ cover, #1f1e1c;/);
+    expect(css).toMatch(/\[data-skin="chalk"\]\[data-bg="plates"\] \{\n  --background: url\('\/backgrounds\/plate-stack\.webp'\) center \/ cover, #1c1918;/);
     expect(css).toMatch(/\[data-skin="chalk"\]\[data-bg="board"\] \{\n  --background: url\('\/backgrounds\/chalkboard\.webp'\) center \/ cover, #2a292e;/);
     expect(css).not.toMatch(/\[data-skin="(arcade|liquid)"\]\[data-bg/);
   });
-  it('adjust only the tokens backgrounds.json names; the frame takes no room and is off by default', () => {
+  it('are offered in Settings, each with its own tokens', () => {
+    expect(BACKGROUNDS.map(([id]) => id)).toEqual(t_backgrounds().backgrounds.map((b) => b.id));
+  });
+  it('adjust only the tokens backgrounds.json names, and no frame is drawn (Nate, 11 Dec)', () => {
     const b = t_backgrounds();
     for (const bg of b.backgrounds) {
       const block = css.slice(css.indexOf(`[data-bg="${bg.id}"]`));
       const vars = block.slice(block.indexOf('{') + 1, block.indexOf('}')).match(/--[a-z-]+/g) ?? [];
       if (!bg.tokens || !Object.keys(bg.tokens).length) continue;
-      const allowed = new Set([...Object.keys(bg.tokens), ...(bg.frame ? ['frame', 'frame-size'] : [])].map((k) => `--${k}`));
+      const allowed = new Set(Object.keys(bg.tokens).map((k) => `--${k}`));
       expect(vars.every((v: string) => allowed.has(v))).toBe(true);
     }
-    expect(css).toMatch(/--frame: transparent;\n  --frame-size: 0px;/);
-    expect(css).toMatch(/--frame: #a98b5d;\n  --frame-size: 5px;/);
+    expect(css).not.toMatch(/--frame/);
+  });
+  it('are pinned to the screen, not stretched down the page', () => {
+    const g = readFileSync(join(root, 'src', 'styles', 'globals.css'), 'utf8');
+    expect(g).toMatch(/body::before \{[^}]*position: fixed; inset: 0; z-index: -1;[^}]*background: var\(--background\);/);
+    expect(g).not.toMatch(/body::after/);
   });
 });
 
@@ -61,6 +69,6 @@ describe('the cardio question', () => {
   });
 });
 
-function t_backgrounds(): { backgrounds: { id: string; tokens: Record<string, string>; frame?: string }[] } {
+function t_backgrounds(): { backgrounds: { id: string; tokens: Record<string, string> }[] } {
   return JSON.parse(readFileSync(join(root, 'tokens', 'backgrounds.json'), 'utf8'));
 }

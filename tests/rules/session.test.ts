@@ -147,6 +147,37 @@ describe('finishing and counts', () => {
     expect(setsDone(done)).toBe(1);
   });
 
+  it('a skipped exercise that is then logged is no longer skipped (Nate, 11 Dec)', () => {
+    let s = startSession('x', '2026-11-17', [item('A', { sets: 2 }), item('B', { sets: 2 })], {}, T0, noSeed);
+    s = startExercise(s, T0);
+    s = log(s, T0 + 1000);
+    s = skipBlock(s, s.blocks[0].id, T0 + 2000);
+    expect(s.exercises[s.blocks[0].members[0]].skipped).toBe(true);
+    expect(blockOf(s, s.blocks[0].id).stopped).toBe(true);
+    // Back to it from the tray, and the last set logged.
+    s = goTo(s, s.blocks[0].id, T0 + 3000);
+    s = log(s, T0 + 4000);
+    const a = s.exercises[s.blocks[0].members[0]];
+    expect(a.skipped).toBe(false);
+    expect(a.logs).toHaveLength(2);
+    expect(blockOf(s, s.blocks[0].id).stopped).toBe(true); // done now, so stopped as normal
+    expect(setsDone(s)).toBe(2);
+  });
+
+  it('starting a skipped exercise that was never begun takes its Skipped mark off, and its clock runs', () => {
+    let s = startSession('x', '2026-11-17', [item('A', { sets: 1 }), item('B', { sets: 2 })], {}, T0, noSeed);
+    s = skipBlock(s, s.blocks[1].id, T0 + 500);
+    s = startExercise(s, T0 + 1000);
+    s = log(s, T0 + 2000);
+    s = goTo(s, s.blocks[1].id, T0 + 3000);
+    s = startExercise(s, T0 + 3000);
+    const b = blockOf(s, s.blocks[1].id);
+    expect(s.exercises[b.members[0]].skipped).toBe(false);
+    expect(b.stopped).toBe(false);
+    expect(readClock(b.clock, T0 + 13_000)).toBe(10);
+    expect(allDone(s)).toBe(false);
+  });
+
   it('volume keeps bodyweight apart from pounds, and uses the load count', () => {
     let s = startSession('x', '2026-11-17', [item('DB', { sets: 1, loadCount: 2 }), item('Push-up', { sets: 1, unit: 'bw' })], {}, T0, noSeed);
     s = startExercise(s, T0);

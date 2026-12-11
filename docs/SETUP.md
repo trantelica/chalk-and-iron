@@ -1175,7 +1175,29 @@ The app has a new icon (the iron C with a dumbbell, ember glow and chalk dust) a
 2. [ ] Open https://chalkandiron.vercel.app in Safari, tap the **Share** button (the square with an arrow pointing up), then **Add to Home Screen**, then **Add**.
 3. [ ] The home screen shows the new iron C icon, with clean rounded corners (no dark slivers), named Chalk and Iron. Open it from there and you land in the app, signed in.
 4. [ ] Rest alerts: removing the icon also removes this phone's notification permission. Start a workout; when **Turn on rest alerts** shows, tap it, then **Allow**.
-5. [ ] On the app's start screen, tap **Settings**. With the Chalk and Iron skin chosen, under **Background** tap **Chalkboard**. The screen shows the gray slate, sharp, with the tan frame, and the text is easy to read.
+5. [ ] On the app's start screen, tap **Settings**. With the Chalk and Iron skin chosen, under **Background** tap **Chalkboard**. The screen shows the gray slate, sharp, and the text is easy to read. (The tan frame was removed on 11 Dec, section 50.)
 
 Nothing to report back unless something looks wrong.
+
+## 50. Fixes from the first real workout (11 December 2026)
+
+From Nate's first real workout: the chalkboard's frame is gone and every background is pinned to the screen; the week on Home and on the planner's Active screen is a strip of readable day cards that scrolls sideways; the planner has a Home button beside its Menu; Home's screen links moved to the top and the library count is gone; Skip followed by logging the exercise no longer leaves it marked Skipped; Steel plate is a new photo and Plate stack is a new background.
+
+### CB. Supabase SQL Editor, **before** merging
+
+**Run this just before you say yes to the merge.** It lets an account save the new Plate stack background. The live app you have now keeps working once it has run.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [ ] [`20261211000100_plate_stack_background.sql`](https://github.com/trantelica/chalk-and-iron/blob/claude/beautiful-cori-14pr9d/supabase/migrations/20261211000100_plate_stack_background.sql) It should end with "Success. No rows returned". Safe to run more than once.
+
+Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261211000100_plate_stack_background.sql`.
+
+### CC. On your iPhone, after the merge (optional; nothing to report unless something looks wrong)
+
+1. [ ] Home: Planner, Settings and Account sit right under "Hi, Nate". The line "Your library holds … exercises" is gone.
+2. [ ] Home, during a campaign: the week is a row of day cards you can read. Today's card is in view, the edge where more days wait fades out, and a swipe sideways shows the rest of the week.
+3. [ ] Tap **Planner**, then **Active**: the week's days are the same kind of strip. Tap **Home** at the top, beside **Menu**: you are back on Home.
+4. [ ] **Settings**, with the Chalk and Iron skin: try **Steel plate**, **Plate stack** and **Chalkboard**. Each fills the screen, the text is easy to read, there is no frame, and the picture stays still while you scroll Home.
+5. [ ] In a workout, open the full workout list, tap **Skip** on an exercise, then tap that exercise and log a set: it no longer shows Skipped.
 

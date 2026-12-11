@@ -394,9 +394,26 @@ function firstOpenMember(s: Session, b: Block): string {
   return b.members.find((k) => !memberDone(s.exercises[k])) ?? b.members[0];
 }
 
+/**
+ * Coming back to a skipped exercise and starting it or logging a set takes its
+ * Skipped mark off, for every member of its block, since Skip skipped the
+ * block (Nate, 11 Dec). It counts as normal again in the tray, the totals and
+ * History, and its clock runs again from where Skip stopped it.
+ */
+function unskip(s: Session, b: Block, now: number) {
+  if (!b.members.some((k) => s.exercises[k].skipped)) return;
+  b.members.forEach((k) => { s.exercises[k].skipped = false; });
+  if (b.stopped && !blockDone(s, b)) {
+    b.stopped = false;
+    b.stoppedAt = null;
+    if (b.started && !isPaused(s)) b.clock = startClock(b.clock, now);
+  }
+}
+
 export function startExercise(s0: Session, now: number): Session {
   const s = clone(s0);
   const b = blockOf(s, s.curBlock);
+  unskip(s, b, now);
   b.started = true;
   b.startedAt ??= now;
   b.clock = startClock(b.clock, now);
@@ -411,6 +428,7 @@ export function logSet(s0: Session, input: LogInput, history: History, now: numb
   if (s0.exercises[s0.curMember]?.cardio) return { session: s0, earned: [] };
   const s = clone(s0);
   const b = blockOf(s, s.curBlock);
+  unskip(s, b, now);
   const e = s.exercises[s.curMember];
   const round = e.logs.length;
   const type = e.types[round] ?? 'working';
@@ -449,6 +467,7 @@ export function logCardio(s0: Session, log: CardioLog, history: History, now: nu
   if (!e0?.cardio || e0.logs.length >= e0.types.length) return { session: s0, earned: [] };
   const s = clone(s0);
   const b = blockOf(s, s.curBlock);
+  unskip(s, b, now);
   const e = s.exercises[s.curMember];
   const id = uid('l');
   const earned = cardioRecordsEarned([...pastCardioFacts(history, e.exerciseId), ...cardioFactsFor(e, s.day)], { id, day: s.day, order: 1000 + e.logs.length, log });

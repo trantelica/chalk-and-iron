@@ -211,3 +211,8 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 
 - **New chalkboard background** (Nate, 10 Dec): the Chalkboard is now a photo of a smeared gray slate Nate chose, in place of the drawn green-gray one. Its base, sheet, line, border and dial colors moved to neutral gray to match; the tan frame is unchanged.
 - **New app icon** (Nate, 10 Dec): an iron C with a dumbbell, ember glow and chalk dust, in place of the chalk handprint. Made from Nate's picture for the iPhone, the browser tab and the manifest; the iPhone shows it only after the app is added to the home screen again (`docs/SETUP.md` step CA, optional: Nate decided no formal check is needed). Merged on Nate's yes (#124).
+
+## 11 December 2026
+
+- **Fixes from Nate's first real workout** (#125, Nate's feedback and "all as recommended", 11 Dec): the chalkboard's frame removed and every background picture pinned to the screen (it was stretched down long pages); the week on Home and the planner's Active screen became a sideways-scrolling strip of readable day cards, opening on today, with a fade where more days wait; a Home button beside the planner's Menu (replacing the Menu's "Phone home"); Home's screen links moved under the greeting and the library count removed; logging a set on a skipped exercise now takes its Skipped mark off; Steel plate became Nate's diamond-plate photo and Plate stack was added (migration `…211000100`, step CB). A weight stack photo was left out: its numbers showed through behind the app's weights. `scripts/make-backgrounds.mjs` removed, since every background is now a photo. Built by Opus 5.5 (the model guide suggests Sonnet 5.5, medium, for screen work; Nate kept this session).
+
