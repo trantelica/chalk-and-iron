@@ -3,17 +3,17 @@
 // they become. The colors and fonts themselves live only in tokens/.
 
 export type Skin = 'chalk' | 'arcade' | 'liquid';
-export type Background = 'flat' | 'steel' | 'board';
+export type Background = 'flat' | 'steel' | 'plates' | 'board';
 
 export const SKINS: readonly (readonly [Skin, string])[] = [['chalk', 'Chalk and Iron'], ['arcade', 'Arcade'], ['liquid', 'Liquid Color']];
 export const ACCENTS: readonly (readonly [string, string])[] = [
   ['ember', 'Ember'], ['purple', 'Purple'], ['pink', 'Pink'], ['crimson', 'Crimson'], ['blue', 'Blue'], ['yellow', 'Yellow'], ['green', 'Green'],
 ];
-export const BACKGROUNDS: readonly (readonly [Background, string])[] = [['flat', 'Flat black'], ['steel', 'Steel plate'], ['board', 'Chalkboard']];
+export const BACKGROUNDS: readonly (readonly [Background, string])[] = [['flat', 'Flat black'], ['steel', 'Steel plate'], ['plates', 'Plate stack'], ['board', 'Chalkboard']];
 
 export interface Look { skin: string; accent: string | null; background: string }
 
-/** Steel plate and Chalkboard belong to the Chalk and Iron skin only. */
+/** The picture backgrounds belong to the Chalk and Iron skin only. */
 export const backgroundApplies = (skin: string) => skin === 'chalk';
 
 /** The skins this person may pick: those in `skins_available`, in the usual order. */

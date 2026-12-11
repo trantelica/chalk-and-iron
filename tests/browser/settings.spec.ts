@@ -56,9 +56,15 @@ test('skin, accent and background apply at once with no reload, and are kept', a
   await bg.getByRole('button', { name: 'Chalkboard' }).click();
   expect(await html(page, 'data-bg')).toBe('board');
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundImage)).toContain('chalkboard.webp');
-  // The chalkboard's frame is drawn over the edge and takes no room.
-  expect(await page.evaluate(() => getComputedStyle(document.body, '::after').borderTopWidth)).toBe('5px');
-  expect(await page.evaluate(() => getComputedStyle(document.body, '::after').position)).toBe('fixed');
+  // The picture is pinned to the screen, and no frame is drawn over the edge (Nate, 11 Dec).
+  expect(await page.evaluate(() => getComputedStyle(document.body, '::before').position)).toBe('fixed');
+  expect(await page.evaluate(() => getComputedStyle(document.body, '::before').backgroundImage)).toContain('chalkboard.webp');
+  expect(await page.evaluate(() => getComputedStyle(document.body, '::after').content)).toBe('none');
+  await bg.getByRole('button', { name: 'Plate stack' }).click();
+  expect(await html(page, 'data-bg')).toBe('plates');
+  await expect.poll(async () => (await profileRow(email)).background).toBe('plates');
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundImage)).toContain('plate-stack.webp');
+  await bg.getByRole('button', { name: 'Chalkboard' }).click();
   await expect.poll(async () => (await profileRow(email)).background).toBe('board');
   expect(await page.evaluate(() => (window as unknown as { marker?: number }).marker)).toBe(1); // never reloaded
 

@@ -10,6 +10,7 @@ import {
 import { fromPounds } from '@/rules/units';
 import { plainError, usePlanner, type Ovr } from '../../planner-data';
 import { cardioText } from '@/rules/cardio';
+import { WeekStrip } from '@/components/week-strip';
 import { heartText } from '@/components/heart';
 import { CardioPlanCells } from '../../cardio-cells';
 import { NumCell } from '../../fields';
@@ -216,18 +217,18 @@ export default function Active() {
           <button key={w} className={`btn small ${w === week ? 'selected' : ''}`} aria-pressed={w === week} onClick={() => setWeek(w)}>Week {w}</button>
         ))}
       </div>
-      <div className="week-row plan-week">
+      <WeekStrip label={`Days of week ${week}`} focus={`${week}-${weekday}`} className="plan-week">
         {DAYS.map((d, i) => {
           const dd = data.days.find((x) => x.campaign_id === c.id && x.week === week && x.weekday === i + 1);
           const name = dd ? data.workouts.find((w) => w.id === dd.workout_id)?.name : null;
           const date = dateOf(week, i + 1);
           return (
-            <button key={d} className={`wk-day plan-day ${weekday === i + 1 ? 'is-today' : ''}`} aria-pressed={weekday === i + 1} onClick={() => setWeekday(i + 1)}>
+            <button key={d} className={`wk-day plan-day ${weekday === i + 1 ? 'is-today' : ''}`} aria-pressed={weekday === i + 1} data-focus={weekday === i + 1 ? 'true' : undefined} onClick={() => setWeekday(i + 1)}>
               <b>{d}{running && date === today ? ' · today' : ''}</b><span className="wk-name">{name ?? 'Rest day'}</span><span className="lab">{pretty(date)}</span>
             </button>
           );
         })}
-      </div>
+      </WeekStrip>
       {msg && <div className="error" role="alert">{msg}</div>}
       {note && <div className="notice-soft" role="status">{note}</div>}
       <div className="cols">

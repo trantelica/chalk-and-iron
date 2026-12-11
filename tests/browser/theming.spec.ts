@@ -79,7 +79,7 @@ test('switching skins, accents and backgrounds moves and resizes nothing on the 
 
   for (const [skin, accent, bg] of [
     ['arcade', null, 'flat'], ['liquid', null, 'flat'], ['arcade', 'pink', 'flat'], ['liquid', 'green', 'flat'],
-    ['chalk', 'blue', 'flat'], ['chalk', null, 'steel'], ['chalk', null, 'board'], ['chalk', 'yellow', 'board'],
+    ['chalk', 'blue', 'flat'], ['chalk', null, 'steel'], ['chalk', null, 'plates'], ['chalk', null, 'board'], ['chalk', 'yellow', 'board'],
   ] as const) {
     await wear(page, skin, accent, bg);
     const now = await measure(page);

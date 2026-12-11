@@ -245,6 +245,14 @@ describe('profile settings', () => {
     await expect(db.as(admin, `update profiles set skins_available = '{chalk,liquid}'`)).rejects.toThrow();
   });
 
+  it('a person can pick any of the four backgrounds, and nothing else (Plate stack added 11 Dec)', async () => {
+    for (const b of ['steel', 'plates', 'board', 'flat']) {
+      await db.as(admin, `update profiles set background = $1`, [b]);
+      expect(await db.as(admin, `select background from profiles`)).toEqual([{ background: b }]);
+    }
+    await expect(db.as(admin, `update profiles set background = 'weight_stack'`)).rejects.toThrow();
+  });
+
   it('new accounts default to pounds, the Chalk and Iron skin, all skins available', async () => {
     const [p] = await db.as<Record<string, unknown>>(admin, `select totals_unit, skin, accent, background, skins_available from profiles`);
     expect(p).toEqual({ totals_unit: 'lb', skin: 'chalk', accent: null, background: 'flat', skins_available: ['chalk', 'arcade', 'liquid'] });

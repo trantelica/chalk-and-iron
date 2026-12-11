@@ -12,6 +12,7 @@ import { SetupPanel } from '@/components/setup-panel';
 import { loadToday } from '@/server/today';
 import type { DayState } from '@/rules/today';
 import { TimeZoneNotice } from '@/components/time-zone-notice';
+import { WeekStrip } from '@/components/week-strip';
 
 const STATE: Record<DayState, string> = { done: 'Done', missed: 'Missed', today: 'Today', upcoming: '', rest: 'Rest', off: '' };
 
@@ -37,7 +38,6 @@ export default async function PhoneHome() {
       </main>
     );
   }
-  const { count } = await supabase.from('exercises').select('id', { count: 'exact', head: true });
   const timeZone = (p as { time_zone?: string }).time_zone ?? 'America/Denver';
   const date = trainingDay(new Date(), timeZone);
   // The button follows the state: Resume when a workout is running, Start otherwise (Nathan, 19 Nov).
@@ -78,6 +78,13 @@ export default async function PhoneHome() {
         <div className="notice">Your account is set to be deleted. <Link href="/planner/account">Cancel deletion</Link></div>
       )}
       <div className="display">Hi, {p.display_name}</div>
+      {/* The way to the other screens sits at the top, under the greeting and above any waiting card, so it never moves (Nate, 11 Dec). */}
+      <nav className="row screens" aria-label="Screens">
+        <Link className="btn link-btn" href="/planner">Planner</Link>
+        <Link className="btn link-btn" href="/app/settings">Settings</Link>
+        <Link className="btn link-btn" href="/planner/account">Account</Link>
+        {p.is_admin && <Link className="btn link-btn" href="/planner/admin">Admin</Link>}
+      </nav>
       <SetupPanel />
       {/* A card waiting for a decision sits above Today, so it cannot be missed (Nate, 21 Nov). */}
       <ProposalCards className="panel cards inbox-top" />
@@ -121,15 +128,15 @@ export default async function PhoneHome() {
               <OpenCoachLink link={coachLink} />
             </div>
           )}
-          <div className="week-row">
+          <WeekStrip label="This week" focus={date}>
             {c.days.map((d) => (
-              <div key={d.date} className={`wk-day ${d.state} ${d.isToday ? 'is-today' : ''}`}>
+              <div key={d.date} className={`wk-day ${d.state} ${d.isToday ? 'is-today' : ''}`} data-focus={d.isToday ? 'true' : undefined}>
                 <b>{d.label}</b>
                 <span className="wk-name">{d.state === 'off' ? '' : d.workout ?? 'Rest'}</span>
                 <span className="lab">{STATE[d.state]}</span>
               </div>
             ))}
-          </div>
+          </WeekStrip>
         </section>
       )}
       <section className="panel" aria-label="Inbox summary">
@@ -153,14 +160,7 @@ export default async function PhoneHome() {
           <div className="muted">A week gets its tick when your coach reads that week&apos;s summary. Only finished weeks count.</div>
         </section>
       )}
-      <div className="muted">Your library holds {count ?? 0} exercises.</div>
       <HomeActions passkeyCheck />
-      <div className="row">
-        <Link className="btn" href="/planner">Planner</Link>
-        <Link className="btn" href="/app/settings">Settings</Link>
-        <Link className="btn" href="/planner/account">Account</Link>
-        {p.is_admin && <Link className="btn" href="/planner/admin">Admin</Link>}
-      </div>
     </main>
   );
 }

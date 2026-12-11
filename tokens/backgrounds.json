@@ -1,5 +1,5 @@
 {
-  "_about": "Backgrounds for the Chalk and Iron skin. Steel plate and Chalkboard are pre-rendered images in public/backgrounds/ (spec Section 6): steel is drawn by scripts/make-backgrounds.mjs, the chalkboard is a photo Nate chose (10 Dec 2026). The picture sits behind the base color; steel repeats every \"tile\" pixels, the chalkboard fills the screen. The chalkboard's frame is drawn over the screen without taking any room.",
+  "_about": "Backgrounds for the Chalk and Iron skin (spec Section 6). Each picture is a photo Nate chose, darkened once so text reads over it, and kept in public/backgrounds/: Chalkboard (10 Dec 2026), Steel plate and Plate stack (11 Dec 2026). The picture sits behind the base color and is pinned to the screen (src/styles/globals.css); each names the few tokens it adjusts.",
   "skin": "chalk",
   "backgrounds": [
     {
@@ -12,22 +12,32 @@
       "id": "steel",
       "name": "Steel plate",
       "image": "backgrounds/steel-plate.webp",
-      "tile": 48,
       "tokens": {
-        "background": "#1d2126",
-        "muted-text": "#c3c9cf",
-        "line": "#414950",
-        "border": "#8a949e",
-        "dial-fill": "#434b53",
-        "sheet": "#1d2126"
+        "background": "#1f1e1c",
+        "muted-text": "#c9c5bd",
+        "line": "#4a4844",
+        "border": "#8e8a84",
+        "dial-fill": "#4c4a46",
+        "sheet": "#1f1e1c"
+      }
+    },
+    {
+      "id": "plates",
+      "name": "Plate stack",
+      "image": "backgrounds/plate-stack.webp",
+      "tokens": {
+        "background": "#1c1918",
+        "muted-text": "#cfc6bf",
+        "line": "#463f3c",
+        "border": "#8c827d",
+        "dial-fill": "#4a423f",
+        "sheet": "#1c1918"
       }
     },
     {
       "id": "board",
       "name": "Chalkboard",
       "image": "backgrounds/chalkboard.webp",
-      "frame": "#a98b5d",
-      "frame-size": "5px",
       "tokens": {
         "background": "#2a292e",
         "muted-text": "#d2cdc0",

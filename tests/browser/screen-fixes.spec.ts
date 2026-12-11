@@ -127,11 +127,15 @@ for (const [label, size] of [['laptop', { width: 1280, height: 800 }], ['phone',
     expect(Math.max(...ys) - Math.min(...ys)).toBeLessThanOrEqual(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
+    // Home sits beside the Menu, on the same line, and the header fits the screen (Nate, 11 Dec).
+    const home = page.locator('.planner-head').getByRole('link', { name: 'Home', exact: true });
+    await expect(home).toBeVisible();
+    expect(Math.abs((await box(page, home)).y - (await box(page, page.getByRole('button', { name: 'Menu' }))).y)).toBeLessThanOrEqual(1);
     const menu = page.getByRole('button', { name: 'Menu' });
     await expect(menu).toHaveAttribute('aria-expanded', 'false');
     await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
-    for (const n of ['Vocabulary', 'Coach setup', 'Profile and gyms', 'Account', 'Phone home']) await expect(page.getByRole('group', { name: 'Planner menu' }).getByRole('link', { name: n, exact: true })).toBeVisible();
+    for (const n of ['Vocabulary', 'Coach setup', 'Profile and gyms', 'Account']) await expect(page.getByRole('group', { name: 'Planner menu' }).getByRole('link', { name: n, exact: true })).toBeVisible();
     await expect(page.getByRole('group', { name: 'Planner menu' }).getByRole('link', { name: 'Admin', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Pounds' })).toBeVisible();
     await page.keyboard.press('Escape');
