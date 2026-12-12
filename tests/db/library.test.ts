@@ -197,9 +197,9 @@ describe('sets, sessions and gyms', () => {
 
 describe('the vocabulary', () => {
   it('renaming a value carries through to every exercise that uses it', async () => {
-    await db.as(u, `update vocabulary_terms set name = 'pin machine' where kind = 'equipment' and name = 'selectorized machine'`);
-    const [x] = await db.as<{ name: string }>(u, `select v.name from exercises e join vocabulary_terms v on v.id = e.equipment_id where e.name = 'Selectorized Machine Leg Extension'`);
-    expect(x.name).toBe('pin machine');
+    await db.as(u, `update vocabulary_terms set name = 'stack machine' where kind = 'equipment' and name = 'pin machine'`);
+    const [x] = await db.as<{ name: string }>(u, `select v.name from exercises e join vocabulary_terms v on v.id = e.equipment_id where e.name = 'Pin Machine Leg Extension'`);
+    expect(x.name).toBe('stack machine');
   });
 
   it('a value in use cannot be deleted, only archived; an unused one can be deleted', async () => {

@@ -98,8 +98,8 @@ const WORKOUTS = {
     items: [
       { exercise: 'Barbell Back Squat', sets: 4, reps: 6, start: 205, step: 5 },
       { exercise: 'Barbell Romanian Deadlift', sets: 3, reps: 8, start: 155, step: 5 },
-      { exercise: 'Selectorized Machine Leg Extension', sets: 3, reps: 12, start: 90, step: 5 },
-      { exercise: 'Selectorized Machine Standing Calf Raise', sets: 3, reps: 15, start: 130, step: 10 },
+      { exercise: 'Pin Machine Leg Extension', sets: 3, reps: 12, start: 90, step: 5 },
+      { exercise: 'Pin Machine Standing Calf Raise', sets: 3, reps: 15, start: 130, step: 10 },
     ],
   },
 };
@@ -128,7 +128,7 @@ const EMPTY_INTAKE = {
   exercises_liked: '', exercises_to_avoid: '', how_to_coach_me: '',
 };
 
-const HOME_EQUIPMENT = ['barbell', 'dumbbell', 'kettlebell', 'cable', 'selectorized machine', 'plate-loaded machine',
+const HOME_EQUIPMENT = ['barbell', 'dumbbell', 'kettlebell', 'cable', 'pin machine', 'plate-loaded machine',
   'Smith machine', 'bodyweight', 'band', 'cardio machine', 'bench', 'squat rack', 'rower'];
 
 // ------------------------------------------------------------------ building

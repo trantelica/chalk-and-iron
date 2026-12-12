@@ -225,6 +225,28 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 
 /* Home: the Today panel and the campaign week at a glance (spec Section 5). */
 .link-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+/* The Coach screen's way back to a running workout (src/components/back-to-workout.tsx):
+   pinned to the bottom of the screen, in view however far the cards scroll (Nate, 12 Dec). */
+.back-bar {
+  position: fixed; z-index: 25; left: 0; right: 0; margin: 0 auto; max-width: 404px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 16px;
+  background: var(--accent); color: var(--on-accent); border-radius: var(--radius); box-shadow: var(--shadow);
+  text-decoration: none;
+}
+@media (max-width: 440px) {
+  .back-bar { left: calc(14px + env(safe-area-inset-left, 0px)); right: calc(14px + env(safe-area-inset-right, 0px)); }
+}
+.back-bar-space { height: 64px; flex: none; }
+.back-bar-dot { width: 12px; height: 12px; flex: none; border-radius: 50%; background: var(--on-accent); animation: back-bar-pulse 1.6s ease-in-out infinite; }
+@keyframes back-bar-pulse { 50% { opacity: 0.35; } }
+.back-bar-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.back-bar-title {
+  font-family: var(--display-font); font-weight: var(--display-weight); text-transform: var(--display-case);
+  font-size: 19px; letter-spacing: 1px;
+}
+.back-bar-name { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.back-bar-arrow { font-size: 30px; line-height: 1; font-weight: 700; }
 /* The week strip (src/components/week-strip.tsx): readable day cards that
    scroll sideways when seven do not fit, with a fade at the edge where more
    days wait (Nate, 11 Dec). */
