@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 11 December 2026 (fixes from the first real workout).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 12 December 2026 (Nate's feedback logged).
 
 ## Now
 
@@ -10,6 +10,17 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 - **Tested:** Nate's dry run (6E: BT and BU) passed on 6 Dec. The friend test (6F) passed on 6 Dec: Nate's daughter, with ChatGPT, joined and finished Coach setup without help, so both Friends tests in `docs/SPEC.md` Section 8 are ticked. The full coach eval pass, E1 to E20, passed (#115; E18 run by Nate). Steps BS, BW, BX, BY and BZ passed.
 - **Reviewed:** ready to accept, with nothing that must be fixed (#120; fresh Opus 5.5, high). Its fixes are merged (#121, and the re-delete step in the backups repository's `RESTORE.md`). Nate waived the fresh check of those fixes (6 Dec).
 - **Rule 1 kept (Nate, 27 Nov):** the app makes no calls to any AI. The coach is the user's own ChatGPT or Claude project; Chalk and Iron receives its cards. Reasons are in `docs/LOG.md`; revisit after real use.
+
+## Nate's feedback, 12 December 2026 (to decide, then build)
+
+Logged from Nate's notes; findings from reading the code. Each needs Nate's yes on the recommendation before it is built.
+
+1. **"Selectorized Machine" is too long and gets cut off.** It is one of ten equipment names and starts 25 starter exercise names. Plain "Machine" alone would blur with Plate-Loaded Machine, Smith Machine and Cardio Machine. **Recommended:** rename it to "Machine" (what most lifters say: "machine chest press") and keep the other three as they are. Considered: "Stack Machine" and "Pin Machine" (clear but less common). A rename touches the vocabulary, the starter library and its document, existing exercises, the coach's guides and some tests.
+2. **No rest after a set added past the last one.** Confirmed in the code (`src/rules/session.ts`, `logSet`): after the last planned set no rest starts, since the exercise is done; pressing + Set afterwards reopens the exercise but starts no rest. **Recommended:** on + Set after the last set, start the rest counted from when that set was logged (rest minus the time already passed; none if it has already run out). Considered: always ask (one more tap at a tired moment); a full fresh rest (overcounts when Nate waited before adding).
+3. **Getting back to the workout from the Coach screen.** A "Back to my workout" button already sits at the top of the Coach screen while a workout is running (`src/components/back-to-workout.tsx`). Nate did not find it, or it did not show. **Next:** ask Nate which; if missed, make it more visible (for example a fixed bar at the bottom); if it did not show, find out why on the iPhone.
+4. **A Gemini coach.** It fits Rule 1 (the coach is the user's own AI; the app calls none). It depends on whether the Gemini app lets a user add their own connector (an MCP server, as ChatGPT and Claude do) and keep instructions in a Gem. **Next:** research that, then a Phase 0 style read and propose test before any Coach setup steps.
+5. **Sharing a library item with another user.** **Recommended:** a simple export and import: Share on an exercise, workout or campaign gives a short file or text block; Import on the other account adds it as that user's own copy, matching exercises by name and adding any missing ones. A coach could read the same text. Considered: handing only a package to the other user's coach (no app change, but the coach can only propose, and it depends on each coach); direct sharing between accounts (breaks one-owner-per-record and needs a friends list).
+6. **Do edits to a set true up records?** **Verified: yes.** Records are never kept as a separate list: every edit or delete of a set, during the workout or in History, works out the whole exercise's records again from every set in date order (`app.recalc_records`, latest in `supabase/migrations/20261202000200_cardio.sql`). So when an edit takes away a record, the earlier record holder gets it back by itself; nothing needs reinstating. Cardio entries work the same way. Tested in `tests/db/planner-history.test.ts` (a lighter edit loses what it no longer beats; deleting an earlier set changes a later one's). One limit: a record celebration that already played is not taken back.
 
 ## Waiting on Nate
 
