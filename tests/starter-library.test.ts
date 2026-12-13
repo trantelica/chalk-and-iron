@@ -73,6 +73,6 @@ describe('starter library', () => {
 
   it('matches the spec\'s starter vocabulary', () => {
     expect([...groups.keys()]).toEqual(['Chest', 'Back', 'Shoulders', 'Biceps', 'Triceps', 'Forearms', 'Core', 'Glutes', 'Calves', 'Quads', 'Hamstrings', 'Adductors', 'Abductors']);
-    expect(starter.vocabulary.equipment).toEqual(['barbell', 'dumbbell', 'kettlebell', 'cable', 'selectorized machine', 'plate-loaded machine', 'Smith machine', 'bodyweight', 'band', 'cardio machine']);
+    expect(starter.vocabulary.equipment).toEqual(['barbell', 'dumbbell', 'kettlebell', 'cable', 'pin machine', 'plate-loaded machine', 'Smith machine', 'bodyweight', 'band', 'cardio machine']);
   });
 });

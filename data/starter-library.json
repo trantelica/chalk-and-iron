@@ -1,5 +1,5 @@
 {
-  "_about": "Starter vocabulary (docs/SPEC.md Section 4) and starter library, copied into every new account at registration. Version 2, approved by Nathan on 17 November 2026: 227 exercises from an outside coach review of version 1, with 14 rest times made consistent with the default rule (120 s multi-joint, 90 s single-joint and core). Band exercises are bodyweight (Nathan, 17 November 2026), because band resistance is not standardized or labeled. See docs/STARTER_LIBRARY.md. Work seconds are 45 for every exercise; the rest and work defaults have no researched source yet. Version 3 (stage 5B, 2 December 2026) adds the thirteen starter cardio exercises Nate approved on 30 November 2026, marked \"cardio\": true: no muscle group, no weight (unit bw), no alternates (optional for cardio), equipment \"cardio machine\" for the machines and \"bodyweight\" for the rest; they are planned and logged in minutes.",
+  "_about": "Starter vocabulary (docs/SPEC.md Section 4) and starter library, copied into every new account at registration. Version 2, approved by Nathan on 17 November 2026: 227 exercises from an outside coach review of version 1, with 14 rest times made consistent with the default rule (120 s multi-joint, 90 s single-joint and core). Band exercises are bodyweight (Nathan, 17 November 2026), because band resistance is not standardized or labeled. See docs/STARTER_LIBRARY.md. Work seconds are 45 for every exercise; the rest and work defaults have no researched source yet. Version 3 (stage 5B, 2 December 2026) adds the thirteen starter cardio exercises Nate approved on 30 November 2026, marked \"cardio\": true: no muscle group, no weight (unit bw), no alternates (optional for cardio), equipment \"cardio machine\" for the machines and \"bodyweight\" for the rest; they are planned and logged in minutes. On 12 December 2026 Nate renamed the equipment \"selectorized machine\" to \"pin machine\", and its exercises from \"Selectorized Machine …\" to \"Pin Machine …\", because the long name was cut off on the phone.",
   "version": 3,
   "vocabulary": {
     "muscle_groups": [
@@ -96,7 +96,7 @@
       "dumbbell",
       "kettlebell",
       "cable",
-      "selectorized machine",
+      "pin machine",
       "plate-loaded machine",
       "Smith machine",
       "bodyweight",
@@ -119,7 +119,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Push-Up",
         "basic_gym": "Dumbbell Bench Press",
-        "full_gym": "Selectorized Machine Chest Press"
+        "full_gym": "Pin Machine Chest Press"
       },
       "review_note": ""
     },
@@ -137,7 +137,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Push-Up",
         "basic_gym": "Barbell Bench Press",
-        "full_gym": "Selectorized Machine Chest Press"
+        "full_gym": "Pin Machine Chest Press"
       },
       "review_note": ""
     },
@@ -173,7 +173,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Wide Push-Up",
         "basic_gym": "Dumbbell Fly",
-        "full_gym": "Selectorized Machine Pec Deck"
+        "full_gym": "Pin Machine Pec Deck"
       },
       "review_note": ""
     },
@@ -191,7 +191,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Incline Push-Up",
         "basic_gym": "Dumbbell Bench Press",
-        "full_gym": "Selectorized Machine Chest Press"
+        "full_gym": "Pin Machine Chest Press"
       },
       "review_note": ""
     },
@@ -209,7 +209,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Push-Up",
         "basic_gym": "Dumbbell Decline Press",
-        "full_gym": "Selectorized Machine Assisted Dip"
+        "full_gym": "Pin Machine Assisted Dip"
       },
       "review_note": ""
     },
@@ -281,7 +281,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Inverted Row",
         "basic_gym": "Barbell Bent-Over Row",
-        "full_gym": "Selectorized Machine Seated Row"
+        "full_gym": "Pin Machine Seated Row"
       },
       "review_note": ""
     },
@@ -299,7 +299,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Inverted Row",
         "basic_gym": "Dumbbell Chest-Supported Row",
-        "full_gym": "Selectorized Machine Seated Row"
+        "full_gym": "Pin Machine Seated Row"
       },
       "review_note": ""
     },
@@ -335,7 +335,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Pike Push-Up",
         "basic_gym": "Dumbbell Shoulder Press",
-        "full_gym": "Selectorized Machine Shoulder Press"
+        "full_gym": "Pin Machine Shoulder Press"
       },
       "review_note": ""
     },
@@ -353,7 +353,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Pike Push-Up",
         "basic_gym": "Barbell Overhead Press",
-        "full_gym": "Selectorized Machine Shoulder Press"
+        "full_gym": "Pin Machine Shoulder Press"
       },
       "review_note": ""
     },
@@ -389,7 +389,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Prone T Raise",
         "basic_gym": "Band Pull-Apart",
-        "full_gym": "Selectorized Machine Reverse Pec Deck"
+        "full_gym": "Pin Machine Reverse Pec Deck"
       },
       "review_note": ""
     },
@@ -448,10 +448,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Preacher Curl",
+      "name": "Pin Machine Preacher Curl",
       "muscle_group": "Biceps",
       "focus": "short head",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -479,7 +479,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Bar Triceps Extension",
         "basic_gym": "Band Pushdown",
-        "full_gym": "Selectorized Machine Triceps Extension"
+        "full_gym": "Pin Machine Triceps Extension"
       },
       "review_note": ""
     },
@@ -587,7 +587,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Crunch",
         "basic_gym": "Dumbbell Weighted Crunch",
-        "full_gym": "Selectorized Machine Ab Crunch"
+        "full_gym": "Pin Machine Ab Crunch"
       },
       "review_note": ""
     },
@@ -641,7 +641,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Russian Twist",
         "basic_gym": "Dumbbell Side Bend",
-        "full_gym": "Selectorized Machine Rotary Torso"
+        "full_gym": "Pin Machine Rotary Torso"
       },
       "review_note": ""
     },
@@ -736,10 +736,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Leg Extension",
+      "name": "Pin Machine Leg Extension",
       "muscle_group": "Quads",
       "focus": null,
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -772,10 +772,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Seated Leg Curl",
+      "name": "Pin Machine Seated Leg Curl",
       "muscle_group": "Hamstrings",
       "focus": null,
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -785,15 +785,15 @@
       "alternates": {
         "bodyweight": "Bodyweight Nordic Curl",
         "basic_gym": "Band Lying Leg Curl",
-        "full_gym": "Selectorized Machine Lying Leg Curl"
+        "full_gym": "Pin Machine Lying Leg Curl"
       },
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Standing Calf Raise",
+      "name": "Pin Machine Standing Calf Raise",
       "muscle_group": "Calves",
       "focus": "gastrocnemius",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -808,10 +808,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Seated Calf Raise",
+      "name": "Pin Machine Seated Calf Raise",
       "muscle_group": "Calves",
       "focus": "soleus",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -826,10 +826,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Hip Adduction",
+      "name": "Pin Machine Hip Adduction",
       "muscle_group": "Adductors",
       "focus": null,
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -844,10 +844,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Hip Abduction",
+      "name": "Pin Machine Hip Abduction",
       "muscle_group": "Abductors",
       "focus": null,
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -875,15 +875,15 @@
       "alternates": {
         "bodyweight": "Bodyweight Push-Up",
         "basic_gym": "Dumbbell Bench Press",
-        "full_gym": "Selectorized Machine Chest Press"
+        "full_gym": "Pin Machine Chest Press"
       },
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Chest Press",
+      "name": "Pin Machine Chest Press",
       "muscle_group": "Chest",
       "focus": "mid",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 120,
@@ -911,7 +911,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Push-Up",
         "basic_gym": "Barbell Bench Press",
-        "full_gym": "Selectorized Machine Chest Press"
+        "full_gym": "Pin Machine Chest Press"
       },
       "review_note": ""
     },
@@ -1055,15 +1055,15 @@
       "alternates": {
         "bodyweight": "Bodyweight Feet-Elevated Push-Up",
         "basic_gym": "Dumbbell Incline Fly",
-        "full_gym": "Selectorized Machine Pec Deck"
+        "full_gym": "Pin Machine Pec Deck"
       },
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Pec Deck",
+      "name": "Pin Machine Pec Deck",
       "muscle_group": "Chest",
       "focus": "mid",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -1091,7 +1091,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Dip",
         "basic_gym": "Dumbbell Bench Press",
-        "full_gym": "Selectorized Machine Assisted Dip"
+        "full_gym": "Pin Machine Assisted Dip"
       },
       "review_note": ""
     },
@@ -1109,15 +1109,15 @@
       "alternates": {
         "bodyweight": "Bodyweight Dip",
         "basic_gym": "Dumbbell Decline Press",
-        "full_gym": "Selectorized Machine Pec Deck"
+        "full_gym": "Pin Machine Pec Deck"
       },
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Assisted Dip",
+      "name": "Pin Machine Assisted Dip",
       "muscle_group": "Chest",
       "focus": "lower",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 120,
@@ -1145,7 +1145,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Supinated Inverted Row",
         "basic_gym": "Dumbbell Alternating Curl",
-        "full_gym": "Selectorized Machine Assisted Pull-Up"
+        "full_gym": "Pin Machine Assisted Pull-Up"
       },
       "review_note": ""
     },
@@ -1204,10 +1204,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Assisted Pull-Up",
+      "name": "Pin Machine Assisted Pull-Up",
       "muscle_group": "Back",
       "focus": "lats",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 120,
@@ -1348,10 +1348,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Seated Row",
+      "name": "Pin Machine Seated Row",
       "muscle_group": "Back",
       "focus": "mid back",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 120,
@@ -1379,7 +1379,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Inverted Row",
         "basic_gym": "Barbell Seal Row",
-        "full_gym": "Selectorized Machine Seated Row"
+        "full_gym": "Pin Machine Seated Row"
       },
       "review_note": ""
     },
@@ -1397,7 +1397,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Supinated Inverted Row",
         "basic_gym": "Dumbbell One-Arm Row",
-        "full_gym": "Selectorized Machine Seated Row"
+        "full_gym": "Pin Machine Seated Row"
       },
       "review_note": ""
     },
@@ -1451,7 +1451,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Prone Back Extension",
         "basic_gym": "Barbell Deadlift",
-        "full_gym": "Selectorized Machine Back Extension"
+        "full_gym": "Pin Machine Back Extension"
       },
       "review_note": ""
     },
@@ -1469,7 +1469,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Back Extension",
         "basic_gym": "Barbell Deadlift",
-        "full_gym": "Selectorized Machine Back Extension"
+        "full_gym": "Pin Machine Back Extension"
       },
       "review_note": ""
     },
@@ -1487,7 +1487,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Back Extension",
         "basic_gym": "Barbell Deadlift",
-        "full_gym": "Selectorized Machine Back Extension"
+        "full_gym": "Pin Machine Back Extension"
       },
       "review_note": ""
     },
@@ -1510,10 +1510,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Back Extension",
+      "name": "Pin Machine Back Extension",
       "muscle_group": "Back",
       "focus": "lower back",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 120,
@@ -1541,7 +1541,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Back Extension",
         "basic_gym": "Barbell Deadlift",
-        "full_gym": "Selectorized Machine Back Extension"
+        "full_gym": "Pin Machine Back Extension"
       },
       "review_note": ""
     },
@@ -1649,7 +1649,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Feet-Elevated Pike Push-Up",
         "basic_gym": "Barbell Overhead Press",
-        "full_gym": "Selectorized Machine Shoulder Press"
+        "full_gym": "Pin Machine Shoulder Press"
       },
       "review_note": ""
     },
@@ -1667,7 +1667,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Pike Push-Up",
         "basic_gym": "Barbell Overhead Press",
-        "full_gym": "Selectorized Machine Shoulder Press"
+        "full_gym": "Pin Machine Shoulder Press"
       },
       "review_note": ""
     },
@@ -1690,10 +1690,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Shoulder Press",
+      "name": "Pin Machine Shoulder Press",
       "muscle_group": "Shoulders",
       "focus": "front",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 120,
@@ -1721,7 +1721,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Pike Push-Up",
         "basic_gym": "Barbell Overhead Press",
-        "full_gym": "Selectorized Machine Shoulder Press"
+        "full_gym": "Pin Machine Shoulder Press"
       },
       "review_note": ""
     },
@@ -1739,7 +1739,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Pike Push-Up",
         "basic_gym": "Barbell Overhead Press",
-        "full_gym": "Selectorized Machine Shoulder Press"
+        "full_gym": "Pin Machine Shoulder Press"
       },
       "review_note": ""
     },
@@ -1919,7 +1919,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Prone T Raise",
         "basic_gym": "Dumbbell Bent-Over Reverse Fly",
-        "full_gym": "Selectorized Machine Reverse Pec Deck"
+        "full_gym": "Pin Machine Reverse Pec Deck"
       },
       "review_note": ""
     },
@@ -1942,10 +1942,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Reverse Pec Deck",
+      "name": "Pin Machine Reverse Pec Deck",
       "muscle_group": "Shoulders",
       "focus": "rear",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -2027,7 +2027,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Chin-Up",
         "basic_gym": "Barbell Curl",
-        "full_gym": "Selectorized Machine Preacher Curl"
+        "full_gym": "Pin Machine Preacher Curl"
       },
       "review_note": ""
     },
@@ -2225,7 +2225,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Bar Triceps Extension",
         "basic_gym": "Band Pushdown",
-        "full_gym": "Selectorized Machine Triceps Pushdown"
+        "full_gym": "Pin Machine Triceps Pushdown"
       },
       "review_note": ""
     },
@@ -2266,10 +2266,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Triceps Extension",
+      "name": "Pin Machine Triceps Extension",
       "muscle_group": "Triceps",
       "focus": "lateral head",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -2608,10 +2608,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Ab Crunch",
+      "name": "Pin Machine Ab Crunch",
       "muscle_group": "Core",
       "focus": "abs",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -2770,10 +2770,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Rotary Torso",
+      "name": "Pin Machine Rotary Torso",
       "muscle_group": "Core",
       "focus": "obliques",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -2855,15 +2855,15 @@
       "alternates": {
         "bodyweight": "Bodyweight Glute Bridge",
         "basic_gym": "Barbell Hip Thrust",
-        "full_gym": "Selectorized Machine Hip Thrust"
+        "full_gym": "Pin Machine Hip Thrust"
       },
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Hip Thrust",
+      "name": "Pin Machine Hip Thrust",
       "muscle_group": "Glutes",
       "focus": "max",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 120,
@@ -2981,7 +2981,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Side-Lying Leg Raise",
         "basic_gym": "Band Lateral Walk",
-        "full_gym": "Selectorized Machine Hip Abduction"
+        "full_gym": "Pin Machine Hip Abduction"
       },
       "review_note": ""
     },
@@ -2999,7 +2999,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Clamshell",
         "basic_gym": "Band Lateral Walk",
-        "full_gym": "Selectorized Machine Hip Abduction"
+        "full_gym": "Pin Machine Hip Abduction"
       },
       "review_note": ""
     },
@@ -3017,7 +3017,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Clamshell",
         "basic_gym": "Band Clamshell",
-        "full_gym": "Selectorized Machine Hip Abduction"
+        "full_gym": "Pin Machine Hip Abduction"
       },
       "review_note": ""
     },
@@ -3035,7 +3035,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Clamshell",
         "basic_gym": "Band Lateral Walk",
-        "full_gym": "Selectorized Machine Hip Abduction"
+        "full_gym": "Pin Machine Hip Abduction"
       },
       "review_note": ""
     },
@@ -3053,7 +3053,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Clamshell",
         "basic_gym": "Band Lateral Walk",
-        "full_gym": "Selectorized Machine Hip Abduction"
+        "full_gym": "Pin Machine Hip Abduction"
       },
       "review_note": ""
     },
@@ -3449,7 +3449,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Sissy Squat",
         "basic_gym": "Band Leg Extension",
-        "full_gym": "Selectorized Machine Leg Extension"
+        "full_gym": "Pin Machine Leg Extension"
       },
       "review_note": ""
     },
@@ -3467,7 +3467,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Reverse Nordic Curl",
         "basic_gym": "Band Leg Extension",
-        "full_gym": "Selectorized Machine Leg Extension"
+        "full_gym": "Pin Machine Leg Extension"
       },
       "review_note": ""
     },
@@ -3485,7 +3485,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Reverse Nordic Curl",
         "basic_gym": "Dumbbell Goblet Squat",
-        "full_gym": "Selectorized Machine Leg Extension"
+        "full_gym": "Pin Machine Leg Extension"
       },
       "review_note": ""
     },
@@ -3503,7 +3503,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Reverse Nordic Curl",
         "basic_gym": "Band Leg Extension",
-        "full_gym": "Selectorized Machine Leg Extension"
+        "full_gym": "Pin Machine Leg Extension"
       },
       "review_note": ""
     },
@@ -3593,7 +3593,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Nordic Curl",
         "basic_gym": "Band Lying Leg Curl",
-        "full_gym": "Selectorized Machine Seated Leg Curl"
+        "full_gym": "Pin Machine Seated Leg Curl"
       },
       "review_note": ""
     },
@@ -3611,7 +3611,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Sliding Leg Curl",
         "basic_gym": "Band Lying Leg Curl",
-        "full_gym": "Selectorized Machine Seated Leg Curl"
+        "full_gym": "Pin Machine Seated Leg Curl"
       },
       "review_note": ""
     },
@@ -3629,15 +3629,15 @@
       "alternates": {
         "bodyweight": "Bodyweight Sliding Leg Curl",
         "basic_gym": "Dumbbell Romanian Deadlift",
-        "full_gym": "Selectorized Machine Lying Leg Curl"
+        "full_gym": "Pin Machine Lying Leg Curl"
       },
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Lying Leg Curl",
+      "name": "Pin Machine Lying Leg Curl",
       "muscle_group": "Hamstrings",
       "focus": null,
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -3647,7 +3647,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Sliding Leg Curl",
         "basic_gym": "Band Lying Leg Curl",
-        "full_gym": "Selectorized Machine Seated Leg Curl"
+        "full_gym": "Pin Machine Seated Leg Curl"
       },
       "review_note": ""
     },
@@ -3683,7 +3683,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Single-Leg Calf Raise",
         "basic_gym": "Dumbbell Standing Calf Raise",
-        "full_gym": "Selectorized Machine Standing Calf Raise"
+        "full_gym": "Pin Machine Standing Calf Raise"
       },
       "review_note": ""
     },
@@ -3701,7 +3701,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Standing Calf Raise",
         "basic_gym": "Dumbbell Standing Calf Raise",
-        "full_gym": "Selectorized Machine Standing Calf Raise"
+        "full_gym": "Pin Machine Standing Calf Raise"
       },
       "review_note": ""
     },
@@ -3737,7 +3737,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Standing Calf Raise",
         "basic_gym": "Dumbbell Standing Calf Raise",
-        "full_gym": "Selectorized Machine Standing Calf Raise"
+        "full_gym": "Pin Machine Standing Calf Raise"
       },
       "review_note": ""
     },
@@ -3755,7 +3755,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Single-Leg Bent-Knee Calf Raise",
         "basic_gym": "Dumbbell Seated Calf Raise",
-        "full_gym": "Selectorized Machine Seated Calf Raise"
+        "full_gym": "Pin Machine Seated Calf Raise"
       },
       "review_note": ""
     },
@@ -3773,7 +3773,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Bent-Knee Calf Raise",
         "basic_gym": "Dumbbell Seated Calf Raise",
-        "full_gym": "Selectorized Machine Seated Calf Raise"
+        "full_gym": "Pin Machine Seated Calf Raise"
       },
       "review_note": ""
     },
@@ -3809,7 +3809,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Bent-Knee Calf Raise",
         "basic_gym": "Dumbbell Seated Calf Raise",
-        "full_gym": "Selectorized Machine Seated Calf Raise"
+        "full_gym": "Pin Machine Seated Calf Raise"
       },
       "review_note": ""
     },
@@ -3827,7 +3827,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Short-Lever Copenhagen Hip Lift",
         "basic_gym": "Dumbbell Lateral Lunge",
-        "full_gym": "Selectorized Machine Hip Adduction"
+        "full_gym": "Pin Machine Hip Adduction"
       },
       "review_note": ""
     },
@@ -3845,7 +3845,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Side-Lying Adduction",
         "basic_gym": "Dumbbell Lateral Lunge",
-        "full_gym": "Selectorized Machine Hip Adduction"
+        "full_gym": "Pin Machine Hip Adduction"
       },
       "review_note": ""
     },
@@ -3863,7 +3863,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Side-Lying Adduction",
         "basic_gym": "Band Hip Adduction",
-        "full_gym": "Selectorized Machine Hip Adduction"
+        "full_gym": "Pin Machine Hip Adduction"
       },
       "review_note": ""
     },
@@ -3899,7 +3899,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Side-Lying Adduction",
         "basic_gym": "Dumbbell Lateral Lunge",
-        "full_gym": "Selectorized Machine Hip Adduction"
+        "full_gym": "Pin Machine Hip Adduction"
       },
       "review_note": ""
     },
@@ -3917,7 +3917,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Side-Lying Leg Raise",
         "basic_gym": "Band Lateral Walk",
-        "full_gym": "Selectorized Machine Hip Abduction"
+        "full_gym": "Pin Machine Hip Abduction"
       },
       "review_note": ""
     },
@@ -3989,15 +3989,15 @@
       "alternates": {
         "bodyweight": "Bodyweight Sliding Leg Curl",
         "basic_gym": "Band Lying Leg Curl",
-        "full_gym": "Selectorized Machine Standing Leg Curl"
+        "full_gym": "Pin Machine Standing Leg Curl"
       },
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Standing Leg Curl",
+      "name": "Pin Machine Standing Leg Curl",
       "muscle_group": "Hamstrings",
       "focus": null,
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -4012,10 +4012,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Triceps Pushdown",
+      "name": "Pin Machine Triceps Pushdown",
       "muscle_group": "Triceps",
       "focus": "lateral head",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -4097,7 +4097,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Pike Push-Up",
         "basic_gym": "Dumbbell Seated Shoulder Press",
-        "full_gym": "Selectorized Machine Shoulder Press"
+        "full_gym": "Pin Machine Shoulder Press"
       },
       "review_note": ""
     },
@@ -4115,7 +4115,7 @@
       "alternates": {
         "bodyweight": "Bodyweight Push-Up",
         "basic_gym": "Dumbbell Bench Press",
-        "full_gym": "Selectorized Machine Chest Press"
+        "full_gym": "Pin Machine Chest Press"
       },
       "review_note": ""
     },
@@ -4138,10 +4138,10 @@
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Lateral Raise",
+      "name": "Pin Machine Lateral Raise",
       "muscle_group": "Shoulders",
       "focus": "side",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -4151,15 +4151,15 @@
       "alternates": {
         "bodyweight": "Bodyweight Side-Lying Lateral Raise",
         "basic_gym": "Dumbbell Lateral Raise",
-        "full_gym": "Selectorized Machine Standing Lateral Raise"
+        "full_gym": "Pin Machine Standing Lateral Raise"
       },
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Standing Lateral Raise",
+      "name": "Pin Machine Standing Lateral Raise",
       "muscle_group": "Shoulders",
       "focus": "side",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,
@@ -4169,15 +4169,15 @@
       "alternates": {
         "bodyweight": "Bodyweight Side-Lying Lateral Raise",
         "basic_gym": "Dumbbell Lateral Raise",
-        "full_gym": "Selectorized Machine Lateral Raise"
+        "full_gym": "Pin Machine Lateral Raise"
       },
       "review_note": ""
     },
     {
-      "name": "Selectorized Machine Standing Shoulder Adduction",
+      "name": "Pin Machine Standing Shoulder Adduction",
       "muscle_group": "Back",
       "focus": "lats",
-      "equipment": "selectorized machine",
+      "equipment": "pin machine",
       "default_unit": "lb",
       "work_seconds": 45,
       "rest_seconds": 90,

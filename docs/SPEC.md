@@ -77,7 +77,7 @@ Out of scope: nutrition, habit tracking, in-app messaging, payments, and any AI 
 - Reps are pre-filled from the planned reps.
 - Sets have a type: warm-up, working or drop set. An effort rating (RPE, a 1 to 10 score for how hard a set felt) is optional. A long press on a set row opens set details, where the type and RPE are set. Tapping a set in the set list switches it between warm-up and working, whether or not the workout planned a warm-up. Choosing Warm-up or Working in the set details sheet does exactly the same as the tap (decided 20 Nov): the same added or removed set, the same superset pairing, the same 24-set limit and budget. Drop set and RPE only change the label, and add nothing. When a set becomes a warm-up, a working set is added after it, so the number of working sets stays as planned, and the time budget grows by one set's work and rest. Tapping it back removes the added set if it has not been logged.
 - During a workout the user can skip, reorder or add exercises from the workout tray, and break a superset into individual exercises (see Supersets).
-- **Changes for today only** (Nate, 19 Nov). During a workout the user can add a set (the **+ Set** button beside Skip rest, or the tray), remove a set not yet logged, and change an exercise's rest (the tray, in steps of 15 seconds, 0 to 10 minutes). In a superset these apply to every member, so it stays paired and equal: + Set adds a round. They change that session only. They never reach the library, the campaign, other days or other scheduled instances of the workout.
+- **Changes for today only** (Nate, 19 Nov). During a workout the user can add a set (the **+ Set** button beside Skip rest, or the tray), remove a set not yet logged, and change an exercise's rest (the tray, in steps of 15 seconds, 0 to 10 minutes). In a superset these apply to every member, so it stays paired and equal: + Set adds a round. A set added after the last one, once the rest has stopped, gets the rest it would have had, counted from when that last set was logged; none if that time has already passed (Nate, 12 Dec). They change that session only. They never reach the library, the campaign, other days or other scheduled instances of the workout.
 - **Pause** (Nate, 19 Nov). The tray offers Pause workout. Pause stops the workout clock and the open exercise's clock, and ends any rest and its alert. Resume carries on from there, and paused time is never counted. A paused workout does not finish itself after 30 minutes of no activity; it finishes itself after 2 hours paused, ending at the pause.
 - **While typing a weight or reps** (Nate, 19 Nov), the screen keeps only the exercise name, a slim line with the exercise clock and any rest, the current set, the two boxes and Log set, so the keyboard covers nothing needed. Log set works in one tap without closing the keyboard first. The page stays at the top while the keyboard is up, with no empty space to scroll past. If that cannot be made to work on the iPhone, this layout is dropped and the screen stays as it is while typing (Nate, 19 Nov).
 - A session survives a closed tab, a crash or a lost connection. Sets logged offline sync when the connection returns.
@@ -365,7 +365,7 @@ The app enforces the vocabulary, the three alternates and the superset rules, an
 | Calves | gastrocnemius, soleus |
 | Quads, Hamstrings, Adductors, Abductors | none to start |
 
-Equipment values: barbell, dumbbell, kettlebell, cable, selectorized machine, plate-loaded machine, Smith machine, bodyweight, band, cardio machine.
+Equipment values: barbell, dumbbell, kettlebell, cable, pin machine (called selectorized machine until Nate renamed it, 12 Dec: the long name was cut off), plate-loaded machine, Smith machine, bodyweight, band, cardio machine.
 
 ### Unconfirmed, and the fallback
 
@@ -432,6 +432,7 @@ The main button reads Start exercise, then Log set, then Next exercise, then Fin
 - Shows the guide "What you can ask your coach" (collapsible groups of examples, each group ending with what happens next) and the **Open my coach** link; with no link saved it says to add it in Coach setup, step 5.
 - Lists proposals, newest first, with status. Pending ones carry Accept and Decline.
 - After Accept, a banner confirms what changed and what did not.
+- While a workout is running, a highlighted **‹ Workout** button sits beside Home at the top, and a **Back to my workout** bar with the workout's name stays pinned to the bottom of the screen (Nate, 12 Dec: one button under the heading was easy to miss). Both only go back to the workout; they work with no connection.
 
 ### Phone: workout complete (prototyped)
 

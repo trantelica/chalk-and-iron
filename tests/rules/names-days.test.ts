@@ -11,7 +11,7 @@ describe('near-duplicate names', () => {
     expect(findNearDuplicate('cable fly, standing', ['Cable Standing Fly', 'Barbell Curl'])).toBe('Cable Standing Fly');
   });
   it('does not match genuinely different lifts', () => {
-    expect(isNearDuplicate('Selectorized Machine Hip Adduction', 'Selectorized Machine Hip Abduction')).toBe(false);
+    expect(isNearDuplicate('Pin Machine Hip Adduction', 'Pin Machine Hip Abduction')).toBe(false);
     expect(isNearDuplicate('Dumbbell Bench Press', 'Barbell Bench Press')).toBe(false);
   });
 });

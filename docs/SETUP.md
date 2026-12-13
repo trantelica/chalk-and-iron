@@ -642,7 +642,7 @@ A small follow-up from the fresh review. **What it changes:** a coach's card tha
 
 **Where:** the same as step AP: https://supabase.com/dashboard, the project `chalk-and-iron`, **SQL Editor** in the left-hand menu, **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it, and click **Run**.
 
-1. [x] [`20261127000200_gym_equipment_tidy.sql`](https://github.com/trantelica/chalk-and-iron/blob/coach-gym-equipment-add-remove/supabase/migrations/20261127000200_gym_equipment_tidy.sql) It should end with "Success. No rows returned". Safe to run more than once.
+1. [x] [`20261127000200_gym_equipment_tidy.sql`](https://github.com/trantelica/chalk-and-iron/blob/coach-gym-equipment-add-remove/supabase/migrations/20261127000200_gym_equipment_tidy.sql) It should end with "Success. No rows returned". Safe to run more than once. **Run by Nate on 12 December 2026.**
 
 After the merge the link is also at `.../blob/main/supabase/migrations/20261127000200_gym_equipment_tidy.sql`.
 
@@ -1193,11 +1193,28 @@ From Nate's first real workout: the chalkboard's frame is gone and every backgro
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261211000100_plate_stack_background.sql`.
 
-### CC. On your iPhone, after the merge (optional; nothing to report unless something looks wrong)
+### CC. On your iPhone, after the merge (optional; done by Nate, 12 Dec)
 
-1. [ ] Home: Planner, Settings and Account sit right under "Hi, Nate". The line "Your library holds … exercises" is gone.
-2. [ ] Home, during a campaign: the week is a row of day cards you can read. Today's card is in view, the edge where more days wait fades out, and a swipe sideways shows the rest of the week.
-3. [ ] Tap **Planner**, then **Active**: the week's days are the same kind of strip. Tap **Home** at the top, beside **Menu**: you are back on Home.
-4. [ ] **Settings**, with the Chalk and Iron skin: try **Steel plate**, **Plate stack** and **Chalkboard**. Each fills the screen, the text is easy to read, there is no frame, and the picture stays still while you scroll Home.
-5. [ ] In a workout, open the full workout list, tap **Skip** on an exercise, then tap that exercise and log a set: it no longer shows Skipped.
+1. [x] Home: Planner, Settings and Account sit right under "Hi, Nate". The line "Your library holds … exercises" is gone.
+2. [x] Home, during a campaign: the week is a row of day cards you can read. Today's card is in view, the edge where more days wait fades out, and a swipe sideways shows the rest of the week.
+3. [x] Tap **Planner**, then **Active**: the week's days are the same kind of strip. Tap **Home** at the top, beside **Menu**: you are back on Home.
+4. [x] **Settings**, with the Chalk and Iron skin: try **Steel plate**, **Plate stack** and **Chalkboard**. Each fills the screen, the text is easy to read, there is no frame, and the picture stays still while you scroll Home.
+5. [x] In a workout, open the full workout list, tap **Skip** on an exercise, then tap that exercise and log a set: it no longer shows Skipped.
 
+
+### CD. Supabase SQL Editor, **before** merging (run by Nate on 12 Dec)
+
+**Run this just before you say yes to the merge.** It renames "Selectorized Machine" to "Pin Machine" in your account and your daughter's: the equipment value, the 25 exercises, swap choices and any gym list item. Workouts, plans and history keep pointing at the same exercises. The live app you have now keeps working once it has run.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [x] [`20261212000100_pin_machine.sql`](https://github.com/trantelica/chalk-and-iron/blob/claude/trusting-faraday-u3hmrg/supabase/migrations/20261212000100_pin_machine.sql) It should end with "Success. No rows returned". Safe to run more than once.
+
+After the merge it is also at `.../blob/main/supabase/migrations/20261212000100_pin_machine.sql`.
+
+### CE. On your iPhone, after the merge
+
+1. [ ] Start a workout and look at an exercise that used to say "Selectorized Machine …" (for example in the tray, or **Swap**): it now says "Pin Machine …" and is not cut off.
+2. [ ] On an exercise, log every planned set. Within its rest time (for example 90 seconds), tap **+ Set**: the rest countdown appears, already partly used. Then try it on another exercise, but wait longer than the rest before tapping **+ Set**: no rest appears.
+3. [ ] During the workout tap **Coach**, top right. A highlighted **‹ Workout** button sits beside **Home**, and a **Back to my workout** bar with the workout's name sits at the bottom of the screen. Scroll down the cards: the bar stays in view. Tap it: you are back on the same exercise.
+4. [ ] Finish the workout and open Coach from Home: neither the **‹ Workout** button nor the bar shows.

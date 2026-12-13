@@ -53,26 +53,26 @@
           ]
         },
         {
-          "name": "Selectorized machines",
+          "name": "Pin machines",
           "items": [
-            "Selectorized chest press",
-            "Selectorized shoulder press",
-            "Selectorized seated row",
-            "Selectorized pec deck",
-            "Selectorized reverse pec deck",
-            "Selectorized lateral raise",
-            "Selectorized leg extension",
-            "Selectorized seated leg curl",
-            "Selectorized lying leg curl",
-            "Selectorized hip abduction",
-            "Selectorized hip adduction",
-            "Selectorized standing calf raise",
-            "Selectorized seated calf raise",
-            "Selectorized preacher curl",
-            "Selectorized triceps extension",
-            "Selectorized ab crunch",
-            "Selectorized rotary torso",
-            "Selectorized back extension",
+            "Pin machine chest press",
+            "Pin machine shoulder press",
+            "Pin machine seated row",
+            "Pin machine pec deck",
+            "Pin machine reverse pec deck",
+            "Pin machine lateral raise",
+            "Pin machine leg extension",
+            "Pin machine seated leg curl",
+            "Pin machine lying leg curl",
+            "Pin machine hip abduction",
+            "Pin machine hip adduction",
+            "Pin machine standing calf raise",
+            "Pin machine seated calf raise",
+            "Pin machine preacher curl",
+            "Pin machine triceps extension",
+            "Pin machine ab crunch",
+            "Pin machine rotary torso",
+            "Pin machine back extension",
             "Assisted dip and pull-up machine"
           ]
         },
@@ -305,8 +305,8 @@
           "name": "Machines",
           "items": [
             "Smith machine",
-            "Selectorized leg extension",
-            "Selectorized chest press"
+            "Pin machine leg extension",
+            "Pin machine chest press"
           ]
         },
         {

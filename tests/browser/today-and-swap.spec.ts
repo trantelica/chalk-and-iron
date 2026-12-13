@@ -44,7 +44,7 @@ test("the Today panel starts today's workout, and a part-way swap adds a new alt
   const c = (await sql<{ id: string }>(`insert into public.campaigns (user_id, name, start_date, week_count, status) values ($1, 'Test Block', $2, 2, 'active') returning id`, [me, mondayOf(today)]))[0].id;
   const day = (await sql<{ id: string }>(`insert into public.campaign_days (user_id, campaign_id, week, weekday, workout_id) values ($1, $2, 1, $3, $4) returning id`, [me, c, weekday(today), w]))[0].id;
   // Make the full-gym alternate "not yet in the library".
-  await sql(`update public.exercises set archived_at = now() where user_id = $1 and name = 'Selectorized Machine Chest Press'`, [me]);
+  await sql(`update public.exercises set archived_at = now() where user_id = $1 and name = 'Pin Machine Chest Press'`, [me]);
 
   await page.reload();
   await expect(page.getByText('Test Block · Week 1 of 2')).toBeVisible();
@@ -61,11 +61,11 @@ test("the Today panel starts today's workout, and a part-way swap adds a new alt
   // The bench is taken: swap part-way to an alternate not in the library.
   await page.getByRole('button', { name: 'Swap', exact: true }).click();
   await expect(page.getByText(/The 1 set you logged stays with Barbell Bench Press\. The 2 sets left are done/)).toBeVisible();
-  await page.getByRole('button', { name: /Selectorized Machine Chest Press/ }).click();
+  await page.getByRole('button', { name: /Pin Machine Chest Press/ }).click();
   await expect(page.getByText('Added to your library')).toBeVisible();
-  await page.getByLabel('Equipment').selectOption({ label: 'selectorized machine' });
+  await page.getByLabel('Equipment').selectOption({ label: 'pin machine' });
   await page.getByRole('button', { name: 'Confirm details' }).click();
-  await expect(page.getByRole('heading', { name: 'Selectorized Machine Chest Press' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Pin Machine Chest Press' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Start exercise' })).toBeVisible();
   await expect(page.getByText('Saved to your account')).toBeVisible({ timeout: 30000 });
 
@@ -73,9 +73,9 @@ test("the Today panel starts today's workout, and a part-way swap adds a new alt
   // logged set stays with the bench; the session is today's campaign day.
   const made = await sql<{ id: string; created_via: string; equipment: string | null }>(
     `select e.id, e.created_via, v.name as equipment from public.exercises e left join public.vocabulary_terms v on v.id = e.equipment_id
-     where e.user_id = $1 and e.name = 'Selectorized Machine Chest Press' and e.archived_at is null`, [me]);
+     where e.user_id = $1 and e.name = 'Pin Machine Chest Press' and e.archived_at is null`, [me]);
   expect(made).toHaveLength(1);
-  expect(made[0]).toMatchObject({ created_via: 'swap', equipment: 'selectorized machine' });
+  expect(made[0]).toMatchObject({ created_via: 'swap', equipment: 'pin machine' });
   const rows = await sql<{ exercise_id: string; sets: string[]; n: number }>(
     `select se.exercise_id, se.planned_set_types as sets, (select count(*)::int from public.set_logs l where l.session_exercise_id = se.id and l.deleted_at is null) as n
      from public.session_exercises se join public.sessions s on s.id = se.session_id where s.user_id = $1 and s.campaign_day_id = $2`, [me, day]);

@@ -119,13 +119,14 @@ test("the planner's Proposals screen shows the same inbox, and its tab counts wa
   await expect(page.getByRole('link', { name: /^Proposals/ })).not.toContainText('1');
 });
 
-test('the Coach screen has a big Back to my workout button only while a workout is running, and it works offline', async ({ page, context }) => {
+test('the Coach screen has a Back to my workout bar and a Workout button only while a workout is running, and they work offline', async ({ page, context }) => {
   const me = await register(page, 'Inbox Rhea');
 
   // No workout running: the screen is unchanged.
   await page.goto('/app/coach');
   await expect(page.getByRole('heading', { name: 'Coach', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: /Back to my workout/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: '‹ Workout' })).toHaveCount(0);
 
   // Start a workout, log a set, open Coach from the workout screen.
   await page.goto('/app/workout');
@@ -149,11 +150,17 @@ test('the Coach screen has a big Back to my workout button only while a workout 
   await page.getByRole('link', { name: /^Coach/ }).click();
   await page.waitForURL('**/app/coach');
 
-  // The button is at the top, above the About box, and with no connection it still goes back to the same workout.
+  // A Workout button sits beside Home at the top (Nate, 12 Dec), and the bar stays pinned to the
+  // bottom of the screen however far the page scrolls. With no connection the bar still goes back.
+  await expect(page.getByRole('link', { name: '‹ Workout' })).toBeVisible();
   const back = page.getByRole('link', { name: /Back to my workout/ });
   await expect(back).toBeVisible();
-  const [backBox, aboutBox] = [await back.boundingBox(), await page.getByLabel('About your coach').boundingBox()];
-  expect(backBox!.y).toBeLessThan(aboutBox!.y);
+  await expect(back).toContainText('Ad-hoc workout');
+  const height = page.viewportSize()!.height;
+  const atBottom = async () => { const b = (await back.boundingBox())!; return b.y + b.height > height - 80 && b.y + b.height <= height; };
+  expect(await atBottom()).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  expect(await atBottom()).toBe(true);
   await context.setOffline(true);
   await back.click();
   await page.waitForURL('**/app/workout');

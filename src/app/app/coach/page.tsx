@@ -1,8 +1,7 @@
 import { redirect } from 'next/navigation';
 import { signInPath } from '@/lib/return-path';
-import Link from 'next/link';
 import { serverClient } from '@/lib/supabase/server';
-import { BackToWorkout } from '@/components/back-to-workout';
+import { BackToWorkout, CoachTopLinks } from '@/components/back-to-workout';
 import { ProposalCards } from '@/components/proposal-cards';
 import { safeCoachLink } from '@/rules/coach-intake';
 import { CoachGuide } from '@/components/coach-guide';
@@ -21,9 +20,8 @@ export default async function CoachScreen() {
     <main className="page">
       <div className="row spread">
         <h1>Coach</h1>
-        <Link className="btn" href="/app">Home</Link>
+        <CoachTopLinks userId={auth.user.id} />
       </div>
-      <BackToWorkout userId={auth.user.id} />
       <section className="panel" aria-label="About your coach">
         <div className="muted">
           Your coach is not inside Chalk and Iron. It lives in your own ChatGPT or Claude project, and that is where you talk to it. Chalk and Iron receives the coach&apos;s cards, below, for you to accept or decline.
@@ -31,6 +29,7 @@ export default async function CoachScreen() {
       </section>
       <CoachGuide link={link} />
       <ProposalCards mode="all" className="cards" />
+      <BackToWorkout userId={auth.user.id} />
     </main>
   );
 }

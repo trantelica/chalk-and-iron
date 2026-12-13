@@ -11,6 +11,8 @@ const upgrade = readFileSync(join(import.meta.dirname, '..', '..', 'supabase', '
 // Bands became bodyweight after version 2 shipped (Nathan, 17 Nov 2026), so an
 // upgraded account also runs that step to match a new account.
 const bands = readFileSync(join(import.meta.dirname, '..', '..', 'supabase', 'migrations', '20261117000700_bands_are_bodyweight.sql'), 'utf8');
+// "Selectorized Machine" became "Pin Machine" later still (Nate, 12 Dec 2026).
+const pin = readFileSync(join(import.meta.dirname, '..', '..', 'supabase', 'migrations', '20261212000100_pin_machine.sql'), 'utf8');
 
 async function registerWith(db: Db, admin: string, email: string, library: unknown) {
   const code = (await db.as<{ code: string }>(admin, `select code from admin_create_invite($1)`, [email]))[0].code;
@@ -48,6 +50,7 @@ describe('starter library version 2 for existing accounts', () => {
 
     await db.pg.exec(upgrade);
     await db.pg.exec(bands);
+    await db.pg.exec(pin);
     const fresh = await registerWith(db, admin, 'fresh@example.test', starter);
     const upgraded = await library(db, old);
     expect(upgraded.length).toBe(227);

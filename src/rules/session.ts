@@ -694,7 +694,17 @@ export function addSetToBlock(s0: Session, blockId: string, now: number): Sessio
   if (b.stopped) {
     b.stopped = false;
     b.stoppedAt = null;
-    if (s.curBlock === b.id && b.started && !isPaused(s) && s.endedAt === null) b.clock = startClock(b.clock, now);
+    if (s.curBlock === b.id && b.started && !isPaused(s) && s.endedAt === null) {
+      b.clock = startClock(b.clock, now);
+      // A set added after the last one gets the rest it would have had, counted
+      // from when that last set was logged; none if that time has passed (Nate, 12 Dec).
+      const last = Math.max(0, ...b.members.flatMap((k) => s.exercises[k].logs.map((l) => l.loggedAt)));
+      const rest = blockRest(s, b);
+      if (s.restEndsAt === null && last > 0 && rest > 0 && last + rest * 1000 > now) {
+        s.restTotal = rest;
+        s.restEndsAt = last + rest * 1000;
+      }
+    }
   }
   s.lastActivityAt = now;
   return s;
