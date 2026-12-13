@@ -1212,9 +1212,9 @@ Until the pull request is merged this link works from the pull request's branch;
 
 After the merge it is also at `.../blob/main/supabase/migrations/20261212000100_pin_machine.sql`.
 
-### CE. On your iPhone, after the merge
+### CE. On your iPhone, after the merge (passed by Nate, 12 Dec)
 
-1. [ ] Start a workout and look at an exercise that used to say "Selectorized Machine …" (for example in the tray, or **Swap**): it now says "Pin Machine …" and is not cut off.
-2. [ ] On an exercise, log every planned set. Within its rest time (for example 90 seconds), tap **+ Set**: the rest countdown appears, already partly used. Then try it on another exercise, but wait longer than the rest before tapping **+ Set**: no rest appears.
-3. [ ] During the workout tap **Coach**, top right. A highlighted **‹ Workout** button sits beside **Home**, and a **Back to my workout** bar with the workout's name sits at the bottom of the screen. Scroll down the cards: the bar stays in view. Tap it: you are back on the same exercise.
-4. [ ] Finish the workout and open Coach from Home: neither the **‹ Workout** button nor the bar shows.
+1. [x] Start a workout and look at an exercise that used to say "Selectorized Machine …" (for example in the tray, or **Swap**): it now says "Pin Machine …" and is not cut off.
+2. [x] On an exercise, log every planned set. Within its rest time (for example 90 seconds), tap **+ Set**: the rest countdown appears, already partly used. Then try it on another exercise, but wait longer than the rest before tapping **+ Set**: no rest appears.
+3. [x] During the workout tap **Coach**, top right. A highlighted **‹ Workout** button sits beside **Home**, and a **Back to my workout** bar with the workout's name sits at the bottom of the screen. Scroll down the cards: the bar stays in view. Tap it: you are back on the same exercise.
+4. [x] Finish the workout and open Coach from Home: neither the **‹ Workout** button nor the bar shows.
