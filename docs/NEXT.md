@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 12 December 2026 (Nate's feedback: three fixes built, two decided).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 12 December 2026 (#127 merged: three fixes from Nate's feedback; two more decided).
 
 ## Now
 
@@ -13,8 +13,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Fixes from Nate's feedback of 12 Dec (#127):** "Selectorized Machine" renamed "Pin Machine"; a rest after a set added past the last one; a **‹ Workout** button and a pinned **Back to my workout** bar on the Coach screen. Before the merge: run step CD in `docs/SETUP.md` (the rename in the live database). After the merge: step CE on the iPhone.
-- **Fixes from the first real workout (#125, merged 11 Dec):** step CC in `docs/SETUP.md` on the iPhone is optional; nothing to report unless something looks wrong.
+- **Fixes from Nate's feedback of 12 Dec (#127, merged):** "Selectorized Machine" renamed "Pin Machine"; a rest after a set added past the last one; a **‹ Workout** button and a pinned **Back to my workout** bar on the Coach screen. Step CE in `docs/SETUP.md` on the iPhone.
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
 
