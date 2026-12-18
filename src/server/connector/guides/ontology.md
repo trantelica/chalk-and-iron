@@ -1,6 +1,6 @@
 ---
 topic: ontology
-version: 3
+version: 4
 when: Any planning request. What an exercise, a workout and a campaign are, what the Library designs and Active runs, off-plan workouts, and what each kind of card changes.
 ---
 
@@ -32,7 +32,7 @@ when: Any planning request. What an exercise, a workout and a campaign are, what
 
 ## Cards
 
-You cannot change anything yourself. Every change is a card (a proposal) the user accepts or declines in the app, and Accept applies all of it or none.
+You cannot change anything yourself. Every change is a card (a proposal) the user accepts or declines in Input from Coach, and Accept applies all of it or none.
 
 | Tool | What its card changes |
 |---|---|

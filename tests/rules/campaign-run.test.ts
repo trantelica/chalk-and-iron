@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { campaignStatusLine, countsForDay, startQuestion } from '../../src/rules/campaign-run';
+import { campaignStatusLine, countsForDay, readyLine, readyToStart, startQuestion, startTodayQuestion } from '../../src/rules/campaign-run';
 
 describe('the plain status line of a campaign (Library)', () => {
   it('says Draft, Running since, and plain Finished', () => {
@@ -36,5 +36,24 @@ describe('which finished workouts mark a day Done (one rule everywhere)', () => 
     // A shift moved the day from Tue 15 Dec to Tue 22 Dec: a workout on 16 Dec was for the old week.
     expect(countsForDay('2026-12-16', '2026-12-22', '2026-11-23')).toBe(false);
     expect(countsForDay('2026-12-22', '2026-12-22', '2026-11-23')).toBe(true);
+  });
+});
+
+describe('a campaign waiting to start on Home (Input from Coach)', () => {
+  const c = (id: string, name: string, status: string, created_at: string) => ({ id, name, status, created_at });
+  it('shows nothing with no draft, and only the newest draft with several', () => {
+    expect(readyToStart([])).toBeNull();
+    expect(readyToStart([c('1', 'Old', 'finished', '2026-11-01'), c('2', 'Running', 'active', '2026-11-02')])).toBeNull();
+    const r = readyToStart([c('1', 'First', 'draft', '2026-12-01T10:00:00Z'), c('2', 'Second', 'draft', '2026-12-05T10:00:00Z'), c('3', 'Third', 'draft', '2026-12-03T10:00:00Z')]);
+    expect(r).toEqual({ draft: { id: '2', name: 'Second' }, runningName: null });
+  });
+  it('names the running campaign when one runs, so Home shows no button', () => {
+    const r = readyToStart([c('1', 'Next Block', 'draft', '2026-12-05'), c('2', 'Strength Block', 'active', '2026-11-02')]);
+    expect(r).toEqual({ draft: { id: '1', name: 'Next Block' }, runningName: 'Strength Block' });
+  });
+  it('uses the plain words', () => {
+    expect(readyLine('Strength Block', null)).toBe('Strength Block is ready.');
+    expect(readyLine('Next Block', 'Strength Block')).toBe('Next Block is ready. It can start after Strength Block ends.');
+    expect(startTodayQuestion('Strength Block')).toBe('Week 1 is this week. Start Strength Block?');
   });
 });

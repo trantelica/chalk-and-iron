@@ -143,7 +143,7 @@ export default function CoachSetup() {
 
       <section className="pbox setup-step" aria-label="Step 7, let's get started">
         <Head n={7} title="Let's get started" />
-        <div className="muted">In your coach chat, say this. Your coach reads your answers, asks about anything you left open, and proposes a first campaign. Its proposals arrive in <Link href="/planner/proposals">Proposals</Link> and on your phone&apos;s Coach screen for you to accept or decline.</div>
+        <div className="muted">In your coach chat, say this. Your coach reads your answers, asks about anything you left open, and proposes a first campaign. Its cards arrive in <Link href="/planner/proposals">Input from Coach</Link> and on your phone&apos;s Coach screen for you to accept or decline.</div>
         <div className="row"><strong>&ldquo;Let&apos;s get started&rdquo;</strong><CopyButton text="Let's get started" label="Copy" /></div>
       </section>
 

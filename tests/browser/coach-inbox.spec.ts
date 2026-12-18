@@ -3,7 +3,7 @@
 // card and a banner says what changed and what did not, Decline takes an
 // optional one-line reason (up to 300 characters) that is stored for the coach,
 // and out-of-date and expired cards are shown without Accept. The planner's
-// Proposals screen shows the same inbox with a long card in full.
+// Input from Coach screen shows the same cards with a long card in full.
 import { expect, test, type Page } from '@playwright/test';
 import { randomBytes } from 'node:crypto';
 import pg from 'pg';
@@ -68,7 +68,7 @@ test('the Coach button counts waiting cards; Accept shows a banner; Decline keep
   const stale = page.getByRole('group', { name: 'Coach proposal, Expired' });
   await expect(stale.getByRole('button', { name: 'Accept' })).toHaveCount(0);
   await expect(page.getByRole('group', { name: 'Coach proposal, Out of date' }).first().getByRole('button', { name: 'Accept' })).toHaveCount(0);
-  await expect(page.getByText('Proposals · 2 waiting')).toBeVisible();
+  await expect(page.getByText('Input from Coach · 2 waiting')).toBeVisible();
   // A long card keeps its extra lines behind one button.
   await page.getByRole('button', { name: /Show all 15 lines/ }).click();
   await expect(page.getByText('Week 2, day 7: a workout')).toBeVisible();
@@ -82,7 +82,7 @@ test('the Coach button counts waiting cards; Accept shows a banner; Decline keep
   const first = page.getByRole('group', { name: 'Coach proposal, Waiting' }).filter({ hasText: 'Barbell Bench Press' });
   await first.getByRole('button', { name: 'Accept' }).click();
   await expect(page.getByRole('status').filter({ hasText: /Accepted\. Barbell Bench Press is updated in your library\. Workouts already done are unchanged\./ })).toBeVisible();
-  await expect(page.getByText('Proposals · 1 waiting')).toBeVisible();
+  await expect(page.getByText('Input from Coach · 1 waiting')).toBeVisible();
   expect((await sql<{ rest_seconds: number }>(`select rest_seconds from public.exercises where id = $1`, [bench]))[0].rest_seconds).toBe(75);
 
   // Decline with a reason over 300 characters is refused; a short one is kept.
@@ -93,7 +93,7 @@ test('the Coach button counts waiting cards; Accept shows a banner; Decline keep
   await second.getByLabel('Reason for declining (optional)').fill('too much volume');
   await second.getByRole('button', { name: 'Decline card' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Declined. Nothing was changed. Your coach can read your reason.' })).toBeVisible();
-  await expect(page.getByText('Proposals · 0 waiting')).toBeVisible();
+  await expect(page.getByText('Input from Coach · 0 waiting')).toBeVisible();
   await expect(page.getByText('Declined. Your reason: too much volume')).toBeVisible();
   const done = (await sql<{ status: string; decline_reason: string }>(`select status, decline_reason from public.proposals where id = $1`, [decline]))[0];
   expect(done).toEqual({ status: 'rejected', decline_reason: 'too much volume' });
@@ -107,16 +107,16 @@ test('the Coach button counts waiting cards; Accept shows a banner; Decline keep
   await expect(page.getByRole('status').filter({ hasText: 'Declined. Nothing was changed.' })).toBeVisible();
 });
 
-test("the planner's Proposals screen shows the same inbox, and its tab counts waiting cards", async ({ page }) => {
+test("the planner's Input from Coach screen shows the same cards, and its tab counts waiting cards", async ({ page }) => {
   const me = await register(page, 'Inbox Pia');
   const bench = (await sql<{ id: string }>(`select id from public.exercises where user_id = $1 and name = 'Barbell Bench Press'`, [me]))[0].id;
   await card(me, 'exercise', 'library', ['Barbell Bench Press: rest 60 seconds'], { exercise_id: bench, rest_seconds: 60 }, { target: bench });
   await page.goto('/planner/proposals');
-  await expect(page.getByRole('link', { name: /^Proposals/ })).toContainText('1');
+  await expect(page.getByRole('link', { name: /^Input from Coach/ })).toContainText('1');
   await page.getByRole('group', { name: 'Coach proposal, Waiting' }).getByRole('button', { name: 'Decline' }).click();
   await page.getByRole('button', { name: 'Decline card' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Declined. Nothing was changed.' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /^Proposals/ })).not.toContainText('1');
+  await expect(page.getByRole('link', { name: /^Input from Coach/ })).not.toContainText('1');
 });
 
 test('the Coach screen has a Back to my workout bar and a Workout button only while a workout is running, and they work offline', async ({ page, context }) => {

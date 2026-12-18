@@ -4,7 +4,7 @@ import { PATH_HEADER, signInPath } from '@/lib/return-path';
 import { serverClient } from '@/lib/supabase/server';
 import { PlannerShell } from './shell';
 
-// The browser planner (spec Section 5): Active, Library, History and Proposals tabs,
+// The browser planner (spec Section 5): Active, Library, History and Input from Coach tabs,
 // and a Menu for the rest (with the pounds or kilograms view switch). Signed-in people only.
 export default async function PlannerLayout({ children }: { children: React.ReactNode }) {
   const supabase = await serverClient();

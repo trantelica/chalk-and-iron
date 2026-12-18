@@ -296,6 +296,8 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .tabs .btn { text-decoration: none; display: inline-flex; align-items: center; }
 .tabs.one-line { flex-wrap: nowrap; }
 .tabs.one-line .btn { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 8px; white-space: nowrap; }
+/* "Input from Coach" is the longest tab: on a phone the labels share the line by their length, in a slightly smaller size, and may wrap rather than push the page wider (Nate, 18 Dec). */
+@media (max-width: 699px) { .tabs.one-line .btn { flex: 1 1 auto; padding: 0 6px; font-size: 0.875em; white-space: normal; text-align: center; line-height: 1.15; } }
 @media (min-width: 700px) { .tabs.one-line .btn { flex: 0 0 auto; padding: 0 16px; } }
 .planner-head { position: relative; }
 .menu-wrap { position: relative; margin-left: auto; display: flex; }

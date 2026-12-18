@@ -18,6 +18,10 @@
 // words are unchanged, the guides and the connector's descriptions say Active,
 // and the version rises so "check setup" shows the coach has the new text.
 
+// Version 10 (18 Dec 2026): the app's list of cards is named Input from Coach,
+// and "waiting there" says so. The version rises so "check setup" shows the
+// coach has the new text.
+
 import { CHECK_SETUP_REPLY, GUIDE_GROUPS } from './coach-guide';
 
 /** The most words the block may hold (design: under 500). */
@@ -52,7 +56,7 @@ export const COACH_INSTRUCTIONS: string = [
   "",
   "**You can only propose**",
   "",
-  "- Nothing changes until I accept it in the app. After proposing, tell me it is waiting there.",
+  "- Nothing changes until I accept it in the app. After proposing, tell me it is waiting in Input from Coach in the app.",
   "- If a propose tool returns an error, fix it and try again before telling me. If it cannot be fixed, tell me what the app refused and why.",
   "",
   "**What I may ask you, and its guide**",

@@ -34,3 +34,27 @@ export function campaignStatusLine(c: { status: string; start_date: string }): s
 export function startQuestion(name: string, startDate: string, endsOther: string | null, freshRun: boolean): string {
   return `Start "${name}" on ${pretty(startDate)}?${freshRun ? ' It runs again from the workouts\' own sets and reps: the last run\'s changes are not kept.' : ''}${endsOther ? ` "${endsOther}" is running now and will end.` : ''} Your past workouts stay in History.`;
 }
+
+/**
+ * What Home says about a campaign waiting to start (Nate, 17 Dec): only the
+ * newest draft is shown. With one already running there is no button: this
+ * app has no queue, so the line only says when it can be started.
+ */
+export function readyToStart(
+  campaigns: { id: string; name: string; status: string; created_at: string }[],
+): { draft: { id: string; name: string }; runningName: string | null } | null {
+  const drafts = campaigns.filter((c) => c.status === 'draft').sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0));
+  if (!drafts.length) return null;
+  const run = campaigns.find((c) => c.status === 'active');
+  return { draft: { id: drafts[0].id, name: drafts[0].name }, runningName: run ? run.name : null };
+}
+
+/** The line on Home for a waiting campaign. */
+export function readyLine(name: string, runningName: string | null): string {
+  return runningName ? `${name} is ready. It can start after ${runningName} ends.` : `${name} is ready.`;
+}
+
+/** The question asked on Home before a waiting campaign starts today. */
+export function startTodayQuestion(name: string): string {
+  return `Week 1 is this week. Start ${name}?`;
+}
