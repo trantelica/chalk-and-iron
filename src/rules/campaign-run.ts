@@ -51,7 +51,7 @@ export function readyToStart(
 
 /** The line on Home for a waiting campaign. */
 export function readyLine(name: string, runningName: string | null): string {
-  return runningName ? `Ready to start after ${runningName} ends` : `${name} is ready.`;
+  return runningName ? `${name} is ready. It can start after ${runningName} ends.` : `${name} is ready.`;
 }
 
 /** The question asked on Home before a waiting campaign starts today. */

@@ -53,7 +53,7 @@ describe('a campaign waiting to start on Home (Input from Coach)', () => {
   });
   it('uses the plain words', () => {
     expect(readyLine('Strength Block', null)).toBe('Strength Block is ready.');
-    expect(readyLine('Next Block', 'Strength Block')).toBe('Ready to start after Strength Block ends');
+    expect(readyLine('Next Block', 'Strength Block')).toBe('Next Block is ready. It can start after Strength Block ends.');
     expect(startTodayQuestion('Strength Block')).toBe('Week 1 is this week. Start Strength Block?');
   });
 });

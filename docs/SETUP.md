@@ -1253,7 +1253,7 @@ Do this once the pull request is merged and the live app has rebuilt (about two 
 ### CH. On your iPhone, after the merge (Nate)
 
 1. [ ] Ask your coach for a small change that makes a card (for example "Add a face pull to my exercises"). Open Chalk and Iron: on Home the box at the top says **Input from Coach · 1 waiting**, and the box lower down is also called **Input from Coach**. Tap **Open the Coach screen**: the cards are the first thing on the screen, above the text about your coach.
-2. [ ] Ask your coach for a new campaign. Accept the card. On Home, a box says "<campaign name> is ready." with a **Start today** button. (If a campaign is already running, the box says "Ready to start after <name> ends" and has no button: end the running one first from the planner's **Active** screen, or skip to the next step.)
+2. [ ] Ask your coach for a new campaign. Accept the card. On Home, a box says "<campaign name> is ready." with a **Start today** button. (If a campaign is already running, the box says "<campaign name> is ready. It can start after <running name> ends." and has no button: end the running one first from the planner's **Active** screen, or skip to the next step.)
 3. [ ] Tap **Start today**. A question asks "Week 1 is this week. Start <campaign name>?" Tap **OK**. Home now shows the campaign's name with **Week 1** and its week strip.
 4. [ ] On your computer open the planner: the fourth tab is called **Input from Coach**.
 

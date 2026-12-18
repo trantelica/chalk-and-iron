@@ -79,6 +79,6 @@ test('with a campaign running, Home says when the waiting one can start and has 
   await draft(me, 'Running Block', '2026-11-01T10:00:00Z', 'active');
   await draft(me, 'Waiting Block', '2026-12-10T10:00:00Z');
   await page.goto('/app');
-  await expect(page.getByRole('region', { name: 'Campaign ready' })).toContainText('Ready to start after Running Block ends');
+  await expect(page.getByRole('region', { name: 'Campaign ready' })).toContainText('is ready. It can start after Running Block ends.');
   await expect(page.getByRole('button', { name: 'Start today' })).toHaveCount(0);
 });
