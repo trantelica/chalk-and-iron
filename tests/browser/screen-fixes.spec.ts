@@ -143,7 +143,7 @@ for (const [label, size] of [['laptop', { width: 1280, height: 800 }], ['phone',
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
     for (const n of ['Vocabulary', 'Coach setup', 'Profile and gyms', 'Account']) await expect(page.getByRole('group', { name: 'Planner menu' }).getByRole('link', { name: n, exact: true })).toBeVisible();
     await expect(page.getByRole('group', { name: 'Planner menu' }).getByRole('link', { name: 'Admin', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Pounds' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Pounds' })).toHaveCount(0); // one weights setting: Settings, not the Menu
     await page.keyboard.press('Escape');
     await expect(menu).toHaveAttribute('aria-expanded', 'false');
     await menu.click();
