@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { signInPath } from '@/lib/return-path';
-import Link from 'next/link';
+import { BackLink } from '@/components/back-link';
 import { serverClient } from '@/lib/supabase/server';
 import { SettingsPanel } from '@/components/settings-panel';
 
@@ -11,9 +11,9 @@ export default async function PhoneSettings() {
   if (!data.user) redirect(signInPath('/app/settings'));
   return (
     <main className="page">
-      <h1>Settings</h1>
+      <div className="row spread"><h1>Settings</h1><BackLink /></div>
       <SettingsPanel />
-      <Link className="btn link-btn" href="/app">Back</Link>
+      <BackLink />
     </main>
   );
 }

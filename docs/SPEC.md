@@ -386,8 +386,8 @@ Top to bottom, in a fixed order across all skins:
 
 1. **Top row:** settings, a pull tab labeled Workout that opens the tray, and the Coach button with its pending count. The save status ("Saved to your account", "Saving…", or the offline line) sits in this row, under the pull tab, so it takes no row of its own (Nate, 17 Dec).
 2. **Header:** previous and next exercise, workout name with position, and the workout clock labeled Workout.
-3. **Exercise:** superset label when bound, the exercise name, and its muscle group and equipment. New, not prototyped: the superset label offers Break superset. While a superset is in play, this whole panel sits in a box drawn in the accent color, so it is clear at a glance that a superset is active (Nate, 19 Nov). Inside the box, a bracket in the accent color on the left joins the exercise's name to the line naming its partner exercises (Nate, 19 Nov). A single exercise, or the exercises of a broken superset, have no box.
-4. **Note:** one editable line that stays with the exercise across workouts.
+3. **Exercise:** superset label when bound, the exercise name (**one line, never wrapped**: a name wider than the screen scrolls slowly sideways, about 35 pixels a second, resting about two seconds at each end, so all of it can be read; a name that fits stays still; with Reduce Motion on, it stays still and ends with "…". Nate, 18 Dec. The workout-complete name does the same), and its muscle group and equipment. New, not prototyped: the superset label offers Break superset. While a superset is in play, this whole panel sits in a box drawn in the accent color, so it is clear at a glance that a superset is active (Nate, 19 Nov). Inside the box, a bracket in the accent color on the left joins the exercise's name to the line naming its partner exercises (Nate, 19 Nov). A single exercise, or the exercises of a broken superset, have no box.
+4. **Note:** one line that stays with the exercise across workouts, 40 points tall. It shows as text, and a long note scrolls the same way as the name (chosen over wrapping to two lines, which would break "It fits one screen"; Nate, 18 Dec). **Tapping it turns it into a typing box** with the keyboard up; leaving the box turns it back into the scrolling text. An empty note shows "Add a note that stays with this exercise", and a tap edits it. The note is saved as it is typed and once more when the box is left.
 5. **Dial row:** the dial, the exercise clock in text, one line with the budget and the rest countdown ("Budget 3:00" beside "Not resting" or "Resting 0:45"), and +0:15, Skip rest and + Set.
 6. **Set list:** one row per set showing done, now or planned, with a badge on any record. Tapping a row switches that set between warm-up and working. A long press, or the **⋯** button on the row, opens set details: type (warm-up, working or drop set) and RPE. Choosing Warm-up or Working there does the same as tapping the row.
 7. **Last time:** the previous session's weight and reps for this exercise.
@@ -397,6 +397,14 @@ Top to bottom, in a fixed order across all skins:
 The main button reads Start exercise, then Log set, then Next exercise, then Finish workout. Weight and reps sit directly above it.
 
 **It fits one screen** (Nate, 17 Dec). On an iPhone 15 with its safe areas (393 × 759 points), during a superset of four sets with Undo last set showing, the whole screen from the top row to the main button is visible with no scrolling, in every skin. The set list is not made smaller to get there: the room comes from the top of the screen. On an iPhone SE (375 × 667) it does not fit and the page scrolls.
+
+**Back** (Nate, 18 Dec). Every phone screen other than Home and the workout screen (Settings, Cardio and Coach) has a **‹ Back** button at the top and another at the bottom, so a long screen never needs a scroll to leave. Back goes Home. (The planner's Settings is its own page, opened from the Menu, with the planner's Home and Menu at the top, so it needs no Back.) The workout screen has its own way out, the **‹** at the left of its top row.
+
+**Done goes Home** (Nate, 18 Dec). On the Workout complete screen, **Done** closes it and opens Home. Volume on that screen and in Stats shows in the totals unit chosen in Settings (pounds or kilograms), whole numbers.
+
+**The graph's words** (Nate, 18 Dec). The line's title and the sentence under the graph say what the line shows: **total reps** for a bodyweight or assisted exercise, and **volume** in the exercise's own unit for any other.
+
+**Cardio needs a connection** (Nate, 18 Dec). The Cardio screen saves straight to the account. With no signal, Log cardio keeps what was typed and says "No connection. Cardio saves only when you're online: try again when you have signal." Cardio is not kept on the phone for later.
 
 **Touch size** (Nate, 17 Dec). Every button on the phone's screens is at least 44 points tall, including Undo last set, the lb and kg switch, Break superset, and the tray's Skip, ↑, ↓, − and + buttons.
 

@@ -1,6 +1,7 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
+import { readAllRows } from '@/lib/paged';
 import type { ViewUnit } from '@/rules/planner';
 
 // What every planner screen reads: the person's library and campaigns, loaded
@@ -80,18 +81,26 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const reload = useCallback(async () => {
+    // Each list is read a page at a time (the database answers at most 1,000 rows
+    // per request), in a fixed order, with the id as a tiebreaker so no row is
+    // skipped or repeated between pages.
+    const rows = <T,>(table: string, columns: string, ...order: string[]) => readAllRows<T>((from, to) => {
+      let q = sb.from(table).select(columns);
+      for (const o of [...order, 'id']) q = q.order(o);
+      return q.range(from, to) as unknown as PromiseLike<{ data: T[] | null; error: { message: string } | null }>;
+    });
     const [auth, prof, terms, ex, alts, wk, items, camps, days, ovr, shifts] = await Promise.all([
       sb.auth.getUser(),
       sb.from('profiles').select('time_zone').maybeSingle(),
-      sb.from('vocabulary_terms').select('id, kind, name, parent_id, sort_order, archived_at').order('sort_order'),
-      sb.from('exercises').select('id, name, muscle_group_id, focus_id, equipment_id, default_unit, work_seconds, rest_seconds, note, assisted, load_count, created_via, archived_at, is_cardio').order('name'),
-      sb.from('exercise_alternates').select('id, exercise_id, tier, name, alternate_exercise_id'),
-      sb.from('workouts').select('id, name, archived_at').order('name'),
-      sb.from('workout_items').select('id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter, minutes, distance, distance_unit, calories').order('position'),
-      sb.from('campaigns').select('id, name, start_date, week_count, status, updated_at').order('created_at'),
-      sb.from('campaign_days').select('id, campaign_id, week, weekday, workout_id'),
-      sb.from('campaign_day_overrides').select('id, campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, weight_entered_value, weight_entered_unit, rest_seconds, minutes, distance, distance_unit, calories'),
-      sb.from('campaign_shifts').select('id, campaign_id, blank_week_starts_on'),
+      rows<Term>('vocabulary_terms', 'id, kind, name, parent_id, sort_order, archived_at', 'sort_order'),
+      rows<Ex>('exercises', 'id, name, muscle_group_id, focus_id, equipment_id, default_unit, work_seconds, rest_seconds, note, assisted, load_count, created_via, archived_at, is_cardio', 'name'),
+      rows<Alt>('exercise_alternates', 'id, exercise_id, tier, name, alternate_exercise_id'),
+      rows<Wk>('workouts', 'id, name, archived_at', 'name'),
+      rows<Item>('workout_items', 'id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter, minutes, distance, distance_unit, calories', 'position'),
+      rows<Camp>('campaigns', 'id, name, start_date, week_count, status, updated_at', 'created_at'),
+      rows<Day>('campaign_days', 'id, campaign_id, week, weekday, workout_id'),
+      rows<Ovr>('campaign_day_overrides', 'id, campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, weight_entered_value, weight_entered_unit, rest_seconds, minutes, distance, distance_unit, calories'),
+      rows<Shift>('campaign_shifts', 'id, campaign_id, blank_week_starts_on'),
     ]);
     const bad = [terms, ex, alts, wk, items, camps, days, ovr, shifts].find((r) => r.error);
     if (bad?.error) { setError(bad.error.message); return; }

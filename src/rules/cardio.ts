@@ -172,3 +172,7 @@ export function currentCardioRecords(entries: CardioFacts[]): Partial<Record<Car
   }
   return out;
 }
+
+export const NO_CONNECTION = "No connection. Cardio saves only when you're online: try again when you have signal.";
+/** The text the browser gives when a request never reached the server. */
+export const isNetworkFailure = (message: string) => /failed to fetch|networkerror|network request failed|load failed|fetch failed/i.test(message);

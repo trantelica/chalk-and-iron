@@ -23,6 +23,14 @@ export function fromPounds(lb: number, unit: WeightUnit): number {
   return Math.round(v * 10) / 10;
 }
 
+/**
+ * A workout's volume as text in the account's totals unit (Settings), whole
+ * numbers: 1234.5 lb -> "1,235 lb"; the same in kilograms -> "560 kg".
+ */
+export function totalText(lb: number, unit: WeightUnit): string {
+  return `${Math.round(unit === 'kg' ? lb * KG_PER_LB : lb).toLocaleString('en-US')} ${unit}`;
+}
+
 export interface StoredWeight {
   lb: number;
   enteredValue: number;

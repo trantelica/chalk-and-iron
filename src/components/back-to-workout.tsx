@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { BackLink } from '@/components/back-link';
 import { useEffect, useState } from 'react';
 import { keyFor, readStore } from '@/lib/phone-store';
 import type { Session } from '@/rules/session';
@@ -42,13 +43,13 @@ export function BackToWorkout({ userId }: { userId: string }) {
   );
 }
 
-/** The Coach screen's top-right buttons: Home, and while a workout runs a highlighted Workout button beside it. */
+/** The Coach screen's top-right buttons: ‹ Back (Home), and while a workout runs a highlighted Workout button beside it. */
 export function CoachTopLinks({ userId }: { userId: string }) {
   const name = useRunningWorkout(userId);
   return (
     <div className="row">
       {name !== null ? <Link className="btn selected link-btn" href="/app/workout">‹ Workout</Link> : null}
-      <Link className="btn link-btn" href="/app">Home</Link>
+      <BackLink />
     </div>
   );
 }
