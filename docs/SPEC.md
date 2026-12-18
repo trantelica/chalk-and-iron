@@ -481,6 +481,10 @@ The app teaches itself in two layers, so a new person learns the basics once and
 | Stats | Workout | The exercise has three or more earlier workouts | Opened Stats | "Stats shows this exercise's graph and your records." |
 | Break superset | Workout | A superset is on screen | Broken a superset | "Can't do these back to back today? Break superset does them one at a time." |
 | Pause | Workout | The person comes back to a workout after 10 minutes or more away from the app | Paused a workout | "Taking a break? Pause workout, in the Workout tray, stops the clocks." |
+| Set up a gym | Home, planner | 3 days after joining, or after the first finished workout, with no gym saved | Saved a gym | "Tell Chalk and Iron what your gym has, so plans use only what's there. Or tell your coach about your gym." |
+| Check your gym | Home, planner | Three finished workouts, with every gym still as first made (from a preset or by the coach) | Changed a gym's equipment or weights | "Does your gym match? Check its equipment and weights, so plans fit what's really there." |
+| Your own workout | Home, planner | Five finished workouts, or 14 days after joining, with no workout added | Added a workout (built in the Library or accepted from the coach) | "Build your own workout in the Library, or ask your coach for one." |
+| Your own exercise | Planner | Ten finished workouts with no exercise added | Added an exercise | "Missing an exercise? Add your own in the Library." |
 | The planner | Home | 7 days after joining | Opened the planner | "On a computer, the planner builds workouts and campaigns and shows your history." |
 | A coach | Home | 7 days after joining, with no coach and without choosing "Go without a coach" | Connected a coach, or chose to go without | "A coach in ChatGPT or Claude can plan your workouts. Set it up on a computer." |
 | Cardio | Home | Five finished workouts | Logged cardio | "Walked, ran or biked? Tap Log cardio to keep it with your workouts." |
@@ -492,6 +496,7 @@ The tips' order above is their priority when two could show at once.
 - No tips until two workouts are finished. The tour is not a tip and is not held back.
 - At most one tip per screen visit, and one tip a day across the phone and the planner.
 - Never while the keypad is open or a rest is counting down. On the workout screen a tip shows only while an exercise waits for Start exercise or between sets with no rest running.
+- A tip about something on another screen also has a button that goes there (Set up my gym, Check my gym, Open the Library, Log cardio, Open Settings). Gyms and the Library are planner pages made for a computer: on the phone, the tip says so and its button is left out, except where the coach can do it instead.
 - A tip is a small card beside its control with an arrow, its words and **Got it**. It covers part of the screen and never pushes the layout, so the workout screen still fits one screen; the controls behind it keep working.
 - **Got it** marks the tip done. A tip left without Got it can show again on a later day, at most three times in all, then counts as done.
 
