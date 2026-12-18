@@ -1494,6 +1494,17 @@ A fresh Opus 5.5 high-effort session that built none of Phase 6 reviewed everyth
 
 **Accepted by Nate (6 Dec 2026).** On the review's "ready to accept", after its fixes (#121, the fresh check waived) and the re-delete step in the backups repository's `RESTORE.md`.
 
+### Quick fixes as built (fix-order item 3, 18 Dec 2026)
+
+No database change. Own choices, each with its file:
+- **Scrolling names and notes** (`src/components/marquee.tsx`, styles in `globals.css`). One component, `Marquee`, wraps a name or a note in a clipped one-line box. It measures `scrollWidth - clientWidth` when its text or its width changes (a `ResizeObserver`) and, when text overflows, sets `--marquee-distance` and writes one `@keyframes` rule for that box into the page head (the rest at each end must stay two seconds whatever the distance, and keyframe percentages cannot come from a variable; the rule is in the head, not the box, so a screen reader never reads it as part of the name). The animation alternates, at 35 pixels a second. The boxes keep their fixed heights (38 and 40 points), so "It fits one screen" holds. With Reduce Motion the app's global rule stops every animation, and the inner text turns inline so the box's `text-overflow: ellipsis` shows "…". The note is a button holding the Marquee until tapped, then the same input as before (same saves), keyed to the exercise being edited (`editingNote`).
+- **Back** (`src/components/back-link.tsx`): one ‹ Back link to Home, used at the top and bottom of Settings, Cardio and Coach. No `from` address is needed: the planner's Menu opens its own page (`/planner/settings`), not the phone's.
+- **Done goes Home**: `dismissSummary` ends with `router.push('/app')`.
+- **Volume in the totals unit**: the workout page reads `profiles.totals_unit` and passes it down; `totalText` (`src/rules/units.ts`) converts with `KG_PER_LB`.
+- **Cardio offline**: `save()` checks `navigator.onLine` and catches a failed request (`isNetworkFailure`, `NO_CONNECTION` in `src/rules/cardio.ts`).
+- **The planner's 1,000-row limit**: `readAllRows` (`src/lib/paged.ts`) reads a query a page at a time with `.range()` until a page is short; each of the planner's ten lists is ordered by its own order plus `id`, so no row is skipped or repeated between pages. Not changed: the workout page's own reads (`src/app/app/workout/page.tsx`) still read one page each; the biggest, the alternates, holds well under 1,000 for one account today.
+- Tests: `tests/paged.test.ts`, `tests/rules/quick-fixes.test.ts`, `tests/browser/quick-fixes.spec.ts`.
+
 ## What happens next
 
 1. Nate answered every row of the decisions table on 16 November, and Section 10 on 17 November. Both sets of answers are recorded in this document, and the spec is updated wherever an answer changes a product rule.

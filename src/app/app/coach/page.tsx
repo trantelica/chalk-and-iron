@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { signInPath } from '@/lib/return-path';
 import { serverClient } from '@/lib/supabase/server';
+import { BackLink } from '@/components/back-link';
 import { BackToWorkout, CoachTopLinks } from '@/components/back-to-workout';
 import { ProposalCards } from '@/components/proposal-cards';
 import { safeCoachLink } from '@/rules/coach-intake';
@@ -29,6 +30,7 @@ export default async function CoachScreen() {
         </div>
       </section>
       <CoachGuide link={link} />
+      <BackLink />
       <BackToWorkout userId={auth.user.id} />
     </main>
   );

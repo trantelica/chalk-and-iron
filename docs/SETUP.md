@@ -1258,3 +1258,17 @@ Do this once the pull request is merged and the live app has rebuilt (about two 
 4. [x] On your computer open the planner: the fourth tab is called **Input from Coach**.
 
 Report back "CG passed" and "CH passed", or which step went wrong.
+
+## 54. Quick fixes (18 December 2026)
+
+Long exercise names and notes now slide sideways so you can read all of them, and you can tap a note to change it. Settings, Cardio and Coach each have **‹ Back** at the top as well as the bottom. **Done** on the finished workout goes Home, and volume shows in kilograms if you chose kilograms. (Section 53 is for the other pull request.)
+
+### CJ. On your iPhone, after the merge
+
+1. [ ] On your computer open https://chalkandiron.vercel.app/planner, tap **Library**, then **Exercises**, open any exercise and change its name to something very long, for example "Single-Arm Cable Crossover Press With A Very Long Name". Save it.
+2. [ ] On your iPhone start a workout with that exercise (Home, **Start another workout**, **Ad-hoc workout**, pick it, **Start workout**, **Start exercise**). The name stays on one line and slowly slides sideways, rests for a moment at the end, slides back and rests again. The screen does not get taller and does not scroll.
+3. [ ] Tap the line under the name (it says "Add a note that stays with this exercise" if the note is empty). The keyboard opens. Type a long note, a full sentence or two, then tap the exercise name to leave the box. The note shows as one line that slides sideways. Tap it again: your whole note is in the box. Leave the box again.
+4. [ ] On Home tap **Settings**. **‹ Back** is at the top of the screen and at the bottom. Tap the top one: you land on Home. Do the same for **Log cardio** and for **Coach** (the Coach button on Home).
+5. [ ] On Home tap **Settings**, and under "Show volume and summaries in" tap **Kilograms**. Do a short workout (log one set), tap **Pull down the full workout**, then **Finish workout**. On the Workout complete screen, Volume shows in kg. Tap **Done**: you land on Home, not back on the workout. (Switch back to Pounds afterward if you like.)
+
+Report back "CJ passed", or which step went wrong with a screenshot.

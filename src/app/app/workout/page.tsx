@@ -23,7 +23,7 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
     supabase.from('exercise_alternates').select('exercise_id, tier, name'),
     supabase.from('workouts').select('id, name').is('archived_at', null).order('name'),
     supabase.from('workout_items').select('workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter, minutes, distance, distance_unit, calories').order('position'),
-    supabase.from('profiles').select('time_zone').maybeSingle(),
+    supabase.from('profiles').select('time_zone, totals_unit').maybeSingle(),
     supabase.from('exercise_display_units').select('exercise_id, unit'),
     // When each saved workout was last started, for the chooser's "Recently used" list.
     supabase.from('sessions').select('workout_id, started_at').not('workout_id', 'is', null).order('started_at', { ascending: false }).limit(500),
@@ -76,13 +76,14 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
     id: v.id as string, kind: v.kind as VocabTerm['kind'], name: v.name as string, parentId: (v.parent_id as string | null) ?? null,
   }));
   const timeZone = (prof.data as { time_zone?: string } | null)?.time_zone ?? 'America/Denver';
+  const totalsUnit = (prof.data as { totals_unit?: string } | null)?.totals_unit === 'kg' ? 'kg' : 'lb';
   // Today's planned workout (the Home screen's Today panel starts it here with ?start=today).
   const today = await loadToday(supabase, trainingDay(new Date(), timeZone));
   const startToday = (await searchParams).start === 'today';
   const serverUnits = Object.fromEntries((units.data ?? []).map((u) => [u.exercise_id as string, u.unit as 'lb' | 'kg']));
   return (
     <WorkoutApp
-      userId={auth.user.id} exercises={exercises} workouts={workouts} serverUnits={serverUnits} vocabulary={vocabulary} todayWorkout={today.doneToday ? null : today.workout} startToday={startToday}
+      userId={auth.user.id} exercises={exercises} workouts={workouts} serverUnits={serverUnits} totalsUnit={totalsUnit} vocabulary={vocabulary} todayWorkout={today.doneToday ? null : today.workout} startToday={startToday}
       today={trainingDay(new Date(), timeZone)} timeZone={timeZone}
     />
   );

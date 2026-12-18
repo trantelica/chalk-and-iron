@@ -136,6 +136,15 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .ss-pair::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 4px; width: 8px; border: 2px solid var(--accent); border-right: 0; }
 .phone.typing .ss-pair { padding-left: 0; }
 .phone.typing .ss-pair::before { display: none; }
+.note-text { display: block; width: 100%; text-align: left; cursor: text; font-size: 16px; line-height: 39px; overflow: hidden; }
+.note-text.empty { color: var(--muted-text); }
+/* A long name or note slides sideways and back, resting at each end; one line, so the box never grows (spec Section 5). */
+.marquee { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.marquee-in { display: inline-block; }
+.marquee.scrolls .marquee-in { animation: var(--marquee-name) var(--marquee-seconds) ease-in-out infinite alternate; }
+/* With Reduce Motion the text stays still and ends with an ellipsis. */
+@media (prefers-reduced-motion: reduce) { .marquee-in { display: inline; } }
+.back-link { align-self: stretch; }
 .note { height: 40px; padding: 0 10px; background: transparent; color: var(--text); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 16px; }
 .dial-row { display: flex; gap: 12px; align-items: center; height: 100px; }
 .dial { flex: none; width: 96px; height: 96px; }

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { trainingDay } from '@/rules/days';
-import { displayWeight, fromPounds, stepReps, stepWeight, weightToStore, type StoredWeight, type WeightUnit } from '@/rules/units';
+import { displayWeight, fromPounds, totalText, stepReps, stepWeight, weightToStore, type StoredWeight, type WeightUnit } from '@/rules/units';
 import {
   addExercise, addRest, allDone, autoFinishIfIdle, blockBudget, blockDone, blockOf, blockSkipped, breakSuperset, canBreak, canReopen,
   deleteSet, editSet, efficiencyOf, factsFor, finishSession, goTo, kindOf, liveBlocks, logSet, moveBlock, pastFacts, realSessions,
@@ -17,6 +17,7 @@ import {
 import { CARDIO_RECORDS, cardioText, currentCardioRecords, defaultCardioPlan, logFromPlan, type CardioLog, type CardioPlan } from '@/rules/cardio';
 import { useCardioFields } from '@/components/cardio-fields';
 import { ExName, Heart } from '@/components/heart';
+import { Marquee } from '@/components/marquee';
 import {
   applyServerRecords, exerciseConfirmChange, exerciseCreateChange, finishOtherChange, mergeHistory, noteChange, pendingChoices, restChange,
   idsToAskReplaced, sessionChanges, unitChange, wasReplaced, type LibraryFacts, type SwapMadeExercise,
@@ -77,9 +78,10 @@ const LATE_REST_SECONDS = 5;
 /** With the app on screen, the server's alert is cancelled this long before the end (design Section 7). */
 const CANCEL_ALERT_MS = 2500;
 const LAST = 'last' as const;
+const NOTE_PLACEHOLDER = 'Add a note that stays with this exercise';
 
-export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZone, serverUnits, vocabulary, todayWorkout, startToday }: {
-  userId: string; exercises: LibExercise[]; workouts: LibWorkout[]; today: string; timeZone: string; serverUnits: Record<string, WeightUnit>;
+export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZone, serverUnits, totalsUnit, vocabulary, todayWorkout, startToday }: {
+  userId: string; exercises: LibExercise[]; workouts: LibWorkout[]; today: string; timeZone: string; serverUnits: Record<string, WeightUnit>; totalsUnit: WeightUnit;
   vocabulary: VocabTerm[]; todayWorkout: TodayWorkout | null; startToday: boolean;
 }) {
   // Exercises made by a swap on this phone, kept here until the account's library has them.
@@ -94,6 +96,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   const [localHistory, setLocalHistory] = useState<History>({});
   const [units, setUnits] = useState<Record<string, WeightUnit>>({});
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const [editingNote, setEditingNote] = useState<string | null>(null); // the exercise whose note is open for typing
   const [sync, setSync] = useState<OutboxStatus>({ state: 'saved' });
   const [rejectedCount, setRejectedCount] = useState(0);
   const [other, setOther] = useState<null | { found: ActiveElsewhere; start: () => void }>(null);
@@ -445,6 +448,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     if (cur && cur.endedAt !== null) { writeStore(K(LAST), cur); setLastDone(cur); }
     commit(null, { send: false });
     setSheet(null);
+    router.push('/app'); // Done goes Home (spec Section 5)
   }
 
   /**
@@ -501,6 +505,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     return (
       <>
         <StartScreen
+          totalsUnit={totalsUnit}
           exercises={exercises} workouts={workouts} libById={libById}
           summary={sess && sess.endedAt !== null ? sess : null} lastDone={lastDone} now={now} syncLine={syncLine}
           saved={sync.state === 'saved'}
@@ -526,6 +531,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   const s = active;
   const block = blockOf(s, s.curBlock);
   const e = s.exercises[s.curMember];
+  const noteText = notes[e.exerciseId] ?? libById.get(e.exerciseId)?.note ?? '';
   const live = liveBlocks(s);
   const pos = live.findIndex((b) => b.id === block.id);
   const budget = blockBudget(s, block);
@@ -707,17 +713,24 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         </div>
         {/* In a superset, a bracket joins this exercise to its partners (Nathan, 19 Nov). */}
         <div className={block.letter ? 'ss-pair' : undefined}>
-          <h1 className="ex-name">{e.cardio ? <><Heart />{' '}</> : null}{e.name}</h1>
+          <h1 className="ex-name"><Marquee text={e.name}>{e.cardio ? <><Heart />{' '}</> : null}{e.name}</Marquee></h1>
           <div className="muted fixed-line hide-typing">{subline}</div>
         </div>
       </div>
 
-      <input
-        className="note hide-typing" aria-label="Note for this exercise" placeholder="Add a note that stays with this exercise"
-        value={notes[e.exerciseId] ?? libById.get(e.exerciseId)?.note ?? ''}
-        onChange={(ev) => { setNotes({ ...notes, [e.exerciseId]: ev.target.value }); saveNote(e.exerciseId, ev.target.value); }}
-        onBlur={(ev) => { if (notes[e.exerciseId] !== undefined) saveNote(e.exerciseId, ev.target.value, true); }}
-      />
+      {/* The note is one line of text that scrolls when it is long; a tap turns it into the typing box (spec Section 5). */}
+      {editingNote === e.exerciseId ? (
+        <input
+          className="note hide-typing" aria-label="Note for this exercise" placeholder="Add a note that stays with this exercise" autoFocus
+          value={noteText}
+          onChange={(ev) => { setNotes({ ...notes, [e.exerciseId]: ev.target.value }); saveNote(e.exerciseId, ev.target.value); }}
+          onBlur={(ev) => { if (notes[e.exerciseId] !== undefined) saveNote(e.exerciseId, ev.target.value, true); setEditingNote(null); }}
+        />
+      ) : (
+        <button type="button" className={`note note-text hide-typing${noteText ? '' : ' empty'}`} aria-label={`Note for this exercise: ${noteText || 'empty'}. Tap to edit.`} onClick={() => setEditingNote(e.exerciseId)}>
+          <Marquee text={noteText || NOTE_PLACEHOLDER} />
+        </button>
+      )}
 
       <div className="typing-strip" aria-hidden={!typingOn}>
         <span>{!block.started ? 'Not started' : d.remaining >= 0 ? `${mmss(d.remaining)} left` : `+${mmss(-d.remaining)} over`}</span>
@@ -807,7 +820,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
 
       {sheet === 'stats' && (
         <Sheet title="Stats" onClose={() => setSheet(null)} closeLabel="Return to workout">
-          <StatsBody s={s} e={e} unit={unit} history={history} now={now} records={records} />
+          <StatsBody s={s} e={e} unit={unit} totalsUnit={totalsUnit} history={history} now={now} records={records} />
         </Sheet>
       )}
       {sheet === 'swap' && (
@@ -1306,7 +1319,7 @@ function AddSheet({ exercises, onClose, onPick }: { exercises: LibExercise[]; on
 }
 
 // ------------------------------------------------------------------ stats and graph
-function StatsBody({ s, e, unit, history, now, records }: { s: Session; e: Session['exercises'][string]; unit: WeightUnit | 'bw'; history: History; now: number; records: ReturnType<typeof currentRecords> }) {
+function StatsBody({ s, e, unit, totalsUnit, history, now, records }: { s: Session; e: Session['exercises'][string]; unit: WeightUnit | 'bw'; totalsUnit: WeightUnit; history: History; now: number; records: ReturnType<typeof currentRecords> }) {
   const eff = efficiencyOf(s, now);
   const vol = volumeOf(s);
   if (e.cardio) {
@@ -1340,7 +1353,7 @@ function StatsBody({ s, e, unit, history, now, records }: { s: Session; e: Sessi
       <div className="grid3">
         <div><span className="lab">Elapsed</span><b>{mmss(readClock(s.clock, now))}</b></div>
         <div><span className="lab">Efficiency</span><b>{eff === null ? 'n/a' : `${eff}%`}</b></div>
-        <div><span className="lab">Volume</span><b>{Math.round(vol.lb).toLocaleString()} lb{vol.bw ? ` · ${vol.bw} BW` : ''}</b></div>
+        <div><span className="lab">Volume</span><b>{totalText(vol.lb, totalsUnit)}{vol.bw ? ` · ${vol.bw} BW` : ''}</b></div>
         <div><span className="lab">Sets done</span><b>{setsDone(s)} of {setsPlanned(s)}</b></div>
         <div><span className="lab">Records today</span><b>{recordsToday(s)}</b></div>
       </div>
@@ -1394,10 +1407,12 @@ function Graph({ e, unit, history, s }: { e: Session['exercises'][string]; unit:
       </g>
     );
   });
+  // What the line shows: total reps for a bodyweight or assisted exercise, volume in the exercise's unit otherwise (spec Section 2).
+  const lineWhat = repsOnly ? 'session total reps' : `session volume (${unit})`;
   const fmt = (n: number) => (n >= 10000 ? `${(n / 1000).toFixed(1)}k` : String(Math.round(n)));
   return (
     <>
-      <svg viewBox={`0 0 ${W} ${H + 14}`} role="img" aria-label="One bar per set by session. The line is session volume." className="graph">
+      <svg viewBox={`0 0 ${W} ${H + 14}`} role="img" aria-label={`One bar per set by session. The line is ${lineWhat}.`} className="graph">
         <line x1={x0} y1={y1} x2={x1} y2={y1} className="g-axis" />
         {bars}
         <line x1={x0} y1={y0} x2={x0} y2={y1} className="g-axis" />
@@ -1410,7 +1425,7 @@ function Graph({ e, unit, history, s }: { e: Session['exercises'][string]; unit:
         <text x={x1 + 4} y={y0 + 4} className="g-line-text">{fmt(maxVol)}</text>
         <text x={x1 + 4} y={y1} className="g-line-text">0</text>
       </svg>
-      <div className="muted">Each bar is one set: height is {bw ? 'the same for every set (1 BW)' : `weight in ${unit}`}, the number above is reps. The line is session {bw ? 'total reps' : 'volume'}.</div>
+      <div className="muted">Each bar is one set: height is {bw ? 'the same for every set (1 BW)' : `weight in ${unit}`}, the number above is reps. The line is {lineWhat}.</div>
     </>
   );
 }
@@ -1427,7 +1442,9 @@ export function workoutChooser(workouts: LibWorkout[], query: string): { title: 
 }
 
 // ------------------------------------------------------------------ start and finish
-function StartScreen({ exercises, workouts, libById, summary, lastDone, now, syncLine, saved, onDismiss, onReopen, onStart, alerts, today, replaced }: {
+function StartScreen({ totalsUnit, exercises, workouts, libById, summary, lastDone, now, syncLine, saved, onDismiss, onReopen, onStart, alerts, today, replaced }: {
+  /** The account's totals unit (Settings): the workout's volume shows in it. */
+  totalsUnit: WeightUnit;
   exercises: LibExercise[]; workouts: LibWorkout[]; libById: Map<string, LibExercise>;
   summary: Session | null; lastDone: Session | null; now: number; syncLine: React.ReactNode; saved: boolean;
   onDismiss: () => void; onReopen: (s: Session) => void; onStart: (name: string, plan: PlanItem[], workoutId?: string | null) => void;
@@ -1451,11 +1468,11 @@ function StartScreen({ exercises, workouts, libById, summary, lastDone, now, syn
     return (
       <main className="phone">
         <div className="lab">Workout complete</div>
-        <h1 className="ex-name">{summary.name}</h1>
+        <h1 className="ex-name"><Marquee text={summary.name} /></h1>
         <div className="grid3">
           <div><span className="lab">Time</span><b>{mmss(total)}</b></div>
           <div><span className="lab">Efficiency</span><b>{eff === null ? 'n/a' : `${eff}%`}</b></div>
-          <div><span className="lab">Volume</span><b>{Math.round(vol.lb).toLocaleString()} lb{vol.bw ? ` · ${vol.bw} BW` : ''}</b></div>
+          <div><span className="lab">Volume</span><b>{totalText(vol.lb, totalsUnit)}{vol.bw ? ` · ${vol.bw} BW` : ''}</b></div>
         </div>
         <div className="lab">Records</div>
         {recs.length ? recs.map((r) => <div key={r}>{r}</div>) : <div className="muted">None today</div>}

@@ -1,10 +1,10 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import { BackLink } from '@/components/back-link';
 import { browserClient } from '@/lib/supabase/browser';
 import { useCardioFields } from '@/components/cardio-fields';
 import { ExName } from '@/components/heart';
-import { cardioText, logFromRow, type CardioLog } from '@/rules/cardio';
+import { cardioText, isNetworkFailure, logFromRow, NO_CONNECTION, type CardioLog } from '@/rules/cardio';
 import { RECORD_LABEL } from '@/rules/workout';
 import { plainError } from '@/app/planner/planner-data';
 
@@ -67,11 +67,18 @@ export function CardioScreen({ userId, today }: { userId: string; today: string 
       exercise_id: chosen, duration_seconds: l.seconds, distance: l.distance, distance_unit: l.distance === null ? null : l.distanceUnit,
       calories: l.calories, notes: notes.trim(),
     };
-    const r = editing
-      ? await sb.from('cardio_logs').update(row).eq('id', editing)
-      : await sb.from('cardio_logs').insert({ ...row, user_id: userId, local_date: today });
+    // Cardio saves straight to the account, so it needs a connection. What was typed stays on the screen.
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { setBusy(false); setMsg(NO_CONNECTION); return; }
+    let r: { error: { message: string } | null };
+    try {
+      r = editing
+        ? await sb.from('cardio_logs').update(row).eq('id', editing)
+        : await sb.from('cardio_logs').insert({ ...row, user_id: userId, local_date: today });
+    } catch {
+      setBusy(false); setMsg(NO_CONNECTION); return;
+    }
     setBusy(false);
-    if (r.error) { setMsg(plainError(r.error.message)); return; }
+    if (r.error) { setMsg(isNetworkFailure(r.error.message) ? NO_CONNECTION : plainError(r.error.message)); return; }
     stopEdit();
     await load();
   }
@@ -88,7 +95,7 @@ export function CardioScreen({ userId, today }: { userId: string; today: string 
   const ready = exercises !== null;
   return (
     <main className="page">
-      <div className="row spread"><Link className="btn small" href="/app">‹ Home</Link><h1 className="tight-h2">Cardio</h1></div>
+      <div className="row spread"><h1 className="tight-h2">Cardio</h1><BackLink /></div>
       <section className="panel" aria-label={editing ? 'Change a cardio entry' : 'Log cardio'}>
         <div className="lab">{editing ? 'Change this entry' : `Log cardio · ${dayText(today)}`}</div>
         {!ready ? <div className="muted">Loading…</div> : exercises.length === 0 ? (
@@ -138,6 +145,7 @@ export function CardioScreen({ userId, today }: { userId: string; today: string 
           </div>
         )}
       </section>
+      <BackLink />
     </main>
   );
 }
