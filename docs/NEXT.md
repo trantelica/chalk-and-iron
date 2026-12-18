@@ -14,7 +14,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Waiting on Nate
 
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
-- **Step CI, before saying yes to the accept-message pull request** (branch `fix/accept-message-start`): run `20261218000100_accept_message_start.sql` in the Supabase SQL Editor (`docs/SETUP.md` section 53). It changes only the message after accepting a new campaign, to Start wording.
+- **Step CI, before saying yes to the accept-message pull request** (#133): run `20261218000100_accept_message_start.sql` in the Supabase SQL Editor (`docs/SETUP.md` section 53). It changes only the message after accepting a new campaign, to Start wording.
 - **Step CJ on the iPhone** (#134, merged 18 Dec): `docs/SETUP.md` section 54; report "CJ passed" or what went wrong.
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
 
