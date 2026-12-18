@@ -75,7 +75,7 @@ test('tapping the note edits it, leaving it saves it, and an empty note offers t
   await expect(box).toBeFocused();
   await expect(box).toHaveValue(LONG_NOTE);
   await box.fill('');
-  await expect.poll(async () => (await sql<{ note: string }>(`select note from public.exercises where user_id = $1`, [me.id]))[0]?.note ?? 'x', { timeout: 10000 }).toBe('');
+  await expect.poll(async () => (await sql<{ note: string }>(`select note from public.exercises where user_id = $1 and name = 'Barbell Curl'`, [me.id]))[0]?.note ?? 'x', { timeout: 10000 }).toBe('');
   await box.fill('Short and sweet');
   await page.locator('.ex-name').click(); // leave the box
   await expect(page.locator('.note-text')).toContainText('Short and sweet');
@@ -156,7 +156,7 @@ test('cardio offline says so plainly and keeps what was typed', async ({ page, c
   await page.getByLabel('Notes (optional)').fill('easy pace');
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Log cardio' }).click();
-  await expect(page.getByRole('alert')).toHaveText("No connection. Cardio saves only when you're online: try again when you have signal.");
+  await expect(page.locator('.error[role="alert"]')).toHaveText("No connection. Cardio saves only when you're online: try again when you have signal.");
   await expect(page.getByLabel('Minutes')).toHaveValue('30');
   await expect(page.getByLabel('Notes (optional)')).toHaveValue('easy pace');
   await context.setOffline(false);
