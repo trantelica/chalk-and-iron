@@ -1026,7 +1026,7 @@ function Entry({ e, round, unit, disabled, mainLabel, onUnit, onMain, onSwap, on
     <div className="entry">
       <div className="entry-col">
         <div className="row spread">
-          <span className="lab">{unit === 'bw' ? 'Weight' : 'Enter in'}</span>
+          <span className="lab">{unit === 'bw' ? 'Weight' : e.assisted ? 'Assistance in' : 'Enter in'}</span>
           {unit !== 'bw' && (
             <span className="row tight" role="group" aria-label="Enter in">
               <button className={`btn small ${unit === 'lb' ? 'selected' : ''}`} onClick={() => switchUnit('lb')}>lb</button>
