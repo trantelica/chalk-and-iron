@@ -4,7 +4,7 @@ import { fromPounds } from '@/rules/units';
 // The graph (spec Section 2, "Records, stats and graph"): one bar per set by
 // session, bar height is weight and the number above is reps; a line shows
 // session volume on a right-hand scale. A bodyweight exercise has equal bars
-// (1 BW) and the line shows total reps. Weights show in the planner's view unit.
+// (1 BW) and the line shows total reps. Weights show in the account's "Show weights in" unit.
 export interface GraphSession { label: string; sets: { lb: number | null; reps: number; type: 'warm_up' | 'working' | 'drop' }[] }
 
 export function Graph({ sessions, unit, kind }: { sessions: GraphSession[]; unit: 'lb' | 'kg' | 'bw'; kind: ExerciseKind }) {

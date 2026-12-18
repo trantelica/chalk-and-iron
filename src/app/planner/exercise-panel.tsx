@@ -13,8 +13,7 @@ import { Graph } from './graph';
 const TIER: Record<string, string> = { bodyweight: 'Bodyweight', basic_gym: 'Basic gym', full_gym: 'Full gym' };
 
 // The exercise panel (spec Section 5): an exercise's details, swaps, graph and
-// records, wherever it appears. Weights follow the planner's pounds or
-// kilograms view toggle.
+// records, wherever it appears. Weights follow the account's "Show weights in" unit.
 export function ExercisePanel() {
   const { data, panelId, showInPanel, view } = usePlanner();
   const sb = browserClient();

@@ -42,8 +42,8 @@ interface Ctx {
   data: Data | null;
   error: string;
   reload: () => Promise<void>;
+  /** The account's "Show weights in" setting (Settings); read-only here. */
   view: ViewUnit;
-  setView: (v: ViewUnit) => void;
   /** An exercise shown in the exercise panel wherever it appears. */
   panelId: string | null;
   showInPanel: (id: string | null) => void;
@@ -69,16 +69,8 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
   const sb = browserClient();
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
-  const [view, setViewState] = useState<ViewUnit>('lb');
+  const [view, setAccountUnit] = useState<ViewUnit>('lb');
   const [panelId, setPanelId] = useState<string | null>(null);
-
-  useEffect(() => {
-    try { const v = window.localStorage.getItem('planner-view'); if (v === 'kg' || v === 'lb') setViewState(v); } catch { /* the choice is just not remembered */ }
-  }, []);
-  const setView = useCallback((v: ViewUnit) => {
-    setViewState(v);
-    try { window.localStorage.setItem('planner-view', v); } catch { /* not remembered */ }
-  }, []);
 
   const reload = useCallback(async () => {
     // Each list is read a page at a time (the database answers at most 1,000 rows
@@ -91,7 +83,7 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
     });
     const [auth, prof, terms, ex, alts, wk, items, camps, days, ovr, shifts] = await Promise.all([
       sb.auth.getUser(),
-      sb.from('profiles').select('time_zone').maybeSingle(),
+      sb.from('profiles').select('time_zone, totals_unit').maybeSingle(),
       rows<Term>('vocabulary_terms', 'id, kind, name, parent_id, sort_order, archived_at', 'sort_order'),
       rows<Ex>('exercises', 'id, name, muscle_group_id, focus_id, equipment_id, default_unit, work_seconds, rest_seconds, note, assisted, load_count, created_via, archived_at, is_cardio', 'name'),
       rows<Alt>('exercise_alternates', 'id, exercise_id, tier, name, alternate_exercise_id'),
@@ -105,6 +97,7 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
     const bad = [terms, ex, alts, wk, items, camps, days, ovr, shifts].find((r) => r.error);
     if (bad?.error) { setError(bad.error.message); return; }
     setError('');
+    setAccountUnit((prof.data as { totals_unit?: string } | null)?.totals_unit === 'kg' ? 'kg' : 'lb');
     setData({
       userId: auth.data.user?.id ?? '',
       timeZone: (prof.data as { time_zone?: string } | null)?.time_zone ?? 'America/Denver',
@@ -121,7 +114,7 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
   }, [sb]);
   useEffect(() => { void reload(); }, [reload]);
 
-  const value = useMemo<Ctx>(() => ({ data, error, reload, view, setView, panelId, showInPanel: setPanelId }), [data, error, reload, view, setView, panelId]);
+  const value = useMemo<Ctx>(() => ({ data, error, reload, view, panelId, showInPanel: setPanelId }), [data, error, reload, view, panelId]);
   return <PlannerCtx.Provider value={value}>{children}</PlannerCtx.Provider>;
 }
 

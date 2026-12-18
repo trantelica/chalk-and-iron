@@ -24,10 +24,9 @@ export function Tabs({ tabs, label, badges }: { tabs: [string, string][]; label:
   );
 }
 
-// The Menu button at the top right: a simple list of links and the lb/kg switch.
+// The Menu button at the top right: a simple list of links.
 // Escape or choosing an item closes it; a click outside closes it too.
 function Menu({ isAdmin }: { isAdmin: boolean }) {
-  const p = usePlannerMaybe();
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
@@ -51,14 +50,6 @@ function Menu({ isAdmin }: { isAdmin: boolean }) {
           {links.map(([href, text]) => (
             <Link key={href} href={href} className="menu-item" aria-current={path.startsWith(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{text}</Link>
           ))}
-          {p && (
-            <div className="menu-units" role="group" aria-label="Show weights in">
-              <span className="muted">Weights in</span>
-              {(['lb', 'kg'] as const).map((u) => (
-                <button key={u} type="button" className={`btn small ${p.view === u ? 'selected' : ''}`} aria-pressed={p.view === u} onClick={() => { p.setView(u); setOpen(false); }}>{u === 'lb' ? 'Pounds' : 'Kilograms'}</button>
-              ))}
-            </div>
-          )}
         </div>
       )}
     </div>

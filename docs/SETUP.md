@@ -1263,13 +1263,13 @@ Report back "CG passed" and "CH passed", or which step went wrong.
 
 When you accept a coach's card for a new campaign, the message right after it now says "Accepted. <name> is ready to start from Home or the planner's Active screen. Your active campaign is unchanged." It used to say "<name> is a draft campaign: activate it when you are ready." This message is made inside the database, so it needs one SQL step.
 
-### CI. Supabase SQL Editor, **before** merging
+### CI. Supabase SQL Editor, **before** merging (passed by Nate, 18 Dec)
 
 **Run this just before you say yes to the merge.** It changes only that one message. The live app you have now keeps working once it has run.
 
 **Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
 
-1. [ ] [`20261218000100_accept_message_start.sql`](https://github.com/trantelica/chalk-and-iron/blob/fix/accept-message-start/supabase/migrations/20261218000100_accept_message_start.sql) It should end with "Success. No rows returned". Safe to run more than once.
+1. [x] [`20261218000100_accept_message_start.sql`](https://github.com/trantelica/chalk-and-iron/blob/fix/accept-message-start/supabase/migrations/20261218000100_accept_message_start.sql) It should end with "Success. No rows returned". Safe to run more than once.
 
 After the merge it is also at `.../blob/main/supabase/migrations/20261218000100_accept_message_start.sql`. Nothing to check on the iPhone afterwards: the automatic tests check the new wording. You will see it the next time you accept a new campaign.
 
@@ -1283,6 +1283,20 @@ Long exercise names and notes now slide sideways so you can read all of them, an
 2. [ ] On your iPhone start a workout with that exercise (Home, **Start another workout**, **Ad-hoc workout**, pick it, **Start workout**, **Start exercise**). The name stays on one line and slowly slides sideways, rests for a moment at the end, slides back and rests again. The screen does not get taller and does not scroll.
 3. [ ] Tap the line under the name (it says "Add a note that stays with this exercise" if the note is empty). The keyboard opens. Type a long note, a full sentence or two, then tap the exercise name to leave the box. The note shows as one line that slides sideways. Tap it again: your whole note is in the box. Leave the box again.
 4. [ ] On Home tap **Settings**. **‹ Back** is at the top of the screen and at the bottom. Tap the top one: you land on Home. Do the same for **Log cardio** and for **Coach** (the Coach button on Home).
-5. [ ] On Home tap **Settings**, and under "Show volume and summaries in" tap **Kilograms**. Do a short workout (log one set), tap **Pull down the full workout**, then **Finish workout**. On the Workout complete screen, Volume shows in kg. Tap **Done**: you land on Home, not back on the workout. (Switch back to Pounds afterward if you like.)
+5. [ ] On Home tap **Settings**, and under "Show weights in" tap **Kilograms**. Do a short workout (log one set), tap **Pull down the full workout**, then **Finish workout**. On the Workout complete screen, Volume shows in kg. Tap **Done**: you land on Home, not back on the workout. (Switch back to Pounds afterward if you like.)
 
 Report back "CJ passed", or which step went wrong with a screenshot.
+
+## 55. One weights setting (18 December 2026)
+
+Settings now has one choice, **Show weights in**, for every weight you see: graphs, records, history and totals, on the phone and in the planner. The planner's own "Weights in" switch in its Menu is gone. The lb and kg switch on an exercise stays, but only for typing: the weight box, "Last time" and the set list.
+
+### CK. On your iPhone, after the merge
+
+1. [ ] On Home tap **Settings**, and under "Show weights in" tap **Kilograms**. Start a workout (Home, **Start another workout**, **Ad-hoc workout**, pick an exercise, **Start workout**, **Start exercise**), type a weight and reps, and tap **Log set**. Tap **Stats**: the graph's labels say kg, the records and the Volume show kg.
+2. [ ] Back on the workout, the weight box and the set row still show the unit the exercise's own lb/kg switch says. Tap the other one: only the box and the set row change. Tap **Stats** again: still kg.
+3. [ ] Tap **Finish workout** and finish it: the Workout complete screen shows kg. Tap **Done**.
+4. [ ] On your computer open https://chalkandiron.vercel.app/planner, then **History**, and open the session: its volume and its sets show kg. There is no "Weights in" choice in the Menu any more.
+5. [ ] On your iPhone open **Settings** and tap **Pounds**. Everything in steps 1 to 4 now shows lb (reload the planner page on your computer to see it there).
+
+Report back "CK passed", or which step went wrong with a screenshot.

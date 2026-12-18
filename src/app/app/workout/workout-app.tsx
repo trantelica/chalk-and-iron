@@ -820,7 +820,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
 
       {sheet === 'stats' && (
         <Sheet title="Stats" onClose={() => setSheet(null)} closeLabel="Return to workout">
-          <StatsBody s={s} e={e} unit={unit} totalsUnit={totalsUnit} history={history} now={now} records={records} />
+          <StatsBody s={s} e={e} unit={unit === 'bw' ? 'bw' : totalsUnit} totalsUnit={totalsUnit} history={history} now={now} records={records} />
         </Sheet>
       )}
       {sheet === 'swap' && (
@@ -1378,7 +1378,7 @@ function Graph({ e, unit, history, s }: { e: Session['exercises'][string]; unit:
   const bw = unit === 'bw';
   const h = (lb: number | null) => (unit === 'bw' || lb === null ? 1 : fromPounds(lb, unit));
   const maxBar = Math.max(...sessions.flatMap((x) => x.sets.map((y) => h(y.lb))), 1);
-  // Volume is shown in the exercise's own unit, like the bars. Bodyweight and assisted volume is reps.
+  // Volume is shown in the account's "Show weights in" unit, like the bars. Bodyweight and assisted volume is reps.
   const repsOnly = bw || kind.assisted;
   const vols = sessions.map((x) => {
     const v = x.sets.reduce((a, y) => a + setVolume({ id: '', lb: y.lb, reps: y.reps, type: y.type, day: '', order: 0 }, kind), 0);
@@ -1407,7 +1407,7 @@ function Graph({ e, unit, history, s }: { e: Session['exercises'][string]; unit:
       </g>
     );
   });
-  // What the line shows: total reps for a bodyweight or assisted exercise, volume in the exercise's unit otherwise (spec Section 2).
+  // What the line shows: total reps for a bodyweight or assisted exercise, volume in the account's unit otherwise (spec Section 2).
   const lineWhat = repsOnly ? 'session total reps' : `session volume (${unit})`;
   const fmt = (n: number) => (n >= 10000 ? `${(n / 1000).toFixed(1)}k` : String(Math.round(n)));
   return (

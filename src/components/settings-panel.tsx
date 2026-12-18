@@ -12,8 +12,9 @@ import { ExportButton } from '@/components/export-button';
 import { ShowSetupSteps } from '@/components/setup-panel';
 import { FOCUS_HOWTO } from '@/lib/setup-steps';
 import { TimeZoneChoice } from '@/components/time-zone-choice';
+import { usePlannerMaybe } from '@/app/planner/planner-data';
 
-// Settings (spec Section 5): Look (skin, accent, background), totals unit,
+// Settings (spec Section 5): Look (skin, accent, background), Show weights in,
 // notifications (the three switches and the reminder time), the coach link,
 // sign out. One page, opened from the phone and from the planner's Menu. A
 // look change shows at once and is then saved; if it cannot be saved it goes
@@ -32,6 +33,7 @@ function Switch({ label, on, onChange, disabled }: { label: string; on: boolean;
 
 export function SettingsPanel() {
   const sb = browserClient();
+  const planner = usePlannerMaybe();
   const [acct, setAcct] = useState<Account | null>(null);
   const [notes, setNotes] = useState<NotificationSettings | null>(null);
   const [userId, setUserId] = useState('');
@@ -80,7 +82,7 @@ export function SettingsPanel() {
     const before = acct;
     setAcct({ ...acct, totals_unit: u });
     const r = await sb.from('profiles').update({ totals_unit: u }).eq('id', userId);
-    if (r.error) { setAcct(before); failed('Not saved: ' + r.error.message); } else saved();
+    if (r.error) { setAcct(before); failed('Not saved: ' + r.error.message); } else { saved(); void planner?.reload(); }
   }
 
   async function changeNotes(change: NotificationSettingsChange) {
@@ -150,15 +152,16 @@ export function SettingsPanel() {
         </div>
       </div>
 
-      <h2>Totals</h2>
+      <h2>Weights</h2>
       <div className="pbox">
-        <div className="setting-group" role="group" aria-label="Totals unit">
-          <span className="lab">Show volume and summaries in</span>
+        <div className="setting-group" role="group" aria-label="Show weights in">
+          <span className="lab">Show weights in</span>
           <div className="row">
             {(['lb', 'kg'] as const).map((u) => (
               <button key={u} type="button" className={`btn ${acct.totals_unit === u ? 'selected' : ''}`} aria-pressed={acct.totals_unit === u} onClick={() => void changeUnit(u)}>{u === 'lb' ? 'Pounds' : 'Kilograms'}</button>
             ))}
           </div>
+          <span className="muted small-text">Graphs, records, history and totals, on the phone and the computer. The lb and kg switch on an exercise only changes what you type.</span>
         </div>
       </div>
 
