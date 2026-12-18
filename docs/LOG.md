@@ -226,3 +226,12 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 ## 13 December 2026
 
 - **Step CE passed** on Nate's iPhone (12 Dec), all four checks: Pin Machine names show in full; + Set after the last set gives the rest still left; the **‹ Workout** button and **Back to my workout** bar show on the Coach screen during a workout (Nate: "very clear and a big improvement"); neither shows once the workout is finished.
+
+## 17 December 2026
+
+- **Review of the whole app** (Nate, 17 Dec; no changes made): four separate reviews, of the code, the documents, speed and use, each by Opus 5.5, high, then one combined assessment. Nate's direction: a **Start** button on the phone for a waiting campaign; the coach list renamed **"Input from Coach"**; the guide check switched on; the workout screen made to fit without scrolling by taking space from the top, not by shrinking the set list. The fix order is in `docs/NEXT.md`.
+- **Guide check switched on** (Nate, 17 Dec): `COACH_GUIDES_REQUIRED=on` added in Vercel for every environment and production redeployed (same code). A coach must now read its guide before a campaign or workout card. Delete the setting and redeploy to switch it off.
+
+## 18 December 2026
+
+- **Workout screen fits one phone screen** (#129, built by Sonnet 5.5, medium, the model guide's row for screen work; checked by the coordinating Opus 5.5 session): the save line under the Workout tab, a shorter exercise box and clock row, Swap, Stats and Log set in one bottom row (as spec item 9 says), small phone buttons at least 44 px, the rest-alerts prompt moved from the workout screen to Home (Settings already had it). The set list is unchanged. On an iPhone 15 size copy the screen went from about 1,035 px to 759 px, one screen, in all three skins; an iPhone SE still scrolls about 80 px. **Merged** on Nate's yes (18 Dec); step CF on the iPhone.
