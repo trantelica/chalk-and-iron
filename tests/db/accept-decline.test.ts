@@ -294,7 +294,10 @@ describe('a campaign card', () => {
     });
     const r = await decide(id, true);
     expect(r).toMatchObject({ ok: true, status: 'accepted' });
-    expect(r.message).toMatch(/draft campaign/);
+    // The message says Start, not activate, and promises no button: Home shows
+    // Start today only when no campaign is running (20261218000100).
+    expect(r.message).toBe("Accepted. Block 2 is ready to start from Home or the planner's Active screen. Your active campaign is unchanged.");
+    expect(r.message).not.toMatch(/activate|draft/i);
     const res = parse<{ campaign_id: string; new_workout_ids: string[]; new_exercise_ids: string[] }>((await status(id)).result);
     const c = await one<{ status: string; week_count: number }>(`select status, week_count from campaigns where id = $1`, [res.campaign_id]);
     expect(c).toEqual({ status: 'draft', week_count: 2 });

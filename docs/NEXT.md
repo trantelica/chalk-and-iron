@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 18 December 2026 (#132 merged; feature introduction planned).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 18 December 2026 (#132 merged; feature introduction planned; accept message pull request open).
 
 ## Now
 
@@ -14,6 +14,8 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Waiting on Nate
 
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
+- **Step CI, before saying yes to the accept-message pull request** (#133): run `20261218000100_accept_message_start.sql` in the Supabase SQL Editor (`docs/SETUP.md` section 53). It changes only the message after accepting a new campaign, to Start wording.
+- **Step CJ on the iPhone** (#134, merged 18 Dec): `docs/SETUP.md` section 54; report "CJ passed" or what went wrong.
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
 
 ## Open items
@@ -39,7 +41,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 - **Fix order from the 17 Dec review** (four reviews: code, documents, speed, use; Nate agreed the order, 17 Dec). One pull request each, Nate's go-ahead before each:
   1. Workout screen fits: **done** (#129).
   2. "Input from Coach" and the phone **Start today** button: **done** (#132).
-  3. Quick fixes (**in progress**, 18 Dec: everything below except the database message is in one pull request from branch `fix/quick-fixes`; the database message is a separate pull request): the planner's 1,000-row limit, the kilograms setting in volume, Done goes to Home, the phone graph's label, a plain message for cardio offline, and the message right after accepting a campaign card ("activate it when you are ready", inside the accept database function) changed to Start (a new migration, with a SQL step for Nate). **Nate added three items (18 Dec):** (a) long exercise names on the workout screen scroll slowly sideways (marquee), pausing at each end; names that fit stay still; no wrapping; with Reduce Motion on, the name stays still and ends with "…" (today `.ex-name` is a fixed 38 px line and a long name's second line is cut off); (b) long exercise notes on the workout screen scroll the same way (chosen over wrapping to 2 lines, to keep the screen fitting), and tapping the note edits it (today it is a one-line typing box); (c) a ‹ Back button at the top as well as the bottom of every phone screen other than Home and the workout screen (Settings has Back only at the bottom today); from Settings, Back returns to where you came from (Home on the phone, the planner if opened from its Menu). The planner already has Home and Menu at the top of every page.
+  3. Quick fixes: **done** (#134, 18 Dec): the planner's 1,000-row limit, the kilograms setting in volume, Done goes to Home, the phone graph's label, a plain message for cardio offline, and Nate's three added items (scrolling long names and notes with tap to edit, ‹ Back at the top and bottom of Settings, Cardio and Coach). Step CJ on the iPhone waits on Nate. Its last part, the message right after accepting a campaign card ("activate it when you are ready", inside the accept database function) changed to Start, is **in progress** in #133 (a new migration with SQL step CI for Nate; built by Opus 5.5, high).
   4. Loading screens, and a 2 to 3 second limit before the phone shows its saved copy.
   5. Smaller pictures (chalkboard and add-to-home images).
   6. Documents tidy-up: stale numbers (the library has 240 exercises), a code map, the model guide by kind of work, the live-database rule.
