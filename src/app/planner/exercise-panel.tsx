@@ -9,13 +9,14 @@ import { missingFields } from '@/rules/swap-made';
 import { usePlanner } from './planner-data';
 import { loadExerciseSets, sessionsOf, toFacts, type LoggedSet } from './history-data';
 import { Graph } from './graph';
+import { ShowUnitToggle } from '@/components/show-unit-toggle';
 
 const TIER: Record<string, string> = { bodyweight: 'Bodyweight', basic_gym: 'Basic gym', full_gym: 'Full gym' };
 
 // The exercise panel (spec Section 5): an exercise's details, swaps, graph and
 // records, wherever it appears. Weights follow the account's "Show weights in" unit.
 export function ExercisePanel() {
-  const { data, panelId, showInPanel, view } = usePlanner();
+  const { data, panelId, showInPanel, view, applyUnit } = usePlanner();
   const sb = browserClient();
   const [sets, setSets] = useState<LoggedSet[] | null>(null);
   const ex = data.exercises.find((x) => x.id === panelId) ?? null;
@@ -59,7 +60,7 @@ export function ExercisePanel() {
                 </div>
               ) : null;
             })}
-          <div className="lab topline">History</div>
+          <div className="row spread topline"><div className="lab">History</div><ShowUnitToggle unit={view} userId={data.userId} onChange={applyUnit} /></div>
           {sets === null ? <div className="muted">Loading…</div> : ex.is_cardio ? <CardioStats sets={sets} /> : <Stats sets={sets} kind={kind} view={view} />}
         </>
       )}

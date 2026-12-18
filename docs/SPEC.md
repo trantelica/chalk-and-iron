@@ -170,7 +170,8 @@ A session stores a snapshot of what was planned. Later edits to the library or c
 - Each set also stores the value and unit the user entered, so the app shows exactly what was typed.
 - Entry is accepted in either unit and converted before saving.
 - One account setting, Settings > "Show weights in" (Pounds or Kilograms, Nate, 18 Dec), governs what you see: graphs, records, history, workout totals and summaries, on the phone and in the planner. The planner has no switch of its own and reads the setting; a change in Settings reaches the planner after a reload.
-- Each exercise's lb/kg switch on the phone is for typing only: the weight box and its steps, "Last time" and the set list show in that exercise's entry unit, so they match what you type. It never changes a graph, a record or a total.
+- Each exercise's lb/kg switch on the phone is for typing only. It is labeled **Enter in: lb | kg**. The weight box and its steps, "Last time" and the set list show in that exercise's entry unit, so they match what you type. It never changes a graph, a record or a total, and the account setting never changes what is typed or the unit of the box, its steps or the set rows.
+- A small **Show: lb | kg** toggle sits where weights are read: on the phone's Stats screen and the Workout complete summary, and in the planner on History and in the exercise panel (its graph). It is not a setting of its own: it reads and writes the one account setting, so flipping it anywhere changes every graph, record, total and history view on both surfaces, and Settings shows the same value. It saves the way Settings does (it needs a connection; if it cannot save, the choice goes back and says so) and the surface where it was flipped updates at once.
 - Converted weights show to one decimal, so 60 lb shows as 27.2 kg. A weight shown in the unit it was typed in shows exactly as typed.
 
 ### Time budget and exercise clock
@@ -401,7 +402,7 @@ The main button reads Start exercise, then Log set, then Next exercise, then Fin
 
 **Back** (Nate, 18 Dec). Every phone screen other than Home and the workout screen (Settings, Cardio and Coach) has a **‹ Back** button at the top and another at the bottom, so a long screen never needs a scroll to leave. Back goes Home. (The planner's Settings is its own page, opened from the Menu, with the planner's Home and Menu at the top, so it needs no Back.) The workout screen has its own way out, the **‹** at the left of its top row.
 
-**Done goes Home** (Nate, 18 Dec). On the Workout complete screen, **Done** closes it and opens Home. Volume on that screen and in Stats shows in the unit chosen in Settings, "Show weights in" (pounds or kilograms), whole numbers.
+**Done goes Home** (Nate, 18 Dec). On the Workout complete screen, **Done** closes it and opens Home. Volume on that screen and in Stats shows in the unit chosen in Settings, "Show weights in" (pounds or kilograms), whole numbers. Both screens carry the small **Show: lb | kg** toggle (Section 3, Units), which changes that same setting.
 
 **The graph's words** (Nate, 18 Dec). The line's title and the sentence under the graph say what the line shows: **total reps** for a bodyweight or assisted exercise, and **volume** in the exercise's own unit for any other.
 
@@ -635,6 +636,7 @@ The build is accepted when every test below passes as an automated test, except 
 - [x] Typing 27.5 with kg selected and logging stores 60.627 lb and shows 27.5 kg afterward.
 - [x] Switching an exercise from lb to kg turns an entry of 60 lb into 27.2 kg in the weight box, "Last time" and the set list. Its graph, records and history do not change: they follow Settings > Show weights in. The library exercise's default unit is unchanged.
 - [x] With Show weights in set to Kilograms, a workout's Stats graph and records, its volume and the Workout complete summary show kg, and so do the planner's History and exercise panel, while an exercise's own switch still says lb. With Pounds they show lb, even when an exercise's switch says kg.
+- [x] The Show: lb | kg toggle on Stats, the Workout complete summary, planner History and the exercise panel changes the one account setting (Settings shows the same value), and the surface where it was flipped updates at once. Changing it never changes the Enter in switch, the weight box, its steps or the set rows.
 - [x] Weight steps are plus and minus 5 in the selected unit. Reps step by 1.
 - [x] Weight cannot go below 0 and reps cannot go below 1.
 - [x] With last session at 80 lb then 90 lb, and no weight planned, today's set 1 is pre-filled with 80, set 2 with 90 and set 3 with 90. Tapping into the box clears it. Logging set 1 untouched stores 80 lb.
@@ -856,7 +858,7 @@ These rules settle what happens outside the normal path. Nate decided them in re
 
 - Every weight is stored in pounds. Each surface derives what it shows.
 - One account setting, Settings > Show weights in (Section 3, Units), applies to everything on screen except what is being typed: the phone's graphs, records, totals and summaries, and every planner screen. The planner has no weights switch of its own.
-- On the phone, each exercise keeps its own pounds or kilograms switch, for entry only: the weight box, its steps, "Last time" and the set rows show in it. The switch is a remembered display choice, kept apart from the library. It does not change the exercise or its default unit, and it never makes a proposal out of date. If the default unit is later changed in the planner, the phone's remembered choice stays. Bodyweight exercises have no switch.
+- On the phone, each exercise keeps its own pounds or kilograms switch, labeled Enter in, for entry only: the weight box, its steps, "Last time" and the set rows show in it. The Show toggle (Section 3, Units) is the account setting at the point of use, on Stats, the summary, planner History and the exercise panel. The switch is a remembered display choice, kept apart from the library. It does not change the exercise or its default unit, and it never makes a proposal out of date. If the default unit is later changed in the planner, the phone's remembered choice stays. Bodyweight exercises have no switch.
 - Converted weights show to one decimal. A typed value always shows exactly as typed, when shown in the unit it was typed in.
 - Switching units alone never changes a weight. A converted or seeded weight logged without changes keeps its exact pounds value.
 - A bodyweight set is recorded as 1 BW and a rep count. Its volume is total reps, counted in BW units and kept apart from pounds totals. Band exercises count as bodyweight.

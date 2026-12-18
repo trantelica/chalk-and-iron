@@ -44,6 +44,8 @@ interface Ctx {
   reload: () => Promise<void>;
   /** The account's "Show weights in" setting (Settings); read-only here. */
   view: ViewUnit;
+  /** Shows a new account unit at once (the Show toggle saves it, then calls this). */
+  applyUnit: (u: ViewUnit) => void;
   /** An exercise shown in the exercise panel wherever it appears. */
   panelId: string | null;
   showInPanel: (id: string | null) => void;
@@ -114,7 +116,7 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
   }, [sb]);
   useEffect(() => { void reload(); }, [reload]);
 
-  const value = useMemo<Ctx>(() => ({ data, error, reload, view, panelId, showInPanel: setPanelId }), [data, error, reload, view, panelId]);
+  const value = useMemo<Ctx>(() => ({ data, error, reload, view, applyUnit: setAccountUnit, panelId, showInPanel: setPanelId }), [data, error, reload, view, panelId]);
   return <PlannerCtx.Provider value={value}>{children}</PlannerCtx.Provider>;
 }
 

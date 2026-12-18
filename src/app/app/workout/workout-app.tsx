@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { trainingDay } from '@/rules/days';
+import { ShowUnitToggle } from '@/components/show-unit-toggle';
 import { displayWeight, fromPounds, totalText, stepReps, stepWeight, weightToStore, type StoredWeight, type WeightUnit } from '@/rules/units';
 import {
   addExercise, addRest, allDone, autoFinishIfIdle, blockBudget, blockDone, blockOf, blockSkipped, breakSuperset, canBreak, canReopen,
@@ -80,7 +81,7 @@ const CANCEL_ALERT_MS = 2500;
 const LAST = 'last' as const;
 const NOTE_PLACEHOLDER = 'Add a note that stays with this exercise';
 
-export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZone, serverUnits, totalsUnit, vocabulary, todayWorkout, startToday }: {
+export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZone, serverUnits, totalsUnit: accountUnit, vocabulary, todayWorkout, startToday }: {
   userId: string; exercises: LibExercise[]; workouts: LibWorkout[]; today: string; timeZone: string; serverUnits: Record<string, WeightUnit>; totalsUnit: WeightUnit;
   vocabulary: VocabTerm[]; todayWorkout: TodayWorkout | null; startToday: boolean;
 }) {
@@ -95,6 +96,8 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   const [serverHistory, setServerHistory] = useState<History>({});
   const [localHistory, setLocalHistory] = useState<History>({});
   const [units, setUnits] = useState<Record<string, WeightUnit>>({});
+  // The account's "Show weights in" unit; the Show toggle on Stats and the summary changes it and saves it.
+  const [totalsUnit, setTotalsUnit] = useState<WeightUnit>(accountUnit);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [editingNote, setEditingNote] = useState<string | null>(null); // the exercise whose note is open for typing
   const [sync, setSync] = useState<OutboxStatus>({ state: 'saved' });
@@ -505,7 +508,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     return (
       <>
         <StartScreen
-          totalsUnit={totalsUnit}
+          totalsUnit={totalsUnit} userId={userId} onTotalsUnit={setTotalsUnit}
           exercises={exercises} workouts={workouts} libById={libById}
           summary={sess && sess.endedAt !== null ? sess : null} lastDone={lastDone} now={now} syncLine={syncLine}
           saved={sync.state === 'saved'}
@@ -820,7 +823,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
 
       {sheet === 'stats' && (
         <Sheet title="Stats" onClose={() => setSheet(null)} closeLabel="Return to workout">
-          <StatsBody s={s} e={e} unit={unit === 'bw' ? 'bw' : totalsUnit} totalsUnit={totalsUnit} history={history} now={now} records={records} />
+          <StatsBody s={s} e={e} unit={unit === 'bw' ? 'bw' : totalsUnit} totalsUnit={totalsUnit} userId={userId} onTotalsUnit={setTotalsUnit} history={history} now={now} records={records} />
         </Sheet>
       )}
       {sheet === 'swap' && (
@@ -1023,9 +1026,9 @@ function Entry({ e, round, unit, disabled, mainLabel, onUnit, onMain, onSwap, on
     <div className="entry">
       <div className="entry-col">
         <div className="row spread">
-          <span className="lab">{e.assisted ? 'Assistance' : 'Weight'}</span>
+          <span className="lab">{unit === 'bw' ? 'Weight' : 'Enter in'}</span>
           {unit !== 'bw' && (
-            <span className="row tight">
+            <span className="row tight" role="group" aria-label="Enter in">
               <button className={`btn small ${unit === 'lb' ? 'selected' : ''}`} onClick={() => switchUnit('lb')}>lb</button>
               <button className={`btn small ${unit === 'kg' ? 'selected' : ''}`} onClick={() => switchUnit('kg')}>kg</button>
             </span>
@@ -1319,7 +1322,7 @@ function AddSheet({ exercises, onClose, onPick }: { exercises: LibExercise[]; on
 }
 
 // ------------------------------------------------------------------ stats and graph
-function StatsBody({ s, e, unit, totalsUnit, history, now, records }: { s: Session; e: Session['exercises'][string]; unit: WeightUnit | 'bw'; totalsUnit: WeightUnit; history: History; now: number; records: ReturnType<typeof currentRecords> }) {
+function StatsBody({ s, e, unit, totalsUnit, userId, onTotalsUnit, history, now, records }: { s: Session; e: Session['exercises'][string]; unit: WeightUnit | 'bw'; totalsUnit: WeightUnit; userId: string; onTotalsUnit: (u: WeightUnit) => void; history: History; now: number; records: ReturnType<typeof currentRecords> }) {
   const eff = efficiencyOf(s, now);
   const vol = volumeOf(s);
   if (e.cardio) {
@@ -1349,7 +1352,7 @@ function StatsBody({ s, e, unit, totalsUnit, history, now, records }: { s: Sessi
   const rows: [RecordType, string][] = kind.unit === 'bw' ? [['most_reps', 'Most reps in a set']] : [['heaviest', 'Heaviest single set'], ['6_plus', 'Best 6+ rep set'], ['10_plus', 'Best 10+ rep set'], ['20_plus', 'Best 20+ rep set']];
   return (
     <>
-      <div className="lab accent-text">This workout</div>
+      <div className="row spread"><div className="lab accent-text">This workout</div><ShowUnitToggle unit={totalsUnit} userId={userId} onChange={onTotalsUnit} /></div>
       <div className="grid3">
         <div><span className="lab">Elapsed</span><b>{mmss(readClock(s.clock, now))}</b></div>
         <div><span className="lab">Efficiency</span><b>{eff === null ? 'n/a' : `${eff}%`}</b></div>
@@ -1442,9 +1445,9 @@ export function workoutChooser(workouts: LibWorkout[], query: string): { title: 
 }
 
 // ------------------------------------------------------------------ start and finish
-function StartScreen({ totalsUnit, exercises, workouts, libById, summary, lastDone, now, syncLine, saved, onDismiss, onReopen, onStart, alerts, today, replaced }: {
+function StartScreen({ totalsUnit, userId, onTotalsUnit, exercises, workouts, libById, summary, lastDone, now, syncLine, saved, onDismiss, onReopen, onStart, alerts, today, replaced }: {
   /** The account's totals unit (Settings): the workout's volume shows in it. */
-  totalsUnit: WeightUnit;
+  totalsUnit: WeightUnit; userId: string; onTotalsUnit: (u: WeightUnit) => void;
   exercises: LibExercise[]; workouts: LibWorkout[]; libById: Map<string, LibExercise>;
   summary: Session | null; lastDone: Session | null; now: number; syncLine: React.ReactNode; saved: boolean;
   onDismiss: () => void; onReopen: (s: Session) => void; onStart: (name: string, plan: PlanItem[], workoutId?: string | null) => void;
@@ -1469,6 +1472,7 @@ function StartScreen({ totalsUnit, exercises, workouts, libById, summary, lastDo
       <main className="phone">
         <div className="lab">Workout complete</div>
         <h1 className="ex-name"><Marquee text={summary.name} /></h1>
+        <div className="row spread"><span className="lab">Weights</span><ShowUnitToggle unit={totalsUnit} userId={userId} onChange={onTotalsUnit} /></div>
         <div className="grid3">
           <div><span className="lab">Time</span><b>{mmss(total)}</b></div>
           <div><span className="lab">Efficiency</span><b>{eff === null ? 'n/a' : `${eff}%`}</b></div>

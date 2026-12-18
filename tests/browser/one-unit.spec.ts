@@ -31,12 +31,31 @@ test('a kilograms account sees kg in Stats, the total and the planner, while typ
   await expect(page.getByText('45.4 kg × 10').first()).toBeVisible(); // records
   await expect(page.getByText('454 kg')).toBeVisible(); // volume of 1,000 lb
   await expect(page.getByText('Weight (lb)', { exact: true })).toHaveCount(0);
+  // The Show toggle on Stats writes the one account setting: everything follows, entry does not.
+  const show = page.getByRole('group', { name: 'Show weights in' });
+  await show.getByRole('button', { name: 'lb', exact: true }).click();
+  await expect(page.getByText('Weight (lb)', { exact: true })).toBeVisible();
+  await expect(page.getByText('100 lb × 10').first()).toBeVisible();
+  await expect.poll(async () => (await profileRow(email)).totals_unit).toBe('lb');
+  await show.getByRole('button', { name: 'kg', exact: true }).click();
+  await expect(page.getByText('Weight (kg)', { exact: true })).toBeVisible();
+  await expect.poll(async () => (await profileRow(email)).totals_unit).toBe('kg');
   await page.getByRole('button', { name: 'Return to workout' }).click();
+  // Entry never moves with the account setting.
+  await expect(page.getByLabel('Weight in lb')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add 5 lb' })).toBeVisible();
+  await expect(page.getByText('100 lb × 10')).toBeVisible();
   await page.getByRole('button', { name: 'Pull down the full workout' }).click();
   await page.getByRole('dialog', { name: 'Full workout' }).getByRole('button', { name: 'Finish workout' }).click();
   await page.getByRole('button', { name: 'Finish workout' }).last().click();
   await expect(page.getByText('Workout complete')).toBeVisible();
   await expect(page.getByText('454 kg')).toBeVisible();
+  // The summary has the same toggle.
+  await page.getByRole('group', { name: 'Show weights in' }).getByRole('button', { name: 'lb', exact: true }).click();
+  await expect(page.getByText('1,000 lb')).toBeVisible();
+  await page.getByRole('group', { name: 'Show weights in' }).getByRole('button', { name: 'kg', exact: true }).click();
+  await expect(page.getByText('454 kg')).toBeVisible();
+  await expect.poll(async () => (await profileRow(email)).totals_unit).toBe('kg');
   await page.getByRole('button', { name: 'Done' }).click();
 
   // The planner reads the same setting; it has no weights switch of its own.
@@ -47,6 +66,13 @@ test('a kilograms account sees kg in Stats, the total and the planner, while typ
   await page.getByRole('row', { name: /454 kg/ }).click();
   await expect(page.getByText('45.4 kg × 10')).toBeVisible();
   await expect(page.getByText(/100 lb/)).toHaveCount(0);
+  // History has the same toggle: it flips the one setting for the planner too.
+  const planShow = page.getByRole('group', { name: 'Show weights in' });
+  await planShow.getByRole('button', { name: 'lb', exact: true }).click();
+  await expect(page.getByRole('row', { name: /1,000 lb/ })).toBeVisible();
+  await expect.poll(async () => (await profileRow(email)).totals_unit).toBe('lb');
+  await planShow.getByRole('button', { name: 'kg', exact: true }).click();
+  await expect(page.getByRole('row', { name: /454 kg/ })).toBeVisible();
 
   // Changing the setting in Settings takes effect in the planner.
   await page.goto('/planner/settings');
@@ -60,7 +86,7 @@ test('a kilograms account sees kg in Stats, the total and the planner, while typ
 test('a pounds account that types in kg still sees pounds in Stats; the switch changes only entry', async ({ page }) => {
   const email = await register(page, 'One Unit Lee');
   await startCurl(page, email);
-  await page.getByRole('button', { name: 'kg', exact: true }).click();
+  await page.getByRole('group', { name: 'Enter in' }).getByRole('button', { name: 'kg', exact: true }).click();
   await page.getByLabel('Weight in kg').fill('50');
   await page.getByLabel('Reps').fill('10');
   await page.getByRole('button', { name: 'Log set' }).click();
@@ -70,4 +96,12 @@ test('a pounds account that types in kg still sees pounds in Stats; the switch c
   await expect(page.getByText('110.2 lb × 10').first()).toBeVisible(); // 50 kg, stored as pounds
   await expect(page.getByText('Weight (kg)', { exact: true })).toHaveCount(0);
   expect((await profileRow(email)).totals_unit).toBe('lb');
+  // Changing the account setting leaves the entry box, its steps and the set rows alone.
+  await page.getByRole('group', { name: 'Show weights in' }).getByRole('button', { name: 'kg', exact: true }).click();
+  await expect(page.getByText('Weight (kg)', { exact: true })).toBeVisible();
+  await expect(page.getByText('50 kg × 10').first()).toBeVisible(); // heaviest record, 50 kg
+  await page.getByRole('button', { name: 'Return to workout' }).click();
+  await expect(page.getByLabel('Weight in kg')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add 5 kg' })).toBeVisible();
+  await expect(page.getByText('50 kg × 10')).toBeVisible();
 });

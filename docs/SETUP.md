@@ -1289,14 +1289,14 @@ Report back "CJ passed", or which step went wrong with a screenshot.
 
 ## 55. One weights setting (18 December 2026)
 
-Settings now has one choice, **Show weights in**, for every weight you see: graphs, records, history and totals, on the phone and in the planner. The planner's own "Weights in" switch in its Menu is gone. The lb and kg switch on an exercise stays, but only for typing: the weight box, "Last time" and the set list.
+Settings now has one choice, **Show weights in**, for every weight you see: graphs, records, history and totals, on the phone and in the planner. The planner's own "Weights in" switch in its Menu is gone. The lb and kg switch on an exercise stays, now labeled **Enter in**, but only for typing: the weight box, "Last time" and the set list. A small **Show: lb | kg** toggle on Stats, the Workout complete screen and the planner's History and exercise panel changes the same Settings choice.
 
 ### CK. On your iPhone, after the merge
 
 1. [ ] On Home tap **Settings**, and under "Show weights in" tap **Kilograms**. Start a workout (Home, **Start another workout**, **Ad-hoc workout**, pick an exercise, **Start workout**, **Start exercise**), type a weight and reps, and tap **Log set**. Tap **Stats**: the graph's labels say kg, the records and the Volume show kg.
-2. [ ] Back on the workout, the weight box and the set row still show the unit the exercise's own lb/kg switch says. Tap the other one: only the box and the set row change. Tap **Stats** again: still kg.
-3. [ ] Tap **Finish workout** and finish it: the Workout complete screen shows kg. Tap **Done**.
-4. [ ] On your computer open https://chalkandiron.vercel.app/planner, then **History**, and open the session: its volume and its sets show kg. There is no "Weights in" choice in the Menu any more.
-5. [ ] On your iPhone open **Settings** and tap **Pounds**. Everything in steps 1 to 4 now shows lb (reload the planner page on your computer to see it there).
+2. [ ] Back on the workout, the weight box and the set row still show the unit the **Enter in** switch says. Tap the other one: only the box and the set row change. Tap **Stats** again: still kg. On Stats tap **Show: lb**: the graph, records and volume change to lb. Return to the workout: the **Enter in** switch, the weight box and the set row have not moved. Then go back to Stats and tap **Show: kg**.
+3. [ ] Tap **Finish workout** and finish it: the Workout complete screen shows kg and has the same **Show: lb | kg** toggle. Tap lb, then kg, to see the volume follow. Tap **Done**.
+4. [ ] On your computer open https://chalkandiron.vercel.app/planner, then **History**, and open the session: its volume and its sets show kg, and the **Show: lb | kg** toggle sits above the list. Tap lb: everything switches; open the session's exercise details to see its graph follow. There is no "Weights in" choice in the Menu any more. Put it back on kg.
+5. [ ] On your iPhone open **Settings**: "Show weights in" shows the same choice you just made. Tap **Pounds**. Everything in steps 1 to 4 now shows lb (reload the planner page on your computer to see it there). Check the workout screen still fits one phone screen with the new **Enter in** label.
 
 Report back "CK passed", or which step went wrong with a screenshot.

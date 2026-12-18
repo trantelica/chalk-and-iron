@@ -103,6 +103,7 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .row.full { width: 100%; }
 .grow { flex: 1; }
 .btn.icon { min-width: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.show-unit { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; }
 .btn.small { min-height: 36px; min-width: 44px; padding: 0 10px; font-size: 13px; }
 /* On the phone's screens every button is at least 44 px tall, the smallest touch target Apple advises (spec Section 5, Nate, 17 Dec). */
 .phone .btn.small { min-height: 44px; }
