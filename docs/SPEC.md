@@ -135,7 +135,7 @@ Out of scope: nutrition, habit tracking, in-app messaging, payments, and any AI 
   - Rules agreed by Nate (3 Dec): an exercise is cardio or lifting for good, set when it is made; a cardio row is 1 to 240 whole minutes, and one added without a plan starts at 10 minutes; a cardio row is never in a superset and never swaps with a lift, but it can be skipped like any exercise; a campaign day may set, change or clear a cardio row's distance and calorie targets, and always keeps its minutes.
 - **Daily workout reminder** (Nate, 19 Nov): a notification on days with a planned workout, at a time the user picks, with an on and off switch in Settings. Built in Phase 5. Off until turned on; the time starts at 7:00 am; sent only on a day with a planned workout not yet started; it reads, for example, "Today: Push A" and opens Home (Nate, 30 Nov).
 - **Coach-card notifications** (Nate, 30 Nov): one notification per coach card, sent when the card arrives, on once notifications are allowed; it shows the card's title and opens the Coach screen.
-- **Notification switches** (Nate, 30 Nov): Settings has three, rest alerts, coach cards and the daily reminder, saved on the account and applied to every phone that allowed notifications.
+- **Notification switches** (Nate, 30 Nov): Settings has three, rest alerts, coach cards and the daily reminder, saved on the account and applied to every phone that allowed notifications. A phone allows notifications once, from Home's rest alerts prompt, Get set up, Settings, or the workout Start screen; the workout screen itself no longer asks (Nate, 17 Dec).
 - **Weekly summary:** the coach reads the week's summary through the connector and writes it up in the user's own LLM project. The user can pass it on to an accountability partner themselves. An emailed summary and an in-app accountability partner are deferred to a later version.
 - **Music:** the app never interrupts audio from another app. In-app music controls wait for the native version.
 - **Look:** selectable skins, accent colors and backgrounds, with celebrations on a logged set, a record and a finished workout. Section 6 has the detail.
@@ -384,17 +384,23 @@ The prototype shows every screen marked "prototyped" below, and the build should
 
 Top to bottom, in a fixed order across all skins:
 
-1. **Top row:** settings, a pull tab labeled Workout that opens the tray, and the Coach button with its pending count.
+1. **Top row:** settings, a pull tab labeled Workout that opens the tray, and the Coach button with its pending count. The save status ("Saved to your account", "Saving…", or the offline line) sits in this row, under the pull tab, so it takes no row of its own (Nate, 17 Dec).
 2. **Header:** previous and next exercise, workout name with position, and the workout clock labeled Workout.
 3. **Exercise:** superset label when bound, the exercise name, and its muscle group and equipment. New, not prototyped: the superset label offers Break superset. While a superset is in play, this whole panel sits in a box drawn in the accent color, so it is clear at a glance that a superset is active (Nate, 19 Nov). Inside the box, a bracket in the accent color on the left joins the exercise's name to the line naming its partner exercises (Nate, 19 Nov). A single exercise, or the exercises of a broken superset, have no box.
 4. **Note:** one editable line that stays with the exercise across workouts.
-5. **Dial row:** the dial, the exercise clock in text, the rest countdown, and +0:15, Skip rest and + Set.
+5. **Dial row:** the dial, the exercise clock in text, one line with the budget and the rest countdown ("Budget 3:00" beside "Not resting" or "Resting 0:45"), and +0:15, Skip rest and + Set.
 6. **Set list:** one row per set showing done, now or planned, with a badge on any record. Tapping a row switches that set between warm-up and working. A long press, or the **⋯** button on the row, opens set details: type (warm-up, working or drop set) and RPE. Choosing Warm-up or Working there does the same as tapping the row.
 7. **Last time:** the previous session's weight and reps for this exercise.
-8. **Entry:** weight with the lb and kg switch, reps, and step buttons labeled with their amount. Tapping a number opens the keypad.
-9. **Actions:** Swap, Stats, and the main button.
+8. **Entry:** weight with the lb and kg switch, reps, and step buttons labeled with their amount. Tapping a number opens the keypad. After a set is logged, **Undo last set** appears beside the Reps label.
+9. **Actions:** Swap, Stats, and the main button, in one row at the bottom, with weight and reps directly above it.
 
 The main button reads Start exercise, then Log set, then Next exercise, then Finish workout. Weight and reps sit directly above it.
+
+**It fits one screen** (Nate, 17 Dec). On an iPhone 15 with its safe areas (393 × 759 points), during a superset of four sets with Undo last set showing, the whole screen from the top row to the main button is visible with no scrolling, in every skin. The set list is not made smaller to get there: the room comes from the top of the screen. On an iPhone SE (375 × 667) it does not fit and the page scrolls.
+
+**Touch size** (Nate, 17 Dec). Every button on the phone's screens is at least 44 points tall, including Undo last set, the lb and kg switch, Break superset, and the tray's Skip, ↑, ↓, − and + buttons.
+
+**Rest alerts are not offered on the workout screen.** "Turn on rest alerts" is on Home (shown only while this phone has not allowed alerts, the browser can show them, and the account's Rest alerts switch is on) and in Settings > Notifications ("Allow on this phone"). The Start screen, before a workout begins, still offers it.
 
 ### The dial
 

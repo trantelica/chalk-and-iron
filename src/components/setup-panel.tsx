@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
+import { RestAlertsPrompt } from '@/components/rest-alerts-prompt';
 import { keyFor, pushSupported, readStore, turnOnRestAlerts } from '@/lib/phone-store';
 import { NoCoachContent } from '@/components/no-coach';
 import { COACH_SETUP_PATH, COMPUTER_SIGN_IN, FOCUS_HOWTO, IPHONE_IN_SAFARI, NO_COACH, SETUP_DISMISSED, SETUP_STEPS, isHomeScreenApp, type SetupStep } from '@/lib/setup-steps';
@@ -66,7 +67,8 @@ export function SetupPanel() {
   const have = kept;
   const noCoach = have.includes(NO_COACH);
   const done = (s: SetupStep) => live[s] || kept.includes(s) || (noCoach && (s === 'coach' || s === 'plan'));
-  if (kept.includes(SETUP_DISMISSED) || SETUP_STEPS.every(done)) return null;
+  // With the panel closed or finished, a phone that has not allowed rest alerts still gets its own prompt.
+  if (kept.includes(SETUP_DISMISSED) || SETUP_STEPS.every(done)) return <RestAlertsPrompt userId={userId} />;
 
   async function allow() {
     setMsg('Asking…');
