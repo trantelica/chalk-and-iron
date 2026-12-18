@@ -1218,3 +1218,23 @@ After the merge it is also at `.../blob/main/supabase/migrations/20261212000100_
 2. [x] On an exercise, log every planned set. Within its rest time (for example 90 seconds), tap **+ Set**: the rest countdown appears, already partly used. Then try it on another exercise, but wait longer than the rest before tapping **+ Set**: no rest appears.
 3. [x] During the workout tap **Coach**, top right. A highlighted **‹ Workout** button sits beside **Home**, and a **Back to my workout** bar with the workout's name sits at the bottom of the screen. Scroll down the cards: the bar stays in view. Tap it: you are back on the same exercise.
 4. [x] Finish the workout and open Coach from Home: neither the **‹ Workout** button nor the bar shows.
+
+## 51. The workout screen fits the phone (17 December 2026)
+
+The active workout screen now fits an iPhone screen without scrolling: Log set and the weight and reps boxes are always in view. Swap, Stats and the main button share one bottom row. The save status moved into the top row. **Turn on rest alerts** moved from the workout screen to Home and Settings. Buttons that were small are now at least 44 points tall.
+
+### CF. On your iPhone, after the merge (Nate)
+
+Do this once in each skin. To change the skin: on Home tap **Settings**, then the skin you want under Skin.
+
+1. [ ] On Home, start a workout that has a superset (a day with a superset in it, or a workout you built with two exercises joined as a superset). Tap **Start**, then the big start button for the first exercise.
+2. [ ] Log one set, so **Undo last set** appears (just above the weight and reps boxes, beside the word Reps). Without scrolling, you should see at the same time: the top row with **Workout** and the small save line under it ("Saved to your account"), the exercise box, the set list, the **Weight** and **Reps** boxes, and one row at the bottom with **Swap**, **Stats** and **Log set**.
+3. [ ] Try to scroll the screen with your finger. It should not move (or move only a hair).
+4. [ ] Tap the **Weight** box: the keyboard opens and the screen shrinks to the current set, the boxes and **Log set**, as before. Tap the **Reps** box, then **Log set** to log the set.
+5. [ ] Tap **Workout** (top middle) to open the tray. The **↑**, **↓**, **Skip**, **−** and **+** buttons are easy to hit with your thumb.
+6. [ ] Repeat steps 2 and 3 in the other two skins.
+7. [ ] On Home, if you have not turned on rest alerts on this phone, a box says "Turn on rest alerts". The same button is in **Settings**, under Notifications, as **Allow on this phone**. The workout screen no longer shows it. (If alerts are already on, no box shows: that is right.)
+8. [ ] Finish the test workout.
+
+Report back "CF passed", or which skin and step went wrong with a screenshot.
+

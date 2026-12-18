@@ -660,6 +660,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     : [e.muscle, e.equipment].filter(Boolean).join(' · ');
 
   const paused = isPaused(s);
+  const hasBreakButton = (block.members.length > 1 && canBreak(s, block)) || (!!block.brokenFrom && !!s.breakUndo);
   const typingOn = typing && !paused;
   return (
     <main
@@ -674,9 +675,13 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     >
       <div className="phone-top hide-typing">
         <Link className="btn icon" href="/app" aria-label="Back to the home screen">‹</Link>
-        <button className="pull" onClick={() => setTray(true)} aria-label="Pull down the full workout">
-          <span>Workout</span><span aria-hidden="true">⌄</span>
-        </button>
+        {/* The save status sits under the pull tab, so it costs the screen no row (spec Section 5, Nate, 17 Dec). */}
+        <div className="pull-wrap">
+          <button className="pull" onClick={() => setTray(true)} aria-label="Pull down the full workout">
+            <span>Workout</span><span aria-hidden="true">⌄</span>
+          </button>
+          <SyncLine sync={sync} rejected={rejectedCount} compact />
+        </div>
         <CoachButton />
       </div>
 
@@ -688,22 +693,23 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         </div>
         <div className="row tight"><span className="lab">{paused ? 'Paused' : 'Workout'}</span><span className="display clock-text">{mmss(readClock(s.clock, now))}</span></div>
       </div>
-      <div className="hide-typing">{syncLine}</div>
 
       {/* A box in the accent color marks a superset in play (Nathan, 19 Nov). */}
-      <div className={`ex-title${block.letter ? ' superset-box' : ''}`}>
-        <div className="lab accent-text">{phase}</div>
+      <div className={`ex-title${block.letter ? ' superset-box' : ''}${hasBreakButton ? ' has-action' : ''}`}>
+        <div className="ex-title-top">
+          <div className="lab accent-text">{phase}</div>
+          {block.members.length > 1 && canBreak(s, block) && (
+            <button className="btn small hide-typing" onClick={() => commit(breakSuperset(s, block.id, Date.now()))}>Break superset</button>
+          )}
+          {block.brokenFrom && s.breakUndo && (
+            <button className="btn small hide-typing" onClick={() => commit(undoBreak(s, Date.now(), history))}>Undo break</button>
+          )}
+        </div>
         {/* In a superset, a bracket joins this exercise to its partners (Nathan, 19 Nov). */}
         <div className={block.letter ? 'ss-pair' : undefined}>
           <h1 className="ex-name">{e.cardio ? <><Heart />{' '}</> : null}{e.name}</h1>
           <div className="muted fixed-line hide-typing">{subline}</div>
         </div>
-        {block.members.length > 1 && canBreak(s, block) && (
-          <button className="btn small hide-typing" onClick={() => commit(breakSuperset(s, block.id, Date.now()))}>Break superset</button>
-        )}
-        {block.brokenFrom && s.breakUndo && (
-          <button className="btn small hide-typing" onClick={() => commit(undoBreak(s, Date.now(), history))}>Undo break</button>
-        )}
       </div>
 
       <input
@@ -729,10 +735,11 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       <div className={`dial-row hide-typing ${paused ? 'is-paused' : ''}`}>
         <DialView fill={d.fill} red={d.red} rest={resting ? restLeft / s.restTotal : 0} />
         <div className="dial-text">
-          <div className="lab">Exercise clock</div>
-          <div className="display clock-text">{!block.started ? 'Not started' : d.remaining >= 0 ? `${mmss(d.remaining)} left` : `+${mmss(-d.remaining)} over`}</div>
-          <div className="muted">Budget {mmss(budget)}</div>
-          <div className={`rest-line ${resting ? 'on' : ''}`} aria-live="off">{resting ? `Resting ${mmss(restLeft)}` : 'Not resting'}</div>
+          <div className="display clock-text" aria-label="Exercise clock">{!block.started ? 'Not started' : d.remaining >= 0 ? `${mmss(d.remaining)} left` : `+${mmss(-d.remaining)} over`}</div>
+          <div className="dial-line">
+            <span className="muted">Budget {mmss(budget)}</span>
+            <span className={`rest-line ${resting ? 'on' : ''}`} aria-live="off">{resting ? `Resting ${mmss(restLeft)}` : 'Not resting'}</span>
+          </div>
           <div className="row tight">
             <button className="btn" disabled={!resting} onClick={() => commit(addRest(s, 15))}>+0:15</button>
             <button className="btn" disabled={!resting} onClick={() => commit(skipRest(s))}>Skip rest</button>
@@ -754,7 +761,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       {!paused && e.cardio && <CardioEntry
         key={`${e.key}-${round}`}
         plan={e.cardio} disabled={!block.started || done} mainLabel={mainLabel}
-        onMain={() => onMain(null)} onLog={onCardio}
+        onMain={() => onMain(null)} onLog={onCardio} onSwap={() => setSheet('swap')} onStats={() => setSheet('stats')}
         undo={undo === e.key ? () => { commit(lastLoggedSetUndo(s, e.key, history, Date.now())); setUndo(null); } : null}
       />}
       {!paused && !e.cardio && <Entry
@@ -764,19 +771,20 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         mainLabel={mainLabel}
         onUnit={(u) => chooseUnit(e.exerciseId, u)}
         onMain={onMain}
+        onSwap={() => setSheet('swap')} onStats={() => setSheet('stats')}
         undo={undo === e.key ? () => { commit(lastLoggedSetUndo(s, e.key, history, Date.now())); setUndo(null); } : null}
       />}
 
-      <div className="row actions hide-typing">
-        <button className="btn grow" onClick={() => setSheet('swap')}>Swap</button>
-        <button className="btn grow" onClick={() => setSheet('stats')}>Stats</button>
-      </div>
+      {/* Paused, there is no entry, so Swap and Stats stand alone. Otherwise they sit in the entry's bottom row beside the main button. */}
+      {paused && (
+        <div className="row actions hide-typing">
+          <button className="btn grow" onClick={() => setSheet('swap')}>Swap</button>
+          <button className="btn grow" onClick={() => setSheet('stats')}>Stats</button>
+        </div>
+      )}
 
       {banner && <div className="banner" role="status">{banner}</div>}
       {fx.layer}
-      {!alertsOn && pushSupported() && (
-        <div className="row tight small-text hide-typing"><button className="btn small" onClick={allowAlerts}>Turn on rest alerts</button><span className="muted">{alertsMsg || 'So "Rest over" reaches you with the app in the background.'}</span></div>
-      )}
       {conflictSheet}
 
       {tray && (
@@ -866,7 +874,7 @@ const when = (iso: string) => new Date(iso).toLocaleString([], { weekday: 'short
 
 // ------------------------------------------------------------------ saving
 /** One quiet line saying whether everything has reached the account. */
-function SyncLine({ sync, rejected }: { sync: OutboxStatus; rejected: number }) {
+function SyncLine({ sync, rejected, compact }: { sync: OutboxStatus; rejected: number; compact?: boolean }) {
   const n = 'count' in sync ? sync.count : 0;
   const changes = `${n} change${n === 1 ? '' : 's'}`;
   const text = sync.state === 'saved' ? 'Saved to your account'
@@ -875,7 +883,7 @@ function SyncLine({ sync, rejected }: { sync: OutboxStatus; rejected: number }) 
         : sync.state === 'conflict' ? 'Waiting for your choice: another workout is running.'
           : 'Saving…';
   return (
-    <div className="muted sync-line" role="status" aria-live="polite">
+    <div className={`muted sync-line${compact ? ' compact hide-typing' : ''}`} role="status" aria-live="polite">
       {text}{rejected ? ` · ${rejected} change${rejected === 1 ? '' : 's'} could not be saved` : ''}
     </div>
   );
@@ -940,8 +948,8 @@ function SetList({ s, e, unit, round, onToggle, onDetail }: { s: Session; e: Ses
  * A cardio row's log (stage 5D): minutes, with distance and calories if
  * wanted, filled from the plan (the same boxes as the Cardio screen).
  */
-function CardioEntry({ plan, disabled, mainLabel, onMain, onLog, undo }: {
-  plan: CardioPlan; disabled: boolean; mainLabel: string; onMain: () => void; onLog: (log: CardioLog) => void; undo: (() => void) | null;
+function CardioEntry({ plan, disabled, mainLabel, onMain, onLog, onSwap, onStats, undo }: {
+  plan: CardioPlan; disabled: boolean; mainLabel: string; onMain: () => void; onLog: (log: CardioLog) => void; onSwap: () => void; onStats: () => void; undo: (() => void) | null;
 }) {
   const { fields, log, problem } = useCardioFields(logFromPlan(plan), plan.distanceUnit ?? 'km');
   const logging = mainLabel === 'Log set';
@@ -950,21 +958,26 @@ function CardioEntry({ plan, disabled, mainLabel, onMain, onLog, undo }: {
       <div className="muted small-text cardio-planned">Planned: {cardioText(plan)}</div>
       {fields}
       <div className="muted small-text cardio-problem">{logging && problem ? problem : ''}</div>
-      <button
-        className="btn primary main" id="log-btn"
-        disabled={logging ? !!problem : disabled && mainLabel === 'Log set'}
-        onClick={() => (logging ? onLog(log) : onMain())}
-      >{logging ? 'Log cardio' : mainLabel}</button>
-      {undo && <button className="btn small" onClick={undo}>Undo</button>}
+      {undo && <button className="btn small undo" onClick={undo}>Undo</button>}
+      <div className="entry-actions">
+        <button className="btn hide-typing" onClick={onSwap}>Swap</button>
+        <button className="btn hide-typing" onClick={onStats}>Stats</button>
+        <button
+          className="btn primary main" id="log-btn"
+          disabled={logging ? !!problem : disabled && mainLabel === 'Log set'}
+          onClick={() => (logging ? onLog(log) : onMain())}
+        >{logging ? 'Log cardio' : mainLabel}</button>
+      </div>
     </div>
   );
 }
 
 // ------------------------------------------------------------------ entry
-function Entry({ e, round, unit, disabled, mainLabel, onUnit, onMain, undo }: {
+function Entry({ e, round, unit, disabled, mainLabel, onUnit, onMain, onSwap, onStats, undo }: {
   e: Session['exercises'][string]; round: number; unit: WeightUnit | 'bw'; disabled: boolean; mainLabel: string;
   onUnit: (u: WeightUnit) => void;
   onMain: (entry: { lb: number | null; enteredValue: number; enteredUnit: 'lb' | 'kg' | 'bw'; reps: number } | null) => void;
+  onSwap: () => void; onStats: () => void;
   undo: (() => void) | null;
 }) {
   const seedLb = e.plannedWeightLb ?? e.seeds[round] ?? null;
@@ -1018,19 +1031,25 @@ function Entry({ e, round, unit, disabled, mainLabel, onUnit, onMain, undo }: {
         </div>
       </div>
       <div className="entry-col">
-        <div className="row spread"><span className="lab">Reps</span></div>
+        <div className="row spread">
+          <span className="lab">Reps</span>
+          {undo && <button className="btn small" onClick={undo}>Undo last set</button>}
+        </div>
         <div className="row tight">
           <button className="btn step" aria-label="Subtract 1 rep" onClick={() => setReps(String(stepReps(repsNum || 1, -1)))}>−1</button>
           <input className="num" inputMode="numeric" aria-label="Reps" value={reps} onChange={(ev) => setReps(ev.target.value.replace(/[^0-9]/g, ''))} />
           <button className="btn step" aria-label="Add 1 rep" onClick={() => setReps(String(stepReps(repsNum || 1, 1)))}>+1</button>
         </div>
       </div>
-      <button
-        className="btn primary main" id="log-btn"
-        disabled={logging ? !(weightOk && repsOk) : disabled && mainLabel === 'Log set'}
-        onClick={() => onMain(logging ? entry() : null)}
-      >{mainLabel}</button>
-      {undo && <button className="btn small" onClick={undo}>Undo last set</button>}
+      <div className="entry-actions">
+        <button className="btn hide-typing" onClick={onSwap}>Swap</button>
+        <button className="btn hide-typing" onClick={onStats}>Stats</button>
+        <button
+          className="btn primary main" id="log-btn"
+          disabled={logging ? !(weightOk && repsOk) : disabled && mainLabel === 'Log set'}
+          onClick={() => onMain(logging ? entry() : null)}
+        >{mainLabel}</button>
+      </div>
     </div>
   );
 }

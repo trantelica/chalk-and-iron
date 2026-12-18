@@ -88,11 +88,11 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
    skin: text sits in boxes of fixed height, so a skin with a larger heading
    size moves and resizes nothing (spec rule 6). */
 .phone {
-  max-width: 440px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; gap: 10px;
+  max-width: 440px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; gap: 6px;
   padding:
     calc(8px + env(safe-area-inset-top, 0px))
     calc(14px + env(safe-area-inset-right, 0px))
-    calc(16px + env(safe-area-inset-bottom, 0px))
+    calc(8px + env(safe-area-inset-bottom, 0px))
     calc(14px + env(safe-area-inset-left, 0px));
 }
 .phone h2 { margin: 10px 0 0; }
@@ -104,31 +104,42 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .grow { flex: 1; }
 .btn.icon { min-width: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .btn.small { min-height: 36px; min-width: 44px; padding: 0 10px; font-size: 13px; }
+/* On the phone's screens every button is at least 44 px tall, the smallest touch target Apple advises (spec Section 5, Nate, 17 Dec). */
+.phone .btn.small { min-height: 44px; }
 .btn.step { min-width: 44px; padding: 0 6px; }
 .btn.opt { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; text-align: left; min-height: 52px; padding: 8px 12px; text-decoration: none; width: 100%; }
 .btn.opt .muted { font-weight: 400; }
 .phone-top { height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .phone-top .coach { text-decoration: none; display: inline-flex; align-items: center; }
-.pull { min-width: 120px; min-height: 44px; background: transparent; border: 0; color: var(--muted-text); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; }
+.pull-wrap { position: relative; flex: 1; min-width: 0; height: 44px; }
+.pull { position: absolute; inset: 0; background: transparent; border: 0; color: var(--muted-text); display: flex; flex-direction: row; gap: 4px; align-items: flex-start; justify-content: center; padding: 4px 0 0; font-size: 12px; line-height: 16px; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; }
 .phone-head { height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .phone-head > .row { min-width: 0; }
 .phone-head .clock-text { width: 76px; text-align: right; } /* a fixed box: the digits' width follows the skin's font, the box does not (spec rule 6) */
 .phone-head .lab { width: 104px; height: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; }
 .clock-text { font-size: 20px; line-height: 24px; height: 24px; overflow: hidden; white-space: nowrap; }
 .display.big { font-size: 24px; line-height: 30px; height: 30px; overflow: hidden; white-space: nowrap; }
-.ex-title { height: 132px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+/* The exercise box has a fixed height for each of its four shapes (a plain exercise or a superset, with or without a Break superset button), so a skin's heading size moves nothing (spec rule 6). */
+.ex-title { height: 82px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.ex-title.superset-box { height: 96px; }
+.ex-title.has-action { height: 106px; }
+.ex-title.superset-box.has-action { height: 120px; }
+.ex-title-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 20px; }
+.has-action .ex-title-top { height: 44px; }
+.phone.typing .ex-title-top { height: auto; }
 .ex-title .lab { height: 16px; overflow: hidden; white-space: nowrap; }
-.ex-name { height: 44px; line-height: 44px; font-size: var(--heading-size); }
+.ex-name { height: 38px; line-height: 38px; font-size: var(--heading-size); }
 .fixed-line { height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.ex-title .btn { align-self: flex-start; }
+.ex-title .btn { flex: none; }
 .ex-title.superset-box { border: 2px solid var(--accent); border-radius: var(--radius); padding: 5px 10px; }
 .ss-pair { position: relative; padding-left: 16px; }
 .ss-pair::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 4px; width: 8px; border: 2px solid var(--accent); border-right: 0; }
 .phone.typing .ss-pair { padding-left: 0; }
 .phone.typing .ss-pair::before { display: none; }
-.note { height: 44px; padding: 0 10px; background: transparent; color: var(--text); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 16px; }
-.dial-row { display: flex; gap: 12px; align-items: center; height: 152px; }
-.dial { flex: none; }
+.note { height: 40px; padding: 0 10px; background: transparent; color: var(--text); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 16px; }
+.dial-row { display: flex; gap: 12px; align-items: center; height: 100px; }
+.dial { flex: none; width: 96px; height: 96px; }
+.dial-line { display: flex; align-items: center; gap: 8px; height: 22px; overflow: hidden; white-space: nowrap; }
 .dial-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .dial-back { fill: var(--sheet); }
 .dial-fill { fill: var(--dial-fill); }
@@ -143,9 +154,12 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .set.done .set-main { color: var(--muted-text); }
 .badge { margin-left: 8px; padding: 1px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1px; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-small); }
 .last-time { min-height: 20px; }
-.entry { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.entry { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-top: auto; }
 .entry-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.entry .main { grid-column: 1 / -1; }
+.entry .main { flex: 1; min-width: 0; }
+/* Swap, Stats and the main button share the bottom row, with weight and reps directly above it (spec Section 5, item 9). */
+.entry-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+.entry-actions .btn:not(.main) { flex: none; min-width: 76px; min-height: 54px; padding: 0 10px; }
 .entry .small { grid-column: 1 / -1; }
 .num {
   flex: 1; min-width: 0; height: 54px; text-align: center; font-family: var(--display-font); font-size: min(var(--numeral-size), 32px); padding: 0 2px;
@@ -195,7 +209,9 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 
 /* Nathan's first look on his iPhone (19 Nov). */
 .sync-line { min-height: 20px; font-size: 14px; line-height: 20px; }
-.entry-col > .row.spread { height: 36px; }
+/* On the workout screen the save status sits under the pull tab, in the top row. */
+.sync-line.compact { position: absolute; left: 0; right: 0; bottom: 2px; min-height: 0; font-size: 11px; line-height: 14px; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
+.entry-col > .row.spread { height: 44px; }
 .g-title { fill: var(--muted-text); font-size: 11px; font-weight: 700; }
 .g-line-title { fill: var(--accent); font-size: 11px; font-weight: 700; }
 .g-num, .g-label, .g-line-text { font-size: 11px; }
@@ -220,7 +236,7 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .phone.typing { min-height: 0; }
 .phone.typing .entry { margin-top: 0; }
 .row.spread.tray-edit { flex-wrap: wrap; gap: 6px; }
-.tray-edit .btn.small { min-width: 40px; padding: 0; }
+.tray-edit .btn.small { min-width: 44px; padding: 0; }
 .tray-edit .tray-num { min-width: 40px; }
 
 /* Home: the Today panel and the campaign week at a glance (spec Section 5). */
