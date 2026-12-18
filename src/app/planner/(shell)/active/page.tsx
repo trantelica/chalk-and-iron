@@ -143,7 +143,7 @@ export default function Active() {
     const state = await todayState(sb, data, today);
     const plan = planFromRows(eff);
     if (!plan.length) { setMsg('This day has no exercises to send.'); return; }
-    if (state.pendingCards && !window.confirm('A day sent earlier is still waiting in your inbox for today. Send this one as well?')) return;
+    if (state.pendingCards && !window.confirm('A day sent earlier is still waiting in Input from Coach for today. Send this one as well?')) return;
     if (!state.workoutName && !state.running) {
       const r = await sb.from('today_plans').insert({
         user_id: data.userId, local_date: today, source_kind: 'campaign_day', campaign_day_id: day.id, workout_id: workout.id, plan, made_by: 'user',
@@ -160,7 +160,7 @@ export default function Active() {
       payload: { local_date: today, workout_name: workout.name, workout_id: workout.id, campaign_day_id: day.id, plan_items: plan, replaces },
     });
     if (r.error) { setMsg(plainError(r.error.message)); return; }
-    setNote(`Today already has a workout, so ${workout.name} is waiting in the inbox on your phone, and below, with Accept and Dismiss.`);
+    setNote(`Today already has a workout, so ${workout.name} is waiting in Input from Coach on your phone, and below, with Accept and Dismiss.`);
     setInboxKey((k) => k + 1);
   }
   const [inboxKey, setInboxKey] = useState(0);

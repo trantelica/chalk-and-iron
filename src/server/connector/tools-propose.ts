@@ -40,8 +40,8 @@ async function propose(
     expires_at: added.expires_at,
     message: (added.repeat
       ? 'This is the same proposal you sent a moment ago, so no second card was added. '
-      : 'The proposal is waiting in the app. ')
-      + 'Nothing has changed yet. Tell the user it is waiting in the app for them to accept or decline.',
+      : 'The proposal is waiting in Input from Coach in the app. ')
+      + 'Nothing has changed yet. Tell the user it is waiting in Input from Coach in the app for them to accept or decline.',
   };
 }
 
@@ -226,7 +226,7 @@ const newWorkoutInput = z.object({
 
 const campaignInput = z.object({
   summary_lines: summaryLines,
-  campaign_id: z.string().trim().regex(UUID, 'A campaign id looks like 3f2b1c9e-0000-4000-8000-000000000000.').optional().describe('To edit a campaign, its id. Leave out to propose a new one (it arrives as a draft the user activates).'),
+  campaign_id: z.string().trim().regex(UUID, 'A campaign id looks like 3f2b1c9e-0000-4000-8000-000000000000.').optional().describe('To edit a campaign, its id. Leave out to propose a new one (it arrives as a draft the user starts).'),
   name: z.string().trim().min(1).max(120).optional(),
   start_date: dateInput('The campaign\'s first day, written 2026-11-16.'),
   week_count: z.number().int('week_count must be a whole number.').min(1, 'A campaign is 1 to 6 weeks.').max(6, 'A campaign is 1 to 6 weeks.').optional(),

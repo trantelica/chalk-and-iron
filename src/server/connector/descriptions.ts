@@ -333,7 +333,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
 /** Brief rules carried by the guides (design Section 3, "Coach guides"), checked against each guide's text. */
 export const GUIDE_BRIEF: Record<string, BriefItem[]> = {
   ontology: [
-    { brief: 2, phrase: 'every change is a card (a proposal) the user accepts or declines in the app' },
+    { brief: 2, phrase: 'every change is a card (a proposal) the user accepts or declines in Input from Coach' },
   ],
   campaign_design: [
     { brief: 1, phrase: 'read `get_profile`' },

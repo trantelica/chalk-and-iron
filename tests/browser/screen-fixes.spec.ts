@@ -65,12 +65,12 @@ for (const [label, size] of [['desktop', { width: 1280, height: 800 }], ['phone'
   });
 }
 
-test('Home shows the Inbox above Weekly check-ins', async ({ page }) => {
+test('Home shows Input from Coach above Weekly check-ins', async ({ page }) => {
   const me = await register(page, 'Home Hana');
   const week = addDays(mondayOf(trainingDay(new Date(), me.time_zone)), -7);
   await sql(`insert into public.weekly_checkins (user_id, week_start) values ($1, $2)`, [me.id, week]);
   await page.goto('/app');
-  const inbox = await box(page, page.getByRole('region', { name: 'Inbox summary' }));
+  const inbox = await box(page, page.getByRole('region', { name: 'Input from Coach summary' }));
   const checks = await box(page, page.getByRole('region', { name: 'Weekly check-ins' }));
   expect(inbox.y).toBeLessThan(checks.y);
 });
@@ -122,7 +122,7 @@ for (const [label, size] of [['laptop', { width: 1280, height: 800 }], ['phone',
     await register(page, `Menu ${label}`);
     await page.goto('/planner/active');
     const tabs = page.getByRole('navigation', { name: 'Planner' }).getByRole('link');
-    await expect(tabs).toHaveText([/^Active$/, /^Library$/, /^History$/, /^Proposals/]);
+    await expect(tabs).toHaveText([/^Active$/, /^Library$/, /^History$/, /^Input from Coach/]);
     const ys = await Promise.all([0, 1, 2, 3].map(async (i) => (await box(page, tabs.nth(i))).y));
     expect(Math.max(...ys) - Math.min(...ys)).toBeLessThanOrEqual(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

@@ -86,7 +86,7 @@ describe('what every propose tool does', () => {
     const r = await call('propose_exercise', { summary_lines: lines('Add Landmine Press'), ...newEx('Landmine Press') });
     expect(r.isError).toBeFalsy();
     expect(r.out).toMatchObject({ status: 'pending', applies_to: 'library' });
-    expect(String(r.out.message)).toContain('waiting in the app');
+    expect(String(r.out.message)).toContain('waiting in Input from Coach in the app');
     const after = await fingerprint(db);
     for (const t of Object.keys(before)) if (t !== 'proposals' && t !== 'connector_calls') expect(after[t], t).toEqual(before[t]);
     const card = await stored(cardOf(r));

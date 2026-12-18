@@ -35,7 +35,7 @@ export const GUIDE_GROUPS: GuideGroup[] = [
     title: 'Planning',
     examples: ['Build me a new pull workout.', 'Plan my next campaign.', 'Add a face pull to my exercises.'],
     coachGuides: ['campaign_design', 'workout_design'],
-    next: CARD + ' A new campaign arrives as a draft for you to activate.',
+    next: CARD + ' A new campaign arrives as a draft for you to start.',
   },
   {
     id: 'checking-in',
@@ -65,7 +65,7 @@ export const GUIDE_GROUPS: GuideGroup[] = [
 export const GUIDE_EXAMPLES: string[] = GUIDE_GROUPS.flatMap((g) => g.examples);
 
 /** The reply the coach gives to "check setup". The version rises with every change to the instructions. */
-export const COACH_INSTRUCTIONS_VERSION = 9;
+export const COACH_INSTRUCTIONS_VERSION = 10;
 export const CHECK_SETUP_REPLY = `Chalk and Iron coach ready, instructions version ${COACH_INSTRUCTIONS_VERSION}`;
 
 export const NO_COACH_LINK_LINE = 'No coach link is saved yet. Add it in Coach setup, step 5.';

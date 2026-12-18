@@ -792,7 +792,7 @@ The coach's pasted instructions are now short (under 500 words), and for each ki
 
 Until the pull request is merged this link works from the pull request's branch; afterwards it is also at `.../blob/main/supabase/migrations/20261128000100_guide_topic_in_call_log.sql`.
 
-**The guide check stays off.** The connector can refuse a coach's campaign or workout card when that coach has not read its guide in the last 30 minutes. It is built but switched off, and you decide after the next eval pass. **Nothing to do now.** If you later decide to switch it on: open https://vercel.com, click the project `chalkandiron`, then **Settings**, then **Environment Variables** in the left-hand menu. Under **Key** type `COACH_GUIDES_REQUIRED`, under **Value** type `on`, leave all environments ticked and click **Save**. Then click **Deployments** at the top, click the **⋯** (three dots) beside the newest deployment and click **Redeploy**, then **Redeploy** again. To switch it off, delete that variable the same way (the **⋯** beside it, **Delete**) and redeploy.
+**The guide check is on (Nate, 17 Dec).** The connector refuses a coach's campaign or workout card when that coach has not read its guide in the last 30 minutes. It is switched on by the Vercel setting `COACH_GUIDES_REQUIRED`, set to `on` for every environment, with production redeployed. **Nothing to do now.** To switch it off: open https://vercel.com, click the project `chalkandiron`, then **Settings**, then **Environment Variables** in the left-hand menu. Find `COACH_GUIDES_REQUIRED`, click the **⋯** beside it, then **Delete**. Then click **Deployments** at the top, click the **⋯** beside the newest deployment, click **Redeploy**, then **Redeploy** again. To switch it back on, add the variable again (**Key** `COACH_GUIDES_REQUIRED`, **Value** `on`, all environments ticked, **Save**) and redeploy the same way.
 
 ### BA. Paste the new instructions and "check setup", after the merge
 
@@ -1238,3 +1238,23 @@ Do this once in each skin. To change the skin: on Home tap **Settings**, then th
 
 Report back "CF passed", or which skin and step went wrong with a screenshot.
 
+## 52. Input from Coach and the Start button (18 December 2026)
+
+The coach's list of cards is now called **Input from Coach** everywhere (it was Inbox on the phone and Proposals in the planner). On the Coach screen the cards come first. When a campaign is waiting to start, Home says "<name> is ready." with a **Start today** button. The coach's instructions changed by one phrase (version 10), so your coach project needs the new text.
+
+### CG. Paste the new coach instructions, after the merge (Nate)
+
+Do this once the pull request is merged and the live app has rebuilt (about two minutes). Do both coaches if you use both.
+
+1. [ ] On your computer open https://chalkandiron.vercel.app/planner, click **Menu** (top right), then **Coach setup**. Go to **Step 3, Give your coach its instructions** and click **Copy the instructions**.
+2. [ ] In ChatGPT: open your Chalk and Iron coach project, click the **⋯** at the top of the project, then **Edit project** (or **Project settings**, whichever your version shows), and find the **Instructions** box. Select all the old text, paste the new text over it and save. In Claude: open your coach project at https://claude.ai/projects, click it, click **Set project instructions** (or **Edit** beside the instructions), select all, paste over and **Save**. Step 2 on the same Coach setup page shows the exact place for each app.
+3. [ ] In a new chat inside each coach project, send **check setup**. It replies with exactly this one line: "Chalk and Iron coach ready, instructions version 10". If it says version 9 or anything else, paste again and start a new chat inside the project.
+
+### CH. On your iPhone, after the merge (Nate)
+
+1. [ ] Ask your coach for a small change that makes a card (for example "Add a face pull to my exercises"). Open Chalk and Iron: on Home the box at the top says **Input from Coach · 1 waiting**, and the box lower down is also called **Input from Coach**. Tap **Open the Coach screen**: the cards are the first thing on the screen, above the text about your coach.
+2. [ ] Ask your coach for a new campaign. Accept the card. On Home, a box says "<campaign name> is ready." with a **Start today** button. (If a campaign is already running, the box says "Ready to start after <name> ends" and has no button: end the running one first from the planner's **Active** screen, or skip to the next step.)
+3. [ ] Tap **Start today**. A question asks "Week 1 is this week. Start <campaign name>?" Tap **OK**. Home now shows the campaign's name with **Week 1** and its week strip.
+4. [ ] On your computer open the planner: the fourth tab is called **Input from Coach**.
+
+Report back "CG passed" and "CH passed", or which step went wrong.

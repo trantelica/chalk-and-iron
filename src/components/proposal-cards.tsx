@@ -115,10 +115,10 @@ export function ProposalCards({ onChange, className, mode = 'waiting', source }:
   const now = Date.now();
   const waiting = waitingCards(cards, now).length;
   return (
-    <section className={className ?? 'pbox cards'} aria-label="Inbox">
-      <div className="lab accent-text">{mode === 'all' ? 'Proposals' : 'Inbox'} · {waiting} waiting</div>
+    <section className={className ?? 'pbox cards'} aria-label="Input from Coach">
+      <div className="lab accent-text">Input from Coach · {waiting} waiting</div>
       {banner && <div className={banner.ok ? 'notice-soft' : 'error'} role="status">{banner.text}</div>}
-      {mode === 'all' && cards.length === 0 && <div className="muted">No proposals yet. When your coach suggests something, it appears here.</div>}
+      {mode === 'all' && cards.length === 0 && <div className="muted">Nothing from your coach yet. When your coach suggests something, it appears here.</div>}
       {cards.map((c) => {
         const st = shownStatus(c, now);
         const coach = c.source !== 'planner';

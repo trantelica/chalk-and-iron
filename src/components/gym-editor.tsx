@@ -14,7 +14,7 @@ import {
 // Built for a large gym: a filter, one-line add, paste a whole list, rename and
 // remove with Undo, and a plain-text view to edit the whole list at once. The
 // coach reads the list, and when it is unsure the user has something it asks in
-// the chat and proposes adding it (a card in Proposals), so a list can start
+// the chat and proposes adding it (a card in Input from Coach), so a list can start
 // small and grow. A "fully equipped" setting is not built; where it would sit
 // is noted in src/rules/gym-equipment.ts.
 

@@ -6,8 +6,8 @@ import { ProposalCards } from '@/components/proposal-cards';
 import { safeCoachLink } from '@/rules/coach-intake';
 import { CoachGuide } from '@/components/coach-guide';
 
-// The phone's Coach screen (spec Section 5, "Phone: coach inbox"): says where
-// the coach lives, and lists the proposals newest first with their status.
+// The phone's Coach screen (spec Section 5, "Phone: Input from Coach"): says where
+// the coach lives, and lists Input from Coach, newest first, above everything else, with their status.
 // Waiting ones carry Accept and Decline; after Accept a banner says what
 // changed and what did not.
 export default async function CoachScreen() {
@@ -22,13 +22,13 @@ export default async function CoachScreen() {
         <h1>Coach</h1>
         <CoachTopLinks userId={auth.user.id} />
       </div>
+      <ProposalCards mode="all" className="cards" />
       <section className="panel" aria-label="About your coach">
         <div className="muted">
           Your coach is not inside Chalk and Iron. It lives in your own ChatGPT or Claude project, and that is where you talk to it. Chalk and Iron receives the coach&apos;s cards, below, for you to accept or decline.
         </div>
       </section>
       <CoachGuide link={link} />
-      <ProposalCards mode="all" className="cards" />
       <BackToWorkout userId={auth.user.id} />
     </main>
   );
