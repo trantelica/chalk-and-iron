@@ -1223,18 +1223,18 @@ After the merge it is also at `.../blob/main/supabase/migrations/20261212000100_
 
 The active workout screen now fits an iPhone screen without scrolling: Log set and the weight and reps boxes are always in view. Swap, Stats and the main button share one bottom row. The save status moved into the top row. **Turn on rest alerts** moved from the workout screen to Home and Settings. Buttons that were small are now at least 44 points tall.
 
-### CF. On your iPhone, after the merge (Nate)
+### CF. On your iPhone, after the merge (passed by Nate, 18 Dec)
 
 Do this once in each skin. To change the skin: on Home tap **Settings**, then the skin you want under Skin.
 
-1. [ ] On Home, start a workout that has a superset (a day with a superset in it, or a workout you built with two exercises joined as a superset). Tap **Start**, then the big start button for the first exercise.
-2. [ ] Log one set, so **Undo last set** appears (just above the weight and reps boxes, beside the word Reps). Without scrolling, you should see at the same time: the top row with **Workout** and the small save line under it ("Saved to your account"), the exercise box, the set list, the **Weight** and **Reps** boxes, and one row at the bottom with **Swap**, **Stats** and **Log set**.
-3. [ ] Try to scroll the screen with your finger. It should not move (or move only a hair).
-4. [ ] Tap the **Weight** box: the keyboard opens and the screen shrinks to the current set, the boxes and **Log set**, as before. Tap the **Reps** box, then **Log set** to log the set.
-5. [ ] Tap **Workout** (top middle) to open the tray. The **↑**, **↓**, **Skip**, **−** and **+** buttons are easy to hit with your thumb.
-6. [ ] Repeat steps 2 and 3 in the other two skins.
-7. [ ] On Home, if you have not turned on rest alerts on this phone, a box says "Turn on rest alerts". The same button is in **Settings**, under Notifications, as **Allow on this phone**. The workout screen no longer shows it. (If alerts are already on, no box shows: that is right.)
-8. [ ] Finish the test workout.
+1. [x] On Home, start a workout that has a superset (a day with a superset in it, or a workout you built with two exercises joined as a superset). Tap **Start**, then the big start button for the first exercise.
+2. [x] Log one set, so **Undo last set** appears (just above the weight and reps boxes, beside the word Reps). Without scrolling, you should see at the same time: the top row with **Workout** and the small save line under it ("Saved to your account"), the exercise box, the set list, the **Weight** and **Reps** boxes, and one row at the bottom with **Swap**, **Stats** and **Log set**.
+3. [x] Try to scroll the screen with your finger. It should not move (or move only a hair).
+4. [x] Tap the **Weight** box: the keyboard opens and the screen shrinks to the current set, the boxes and **Log set**, as before. Tap the **Reps** box, then **Log set** to log the set.
+5. [x] Tap **Workout** (top middle) to open the tray. The **↑**, **↓**, **Skip**, **−** and **+** buttons are easy to hit with your thumb.
+6. [x] Repeat steps 2 and 3 in the other two skins.
+7. [x] On Home, if you have not turned on rest alerts on this phone, a box says "Turn on rest alerts". The same button is in **Settings**, under Notifications, as **Allow on this phone**. The workout screen no longer shows it. (If alerts are already on, no box shows: that is right.)
+8. [x] Finish the test workout.
 
 Report back "CF passed", or which skin and step went wrong with a screenshot.
 
@@ -1242,19 +1242,19 @@ Report back "CF passed", or which skin and step went wrong with a screenshot.
 
 The coach's list of cards is now called **Input from Coach** everywhere (it was Inbox on the phone and Proposals in the planner). On the Coach screen the cards come first. When a campaign is waiting to start, Home says "<name> is ready." with a **Start today** button. The coach's instructions changed by one phrase (version 10), so your coach project needs the new text.
 
-### CG. Paste the new coach instructions, after the merge (Nate)
+### CG. Paste the new coach instructions, after the merge (passed by Nate, 18 Dec)
 
 Do this once the pull request is merged and the live app has rebuilt (about two minutes). Do both coaches if you use both.
 
-1. [ ] On your computer open https://chalkandiron.vercel.app/planner, click **Menu** (top right), then **Coach setup**. Go to **Step 3, Give your coach its instructions** and click **Copy the instructions**.
-2. [ ] In ChatGPT: open your Chalk and Iron coach project, click the **⋯** at the top of the project, then **Edit project** (or **Project settings**, whichever your version shows), and find the **Instructions** box. Select all the old text, paste the new text over it and save. In Claude: open your coach project at https://claude.ai/projects, click it, click **Set project instructions** (or **Edit** beside the instructions), select all, paste over and **Save**. Step 2 on the same Coach setup page shows the exact place for each app.
-3. [ ] In a new chat inside each coach project, send **check setup**. It replies with exactly this one line: "Chalk and Iron coach ready, instructions version 10". If it says version 9 or anything else, paste again and start a new chat inside the project.
+1. [x] On your computer open https://chalkandiron.vercel.app/planner, click **Menu** (top right), then **Coach setup**. Go to **Step 3, Give your coach its instructions** and click **Copy the instructions**.
+2. [x] In ChatGPT: open your Chalk and Iron coach project, click the **⋯** at the top of the project, then **Edit project** (or **Project settings**, whichever your version shows), and find the **Instructions** box. Select all the old text, paste the new text over it and save. In Claude: open your coach project at https://claude.ai/projects, click it, click **Set project instructions** (or **Edit** beside the instructions), select all, paste over and **Save**. Step 2 on the same Coach setup page shows the exact place for each app.
+3. [x] In a new chat inside each coach project, send **check setup**. It replies with exactly this one line: "Chalk and Iron coach ready, instructions version 10". If it says version 9 or anything else, paste again and start a new chat inside the project.
 
-### CH. On your iPhone, after the merge (Nate)
+### CH. On your iPhone, after the merge (passed by Nate, 18 Dec)
 
-1. [ ] Ask your coach for a small change that makes a card (for example "Add a face pull to my exercises"). Open Chalk and Iron: on Home the box at the top says **Input from Coach · 1 waiting**, and the box lower down is also called **Input from Coach**. Tap **Open the Coach screen**: the cards are the first thing on the screen, above the text about your coach.
-2. [ ] Ask your coach for a new campaign. Accept the card. On Home, a box says "<campaign name> is ready." with a **Start today** button. (If a campaign is already running, the box says "<campaign name> is ready. It can start after <running name> ends." and has no button: end the running one first from the planner's **Active** screen, or skip to the next step.)
-3. [ ] Tap **Start today**. A question asks "Week 1 is this week. Start <campaign name>?" Tap **OK**. Home now shows the campaign's name with **Week 1** and its week strip.
-4. [ ] On your computer open the planner: the fourth tab is called **Input from Coach**.
+1. [x] Ask your coach for a small change that makes a card (for example "Add a face pull to my exercises"). Open Chalk and Iron: on Home the box at the top says **Input from Coach · 1 waiting**, and the box lower down is also called **Input from Coach**. Tap **Open the Coach screen**: the cards are the first thing on the screen, above the text about your coach.
+2. [x] Ask your coach for a new campaign. Accept the card. On Home, a box says "<campaign name> is ready." with a **Start today** button. (If a campaign is already running, the box says "<campaign name> is ready. It can start after <running name> ends." and has no button: end the running one first from the planner's **Active** screen, or skip to the next step.)
+3. [x] Tap **Start today**. A question asks "Week 1 is this week. Start <campaign name>?" Tap **OK**. Home now shows the campaign's name with **Week 1** and its week strip.
+4. [x] On your computer open the planner: the fourth tab is called **Input from Coach**.
 
 Report back "CG passed" and "CH passed", or which step went wrong.

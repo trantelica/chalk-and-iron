@@ -452,7 +452,59 @@ The main button reads Start exercise, then Log set, then Next exercise, then Fin
 | Sign in and register | Opening an invite link, name and email with a four-line privacy note (the admin sees only name, email and date joined, never workouts or coach notes; the app's owner keeps an encrypted nightly backup for 30 days and does not look at it (Nate, 6 Dec, Phase 6 review); your coach sees only what you allow; download or delete everything any time), passkey setup, sign-in. By the email box, one line: it is only the account name and nothing is emailed. Right after the passkey, a big "Your account is ready. You're signed in." confirmation with Next. Then an iPhone in Safari sees Add to Home Screen, headed "iPhone, in Safari", one step per screen (one picture, a few words, a big Next, "Step n of 6": the three-line button, Share, View More, Add to Home Screen, Open as Web App on and Add, then tap the new icon) before Home; a line offers to bookmark the page and come back, and "Skip for now" goes to Home; the last step says the home-screen app asks for Face ID once more, and sign-in opened there begins "One last Face ID and you're in." Sign-in returns to the page that sent the person there (only a path on this site); with none, a computer opens Coach setup (or the planner once a coach is connected) and a phone opens Home. Signing in on a computer: "Sign in with your passkey. If a code appears, scan it with your iPhone." First-run setup steps are Home's Get set up panel (below) (Nate, 5 Dec; redesigned after the first friend test, 5 Dec) |
 | Home | Under the greeting, the links to the other screens (Planner, Settings, Account, and Admin for an admin), at the top so they never move (Nate, 11 Dec). Today's workout with a Start button, pending cards (Input from Coach), a waiting campaign (see below), the campaign week at a glance, and Start another workout (an off-plan workout: **Pick a workout**, a search box with recently used workouts first and then the rest A to Z, or **Ad-hoc workout**, choosing exercises from the library, with its Start workout button at the top). Under the greeting, a new account sees the **Get set up** panel: four steps that tick themselves (Add to Home Screen, Allow notifications, Set up your coach on a computer, Ask your coach for your first plan), hidden when all four are done or closed with Hide. A person with no ChatGPT or Claude plan that can add a connector can choose "Go without a coach" under step 3: steps 3 and 4 then count as not needed, and they can undo it from Coach setup (Nate, 5 Dec). An empty Today for a new account points to step 3. Below Today: the Input from Coach summary, then the Weekly check-ins panel. Today's workout is a day sent to the phone for today if there is one, otherwise the active campaign's day for today with its overrides. The week runs Monday to Sunday, each day marked Done, Missed, Today, upcoming or Rest. It is a strip of day cards wide enough to read; when seven do not fit (on a phone, about three and a half do) it scrolls sideways, opens with today in view, and fades out at the edge where more days wait (Nate, 11 Dec). The planner's Active week uses the same strip. Built 19 Nov; the planner (Phase 3) and the coach (Phase 4) are what fill it, and the proposals inbox comes with the coach. During the active campaign's last week it shows a note "Ask your coach in ChatGPT or Claude for the next campaign" with the Open my coach link, and a Weekly check-ins panel (Phase 4): one box per finished week, labelled "Week of Nov 2" and ticked when the coach read that week's summary, enough weeks to cover the count (at least four, at most twelve), then "This week" greyed with "not over yet" (only finished weeks count), and a line such as "4 check-ins in a row, since the week of Oct 26." |
 | Cardio entry | Type, duration, distance, notes, and a list of recent entries |
-| Settings | Look (skin, accent, background), totals unit, notifications (the three switches, the reminder time and the time zone, with how to let the app through a Focus mode), coach link, Your data (export), Getting started (Show setup steps), sign out. ("Account" now names only the planner's Account page, for deleting.) One page, opened from the phone and from the planner's Menu (Nate, 30 Nov). The time zone: the phone's zone offered first, then a searchable list; only a real zone name is kept; the training day, Home and the daily reminder follow a change at once, never with two reminders for one training day. Home shows a small notice, with Switch and Keep, when the phone's zone differs from the account's (Nate, 5 Dec) |
+| Settings | Look (skin, accent, background), totals unit, notifications (the three switches, the reminder time and the time zone, with how to let the app through a Focus mode), coach link, Your data (export), Getting started (Show setup steps, Show the tour again, Use it on a computer, Tips; see "Feature introduction" below), sign out. ("Account" now names only the planner's Account page, for deleting.) One page, opened from the phone and from the planner's Menu (Nate, 30 Nov). The time zone: the phone's zone offered first, then a searchable list; only a real zone name is kept; the training day, Home and the daily reminder follow a change at once, never with two reminders for one training day. Home shows a small notice, with Switch and Keep, when the phone's zone differs from the account's (Nate, 5 Dec) |
+
+### Feature introduction: the tour and tips (new, Nate, 18 Dec)
+
+The app teaches itself in two layers, so a new person learns the basics once and meets everything else later, one thing at a time, only if they have not found it already.
+
+**Layer 1: the tour.** Short cards, one at a time, each one sentence with an arrow pointing at the real control on the screen. Each card has **Next** (the last one has **Done**) and **Skip tour**. Skip or Done ends that part for good. Settings > Getting started > **Show the tour again** plays part 1 on the next Home visit and part 2 at the start of the next workout.
+
+- **Part 1, Home.** Shown once, on the first Home visit after the Get set up panel is finished or hidden.
+  1. Today's workout: "Your workout for today shows here. Tap Start when you're at the gym."
+  2. Start another workout: "Not on the plan today? Start any other workout here."
+  3. Input from Coach (only with a coach connected): "Your coach's cards wait here. Accept or Decline each one."
+  4. Settings: "Change the look, alerts and more in Settings. This tour is there too."
+- **Part 2, the first workout.** Shown once, on the workout screen while the first exercise waits for Start exercise, before any set is logged.
+  1. Weight and reps: "Set the weight and reps, then tap Log set."
+  2. The dial: "After each set, your rest counts down here. Tap Skip rest when you're ready."
+  3. The Workout tab: "Pull down Workout to see the whole workout, skip an exercise or change the order."
+
+**Layer 2: tips.** A tip names one feature that is easy to miss and the moment it helps. It shows only when that moment comes and only if the person has never used the feature. Using the feature marks its tip as done without it ever showing; seeing the tour does not count as using it.
+
+| Tip | Shows on | When | Done when the person has | Words |
+| --- | --- | --- | --- | --- |
+| Set details | Workout | The set list shows | Opened set details | "Tap a set to make it a warm-up. Tap ⋯ (or hold the set) for drop sets and how hard it felt." |
+| Add a set | Workout | The last planned set of an exercise is logged | Used + Set | "One more? + Set adds a set for today only." |
+| Workout tray | Workout | A workout of four or more exercises | Opened the tray | "Pull down Workout to see every exercise, skip one or change the order." |
+| Swap | Workout | Right after the person skips an exercise | Swapped an exercise | "Machine taken? Swap trades this exercise for another, today only." |
+| Stats | Workout | The exercise has three or more earlier workouts | Opened Stats | "Stats shows this exercise's graph and your records." |
+| Break superset | Workout | A superset is on screen | Broken a superset | "Can't do these back to back today? Break superset does them one at a time." |
+| Pause | Workout | The person comes back to a workout after 10 minutes or more away from the app | Paused a workout | "Taking a break? Pause workout, in the Workout tray, stops the clocks." |
+| Set up a gym | Home, planner | 3 days after joining, or after the first finished workout, with no gym saved | Saved a gym | "Tell Chalk and Iron what your gym has: its machines, racks, benches and weights. Tell your coach ("My gym has…") and accept its card, or on a computer open the planner's Menu > Profile and gyms." |
+| Check your gym | Home, planner | Three finished workouts, with every gym still as first made (from a preset or by the coach) | Changed a gym's equipment or weights | "Does your gym's list match what's really there: its machines, racks, benches and weights? Fix it with your coach, or in the planner's Profile and gyms." |
+| Your own workout | Home, planner | Five finished workouts, or 14 days after joining, with no workout added | Added a workout (built in the Library or accepted from the coach) | "Building a workout is easiest on a computer, in the planner's Library. Or ask your coach for one." |
+| Your own exercise | Home, planner | Ten finished workouts with no exercise added | Added an exercise (in the Library or accepted from the coach) | "Have a new exercise you'd like to try? Ask your coach to add it to your library, or add it yourself in the planner's Library." |
+| The planner | Home | 7 days after joining | Opened the planner | "On a computer, the planner builds workouts and campaigns and shows your history." |
+| A coach | Home | 7 days after joining, with no coach and without choosing "Go without a coach" | Connected a coach, or chose to go without | "A coach in ChatGPT or Claude can plan your workouts. Set it up on a computer." |
+| Cardio | Home | Five finished workouts | Logged cardio | "Walked, ran or biked? Tap Log cardio to keep it with your workouts." |
+| The look | Home | Three finished workouts | Changed the skin or accent | "Try a new look: Settings has three skins and a choice of colors." |
+
+The tips' order above is their priority when two could show at once.
+
+**Limits, so it never overwhelms:**
+- No tips until two workouts are finished. The tour is not a tip and is not held back.
+- At most one tip per screen visit, and one tip a day across the phone and the planner.
+- Never while the keypad is open or a rest is counting down. On the workout screen a tip shows only while an exercise waits for Start exercise or between sets with no rest running.
+- A tip about something on another screen also has a button that goes there. In the planner: **Set up my gym** and **Check my gym** (open Profile and gyms), **Open the Library**. On the phone: **Log cardio**, **Open Settings**, **Open my coach** (for the gym and exercise tips, which the coach can do from the phone) and **Use it on a computer** (for the workout tip). Gyms and the Library are planner pages made for a computer, so the phone never sends the person there directly.
+- A tip is a small card beside its control with an arrow, its words and **Got it**. It covers part of the screen and never pushes the layout, so the workout screen still fits one screen; the controls behind it keep working.
+- **Got it** marks the tip done. A tip left without Got it can show again on a later day, at most three times in all, then counts as done.
+
+**Settings > Getting started** holds **Show setup steps**, **Show the tour again**, **Use it on a computer** (the planner's address, https://chalkandiron.vercel.app/planner, with **Copy** and **Share**; Share opens the iPhone's share sheet, to AirDrop it to a Mac or text or email it to oneself; the same action is the workout tip's button), and **Tips**: every tip's words in one list, to read any time, and a **Show tips** switch (on to start). Turning it off stops tips; the tour is unaffected.
+
+**Remembered with the account,** like the setup steps, so the phone and the planner agree and a new phone does not repeat what was seen. What the person has used is counted from then on; the phone records it offline and sends it with everything else. Where the account's own records already show a feature was used (an exercise swapped, cardio logged, a coach connected, a skin changed), that counts too.
+
+**The words are Nate's call.** Every line above is a draft for him to approve or change before building. Any new tip later is added to this table with its words first.
 
 ### Browser planner (prototyped)
 
@@ -704,6 +756,17 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 
 - [x] On a device: a new user registers, adds the app to their home screen and connects a coach using only the in-app instructions. (Passed in the friend test, 6F, Nate's daughter, 6 Dec.)
 - [x] On a device: a person with no coach connected completes the intake, connects ChatGPT or Claude and passes the connection test using only the Coach setup page (moved here from Phase 4's coach tests, Nate, 28 Nov). (Passed in the friend test, 6F, Nate's daughter with ChatGPT, 6 Dec.)
+
+### Feature introduction
+
+- [ ] A new account that finishes or hides Get set up sees part 1 of the tour once on Home; Skip tour ends it and it does not come back on its own.
+- [ ] The first workout shows part 2 of the tour before the first set; a later workout does not.
+- [ ] Show the tour again plays part 1 on the next Home visit and part 2 at the next workout.
+- [ ] No tip shows before two workouts are finished, and never more than one a day.
+- [ ] A person who has already opened set details never sees the Set details tip; one who has not sees it on the set list from the third workout.
+- [ ] Got it stops a tip for good; with Show tips off, no tip shows.
+- [ ] With a tip showing, the workout screen still fits one screen on an iPhone 15 and its buttons still work.
+- [ ] A tip seen on the phone does not show again in the planner or on a second phone.
 
 ## 9. Open decisions
 
