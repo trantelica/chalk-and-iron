@@ -1259,6 +1259,20 @@ Do this once the pull request is merged and the live app has rebuilt (about two 
 
 Report back "CG passed" and "CH passed", or which step went wrong.
 
+## 53. Start wording after accepting a campaign (18 December 2026)
+
+When you accept a coach's card for a new campaign, the message right after it now says "Accepted. <name> is ready to start from Home or the planner's Active screen. Your active campaign is unchanged." It used to say "<name> is a draft campaign: activate it when you are ready." This message is made inside the database, so it needs one SQL step.
+
+### CI. Supabase SQL Editor, **before** merging
+
+**Run this just before you say yes to the merge.** It changes only that one message. The live app you have now keeps working once it has run.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [ ] [`20261218000100_accept_message_start.sql`](https://github.com/trantelica/chalk-and-iron/blob/fix/accept-message-start/supabase/migrations/20261218000100_accept_message_start.sql) It should end with "Success. No rows returned". Safe to run more than once.
+
+After the merge it is also at `.../blob/main/supabase/migrations/20261218000100_accept_message_start.sql`. Nothing to check on the iPhone afterwards: the automatic tests check the new wording. You will see it the next time you accept a new campaign.
+
 ## 54. Quick fixes (18 December 2026)
 
 Long exercise names and notes now slide sideways so you can read all of them, and you can tap a note to change it. Settings, Cardio and Coach each have **‹ Back** at the top as well as the bottom. **Done** on the finished workout goes Home, and volume shows in kilograms if you chose kilograms. (Section 53 is for the other pull request.)
