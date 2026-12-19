@@ -25,11 +25,11 @@ type Step = { line: string; hint?: string; shot: Shot };
 // `file` to its name. The picture box shows the part named by `focus`, large
 // enough to read; the file itself is left as it is.
 const STEPS: Step[] = [
-  { line: 'Tap the three-line button at the bottom left.', hint: 'Tip: tap Next to see all six steps first.', shot: { file: '1-page-menu.png', alt: 'Safari, with the three-line button at the left end of the address bar', focus: 100 } },
-  { line: 'Tap Share.', shot: { file: '2-share.png', alt: 'The menu that opens, with Share', focus: 50 } },
-  { line: 'Tap View More.', hint: 'The round button at the bottom right.', shot: { file: '3-view-more.png', alt: 'The share sheet, with an arrow pointing at View More', focus: 100 } },
-  { line: 'Tap Add to Home Screen.', hint: 'Near the bottom of the list.', shot: { file: '4-add-to-home-screen.png', alt: 'The longer list, with an arrow pointing at Add to Home Screen', focus: 100 } },
-  { line: 'Keep Open as Web App on. Tap Add.', hint: 'Add is at the top right.', shot: { file: '5-add.png', alt: 'The Add to Home Screen sheet: Chalk and Iron, Open as Web App on, and Add at the top right', focus: 0 } },
+  { line: 'Tap the three-line button at the bottom left.', hint: 'Tip: tap Next to see all six steps first.', shot: { file: '1-page-menu.webp', alt: 'Safari, with the three-line button at the left end of the address bar', focus: 100 } },
+  { line: 'Tap Share.', shot: { file: '2-share.webp', alt: 'The menu that opens, with Share', focus: 50 } },
+  { line: 'Tap View More.', hint: 'The round button at the bottom right.', shot: { file: '3-view-more.webp', alt: 'The share sheet, with an arrow pointing at View More', focus: 100 } },
+  { line: 'Tap Add to Home Screen.', hint: 'Near the bottom of the list.', shot: { file: '4-add-to-home-screen.webp', alt: 'The longer list, with an arrow pointing at Add to Home Screen', focus: 100 } },
+  { line: 'Keep Open as Web App on. Tap Add.', hint: 'Add is at the top right.', shot: { file: '5-add.webp', alt: 'The Add to Home Screen sheet: Chalk and Iron, Open as Web App on, and Add at the top right', focus: 0 } },
   { line: 'Find Chalk and Iron on your Home Screen. Tap it.', hint: "It asks for Face ID one last time. That's expected.", shot: { file: null, alt: 'The Home Screen, with the Chalk and Iron icon' } },
 ];
 

@@ -1305,12 +1305,12 @@ Report back "CK passed", or which step went wrong with a screenshot.
 
 While a page waits for the server, the phone and the planner now show a grey outline of the page with "Loading…", instead of nothing. If a page fails, you see "This page didn't load" with **Try again** and **Home**. (Section 57 is for the other pull request.)
 
-### CL. On your iPhone and your computer, after the merge
+### CL. On your iPhone and your computer, after the merge (passed by Nate, 18 Dec)
 
-1. [ ] On your iPhone, close the Home Screen app completely and open it again. While Home loads, you see grey blocks in the shape of Home (your name line, the three buttons, the Today panel) with "Loading…", then the real Home replaces them and nothing jumps.
-2. [ ] On Home tap **Coach**, then go ‹ Back and tap **Settings**. Each shows its own grey outline for a moment before the page appears. On a fast connection it can be too quick to see: turn on Low Power Mode or step away from your Wi-Fi to slow it, and try again.
-3. [ ] On your computer open https://chalkandiron.vercel.app/planner. The heading, four tabs and grey panels with "Loading…" show first, then the planner. Nothing is blank.
-4. [ ] (Optional) Switch Settings to **Arcade** and **Liquid** and look at one loading screen in each: the grey blocks match the skin.
+1. [x] On your iPhone, close the Home Screen app completely and open it again. While Home loads, you see grey blocks in the shape of Home (your name line, the three buttons, the Today panel) with "Loading…", then the real Home replaces them and nothing jumps.
+2. [x] On Home tap **Coach**, then go ‹ Back and tap **Settings**. Each shows its own grey outline for a moment before the page appears. On a fast connection it can be too quick to see: turn on Low Power Mode or step away from your Wi-Fi to slow it, and try again.
+3. [x] On your computer open https://chalkandiron.vercel.app/planner. The heading, four tabs and grey panels with "Loading…" show first, then the planner. Nothing is blank.
+4. [x] (Optional) Switch Settings to **Arcade** and **Liquid** and look at one loading screen in each: the grey blocks match the skin.
 
 Report back "CL passed", or which step went wrong with a screenshot.
 
@@ -1318,10 +1318,21 @@ Report back "CL passed", or which step went wrong with a screenshot.
 
 On one bar of signal the app used to show a blank screen for a minute or more, though it had a good copy saved on the phone. Now it waits about 2.5 seconds for a fresh page, then opens the saved copy at once, and quietly saves the fresh page for the next time. With a good connection nothing changes. (Section 56 is for the other pull request.)
 
-### CM. On your iPhone, after the merge
+### CM. On your iPhone, after the merge (passed by Nate, 18 Dec)
 
-1. [ ] **Get the new version.** With Wi-Fi on, open Chalk and Iron from your home screen and wait for Home. Tap **Settings**, then **‹ Back**, so both screens are saved. Close the app: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again from the home screen.
-2. [ ] **Weak signal.** Where your signal is weak (one bar, for example at the gym): open the iPhone **Settings** app, tap **Wi-Fi** and switch it off. Close Chalk and Iron as in step 1 and open it again. Home (or your workout, if one is running) appears within about 3 seconds, not a blank screen. If the signal turns out to be good, Home simply appears as usual; that is fine too.
-3. [ ] **Good signal again.** Switch **Wi-Fi** back on. If Home shows a workout for today: on your computer open https://chalkandiron.vercel.app/planner, click **Library**, then **Exercises**, open one exercise from today's workout, add " 2" to the end of its name and click **Save**. On the iPhone close Chalk and Iron and open it again: Home shows the new name. Change the name back afterward. (If Home shows no workout today, skip this step.)
+1. [x] **Get the new version.** With Wi-Fi on, open Chalk and Iron from your home screen and wait for Home. Tap **Settings**, then **‹ Back**, so both screens are saved. Close the app: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again from the home screen.
+2. [x] **Weak signal.** Where your signal is weak (one bar, for example at the gym): open the iPhone **Settings** app, tap **Wi-Fi** and switch it off. Close Chalk and Iron as in step 1 and open it again. Home (or your workout, if one is running) appears within about 3 seconds, not a blank screen. If the signal turns out to be good, Home simply appears as usual; that is fine too.
+3. [x] **Good signal again.** Switch **Wi-Fi** back on. If Home shows a workout for today: on your computer open https://chalkandiron.vercel.app/planner, click **Library**, then **Exercises**, open one exercise from today's workout, add " 2" to the end of its name and click **Save**. On the iPhone close Chalk and Iron and open it again: Home shows the new name. Change the name back afterward. (If Home shows no workout today, skip this step.)
 
 Report back "CM passed", or which step went wrong with a screenshot.
+
+## 58. Smaller pictures (19 December 2026)
+
+The backgrounds, the add-to-home and coach-setup pictures and the app icon are now smaller files, so they load faster on a weak signal. They should look exactly the same.
+
+### CN. On your iPhone, after the merge
+
+1. [ ] Close Chalk and Iron and open it again from the home screen (wait for Home). In **Settings** switch the background through **Chalkboard**, **Steel plate** and **Plate stack**. **Passes:** each looks as it did before.
+2. [ ] (Optional) Open https://chalkandiron.vercel.app/register/add-to-home in Safari and tap **Next** through the steps. **Passes:** the pictures look sharp and the words in them are readable.
+
+Report back "CN passed", or which step went wrong with a screenshot.
