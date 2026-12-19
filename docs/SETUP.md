@@ -1314,3 +1314,14 @@ While a page waits for the server, the phone and the planner now show a grey out
 
 Report back "CL passed", or which step went wrong with a screenshot.
 
+## 57. Opening on a weak signal (18 December 2026)
+
+On one bar of signal the app used to show a blank screen for a minute or more, though it had a good copy saved on the phone. Now it waits about 2.5 seconds for a fresh page, then opens the saved copy at once, and quietly saves the fresh page for the next time. With a good connection nothing changes. (Section 56 is for the other pull request.)
+
+### CM. On your iPhone, after the merge
+
+1. [ ] **Get the new version.** With Wi-Fi on, open Chalk and Iron from your home screen and wait for Home. Tap **Settings**, then **‹ Back**, so both screens are saved. Close the app: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again from the home screen.
+2. [ ] **Weak signal.** Where your signal is weak (one bar, for example at the gym): open the iPhone **Settings** app, tap **Wi-Fi** and switch it off. Close Chalk and Iron as in step 1 and open it again. Home (or your workout, if one is running) appears within about 3 seconds, not a blank screen. If the signal turns out to be good, Home simply appears as usual; that is fine too.
+3. [ ] **Good signal again.** Switch **Wi-Fi** back on. If Home shows a workout for today: on your computer open https://chalkandiron.vercel.app/planner, click **Library**, then **Exercises**, open one exercise from today's workout, add " 2" to the end of its name and click **Save**. On the iPhone close Chalk and Iron and open it again: Home shows the new name. Change the name back afterward. (If Home shows no workout today, skip this step.)
+
+Report back "CM passed", or which step went wrong with a screenshot.
