@@ -81,6 +81,7 @@ Out of scope: nutrition, habit tracking, in-app messaging, payments, and any AI 
 - **Pause** (Nate, 19 Nov). The tray offers Pause workout. Pause stops the workout clock and the open exercise's clock, and ends any rest and its alert. Resume carries on from there, and paused time is never counted. A paused workout does not finish itself after 30 minutes of no activity; it finishes itself after 2 hours paused, ending at the pause.
 - **While typing a weight or reps** (Nate, 19 Nov), the screen keeps only the exercise name, a slim line with the exercise clock and any rest, the current set, the two boxes and Log set, so the keyboard covers nothing needed. Log set works in one tap without closing the keyboard first. The page stays at the top while the keyboard is up, with no empty space to scroll past. If that cannot be made to work on the iPhone, this layout is dropped and the screen stays as it is while typing (Nate, 19 Nov).
 - A session survives a closed tab, a crash or a lost connection. Sets logged offline sync when the connection returns.
+- **Weak signal** (fix-order item 4, Nate, 17 Dec). With no connection the phone app opens from the copy saved on the phone. On a weak connection it waits at most about 3 seconds for a fresh page, then opens the saved copy, which is brought up to date in the background for the next time. The first time a screen is opened there is no saved copy yet, so it waits for the network.
 - The screen stays awake during a session.
 
 ### Supersets
@@ -764,6 +765,7 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 
 - [x] Closing the app mid-session and reopening returns to the same exercise with all sets and clocks correct.
 - [x] A set logged with no connection appears exactly once after reconnecting.
+- [ ] On a device: on a weak connection, the home-screen app opens from its saved copy within about 3 seconds (`docs/SETUP.md` step CM).
 - [x] On a device: the screen stays awake for a full session.
 
 ### Friends

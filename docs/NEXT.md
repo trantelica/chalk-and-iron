@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 18 December 2026 (item 3 done: steps CJ and CK passed; two Admin items staged as item 8).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 18 December 2026 (item 4 under way: 4b, a faster opening on a weak signal, in its own pull request).
 
 ## Now
 
@@ -14,7 +14,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Waiting on Nate
 
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
-- **Go-ahead for item 4** (loading screens and a faster fallback with no signal) in the fix order below.
+- **Steps CL and CM on the iPhone** (item 4, #137 and #138 merged 18 Dec): `docs/SETUP.md` sections 56 and 57; report "CL passed" and "CM passed" or what went wrong.
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
 
 ## Open items
@@ -43,7 +43,9 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
   2. "Input from Coach" and the phone **Start today** button: **done** (#132).
   3. Quick fixes: **done** (#134, #133, #135; steps CJ and CK passed on Nate's iPhone, 18 Dec). Contents: the planner's 1,000-row limit, the kilograms setting in volume, Done goes to Home, the phone graph's label, a plain message for cardio offline, Nate's three added items (scrolling long names and notes with tap to edit, ‹ Back at the top and bottom of Settings, Cardio and Coach), and the message after accepting a campaign card now says Start (step CI passed).
   3c. **One weights setting** (Nate, 18 Dec, "as recommended"): **done** (#135). Nate found graphs showing pounds after choosing kilograms. Settings > "Show weights in" now governs every graph, record, history view and total, on the phone and in the planner; the planner's own "Weights in" switch is removed; each exercise's lb/kg switch (now labeled Enter in) is for typing only; a small Show: lb | kg toggle on Stats, the summary, planner History and the exercise panel changes the same one setting. No database change. Step CK for Nate after the merge (`docs/SETUP.md` section 55).
-  4. Loading screens, and a 2 to 3 second limit before the phone shows its saved copy. **In progress, two pull requests:** **4a** loading and error screens (`feat/loading-screens`, open; step CL, `docs/SETUP.md` section 56); **4b** the 2 to 3 second fallback to the saved copy (another pull request, built in parallel; step CM, section 57).
+  4. Loading screens, and a 2 to 3 second limit before the phone shows its saved copy. Two pull requests, built at the same time (Nate's go-ahead, 18 Dec):
+     - 4a. Loading and error screens: **merged** (#137, Sonnet 5.5, medium; step CL, `docs/SETUP.md` section 56).
+     - 4b. **Faster opening on a weak signal: merging** (#138) (Opus 5.5, high, as the model guide asks for offline work). A phone page waits 2.5 seconds for the network, then shows the copy kept on the phone and refreshes it in the background; with nothing kept it waits as before. Also closes two small gaps where a kept page could outlive a sign-out. Step CM for Nate after the merge (`docs/SETUP.md` section 57). Not built, proposed for later: a small line on Home saying when it is the saved copy (a kept Home can show yesterday's Today panel on a weak signal the next morning, until the next open).
   5. Smaller pictures (chalkboard and add-to-home images).
   6. Documents tidy-up: stale numbers (the library has 240 exercises), a code map, the model guide by kind of work, the live-database rule.
      After item 6: a fresh Opus 5.5 high-effort check of items 1 to 6 together, as `AGENTS.md` asks for fixes after a review, unless Nate waives it.

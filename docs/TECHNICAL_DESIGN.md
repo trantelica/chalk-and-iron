@@ -784,7 +784,7 @@ The five states are decided (17 Nov, question 4), and the coach can see each one
 
 ### What is stored on the phone
 
-- The app itself, so it opens with no connection.
+- The app itself, so it opens with no connection, and within about 3 seconds on a weak one.
 - Fonts, theme tokens and background images.
 - The whole library: exercises with alternates, workouts, vocabulary.
 - The phone's remembered lb/kg choice for each exercise.
@@ -833,8 +833,28 @@ Built by an Opus 5.5 high-effort helper, as `docs/MODEL_AND_EFFORT.md` asks for 
 - **When it is sent:** on app open, after each change, on reconnect, when the app returns to the screen, and every 20 seconds while something waits. The screen shows one quiet line: "Saved to your account", "Saving…", or "No connection. 2 changes saved on this phone, sent when you are back online."
 - **Conflicts**, as the table above says: the last change to reach the server wins for a set; a deleted set stays deleted (the delete is kept as a marker, and a later edit of it is ignored); the server's records win (it works them out from the sets after every batch, with the same rules as the phone, and sends them back so the badges are corrected); the lb/kg switch and the note are sent like any other change, and the switch never raises the exercise's version.
 - **History from the account.** `exercise_memory` gives the phone, for each exercise, the last 6 sessions in full and every record-holding set however old, leaving out the session running on that phone. "Last time", the seeded weights, the graph and record checks use it. A workout finished on the phone counts at once, before the account has it.
-- **On the phone**, everything is kept per person (a second person signing in on the same phone sees nothing of the first), and sign-out sends anything unsent first, then clears it; with no connection it asks before losing anything. The service worker keeps a copy of the phone app so it opens with no connection.
+- **On the phone**, everything is kept per person (a second person signing in on the same phone sees nothing of the first), and sign-out sends anything unsent first, then clears it; with no connection it asks before losing anything. The service worker keeps a copy of the phone app so it opens with no connection or a weak one (below).
 - **Before this**, Phase 2's first screens kept the workout on the phone only. That phone-only copy is not carried over: it is left behind on first open (nothing of it was ever in the account).
+
+### Opening on a weak connection (fix-order item 4b, 18 Dec 2026)
+
+Built by Opus 5.5, high, as `docs/MODEL_AND_EFFORT.md` asks for offline work. In `public/sw.js`; tests in `tests/service-worker.test.ts` (the worker itself, run in a stand-in browser with a controllable network and clock) and `tests/browser/slow-connection.spec.ts` (a real browser whose network for Home hangs).
+
+Before this, a phone page (`/app` and `/app/...`) waited for the network with no limit and used the kept copy only when the network failed outright. In a gym with one bar of signal the network often neither fails nor answers, so the screen stayed blank for a minute or more though a good copy was on the phone.
+
+| Connection | What a phone page does now |
+|---|---|
+| Good (answers within 2.5 seconds) | As before: the fresh page is shown and kept |
+| Weak (no answer after 2.5 seconds), a kept copy exists | The kept copy is shown at once; the request carries on in the background and, when it lands, replaces the kept copy for next time |
+| Weak, nothing kept yet | Waits for the network however long it takes, as before; a slow answer is never turned into an error |
+| None (the request fails) | The kept copy at once, or the browser's own error when nothing is kept, as before |
+
+- **The limit** is `PAGE_WAIT_MS`, 2,500 milliseconds. The decision is one small function, `pageWork`, given the network, the kept copy and the timer, so the tests drive it without a phone.
+- **What is kept** is unchanged: only a plain successful answer from this site (`ok`, not redirected, `basic`). The cache name stays `ci-app-v1`: what is kept and how it is named did not change, so there is nothing old to throw away. The new worker replaces the old one on the next open, as before.
+- **Never across a sign-out.** Sign-out already deletes every kept copy (`clearPhoneCopy` in `src/lib/phone-store.ts`). Two gaps closed here. A background refresh started before a sign-out could land after it and keep the first person's page: it now saves only if the copy it was started from is still the one kept (same `date` header, read afresh), so a cleared or newer copy is left alone. And a sign-in that ran out on the server (no Sign out tap) left the kept pages behind for whoever signed in next: any visit to `/signin` now drops every kept phone page (the code files stay; they hold no one's data).
+- **A kept page older than the current release.** A page's code files (`/_next/static/...`) never change once published (their names carry a fingerprint), and every one the page used when it was kept was kept with it (code files are kept the first time they are fetched), so a kept page still runs. A part of the app the kept page never opened may not be kept and may be gone from the server after a new release; Next.js then loads that screen as a whole new page, which goes through the rule above. The phone app calls no server actions, so a kept page cannot call one that a release removed. The workout itself runs from the phone's own storage, never from the kept page.
+- **What the kept copy can show out of date:** Home is drawn on the server, so a kept Home shows the plan, cards and week as they were when it was kept (for example yesterday's Today panel, if the connection is weak the next morning). That was already true with no connection; it now also happens on a weak one. The background refresh brings it up to date for the next open. The save line on the workout screen is not affected: it reports the phone's own outbox ("Saved to your account", "Saving…", or the offline line), which never comes from the kept page. A line saying "This is the copy saved on this phone" is not built (it would need a new piece on Home); see `docs/NEXT.md`.
+- **Unchanged:** code files kept first, push notifications and notification taps.
 
 ---
 
