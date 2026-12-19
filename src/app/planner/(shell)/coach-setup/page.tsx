@@ -20,23 +20,23 @@ type Shot = { file: string | null; caption: string };
 type Step = { text: string; shot?: Shot };
 
 // Where a real screenshot goes: put the image in public/coach-setup/ and set
-// `file` to its name (for example 'chatgpt-add-app.png'). Until then the page
+// `file` to its name (for example 'chatgpt-add-app.webp'). Until then the page
 // shows a plainly marked placeholder. No app screen is drawn or invented here.
 const CHATGPT: Step[] = [
   { text: 'Open ChatGPT on the web (chatgpt.com) and sign in. Click your name at the bottom left, then Settings.' },
-  { text: 'Click Plugins, then Browse directory (top right). On that page click Add (top right), then Add custom MCP server.', shot: { file: 'chatgpt-1-add-app.png', caption: 'ChatGPT: Plugins, Browse directory, then Add and Add custom MCP server' } },
-  { text: 'Fill in the form. Name: Chalk and Iron. Description: leave what ChatGPT fills in. Connection: choose Server URL and paste the connector link from above. Authentication: choose OAuth, and leave Advanced OAuth settings alone. Below it ChatGPT says Custom MCP servers introduce risk: tick I understand and want to continue, then click Create.', shot: { file: 'chatgpt-2-new-app-form.png', caption: 'ChatGPT: the new custom MCP server form with the connector link pasted' } },
-  { text: 'ChatGPT opens a Chalk and Iron page. Sign in with your passkey if it asks (if a code appears, scan it with your iPhone), then press Allow.', shot: { file: 'approval-page.png', caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
+  { text: 'Click Plugins, then Browse directory (top right). On that page click Add (top right), then Add custom MCP server.', shot: { file: 'chatgpt-1-add-app.webp', caption: 'ChatGPT: Plugins, Browse directory, then Add and Add custom MCP server' } },
+  { text: 'Fill in the form. Name: Chalk and Iron. Description: leave what ChatGPT fills in. Connection: choose Server URL and paste the connector link from above. Authentication: choose OAuth, and leave Advanced OAuth settings alone. Below it ChatGPT says Custom MCP servers introduce risk: tick I understand and want to continue, then click Create.', shot: { file: 'chatgpt-2-new-app-form.webp', caption: 'ChatGPT: the new custom MCP server form with the connector link pasted' } },
+  { text: 'ChatGPT opens a Chalk and Iron page. Sign in with your passkey if it asks (if a code appears, scan it with your iPhone), then press Allow.', shot: { file: 'approval-page.webp', caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
   { text: 'Make a project for your coach. A project is a folder in ChatGPT that keeps the coach\'s chats and instructions together. In the left menu, under Projects, click New project. Name it Chalk and Iron coach and click Create project.' },
-  { text: 'Open the project (left menu, under Projects). Click the arrow beside the project\'s name, then Project settings, and paste the instructions from step 3 into Instructions.', shot: { file: 'chatgpt-3-project.png', caption: 'ChatGPT: Project settings, Instructions' } },
+  { text: 'Open the project (left menu, under Projects). Click the arrow beside the project\'s name, then Project settings, and paste the instructions from step 3 into Instructions.', shot: { file: 'chatgpt-3-project.webp', caption: 'ChatGPT: Project settings, Instructions' } },
   { text: 'In a chat inside the project, add Chalk and Iron from the tools or + menu so the coach can use it.' },
 ];
 const CLAUDE: Step[] = [
   { text: 'Open Claude on the web (claude.ai) and sign in. Click Plugins in the left menu (or your name, then Settings, then Plugins).' },
-  { text: 'Click Add (top right), then Add custom connector. Paste the connector link from above into Server URL and click Continue.', shot: { file: 'claude-1-add-connector.png', caption: 'Claude: Plugins, Add, Add custom connector with the connector link pasted' } },
-  { text: 'Click Connect beside Chalk and Iron. Claude opens a Chalk and Iron page. Sign in with your passkey if it asks, then press Allow.', shot: { file: 'approval-page.png', caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
+  { text: 'Click Add (top right), then Add custom connector. Paste the connector link from above into Server URL and click Continue.', shot: { file: 'claude-1-add-connector.webp', caption: 'Claude: Plugins, Add, Add custom connector with the connector link pasted' } },
+  { text: 'Click Connect beside Chalk and Iron. Claude opens a Chalk and Iron page. Sign in with your passkey if it asks, then press Allow.', shot: { file: 'approval-page.webp', caption: 'The Chalk and Iron approval page (Allow and Deny)' } },
   { text: 'Make a project for your coach. A project is a space in Claude that keeps the coach\'s chats and instructions together. Click Projects in the left menu, then New project (top right). Name it Chalk and Iron coach and click Create project.' },
-  { text: 'Open the project (Projects, in the left menu). On the right, beside Instructions, click Edit. A box called Set project instructions opens: paste the instructions from step 3 and click Save instructions.', shot: { file: 'claude-2-project.png', caption: 'Claude: a project, Instructions, Edit' } },
+  { text: 'Open the project (Projects, in the left menu). On the right, beside Instructions, click Edit. A box called Set project instructions opens: paste the instructions from step 3 and click Save instructions.', shot: { file: 'claude-2-project.webp', caption: 'Claude: a project, Instructions, Edit' } },
   { text: 'In a chat inside the project, make sure Chalk and Iron is switched on in the tools menu.' },
 ];
 
