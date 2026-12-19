@@ -27,11 +27,14 @@ test('a signed-out planner or phone page passes its own path, and sign-in return
   await page.waitForURL('**/planner/library');
   await signOut(page);
 
+  // The loading screen is already on its way when the page finds nobody signed in, so the move to sign-in follows a moment later.
   await page.goto('/planner/coach-setup');
+  await page.waitForURL('**/signin?next=*');
   expect(path(page)).toBe('/signin?next=%2Fplanner%2Fcoach-setup');
   await expect(page.locator('main')).toContainText('Sign in with your passkey. If a code appears, scan it with your iPhone.');
 
   await page.goto('/app/settings');
+  await page.waitForURL('**/signin?next=*');
   expect(path(page)).toBe('/signin?next=%2Fapp%2Fsettings');
   await signIn(page);
   await page.waitForURL('**/app/settings');
