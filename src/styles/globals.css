@@ -637,3 +637,19 @@ textarea.is-saved { border-color: var(--accent); }
 /* Coach setup: a line for a phone-sized screen only (6E fix). */
 .phone-only { display: none; }
 @media (max-width: 899px) { .phone-only { display: block; } }
+
+/* Loading screens (spec Section 5, "Loading and error screens"): quiet grey blocks in the shape of the page
+   that is coming, so nothing jumps when it arrives. The global Reduce Motion rule above stops the pulse. */
+.skel { background: var(--line); border-radius: var(--radius-small); animation: skel-pulse 1.6s ease-in-out infinite; }
+@keyframes skel-pulse { 50% { opacity: 0.45; } }
+.skel-line { height: 16px; }
+.skel-line.short { width: 55%; }
+.skel-lab { height: 12px; width: 40%; }
+.skel-big { height: 28px; width: 70%; }
+.skel-btn { min-height: 44px; border-radius: var(--radius); }
+.skel-btn.primary { min-height: 54px; }
+.skel-day { min-height: 76px; }
+.skel-tabs { flex: 1 1 0; }
+.skel-h1 { height: 28px; width: 40%; align-self: center; }
+.loading-line { text-align: center; }
+.skel-head { height: 44px; display: flex; align-items: center; }
