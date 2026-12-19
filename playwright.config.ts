@@ -19,6 +19,8 @@ export default defineConfig({
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.SUPABASE_TEST_PUBLISHABLE_KEY ?? '',
       SUPABASE_SECRET_KEY: process.env.SUPABASE_TEST_SECRET_KEY ?? '',
       NEXT_PUBLIC_APP_ORIGIN: 'http://localhost:3000',
+      // Lets tests/browser/loading-screens.spec.ts slow or fail a page (src/server/e2e-fault.ts).
+      E2E_FAULTS: '1',
     },
   },
 });

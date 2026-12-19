@@ -1300,3 +1300,17 @@ Settings now has one choice, **Show weights in**, for every weight you see: grap
 5. [x] On your iPhone open **Settings**: "Show weights in" shows the same choice you just made. Tap **Pounds**. Everything in steps 1 to 4 now shows lb (reload the planner page on your computer to see it there). Check the workout screen still fits one phone screen with the new **Enter in** label.
 
 Report back "CK passed", or which step went wrong with a screenshot.
+
+## 56. Loading and error screens (18 December 2026)
+
+While a page waits for the server, the phone and the planner now show a grey outline of the page with "Loading…", instead of nothing. If a page fails, you see "This page didn't load" with **Try again** and **Home**. (Section 57 is for the other pull request.)
+
+### CL. On your iPhone and your computer, after the merge
+
+1. [ ] On your iPhone, close the Home Screen app completely and open it again. While Home loads, you see grey blocks in the shape of Home (your name line, the three buttons, the Today panel) with "Loading…", then the real Home replaces them and nothing jumps.
+2. [ ] On Home tap **Coach**, then go ‹ Back and tap **Settings**. Each shows its own grey outline for a moment before the page appears. On a fast connection it can be too quick to see: turn on Low Power Mode or step away from your Wi-Fi to slow it, and try again.
+3. [ ] On your computer open https://chalkandiron.vercel.app/planner. The heading, four tabs and grey panels with "Loading…" show first, then the planner. Nothing is blank.
+4. [ ] (Optional) Switch Settings to **Arcade** and **Liquid** and look at one loading screen in each: the grey blocks match the skin.
+
+Report back "CL passed", or which step went wrong with a screenshot.
+
