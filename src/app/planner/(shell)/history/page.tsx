@@ -9,13 +9,14 @@ import { setsToDelete, summarizeSession, typedToPounds, viewWeight, volumeText, 
 import { usePlanner } from '../../planner-data';
 import { loadSessions, loadWorkoutNames, type LoggedSet, type SessionData } from '../../history-data';
 import { ExercisePanel } from '../../exercise-panel';
+import { ShowUnitToggle } from '@/components/show-unit-toggle';
 
 // History (spec Section 5): the past. Sessions by workout, and any exercise's
 // graph and records (the exercise panel). Logged sets can be edited or
 // deleted here, and records are worked out again by the database (spec
 // Section 10; confirmed by Nate, 20 Nov). Nothing else in History can be edited.
 export default function History() {
-  const { data, view, showInPanel } = usePlanner();
+  const { data, view, showInPanel, applyUnit } = usePlanner();
   const sb = browserClient();
   const [list, setList] = useState<SessionData[] | null>(null);
   const [workout, setWorkout] = useState('');
@@ -71,6 +72,7 @@ export default function History() {
             <option value="">All workouts</option>
             {names.map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
+          <ShowUnitToggle unit={view} userId={data.userId} onChange={applyUnit} />
           <span className="muted">{list === null ? 'Loading…' : `Showing ${rows.length} session${rows.length === 1 ? '' : 's'}${more ? ', newest first' : ''}`}</span>
         </div>
         <div className="pbox scroll">

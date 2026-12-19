@@ -87,10 +87,10 @@ test('a skin the account does not allow is not offered', async ({ page }) => {
   await expect(skin.getByRole('button', { name: 'Arcade' })).toHaveCount(0);
 });
 
-test('the totals unit and the coach link save', async ({ page }) => {
+test('the weights unit and the coach link save', async ({ page }) => {
   const email = await register(page, 'Unit Uma');
   await page.goto('/app/settings');
-  const units = page.getByRole('group', { name: 'Totals unit' });
+  const units = page.getByRole('group', { name: 'Show weights in' });
   await expect(units.getByRole('button', { name: 'Pounds' })).toHaveAttribute('aria-pressed', 'true');
   await units.getByRole('button', { name: 'Kilograms' }).click();
   await saved(page);
@@ -107,7 +107,7 @@ test('the totals unit and the coach link save', async ({ page }) => {
   expect((await profileRow(email)).coach_link).toBe('https://chatgpt.com/g/my-coach');
   await page.reload();
   await expect(page.getByRole('textbox', { name: 'Coach link' })).toHaveValue('https://chatgpt.com/g/my-coach');
-  await expect(page.getByRole('group', { name: 'Totals unit' }).getByRole('button', { name: 'Kilograms' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('group', { name: 'Show weights in' }).getByRole('button', { name: 'Kilograms' })).toHaveAttribute('aria-pressed', 'true');
   // Home's Open my coach link follows the saved link.
   await page.goto('/app');
 });
