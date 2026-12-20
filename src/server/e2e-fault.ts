@@ -3,7 +3,8 @@ import { headers } from 'next/headers';
 
 /**
  * Test hook for the browser tests of the loading and error screens
- * (tests/browser/loading-screens.spec.ts). Only when the test server sets
+ * (tests/browser/loading-screens.spec.ts and kept-pages.spec.ts), used by phone
+ * Settings, phone Coach and the planner's frame. Only when the test server sets
  * E2E_FAULTS=1, a request carrying the header `x-e2e-fault` is made slow
  * ("slow") or failed ("error"). On the live app the variable is never set,
  * so this does nothing.
