@@ -16,10 +16,11 @@ The live app runs at https://chalkandiron.vercel.app, built from `main`. Status:
 | `docs/LOG.md` | What was done and decided, by date |
 | `docs/SPEC.md` | The build specification: requirements, data model, coach connection, screens, theming, roadmap, acceptance tests and open decisions |
 | `docs/TECHNICAL_DESIGN.md` | The technical design: stack, database, connector contracts, sign-in, offline, timers, theme tokens, testing and open questions. Approved by Nate on 17 November 2026 |
-| `docs/MODEL_AND_EFFORT.md` | Which AI model and effort level to use at each stage |
+| `docs/CODE_MAP.md` | Where each part of the code lives |
+| `docs/MODEL_AND_EFFORT.md` | Which AI model and effort level to use, by kind of work and by phase |
 | `docs/COACH_INSTRUCTIONS.md` | Draft instructions a user pastes into their LLM project |
 | `docs/SETUP.md` | Steps for Nate: run the sign-in proof, then set up the real app |
-| `docs/STARTER_LIBRARY.md` | The starter library (version 2, 227 exercises, approved) and vocabulary, made from the data file |
+| `docs/STARTER_LIBRARY.md` | The starter library (version 3, 240 exercises: 227 lifts and 13 cardio, approved) and vocabulary, made from the data file |
 | `AGENTS.md` | The briefing for every agent: how to work with Nate, the rules and where to find things |
 | `src/` | The app: pages, server code and the shared rules |
 | `supabase/migrations/` | The database: tables, per-user rules, accounts and admin functions |

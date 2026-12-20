@@ -1,8 +1,21 @@
 # Model and effort guide
 
-Which AI model and how much thinking effort to use at each stage of Chalk and Iron. This is a standing instruction: switch according to this table and tell Nate what you switched to and why, in plain language. Pause and ask only when the work leaves its row (see "When work leaves its row").
+Which AI model and how much thinking effort to use at Chalk and Iron. This is a standing instruction: switch according to these tables and tell Nate what you switched to and why, in plain language. Pause and ask only when the work leaves its row (see "When work leaves its row").
 
-## The table
+## By kind of work (the one to use now)
+
+| Kind of work | Model | Effort |
+|---|---|---|
+| Screens and ordinary features | Sonnet 5.5 | Medium |
+| Hard spots: offline sync, the service worker, timers, connector sign-in, database changes and row-level security (who may see which rows) | Opus 5.5 | High |
+| Reviews, and the fresh check after fixes | Opus 5.5 | High |
+| Documents and mechanical changes | Sonnet 5.5 | Medium |
+
+A piece of work that mixes kinds goes to the higher row, or is split so each part gets its own (for example item 4 of the 17 Dec fix order: the loading screens on Sonnet, the service worker on Opus).
+
+## By phase
+
+The same rules, by stage. The history of how each phase was divided follows.
 
 | Stage | Model | Effort | Why |
 |---|---|---|---|
@@ -14,7 +27,7 @@ Which AI model and how much thinking effort to use at each stage of Chalk and Ir
 
 ## Phase 2: how the work divides (17 Nov 2026)
 
-Phase 2 holds more Opus work than any other phase. The rules above already decide it; this writes the split down. Nate agreed it on 17 November 2026.
+Phase 2 holds more Opus work than any other phase. The tables above already decide it; this writes the split down. Nate agreed it on 17 November 2026.
 
 1. **Opening session: Opus 5.5, high.** The items carried from the Phase 1 review (`docs/TECHNICAL_DESIGN.md` Section 10E, point 10):
    - the two account fixes (a reset that stays shut after its link is opened, and the 14-day clean-up on real Supabase), because they are sign-in and access work;
@@ -85,7 +98,7 @@ If the technical design is still in progress at midnight on 16 November:
 - **One session per stage.** Choose the model and effort when the session starts.
 - **Check your own model at the start.** Every session confirms its own model and effort against the table at the start, and says so if it is wrong.
 - **Choose a helper's model on purpose.** Any agent that starts another session, helper or subagent chooses its model and effort from the table explicitly (never by default inheritance) and tells Nate in one line what it chose and why.
-- **Hard spots go to a helper.** Offline sync, timers that survive a closed app, and connector sign-in are handed to an Opus 5.5 high-effort helper with a short brief. It reports back, then the phase carries on. Tell Nate when this happens.
+- **Hard spots go to a helper.** The hard spots in the first table (offline sync, the service worker, timers that survive a closed app, connector sign-in, database changes and row-level security) are handed to an Opus 5.5 high-effort helper with a short brief. It reports back, then the phase carries on. Tell Nate when this happens.
 - **Reviews are fresh.** Each phase ends with a new Opus 5.5 high-effort session that did not do the building. It checks the pull request against the spec and acceptance tests and reports to Nate in plain language before he accepts the phase.
 - **Review fixes are checked fresh too.** Fixes made after a phase's review are checked by a fresh Opus 5.5 high-effort session before Nate accepts the phase, unless Nate waives it.
 
