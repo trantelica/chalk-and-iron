@@ -112,6 +112,7 @@ These are the choices in this design that cost money, add an account, or change 
 | is_admin | yes/no | Default no. An admin can open the admin page. It gives no access to anyone else's training data |
 | account_status | 'active' or 'inactive' | An inactive account cannot sign in and its coach connection is refused. Its data is kept |
 | setup_done | list of text | Which walkthrough steps are finished |
+| tips_on | yes/no | Default yes. Settings > Getting started > Tips > Show tips (Section 14) |
 | delete_requested_at | timestamp or empty | Starts the 14-day grace period |
 | is_eval_account | yes/no | Default no. At most one account, the coach eval account (Section 9), marked by hand in the SQL Editor. Nobody can set it from the app |
 | notify_rest_alerts, notify_coach_cards | yes/no | Stage 5C (Section 7). Two of the three notification switches. Default on |
@@ -132,7 +133,7 @@ These are the choices in this design that cost money, add an account, or change 
 | cardio_plan | 'none', 'short' or 'sessions' (stage 5B, Nate, 30 Nov): "How much cardio should your coach plan?" None, Short warm-ups or finishers, or Sessions of its own. Asked on Coach setup and Profile and gyms (stage 5E, `IntakeForm`); the coach reads and proposes it (stage 5B) |
 | exercises_liked, exercises_to_avoid, how_to_coach_me | text, up to 2,000 characters each |
 
-**gyms**: `name`, `equipment` (list of text), `notes`, `is_default`, `archived_at`, `version`. The database allows only one default gym per user. The equipment list is free text, not picked from the equipment vocabulary, because gyms have things the vocabulary does not, such as a rower (decided 17 Nov, question 25).
+**gyms**: `name`, `equipment` (list of text), `notes`, `is_default`, `archived_at`, `version`, `contents_changed_at` (stamped by the database when the equipment or notes change after the gym is made; Section 14). The database allows only one default gym per user. The equipment list is free text, not picked from the equipment vocabulary, because gyms have things the vocabulary does not, such as a rower (decided 17 Nov, question 25).
 
 **invites**. One row per single-use link, whether it invites a new person or resets an existing account's sign-in. Only an admin can create one.
 
@@ -400,6 +401,8 @@ Records are not a separate table. They are worked out from `set_logs` for an exe
 **connector_calls**. A short log of connector use: `client_name`, `tool`, `ok`, `called_at`. No content is stored. It powers the "connection test" on the Coach setup page and a "last used" line in settings. From stage 4A it is written only through one guarded step, `record_connector_call`, which takes a coach's pass only, appends a row for the signed-in person stamped with the time now, and clears that person's rows older than 30 days.
 
 **weekly_checkins** (added 24 Nov). One row per user and week: `week_start` (a Monday) and `first_read_at`. Added the first time a coach reads that week's summary through `get_weekly_summary`, at any time, through the guarded step `record_weekly_checkin` (Section 3), which takes a coach's pass only, any date in the week, and refuses a week that has not started. It is kept as long as the account, unlike the short call log. Home marks those weeks, and "check-ins in a row" counts back from the most recent full week, unbroken.
+
+**intro_progress** (added 20 Dec, fix-order item 7a). One row per user and per tour part or tip (`item`): `shown_count`, `last_shown_at`, `done_at`, `used_at`, `replay_at`. Read by its owner only (not a coach pass); written only through `apply_changes` (kind `intro.mark`). What each column means, and what is worked out instead of kept, is Section 14.
 
 ### Housekeeping
 
@@ -1554,6 +1557,60 @@ From the fresh check of items 1 to 6 (PR #141); Nate approved all as recommended
 - **Start today saves today.** Home no longer passes the date it was made with. `StartCampaign` (`src/components/start-campaign.tsx`) gets the account's time zone and works out `trainingDay(new Date(), timeZone)` when the button is tapped, so a Home left open overnight, or a kept copy shown the next morning, starts the campaign today. Tests: `tests/rules/campaign-run.test.ts`, `tests/browser/input-from-coach.spec.ts` (the browser's clock is set two days back; the saved date follows it).
 - **A finished campaign no longer blocks Start today (decision A).** A campaign stays `active` after its last day until something ends it. `readyToStart` (`src/rules/campaign-run.ts`) now takes the training day and the account's shifts and marks the running campaign `over` with `campaignIsOver`; `canStartToday` offers the button when nothing runs or what runs is over. Starting then ends the old campaign through `startCampaignRun` (`src/lib/campaign-start.ts`), the routine the planner's Start now uses too: end the old one (only if still running), clear a finished campaign's overrides, set the new one running (only from draft or finished), then clear its old shifts. There is no single database request that changes two campaigns, and a new database function would have meant a live-database step for one rare tap, so the steps run in an order that is safe if the connection drops: if the new one cannot start, the old one is set running again; if even that is lost, the old one is finished and the new one still waits, and Home offers Start today again. Tests: `tests/campaign-start.test.ts`, `tests/rules/campaign-run.test.ts`, `tests/browser/input-from-coach.spec.ts`.
 - **The Show toggle offline** says "Not saved: no connection. Try again when you have signal." (`unitNotSaved`, `src/rules/units.ts`, using `isNetworkFailure` from cardio); any other failure says "Not saved. Try again." and the detail goes to the console.
+
+## 14. Feature introduction: the tour and tips (fix-order item 7, 20 Dec 2026)
+
+What it must do is `docs/SPEC.md` Section 5, "Feature introduction: the tour and tips" (every word approved by Nate, 18 Dec), and its acceptance tests in Section 8. It is built in two pull requests: **7a** (this section's data, rules and data access; Opus 5.5, high, because it changes the database) and **7b** (the cards and screens; Sonnet 5.5, medium), which builds only on what is listed here.
+
+### Data (migration `20261220000100_feature_introduction.sql`)
+
+The rule: keep only what the account's records cannot already show.
+
+| Kept | Where | Why it cannot be worked out |
+| --- | --- | --- |
+| A tour part finished or skipped, and when **Show the tour again** was last pressed | `intro_progress` rows `tour_home`, `tour_workout`: `done_at`, `replay_at` | Nothing else records seeing a card. A part plays again when `replay_at` is later than `done_at`. |
+| Each tip: how many times it showed, when it last showed, **Got it** | `intro_progress` rows, one per tip: `shown_count`, `last_shown_at`, `done_at` | "Three times in all" and "one tip a day across the phone and the planner" need the count and the last time. |
+| Each tip whose use no record shows: when its feature was first used | `intro_progress.used_at` | Opening set details, + Set, opening the tray, opening Stats, pausing, opening the planner, and changing the look and changing it back leave no trace in the account. |
+| **Show tips** | `profiles.tips_on` (on to start) | A setting. |
+| When a gym's equipment or notes (where its weights are kept, `src/rules/gym-weights.ts`) last changed after it was made | `gyms.contents_changed_at`, stamped by a trigger only | "Check your gym" needs "still as first made". `version` also rises when a gym is renamed or made the default, so it cannot tell. The trigger sees changes from the planner and from an accepted coach's card alike, and ignores any value written to it directly. |
+
+Worked out, not kept (`public.intro_facts()`): finished workouts (finished with at least one set logged, not ended by a day sent from the planner; the latest twelve ids come along so a phone does not count twice one it finished offline), a gym saved, any gym's contents changed, a workout added (the starter library has none, so any workout), an exercise added (`created_via` planner or proposal; not one a swap made), an exercise swapped (`session_exercises.swapped_from_exercise_id`), a superset broken (`session_blocks.broken_at`), cardio logged (`cardio_logs`), a coach that has called the connector successfully (`connector_calls.ok`), the skin and accent, the Get set up marks (`profiles.setup_done`), the date joined and the time zone.
+
+Security: `intro_progress` has row-level security; a person reads only their own rows, and a coach pass reads none (`app.can_write_uid()`). Nobody writes it directly. Every mark goes through `apply_changes` as a change of kind `intro.mark` (`{ item, event, at }`), handled by `app.intro_mark`, which checks the caller is the account it writes for. `intro_facts()` is security definer, filters every read by the caller, and refuses a coach pass. Both are in `CALLABLE_BY_SIGNED_IN` (`tests/db/fixtures.ts`). The table is exported with Your data as `tour_and_tips`, and goes with the account when it is deleted. The coach eval reset leaves it alone.
+
+**Merging marks.** Events: a tour part takes `done` and `replay`; a tip takes `shown`, `done` and `used`. The latest `done` and `replay` win, the earliest `used` wins, and each `shown` adds one, so marks from two devices or from a phone that was offline give the same result in any order. `apply_changes` remembers each change's id, so a showing sent twice counts once. A time from a phone clock running ahead is taken as the server's now. `applyMark` in `src/rules/intro.ts` merges exactly the same way.
+
+### Rules (`src/rules/intro.ts`)
+
+One call decides: `introNow(facts, moment, now)` returns `{ tour, tip }`.
+- **Part 1** plays on Home when it was never finished or skipped (or Show the tour again since) and Get set up is finished or hidden (`setupClosed`, the same test as the panel). Input from Coach's card is included only with a coach connected (`coachConnected`: a coach has called the connector, or Get set up saw one).
+- **Part 2** plays on the workout screen in the first workout (no finished workout yet), or the next one after Show the tour again, while an exercise waits for Start exercise, before any set, with the keypad closed. A first workout left without it does not bring it back in the second (spec Section 8).
+- **A tip** shows only with Show tips on; once two workouts are finished; if no tour part plays and nothing has shown in this visit; if no tip has shown on this training day (the day rolls over at 3:00 am in the account's time zone, as everywhere else), on the phone or the planner; on the workout screen only while an exercise waits for Start exercise or between sets, never with the keypad open or rest counting down; and only if it is not done (Got it, its feature used, or shown three times) and its moment has come. The first in the spec's table wins. The tour is not held back by any of the tips' limits.
+- The words: `TOUR_CARDS`, `TIPS` (with each tip's screens and its button on Home and in the planner), `TIP_BUTTON_LABEL`, `PLANNER_ADDRESS`. Settings > Getting started > Tips lists `TIPS` in order.
+- Tests: `tests/rules/intro.test.ts` (every tip's moment and "used", the limits, the tour, merging, offline), `tests/db/intro.test.ts` (security, merging, the facts, the gym stamp), `tests/supabase/intro.test.ts` (the same doors on Supabase's own local version).
+
+### Offline
+
+The phone records every mark through the outbox (`src/lib/outbox.ts`): kept in the phone's storage the moment it is made, sent with everything else when there is a connection. The phone also keeps its own copy of the facts (`ci2:<user>:intro`, `src/lib/intro-phone.ts`): the newest answer from the account plus every mark made on the phone since. `phoneFacts` picks the newer of the page's facts and that copy, so a page shown from the service worker's kept copy with no signal (older facts) never brings back a tip already dismissed; with fresh facts it adds the marks still waiting; and it counts workouts finished on the phone but not yet sent (`pendingWorkouts`), so "from the third workout on" holds at a gym with no signal. With no facts at all (a phone that never loaded them), nothing shows.
+
+### How 7b's screens use it
+
+- **Load** (server, with the page): `readIntroFacts(supabase)` from `src/lib/intro.ts` on Home (`src/app/app/page.tsx`), the workout page (`src/app/app/workout/page.tsx`), Settings and the planner's layout. If the read fails, pass `null`: the phone falls back to its copy, the planner shows nothing.
+- **Decide** (client): on the phone `introFactsOnPhone(userId, facts)` then `introNow(…)`; in the planner `introNow(facts, { screen: 'planner', shownThisVisit }, Date.now())`. Decide again when the moment changes (the workout screen builds a `WorkoutMoment` from its own state; each moment stays true while it lasts on screen: "just skipped" until the next exercise starts, "last planned set logged" until the exercise changes, "minutes away" from the last activity when the screen comes back into view).
+- **Record** on the phone with `markOnPhone(userId, [{ item, event }])`, in the planner with `markNow(browserClient(), …)`:
+  - a tip appears: `shown`; **Got it**: `done`; a tour part's **Done** or **Skip tour**: `done` (leaving mid-tour records nothing, so it plays again next visit);
+  - a feature used (`MARKED_WHEN_USED`): opening set details `set_details`, **+ Set** `add_set`, opening the tray `tray`, opening Stats `stats`, **Pause workout** `pause`, any planner page opening `planner` (once a visit is enough), changing the skin or accent in Settings or the planner `look`;
+  - **Show the tour again**: `TOUR_AGAIN`; **Show tips**: `setShowTips(sb, userId, on)` (a direct profile update, as the other settings are).
+- **Show**: a small card beside its control, with an arrow, never pushing the layout (spec Section 5). `tipFor(id, screen)` gives the words and the button; buttons on the phone: Log cardio, Open Settings, Open my coach, Use it on a computer; in the planner: Set up my gym and Check my gym (Profile and gyms), Open the Library. **Use it on a computer** in Settings shows `PLANNER_ADDRESS` with Copy and Share (`navigator.share`, the iPhone's share sheet); the workout tip's button does the same.
+
+### Own choices in 7a (open to Nate)
+
+- A **finished workout** for the counts is one finished with at least one set logged; a workout started and left (auto-finished with no set) and one ended by a day sent from the planner do not count.
+- An exercise a **swap** added to the library does not count as "added an exercise".
+- While a **tour part** plays, no tip shows in that visit.
+- "A coach **connected**" is a coach that has called the connector successfully, or Get set up having seen one; disconnecting later does not undo it.
+
+Later idea, not built: the coach connector knows nothing of the tour or tips. It could one day read which tips were shown, to avoid suggesting what the person already found.
 
 ## What happens next
 

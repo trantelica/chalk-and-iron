@@ -1342,10 +1342,26 @@ Report back "CN passed", or which step went wrong with a screenshot.
 
 Home's **Start today** now starts a campaign on the day you tap it, not the day Home was opened, and it also appears once the running campaign has had its last day (starting the new one ends the old one, as the planner's Start does). The planner's weight boxes now type in each exercise's own **Enter in** unit, like the phone. A page that failed is never kept as the phone's saved copy, and joining or a reset link clears saved pages from anyone before. No database change. The automatic tests cover the rest; these are the two things worth seeing yourself.
 
-### CO. On your computer and your iPhone, after the merge
+### CO. On your computer and your iPhone, after the merge (passed by Nate, 20 Dec)
 
-1. [ ] **Planner weight boxes.** On your computer open https://chalkandiron.vercel.app/planner/history. Above the list tap **Show: kg**. Click a past session that has a lift you type in pounds, and click **Edit** on one of its sets. **Passes:** the box says **Weight (lb)** and holds the weight as you typed it, while the set rows above show kg. Click **Cancel**, then tap **Show: lb** to put it back.
-2. [ ] **Start today after a campaign's last day.** Skip this step if a campaign is running for real (the planner's **Active** tab shows a campaign with **End campaign**); the automatic tests already cover it. Otherwise, on your computer open https://chalkandiron.vercel.app/planner/library/campaigns, click **New campaign**, type `Test Old` and click **OK**, and set **Weeks** to **1**. Click **New campaign** again and type `Test Next`. Click the **Active** tab, choose **Test Old** under **Campaign**, set **Start date** to **Dec 7, 2026**, click **Start** and **OK**.
-3. [ ] On your iPhone open Chalk and Iron. **Passes:** Home says "Test Next is ready. Test Old has had its last day." with a **Start today** button. Tap it: the question reads "Week 1 is this week. Start Test Next? Test Old has had its last day and will end." Tap **OK**: Home shows **Test Next · Week 1 of 4**. To tidy up, on your computer open **Active** and click **End campaign**, then **OK** (both test campaigns stay in the Library as Finished; there is no delete).
+1. [x] **Planner weight boxes.** On your computer open https://chalkandiron.vercel.app/planner/history. Above the list tap **Show: kg**. Click a past session that has a lift you type in pounds, and click **Edit** on one of its sets. **Passes:** the box says **Weight (lb)** and holds the weight as you typed it, while the set rows above show kg. Click **Cancel**, then tap **Show: lb** to put it back.
+2. [x] **Start today after a campaign's last day.** Skip this step if a campaign is running for real (the planner's **Active** tab shows a campaign with **End campaign**); the automatic tests already cover it. Otherwise, on your computer open https://chalkandiron.vercel.app/planner/library/campaigns, click **New campaign**, type `Test Old` and click **OK**, and set **Weeks** to **1**. Click **New campaign** again and type `Test Next`. Click the **Active** tab, choose **Test Old** under **Campaign**, set **Start date** to **Dec 7, 2026**, click **Start** and **OK**.
+3. [x] On your iPhone open Chalk and Iron. **Passes:** Home says "Test Next is ready. Test Old has had its last day." with a **Start today** button. Tap it: the question reads "Week 1 is this week. Start Test Next? Test Old has had its last day and will end." Tap **OK**: Home shows **Test Next · Week 1 of 4**. To tidy up, on your computer open **Active** and click **End campaign**, then **OK** (both test campaigns stay in the Library as Finished; there is no delete).
 
 Report back "CO passed", or which step went wrong with a screenshot.
+
+## 60. The tour and tips: the data (20 December 2026)
+
+The first half of the feature introduction (fix-order item 7a). It adds, with each account, what the tour and tips need to remember: which part of the tour was finished, and for each tip how often it showed, whether you pressed Got it, and whether you have used its feature. It also adds the **Show tips** setting (on to start), and a note on each gym of when its equipment or weights were last changed, for the "Check your gym" tip. Nothing shows on screen yet: the cards and screens come in the next pull request (7b). Only you can see your own; a coach can see none of it.
+
+### CP. Supabase SQL Editor, **before** merging
+
+**Run this just before you say yes to the merge.** It only adds things; nothing you have is changed or removed, and the live app you have now keeps working once it has run.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [ ] [`20261220000100_feature_introduction.sql`](https://github.com/trantelica/chalk-and-iron/blob/feat/intro-data/supabase/migrations/20261220000100_feature_introduction.sql) It should end with "Success. No rows returned". Safe to run more than once.
+
+After the merge it is also at `.../blob/main/supabase/migrations/20261220000100_feature_introduction.sql`. Nothing to check on the iPhone afterwards: there is nothing to see until 7b, and the automatic tests check the data and who can read it.
+
+Report back "CP done", or the message the SQL Editor showed if it was not "Success".

@@ -14,7 +14,7 @@ import type { SetType } from './workout';
 import { logFromRow, planFromRow, planRow } from './cardio';
 
 export type ChangeKind = 'session.put' | 'set.put' | 'set.delete' | 'session.finish_other' | 'rest.set' | 'display_unit.put' | 'note.put'
-  | 'exercise.create' | 'exercise.confirm';
+  | 'exercise.create' | 'exercise.confirm' | 'intro.mark';
 
 export interface Change {
   id: string; // made on the phone; the server remembers it, so a resend does nothing
