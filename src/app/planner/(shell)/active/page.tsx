@@ -7,7 +7,7 @@ import {
   workoutRowFrom, activationNeedsConfirm, campaignEndDate, campaignIsOver, nextBlankWeek, dateOfCampaignDay, effectiveRows, maxPlanWeight, overrideChange, overridesAny, planFromRows, rowBudget, sendSummary, typedToPounds, viewWeight,
   type OverrideField, type OverrideRow, type WorkoutRow,
 } from '@/rules/planner';
-import { fromPounds } from '@/rules/units';
+import { boxUnit, boxValue } from '@/rules/units';
 import { plainError, usePlanner, type Ovr } from '../../planner-data';
 import { cardioText } from '@/rules/cardio';
 import { WeekStrip } from '@/components/week-strip';
@@ -18,6 +18,7 @@ import { ExercisePanel } from '../../exercise-panel';
 import { ProposalCards } from '@/components/proposal-cards';
 import { todayState } from '../../today-check';
 import { startQuestion } from '@/rules/campaign-run';
+import { startCampaignRun } from '@/lib/campaign-start';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const pretty = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -105,18 +106,17 @@ export default function Active() {
     const fresh = startPick.status === 'finished';
     if (!window.confirm(startQuestion(startPick.name, startOn, other, fresh))) return;
     const prev = data.campaigns.find((x) => x.status === 'active' && x.id !== startPick.id);
-    // In this order, so a dropped connection part-way never leaves a campaign without its
-    // shifts while still finished: end the other, clear the last run's overrides, activate,
-    // and only then clear the last run's shifts.
-    if (prev && !(await step(() => sb.from('campaigns').update({ status: 'finished' }).eq('id', prev.id)))) return;
-    const rollBack = async () => { if (prev) { await sb.from('campaigns').update({ status: 'active' }).eq('id', prev.id); await reload(); } };
-    if (fresh) {
-      const ids = data.days.filter((d) => d.campaign_id === startPick.id).map((d) => d.id);
-      if (ids.length && !(await step(() => sb.from('campaign_day_overrides').delete().in('campaign_day_id', ids)))) { await rollBack(); return; }
-    }
-    const ok = await step(() => sb.from('campaigns').update({ status: 'active', start_date: startOn }).eq('id', startPick.id));
-    if (!ok) { await rollBack(); return; }
-    if (data.shifts.some((x) => x.campaign_id === startPick.id)) await step(() => sb.from('campaign_shifts').delete().eq('campaign_id', startPick.id));
+    // The same routine as Home's Start today (src/lib/campaign-start.ts): end the other, clear the
+    // last run's overrides, activate, and only then clear the last run's shifts.
+    setMsg(''); setNote('');
+    const r = await startCampaignRun(sb, {
+      id: startPick.id, startDate: startOn, endsId: prev?.id ?? null, fresh,
+      dayIds: data.days.filter((d) => d.campaign_id === startPick.id).map((d) => d.id),
+      hasShifts: data.shifts.some((x) => x.campaign_id === startPick.id),
+    });
+    if (r.error) setMsg(plainError(r.error));
+    await reload();
+    if (!r.started) return;
     setWeek(1);
     setNote(`${startPick.name} is running from ${pretty(startOn)}.`);
   }
@@ -239,13 +239,15 @@ export default function Active() {
             <>
               <div className="scroll">
                 <table>
-                  <thead><tr><th>#</th><th>Exercise</th><th>Sets</th><th>Reps</th><th>Weight ({view})</th><th>Rest s</th><th>Superset</th><th>Budget</th></tr></thead>
+                  <thead><tr><th>#</th><th>Exercise</th><th>Sets</th><th>Reps</th><th>Weight</th><th>Rest s</th><th>Superset</th><th>Budget</th></tr></thead>
                   <tbody>
                     {eff.map((r, i) => {
                       const ex = exById.get(r.exerciseId);
                       const libEx = r.library.exerciseId ? exById.get(r.library.exerciseId) : null;
                       const bwEx = ex?.default_unit === 'bw';
-                      const shown = r.weightLb === null ? null : r.weightUnit === view ? r.weightValue : fromPounds(r.weightLb, view);
+                      // Typed in the exercise's own Enter in unit, as on the phone; shown afterward in Show weights in (spec rule 4, Nate, 20 Dec).
+                      const unit = boxUnit(ex?.default_unit ?? view, data.entryUnits[r.exerciseId], view);
+                      const shown = r.weightLb === null ? null : boxValue(r.weightLb, { value: r.weightValue, unit: r.weightUnit }, unit);
                       return (
                         <tr key={r.id}>
                           <td>{i + 1}</td>
@@ -276,8 +278,11 @@ export default function Active() {
                           </td>
                           <td>
                             {bwEx ? <span className="muted">BW</span> : (
-                              <NumCell value={shown} blank label={`Weight of row ${i + 1} this day in ${view}`} min={0} max={maxPlanWeight(view)} step={0.5} width={80} placeholder="last weight"
-                                onSave={(v) => change(r.id, 'weight', v === null ? null : { lb: typedToPounds(v, view), value: v, unit: view })} />
+                              <span className="row tight">
+                                <NumCell value={shown} blank label={`Weight of row ${i + 1} this day in ${unit}`} min={0} max={maxPlanWeight(unit)} step={0.5} width={80} placeholder="last weight"
+                                  onSave={(v) => change(r.id, 'weight', v === null ? null : { lb: typedToPounds(v, unit), value: v, unit })} />
+                                <span className="muted">{unit}</span>
+                              </span>
                             )}
                             {r.library.weight && r.weightLb !== null && <div className="override-note">{viewWeight(r.weightLb, view)} (library: last weight used)</div>}
                           </td>

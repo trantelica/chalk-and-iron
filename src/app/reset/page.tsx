@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { readCodeFromLink, signInWithTokenAndCreatePasskey } from '@/components/passkey';
+import { forgetKeptPages } from '@/lib/phone-store';
 
 export default function Reset() {
   const [busy, setBusy] = useState(false);
@@ -13,6 +14,8 @@ export default function Reset() {
     if (r.error) { setError(r.error); setBusy(false); return; }
     const { problem } = await signInWithTokenAndCreatePasskey(r.tokenHash);
     if (problem) setError(problem);
+    // Signed in without the sign-in page: drop any kept phone pages of whoever used this browser before.
+    await forgetKeptPages();
     window.location.assign('/app');
   }
   return (

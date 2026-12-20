@@ -9,11 +9,26 @@
 //    waits for the network as long as it takes. The app's code files never
 //    change once published (their names change instead), and every one a kept
 //    page has used is kept too, so a kept page still finds its code.
+//    Only a page that finished for a signed-in person is kept. Since the
+//    loading screens, the server answers "200 OK" before it knows whether the
+//    page worked, so an error screen or a jump to sign-in also arrives as 200.
+//    Each phone page therefore ends with a small marker (PageReady,
+//    src/components/page-ready.tsx) that is in the page only when the page
+//    itself finished: it is drawn after the sign-in check, inside the part
+//    the error screen replaces. A page without the marker is shown as it is,
+//    but never kept.
 // 3. Never shows one person's kept page to another: sign-out clears the kept
-//    copy (src/lib/phone-store.ts, clearPhoneCopy), and any visit to the
-//    sign-in page clears the kept pages, as when a sign-in ran out and the
-//    server sent the phone there.
-const CACHE = 'ci-app-v1';
+//    copy (src/lib/phone-store.ts, clearPhoneCopy); any visit to a page where
+//    someone signs in (sign-in, joining from an invite, a reset link) clears
+//    the kept pages, as when a sign-in ran out and the server sent the phone
+//    there; and joining or a reset clears them again once signed in
+//    (forgetKeptPages), before the new person reaches the app.
+// The name changed when the marker came in (fresh check, 20 Dec), so pages
+// kept before it, which may be error screens, are dropped on the next open.
+const CACHE = 'ci-app-v2';
+
+/** In a phone page's text only when the page finished for a signed-in person (src/components/page-ready.tsx). */
+const READY_MARK = 'data-ci-page="ready"';
 
 /** How long a phone page waits for the network before showing the kept copy. */
 const PAGE_WAIT_MS = 2500;
@@ -22,6 +37,23 @@ const isPhonePage = (path) => path === '/app' || path.startsWith('/app/');
 
 /** Only a plain, successful answer from this site is kept. */
 const keepable = (res) => !!res && res.ok && !res.redirected && res.type === 'basic';
+
+/**
+ * Whether a successful answer is a page worth keeping: one that finished, so
+ * carries the marker, and holds no jump elsewhere (a sign-in that ran out).
+ * Reads a copy of the answer, so the answer itself can still be kept.
+ */
+async function finished(res) {
+  try {
+    const text = await res.clone().text();
+    return text.includes(READY_MARK) && !text.includes('NEXT_REDIRECT');
+  } catch {
+    return false;
+  }
+}
+
+/** Pages where someone signs in: the kept pages of whoever used the phone before are dropped. */
+const isSignInPage = (path) => ['/signin', '/register', '/reset'].some((p) => path === p || path.startsWith(`${p}/`));
 
 /** The same kept copy as before (not replaced, not cleared by a sign-out meanwhile). */
 const sameCopy = (a, b) => !!a && !!b && a.headers.get('date') === b.headers.get('date');
@@ -34,6 +66,7 @@ const sameCopy = (a, b) => !!a && !!b && a.headers.get('date') === b.headers.get
  * - keep(res): saves a fresh page that is being shown;
  * - keepLater(res, copy): saves a fresh page that arrived after the kept copy
  *   was shown, only if that copy is still the one saved.
+ * Either is called only for a page that finished (see `finished`).
  * Returns `shown` (what the screen gets, as soon as it is known) and `settled`
  * (when the saving is over, for event.waitUntil).
  */
@@ -42,8 +75,10 @@ function pageWork({ network, kept, wait, keep, keepLater }) {
   let settle;
   const settled = new Promise((r) => { settle = r; });
   const done = (p) => { Promise.resolve(p).catch(() => {}).then(() => settle()); };
+  // Saves an answer only if it is a page that finished (read in the background).
+  const ifFinished = async (res, save) => { if (await finished(res)) await save(res); };
   // A fresh page being shown: saved alongside, never holding the screen back.
-  const fresh = (res) => { done(keepable(res) ? keep(res.clone()) : null); return res; };
+  const fresh = (res) => { done(keepable(res) ? ifFinished(res.clone(), keep) : null); return res; };
   const shown = (async () => {
     const first = await Promise.race([net, wait.then(() => ({ slow: true }))]);
     // The network answered in time: exactly as before the limit existed.
@@ -57,7 +92,7 @@ function pageWork({ network, kept, wait, keep, keepLater }) {
     }
     if (copy) {
       // Slow: the kept copy now; the fresh page, when it comes, replaces it for next time.
-      done(net.then((late) => (keepable(late.res) ? keepLater(late.res.clone(), copy) : null)));
+      done(net.then((late) => (keepable(late.res) ? ifFinished(late.res.clone(), (r) => keepLater(r, copy)) : null)));
       return copy;
     }
     // Slow, and nothing kept: wait for the network, however long.
@@ -103,8 +138,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Someone is signing in: no kept page from whoever used the phone before.
-  if (req.mode === 'navigate' && url.pathname === '/signin') {
+  // Someone is signing in, joining or resetting: no kept page from whoever used the phone before.
+  if (req.mode === 'navigate' && isSignInPage(url.pathname)) {
     event.waitUntil(forgetPhonePages().catch(() => {}));
     return;
   }

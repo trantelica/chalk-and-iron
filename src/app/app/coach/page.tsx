@@ -6,6 +6,8 @@ import { BackToWorkout, CoachTopLinks } from '@/components/back-to-workout';
 import { ProposalCards } from '@/components/proposal-cards';
 import { safeCoachLink } from '@/rules/coach-intake';
 import { CoachGuide } from '@/components/coach-guide';
+import { PageReady } from '@/components/page-ready';
+import { e2eFault } from '@/server/e2e-fault';
 
 // The phone's Coach screen (spec Section 5, "Phone: Input from Coach"): says where
 // the coach lives, and lists Input from Coach, newest first, above everything else, with their status.
@@ -13,6 +15,9 @@ import { CoachGuide } from '@/components/coach-guide';
 // changed and what did not.
 export default async function CoachScreen() {
   const supabase = await serverClient();
+  // Test hook only (does nothing on the live app): lets the loading-screen browser test slow this page,
+  // so its check on the Coach loading screen never depends on how fast the page happens to load.
+  await e2eFault();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect(signInPath('/app/coach'));
   const { data: p } = await supabase.from('profiles').select('coach_link').maybeSingle();
@@ -32,6 +37,7 @@ export default async function CoachScreen() {
       <CoachGuide link={link} />
       <BackLink />
       <BackToWorkout userId={auth.user.id} />
+      <PageReady />
     </main>
   );
 }

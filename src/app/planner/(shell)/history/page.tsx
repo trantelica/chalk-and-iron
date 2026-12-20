@@ -1,7 +1,7 @@
 'use client';
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
-import { fromPounds } from '@/rules/units';
+import { boxUnit, boxValue, type WeightUnit } from '@/rules/units';
 import { mmss, RECORD_LABEL, type RecordType } from '@/rules/workout';
 import { cardioText } from '@/rules/cardio';
 import { ExName } from '@/components/heart';
@@ -117,6 +117,12 @@ function SessionDetail({ s, view, onDetails, apply }: {
   const { data } = usePlanner();
   const cardioIds = useMemo(() => new Set(data.exercises.filter((x) => x.is_cardio).map((x) => x.id)), [data.exercises]);
   const running = s.session.status === 'active';
+  // The unit a set's weight box types in: its exercise's Enter in unit, as on the phone.
+  const entryOf = (exerciseId: string, set: LoggedSet): WeightUnit => {
+    const typed: WeightUnit = set.enteredUnit === 'kg' ? 'kg' : set.enteredUnit === 'lb' ? 'lb' : view;
+    const ex = data.exercises.find((x) => x.id === exerciseId);
+    return ex ? boxUnit(ex.default_unit, data.entryUnits[exerciseId], typed) : typed;
+  };
   const blockOf = (seId: string) => {
     const e = s.exercises.find((x) => x.id === seId);
     return e ? { block: e.block_id, members: s.exercises.filter((x) => x.block_id === e.block_id).map((x) => x.id) } : null;
@@ -150,7 +156,7 @@ function SessionDetail({ s, view, onDetails, apply }: {
               <button className="btn small" onClick={() => onDetails(e.exercise_id)}>Graph and records</button>
             </div>
             {sets.length === 0 ? <div className="muted">No sets logged.</div> : sets.map((st) => (
-              <SetRow key={st.id + st.reps + (st.lb ?? '') + st.type + (st.rpe ?? '')} set={st} view={view} locked={running} onDelete={() => del(st)}
+              <SetRow key={st.id + st.reps + (st.lb ?? '') + st.type + (st.rpe ?? '')} set={st} view={view} entry={entryOf(e.exercise_id, st)} locked={running} onDelete={() => del(st)}
                 onSave={(d) => apply([{ kind: 'set.put', data: { id: st.id, session_exercise_id: st.sessionExerciseId, set_number: st.setNumber, logged_at: st.loggedAt, ...d } }])} />
             ))}
           </div>
@@ -160,11 +166,13 @@ function SessionDetail({ s, view, onDetails, apply }: {
   );
 }
 
-function SetRow({ set, view, locked, onSave, onDelete }: {
-  set: LoggedSet; view: ViewUnit; locked: boolean; onDelete: () => void; onSave: (d: Record<string, unknown>) => Promise<boolean>;
+// A set is shown in the account's Show weights in unit, and edited in its
+// exercise's own Enter in unit, as on the phone (spec rule 4, Nate, 20 Dec).
+function SetRow({ set, view, entry, locked, onSave, onDelete }: {
+  set: LoggedSet; view: ViewUnit; entry: WeightUnit; locked: boolean; onDelete: () => void; onSave: (d: Record<string, unknown>) => Promise<boolean>;
 }) {
   const bw = set.enteredUnit === 'bw';
-  const shown = bw ? '' : String(set.enteredUnit === view ? set.enteredValue : fromPounds(set.lb ?? 0, view));
+  const shown = bw ? '' : String(boxValue(set.lb ?? 0, { value: set.enteredValue, unit: set.enteredUnit }, entry));
   const [editing, setEditing] = useState(false);
   const [w, setW] = useState(shown);
   const [reps, setReps] = useState(String(set.reps));
@@ -185,7 +193,7 @@ function SetRow({ set, view, locked, onSave, onDelete }: {
     else {
       const v = Number(w);
       if (!Number.isFinite(v) || v < 0 || w.trim() === '') { window.alert('A weight must be zero or more.'); return; }
-      weight = { weight_lb: typedToPounds(v, view), entered_value: v, entered_unit: view };
+      weight = { weight_lb: typedToPounds(v, entry), entered_value: v, entered_unit: entry };
     }
     setBusy(true);
     const ok = await onSave({ ...weight, reps: n, set_type: type, rpe: r });
@@ -218,7 +226,7 @@ function SetRow({ set, view, locked, onSave, onDelete }: {
   return (
     <div className="row set-edit editing" role="group" aria-label={`Editing set ${set.setNumber}`}>
       <span className="muted set-no">Set {set.setNumber}</span>
-      {bw ? <span>1 BW</span> : <label className="inline">Weight ({view})<input type="number" min={0} step="0.5" value={w} aria-label={label(`Weight in ${view}`)} onChange={(e) => setW(e.target.value)} /></label>}
+      {bw ? <span>1 BW</span> : <label className="inline">Weight ({entry})<input type="number" min={0} step="0.5" value={w} aria-label={label(`Weight in ${entry}`)} onChange={(e) => setW(e.target.value)} /></label>}
       <label className="inline">Reps<input type="number" min={1} value={reps} aria-label={label('Reps')} onChange={(e) => setReps(e.target.value)} /></label>
       <label className="inline">Type<select value={type} aria-label={label('Type')} onChange={(e) => setType(e.target.value as LoggedSet['type'])}>
         <option value="warm_up">Warm-up</option><option value="working">Working</option><option value="drop">Drop set</option>

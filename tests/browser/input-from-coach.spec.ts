@@ -2,17 +2,21 @@
 // called "Input from Coach" (phone Home, the Coach screen, the planner's tab),
 // the Coach screen shows the cards above its about panel and the examples, and
 // Home offers Start today for a campaign waiting to start (newest draft only;
-// no button while another campaign runs; the confirm; Week 1 shows after).
+// no button while another campaign still has days left; the confirm; Week 1
+// shows after). Once the running campaign has had its last day, Start today
+// ends it and starts the new one (Nate, 20 Dec). The start date is the
+// training day when the button is tapped, not when Home was made.
 import { expect, test } from '@playwright/test';
 import { register, sql } from './helpers';
+import { addDays, trainingDay } from '../../src/rules/days';
 
 async function userId(email: string) {
   return (await sql<{ id: string }>('select id from public.profiles where lower(email) = lower($1)', [email]))[0].id;
 }
-async function draft(me: string, name: string, createdAt: string, status = 'draft') {
+async function draft(me: string, name: string, createdAt: string, status = 'draft', startDate = '2026-01-05') {
   const id = (await sql<{ id: string }>(
-    `insert into public.campaigns (user_id, name, start_date, week_count, status, created_at) values ($1, $2, '2026-01-05', 4, $3, $4) returning id`,
-    [me, name, status, createdAt],
+    `insert into public.campaigns (user_id, name, start_date, week_count, status, created_at) values ($1, $2, $5, 4, $3, $4) returning id`,
+    [me, name, status, createdAt, startDate],
   ))[0].id;
   return id;
 }
@@ -76,9 +80,48 @@ test('Home offers only the newest waiting campaign; Start today asks first, then
 
 test('with a campaign running, Home says when the waiting one can start and has no button', async ({ page }) => {
   const me = await userId(await register(page, 'Start Rae'));
-  await draft(me, 'Running Block', '2026-11-01T10:00:00Z', 'active');
+  // Started a week ago, four weeks long: days left.
+  await draft(me, 'Running Block', '2026-11-01T10:00:00Z', 'active', addDays(new Date().toISOString().slice(0, 10), -7));
   await draft(me, 'Waiting Block', '2026-12-10T10:00:00Z');
   await page.goto('/app');
   await expect(page.getByRole('region', { name: 'Campaign ready' })).toContainText('is ready. It can start after Running Block ends.');
   await expect(page.getByRole('button', { name: 'Start today' })).toHaveCount(0);
+});
+
+test('once the running campaign has had its last day, Start today ends it and starts the waiting one', async ({ page }) => {
+  const me = await userId(await register(page, 'Start Uma'));
+  // Four weeks from 5 Jan 2026: long over, but still marked running until something ends it.
+  const old = await draft(me, 'Old Block', '2026-01-01T10:00:00Z', 'active');
+  const next = await draft(me, 'Next Block', '2026-12-10T10:00:00Z');
+  await page.goto('/app');
+  const panel = page.getByRole('region', { name: 'Campaign ready' });
+  await expect(panel).toContainText('Next Block is ready. Old Block has had its last day.');
+  let asked = '';
+  page.once('dialog', (d) => { asked = d.message(); void d.accept(); });
+  await panel.getByRole('button', { name: 'Start today' }).click();
+  await expect(page.getByText('Next Block · Week 1 of 4')).toBeVisible();
+  expect(asked).toBe('Week 1 is this week. Start Next Block? Old Block has had its last day and will end.');
+  const rows = await sql<{ id: string; status: string }>('select id, status from public.campaigns where id = any($1)', [[old, next]]);
+  expect(rows.find((r) => r.id === old)!.status).toBe('finished');
+  expect(rows.find((r) => r.id === next)!.status).toBe('active');
+  await expect(page.getByRole('region', { name: 'Campaign ready' })).toHaveCount(0);
+});
+
+test('Start today saves the training day when it is tapped, not the day Home was made', async ({ page }) => {
+  const email = await register(page, 'Start Vic');
+  const me = await userId(email);
+  const next = await draft(me, 'Clock Block', '2026-12-10T10:00:00Z');
+  const zone = (await sql<{ time_zone: string }>('select time_zone from public.profiles where id = $1', [me]))[0].time_zone;
+  // The phone's clock says two days ago while the server made Home for today: the saved date follows the
+  // phone's clock at the tap, as for a Home left open overnight or a kept copy shown the next morning.
+  const tapped = new Date(Date.now() - 2 * 86400_000);
+  await page.clock.setFixedTime(tapped);
+  await page.goto('/app');
+  const panel = page.getByRole('region', { name: 'Campaign ready' });
+  page.once('dialog', (d) => { void d.accept(); });
+  await panel.getByRole('button', { name: 'Start today' }).click();
+  await expect.poll(async () => (await sql<{ status: string }>('select status from public.campaigns where id = $1', [next]))[0].status).toBe('active');
+  const row = (await sql<{ start_date: string }>(`select to_char(start_date, 'YYYY-MM-DD') as start_date from public.campaigns where id = $1`, [next]))[0];
+  expect(row.start_date).toBe(trainingDay(tapped, zone));
+  expect(row.start_date).not.toBe(trainingDay(new Date(), zone));
 });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { campaignStatusLine, countsForDay, readyLine, readyToStart, startQuestion, startTodayQuestion } from '../../src/rules/campaign-run';
+import { readFileSync } from 'node:fs';
+import { campaignStatusLine, canStartToday, countsForDay, readyLine, readyToStart, startQuestion, startTodayQuestion } from '../../src/rules/campaign-run';
 
 describe('the plain status line of a campaign (Library)', () => {
   it('says Draft, Running since, and plain Finished', () => {
@@ -40,20 +41,46 @@ describe('which finished workouts mark a day Done (one rule everywhere)', () => 
 });
 
 describe('a campaign waiting to start on Home (Input from Coach)', () => {
-  const c = (id: string, name: string, status: string, created_at: string) => ({ id, name, status, created_at });
+  const c = (id: string, name: string, status: string, created_at: string, start_date = '2026-11-30', week_count = 4) => ({ id, name, status, created_at, start_date, week_count });
+  const today = '2026-12-20';
   it('shows nothing with no draft, and only the newest draft with several', () => {
-    expect(readyToStart([])).toBeNull();
-    expect(readyToStart([c('1', 'Old', 'finished', '2026-11-01'), c('2', 'Running', 'active', '2026-11-02')])).toBeNull();
-    const r = readyToStart([c('1', 'First', 'draft', '2026-12-01T10:00:00Z'), c('2', 'Second', 'draft', '2026-12-05T10:00:00Z'), c('3', 'Third', 'draft', '2026-12-03T10:00:00Z')]);
-    expect(r).toEqual({ draft: { id: '2', name: 'Second' }, runningName: null });
+    expect(readyToStart([], today)).toBeNull();
+    expect(readyToStart([c('1', 'Old', 'finished', '2026-11-01'), c('2', 'Running', 'active', '2026-11-02')], today)).toBeNull();
+    const r = readyToStart([c('1', 'First', 'draft', '2026-12-01T10:00:00Z'), c('2', 'Second', 'draft', '2026-12-05T10:00:00Z'), c('3', 'Third', 'draft', '2026-12-03T10:00:00Z')], today);
+    expect(r).toEqual({ draft: { id: '2', name: 'Second' }, running: null });
+    expect(canStartToday(r!.running)).toBe(true);
   });
-  it('names the running campaign when one runs, so Home shows no button', () => {
-    const r = readyToStart([c('1', 'Next Block', 'draft', '2026-12-05'), c('2', 'Strength Block', 'active', '2026-11-02')]);
-    expect(r).toEqual({ draft: { id: '1', name: 'Next Block' }, runningName: 'Strength Block' });
+  it('with a campaign that still has days left: names it, and Home shows no button', () => {
+    // Four weeks from Mon 30 Nov: the last day is Sun 27 Dec.
+    const r = readyToStart([c('1', 'Next Block', 'draft', '2026-12-05'), c('2', 'Strength Block', 'active', '2026-11-02')], today);
+    expect(r).toEqual({ draft: { id: '1', name: 'Next Block' }, running: { id: '2', name: 'Strength Block', over: false } });
+    expect(canStartToday(r!.running)).toBe(false);
+    // Its last day still counts as a day left.
+    expect(readyToStart([c('1', 'Next', 'draft', '2026-12-05'), c('2', 'Strength', 'active', '2026-11-02')], '2026-12-27')!.running!.over).toBe(false);
+  });
+  it('once the running campaign has had its last day: Start today is offered, and ends it (decision A, 20 Dec)', () => {
+    const r = readyToStart([c('1', 'Next Block', 'draft', '2026-12-05'), c('2', 'Strength Block', 'active', '2026-11-02')], '2026-12-28');
+    expect(r!.running).toEqual({ id: '2', name: 'Strength Block', over: true });
+    expect(canStartToday(r!.running)).toBe(true);
+  });
+  it('counts a shifted (blank) week of the running campaign', () => {
+    const camps = [c('1', 'Next', 'draft', '2026-12-05'), c('2', 'Strength', 'active', '2026-11-02')];
+    const shifts = [{ campaign_id: '2', blank_week_starts_on: '2026-12-07' }, { campaign_id: '1', blank_week_starts_on: '2026-12-14' }];
+    expect(readyToStart(camps, '2026-12-28', shifts)!.running!.over).toBe(false);
+    expect(readyToStart(camps, '2027-01-04', shifts)!.running!.over).toBe(true);
   });
   it('uses the plain words', () => {
     expect(readyLine('Strength Block', null)).toBe('Strength Block is ready.');
-    expect(readyLine('Next Block', 'Strength Block')).toBe('Next Block is ready. It can start after Strength Block ends.');
+    expect(readyLine('Next Block', { name: 'Strength Block', over: false })).toBe('Next Block is ready. It can start after Strength Block ends.');
+    expect(readyLine('Next Block', { name: 'Strength Block', over: true })).toBe('Next Block is ready. Strength Block has had its last day.');
     expect(startTodayQuestion('Strength Block')).toBe('Week 1 is this week. Start Strength Block?');
+    expect(startTodayQuestion('Next Block', 'Strength Block')).toBe('Week 1 is this week. Start Next Block? Strength Block has had its last day and will end.');
+  });
+  it('Home works out today when Start today is tapped, never from the page (fresh check, 20 Dec)', () => {
+    const home = readFileSync('src/app/app/page.tsx', 'utf8');
+    const button = readFileSync('src/components/start-campaign.tsx', 'utf8');
+    expect(home).not.toMatch(/<StartCampaign[^>]*today=/);
+    expect(button).not.toMatch(/today\s*[:}]\s*\{?\s*today|today: string/);
+    expect(button).toMatch(/startDate: trainingDay\(new Date\(\), timeZone\)/);
   });
 });

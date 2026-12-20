@@ -36,6 +36,8 @@ export interface Data {
   userId: string; timeZone: string;
   terms: Term[]; exercises: Ex[]; alternates: Alt[]; workouts: Wk[]; items: Item[];
   campaigns: Camp[]; days: Day[]; overrides: Ovr[]; shifts: Shift[];
+  /** Each exercise's Enter in unit picked on the phone (`exercise_display_units`); the planner's weight boxes type in it. */
+  entryUnits: Record<string, 'lb' | 'kg'>;
 }
 
 interface Ctx {
@@ -83,7 +85,7 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
       for (const o of [...order, 'id']) q = q.order(o);
       return q.range(from, to) as unknown as PromiseLike<{ data: T[] | null; error: { message: string } | null }>;
     });
-    const [auth, prof, terms, ex, alts, wk, items, camps, days, ovr, shifts] = await Promise.all([
+    const [auth, prof, terms, ex, alts, wk, items, camps, days, ovr, shifts, units] = await Promise.all([
       sb.auth.getUser(),
       sb.from('profiles').select('time_zone, totals_unit').maybeSingle(),
       rows<Term>('vocabulary_terms', 'id, kind, name, parent_id, sort_order, archived_at', 'sort_order'),
@@ -95,8 +97,10 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
       rows<Day>('campaign_days', 'id, campaign_id, week, weekday, workout_id'),
       rows<Ovr>('campaign_day_overrides', 'id, campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, weight_entered_value, weight_entered_unit, rest_seconds, minutes, distance, distance_unit, calories'),
       rows<Shift>('campaign_shifts', 'id, campaign_id, blank_week_starts_on'),
+      // No id column here: one row per exercise, so the exercise is the fixed order.
+      readAllRows<{ exercise_id: string; unit: 'lb' | 'kg' }>((from, to) => sb.from('exercise_display_units').select('exercise_id, unit').order('exercise_id').range(from, to) as unknown as PromiseLike<{ data: { exercise_id: string; unit: 'lb' | 'kg' }[] | null; error: { message: string } | null }>),
     ]);
-    const bad = [terms, ex, alts, wk, items, camps, days, ovr, shifts].find((r) => r.error);
+    const bad = [terms, ex, alts, wk, items, camps, days, ovr, shifts, units].find((r) => r.error);
     if (bad?.error) { setError(bad.error.message); return; }
     setError('');
     setAccountUnit((prof.data as { totals_unit?: string } | null)?.totals_unit === 'kg' ? 'kg' : 'lb');
@@ -112,6 +116,7 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
       days: (days.data ?? []) as Day[],
       overrides: (ovr.data ?? []).map((o) => nums(o as unknown as Ovr, ['weight_lb', 'weight_entered_value'])),
       shifts: (shifts.data ?? []) as Shift[],
+      entryUnits: Object.fromEntries((units.data ?? []).map((u) => [u.exercise_id, u.unit])),
     });
   }, [sb]);
   useEffect(() => { void reload(); }, [reload]);
