@@ -30,6 +30,7 @@ It was chosen in two steps on the same day. Nate first picked `https://chalkandi
 6. **SQL Editor.** Paste and run each file in `supabase/migrations/`, in name order: `…0100_foundation.sql`, `…0200_accounts.sql`, `…0300_schedules.sql`, `…0400_reset_cuts_off_at_once.sql`, `…0500_reset_only_through_server.sql`, `…0600_starter_library_v2.sql`, then `…0700_bands_are_bodyweight.sql`. If the third says the scheduler extension is missing, turn on **pg_cron** under Database > Extensions and run it again.
    **If your project is already set up** (as `chalk-and-iron` is): run only the new file, `…0600_starter_library_v2.sql`. It brings accounts made with the first 42 exercises up to the 227 of starter library version 2. Run it after the app has been rebuilt with version 2, so no account is made with the old 42 in between. If one is, run it again: a second run changes only what is still missing. It ends with a table showing, for each account, how many details were updated, exercises added and swaps linked. A first run on an account untouched since registration shows 185 exercises added.
    **Then run `…0700_bands_are_bodyweight.sql`** (added 17 November 2026). It makes the 14 band exercises bodyweight in every existing account, because band resistance is not standardized. It ends with a table: each account should show 14 switched and 0 left alone. Run it after the app has been rebuilt from this branch, so no new account is made with bands in pounds. If one is, run it again: a second run changes nothing else.
+   **Every later database change works the same way** (it is how steps AZ, CI and the others went). A change to the live database is a migration file in `supabase/migrations/`, and nothing else; agents never change the live database directly. Nate runs it in the Supabase SQL Editor **before** the pull request merges, because the app builds from `main` and its code must not reach the live app before the database change it needs. The agent gives him the exact steps as a numbered step in this file: where to click (**SQL Editor**, **New query**), which file to copy and paste, **Run**, and what it should say (usually "Success. No rows returned"). Section 53 is the model.
 7. **Settings > API Keys.** Keep the project URL, the publishable key and the secret key ready for step B3. The project URL is the bare address, like `https://abcd1234.supabase.co`, with no `/rest/v1` on the end. The secret key starts `sb_secret_`. A public key in its place gives the error "This endpoint requires a valid Bearer token".
 
 The OAuth server for the coach connection is switched on in Phase 4, when the real connector is built (step AJ).
@@ -1330,9 +1331,9 @@ Report back "CM passed", or which step went wrong with a screenshot.
 
 The backgrounds, the add-to-home and coach-setup pictures and the app icon are now smaller files, so they load faster on a weak signal. They should look exactly the same.
 
-### CN. On your iPhone, after the merge
+### CN. On your iPhone, after the merge (passed by Nate, 19 Dec)
 
-1. [ ] Close Chalk and Iron and open it again from the home screen (wait for Home). In **Settings** switch the background through **Chalkboard**, **Steel plate** and **Plate stack**. **Passes:** each looks as it did before.
-2. [ ] (Optional) Open https://chalkandiron.vercel.app/register/add-to-home in Safari and tap **Next** through the steps. **Passes:** the pictures look sharp and the words in them are readable.
+1. [x] Close Chalk and Iron and open it again from the home screen (wait for Home). In **Settings** switch the background through **Chalkboard**, **Steel plate** and **Plate stack**. **Passes:** each looks as it did before.
+2. [x] (Optional) Open https://chalkandiron.vercel.app/register/add-to-home in Safari and tap **Next** through the steps. **Passes:** the pictures look sharp and the words in them are readable.
 
 Report back "CN passed", or which step went wrong with a screenshot.

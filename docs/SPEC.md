@@ -892,7 +892,7 @@ These rules settle what happens outside the normal path. Nate decided them in re
 
 ### Accounts
 
-- Each account has its own library, seeded with the starter library: 227 common exercises with alternates (version 2, approved by Nate on 17 November 2026). Every alternate is itself a starter exercise.
+- Each account has its own library, seeded with the starter library: 240 exercises (version 3: 227 common lifts with alternates, approved by Nate on 17 November 2026, and 13 cardio exercises, approved on 30 November 2026). Every alternate is itself a starter exercise.
 - No data is shared between accounts in the first version.
 - Accounts are created only from a single-use invite link made by an admin. Nate's account is the first admin.
 - Deleting an account offers an export first. Everything is removed permanently after a 14-day grace period. The same applies when an admin deletes an account, and an admin can undo it during the grace period. The nightly encrypted backups (stage 6A) keep a deleted account up to 30 more days, then it is gone for good; the Account page says so, and a restore from an older backup deletes again any account deleted since that night (Nate, 6 Dec, Phase 6 review).

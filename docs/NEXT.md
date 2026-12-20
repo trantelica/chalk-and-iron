@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 19 December 2026 (item 5, smaller pictures, in its own pull request).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 20 December 2026 (item 6, documents tidy-up, in its own pull request).
 
 ## Now
 
@@ -14,7 +14,6 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Waiting on Nate
 
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
-- **Step CN on the iPhone** (item 5, after the merge): `docs/SETUP.md` section 58; report "CN passed" or what went wrong.
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
 
 ## Open items
@@ -46,8 +45,8 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
   4. Loading screens, and a 2 to 3 second limit before the phone shows its saved copy: **done** (#137 and #138; steps CL and CM passed on Nate's iPhone, 18 Dec). Two pull requests, built at the same time (Nate's go-ahead, 18 Dec):
      - 4a. Loading and error screens: **merged** (#137, Sonnet 5.5, medium; step CL, `docs/SETUP.md` section 56).
      - 4b. **Faster opening on a weak signal: merging** (#138) (Opus 5.5, high, as the model guide asks for offline work). A phone page waits 2.5 seconds for the network, then shows the copy kept on the phone and refreshes it in the background; with nothing kept it waits as before. Also closes two small gaps where a kept page could outlive a sign-out. Step CM for Nate after the merge (`docs/SETUP.md` section 57). Not built, proposed for later: a small line on Home saying when it is the saved copy (a kept Home can show yesterday's Today panel on a weak signal the next morning, until the next open).
-  5. Smaller pictures: **in progress** (pull request `perf/smaller-pictures`, Sonnet 5.5, medium). Backgrounds, the add-to-home and coach-setup steps (now WebP) and the icons cut from 5.1 MB to 1.7 MB with no change to how they look. Step CN for Nate after the merge (`docs/SETUP.md` section 58).
-  6. Documents tidy-up: stale numbers (the library has 240 exercises), a code map, the model guide by kind of work, the live-database rule.
+  5. Smaller pictures: **done** (#139; step CN passed on Nate's iPhone, 19 Dec). The backgrounds, the add-to-home and coach-setup steps (now WebP) and the icons went from 5.1 MB to 1.7 MB with no change to how they look.
+  6. Documents tidy-up: **in progress** (pull request `docs/tidy-up`, Sonnet 5.5, medium). Stale numbers (the library has 240 exercises), a code map (`docs/CODE_MAP.md`), the model guide by kind of work, the live-database rule (`AGENTS.md`, `docs/SETUP.md`).
      After item 6: a fresh Opus 5.5 high-effort check of items 1 to 6 together, as `AGENTS.md` asks for fixes after a review, unless Nate waives it.
   7. **Feature introduction** (Nate, 18 Dec: yes, as recommended): a short tour once after setup and at the first workout, then one tip at a time for features not yet used, from the third workout on. Spec: `docs/SPEC.md` Section 5, "Feature introduction". Nate accepted every word (18 Dec), including the gym, own-workout and own-exercise tips he added and a **Use it on a computer** link in Settings (the planner's address with Copy and Share; until now the address showed only in Get set up). Building it needs a small database change (what was used and seen, kept with the account): that part goes to Opus 5.5, high; the cards and screens to Sonnet 5.5, medium.
   8. **Admin page tidy-up** (Nate, 18 Dec: staged for later, not started): a **‹ Back** button at the top of Admin (today Back is only at the bottom, under everything); and a shorter Links list, since every invite and reset link ever made is listed and Nate scrolls past it all. Recommended when it comes up: show waiting links and the few most recent, with older used, expired and cancelled ones behind **Show older links**. Screen work, Sonnet 5.5, medium; no database change.

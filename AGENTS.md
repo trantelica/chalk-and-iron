@@ -13,7 +13,7 @@ Briefing for every agent. One copy in the GitHub repository, one in Nate's proje
 ## Before you start
 
 1. Read `docs/NEXT.md` for what to work on.
-2. Check `docs/MODEL_AND_EFFORT.md` for the right model and effort level for the stage. If you are the wrong one, say so before starting.
+2. Check `docs/MODEL_AND_EFFORT.md` for the right model and effort level for the kind of work. If you are the wrong one, say so before starting.
 3. When you start another session, helper or subagent, choose its model and effort from that table on purpose (never by default inheritance), and tell Nate in one line what you chose and why.
 4. Fixes made after a phase's review are checked by a fresh Opus 5.5 high-effort session before Nate accepts the phase, unless Nate waives it.
 
@@ -23,12 +23,13 @@ Briefing for every agent. One copy in the GitHub repository, one in Nate's proje
 |---|---|
 | What to work on now, what waits on Nate, open items | `docs/NEXT.md` |
 | What was done and decided, by date (only when history is needed) | `docs/LOG.md` |
-| Which model and effort level for each stage (standing instruction) | `docs/MODEL_AND_EFFORT.md` |
+| Which model and effort level, by kind of work and by phase (standing instruction) | `docs/MODEL_AND_EFFORT.md` |
 | What to build: rules, phases, acceptance tests, edge cases | `docs/SPEC.md` (Section 1 has eight rules the build must never break) |
 | How it is built (approved by Nate on 17 November 2026) | `docs/TECHNICAL_DESIGN.md` |
+| Where each part of the code lives (screens, rules, server, offline, connector, migrations, tests) | `docs/CODE_MAP.md` |
 | Look and feel reference (where it disagrees with the spec, the spec wins) | `prototype/index.html` |
 | Setting up the live app, and Nate's iPhone checks | `docs/SETUP.md` |
-| Starter library (227 exercises) | `docs/STARTER_LIBRARY.md`, made from `data/starter-library.json` |
+| Starter library (240 exercises: 227 lifts and 13 cardio) | `docs/STARTER_LIBRARY.md`, made from `data/starter-library.json` |
 | Coach wording (parked draft) | `docs/COACH_INSTRUCTIONS.md` |
 | Folder and naming rules (MacBook only) | `Project Context -N/Folder Schema -S/Folder Schema.md` |
 | What the project is, GitHub and local-only details (MacBook only) | `Project Context -N/Project Overview -S/Project Overview.md` |
@@ -44,6 +45,7 @@ Follow the folder schema strictly for anything filed on Nate's MacBook; when uns
 - Build from the spec and the design together; where they disagree, ask Nate.
 - No call to any AI service from the app. No hard-coded colors or fonts. No secrets in the repository.
 - A phase ends with its acceptance tests passing and a plain summary for Nate.
+- **The live database.** A change to the live database is a migration file in `supabase/migrations/`, and nothing else. Nate runs it in the Supabase SQL Editor **before** the pull request merges, because the app builds from `main` and code must never reach the live app before the database change it needs. The agent gives him the exact steps as a numbered step in `docs/SETUP.md` (where to click, which file, what the result should say). Agents never change the live database directly.
 - **Pre-release (Nate, 28 Nov 2026), until Nate says the app is released.** Nobody uses the live app for real yet, so a change need not keep old data working: rows, cards, settings or shapes made before it. Change the data model or a card's shape outright, and bring existing data in line in the same change (or reset it), rather than adding code that carries the old form alongside the new. When planning, building or reviewing, "what about data made before this change?" is not a reason to add work, delay or raise a finding. Deleting or resetting data on the live app still needs Nate's yes (see "Working with Nate").
 
 ## Keeping documents lean
