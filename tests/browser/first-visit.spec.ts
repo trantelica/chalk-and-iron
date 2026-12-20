@@ -196,6 +196,8 @@ test('the panel disappears by itself when all four steps are done', async ({ pag
   await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
   const email = await register(page, 'Done Dee');
   const me = (await profileRow(email)).id as string;
+  // Wait for the first visit's own save first: landing after the update below, it would write back ['home_screen'] alone.
+  await expect.poll(async () => await setupDone(email)).toEqual(['home_screen']);
   await sql(`update public.profiles set setup_done = array['notifications','coach','plan'] where id = $1`, [me]);
   await page.reload();
   await expect(page.getByText('Hi, Done Dee')).toBeVisible();
