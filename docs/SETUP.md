@@ -1337,3 +1337,15 @@ The backgrounds, the add-to-home and coach-setup pictures and the app icon are n
 2. [x] (Optional) Open https://chalkandiron.vercel.app/register/add-to-home in Safari and tap **Next** through the steps. **Passes:** the pictures look sharp and the words in them are readable.
 
 Report back "CN passed", or which step went wrong with a screenshot.
+
+## 59. Fixes from the fresh check of items 1 to 6 (20 December 2026)
+
+Home's **Start today** now starts a campaign on the day you tap it, not the day Home was opened, and it also appears once the running campaign has had its last day (starting the new one ends the old one, as the planner's Start does). The planner's weight boxes now type in each exercise's own **Enter in** unit, like the phone. A page that failed is never kept as the phone's saved copy, and joining or a reset link clears saved pages from anyone before. No database change. The automatic tests cover the rest; these are the two things worth seeing yourself.
+
+### CO. On your computer and your iPhone, after the merge
+
+1. [ ] **Planner weight boxes.** On your computer open https://chalkandiron.vercel.app/planner/history. Above the list tap **Show: kg**. Click a past session that has a lift you type in pounds, and click **Edit** on one of its sets. **Passes:** the box says **Weight (lb)** and holds the weight as you typed it, while the set rows above show kg. Click **Cancel**, then tap **Show: lb** to put it back.
+2. [ ] **Start today after a campaign's last day.** Skip this step if a campaign is running for real (the planner's **Active** tab shows a campaign with **End campaign**); the automatic tests already cover it. Otherwise, on your computer open https://chalkandiron.vercel.app/planner/library/campaigns, click **New campaign**, type `Test Old` and click **OK**, and set **Weeks** to **1**. Click **New campaign** again and type `Test Next`. Click the **Active** tab, choose **Test Old** under **Campaign**, set **Start date** to **Dec 7, 2026**, click **Start** and **OK**.
+3. [ ] On your iPhone open Chalk and Iron. **Passes:** Home says "Test Next is ready. Test Old has had its last day." with a **Start today** button. Tap it: the question reads "Week 1 is this week. Start Test Next? Test Old has had its last day and will end." Tap **OK**: Home shows **Test Next · Week 1 of 4**. To tidy up, on your computer open **Active** and click **End campaign**, then **OK** (both test campaigns stay in the Library as Finished; there is no delete).
+
+Report back "CO passed", or which step went wrong with a screenshot.

@@ -145,7 +145,7 @@ test('the Coach screen has a Back to my workout bar and a Workout button only wh
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Barbell Curl' })).toBeVisible();
-  await expect.poll(() => page.evaluate(async () => !!(await (await caches.open('ci-app-v1')).match('/app/workout')))).toBe(true);
+  await expect.poll(() => page.evaluate(async () => !!(await (await caches.open('ci-app-v2')).match('/app/workout')))).toBe(true);
   const sessionsBefore = (await sql<{ n: number }>(`select count(*)::int as n from public.sessions where user_id = $1`, [me]))[0].n;
   await page.getByRole('link', { name: /^Coach/ }).click();
   await page.waitForURL('**/app/coach');

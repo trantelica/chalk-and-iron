@@ -6,6 +6,7 @@ import { BackToWorkout, CoachTopLinks } from '@/components/back-to-workout';
 import { ProposalCards } from '@/components/proposal-cards';
 import { safeCoachLink } from '@/rules/coach-intake';
 import { CoachGuide } from '@/components/coach-guide';
+import { PageReady } from '@/components/page-ready';
 
 // The phone's Coach screen (spec Section 5, "Phone: Input from Coach"): says where
 // the coach lives, and lists Input from Coach, newest first, above everything else, with their status.
@@ -32,6 +33,7 @@ export default async function CoachScreen() {
       <CoachGuide link={link} />
       <BackLink />
       <BackToWorkout userId={auth.user.id} />
+      <PageReady />
     </main>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
-import type { WeightUnit } from '@/rules/units';
+import { unitNotSaved, type WeightUnit } from '@/rules/units';
 
 // "Show: lb | kg" at the point of use (Nate, 18 Dec 2026): on the phone's Stats
 // and workout-complete screens and in the planner's History and exercise panel.
@@ -18,10 +18,11 @@ export function ShowUnitToggle({ unit, userId, onChange }: { unit: WeightUnit; u
     onChange(u);
     try {
       const r = await browserClient().from('profiles').update({ totals_unit: u }).eq('id', userId);
-      if (r.error) { onChange(before); setError('Not saved: ' + r.error.message); }
+      if (r.error) { onChange(before); console.error(r.error.message); setError(unitNotSaved(r.error.message)); }
     } catch (e) {
       onChange(before);
-      setError('Not saved: ' + (e as Error).message);
+      console.error(e);
+      setError(unitNotSaved((e as Error).message ?? ''));
     }
   }
   return (

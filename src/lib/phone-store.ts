@@ -190,6 +190,17 @@ export async function sendBeforeSignOut(): Promise<number> {
 
 export async function clearPhoneCopy() {
   clearPhone();
+  await forgetKeptPages();
+}
+
+/**
+ * Drops the phone pages the service worker keeps (and the code files they
+ * use), so a new person never sees the kept page of whoever used this browser
+ * before. Called at sign-out, and right after joining from an invite or a
+ * reset link, which sign in without the sign-in page (fresh check, 20 Dec).
+ * What each person logged but has not sent stays: it is stored per person.
+ */
+export async function forgetKeptPages() {
   try { for (const k of await caches.keys()) await caches.delete(k); } catch { /* not available */ }
 }
 

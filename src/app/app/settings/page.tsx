@@ -4,6 +4,7 @@ import { BackLink } from '@/components/back-link';
 import { serverClient } from '@/lib/supabase/server';
 import { SettingsPanel } from '@/components/settings-panel';
 import { e2eFault } from '@/server/e2e-fault';
+import { PageReady } from '@/components/page-ready';
 
 // Settings on the phone (spec Section 5). The planner's Menu opens the same page.
 export default async function PhoneSettings() {
@@ -16,6 +17,7 @@ export default async function PhoneSettings() {
       <div className="row spread"><h1>Settings</h1><BackLink /></div>
       <SettingsPanel />
       <BackLink />
+      <PageReady />
     </main>
   );
 }

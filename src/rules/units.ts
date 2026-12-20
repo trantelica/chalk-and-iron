@@ -1,10 +1,40 @@
-// Units: weights are stored in pounds (spec rule 4). Entry and display use
-// each exercise's own unit. Shared by the phone, the planner and the server.
+// Units: weights are stored in pounds (spec rule 4). Each weight is typed in
+// its exercise's own unit (Enter in); everything shown afterward is in the
+// account's Show weights in unit (Nate, 20 Dec). Shared by the phone, the
+// planner and the server.
+
+import { isNetworkFailure } from './cardio';
 
 export const KG_PER_LB = 0.45359237;
 
 export type WeightUnit = 'lb' | 'kg';
 export type ExerciseUnit = WeightUnit | 'bw';
+
+/**
+ * The unit a weight is typed in for an exercise: its Enter in setting (the
+ * unit picked for it on the phone), else the exercise's own unit. The
+ * account's Show weights in setting never changes it (spec rule 4, Nate,
+ * 20 Dec). The phone's workout screen and the planner's weight boxes both use it.
+ */
+export function entryUnit(exerciseUnit: ExerciseUnit, chosen?: WeightUnit | null): ExerciseUnit {
+  if (exerciseUnit === 'bw') return 'bw';
+  return chosen ?? exerciseUnit;
+}
+
+/**
+ * The unit of a planner weight box (a set or a planned weight, never body
+ * weight): the exercise's entry unit, or `otherwise` for a body-weight
+ * exercise that carries a weight anyway.
+ */
+export function boxUnit(exerciseUnit: ExerciseUnit, chosen: WeightUnit | null | undefined, otherwise: WeightUnit): WeightUnit {
+  const u = entryUnit(exerciseUnit, chosen);
+  return u === 'bw' ? otherwise : u;
+}
+
+/** What a weight box shows: the value as typed when it was typed in this unit, else the pounds in this unit. */
+export function boxValue(lb: number, typed: { value: number | null; unit: string | null }, unit: WeightUnit): number {
+  return typed.unit === unit && typed.value !== null ? typed.value : fromPounds(lb, unit);
+}
 
 /** Rounds to 3 decimals, the precision the database stores pounds at. */
 export function round3(n: number): number {
@@ -79,4 +109,12 @@ export function stepWeight(value: number, direction: 1 | -1): number {
 /** Steps: 1 for reps, never below 1. */
 export function stepReps(value: number, direction: 1 | -1): number {
   return Math.max(1, Math.round(value) + direction);
+}
+
+/**
+ * The plain words when the Show: lb | kg toggle could not save (fresh check,
+ * 20 Dec): no connection is said as such, never the browser's own text.
+ */
+export function unitNotSaved(message: string): string {
+  return isNetworkFailure(message) ? 'Not saved: no connection. Try again when you have signal.' : 'Not saved. Try again.';
 }

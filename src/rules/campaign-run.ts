@@ -2,6 +2,7 @@
 // design; Active runs it. These are the plain words both screens use.
 
 import { mondayOf } from './days';
+import { campaignIsOver } from './planner';
 
 /**
  * The one rule for whether a finished workout marks a campaign day Done (and
@@ -37,24 +38,36 @@ export function startQuestion(name: string, startDate: string, endsOther: string
 
 /**
  * What Home says about a campaign waiting to start (Nate, 17 Dec): only the
- * newest draft is shown. With one already running there is no button: this
- * app has no queue, so the line only says when it can be started.
+ * newest draft is shown. This app has no queue: while another campaign still
+ * has days left there is no button, and the line only says when it can be
+ * started. Once the running campaign is past its last day (it stays running
+ * until something ends it), Start today is offered, and starting ends the old
+ * one, as the planner's Start does (Nate, 20 Dec, decision A).
+ * `today` is the training day; `shifts` are the account's blank weeks.
  */
 export function readyToStart(
-  campaigns: { id: string; name: string; status: string; created_at: string }[],
-): { draft: { id: string; name: string }; runningName: string | null } | null {
+  campaigns: { id: string; name: string; status: string; created_at: string; start_date?: string; week_count?: number }[],
+  today: string,
+  shifts: { campaign_id: string; blank_week_starts_on: string }[] = [],
+): { draft: { id: string; name: string }; running: { id: string; name: string; over: boolean } | null } | null {
   const drafts = campaigns.filter((c) => c.status === 'draft').sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0));
   if (!drafts.length) return null;
   const run = campaigns.find((c) => c.status === 'active');
-  return { draft: { id: drafts[0].id, name: drafts[0].name }, runningName: run ? run.name : null };
+  const blank = run ? shifts.filter((s) => s.campaign_id === run.id).map((s) => s.blank_week_starts_on.slice(0, 10)) : [];
+  const over = !!run && !!run.start_date && !!run.week_count && campaignIsOver(today, run.start_date.slice(0, 10), run.week_count, blank);
+  return { draft: { id: drafts[0].id, name: drafts[0].name }, running: run ? { id: run.id, name: run.name, over } : null };
 }
+
+/** Whether Home offers Start today: nothing runs, or what runs has had its last day. */
+export const canStartToday = (running: { over: boolean } | null): boolean => !running || running.over;
 
 /** The line on Home for a waiting campaign. */
-export function readyLine(name: string, runningName: string | null): string {
-  return runningName ? `${name} is ready. It can start after ${runningName} ends.` : `${name} is ready.`;
+export function readyLine(name: string, running: { name: string; over: boolean } | null): string {
+  if (!running) return `${name} is ready.`;
+  return running.over ? `${name} is ready. ${running.name} has had its last day.` : `${name} is ready. It can start after ${running.name} ends.`;
 }
 
-/** The question asked on Home before a waiting campaign starts today. */
-export function startTodayQuestion(name: string): string {
-  return `Week 1 is this week. Start ${name}?`;
+/** The question asked on Home before a waiting campaign starts today; `ends` names a campaign past its last day that this ends. */
+export function startTodayQuestion(name: string, ends: string | null = null): string {
+  return `Week 1 is this week. Start ${name}?${ends ? ` ${ends} has had its last day and will end.` : ''}`;
 }

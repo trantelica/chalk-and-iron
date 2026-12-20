@@ -4,7 +4,7 @@ Where each part of the code lives, one line each. Made from the file tree on 20 
 
 ## The phone app (`/app`)
 
-- Home: `src/app/app/page.tsx`, with its buttons in `src/app/app/home-actions.tsx`.
+- Home: `src/app/app/page.tsx`, with its buttons in `src/app/app/home-actions.tsx`; its Start today panel is `src/components/start-campaign.tsx`, which starts a campaign through `src/lib/campaign-start.ts`, the routine the planner's Start uses too.
 - Workout (the active workout, dial, tray, supersets, swap, finish): `src/app/app/workout/workout-app.tsx`, opened by `src/app/app/workout/page.tsx`; celebrations in `src/app/app/workout/celebrations.tsx`.
 - Cardio: `src/app/app/cardio/`. Coach (Input from Coach and the coach link): `src/app/app/coach/`. Settings: `src/app/app/settings/`.
 - Loading and error screens: a `loading.tsx` beside each page, `src/app/app/error.tsx`, and the shared pieces in `src/components/loading-screens.tsx` and `src/components/route-error.tsx`.
@@ -29,7 +29,7 @@ Where each part of the code lives, one line each. Made from the file tree on 20 
 
 ## Offline and the service worker
 
-- The service worker: `public/sw.js` (notifications, the kept copy of phone pages, the 2.5 second wait). Tests: `tests/service-worker.test.ts` and `tests/browser/offline.spec.ts`, `tests/browser/slow-connection.spec.ts`.
+- The service worker: `public/sw.js` (notifications, the kept copy of phone pages, the 2.5 second wait). Only a page carrying the marker drawn by `src/components/page-ready.tsx` is kept. Tests: `tests/service-worker.test.ts` and `tests/browser/offline.spec.ts`, `tests/browser/slow-connection.spec.ts`, `tests/browser/kept-pages.spec.ts`.
 - The outbox (what the phone has logged but not yet sent): `src/lib/outbox.ts`. The phone's own saved copy of an account's data: `src/lib/phone-store.ts`. What gets sent, and how a clash is settled: `src/rules/sync.ts`.
 
 ## The coach connector (`/mcp`)

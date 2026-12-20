@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { isApplePhone, isHomeScreenApp } from '@/lib/setup-steps';
 import { readCodeFromLink, signInWithTokenAndCreatePasskey } from '@/components/passkey';
+import { forgetKeptPages } from '@/lib/phone-store';
 
 export default function Register() {
   const [code, setCode] = useState('');
@@ -32,6 +33,8 @@ export default function Register() {
     if (r.error) { setError(r.error); setState('ok'); return; }
     const out = await signInWithTokenAndCreatePasskey(r.tokenHash);
     if (!out.signedIn) { setError(out.problem ?? ''); setState('bad'); return; }
+    // Signed in without the sign-in page: drop any kept phone pages of whoever used this browser before.
+    await forgetKeptPages();
     if (out.problem) setError(out.problem);
     // On an iPhone in Safari the app must be added to the home screen before
     // notifications can work. Without a passkey the Home Screen app could not

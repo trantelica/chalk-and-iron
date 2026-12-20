@@ -1,17 +1,34 @@
 // The service worker's phone page rule (public/sw.js, design Section 6):
 // fresh when the network answers within PAGE_WAIT_MS, the kept copy at once
 // when it is slow, refreshed in the background; never a kept page across a
-// sign-out. The worker is run as it is, in a stand-in for the phone's browser.
+// sign-out or a sign-in; and only a page that finished for a signed-in person
+// is ever kept (fresh check, 20 Dec). The worker is run as it is, in a
+// stand-in for the phone's browser.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
+import { globSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { PageReady, READY_MARK } from '../src/components/page-ready';
 
-type FakeRes = { ok: boolean; redirected: boolean; type: string; status: number; headers: Headers; body: string; clone(): FakeRes };
+type FakeRes = {
+  ok: boolean; redirected: boolean; type: string; status: number; headers: Headers; body: string;
+  /** The page's text as the server sent it; by default a page that finished, with the marker. */
+  html?: string; clone(): FakeRes; text(): Promise<string>;
+};
+const finishedHtml = (body: string) => `<main>${body}</main>${renderToStaticMarkup(createElement(PageReady))}`;
 const page = (body: string, date: string, over: Partial<FakeRes> = {}): FakeRes => {
-  const r: FakeRes = { ok: true, redirected: false, type: 'basic', status: 200, headers: new Headers({ date }), body, clone: () => ({ ...r }), ...over };
+  const r: FakeRes = {
+    ok: true, redirected: false, type: 'basic', status: 200, headers: new Headers({ date }), body,
+    clone: () => ({ ...r }), text: async () => r.html ?? finishedHtml(body), ...over,
+  };
   return r;
 };
+/** What the server sends with "200 OK" since the loading screens, when the page did not finish. */
+const ERROR_SCREEN = '<div hidden id="S:0"></div><template data-dgst="123"></template><script>$RX("B:0","123")</script>';
+const SIGNED_OUT = '<script>self.__next_f.push([1,"NEXT_REDIRECT;replace;/signin?next=%2Fapp;307;"])</script>';
 
 /** A stand-in for the browser's kept-copy store: cache name → path → answer. */
 function fakeCaches() {
@@ -54,10 +71,11 @@ function loadWorker() {
     });
     return { shown, settled: Promise.all(waits) };
   };
-  const kept = (path: string) => caches.store.get('ci-app-v1')?.get(path);
+  const name = vm.runInContext('CACHE', ctx) as string;
+  const kept = (path: string) => caches.store.get(name)?.get(path);
   const keep = (path: string, r: FakeRes) => {
-    if (!caches.store.has('ci-app-v1')) caches.store.set('ci-app-v1', new Map());
-    caches.store.get('ci-app-v1')!.set(path, r);
+    if (!caches.store.has(name)) caches.store.set(name, new Map());
+    caches.store.get(name)!.set(path, r);
   };
   return { ctx, navigate, network, kept, keep, caches, waitMs: vm.runInContext('PAGE_WAIT_MS', ctx) as number };
 }
@@ -160,6 +178,74 @@ describe('phone pages on a slow, failed or good connection', () => {
   });
 });
 
+describe('only a page that finished for a signed-in person is kept (fresh check, 20 Dec)', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('the marker the worker looks for is the one every phone page draws', () => {
+    const worker = readFileSync(join(import.meta.dirname, '..', 'public', 'sw.js'), 'utf8');
+    expect(worker).toContain(`const READY_MARK = '${READY_MARK}';`);
+    expect(renderToStaticMarkup(createElement(PageReady))).toContain(READY_MARK);
+    // Every phone page draws it, after its sign-in check.
+    const pages = globSync('src/app/app/**/page.tsx');
+    expect(pages.length).toBeGreaterThanOrEqual(5);
+    for (const p of pages) {
+      const src = readFileSync(p, 'utf8');
+      expect(src, p).toContain('<PageReady />');
+      expect(src.indexOf('<PageReady />'), p).toBeGreaterThan(src.indexOf('redirect(signInPath'));
+    }
+  });
+
+  it('a "200 OK" error screen is shown, but never replaces the kept copy', async () => {
+    const w = loadWorker();
+    w.keep('/app/workout', page('workout', 'd1'));
+    const { shown, settled } = w.navigate('/app/workout');
+    await flush();
+    w.network[0].resolve(page('error screen', 'd2', { html: ERROR_SCREEN }));
+    expect((await shown!).body).toBe('error screen');
+    await settled;
+    expect(w.kept('/app/workout')!.body).toBe('workout');
+  });
+
+  it('a "200 OK" jump to sign-in is never kept, even beside the marker', async () => {
+    for (const html of [SIGNED_OUT, `${SIGNED_OUT}${finishedHtml('x')}`]) {
+      const w = loadWorker();
+      const { shown, settled } = w.navigate('/app');
+      await flush();
+      w.network[0].resolve(page('signed out', 'd2', { html }));
+      expect((await shown!).body).toBe('signed out');
+      await settled;
+      expect(w.kept('/app')).toBeUndefined();
+    }
+  });
+
+  it('slow connection: an error screen that arrives in the background does not replace the kept copy', async () => {
+    const w = loadWorker();
+    w.keep('/app', page('home', 'd1'));
+    const { shown, settled } = w.navigate('/app');
+    await vi.advanceTimersByTimeAsync(w.waitMs);
+    expect((await shown!).body).toBe('home');
+    w.network[0].resolve(page('error screen', 'd2', { html: ERROR_SCREEN }));
+    await settled;
+    expect(w.kept('/app')!.body).toBe('home');
+  });
+
+  it('a page whose text cannot be read is not kept', async () => {
+    const w = loadWorker();
+    const { shown, settled } = w.navigate('/app');
+    await flush();
+    w.network[0].resolve(page('cut off', 'd2', { text: () => Promise.reject(new TypeError('network error')) }));
+    expect((await shown!).body).toBe('cut off');
+    await settled;
+    expect(w.kept('/app')).toBeUndefined();
+  });
+
+  it('pages kept before the marker are dropped: the store has a new name, and old stores are removed', async () => {
+    const w = loadWorker();
+    expect(vm.runInContext('CACHE', w.ctx)).not.toBe('ci-app-v1');
+  });
+});
+
 describe('a kept page never crosses a sign-out', () => {
   beforeEach(() => { vi.useFakeTimers(); });
   afterEach(() => { vi.useRealTimers(); });
@@ -187,6 +273,19 @@ describe('a kept page never crosses a sign-out', () => {
     w.network[0].resolve(page('first person, fresh', 'd2'));
     await settled;
     expect(w.kept('/app')!.body).toBe('second person');
+  });
+
+  it('opening the join or reset page drops every kept phone page too (fresh check, 20 Dec)', async () => {
+    for (const path of ['/register', '/register/add-to-home', '/reset']) {
+      const w = loadWorker();
+      w.keep('/app', page('someone else', 'd1'));
+      w.keep('/_next/static/a.js', page('code', 'd0'));
+      const r = w.navigate(path);
+      expect(r.shown).toBeUndefined();
+      await r.settled;
+      expect(w.kept('/app'), path).toBeUndefined();
+      expect(w.kept('/_next/static/a.js')!.body).toBe('code');
+    }
   });
 
   it('opening the sign-in page drops every kept phone page, but keeps the code files', async () => {

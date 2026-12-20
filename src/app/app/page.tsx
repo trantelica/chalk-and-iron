@@ -15,6 +15,7 @@ import { TimeZoneNotice } from '@/components/time-zone-notice';
 import { WeekStrip } from '@/components/week-strip';
 import { StartCampaign } from '@/components/start-campaign';
 import { readyToStart } from '@/rules/campaign-run';
+import { PageReady } from '@/components/page-ready';
 
 const STATE: Record<DayState, string> = { done: 'Done', missed: 'Missed', today: 'Today', upcoming: '', rest: 'Rest', off: '' };
 
@@ -43,12 +44,17 @@ export default async function PhoneHome() {
   const timeZone = (p as { time_zone?: string }).time_zone ?? 'America/Denver';
   const date = trainingDay(new Date(), timeZone);
   // The button follows the state: Resume when a workout is running, Start otherwise (Nathan, 19 Nov).
-  const [{ data: running }, today, { data: camps }] = await Promise.all([
+  const [{ data: running }, today, { data: camps }, { data: shifts }] = await Promise.all([
     supabase.from('sessions').select('workout_name').eq('status', 'active').maybeSingle(),
     loadToday(supabase, date),
-    supabase.from('campaigns').select('id, name, status, created_at').in('status', ['draft', 'active']),
+    supabase.from('campaigns').select('id, name, status, created_at, start_date, week_count').in('status', ['draft', 'active']),
+    supabase.from('campaign_shifts').select('campaign_id, blank_week_starts_on'),
   ]);
-  const ready = readyToStart((camps ?? []) as { id: string; name: string; status: string; created_at: string }[]);
+  const ready = readyToStart(
+    (camps ?? []) as { id: string; name: string; status: string; created_at: string; start_date: string; week_count: number }[],
+    date,
+    (shifts ?? []) as { campaign_id: string; blank_week_starts_on: string }[],
+  );
   // Weeks the coach read the weekly summary (spec Section 5, Home): marks and the count in a row.
   const { data: marks } = await supabase.from('weekly_checkins').select('week_start').gte('week_start', addDays(mondayOf(date), -7 * 60));
   const checkInStarts = (marks ?? []).map((m) => m.week_start as string);
@@ -92,7 +98,7 @@ export default async function PhoneHome() {
       <SetupPanel />
       {/* A card waiting for a decision sits above Today, so it cannot be missed (Nate, 21 Nov). */}
       <ProposalCards className="panel cards inbox-top" />
-      {ready && <StartCampaign id={ready.draft.id} name={ready.draft.name} runningName={ready.runningName} today={date} />}
+      {ready && <StartCampaign id={ready.draft.id} name={ready.draft.name} running={ready.running} timeZone={timeZone} />}
       <section className="panel today" aria-label="Today">
         <div className="lab">Today · {dayText}</div>
         {running ? (
@@ -166,6 +172,7 @@ export default async function PhoneHome() {
         </section>
       )}
       <HomeActions passkeyCheck />
+      <PageReady />
     </main>
   );
 }

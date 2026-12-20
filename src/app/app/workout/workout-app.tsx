@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { trainingDay } from '@/rules/days';
 import { ShowUnitToggle } from '@/components/show-unit-toggle';
-import { displayWeight, fromPounds, totalText, stepReps, stepWeight, weightToStore, type StoredWeight, type WeightUnit } from '@/rules/units';
+import { displayWeight, entryUnit, fromPounds, totalText, stepReps, stepWeight, weightToStore, type StoredWeight, type WeightUnit } from '@/rules/units';
 import {
   addExercise, addRest, allDone, autoFinishIfIdle, blockBudget, blockDone, blockOf, blockSkipped, breakSuperset, canBreak, canReopen,
   deleteSet, editSet, efficiencyOf, factsFor, finishSession, goTo, kindOf, liveBlocks, logSet, moveBlock, pastFacts, realSessions,
@@ -545,7 +545,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   const round = e.logs.length;
   const done = blockDone(s, block);
   const everything = allDone(s);
-  const unit: WeightUnit | 'bw' = e.unit === 'bw' ? 'bw' : units[e.exerciseId] ?? (e.unit as WeightUnit);
+  const unit: WeightUnit | 'bw' = entryUnit(e.unit, units[e.exerciseId]);
   const lastSession = realSessions(history, e.exerciseId).at(-1);
   const kind = kindOf(e);
   const allFacts = [...pastFacts(history, e.exerciseId), ...factsFor(e, s.day)];
