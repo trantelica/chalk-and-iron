@@ -12,7 +12,9 @@ async function useFaults(page: Page) {
   await page.route('http://localhost:3000/**', (route) => {
     const req = route.request();
     const path = new URL(req.url()).pathname;
-    if (!fault || path.startsWith('/_next/static') || path.startsWith('/api/')) return route.continue();
+    // A prefetch (Next.js reading a linked page ahead, on hover or in view) is never slowed or failed:
+    // the tap that follows would wait on it, and the loading screen would never show.
+    if (!fault || path.startsWith('/_next/static') || path.startsWith('/api/') || req.headers()['next-router-prefetch']) return route.continue();
     return route.continue({ headers: { ...req.headers(), 'x-e2e-fault': fault } });
   });
 }
@@ -45,9 +47,14 @@ test('a slow page shows a loading screen in its own shape, in every skin, and th
   // Home to Coach by tapping a link: the loading screen shows while the Coach page is read.
   fault = null;
   await page.goto('/app');
-  await expect(page.getByRole('link', { name: 'Open the Coach screen' })).toBeVisible();
+  const coach = page.getByRole('link', { name: 'Open the Coach screen' });
+  await expect(coach).toBeVisible();
+  // As on the phone, where a link in view is read ahead: let that finish before the page turns slow.
+  await coach.scrollIntoViewIfNeeded();
+  await coach.hover();
+  await page.waitForTimeout(1000);
   fault = 'slow';
-  await page.getByRole('link', { name: 'Open the Coach screen' }).click();
+  await coach.click();
   await expect(page.locator('.loading-line')).toHaveText('Loading…');
   fault = null;
   await expect(page.getByRole('heading', { name: 'Coach' })).toBeVisible({ timeout: 20000 });
