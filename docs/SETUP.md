@@ -1394,3 +1394,16 @@ Wait a minute after the merge, then close Chalk and Iron completely on your iPho
 3. [x] **The timer's color, on your iPhone.** Start any workout (**Start another workout**, **Ad-hoc workout**, pick an exercise, **Start workout**) and tap **Start exercise**. **Passes:** the circle's inner fill, which empties as the exercise's time is used, is your accent color (orange unless you chose another), not dark gray. Look at it in Chalk and Iron, Arcade and Liquid (Settings > Look; **‹ Back** returns you), and in Settings > Accent with a different color: it follows each. The ring around it (rest) and the dark circle behind are as before.
 
 Report back "CR passed", or which step went wrong with a screenshot.
+
+## 63. Faster server pages (21 December 2026)
+
+Fix-order item 9. No database change, so nothing to run first. The automatic tests prove every screen still shows what it did and that signed-out people still go to sign-in. They cannot tell whether screens feel quicker on your iPhone, or whether your coach can still reach the app after the server moved to Cleveland. This one setting comes in with the merge: `vercel.json` in the repository, line `"regions": ["cle1"]`. To undo it, ask the agent to delete that file in a pull request, or tell it "undo the region move".
+
+### CS. On your iPhone, after the merge
+
+Wait two minutes after the merge, then close Chalk and Iron completely on your iPhone (swipe it away) and open it again.
+
+1. [ ] **Home and the workout screen.** Tap **Start another workout**, then go back to Home a couple of times. **Passes:** the screens open as quickly as before or a little quicker, and show what they did before. (The gain is small, a tenth of a second or so; say "no difference" if you can't tell, that is fine.)
+2. [ ] **Your coach still answers.** Open your coach's project in ChatGPT or Claude and type: **What is planned for me today?** **Passes:** it answers with your real plan (or says nothing is planned), not an error about the connector.
+
+Report back "CS passed", or which step went wrong with a screenshot.

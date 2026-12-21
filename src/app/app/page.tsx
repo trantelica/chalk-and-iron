@@ -30,10 +30,19 @@ export default async function PhoneHome() {
   const supabase = await serverClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect(signInPath('/app'));
-  const { data: p } = await supabase
-    .from('profiles')
-    .select('display_name, is_admin, reset_notice_at, delete_requested_at, time_zone, coach_link, setup_done')
-    .maybeSingle();
+  // Everything that does not need the person's time zone is read together with the profile (which holds it).
+  const [{ data: p }, { data: running }, { data: camps }, { data: shifts }, introFacts] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('display_name, is_admin, reset_notice_at, delete_requested_at, time_zone, coach_link, setup_done')
+      .maybeSingle(),
+    // The button follows the state: Resume when a workout is running, Start otherwise (Nathan, 19 Nov).
+    supabase.from('sessions').select('workout_name').eq('status', 'active').maybeSingle(),
+    supabase.from('campaigns').select('id, name, status, created_at, start_date, week_count').in('status', ['draft', 'active']),
+    supabase.from('campaign_shifts').select('campaign_id, blank_week_starts_on'),
+    // What the tour and tips decide from; if it cannot be read, the phone falls back to its own copy.
+    readIntroFacts(supabase).catch(() => null),
+  ]);
   if (!p) {
     return (
       <main className="page">
@@ -45,28 +54,22 @@ export default async function PhoneHome() {
   }
   const timeZone = (p as { time_zone?: string }).time_zone ?? 'America/Denver';
   const date = trainingDay(new Date(), timeZone);
-  // The button follows the state: Resume when a workout is running, Start otherwise (Nathan, 19 Nov).
-  const [{ data: running }, today, { data: camps }, { data: shifts }] = await Promise.all([
-    supabase.from('sessions').select('workout_name').eq('status', 'active').maybeSingle(),
-    loadToday(supabase, date),
-    supabase.from('campaigns').select('id, name, status, created_at, start_date, week_count').in('status', ['draft', 'active']),
-    supabase.from('campaign_shifts').select('campaign_id, blank_week_starts_on'),
-  ]);
   const ready = readyToStart(
     (camps ?? []) as { id: string; name: string; status: string; created_at: string; start_date: string; week_count: number }[],
     date,
     (shifts ?? []) as { campaign_id: string; blank_week_starts_on: string }[],
   );
-  // Weeks the coach read the weekly summary (spec Section 5, Home): marks and the count in a row.
-  const { data: marks } = await supabase.from('weekly_checkins').select('week_start').gte('week_start', addDays(mondayOf(date), -7 * 60));
+  // Today's workout and the weeks the coach read the weekly summary (spec Section 5, Home): marks and the count in a row.
+  const [today, { data: marks }] = await Promise.all([
+    loadToday(supabase, date),
+    supabase.from('weekly_checkins').select('week_start').gte('week_start', addDays(mondayOf(date), -7 * 60)),
+  ]);
   const checkInStarts = (marks ?? []).map((m) => m.week_start as string);
   const checkLine = checkInLine(checkInStarts, date);
   const coachLink = safeCoachLink((p as { coach_link?: string | null }).coach_link);
   const checkWeeks = checkInWeeks(checkInStarts, date);
   const ids = today.workout?.items.map((i) => i.exerciseId) ?? [];
   const { data: named } = ids.length ? await supabase.from('exercises').select('id, name').in('id', ids) : { data: [] };
-  // What the tour and tips decide from; if it cannot be read, the phone falls back to its own copy.
-  const introFacts = await readIntroFacts(supabase).catch(() => null);
   const names = ids.map((id) => (named ?? []).find((x) => x.id === id)?.name as string | undefined).filter(Boolean) as string[];
   const dayText = new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const w = today.workout;

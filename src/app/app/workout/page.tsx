@@ -19,7 +19,7 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect(signInPath((await searchParams).start === 'today' ? '/app/workout?start=today' : '/app/workout'));
 
-  const [ex, vocab, alts, wk, items, prof, units, used] = await Promise.all([
+  const [ex, vocab, alts, wk, items, prof, units, used, introFacts] = await Promise.all([
     supabase.from('exercises').select('id, name, muscle_group_id, focus_id, equipment_id, default_unit, work_seconds, rest_seconds, note, assisted, load_count, is_cardio').is('archived_at', null).order('name'),
     supabase.from('vocabulary_terms').select('id, name, kind, parent_id, archived_at').order('sort_order'),
     supabase.from('exercise_alternates').select('exercise_id, tier, name'),
@@ -29,6 +29,8 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
     supabase.from('exercise_display_units').select('exercise_id, unit'),
     // When each saved workout was last started, for the chooser's "Recently used" list.
     supabase.from('sessions').select('workout_id, started_at').not('workout_id', 'is', null).order('started_at', { ascending: false }).limit(500),
+    // What the tour and tips decide from; if it cannot be read, the phone falls back to its own copy.
+    readIntroFacts(supabase).catch(() => null),
   ]);
   const lastUsed = new Map<string, string>();
   for (const u of used.data ?? []) if (!lastUsed.has(u.workout_id as string)) lastUsed.set(u.workout_id as string, u.started_at as string);
@@ -82,8 +84,6 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
   // Today's planned workout (the Home screen's Today panel starts it here with ?start=today).
   const today = await loadToday(supabase, trainingDay(new Date(), timeZone));
   const startToday = (await searchParams).start === 'today';
-  // What the tour and tips decide from; if it cannot be read, the phone falls back to its own copy.
-  const introFacts = await readIntroFacts(supabase).catch(() => null);
   const serverUnits = Object.fromEntries((units.data ?? []).map((u) => [u.exercise_id as string, u.unit as 'lb' | 'kg']));
   return (
     <>
