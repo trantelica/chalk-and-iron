@@ -60,9 +60,9 @@ test('Workouts: type to find an exercise for a row and to add one, by mouse and 
   await row1.click();
   await expect(row1).toHaveAttribute('aria-expanded', 'true');
   await row1.fill('curl barbell');
-  await expect(page.getByRole('option', { name: 'Barbell Curl', exact: true })).toBeVisible();
-  await expect(page.getByRole('option', { name: 'Barbell Bench Press', exact: true })).toHaveCount(0);
-  await page.getByRole('option', { name: 'Barbell Curl', exact: true }).click();
+  await expect(page.getByRole('listbox').getByRole('option', { name: 'Barbell Curl', exact: true })).toBeVisible();
+  await expect(page.getByRole('listbox').getByRole('option', { name: 'Barbell Bench Press', exact: true })).toHaveCount(0);
+  await page.getByRole('listbox').getByRole('option', { name: 'Barbell Curl', exact: true }).click();
   await expect.poll(async () => (await items(w)).map((x) => x.name), { timeout: 20000 }).toEqual(['Barbell Curl', 'Rowing Machine']);
   await expect(row1).toHaveValue('Barbell Curl');
 
@@ -80,7 +80,7 @@ test('Workouts: type to find an exercise for a row and to add one, by mouse and 
   await add.click();
   await add.fill('dumbbell curl');
   await page.keyboard.press('ArrowDown');
-  const chosen = await page.getByRole('option', { selected: true }).innerText();
+  const chosen = await page.getByRole('listbox').getByRole('option', { selected: true }).innerText();
   expect(chosen).toContain('Dumbbell');
   await page.keyboard.press('Enter');
   await expect.poll(async () => (await items(w)).length, { timeout: 20000 }).toBe(3);
@@ -101,16 +101,17 @@ test('Active: a day swaps a lift only for a lift and cardio only for cardio, by 
 
   // The lift's list holds lifts only: no heart, and the cardio exercise is not offered.
   await lift.click();
-  await expect(page.getByRole('option', { name: 'Barbell Curl', exact: true })).toBeVisible();
-  await expect(page.getByRole('option', { name: /♥/ })).toHaveCount(0);
+  await expect(page.getByRole('listbox').getByRole('option', { name: 'Barbell Curl', exact: true })).toBeVisible();
+  await expect(page.getByRole('listbox').getByRole('option', { name: /♥/ })).toHaveCount(0);
   await lift.fill('rowing');
   await expect(page.getByText('No exercise matches.')).toBeVisible();
   await page.keyboard.press('Escape');
 
   // The cardio row's list holds cardio only.
   await cardio.click();
-  await expect(page.getByRole('option', { name: '♥ Rowing Machine', exact: true })).toBeVisible();
-  const names = await page.getByRole('option').allInnerTexts();
+  await expect(page.getByRole('listbox').getByRole('option', { name: '♥ Rowing Machine', exact: true })).toBeVisible();
+  await expect(page.getByRole('listbox')).toBeVisible();
+  const names = await page.getByRole('listbox').getByRole('option').allInnerTexts();
   expect(names.length).toBeGreaterThan(1);
   expect(names.every((n) => n.startsWith('♥ '))).toBe(true);
   await cardio.fill('barbell');
@@ -141,7 +142,7 @@ test('the exercise panel picks an exercise by typing', async ({ page }) => {
   // Arrow keys alone also choose, and the search finds a name with words in any order.
   await panel.click();
   await panel.fill('machine rowing');
-  await expect(page.getByRole('option', { name: '♥ Rowing Machine', exact: true })).toBeVisible();
+  await expect(page.getByRole('listbox').getByRole('option', { name: '♥ Rowing Machine', exact: true })).toBeVisible();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowUp');
   await page.keyboard.press('Enter');
