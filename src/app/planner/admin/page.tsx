@@ -1,6 +1,8 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
+import { BackLink } from '@/components/back-link';
+import { splitLinks } from './links-list';
 import { inviteLink, inviteText, resetLink, resetText } from '@/lib/link-text';
 
 // Admin page (spec Section 5, design Section 4). Accounts and single-use
@@ -22,6 +24,7 @@ export default function Admin() {
   const [error, setError] = useState('');
   const [label, setLabel] = useState('');
   const [paste, setPaste] = useState('');
+  const [showOlder, setShowOlder] = useState(false);
 
   const load = useCallback(async () => {
     const a = await sb.rpc('admin_list_accounts');
@@ -62,9 +65,10 @@ export default function Admin() {
     setPaste(resetText(a.display_name, resetLink(appOrigin(), r.code), new Date(r.expires_at)));
   }
 
+  const { shown, older } = splitLinks(links);
   return (
     <main className="page wide">
-      <h1>Admin</h1>
+      <div className="row spread"><h1>Admin</h1><BackLink /></div>
       <p className="muted">Accounts and single-use links. You cannot see anyone&apos;s training data here. The app sends nothing: copy the text and send it from your own email or messages.</p>
       {error && <div className="error">{error}</div>}
 
@@ -113,7 +117,7 @@ export default function Admin() {
       <table>
         <thead><tr><th>Kind</th><th>For</th><th>Made</th><th>State</th><th></th></tr></thead>
         <tbody>
-          {links.map((l) => (
+          {(showOlder ? [...shown, ...older] : shown).map((l) => (
             <tr key={l.id}>
               <td>{l.purpose}</td>
               <td>{l.for_name ?? l.label}{l.used_by_name ? ` (used by ${l.used_by_name})` : ''}</td>
@@ -124,7 +128,8 @@ export default function Admin() {
           ))}
         </tbody>
       </table>
-      <a className="btn" href="/app">Back</a>
+      {older.length > 0 && !showOlder && <button className="btn" onClick={() => setShowOlder(true)}>Show older links</button>}
+      <BackLink />
     </main>
   );
 }

@@ -11,7 +11,7 @@ const read = (p) => JSON.parse(readFileSync(join(root, 'tokens', p), 'utf8'));
 
 export const TOKEN_NAMES = [
   'background', 'text', 'muted-text', 'line', 'border', 'surface', 'sheet', 'accent', 'on-accent',
-  'secondary-accent', 'selected-fill', 'dial-fill', 'display-font', 'body-font', 'radius', 'radius-small',
+  'secondary-accent', 'selected-fill', 'display-font', 'body-font', 'radius', 'radius-small',
   'shadow', 'heading-size', 'numeral-size',
 ];
 export const EXTRA_NAMES = ['on-selected', 'display-weight', 'display-case'];

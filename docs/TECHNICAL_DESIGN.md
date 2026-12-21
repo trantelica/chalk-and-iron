@@ -988,7 +988,6 @@ Every skin defines the same token names. Values below are the prototype's.
     "on-accent": "#0d0d0d",
     "secondary-accent": "{accent}",
     "selected-fill": "#f2efe6",
-    "dial-fill": "#3a3833",
     "display-font": "Anton",
     "body-font": "Inter",
     "radius": "0px",
@@ -1005,7 +1004,7 @@ Every skin defines the same token names. Values below are the prototype's.
 }
 ```
 
-- `tokens` holds exactly the nineteen tokens Section 6 of the spec lists.
+- `tokens` holds exactly the eighteen tokens Section 6 of the spec lists.
 - `extras` holds three values the prototype uses that the spec's list does not name: text color on a selected button, display font weight, and whether headings are in capitals. Decided 17 Nov (question 27).
 - A value in braces, such as `{accent}`, points at another token.
 
@@ -1029,7 +1028,7 @@ Every skin defines the same token names. Values below are the prototype's.
 ```
 
 - A chosen accent replaces the skin's `accent` and sets `on-accent` to near-black. No choice means the skin's own default.
-- `backgrounds.json` lists flat, steel plate, plate stack and chalkboard for the Chalk and Iron skin. Each names a pre-rendered image file and the few tokens it adjusts (muted text, line, border, dial fill, sheet), as the prototype does. As built (stage 5E, changed 10 and 11 Dec 2026): the picture is folded into the `background` token, behind the base color (`url(...) center / cover, #base`), so only the Chalk and Iron skin with that `data-bg` ever shows it. All three are photos Nate chose, in `public/backgrounds/` (WebP, re-encoded 19 Dec at quality 75 to 78 with the same crop and colors; the pictures in `public/` went from 5.1 MB to 1.7 MB): the chalkboard (10 Dec; 1179 by 2096 pixels, the most an iPhone's 393-point screen needs at 3x), and steel plate (diamond tread with chalk handprints) and plate stack (11 Dec; 1125 by 2000 pixels, darkened to 45 and 65 per cent brightness so text reads over them). Each one's tokens are matched to its overall tint. The picture is painted on one fixed, click-through `body::before` behind the page (z-index −1), so it fills the screen at its own size and stays still while the page scrolls; painted on the page itself it was stretched to the page's whole length. The body keeps the same background underneath, for the edges an iPhone shows when a page is pulled past its end. The chalkboard's frame (`body::after`, `--frame`) was removed on 11 Dec.
+- `backgrounds.json` lists flat, steel plate, plate stack and chalkboard for the Chalk and Iron skin. Each names a pre-rendered image file and the few tokens it adjusts (muted text, line, border, sheet), as the prototype does. As built (stage 5E, changed 10 and 11 Dec 2026): the picture is folded into the `background` token, behind the base color (`url(...) center / cover, #base`), so only the Chalk and Iron skin with that `data-bg` ever shows it. All three are photos Nate chose, in `public/backgrounds/` (WebP, re-encoded 19 Dec at quality 75 to 78 with the same crop and colors; the pictures in `public/` went from 5.1 MB to 1.7 MB): the chalkboard (10 Dec; 1179 by 2096 pixels, the most an iPhone's 393-point screen needs at 3x), and steel plate (diamond tread with chalk handprints) and plate stack (11 Dec; 1125 by 2000 pixels, darkened to 45 and 65 per cent brightness so text reads over them). Each one's tokens are matched to its overall tint. The picture is painted on one fixed, click-through `body::before` behind the page (z-index −1), so it fills the screen at its own size and stays still while the page scrolls; painted on the page itself it was stretched to the page's whole length. The body keeps the same background underneath, for the edges an iPhone shows when a page is pulled past its end. The chalkboard's frame (`body::after`, `--frame`) was removed on 11 Dec.
 - `fixed.json` holds the single fixed color, the dial's overage red.
 - The record celebration's color cycle takes its colors from `accents.json`, so it adds no new colors.
 
