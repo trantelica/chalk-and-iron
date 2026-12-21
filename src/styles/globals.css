@@ -688,3 +688,17 @@ textarea.is-saved { border-color: var(--accent); }
 .tips-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 .address-box { display: flex; flex-direction: column; gap: 6px; }
 .address-box code { font-size: 13px; word-break: break-all; }
+
+/* The planner's exercise picker (item 10): a search box whose list is drawn
+   on the page itself, so a table's scroll box cannot clip it. */
+.ex-picker { display: inline-block; width: 220px; max-width: 100%; min-width: 0; }
+.ex-panel .ex-picker { display: block; width: 100%; }
+.ex-picker input[type='text'] { width: 100%; text-overflow: ellipsis; }
+.ex-picker-list {
+  position: fixed; z-index: 35; margin: 0; padding: 4px; list-style: none; max-height: min(320px, 50dvh); overflow-y: auto;
+  background: var(--sheet); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.ex-picker-list li { padding: 8px 10px; border-radius: var(--radius-small); cursor: pointer; font-size: 14px; }
+.ex-picker-list li[aria-selected='true'] { background: var(--accent); color: var(--on-accent); }
+.ex-picker-list li.is-current { font-weight: 700; }
+.ex-picker-list .ex-picker-none { color: var(--muted-text); cursor: default; }

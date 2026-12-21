@@ -3,13 +3,13 @@ import { capitalizeName } from '@/rules/capitalize';
 import { useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { workoutRowFields, workoutRowFrom, copyName, daySetsForSupersets, moveRow, removeRow, startSuperset, rowBudget, setRowSets, setRowSuperset, workoutProblems, type WorkoutRow } from '@/rules/planner';
-import { heartText } from '@/components/heart';
 import { defaultCardioPlan } from '@/rules/cardio';
 import { CardioPlanCells } from '../../../cardio-cells';
 import { mmss } from '@/rules/workout';
 import { plainError, usePlanner } from '../../../planner-data';
 import { NumCell, TextCell } from '../../../fields';
 import { ExercisePanel } from '../../../exercise-panel';
+import { ExercisePicker } from '../../../exercise-picker';
 
 // Library, Workouts (spec Section 5): the selected workout's ordered rows
 // beside the exercise panel. Supersets hold two or three exercises and stay
@@ -138,9 +138,7 @@ export default function Workouts() {
                         <td>{i + 1}</td>
                         <td>
                           <div className="row tight">
-                          <select aria-label={`Exercise ${i + 1}`} value={r.exerciseId} onChange={(e) => changeExercise(i, e.target.value)}>
-                            {pickable.concat(ex && ex.archived_at ? [ex] : []).map((e) => <option key={e.id} value={e.id}>{heartText(e.name, e.is_cardio)}{e.archived_at ? ' (archived)' : ''}</option>)}
-                          </select>
+                          <ExercisePicker label={`Exercise ${i + 1}`} options={pickable.concat(ex && ex.archived_at ? [ex] : [])} value={r.exerciseId} onPick={(id) => changeExercise(i, id)} />
                           <button className="btn small" onClick={() => showInPanel(r.exerciseId)}>Details</button>
                           </div>
                         </td>
@@ -181,10 +179,7 @@ export default function Workouts() {
               </table>
             </div>
             <div className="row">
-              <select aria-label="Add an exercise to this workout" value="" onChange={(e) => e.target.value && addRow(e.target.value)}>
-                <option value="">Add exercise…</option>
-                {pickable.map((e) => <option key={e.id} value={e.id}>{heartText(e.name, e.is_cardio)}</option>)}
-              </select>
+              <ExercisePicker label="Add an exercise to this workout" options={pickable} value={null} placeholder="Add exercise…" onPick={addRow} />
             </div>
             <div className="muted">Blank rest uses the exercise&apos;s own rest. Rows sharing a superset letter are bound together: two or three exercises, always the same number of sets. A day in a campaign follows this workout until it is performed.</div>
           </div>
