@@ -30,6 +30,18 @@ export function introFactsOnPhone(userId: string, fresh: IntroFacts | null): Int
   return f;
 }
 
+/**
+ * Sends marks still waiting (made with no signal) from a screen with no sync of
+ * its own: now, and whenever the connection returns. Returns the way to stop.
+ */
+export function sendWaitingMarks(userId: string): () => void {
+  const box = outboxFor(userId);
+  const send = () => { if (box.count) void box.flush(); };
+  send();
+  window.addEventListener('online', send);
+  return () => window.removeEventListener('online', send);
+}
+
 /** Records marks on this phone: kept at once, in the outbox and the phone's copy, and sent with everything else. */
 export function markOnPhone(userId: string, marks: { item: IntroItem; event: IntroEvent }[], now = Date.now()) {
   const box = outboxFor(userId);

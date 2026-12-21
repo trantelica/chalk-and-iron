@@ -510,15 +510,21 @@ The tips' order above is their priority when two could show at once.
 - No tips until two workouts are finished. The tour is not a tip and is not held back.
 - At most one tip per screen visit, and one tip a day across the phone and the planner.
 - Never while the keypad is open or a rest is counting down. On the workout screen a tip shows only while an exercise waits for Start exercise or between sets with no rest running.
-- A tip about something on another screen also has a button that goes there. In the planner: **Set up my gym** and **Check my gym** (open Profile and gyms), **Open the Library**. On the phone: **Log cardio**, **Open Settings**, **Open my coach** (for the gym and exercise tips, which the coach can do from the phone) and **Use it on a computer** (for the workout tip). Gyms and the Library are planner pages made for a computer, so the phone never sends the person there directly.
+- A tip about something on another screen also has a button that goes there. In the planner: **Set up my gym** and **Check my gym** (open Profile and gyms), **Open the Library**. On the phone: **Log cardio**, **Open Settings**, **Open my coach** (for the gym and exercise tips, which the coach can do from the phone) and **Use it on a computer** (for the planner tip and the coach tip: it shows the address to open on a computer, with Copy and Share; the coach tip's carries the Coach setup address, https://chalkandiron.vercel.app/planner/coach-setup). Gyms and the Library are planner pages made for a computer, so the phone never sends the person there directly.
 - A tip is a small card beside its control with an arrow, its words and **Got it**. It covers part of the screen and never pushes the layout, so the workout screen still fits one screen; the controls behind it keep working.
 - **Got it** marks the tip done. A tip left without Got it can show again on a later day, at most three times in all, then counts as done.
 
-**Settings > Getting started** holds **Show setup steps**, **Show the tour again**, **Use it on a computer** (the planner's address, https://chalkandiron.vercel.app/planner, with **Copy** and **Share**; Share opens the iPhone's share sheet, to AirDrop it to a Mac or text or email it to oneself; the same action is the workout tip's button), and **Tips**: every tip's words in one list, to read any time, and a **Show tips** switch (on to start). Turning it off stops tips; the tour is unaffected.
+**Settings > Getting started** holds **Show setup steps**, **Show the tour again**, **Use it on a computer** (the planner's address, https://chalkandiron.vercel.app/planner, with **Copy** and **Share**; Share opens the iPhone's share sheet, to AirDrop it to a Mac or text or email it to oneself; the same action is the button on the planner tip and the coach tip), and **Tips**: every tip's words in one list, to read any time, and a **Show tips** switch (on to start). Turning it off stops tips; the tour is unaffected.
 
 **Remembered with the account,** like the setup steps, so the phone and the planner agree and a new phone does not repeat what was seen. What the person has used is counted from then on; the phone records it offline and sends it with everything else. Where the account's own records already show a feature was used (an exercise swapped, cardio logged, a coach connected, a skin changed), that counts too.
 
-**The words are Nate's call.** Every line above is a draft for him to approve or change before building. Any new tip later is added to this table with its words first.
+**The words are Nate's.** He approved every line above on 18 Dec. Any new tip later is added to this table with its words first.
+
+**Decided by Nate on 20 Dec (as built, fix-order item 7b):**
+- The planner tip and the coach tip each have a **Use it on a computer** button on the phone.
+- A tip timed in days (the gym tip at 3 days, the planner and coach tips at 7 days, the own-workout tip at 14 days) still waits for two finished workouts, like every tip.
+- A **finished workout** counts only with at least one set logged. An exercise added by a swap is not "adding your own exercise". No tip shows while a tour part is playing. "A coach connected" means a coach has successfully called the app (or Get set up saw one).
+- A card on the phone sits over the screen and never moves it. Once a card is chosen it stays until dismissed (a tip also leaves when its moment ends), and is only hidden while the keypad is open, a rest counts down (tips), or a sheet or the tray covers the screen. The tour's part 2 stays until the first set is logged; leaving it that way records nothing.
 
 ### Browser planner (prototyped)
 

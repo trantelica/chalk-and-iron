@@ -16,6 +16,8 @@ import { WeekStrip } from '@/components/week-strip';
 import { StartCampaign } from '@/components/start-campaign';
 import { readyToStart } from '@/rules/campaign-run';
 import { PageReady } from '@/components/page-ready';
+import { IntroHome } from '@/components/intro-home';
+import { readIntroFacts } from '@/lib/intro';
 
 const STATE: Record<DayState, string> = { done: 'Done', missed: 'Missed', today: 'Today', upcoming: '', rest: 'Rest', off: '' };
 
@@ -63,6 +65,8 @@ export default async function PhoneHome() {
   const checkWeeks = checkInWeeks(checkInStarts, date);
   const ids = today.workout?.items.map((i) => i.exerciseId) ?? [];
   const { data: named } = ids.length ? await supabase.from('exercises').select('id, name').in('id', ids) : { data: [] };
+  // What the tour and tips decide from; if it cannot be read, the phone falls back to its own copy.
+  const introFacts = await readIntroFacts(supabase).catch(() => null);
   const names = ids.map((id) => (named ?? []).find((x) => x.id === id)?.name as string | undefined).filter(Boolean) as string[];
   const dayText = new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const w = today.workout;
@@ -90,8 +94,8 @@ export default async function PhoneHome() {
       <div className="display">Hi, {p.display_name}</div>
       {/* The way to the other screens sits at the top, under the greeting and above any waiting card, so it never moves (Nate, 11 Dec). */}
       <nav className="row screens" aria-label="Screens">
-        <Link className="btn link-btn" href="/planner">Planner</Link>
-        <Link className="btn link-btn" href="/app/settings">Settings</Link>
+        <Link className="btn link-btn" href="/planner" data-intro="nav-planner">Planner</Link>
+        <Link className="btn link-btn" href="/app/settings" data-intro="nav-settings">Settings</Link>
         <Link className="btn link-btn" href="/planner/account">Account</Link>
         {p.is_admin && <Link className="btn link-btn" href="/planner/admin">Admin</Link>}
       </nav>
@@ -99,7 +103,7 @@ export default async function PhoneHome() {
       {/* A card waiting for a decision sits above Today, so it cannot be missed (Nate, 21 Nov). */}
       <ProposalCards className="panel cards inbox-top" />
       {ready && <StartCampaign id={ready.draft.id} name={ready.draft.name} running={ready.running} timeZone={timeZone} />}
-      <section className="panel today" aria-label="Today">
+      <section className="panel today" aria-label="Today" data-intro="today">
         <div className="lab">Today · {dayText}</div>
         {running ? (
           <>
@@ -127,8 +131,8 @@ export default async function PhoneHome() {
               : c ? 'Nothing planned today: a rest day in your campaign.' : 'No workout planned for today. Planned days arrive with the planner and your coach.'}
           </div>
         )}
-        {!running && <Link className={`btn link-btn ${!w || today.doneToday ? 'primary' : ''}`} href="/app/workout">Start another workout</Link>}
-        <Link className="btn link-btn" href="/app/cardio">Log cardio</Link>
+        {!running && <Link className={`btn link-btn ${!w || today.doneToday ? 'primary' : ''}`} href="/app/workout" data-intro="start-other">Start another workout</Link>}
+        <Link className="btn link-btn" href="/app/cardio" data-intro="log-cardio">Log cardio</Link>
       </section>
       {c && (
         <section className="panel" aria-label="This week">
@@ -150,7 +154,7 @@ export default async function PhoneHome() {
           </WeekStrip>
         </section>
       )}
-      <section className="panel" aria-label="Input from Coach summary">
+      <section className="panel" aria-label="Input from Coach summary" data-intro="coach-panel">
         <div className="lab">Input from Coach</div>
         <div>{today.pendingProposals ? `${today.pendingProposals} waiting for your decision, at the top of this screen.` : 'Nothing waiting.'}</div>
         <div className="muted">Days sent from the planner and your coach&apos;s cards arrive here.</div>
@@ -172,6 +176,7 @@ export default async function PhoneHome() {
         </section>
       )}
       <HomeActions passkeyCheck />
+      <IntroHome userId={auth.user.id} facts={introFacts} coachLink={coachLink} />
       <PageReady />
     </main>
   );

@@ -5,6 +5,7 @@ Where each part of the code lives, one line each. Made from the file tree on 20 
 ## The phone app (`/app`)
 
 - Home: `src/app/app/page.tsx`, with its buttons in `src/app/app/home-actions.tsx`; its Start today panel is `src/components/start-campaign.tsx`, which starts a campaign through `src/lib/campaign-start.ts`, the routine the planner's Start uses too.
+- The tour and tips on screen: the card `src/components/intro-card.tsx` (with `ComputerAddress`: the address, Copy, Share), and one file per place: `intro-home.tsx` (Home), `intro-workout.tsx` (the workout screen), `intro-planner.tsx` (the planner's shell), and `getting-started.tsx` (Settings > Getting started). Controls they point at carry a `data-intro` mark. Tests: `tests/browser/intro.spec.ts`.
 - Workout (the active workout, dial, tray, supersets, swap, finish): `src/app/app/workout/workout-app.tsx`, opened by `src/app/app/workout/page.tsx`; celebrations in `src/app/app/workout/celebrations.tsx`.
 - Cardio: `src/app/app/cardio/`. Coach (Input from Coach and the coach link): `src/app/app/coach/`. Settings: `src/app/app/settings/`.
 - Loading and error screens: a `loading.tsx` beside each page, `src/app/app/error.tsx`, and the shared pieces in `src/components/loading-screens.tsx` and `src/components/route-error.tsx`.

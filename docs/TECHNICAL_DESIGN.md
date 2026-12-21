@@ -1601,14 +1601,21 @@ The phone records every mark through the outbox (`src/lib/outbox.ts`): kept in t
   - a tip appears: `shown`; **Got it**: `done`; a tour part's **Done** or **Skip tour**: `done` (leaving mid-tour records nothing, so it plays again next visit);
   - a feature used (`MARKED_WHEN_USED`): opening set details `set_details`, **+ Set** `add_set`, opening the tray `tray`, opening Stats `stats`, **Pause workout** `pause`, any planner page opening `planner` (once a visit is enough), changing the skin or accent in Settings or the planner `look`;
   - **Show the tour again**: `TOUR_AGAIN`; **Show tips**: `setShowTips(sb, userId, on)` (a direct profile update, as the other settings are).
-- **Show**: a small card beside its control, with an arrow, never pushing the layout (spec Section 5). `tipFor(id, screen)` gives the words and the button; buttons on the phone: Log cardio, Open Settings, Open my coach, Use it on a computer; in the planner: Set up my gym and Check my gym (Profile and gyms), Open the Library. **Use it on a computer** in Settings shows `PLANNER_ADDRESS` with Copy and Share (`navigator.share`, the iPhone's share sheet); the workout tip's button does the same.
+- **Show**: a small card beside its control, with an arrow, never pushing the layout (spec Section 5). `tipFor(id, screen)` gives the words and the button; buttons on the phone: Log cardio, Open Settings, Open my coach, Use it on a computer; in the planner: Set up my gym and Check my gym (Profile and gyms), Open the Library. **Use it on a computer** in Settings shows `PLANNER_ADDRESS` with Copy and Share (`navigator.share`, the iPhone's share sheet); the planner tip's and the coach tip's buttons do the same on Home (Nate, 20 Dec), the coach tip's with `COACH_SETUP_ADDRESS` (`computerAddress(id)`).
 
-### Own choices in 7a (open to Nate)
+### Own choices in 7a (confirmed by Nate, 20 Dec)
 
 - A **finished workout** for the counts is one finished with at least one set logged; a workout started and left (auto-finished with no set) and one ended by a day sent from the planner do not count.
 - An exercise a **swap** added to the library does not count as "added an exercise".
 - While a **tour part** plays, no tip shows in that visit.
 - "A coach **connected**" is a coach that has called the connector successfully, or Get set up having seen one; disconnecting later does not undo it.
+
+### As built in 7b (fix-order item 7b, 20 Dec 2026)
+
+- **One card component**, `src/components/intro-card.tsx`: drawn into the page's end (a portal) at a fixed place beside the control it points at, found by the control's `data-intro` mark (below it if there is room, else above, else floating at the bottom with no arrow), and measured again on a timer, on scroll and on resize. It is out of the layout (no scrolling, nothing moves or shrinks); its body has `pointer-events: none`, so the controls behind it work, and only its buttons catch taps. Colors are the accent tokens (`.intro-card` in `globals.css`). `ComputerAddress` there shows the address with Copy and Share.
+- **Home**: `src/components/intro-home.tsx`, with the facts read by the page (`src/app/app/page.tsx`). It decides once as the page opens: part 1 of the tour, or one tip (recorded `shown` at once). Home scrolls the control into view. **Workout**: `src/components/intro-workout.tsx`, given a `WorkoutNow` by `workout-app.tsx` (which also marks the features used there: set details, + Set, the tray, Stats, Pause). A chosen card stays until it is dismissed, until its moment ends (a tip: `tipMoment`; the tour: a set is logged) or the feature is used; it hides while the keypad is open, a rest counts down (tips) or a sheet or the tray covers the screen. One card a visit. **Planner**: `src/components/intro-planner.tsx` in the shell, marking `planner` used on every planner visit and showing one tip beside the Menu button or the Library tab (not on the page its button goes to). **Settings**: `src/components/getting-started.tsx`.
+- Home and Settings send marks still waiting (made with no signal) now and whenever the connection returns (`sendWaitingMarks`), since neither has its own sync.
+- No database change.
 
 Later idea, not built: the coach connector knows nothing of the tour or tips. It could one day read which tips were shown, to avoid suggesting what the person already found.
 

@@ -38,6 +38,9 @@ import type { TodayWorkout } from '@/rules/today';
 import { replayAccepted, type ExerciseFacts } from '@/rules/today-change';
 import { loadNotificationSettings } from '@/lib/notification-settings';
 import { browserClient } from '@/lib/supabase/browser';
+import { WorkoutIntro, type WorkoutNow } from '@/components/intro-workout';
+import { markOnPhone } from '@/lib/intro-phone';
+import type { IntroFacts, TipId } from '@/rules/intro';
 
 export interface LibExercise {
   id: string; name: string; muscle: string; equipment: string; unit: 'lb' | 'kg' | 'bw'; work: number; rest: number; note: string;
@@ -81,9 +84,11 @@ const CANCEL_ALERT_MS = 2500;
 const LAST = 'last' as const;
 const NOTE_PLACEHOLDER = 'Add a note that stays with this exercise';
 
-export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZone, serverUnits, totalsUnit: accountUnit, vocabulary, todayWorkout, startToday }: {
+export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZone, serverUnits, totalsUnit: accountUnit, vocabulary, todayWorkout, startToday, introFacts }: {
   userId: string; exercises: LibExercise[]; workouts: LibWorkout[]; today: string; timeZone: string; serverUnits: Record<string, WeightUnit>; totalsUnit: WeightUnit;
   vocabulary: VocabTerm[]; todayWorkout: TodayWorkout | null; startToday: boolean;
+  /** What the tour and tips decide from (design Section 14); null when the account could not be read. */
+  introFacts: IntroFacts | null;
 }) {
   // Exercises made by a swap on this phone, kept here until the account's library has them.
   const [made, setMade] = useState<LibExercise[]>([]);
@@ -138,6 +143,27 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     };
   }, [typing]);
   const typingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The tour and tips (design Section 14): features used on this screen are marked, once each, and what the card needs to know is kept here.
+  const usedRef = useRef(new Set<string>());
+  const [usedIntro, setUsedIntro] = useState<ReadonlySet<string>>(new Set());
+  const markUsed = useCallback((item: TipId) => {
+    if (usedRef.current.has(item)) return;
+    usedRef.current.add(item);
+    markOnPhone(userId, [{ item, event: 'used' }]);
+    setUsedIntro(new Set(usedRef.current));
+  }, [userId]);
+  const [justSkipped, setJustSkipped] = useState(false);
+  const [awayMinutes, setAwayMinutes] = useState(0);
+  useEffect(() => {
+    let hiddenAt: number | null = null;
+    const change = () => {
+      if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+      if (hiddenAt !== null) setAwayMinutes(Math.floor((Date.now() - hiddenAt) / 60000));
+      hiddenAt = null;
+    };
+    document.addEventListener('visibilitychange', change);
+    return () => document.removeEventListener('visibilitychange', change);
+  }, []);
   const [undo, setUndo] = useState<string | null>(null);
   const audio = useRef<AudioContext | null>(null);
   const lock = useRef<WakeLockSentinel | null>(null);
@@ -563,7 +589,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   function onMain(entry: { lb: number | null; enteredValue: number; enteredUnit: 'lb' | 'kg' | 'bw'; reps: number } | null) {
     const t = Date.now();
     unlockSound();
-    if (!block.started) { commit(startExercise(s, t)); return; }
+    if (!block.started) { setJustSkipped(false); commit(startExercise(s, t)); return; }
     if (done) {
       if (everything) { setSheet('finish'); return; }
       const nx = nextOpen(s);
@@ -671,6 +697,19 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   const paused = isPaused(s);
   const hasBreakButton = (block.members.length > 1 && canBreak(s, block)) || (!!block.brokenFrom && !!s.breakUndo);
   const typingOn = typing && !paused;
+  const introNow: WorkoutNow = {
+    keypadOpen: typingOn, restRunning: resting,
+    phase: sheet || tray || paused ? 'other' : !block.started ? 'waiting_start' : 'between_sets',
+    setsLogged: Object.values(s.exercises).reduce((n, x) => n + x.logs.length, 0),
+    setListShowing: !e.cardio && !paused,
+    lastPlannedSetLogged: done && !paused && canAddSet(s, block),
+    exerciseCount: live.length,
+    justSkipped,
+    earlierWorkoutsOfExercise: realSessions(history, e.exerciseId).length,
+    supersetOnScreen: block.members.length > 1,
+    minutesAway: awayMinutes,
+  };
+  const openStats = () => { markUsed('stats'); setSheet('stats'); };
   return (
     <main
       className={`phone ${typingOn ? 'typing' : ''} ${fx.shaking ? 'shake' : ''}`}
@@ -686,7 +725,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         <Link className="btn icon" href="/app" aria-label="Back to the home screen">‹</Link>
         {/* The save status sits under the pull tab, so it costs the screen no row (spec Section 5, Nate, 17 Dec). */}
         <div className="pull-wrap">
-          <button className="pull" onClick={() => setTray(true)} aria-label="Pull down the full workout">
+          <button className="pull" data-intro="workout-tab" onClick={() => { markUsed('tray'); setAwayMinutes(0); setTray(true); }} aria-label="Pull down the full workout">
             <span>Workout</span><span aria-hidden="true">⌄</span>
           </button>
           <SyncLine sync={sync} rejected={rejectedCount} compact />
@@ -708,7 +747,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         <div className="ex-title-top">
           <div className="lab accent-text">{phase}</div>
           {block.members.length > 1 && canBreak(s, block) && (
-            <button className="btn small hide-typing" onClick={() => commit(breakSuperset(s, block.id, Date.now()))}>Break superset</button>
+            <button className="btn small hide-typing" data-intro="break-superset" onClick={() => commit(breakSuperset(s, block.id, Date.now()))}>Break superset</button>
           )}
           {block.brokenFrom && s.breakUndo && (
             <button className="btn small hide-typing" onClick={() => commit(undoBreak(s, Date.now(), history))}>Undo break</button>
@@ -748,7 +787,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         </div>
       )}
 
-      <div className={`dial-row hide-typing ${paused ? 'is-paused' : ''}`}>
+      <div className={`dial-row hide-typing ${paused ? 'is-paused' : ''}`} data-intro="dial">
         <DialView fill={d.fill} red={d.red} rest={resting ? restLeft / s.restTotal : 0} />
         <div className="dial-text">
           <div className="display clock-text" aria-label="Exercise clock">{!block.started ? 'Not started' : d.remaining >= 0 ? `${mmss(d.remaining)} left` : `+${mmss(-d.remaining)} over`}</div>
@@ -759,7 +798,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
           <div className="row tight">
             <button className="btn" disabled={!resting} onClick={() => commit(addRest(s, 15))}>+0:15</button>
             <button className="btn" disabled={!resting} onClick={() => commit(skipRest(s))}>Skip rest</button>
-            <button className="btn add-set" disabled={paused || !canAddSet(s, block)} onClick={() => commit(addSetToBlock(s, block.id, Date.now()))} aria-label={block.members.length > 1 ? 'Add a round to this superset' : 'Add a set'}>+ Set</button>
+            <button className="btn add-set" data-intro="add-set" disabled={paused || !canAddSet(s, block)} onClick={() => { markUsed('add_set'); commit(addSetToBlock(s, block.id, Date.now())); }} aria-label={block.members.length > 1 ? 'Add a round to this superset' : 'Add a set'}>+ Set</button>
           </div>
         </div>
       </div>
@@ -767,7 +806,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       <SetList
         s={s} e={e} unit={unit} round={round}
         onToggle={(r) => commit(toggleSet(s, r, history, Date.now()))}
-        onDetail={(r) => { setDetailRound(r); setSheet('detail'); }}
+        onDetail={(r) => { markUsed('set_details'); setDetailRound(r); setSheet('detail'); }}
       />
 
       <div className="last-time muted hide-typing">
@@ -777,7 +816,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       {!paused && e.cardio && <CardioEntry
         key={`${e.key}-${round}`}
         plan={e.cardio} disabled={!block.started || done} mainLabel={mainLabel}
-        onMain={() => onMain(null)} onLog={onCardio} onSwap={() => setSheet('swap')} onStats={() => setSheet('stats')}
+        onMain={() => onMain(null)} onLog={onCardio} onSwap={() => setSheet('swap')} onStats={openStats}
         undo={undo === e.key ? () => { commit(lastLoggedSetUndo(s, e.key, history, Date.now())); setUndo(null); } : null}
       />}
       {!paused && !e.cardio && <Entry
@@ -787,7 +826,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         mainLabel={mainLabel}
         onUnit={(u) => chooseUnit(e.exerciseId, u)}
         onMain={onMain}
-        onSwap={() => setSheet('swap')} onStats={() => setSheet('stats')}
+        onSwap={() => setSheet('swap')} onStats={openStats}
         undo={undo === e.key ? () => { commit(lastLoggedSetUndo(s, e.key, history, Date.now())); setUndo(null); } : null}
       />}
 
@@ -795,29 +834,30 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       {paused && (
         <div className="row actions hide-typing">
           <button className="btn grow" onClick={() => setSheet('swap')}>Swap</button>
-          <button className="btn grow" onClick={() => setSheet('stats')}>Stats</button>
+          <button className="btn grow" onClick={openStats}>Stats</button>
         </div>
       )}
 
       {banner && <div className="banner" role="status">{banner}</div>}
       {fx.layer}
       {conflictSheet}
+      <WorkoutIntro userId={userId} facts={introFacts} now={introNow} used={usedIntro} />
 
       {tray && (
         <Tray
           s={s} now={now} libById={libById}
           onClose={() => setTray(false)}
           onGo={(id, key) => { commit(goTo(s, id, Date.now(), key)); setTray(false); }}
-          onSkip={(id) => commit(skipBlock(s, id, Date.now()))}
+          onSkip={(id) => { setJustSkipped(true); commit(skipBlock(s, id, Date.now())); }}
           onMove={(id, dlt) => commit(moveBlock(s, id, dlt))}
           onBreak={(id) => commit(breakSuperset(s, id, Date.now()))}
           onUndoBreak={() => commit(undoBreak(s, Date.now(), history))}
           onAdd={() => setSheet('add')}
           onFinish={() => setSheet('finish')}
-          onAddSet={(id) => commit(addSetToBlock(s, id, Date.now()))}
+          onAddSet={(id) => { markUsed('add_set'); commit(addSetToBlock(s, id, Date.now())); }}
           onRemoveSet={(id) => commit(removeSetFromBlock(s, id, Date.now()))}
           onRest={(id, secs) => commit(setBlockRest(s, id, secs, Date.now()))}
-          onPause={() => commit(paused ? resumeSession(s, Date.now()) : pauseSession(s, Date.now()))}
+          onPause={() => { if (!paused) markUsed('pause'); commit(paused ? resumeSession(s, Date.now()) : pauseSession(s, Date.now())); }}
         />
       )}
 
@@ -934,7 +974,7 @@ function SetList({ s, e, unit, round, onToggle, onDetail }: { s: Session; e: Ses
   const long = useRef(false);
   void s;
   return (
-    <div className="sets" role="list">
+    <div className="sets" role="list" data-intro="sets">
       {e.types.map((type, n) => {
         const lg = e.logs[n];
         const state = lg ? 'Done' : n === round ? 'Now' : 'Planned';
@@ -970,14 +1010,14 @@ function CardioEntry({ plan, disabled, mainLabel, onMain, onLog, onSwap, onStats
   const { fields, log, problem } = useCardioFields(logFromPlan(plan), plan.distanceUnit ?? 'km');
   const logging = mainLabel === 'Log set';
   return (
-    <div className="entry">
+    <div className="entry" data-intro="weight-reps">
       <div className="muted small-text cardio-planned">Planned: {cardioText(plan)}</div>
       {fields}
       <div className="muted small-text cardio-problem">{logging && problem ? problem : ''}</div>
       {undo && <button className="btn small undo" onClick={undo}>Undo</button>}
       <div className="entry-actions">
-        <button className="btn hide-typing" onClick={onSwap}>Swap</button>
-        <button className="btn hide-typing" onClick={onStats}>Stats</button>
+        <button className="btn hide-typing" data-intro="swap" onClick={onSwap}>Swap</button>
+        <button className="btn hide-typing" data-intro="stats" onClick={onStats}>Stats</button>
         <button
           className="btn primary main" id="log-btn"
           disabled={logging ? !!problem : disabled && mainLabel === 'Log set'}
@@ -1023,7 +1063,7 @@ function Entry({ e, round, unit, disabled, mainLabel, onUnit, onMain, onSwap, on
 
   const logging = mainLabel === 'Log set';
   return (
-    <div className="entry">
+    <div className="entry" data-intro="weight-reps">
       <div className="entry-col">
         <div className="row spread">
           <span className="lab">{unit === 'bw' ? 'Weight' : e.assisted ? 'Assistance in' : 'Enter in'}</span>
@@ -1058,8 +1098,8 @@ function Entry({ e, round, unit, disabled, mainLabel, onUnit, onMain, onSwap, on
         </div>
       </div>
       <div className="entry-actions">
-        <button className="btn hide-typing" onClick={onSwap}>Swap</button>
-        <button className="btn hide-typing" onClick={onStats}>Stats</button>
+        <button className="btn hide-typing" data-intro="swap" onClick={onSwap}>Swap</button>
+        <button className="btn hide-typing" data-intro="stats" onClick={onStats}>Stats</button>
         <button
           className="btn primary main" id="log-btn"
           disabled={logging ? !(weightOk && repsOk) : disabled && mainLabel === 'Log set'}

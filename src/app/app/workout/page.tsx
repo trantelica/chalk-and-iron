@@ -7,6 +7,7 @@ import type { VocabTerm } from '@/rules/swap-made';
 import { loadToday } from '@/server/today';
 import { planFromRow } from '@/rules/cardio';
 import { PageReady } from '@/components/page-ready';
+import { readIntroFacts } from '@/lib/intro';
 
 // The phone's workout screens: start a workout, then the active workout with
 // its tray, stats and swap. The library and the saved lb/kg choices are read
@@ -81,11 +82,13 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
   // Today's planned workout (the Home screen's Today panel starts it here with ?start=today).
   const today = await loadToday(supabase, trainingDay(new Date(), timeZone));
   const startToday = (await searchParams).start === 'today';
+  // What the tour and tips decide from; if it cannot be read, the phone falls back to its own copy.
+  const introFacts = await readIntroFacts(supabase).catch(() => null);
   const serverUnits = Object.fromEntries((units.data ?? []).map((u) => [u.exercise_id as string, u.unit as 'lb' | 'kg']));
   return (
     <>
     <WorkoutApp
-      userId={auth.user.id} exercises={exercises} workouts={workouts} serverUnits={serverUnits} totalsUnit={totalsUnit} vocabulary={vocabulary} todayWorkout={today.doneToday ? null : today.workout} startToday={startToday}
+      userId={auth.user.id} exercises={exercises} workouts={workouts} serverUnits={serverUnits} totalsUnit={totalsUnit} vocabulary={vocabulary} todayWorkout={today.doneToday ? null : today.workout} startToday={startToday} introFacts={introFacts}
       today={trainingDay(new Date(), timeZone)} timeZone={timeZone}
     />
     <PageReady />
