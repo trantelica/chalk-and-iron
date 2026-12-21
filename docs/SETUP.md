@@ -1385,12 +1385,12 @@ Report back "CQ passed", or which step went wrong with a screenshot.
 
 Fix-order item 8. No database change, so nothing to run first. The automatic tests cover that Admin has Back at the top and the bottom, that every waiting link shows with only 5 others until **Show older links**, and that the dial's fill color equals the accent in every skin. These are the things only your eyes can judge: how it looks.
 
-### CR. After the merge
+### CR. After the merge (passed, 21 Dec)
 
 Wait a minute after the merge, then close Chalk and Iron completely on your iPhone (swipe it away) and open it again.
 
-1. [ ] **Admin on your computer.** Open https://chalkandiron.vercel.app/planner/admin (or, on Home, tap **Admin**). **Passes:** **‹ Back** is at the top right, level with the heading **Admin**, and another **‹ Back** is under the Links list. Tap the top one: you land on Home. Open Admin again.
-2. [ ] **A shorter Links list.** Scroll to **Links**. **Passes:** every link marked "waiting" is listed, then only the 5 most recent others (used, expired or cancelled), newest first. If you have more than that, a **Show older links** button sits under the list. Tap it: the older links appear in the same place, the page does not reload, and the button goes away.
-3. [ ] **The timer's color, on your iPhone.** Start any workout (**Start another workout**, **Ad-hoc workout**, pick an exercise, **Start workout**) and tap **Start exercise**. **Passes:** the circle's inner fill, which empties as the exercise's time is used, is your accent color (orange unless you chose another), not dark gray. Look at it in Chalk and Iron, Arcade and Liquid (Settings > Look; **‹ Back** returns you), and in Settings > Accent with a different color: it follows each. The ring around it (rest) and the dark circle behind are as before.
+1. [x] **Admin on your computer.** Open https://chalkandiron.vercel.app/planner/admin (or, on Home, tap **Admin**). **Passes:** **‹ Back** is at the top right, level with the heading **Admin**, and another **‹ Back** is under the Links list. Tap the top one: you land on Home. Open Admin again.
+2. [x] **A shorter Links list.** Scroll to **Links**. **Passes:** every link marked "waiting" is listed, then only the 5 most recent others (used, expired or cancelled), newest first. If you have more than that, a **Show older links** button sits under the list. Tap it: the older links appear in the same place, the page does not reload, and the button goes away.
+3. [x] **The timer's color, on your iPhone.** Start any workout (**Start another workout**, **Ad-hoc workout**, pick an exercise, **Start workout**) and tap **Start exercise**. **Passes:** the circle's inner fill, which empties as the exercise's time is used, is your accent color (orange unless you chose another), not dark gray. Look at it in Chalk and Iron, Arcade and Liquid (Settings > Look; **‹ Back** returns you), and in Settings > Accent with a different color: it follows each. The ring around it (rest) and the dark circle behind are as before.
 
 Report back "CR passed", or which step went wrong with a screenshot.
