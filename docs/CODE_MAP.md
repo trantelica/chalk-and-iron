@@ -19,7 +19,7 @@ Where each part of the code lives, one line each. Made from the file tree on 20 
 
 ## Rules
 
-- The rules the app must never break, as pure code with no screens or database: `src/rules/` (workout, session, supersets, units, swaps, cardio, notifications, the training day and time zone, campaign runs, coach intake and inbox, and `sync.ts` for what the phone sends). Their tests are `tests/rules/`.
+- The rules the app must never break, as pure code with no screens or database: `src/rules/` (workout, session, supersets, units, swaps, cardio, notifications, the training day and time zone, campaign runs, coach intake and inbox, the Get set up steps, the feature introduction's tour and tips in `intro.ts`, and `sync.ts` for what the phone sends). Their tests are `tests/rules/`.
 
 ## Server
 
@@ -31,6 +31,7 @@ Where each part of the code lives, one line each. Made from the file tree on 20 
 
 - The service worker: `public/sw.js` (notifications, the kept copy of phone pages, the 2.5 second wait). Only a page carrying the marker drawn by `src/components/page-ready.tsx` is kept. Tests: `tests/service-worker.test.ts` and `tests/browser/offline.spec.ts`, `tests/browser/slow-connection.spec.ts`, `tests/browser/kept-pages.spec.ts`.
 - The outbox (what the phone has logged but not yet sent): `src/lib/outbox.ts`. The phone's own saved copy of an account's data: `src/lib/phone-store.ts`. What gets sent, and how a clash is settled: `src/rules/sync.ts`.
+- The feature introduction's data: reading the facts and recording marks, `src/lib/intro.ts`; on the phone (marks through the outbox, the phone's own copy of the facts), `src/lib/intro-phone.ts` (design Section 14).
 
 ## The coach connector (`/mcp`)
 

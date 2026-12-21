@@ -37,6 +37,7 @@ export async function fillAccount(db: Db, user: string) {
   await one(`insert into rest_alerts (user_id, session_id, fire_at) values ($1, $2, now()) returning id`, [user, session]);
   await db.server(`insert into received_changes (change_id, user_id) values (gen_random_uuid(), $1)`, [user]);
   await db.server(`insert into weekly_checkins (user_id, week_start) values ($1, '2026-11-09')`, [user]);
+  await db.server(`insert into intro_progress (user_id, item, shown_count, last_shown_at) values ($1, 'look', 1, now())`, [user]);
   return { bench, row, curl, gym, workout, items, campaign, day, session, block, se, proposal };
 }
 
@@ -49,7 +50,7 @@ export const OWNED_TABLES: Array<[table: string, owner: string]> = [
   ['today_plans', 'user_id'], ['sessions', 'user_id'], ['session_blocks', 'user_id'], ['session_exercises', 'user_id'],
   ['set_logs', 'user_id'], ['cardio_logs', 'user_id'], ['proposals', 'user_id'], ['proposal_targets', 'user_id'],
   ['connector_calls', 'user_id'], ['rest_alerts', 'user_id'], ['received_changes', 'user_id'],
-  ['weekly_checkins', 'user_id'],
+  ['weekly_checkins', 'user_id'], ['intro_progress', 'user_id'],
 ];
 
 /** One short code per table, made from every row in it: equal codes mean nothing changed. */
@@ -85,6 +86,7 @@ export const CALLABLE_BY_SIGNED_IN: Record<string, 'refuses a coach' | 'read onl
   'dismiss_reset_notice()': 'refuses a coach',
   'exercise_memory(p_exclude uuid)': 'read only',
   'get_notification_settings()': 'refuses a coach',
+  'intro_facts()': 'refuses a coach',
   'my_coach_app()': 'read only',
   'proposal_context(p_proposal uuid)': 'refuses a coach',
   'record_connector_call(p_client_name text, p_tool text, p_ok boolean, p_topic text)': 'coach only',

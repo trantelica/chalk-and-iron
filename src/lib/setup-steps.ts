@@ -2,14 +2,9 @@
 // design Section 13). One place for the words, so the Get set up panel,
 // Settings and the Add to Home Screen page agree.
 
-export const SETUP_STEPS = ['home_screen', 'notifications', 'coach', 'plan'] as const;
-export type SetupStep = (typeof SETUP_STEPS)[number];
-/** Kept in profiles.setup_done beside the step names: the person closed the panel. */
-export const SETUP_DISMISSED = 'dismissed';
-/** Kept in profiles.setup_done: the person has no ChatGPT or Claude plan that can add a
- *  connector and chose to go without a coach. Steps 3 and 4 then count as not needed.
- *  Removing it brings them back. */
-export const NO_COACH = 'no_coach';
+// The steps and the two extra marks kept in profiles.setup_done are plain rules
+// (src/rules/setup-steps.ts), so the feature introduction's rules can use them too.
+export { SETUP_STEPS, SETUP_DISMISSED, NO_COACH, type SetupStep } from '@/rules/setup-steps';
 
 /** True when the app runs from the home screen rather than in a Safari tab. */
 export function isHomeScreenApp(): boolean {
