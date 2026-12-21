@@ -17,7 +17,6 @@
         "muted-text": "#c9c5bd",
         "line": "#4a4844",
         "border": "#8e8a84",
-        "dial-fill": "#4c4a46",
         "sheet": "#1f1e1c"
       }
     },
@@ -30,7 +29,6 @@
         "muted-text": "#cfc6bf",
         "line": "#463f3c",
         "border": "#8c827d",
-        "dial-fill": "#4a423f",
         "sheet": "#1c1918"
       }
     },
@@ -43,7 +41,6 @@
         "muted-text": "#d2cdc0",
         "line": "#4a4a50",
         "border": "#909096",
-        "dial-fill": "#4c4b51",
         "sheet": "#2a292e"
       }
     }

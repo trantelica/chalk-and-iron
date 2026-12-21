@@ -10,13 +10,18 @@ const root = join(import.meta.dirname, '..');
 describe('theme tokens', () => {
   const { skins, accents } = loadTokens();
 
-  it('every skin defines the same nineteen tokens and three extras', () => {
-    expect(TOKEN_NAMES).toHaveLength(19);
+  it('every skin defines the same eighteen tokens and three extras', () => {
+    expect(TOKEN_NAMES).toHaveLength(18);
     expect(skins.map((s: { id: string }) => s.id).sort()).toEqual(['arcade', 'chalk', 'liquid']);
     for (const s of skins) {
       expect(Object.keys(s.tokens).sort()).toEqual([...TOKEN_NAMES].sort());
       expect(Object.keys(s.extras).sort()).toEqual([...EXTRA_NAMES].sort());
     }
+  });
+
+  it('the dial fill is the accent color in every skin, with no per-skin dial fill token', () => {
+    expect(buildCss()).not.toMatch(/--dial-fill/);
+    expect(readFileSync(join(root, 'src/styles/globals.css'), 'utf8')).toMatch(/\.dial-fill \{ fill: var\(--accent\); \}/);
   });
 
   it('the Chalk and Iron skin is the default, with Anton, Inter, square corners and capitals', () => {

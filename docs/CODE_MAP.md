@@ -14,7 +14,7 @@ Where each part of the code lives, one line each. Made from the file tree on 20 
 ## The planner (`/planner`)
 
 - Screens: `src/app/planner/(shell)/`, one folder each for `active`, `plan`, `history`, `library` (`exercises`, `workouts`, `campaigns`), `vocabulary`, `profile`, `proposals` (Input from Coach), `coach-setup` and `settings`; the frame and menu are `shell.tsx` and `layout.tsx` there.
-- Account (delete) and Admin (invites, resets): `src/app/planner/account/` and `src/app/planner/admin/`.
+- Account (delete) and Admin (invites, resets): `src/app/planner/account/` and `src/app/planner/admin/` (`links-list.ts` picks which links show before Show older links).
 - Shared planner pieces (exercise panel, graph, editable cells, data loading): the files directly in `src/app/planner/`.
 - Shared screen pieces for phone and planner: `src/components/`.
 

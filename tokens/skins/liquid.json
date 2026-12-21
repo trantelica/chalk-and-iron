@@ -13,7 +13,6 @@
     "on-accent": "#2a1470",
     "secondary-accent": "#ffffff",
     "selected-fill": "#ffffff",
-    "dial-fill": "rgba(255,255,255,.28)",
     "display-font": "Outfit",
     "body-font": "Outfit",
     "radius": "24px",
