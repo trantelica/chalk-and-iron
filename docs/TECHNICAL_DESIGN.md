@@ -1618,6 +1618,12 @@ The phone records every mark through the outbox (`src/lib/outbox.ts`): kept in t
 
 Later idea, not built: the coach connector knows nothing of the tour or tips. It could one day read which tips were shown, to avoid suggesting what the person already found.
 
+## 15. Faster server pages (fix-order item 9, 21 Dec 2026)
+
+- **Where the server runs.** `vercel.json` sets `"regions": ["cle1"]` (Cleveland) for every server function: the pages, `/api/*` and `/mcp`. The Supabase project `chalk-and-iron` is in us-east-2 (Ohio); Vercel's default, iad1 (Virginia), is further from it. The scheduled jobs are the database's own (pg_cron calling `/api/rest-due` and `/api/notify-due` over the web), and push sending calls the phone makers' push services over the web, so neither depends on where the function runs. To undo: delete `vercel.json` (or its `regions` line); the project goes back to its Vercel setting (iad1).
+- **Reads side by side.** After the signed-in check (still `auth.getUser()`, still first, still a redirect to sign-in), a page starts every read that needs nothing from another read in one `Promise.all`. Home: profile, running session, campaigns, shifts and the intro facts together; then today's workout and the weekly check-ins together (they need the profile's time zone); then the exercise names (they need today's workout). The workout page reads the intro facts with its eight library reads. The planner layout reads the profile and the intro facts together. Coach, cardio and Settings read one thing after the check and had nothing to run beside it. `loadToday` keeps its three steps, each needing the one before. The proxy's own `getUser` (which keeps the sign-in fresh) is unchanged.
+- Database round trips after the signed-in check: Home 7 to 5, the workout page 5 to 4, the planner layout 2 to 1.
+
 ## What happens next
 
 1. Nate answered every row of the decisions table on 16 November, and Section 10 on 17 November. Both sets of answers are recorded in this document, and the spec is updated wherever an answer changes a product rule.

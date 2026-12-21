@@ -13,8 +13,10 @@ export default async function PlannerLayout({ children }: { children: React.Reac
   const supabase = await serverClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) redirect(signInPath((await headers()).get(PATH_HEADER) ?? '/planner'));
-  const { data: prof } = await supabase.from('profiles').select('is_admin').maybeSingle();
-  // What the planner's tips decide from; if it cannot be read, no tip shows.
-  const introFacts = await readIntroFacts(supabase).catch(() => null);
+  const [{ data: prof }, introFacts] = await Promise.all([
+    supabase.from('profiles').select('is_admin').maybeSingle(),
+    // What the planner's tips decide from; if it cannot be read, no tip shows.
+    readIntroFacts(supabase).catch(() => null),
+  ]);
   return <PlannerShell isAdmin={Boolean(prof?.is_admin)} introFacts={introFacts}>{children}</PlannerShell>;
 }
