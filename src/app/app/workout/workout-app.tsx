@@ -650,6 +650,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     // A cardio row swaps only to another cardio exercise, and a lift only to another lift (stage 5B).
     const plan = toPlan(target, sets, e.plannedReps, null, null, e.cardio ?? null);
     if (swapKindMismatch(e, plan)) { flash(e.cardio ? 'A cardio row swaps only to another cardio exercise.' : 'A lift swaps only to another lift.'); return; }
+    markUsed('swap');
     commit(swapExercise(s, e.key, plan, seedOf, Date.now()));
     setSheet(null);
   }
@@ -747,7 +748,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         <div className="ex-title-top">
           <div className="lab accent-text">{phase}</div>
           {block.members.length > 1 && canBreak(s, block) && (
-            <button className="btn small hide-typing" data-intro="break-superset" onClick={() => commit(breakSuperset(s, block.id, Date.now()))}>Break superset</button>
+            <button className="btn small hide-typing" data-intro="break-superset" onClick={() => { markUsed('break_superset'); commit(breakSuperset(s, block.id, Date.now())); }}>Break superset</button>
           )}
           {block.brokenFrom && s.breakUndo && (
             <button className="btn small hide-typing" onClick={() => commit(undoBreak(s, Date.now(), history))}>Undo break</button>
@@ -850,7 +851,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
           onGo={(id, key) => { commit(goTo(s, id, Date.now(), key)); setTray(false); }}
           onSkip={(id) => { setJustSkipped(true); commit(skipBlock(s, id, Date.now())); }}
           onMove={(id, dlt) => commit(moveBlock(s, id, dlt))}
-          onBreak={(id) => commit(breakSuperset(s, id, Date.now()))}
+          onBreak={(id) => { markUsed('break_superset'); commit(breakSuperset(s, id, Date.now())); }}
           onUndoBreak={() => commit(undoBreak(s, Date.now(), history))}
           onAdd={() => setSheet('add')}
           onFinish={() => setSheet('finish')}

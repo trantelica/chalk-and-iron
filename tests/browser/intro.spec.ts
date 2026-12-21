@@ -339,3 +339,28 @@ test('the planner opens, counts as used, and shows a planner tip beside its cont
   await expect(tip(page)).toHaveCount(0);
   await expect.poll(async () => (await progress(id, 'gym_setup'))?.done_at ?? null).not.toBeNull();
 });
+
+test('making a swap counts as using it: the Swap tip does not come back once the swap sheet closes', async ({ page }) => {
+  const id = await readyForTips(page, 'Swap Sal');
+  await page.goto('/app/workout');
+  await page.getByRole('button', { name: /^Ad-hoc workout/ }).click();
+  for (const name of ['Barbell Curl', 'Barbell Bench Press']) {
+    await page.getByLabel('Search your library').fill(name);
+    await page.getByRole('button', { name: new RegExp(`^${name}`) }).first().click();
+  }
+  await page.getByRole('button', { name: 'Start workout' }).click();
+  await expect(page.getByRole('heading', { name: 'Barbell Curl' })).toBeVisible({ timeout: 15000 });
+  await tip(page).getByRole('button', { name: 'Got it' }).click(); // the set-details tip comes first
+  // Skip the curl in the tray; the Swap tip shows right after.
+  await page.getByRole('button', { name: 'Pull down the full workout' }).click();
+  await page.locator('.tray-block').filter({ hasText: 'Barbell Curl' }).getByRole('button', { name: 'Skip', exact: true }).click();
+  await page.getByRole('button', { name: /^Barbell Bench Press/ }).first().click();
+  await expect(page.getByRole('heading', { name: 'Barbell Bench Press' })).toBeVisible();
+  await expect(tip(page)).toContainText('Machine taken? Swap trades this exercise');
+  await page.getByRole('button', { name: 'Swap', exact: true }).click();
+  await page.locator('.sheet .btn.opt:not([disabled])').first().click();
+  await expect(page.getByRole('heading', { name: 'Barbell Bench Press' })).toHaveCount(0);
+  await page.waitForTimeout(1000);
+  await expect(tip(page)).toHaveCount(0);
+  await expect.poll(async () => (await progress(id, 'swap'))?.used_at ?? null).not.toBeNull();
+});
