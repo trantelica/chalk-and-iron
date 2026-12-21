@@ -9,7 +9,9 @@ import { ACCENTS, BACKGROUNDS, backgroundApplies, skinsFor, type Look } from '@/
 import { reminderTimeText, validReminderTime, type NotificationSettings, type NotificationSettingsChange } from '@/rules/notifications';
 import { SignOutButton } from '@/components/sign-out';
 import { ExportButton } from '@/components/export-button';
-import { ShowSetupSteps } from '@/components/setup-panel';
+import { GettingStarted } from '@/components/getting-started';
+import { markOnPhone } from '@/lib/intro-phone';
+import { markNow } from '@/lib/intro';
 import { FOCUS_HOWTO } from '@/lib/setup-steps';
 import { TimeZoneChoice } from '@/components/time-zone-choice';
 import { usePlannerMaybe } from '@/app/planner/planner-data';
@@ -20,7 +22,7 @@ import { usePlannerMaybe } from '@/app/planner/planner-data';
 // look change shows at once and is then saved; if it cannot be saved it goes
 // back and says so. Every box has a fixed size, so the page does not shift.
 
-interface Account extends Look { totals_unit: 'lb' | 'kg'; coach_link: string | null; skins_available: string[] }
+interface Account extends Look { totals_unit: 'lb' | 'kg'; coach_link: string | null; skins_available: string[]; tips_on: boolean | null }
 
 function Switch({ label, on, onChange, disabled }: { label: string; on: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
   return (
@@ -54,7 +56,7 @@ export function SettingsPanel() {
       if (!auth.user) { setError('You are signed out. Sign in again.'); return; }
       setUserId(auth.user.id);
       refreshPhone(auth.user.id);
-      const r = await sb.from('profiles').select('skin, accent, background, totals_unit, coach_link, skins_available').maybeSingle();
+      const r = await sb.from('profiles').select('skin, accent, background, totals_unit, coach_link, skins_available, tips_on').maybeSingle();
       if (r.error || !r.data) { setError('Your settings could not be read. Check your connection and reload.'); return; }
       setAcct(r.data as Account);
       setLink((r.data as Account).coach_link ?? '');
@@ -74,7 +76,14 @@ export function SettingsPanel() {
     applyLook(next);
     setStatus('Saving…');
     const r = await sb.from('profiles').update(patch).eq('id', userId);
-    if (r.error) { setAcct(before); applyLook(before); failed('Not saved: ' + r.error.message); } else saved();
+    if (r.error) { setAcct(before); applyLook(before); failed('Not saved: ' + r.error.message); } else {
+      saved();
+      // Changing the skin or accent counts as using the look, even if it is changed back (the tip's "used" leaves no other trace).
+      if ('skin' in patch || 'accent' in patch) {
+        if (planner) void markNow(sb, [{ item: 'look', event: 'used' }]);
+        else markOnPhone(userId, [{ item: 'look', event: 'used' }]);
+      }
+    }
   }
 
   async function changeUnit(u: 'lb' | 'kg') {
@@ -205,8 +214,7 @@ export function SettingsPanel() {
       <h2>Your data</h2>
       <div className="pbox"><ExportButton /><div className="muted">Everything you own, as a zip. To delete your account, open <a href="/planner/account">Account</a>.</div></div>
 
-      <h2>Getting started</h2>
-      <div className="pbox"><ShowSetupSteps /></div>
+      <GettingStarted userId={userId} tipsOn={acct.tips_on !== false} inPlanner={!!planner} />
       <div className="row"><SignOutButton /></div>
     </div>
   );

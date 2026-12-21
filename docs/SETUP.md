@@ -1354,14 +1354,29 @@ Report back "CO passed", or which step went wrong with a screenshot.
 
 The first half of the feature introduction (fix-order item 7a). It adds, with each account, what the tour and tips need to remember: which part of the tour was finished, and for each tip how often it showed, whether you pressed Got it, and whether you have used its feature. It also adds the **Show tips** setting (on to start), and a note on each gym of when its equipment or weights were last changed, for the "Check your gym" tip. Nothing shows on screen yet: the cards and screens come in the next pull request (7b). Only you can see your own; a coach can see none of it.
 
-### CP. Supabase SQL Editor, **before** merging
+### CP. Supabase SQL Editor, **before** merging (done by Nate, 20 Dec; merged as #143)
 
 **Run this just before you say yes to the merge.** It only adds things; nothing you have is changed or removed, and the live app you have now keeps working once it has run.
 
 **Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
 
-1. [ ] [`20261220000100_feature_introduction.sql`](https://github.com/trantelica/chalk-and-iron/blob/feat/intro-data/supabase/migrations/20261220000100_feature_introduction.sql) It should end with "Success. No rows returned". Safe to run more than once.
+1. [x] [`20261220000100_feature_introduction.sql`](https://github.com/trantelica/chalk-and-iron/blob/feat/intro-data/supabase/migrations/20261220000100_feature_introduction.sql) It should end with "Success. No rows returned". Safe to run more than once.
 
 After the merge it is also at `.../blob/main/supabase/migrations/20261220000100_feature_introduction.sql`. Nothing to check on the iPhone afterwards: there is nothing to see until 7b, and the automatic tests check the data and who can read it.
 
 Report back "CP done", or the message the SQL Editor showed if it was not "Success".
+
+## 61. The tour and tips: the screens (20 December 2026)
+
+The second half of the feature introduction (fix-order item 7b): a short tour on Home and at your first workout, one tip at a time after that, and **Getting started** in Settings (**Show the tour again**, **Use it on a computer**, **Show tips**). No database change, so nothing to run first. The automatic tests cover when each card shows, **Got it**, **Show the tour again**, the **Show tips** switch, and a card dismissed with no signal. These are the things only your iPhone can show: how the cards look and feel, and that the workout screen still fits.
+
+### CQ. On your iPhone, after the merge
+
+Wait a minute after the merge, then close Chalk and Iron completely (swipe it away) and open it again.
+
+1. [ ] **The Home tour.** On Home, open **Settings** (top row of buttons), scroll down to **Getting started** and tap **Show the tour again**. Tap **‹ Back** until you are on Home. **Passes:** a card appears with a small arrow pointing at the Today panel, the words are easy to read, and the card does not cover the panel it points at. Tap **Next** through the cards (the arrow moves to Start another workout, then the Settings button) and tap **Done**. The card is gone and does not return when you leave Home and come back.
+2. [ ] **The workout tour, and the screen still fits.** On Home tap **Start another workout**, tap **Ad-hoc workout**, type `Curl` in **Search your library**, tap an exercise, then tap **Start workout**. **Passes:** a card says "Set the weight and reps, then tap Log set." with an arrow at the weight and reps boxes. Try to drag the screen up and down: it **does not scroll**, and the set list, the dial and the buttons look the same size as in your last workout. Tap **Start exercise**: it works with the card showing. Tap **Next** twice, and **Done**. Log one set and finish the workout as usual.
+3. [ ] **A tip.** Tips start in your third finished workout (a workout counts once it has a set logged). Skip this step until then; if you already have two, open Home. **Passes:** one small card, with an arrow, the tip's words, its button and **Got it**, all tappable with a thumb, and it does not hide the Today panel's Start button. Tap **Got it**: it goes away and does not come back. Start a workout: the set-details tip ("Tap a set to make it a warm-up…") appears above the set list, the screen **still does not scroll**, and **Start exercise** works. Tap **Got it**.
+4. [ ] **Use it on a computer.** In Settings under **Getting started**, find **Use it on a computer**. Tap **Copy** (it says "Copied.") and tap **Share**. **Passes:** the iPhone's share sheet opens (tap away to close it).
+
+Report back "CQ passed", or which step went wrong with a screenshot.

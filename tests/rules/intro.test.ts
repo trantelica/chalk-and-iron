@@ -249,6 +249,20 @@ describe('each tip: its moment, and done once its feature is used', () => {
     });
   }
 
+  it('a tip timed in days still waits for two finished workouts (Nate, 20 Dec)', () => {
+    const waits = [
+      { tip: 'gym_setup' as TipId, joinedAt: NOW - 3 * DAY },
+      { tip: 'planner' as TipId, joinedAt: NOW - 7 * DAY },
+      { tip: 'coach' as TipId, joinedAt: NOW - 7 * DAY, setupDone: ['dismissed'] },
+      { tip: 'own_workout' as TipId, joinedAt: NOW - 14 * DAY },
+    ];
+    for (const w of waits) {
+      const over = { joinedAt: w.joinedAt, ...(w.setupDone ? { setupDone: w.setupDone } : {}) };
+      expect(tipNow(onlyTips([w.tip], { ...over, finishedWorkouts: 1 }))).toBeNull();
+      expect(tipNow(onlyTips([w.tip], { ...over, finishedWorkouts: 2 }), w.tip === 'own_workout' ? planner : home)).toBe(w.tip);
+    }
+  });
+
   it('Set up a gym: after the first finished workout even a day after joining (tips wait for two workouts anyway)', () => {
     expect(tipNow(onlyTips(['gym_setup'], { finishedWorkouts: 2, joinedAt: NOW - DAY }))).toBe('gym_setup');
     expect(tipNow(onlyTips(['gym_setup'], { finishedWorkouts: 1, joinedAt: NOW - 20 * DAY }))).toBeNull();

@@ -653,3 +653,38 @@ textarea.is-saved { border-color: var(--accent); }
 .skel-h1 { height: 28px; width: 40%; align-self: center; }
 .loading-line { text-align: center; }
 .skel-head { height: 44px; display: flex; align-items: center; }
+
+/* The tour and tips (spec Section 5, Feature introduction): a small card beside its control, with an arrow. It floats
+   over the screen and never moves the layout. Its body lets taps through to the controls behind it; only its buttons catch taps. */
+.intro-card {
+  position: fixed; z-index: 28; box-sizing: border-box; width: min(320px, calc(100vw - 24px)); left: 12px; top: 0;
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; pointer-events: none;
+  background: var(--accent); color: var(--on-accent); border-radius: var(--radius); font-size: 14px; line-height: 19px;
+}
+.intro-card > * { margin: 0; }
+.intro-card .intro-step { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; opacity: 0.85; }
+.intro-card .intro-words { font-weight: 700; }
+.intro-card .intro-actions { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+.intro-card .intro-btn {
+  min-height: 44px; min-width: 44px; padding: 0 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--on-accent); border: 1px solid var(--on-accent); border-radius: var(--radius);
+  font-weight: 700; font-size: 14px; text-decoration: none;
+}
+.intro-card .intro-btn.main { background: var(--on-accent); color: var(--accent); }
+.intro-card .intro-address { pointer-events: auto; display: flex; flex-direction: column; gap: 6px; }
+.intro-card .intro-address code { font-size: 13px; word-break: break-all; }
+.intro-card .muted { color: var(--on-accent); }
+.intro-arrow {
+  position: absolute; left: var(--arrow-x, 24px); width: 14px; height: 14px; margin-left: -7px;
+  background: var(--accent); transform: rotate(45deg);
+}
+.intro-card.below .intro-arrow { top: -7px; }
+.intro-card.above .intro-arrow { bottom: -7px; }
+.intro-card.floating .intro-arrow { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-card { animation: intro-in 160ms ease-out; }
+  @keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
+}
+.tips-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.address-box { display: flex; flex-direction: column; gap: 6px; }
+.address-box code { font-size: 13px; word-break: break-all; }

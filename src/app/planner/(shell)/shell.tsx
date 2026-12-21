@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation';
 import { PlannerProvider, usePlannerMaybe } from '../planner-data';
 import { SaveStatusLine } from '../save-status-line';
 import { useWaitingCount } from '@/components/coach-count';
+import { IntroPlanner } from '@/components/intro-planner';
+import type { IntroFacts } from '@/rules/intro';
 
 // Four tabs only, so they stay on one line at any width. The rest live in the Menu (Nate, 27 Nov).
 const TABS: [string, string][] = [['/planner/active', 'Active'], ['/planner/library', 'Library'], ['/planner/history', 'History'], ['/planner/proposals', 'Input from Coach']];
@@ -18,7 +20,7 @@ export function Tabs({ tabs, label, badges }: { tabs: [string, string][]; label:
   return (
     <nav className="tabs one-line" aria-label={label}>
       {tabs.map(([href, text]) => (
-        <Link key={href} href={href} className={`btn ${path === href || path.startsWith(href + '/') ? 'selected' : ''}`} aria-current={path.startsWith(href) ? 'page' : undefined}>{text}{badges?.[href] ? <span className="badge" aria-label={`${badges[href]} waiting`}>{badges[href]}</span> : null}</Link>
+        <Link key={href} href={href} data-intro={href === '/planner/library' ? 'planner-library' : undefined} className={`btn ${path === href || path.startsWith(href + '/') ? 'selected' : ''}`} aria-current={path.startsWith(href) ? 'page' : undefined}>{text}{badges?.[href] ? <span className="badge" aria-label={`${badges[href]} waiting`}>{badges[href]}</span> : null}</Link>
       ))}
     </nav>
   );
@@ -44,7 +46,7 @@ function Menu({ isAdmin }: { isAdmin: boolean }) {
   const links: [string, string][] = [...MENU_LINKS, ...(isAdmin ? [['/planner/admin', 'Admin'] as [string, string]] : [])];
   return (
     <div className="menu-wrap" ref={wrap}>
-      <button ref={button} type="button" className="btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>Menu</button>
+      <button ref={button} type="button" className="btn" data-intro="planner-menu" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>Menu</button>
       {open && (
         <div className="menu-list" id={id} role="group" aria-label="Planner menu">
           {links.map(([href, text]) => (
@@ -56,7 +58,7 @@ function Menu({ isAdmin }: { isAdmin: boolean }) {
   );
 }
 
-function Body({ children, isAdmin }: { children: React.ReactNode; isAdmin: boolean }) {
+function Body({ children, isAdmin, introFacts }: { children: React.ReactNode; isAdmin: boolean; introFacts: IntroFacts | null }) {
   const p = usePlannerMaybe();
   const waiting = useWaitingCount();
   const path = usePathname();
@@ -65,6 +67,7 @@ function Body({ children, isAdmin }: { children: React.ReactNode; isAdmin: boole
     <main className="page wide planner">
       {/* Home sits beside the Menu, one tap from every planner screen (Nate, 11 Dec). */}
       <div className="row spread planner-head"><h1>Planner</h1><SaveStatusLine /><div className="row tight"><Link className="btn link-btn" href="/app">Home</Link><Menu isAdmin={isAdmin} /></div></div>
+      <IntroPlanner facts={introFacts} />
       <Tabs tabs={TABS} label="Planner" badges={{ '/planner/proposals': waiting }} />
       {p?.error && !own && <div className="error" role="alert">{p.error}</div>}
       {own || p?.data ? children : !p?.error && <div className="muted">Loading your library…</div>}
@@ -72,6 +75,6 @@ function Body({ children, isAdmin }: { children: React.ReactNode; isAdmin: boole
   );
 }
 
-export function PlannerShell({ children, isAdmin = false }: { children: React.ReactNode; isAdmin?: boolean }) {
-  return <PlannerProvider><Body isAdmin={isAdmin}>{children}</Body></PlannerProvider>;
+export function PlannerShell({ children, isAdmin = false, introFacts = null }: { children: React.ReactNode; isAdmin?: boolean; introFacts?: IntroFacts | null }) {
+  return <PlannerProvider><Body isAdmin={isAdmin} introFacts={introFacts}>{children}</Body></PlannerProvider>;
 }

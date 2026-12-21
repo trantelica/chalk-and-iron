@@ -83,8 +83,10 @@ export const TIPS: readonly Tip[] = [
     words: "Have a new exercise you'd like to try? Ask your coach to add it to your library, or add it yourself in the planner's Library.",
     button: { home: 'open_my_coach', planner: 'open_library' } },
   { id: 'planner', name: 'The planner', screens: ['home'],
-    words: 'On a computer, the planner builds workouts and campaigns and shows your history.' },
-  { id: 'coach', name: 'A coach', screens: ['home'], words: 'A coach in ChatGPT or Claude can plan your workouts. Set it up on a computer.' },
+    words: 'On a computer, the planner builds workouts and campaigns and shows your history.',
+    button: { home: 'use_on_computer' } },
+  { id: 'coach', name: 'A coach', screens: ['home'], words: 'A coach in ChatGPT or Claude can plan your workouts. Set it up on a computer.',
+    button: { home: 'use_on_computer' } },
   { id: 'cardio', name: 'Cardio', screens: ['home'], words: 'Walked, ran or biked? Tap Log cardio to keep it with your workouts.',
     button: { home: 'log_cardio' } },
   { id: 'look', name: 'The look', screens: ['home'], words: 'Try a new look: Settings has three skins and a choice of colors.',
@@ -95,8 +97,13 @@ export const TIP_IDS: readonly TipId[] = TIPS.map((t) => t.id);
 /** Tips whose use the account's own records never show: the screens mark them "used". */
 export const MARKED_WHEN_USED: readonly TipId[] = ['set_details', 'add_set', 'tray', 'stats', 'pause', 'planner', 'look'];
 
-/** The planner's address, for Settings > Getting started > Use it on a computer and the workout tip's button. */
+/** The planner's address, for Settings > Getting started > Use it on a computer and the planner tip's button. */
 export const PLANNER_ADDRESS = 'https://chalkandiron.vercel.app/planner';
+/** Coach setup's address, for the coach tip's Use it on a computer button (Nate, 20 Dec). */
+export const COACH_SETUP_ADDRESS = 'https://chalkandiron.vercel.app/planner/coach-setup';
+
+/** The address a tip's Use it on a computer button shows: Coach setup for the coach tip, the planner for the rest. */
+export const computerAddress = (id: TipId) => (id === 'coach' ? COACH_SETUP_ADDRESS : PLANNER_ADDRESS);
 
 // ---------------------------------------------------------------- the limits
 
@@ -382,7 +389,7 @@ function tourNow(f: IntroFacts, m: Moment): IntroNow['tour'] {
 }
 
 /** The moment each tip helps (the spec's "When"). */
-function tipMoment(f: IntroFacts, tip: TipId, m: Moment, now: number): boolean {
+export function tipMoment(f: IntroFacts, tip: TipId, m: Moment, now: number): boolean {
   const days = (now - f.joinedAt) / DAY_MS;
   const n = f.finishedWorkouts;
   if (m.screen === 'workout') {
