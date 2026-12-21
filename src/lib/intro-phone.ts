@@ -39,7 +39,8 @@ export function sendWaitingMarks(userId: string): () => void {
   const send = () => { if (box.count) void box.flush(); };
   send();
   window.addEventListener('online', send);
-  return () => window.removeEventListener('online', send);
+  const iv = setInterval(send, 10000); // a try that found no signal is made again
+  return () => { window.removeEventListener('online', send); clearInterval(iv); };
 }
 
 /** Records marks on this phone: kept at once, in the outbox and the phone's copy, and sent with everything else. */
