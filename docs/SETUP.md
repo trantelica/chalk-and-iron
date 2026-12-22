@@ -1427,11 +1427,11 @@ Report back "CT passed", or which step went wrong with a screenshot.
 
 Fix-order item 11. No database change, so nothing to run first. Almost all of it is invisible: unused code and styling removed, old tests of one-time upgrades deleted (the automatic tests now run about a quarter faster), a test that the three campaign-date calculations agree, and a fix to a browser test that failed now and then. The automatic tests cover all of that. The one thing your eyes should confirm is the exercise graph, which the phone and the planner now share (one piece of code in place of two copies).
 
-### CU. On your iPhone and your computer, after the merge
+### CU. On your iPhone and your computer, after the merge (passed, 22 Dec)
 
 Wait a minute after the merge. Close Chalk and Iron completely on your iPhone (swipe it away) and open it again.
 
-1. [ ] **The graph on your iPhone.** Start a workout with an exercise you have logged before (Home, **Start another workout**, pick a workout, **Start exercise**), log one set, and tap **Stats**. **Passes:** the graph looks as it did: bars for your last few sessions and one marked **Today**, the weight shown in your **Show weights in** unit, the line for volume with its number on the right, and the caption under it. For a bodyweight or assisted exercise the right-hand heading and the caption say **Total reps**.
-2. [ ] **The graph on your computer.** Open https://chalkandiron.vercel.app/planner/history, press **Open** on a session, and look at the **Graph and records** panel. **Passes:** the same picture, with the same wording. One small difference is expected: the caption under the planner's graph now says "session volume (lb)" (or kg) where it used to say only "session volume", the same as the phone.
+1. [x] **The graph on your iPhone.** Start a workout with an exercise you have logged before (Home, **Start another workout**, pick a workout, **Start exercise**), log one set, and tap **Stats**. **Passes:** the graph looks as it did: bars for your last few sessions and one marked **Today**, the weight shown in your **Show weights in** unit, the line for volume with its number on the right, and the caption under it. For a bodyweight or assisted exercise the right-hand heading and the caption say **Total reps**.
+2. [x] **The graph on your computer.** Open https://chalkandiron.vercel.app/planner/history, press **Open** on a session, and look at the **Graph and records** panel. **Passes:** the same picture, with the same wording. One small difference is expected: the caption under the planner's graph now says "session volume (lb)" (or kg) where it used to say only "session volume", the same as the phone.
 
 Report back "CU passed", or which step went wrong with a screenshot.
