@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 21 December 2026 (fix-order items 1 to 8 done; the Home check passed; item 9, faster server pages, is next).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 21 December 2026 (fix-order items 1 to 9 done; item 10, the planner's exercise search, is in a pull request).
 
 ## Now
 
@@ -13,7 +13,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Item 9 (faster server pages):** in progress; a yes or no to merge its pull request when it is ready.
+- **Item 10 (the planner's exercise search):** a yes or no to merge its pull request once it is ready, then step CT on your computer (`docs/SETUP.md` section 64).
 
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
@@ -60,8 +60,8 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
      - 7b. **The cards and screens: done** (#144, merged 20 Dec; step CQ passed, 21 Dec; branch `feat/intro-screens`; Sonnet 5.5, medium; no database change; Nate's decisions of 20 Dec are in `docs/SPEC.md` Section 5): the tour cards on Home and the workout screen, the tip cards on Home, the workout screen and the planner, and Settings > Getting started (Show the tour again, Use it on a computer, Tips). Builds on design Section 14, "How 7b's screens use it".
   8. **Admin tidy-up and the timer's accent color: done** (#145, merged 21 Dec; step CR passed, 21 Dec; Sonnet 5.5, medium; no database change). Admin gets a **‹ Back** at the top (it had one only at the bottom); its Links list shows every waiting link and the 5 most recent others, with the older used, expired and cancelled ones behind **Show older links** (Nate, 18 Dec). The workout dial's inner fill is the accent color in every skin instead of the per-skin dark gray, and the `dial-fill` token is gone (Nate, 21 Dec). Step CR for Nate (`docs/SETUP.md` section 62).
   - **The Home check: passed** (Nate, 21 Dec: "So far I don't see anything"). Home does not visibly jump as it loads, so no fix comes first.
-  9. **Faster server pages: in a pull request, waiting for Nate's yes** (branch `perf/faster-pages`; Nate, 21 Dec: proceed; Sonnet 5.5, medium; no database change; step CS in `docs/SETUP.md` section 63). Home and the other phone pages make their database calls one after another where several could run at the same time; and the app's server runs in Virginia while the database is in Ohio, where Vercel has a region too. Expected gain, an estimate: 0.1 to 0.3 seconds per screen.
-  10. **A search box when picking exercises in the planner** (Sonnet 5.5, medium), instead of a 240-item list. The phone already has one. Matters most for people with no coach.
+  9. **Faster server pages: done** (#147, merged 21 Dec; step CS passed, 21 Dec; Sonnet 5.5, medium; no database change). Home and the other phone pages run reads that need nothing from each other side by side, and the live server now runs in Cleveland (`cle1`), next to the database in Ohio. The gain is small and was not measured.
+  10. **A search box when picking exercises in the planner: in a pull request, waiting for Nate's yes** (branch `feat/planner-search`; Sonnet 5.5, medium; no database change; step CT in `docs/SETUP.md` section 64). Each exercise choice in the browser planner (a Workouts row, **Add exercise…**, a day's exercise on Active, and the exercise panel) is a search box in place of a 240-item list: type to narrow by name, Up and Down and Enter to choose, Escape to close. One shared picker, `src/app/planner/exercise-picker.tsx`; its search rules are `src/rules/exercise-search.ts`.
   11. **Code tidy-up** (Sonnet 5.5, medium): delete unused functions and leftover styling; delete the tests that check one-time upgrades of old data (the pre-release rule); make the two copies of the exercise graph one; add a test that the three copies of the campaign-date maths agree.
   - Then the later ones. Left alone on purpose: the sync and timers, splitting the workout screen's code (only during its next big change), squashing the database changes.
 - **A Gemini coach** (Nate, 12 Dec: yes). It keeps Rule 1, since the coach is the user's own AI. First find out whether the Gemini app lets a user add their own connector (an MCP server, as ChatGPT and Claude do) and keep the coach's instructions in a Gem; then a Phase 0 style read and propose test, before any Coach setup steps.

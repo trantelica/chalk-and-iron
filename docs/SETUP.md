@@ -1399,11 +1399,26 @@ Report back "CR passed", or which step went wrong with a screenshot.
 
 Fix-order item 9. No database change, so nothing to run first. The automatic tests prove every screen still shows what it did and that signed-out people still go to sign-in. They cannot tell whether screens feel quicker on your iPhone, or whether your coach can still reach the app after the server moved to Cleveland. This one setting comes in with the merge: `vercel.json` in the repository, line `"regions": ["cle1"]`. To undo it, ask the agent to delete that file in a pull request, or tell it "undo the region move".
 
-### CS. On your iPhone, after the merge
+### CS. On your iPhone, after the merge (passed, 21 Dec)
 
 Wait two minutes after the merge, then close Chalk and Iron completely on your iPhone (swipe it away) and open it again.
 
-1. [ ] **Home and the workout screen.** Tap **Start another workout**, then go back to Home a couple of times. **Passes:** the screens open as quickly as before or a little quicker, and show what they did before. (The gain is small, a tenth of a second or so; say "no difference" if you can't tell, that is fine.)
-2. [ ] **Your coach still answers.** Open your coach's project in ChatGPT or Claude and type: **What is planned for me today?** **Passes:** it answers with your real plan (or says nothing is planned), not an error about the connector.
+1. [x] **Home and the workout screen.** Tap **Start another workout**, then go back to Home a couple of times. **Passes:** the screens open as quickly as before or a little quicker, and show what they did before. (The gain is small, a tenth of a second or so; say "no difference" if you can't tell, that is fine.)
+2. [x] **Your coach still answers.** Open your coach's project in ChatGPT or Claude and type: **What is planned for me today?** **Passes:** it answers with your real plan (or says nothing is planned), not an error about the connector.
 
 Report back "CS passed", or which step went wrong with a screenshot.
+
+## 64. A search box for exercises in the planner (21 December 2026)
+
+Fix-order item 10. No database change, so nothing to run first. The automatic tests cover that typing finds an exercise in each place, that the arrow keys, Enter and Escape work, that a day offers only lifts for a lift and only cardio for cardio, and that the list keeps the heart and "(archived)". These are the things only your eyes can judge: how the search box looks and feels.
+
+### CT. On your computer, after the merge
+
+Wait a minute after the merge, then reload the page.
+
+1. [ ] **A workout's rows.** Open https://chalkandiron.vercel.app/planner/library/workouts and pick a workout with rows (**Workout** box at the top). **Passes:** each row's **Exercise** is a box showing the exercise's name, not a drop-down arrow. Click it: a list opens under it and the box's text is selected. Type **curl**: the list shrinks to names with "curl" in them. Press the **Down arrow** twice, then **Enter**: the row changes to that exercise. Click the box again and press **Escape**: the list closes and nothing changes. The list is easy to read in your skin, and is not cut off by the table.
+2. [ ] **Words in any order, and Add exercise.** Under the rows, click **Add exercise…** and type **press bench**: Bench Press names appear (words match in any order). Click one: it is added as the last row and the box empties.
+3. [ ] **A day on Active.** Open https://chalkandiron.vercel.app/planner/active, pick a campaign day with a lifting row, and click that row's exercise box. **Passes:** no ♥ cardio exercises are in its list. On a cardio row (marked ♥) the list holds only ♥ exercises. Pick a different exercise: the box has an orange outline and the line "library: …" under it names the original.
+4. [ ] **The exercise panel.** In the panel on the right, click **Pick an exercise**, type a few letters and press **Enter**: the panel shows that exercise.
+
+Report back "CT passed", or which step went wrong with a screenshot.

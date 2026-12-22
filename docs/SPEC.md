@@ -533,6 +533,7 @@ The tips' order above is their priority when two could show at once.
 - **Library** holds three tabs. Exercises is an editable table. An exercise with missing fields, such as one added by a swap and never confirmed, is flagged as incomplete, with the empty fields shown. The flag never blocks its use. Workouts shows the selected workout's rows beside the exercise panel. Campaigns shows a grid of weeks by days.
 - **History** is the past. It lists sessions by workout and shows any exercise's graph and records. Logged sets can be edited or deleted there, and records are worked out again (Section 10; confirmed by Nate, 20 Nov). Nothing else in it can be edited.
 - The exercise panel shows an exercise's details, swaps, graph and records wherever it appears.
+- **Picking an exercise in the planner is a search box, not a drop-down** (Nate, 17 Dec review; fix-order item 10): a Workouts row's exercise, **Add exercise…**, a day's exercise on Active, and the exercise panel's picker. Click it and type to narrow the list by name: every word typed must be in the name, in any order and any capitals, and names that start with what was typed come first. Up and Down move, Enter chooses, Escape closes. The box shows the current choice. The list keeps the ♥ before cardio and "(archived)" after an archived exercise, and offers the same exercises the drop-down did: no archived exercise except the row's own, and on a day only lifts for a lift and cardio for cardio.
 
 ### Browser planner: new screens
 

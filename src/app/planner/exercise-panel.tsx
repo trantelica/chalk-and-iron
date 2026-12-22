@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { currentRecords, estimatedOneRepMax, RECORD_LABEL, type RecordType } from '@/rules/workout';
 import { viewWeight } from '@/rules/planner';
-import { ExName, heartText } from '@/components/heart';
+import { ExName } from '@/components/heart';
+import { ExercisePicker } from './exercise-picker';
 import { CARDIO_RECORDS, cardioText, currentCardioRecords } from '@/rules/cardio';
 import { missingFields } from '@/rules/swap-made';
 import { usePlanner } from './planner-data';
@@ -36,10 +37,7 @@ export function ExercisePanel() {
   return (
     <aside className="panel ex-panel" aria-label="Exercise panel">
       <div className="lab">Exercise</div>
-      <select value={panelId ?? ''} onChange={(e) => showInPanel(e.target.value || null)} aria-label="Exercise shown in this panel">
-        <option value="">Pick an exercise</option>
-        {live.map((x) => <option key={x.id} value={x.id}>{heartText(x.name, x.is_cardio)}</option>)}
-      </select>
+      <ExercisePicker label="Exercise shown in this panel" options={live} value={panelId} placeholder="Pick an exercise" onPick={(id) => showInPanel(id)} />
       {!ex || !kind ? <div className="muted">Pick an exercise, or press Details on a row, to see its swaps, graph and records.</div> : (
         <>
           <div className="display big-name"><ExName name={ex.name} cardio={ex.is_cardio} /></div>

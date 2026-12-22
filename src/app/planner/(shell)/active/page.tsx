@@ -11,10 +11,10 @@ import { boxUnit, boxValue } from '@/rules/units';
 import { plainError, usePlanner, type Ovr } from '../../planner-data';
 import { cardioText } from '@/rules/cardio';
 import { WeekStrip } from '@/components/week-strip';
-import { heartText } from '@/components/heart';
 import { CardioPlanCells } from '../../cardio-cells';
 import { NumCell } from '../../fields';
 import { ExercisePanel } from '../../exercise-panel';
+import { ExercisePicker } from '../../exercise-picker';
 import { ProposalCards } from '@/components/proposal-cards';
 import { todayState } from '../../today-check';
 import { startQuestion } from '@/rules/campaign-run';
@@ -253,10 +253,9 @@ export default function Active() {
                           <td>{i + 1}</td>
                           <td>
                             <div className="row tight">
-                            <select aria-label={`Exercise ${i + 1} for this day`} className={libEx ? 'ov-input' : undefined} value={r.exerciseId} onChange={(e) => change(r.id, 'exerciseId', e.target.value)}>
-                              {/* A day swaps a cardio row only for another cardio exercise, and a lift for another lift (stage 5B). */}
-                              {data.exercises.filter((e) => (!e.archived_at || e.id === r.exerciseId) && !!e.is_cardio === !!r.cardio).map((e) => <option key={e.id} value={e.id}>{heartText(e.name, e.is_cardio)}</option>)}
-                            </select>
+                            {/* A day swaps a cardio row only for another cardio exercise, and a lift for another lift (stage 5B). */}
+                            <ExercisePicker label={`Exercise ${i + 1} for this day`} className={libEx ? 'ov-input' : undefined} value={r.exerciseId} onPick={(id) => change(r.id, 'exerciseId', id)}
+                              options={data.exercises.filter((e) => (!e.archived_at || e.id === r.exerciseId) && !!e.is_cardio === !!r.cardio)} />
                             <button className="btn small" onClick={() => showInPanel(r.exerciseId)}>Details</button>
                             </div>
                             {libEx && <div className="override-note">library: {libEx.name}</div>}
