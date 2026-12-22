@@ -10,7 +10,7 @@ import { pgClient } from './pg-client';
 import { fingerprint } from './fixtures';
 import type { Caller } from '@/server/connector/auth';
 import { callTool, type Deps } from '@/server/connector/mcp';
-import { trainingDay } from '@/rules/days';
+import { addDays, mondayOf, trainingDay } from '@/rules/days';
 import { todayDecision, type ProposalContext } from '@/rules/decide';
 
 let db: Db;
@@ -349,13 +349,20 @@ describe('propose_campaign', () => {
 
   it('a shift stands alone, targets the campaign, and Accept adds a blank week', async () => {
     const draft = await one<{ id: string }>(`select id from campaigns where user_id = $1 and name = 'Block A'`, [a]);
-    await db.server(`update campaigns set status = 'active' where id = $1`, [draft.id]);
+    await db.server(`update campaigns set status = 'active', start_date = $2 where id = $1`, [draft.id, mondayOf(today)]); // running now, so its last day has not passed
     const r = await call('propose_campaign', { summary_lines: lines('Shift the block a week'), campaign_id: draft.id, shift_forward_weeks: 1 });
     expect(r.isError, JSON.stringify(r)).toBeFalsy();
     expect((await stored(cardOf(r))).payload).toEqual({ campaign_id: draft.id, shift_forward_weeks: 1 });
     expect(await targetsOf(cardOf(r))).toMatchObject([{ record_kind: 'campaigns', record_id: draft.id }]);
     expect(await accept(cardOf(r))).toMatchObject({ ok: true, status: 'accepted' });
     expect(Number((await one<{ n: string }>(`select count(*) as n from campaign_shifts where campaign_id = $1`, [draft.id])).n)).toBe(1);
+    // Once its last day has passed (4 weeks from a start 10 weeks ago), a shift is refused and nothing is added.
+    await db.server(`update campaigns set start_date = $2 where id = $1`, [draft.id, addDays(mondayOf(today), -70)]);
+    const cards = await countCards();
+    const over = await call('propose_campaign', { summary_lines: lines('x'), campaign_id: draft.id, shift_forward_weeks: 1 });
+    expect(over.code).toBe('invalid_input');
+    expect(over.problems[0].problem).toContain('already had its last day');
+    expect(await countCards()).toBe(cards);
     await db.server(`update campaigns set status = 'finished' where id = $1`, [draft.id]);
     const finished = await call('propose_campaign', { summary_lines: lines('x'), campaign_id: draft.id, shift_forward_weeks: 1 });
     expect(finished.code).toBe('invalid_input');

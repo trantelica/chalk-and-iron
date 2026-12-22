@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { trainingDay } from '@/rules/days';
+import { campaignIsOver } from '@/rules/planner';
 import { planFromRow, type CardioPlan } from '@/rules/cardio';
 import { ITEM_MAX, LIST_MAX } from '@/rules/gym-equipment';
 import { loadSessionDetails } from '@/app/planner/history-data';
@@ -237,7 +238,7 @@ const campaignInput = z.object({
     .describe('Brand-new workouts this proposal brings: a name and items (which may name new_exercises). Days name them by name.'),
 }).strict();
 
-interface CampaignRow { id: string; name: string; status: string; week_count: number; version: number }
+interface CampaignRow { id: string; name: string; status: string; start_date: string; week_count: number; version: number }
 interface ItemRow {
   id: string; workout_id: string; position: number; exercise_id: string; sets: number | null; superset_letter: string | null;
   minutes: number | null; distance: number | string | null; distance_unit: string | null; calories: number | null;
@@ -248,7 +249,7 @@ const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Satur
 async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
   const [library, workouts, campaigns] = await Promise.all([
     loadLibrary(c.db), loadWorkouts(c),
-    fetchAll<CampaignRow>('campaigns read', (x, y) => c.db.from('campaigns').select('id, name, status, week_count, version').order('id').range(x, y) as never),
+    fetchAll<CampaignRow>('campaigns read', (x, y) => c.db.from('campaigns').select('id, name, status, start_date, week_count, version').order('id').range(x, y) as never),
   ]);
   const problems = new Problems();
   const edited = a.campaign_id === undefined ? undefined : campaigns.find((k) => k.id.toLowerCase() === a.campaign_id!.toLowerCase());
@@ -262,6 +263,15 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
   if (a.shift_forward_weeks !== undefined) {
     if (!edited) problems.add('shift_forward_weeks', 'Only an existing campaign can be shifted. Give its campaign_id.');
     else if (edited.status === 'finished') problems.add('campaign_id', `"${edited.name}" is finished and cannot be shifted forward.`);
+    else if (edited.status === 'active') {
+      // The app offers no shift after the last day (item 12), so a coach cannot propose one either.
+      const { data, error } = await c.db.from('campaign_shifts').select('blank_week_starts_on').eq('campaign_id', edited.id);
+      if (error) failed('campaign shifts read', error);
+      const blank = (data ?? []).map((s: { blank_week_starts_on: string }) => s.blank_week_starts_on.slice(0, 10));
+      if (campaignIsOver(trainingDay(new Date(), c.me.time_zone), edited.start_date.slice(0, 10), edited.week_count, blank)) {
+        problems.add('campaign_id', `"${edited.name}" has already had its last day, so it cannot be shifted forward. Propose a new campaign instead, or leave it for the user to start again.`);
+      }
+    }
     for (const f of ['name', 'start_date', 'week_count', 'days', 'new_exercises', 'new_workouts'] as const) {
       if (a[f] !== undefined) problems.add(f, 'A shift goes on its own. Leave this out, or send it in a separate proposal without shift_forward_weeks.');
     }

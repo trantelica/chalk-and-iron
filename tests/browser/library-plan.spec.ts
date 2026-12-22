@@ -5,7 +5,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { randomBytes } from 'node:crypto';
 import pg from 'pg';
-import { mondayOf, trainingDay } from '../../src/rules/days';
+import { addDays, mondayOf, trainingDay } from '../../src/rules/days';
 
 async function sql<T = Record<string, unknown>>(text: string, params: unknown[] = []): Promise<T[]> {
   const c = new pg.Client({ connectionString: process.env.SUPABASE_TEST_DB_URL });
@@ -88,6 +88,18 @@ test('Shift forward, Undo last shift and End campaign from Active', async ({ pag
   await page.getByRole('button', { name: 'End campaign' }).click();
   await expect(page.getByRole('heading', { name: 'Start a campaign' })).toBeVisible();
   expect(await status(c)).toBe('finished');
+});
+
+test('no Shift forward a week once the campaign has run its last day', async ({ page }) => {
+  page.on('dialog', (d) => d.accept());
+  const me = await register(page, 'Late Lou');
+  const c = await seed(me, 'active', false);
+  // A 2-week campaign that started five weeks ago has had its last day.
+  await sql(`update public.campaigns set start_date = $2 where id = $1`, [c, addDays(mondayOf(trainingDay(new Date(), me.time_zone)), -35)]);
+  await page.goto('/planner/active');
+  await expect(page.getByText('Test Block has run its last day.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'End campaign' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Shift forward a week' })).toHaveCount(0);
 });
 
 test('a second run starts with none of the last run\'s overrides', async ({ page }) => {

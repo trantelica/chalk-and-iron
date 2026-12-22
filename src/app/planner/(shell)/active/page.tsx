@@ -125,7 +125,7 @@ export default function Active() {
     await step(() => sb.from('campaigns').update({ status: 'finished' }).eq('id', running.id));
   }
   async function shiftForward() {
-    if (!running) return;
+    if (!running || runOver) return; // no shift once the last day has passed (item 12)
     const wk = nextBlankWeek(today, running.start_date.slice(0, 10), runBlank);
     if (!window.confirm(`Leave the week of ${pretty(wk)} empty and push every later day back one week? This does not count toward the six-week limit.`)) return;
     await step(() => sb.from('campaign_shifts').insert({ user_id: data.userId, campaign_id: running.id, blank_week_starts_on: wk, made_by: 'user' }));
@@ -179,7 +179,7 @@ export default function Active() {
             </div>
           )}
           <div className="row">
-            <button className="btn" onClick={shiftForward}>Shift forward a week</button>
+            {!runOver && <button className="btn" onClick={shiftForward}>Shift forward a week</button>}
             {runBlank.length > 0 && <button className="btn" onClick={undoShift}>Undo last shift</button>}
             <button className="btn" onClick={finish}>End campaign</button>
           </div>

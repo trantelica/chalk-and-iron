@@ -4,12 +4,12 @@
 // app can really make: any start date, 1 to 6 weeks, and blank weeks from the app's own shift
 // button or a coach's shift_forward_weeks (both pick the week with nextBlankWeek's rule; the
 // database function in 20261202000200_cardio.sql does the same).
-// Known gap, left for Nate: the planner still offers "Shift forward a week" after a campaign's last
-// day, and the shift lands on a week after the end. campaignEndDate then counts that blank week
-// (a week later) and the connector's campaignDates does not. The test below stops short of that case.
+// A shift made after a campaign's last day would land on a week past the end and make the planner's
+// and the connector's end dates disagree, so it is never offered: the planner hides the button and the
+// connector refuses the proposal once campaignIsOver is true (item 12). The last test below covers that.
 import { describe, expect, it } from 'vitest';
 import { addDays, campaignPosition, mondayOf } from '@/rules/days';
-import { campaignEndDate, dateOfCampaignDay, nextBlankWeek } from '@/rules/planner';
+import { campaignEndDate, campaignIsOver, dateOfCampaignDay, nextBlankWeek } from '@/rules/planner';
 import { campaignDates, campaignWeeks } from '@/server/connector/tools-library';
 
 const starts = Array.from({ length: 16 }, (_, i) => addDays('2026-12-24', i)); // every weekday, across a year end
@@ -64,5 +64,22 @@ describe('the three campaign-date calculations agree', () => {
       cases++;
     }
     expect(cases).toBeGreaterThan(1000);
+  });
+});
+
+describe('a shift after the last day', () => {
+  it('is never allowed, and every allowed shift lands on a week inside the campaign', () => {
+    for (const start of starts) for (let weekCount = 1; weekCount <= 6; weekCount++) {
+      let blank: string[] = [];
+      for (let n = 0; n < 4; n++) {
+        const end = campaignEndDate(start, weekCount, blank);
+        expect(campaignIsOver(addDays(end, 1), start, weekCount, blank)).toBe(true); // the day after the last day
+        expect(campaignIsOver(end, start, weekCount, blank)).toBe(false); // the last day itself still allows a shift
+        const week = nextBlankWeek(end, start, blank); // shifting on the last day
+        expect(week <= end, `lands inside, ${start} x${weekCount} blank ${blank.join(',')}`).toBe(true);
+        blank = [...blank, week];
+        expect(campaignDates({ id: 'c', name: 'c', start_date: start, week_count: weekCount, status: 'active' }, [], blank).endDate).toBe(campaignEndDate(start, weekCount, blank));
+      }
+    }
   });
 });
