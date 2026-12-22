@@ -38,7 +38,7 @@ const noSeed = (_id: string, n: number) => Array.from({ length: n }, () => null)
 describe('a cardio row in the workout', () => {
   const t0 = 1_800_000_000_000;
   const start = () => {
-    const s = startSession('W', '2026-11-30', [lift, row], {}, t0, noSeed);
+    const s = startSession('W', '2026-11-30', [lift, row], t0, noSeed);
     return { ...s, curBlock: s.blocks[1].id, curMember: s.blocks[1].members[0] };
   };
 
@@ -62,7 +62,7 @@ describe('a cardio row in the workout', () => {
 
   it('can be skipped like any exercise (Nate, 3 Dec): marked Skipped, left out of efficiency and planned sets, and the workout moves on', () => {
     const t1 = t0 + 600_000;
-    let s = startSession('W', '2026-11-30', [row, lift], {}, t0, noSeed);
+    let s = startSession('W', '2026-11-30', [row, lift], t0, noSeed);
     s = startExercise(s, t0);
     const rowBlock = s.blocks[0];
     s = skipBlock(s, rowBlock.id, t1);
@@ -107,7 +107,7 @@ describe('a change to today with a cardio row', () => {
   });
 
   it('in a running workout: set_cardio changes the plan and its budget', () => {
-    const s = startSession('W', '2026-11-30', [lift, row], {}, 1, noSeed);
+    const s = startSession('W', '2026-11-30', [lift, row], 1, noSeed);
     const r = applyToSession(s, [{ action: 'set_cardio', exercise_id: 'row', minutes: 20 }], facts, noSeed, 2, '00000000-0000-4000-8000-000000000001');
     const e = r.ok ? Object.values(r.session.exercises).find((x) => x.exerciseId === 'row')! : null;
     expect(e).toMatchObject({ cardio: { minutes: 20, calories: 100 }, work: 1200 });
@@ -117,7 +117,7 @@ describe('a change to today with a cardio row', () => {
     const items = planItems({ items: [{ exercise_id: 'curl', sets: 3, reps: 8 }, { exercise_id: 'row', minutes: 10 }] });
     const p = applyToPlan(items, [{ action: 'remove', exercise_id: 'row' }], facts);
     expect(p.ok && planRows(p.items)).toEqual([{ exercise_id: 'curl', sets: 3, reps: 8 }]);
-    const s = startSession('W', '2026-11-30', [lift, row], {}, 1, noSeed);
+    const s = startSession('W', '2026-11-30', [lift, row], 1, noSeed);
     const r = applyToSession(s, [{ action: 'remove', exercise_id: 'row' }], facts, noSeed, 2, '00000000-0000-4000-8000-000000000001');
     expect(r.ok && Object.values(r.session.exercises).map((x) => x.exerciseId)).toEqual(['curl']);
   });

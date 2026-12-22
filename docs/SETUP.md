@@ -1412,13 +1412,26 @@ Report back "CS passed", or which step went wrong with a screenshot.
 
 Fix-order item 10. No database change, so nothing to run first. The automatic tests cover that typing finds an exercise in each place, that the arrow keys, Enter and Escape work, that a day offers only lifts for a lift and only cardio for cardio, and that the list keeps the heart and "(archived)". These are the things only your eyes can judge: how the search box looks and feels.
 
-### CT. On your computer, after the merge
+### CT. On your computer, after the merge (passed, 22 Dec)
 
 Wait a minute after the merge, then reload the page.
 
-1. [ ] **A workout's rows.** Open https://chalkandiron.vercel.app/planner/library/workouts and pick a workout with rows (**Workout** box at the top). **Passes:** each row's **Exercise** is a box showing the exercise's name, not a drop-down arrow. Click it: a list opens under it and the box's text is selected. Type **curl**: the list shrinks to names with "curl" in them. Press the **Down arrow** twice, then **Enter**: the row changes to that exercise. Click the box again and press **Escape**: the list closes and nothing changes. The list is easy to read in your skin, and is not cut off by the table.
-2. [ ] **Words in any order, and Add exercise.** Under the rows, click **Add exercise…** and type **press bench**: Bench Press names appear (words match in any order). Click one: it is added as the last row and the box empties.
-3. [ ] **A day on Active.** Open https://chalkandiron.vercel.app/planner/active, pick a campaign day with a lifting row, and click that row's exercise box. **Passes:** no ♥ cardio exercises are in its list. On a cardio row (marked ♥) the list holds only ♥ exercises. Pick a different exercise: the box has an orange outline and the line "library: …" under it names the original.
-4. [ ] **The exercise panel.** In the panel on the right, click **Pick an exercise**, type a few letters and press **Enter**: the panel shows that exercise.
+1. [x] **A workout's rows.** Open https://chalkandiron.vercel.app/planner/library/workouts and pick a workout with rows (**Workout** box at the top). **Passes:** each row's **Exercise** is a box showing the exercise's name, not a drop-down arrow. Click it: a list opens under it and the box's text is selected. Type **curl**: the list shrinks to names with "curl" in them. Press the **Down arrow** twice, then **Enter**: the row changes to that exercise. Click the box again and press **Escape**: the list closes and nothing changes. The list is easy to read in your skin, and is not cut off by the table.
+2. [x] **Words in any order, and Add exercise.** Under the rows, click **Add exercise…** and type **press bench**: Bench Press names appear (words match in any order). Click one: it is added as the last row and the box empties.
+3. [x] **A day on Active.** Open https://chalkandiron.vercel.app/planner/active, pick a campaign day with a lifting row, and click that row's exercise box. **Passes:** no ♥ cardio exercises are in its list. On a cardio row (marked ♥) the list holds only ♥ exercises. Pick a different exercise: the box has an orange outline and the line "library: …" under it names the original.
+4. [x] **The exercise panel.** In the panel on the right, click **Pick an exercise**, type a few letters and press **Enter**: the panel shows that exercise.
 
 Report back "CT passed", or which step went wrong with a screenshot.
+
+## 65. The code tidy-up and the one graph (22 December 2026)
+
+Fix-order item 11. No database change, so nothing to run first. Almost all of it is invisible: unused code and styling removed, old tests of one-time upgrades deleted (the automatic tests now run about a quarter faster), a test that the three campaign-date calculations agree, and a fix to a browser test that failed now and then. The automatic tests cover all of that. The one thing your eyes should confirm is the exercise graph, which the phone and the planner now share (one piece of code in place of two copies).
+
+### CU. On your iPhone and your computer, after the merge
+
+Wait a minute after the merge. Close Chalk and Iron completely on your iPhone (swipe it away) and open it again.
+
+1. [ ] **The graph on your iPhone.** Start a workout with an exercise you have logged before (Home, **Start another workout**, pick a workout, **Start exercise**), log one set, and tap **Stats**. **Passes:** the graph looks as it did: bars for your last few sessions and one marked **Today**, the weight shown in your **Show weights in** unit, the line for volume with its number on the right, and the caption under it. For a bodyweight or assisted exercise the right-hand heading and the caption say **Total reps**.
+2. [ ] **The graph on your computer.** Open https://chalkandiron.vercel.app/planner/history, press **Open** on a session, and look at the **Graph and records** panel. **Passes:** the same picture, with the same wording. One small difference is expected: the caption under the planner's graph now says "session volume (lb)" (or kg) where it used to say only "session volume", the same as the phone.
+
+Report back "CU passed", or which step went wrong with a screenshot.

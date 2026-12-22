@@ -33,7 +33,7 @@ const plan: PlanItem[] = [];
 describe('a workout started from the Today panel', () => {
   it('is saved as the campaign day it came from', async () => {
     plan.push({ exerciseId: bench, name: 'Barbell Bench Press', muscle: '', equipment: '', unit: 'lb', assisted: false, loadCount: 1, work: 45, rest: 120, sets: 3, reps: 8, alternates: [] });
-    const s = { ...startSession('Push', '2026-11-19', plan, {}, Date.parse('2026-11-19T17:00:00Z'), (_i, n) => Array(n).fill(null), workout), campaignDayId: day };
+    const s = { ...startSession('Push', '2026-11-19', plan, Date.parse('2026-11-19T17:00:00Z'), (_i, n) => Array(n).fill(null), workout), campaignDayId: day };
     const r = await send(sessionChanges(null, s));
     expect(r.rejected).toEqual([]);
     const [row] = await db.as<{ source_kind: string; campaign_day_id: string }>(a, `select source_kind, campaign_day_id from sessions where id = $1`, [s.id]);
@@ -45,7 +45,7 @@ describe('a workout started from the Today panel', () => {
     const tp = (await db.server<{ id: string }>(
       `insert into today_plans (user_id, local_date, source_kind, workout_id, plan, made_by) values ($1, '2026-11-19', 'workout', $2, $3, 'user') returning id`,
       [a, workout, JSON.stringify([{ exercise_id: bench, sets: 5, reps: 5 }])]))[0].id;
-    const s = { ...startSession('Push', '2026-11-19', plan, {}, Date.parse('2026-11-19T18:00:00Z'), (_i, n) => Array(n).fill(null), workout), todayPlanId: tp };
+    const s = { ...startSession('Push', '2026-11-19', plan, Date.parse('2026-11-19T18:00:00Z'), (_i, n) => Array(n).fill(null), workout), todayPlanId: tp };
     const r = await send(sessionChanges(null, s));
     expect(r.rejected).toEqual([]);
     const [row] = await db.as<{ consumed_at: string | null }>(a, `select consumed_at from today_plans where id = $1`, [tp]);

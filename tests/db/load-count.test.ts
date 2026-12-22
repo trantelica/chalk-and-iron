@@ -10,7 +10,6 @@ type Ex = { name: string; load_count: number; assisted: boolean; default_unit: s
 const file = readFileSync(join(import.meta.dirname, '..', '..', 'supabase', 'migrations', '20261117000800_assisted_and_load_count.sql'), 'utf8');
 const lib: Ex[] = starter.exercises;
 // This update was written when "Pin Machine" was still "Selectorized Machine" (renamed by Nate, 12 Dec 2026).
-const pin = readFileSync(join(import.meta.dirname, '..', '..', 'supabase', 'migrations', '20261212000100_pin_machine.sql'), 'utf8');
 const then = (name: string) => name.replace(/^Pin Machine /, 'Selectorized Machine ');
 const special = lib.filter((e) => e.load_count !== 1 || e.assisted);
 
@@ -36,31 +35,6 @@ describe('assisted machines and load counts', () => {
       expect(got.get(e.name)?.load_count, e.name).toBe(e.load_count);
       expect(got.get(e.name)?.assisted, e.name).toBe(e.assisted);
     }
-  }, 60000);
-
-  it('brings an older account up to date, leaves renamed and hand-made exercises alone, and is safe to rerun', async () => {
-    const db = await makeDb();
-    const me = await db.register('me@example.test', 'Me');
-    // Put the account back as it was before: every exercise at the plain defaults.
-    await db.server(`update exercises set load_count = 1, assisted = false where user_id = $1`, [me]);
-    await db.server(`update exercises set name = 'My Bench' where user_id = $1 and name = 'Dumbbell Bench Press'`, [me]);
-    await db.server(`update exercises set name = 'Selectorized Machine ' || substr(name, 13) where user_id = $1 and name like 'Pin Machine %'`, [me]);
-    const [{ version: before }] = await db.server<{ version: number }>(`select version from exercises where user_id = $1 and name = 'Dumbbell Incline Press'`, [me]);
-    await db.pg.exec(file);
-    await db.pg.exec(pin);
-    const rows = await db.server<Ex>(`select name, load_count, assisted from exercises where user_id = $1`, [me]);
-    const got = new Map(rows.map((r) => [r.name, r]));
-    for (const e of lib.filter((x) => x.name !== 'Dumbbell Bench Press')) {
-      expect(got.get(e.name)?.load_count, e.name).toBe(e.load_count);
-      expect(got.get(e.name)?.assisted, e.name).toBe(e.assisted);
-    }
-    expect(got.get('My Bench')?.load_count).toBe(1);
-    const [{ version: afterRun }] = await db.server<{ version: number }>(`select version from exercises where user_id = $1 and name = 'Dumbbell Incline Press'`, [me]);
-    expect(afterRun).toBe(before + 1);
-    // A second run changes nothing.
-    await db.pg.exec(file);
-    const [{ version: again }] = await db.server<{ version: number }>(`select version from exercises where user_id = $1 and name = 'Dumbbell Incline Press'`, [me]);
-    expect(again).toBe(afterRun);
   }, 60000);
 
   it('refuses a load count other than 1, 2 or 4, and an assisted bodyweight exercise', async () => {

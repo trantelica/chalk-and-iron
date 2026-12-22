@@ -21,7 +21,7 @@ function superset(): Session {
     item('A2', { sets: 4, work: 40, rest: 90, superset: 'A' }),
     item('Solo', { sets: 3, work: 50, rest: 150 }),
   ];
-  return startSession('Push', '2026-11-17', plan, {}, T0, noSeed);
+  return startSession('Push', '2026-11-17', plan, T0, noSeed);
 }
 
 describe('a superset in play', () => {
@@ -49,7 +49,7 @@ describe('a superset in play', () => {
 
   it('a warm-up switch on round 1 makes 4 working rounds for both members, and back', () => {
     const plan = [item('A1', { sets: 3, superset: 'A' }), item('A2', { sets: 3, superset: 'A' })];
-    let s = startSession('x', '2026-11-17', plan, {}, T0, noSeed);
+    let s = startSession('x', '2026-11-17', plan, T0, noSeed);
     s = toggleSet(s, 0);
     for (const k of blockOf(s, s.curBlock).members) {
       expect(s.exercises[k].types).toEqual(['warm_up', 'working', 'working', 'working']);
@@ -124,7 +124,7 @@ describe('clocks and efficiency in a session', () => {
   });
 
   it('a single exercise: 7:30 budget, 2 of 3 sets at 6:00 is 83%', () => {
-    let s = startSession('x', '2026-11-17', [item('Solo', { work: 50, rest: 150 })], {}, T0, noSeed);
+    let s = startSession('x', '2026-11-17', [item('Solo', { work: 50, rest: 150 })], T0, noSeed);
     s = startExercise(s, T0);
     s = log(log(s, T0 + 100_000), T0 + 200_000);
     expect(efficiencyOf(s, T0 + 360_000)).toBe(83);
@@ -137,7 +137,7 @@ describe('clocks and efficiency in a session', () => {
 
 describe('finishing and counts', () => {
   it('skipping leaves a skipped exercise out of efficiency and the workout can finish', () => {
-    let s = startSession('x', '2026-11-17', [item('A', { sets: 1 }), item('B', { sets: 1 })], {}, T0, noSeed);
+    let s = startSession('x', '2026-11-17', [item('A', { sets: 1 }), item('B', { sets: 1 })], T0, noSeed);
     s = startExercise(s, T0);
     s = log(s, T0 + 1000);
     s = skipBlock(s, s.blocks[1].id, T0 + 2000);
@@ -148,7 +148,7 @@ describe('finishing and counts', () => {
   });
 
   it('a skipped exercise that is then logged is no longer skipped (Nate, 11 Dec)', () => {
-    let s = startSession('x', '2026-11-17', [item('A', { sets: 2 }), item('B', { sets: 2 })], {}, T0, noSeed);
+    let s = startSession('x', '2026-11-17', [item('A', { sets: 2 }), item('B', { sets: 2 })], T0, noSeed);
     s = startExercise(s, T0);
     s = log(s, T0 + 1000);
     s = skipBlock(s, s.blocks[0].id, T0 + 2000);
@@ -165,7 +165,7 @@ describe('finishing and counts', () => {
   });
 
   it('starting a skipped exercise that was never begun takes its Skipped mark off, and its clock runs', () => {
-    let s = startSession('x', '2026-11-17', [item('A', { sets: 1 }), item('B', { sets: 2 })], {}, T0, noSeed);
+    let s = startSession('x', '2026-11-17', [item('A', { sets: 1 }), item('B', { sets: 2 })], T0, noSeed);
     s = skipBlock(s, s.blocks[1].id, T0 + 500);
     s = startExercise(s, T0 + 1000);
     s = log(s, T0 + 2000);
@@ -179,7 +179,7 @@ describe('finishing and counts', () => {
   });
 
   it('volume keeps bodyweight apart from pounds, and uses the load count', () => {
-    let s = startSession('x', '2026-11-17', [item('DB', { sets: 1, loadCount: 2 }), item('Push-up', { sets: 1, unit: 'bw' })], {}, T0, noSeed);
+    let s = startSession('x', '2026-11-17', [item('DB', { sets: 1, loadCount: 2 }), item('Push-up', { sets: 1, unit: 'bw' })], T0, noSeed);
     s = startExercise(s, T0);
     s = log(s, T0 + 1000, 50, 10);
     s = goTo(s, s.blocks[1].id, T0 + 2000);

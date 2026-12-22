@@ -15,7 +15,7 @@ const noSeed = (_: string, sets: number) => Array.from({ length: sets }, () => n
 const T = 1_000_000;
 const log = (s: Session, now: number, lb = 50, history: History = {}) =>
   logSet(s, { lb, enteredValue: lb, enteredUnit: 'lb', reps: 8 }, history, now).session;
-const superset = () => startSession('x', 'd', [item('A', { superset: 'S' }), item('B', { superset: 'S' })], {}, T, noSeed);
+const superset = () => startSession('x', 'd', [item('A', { superset: 'S' }), item('B', { superset: 'S' })], T, noSeed);
 const keyOf = (s: Session, name: string) => Object.values(s.exercises).find((e) => e.name === name)!.key;
 const types = (s: Session, name: string) => s.exercises[keyOf(s, name)].types;
 
@@ -87,7 +87,7 @@ describe('1. Undo break gives the superset back even', () => {
 
 describe('2. a finished exercise opens again after a warm-up switch', () => {
   it('its clock runs on, and efficiency counts the time spent on the added set', () => {
-    let s = startExercise(startSession('x', 'd', [item('A', { sets: 2 }), item('C')], {}, T, noSeed), T);
+    let s = startExercise(startSession('x', 'd', [item('A', { sets: 2 }), item('C')], T, noSeed), T);
     s = log(s, T + 60_000);
     s = log(s, T + 200_000); // A is done; its clock stops at 200 s
     const A = s.curBlock;
@@ -104,7 +104,7 @@ describe('2. a finished exercise opens again after a warm-up switch', () => {
   });
 
   it('switching it back stops the clock again', () => {
-    let s = startExercise(startSession('x', 'd', [item('A', { sets: 2 })], {}, T, noSeed), T);
+    let s = startExercise(startSession('x', 'd', [item('A', { sets: 2 })], T, noSeed), T);
     s = log(s, T + 60_000);
     s = log(s, T + 200_000);
     s = toggleSet(s, 0, {}, T + 210_000);
@@ -115,7 +115,7 @@ describe('2. a finished exercise opens again after a warm-up switch', () => {
   });
 
   it('from the set details sheet, an exercise not on screen opens again without its clock running', () => {
-    let s = startExercise(startSession('x', 'd', [item('A', { sets: 2 }), item('C')], {}, T, noSeed), T);
+    let s = startExercise(startSession('x', 'd', [item('A', { sets: 2 }), item('C')], T, noSeed), T);
     s = log(s, T + 60_000);
     s = log(s, T + 200_000);
     const A = s.curBlock;
@@ -131,7 +131,7 @@ describe('3. a record badge never stays on a warm-up', () => {
   // Last time: 40 lb for 8, so 50 lb for 8 today is a record.
   const history: History = { A: [{ day: 'last', sets: [{ lb: 40, reps: 8, type: 'working' }] }], B: [{ day: 'last', sets: [{ lb: 40, reps: 8, type: 'working' }] }] };
   const twoRecords = () => {
-    const s0 = startSession('x', 'd', [item('A', { superset: 'S' }), item('B', { superset: 'S' })], history, T, noSeed);
+    const s0 = startSession('x', 'd', [item('A', { superset: 'S' }), item('B', { superset: 'S' })], T, noSeed);
     let s = startExercise(s0, T);
     s = log(s, T + 60_000, 50, history);
     s = log(s, T + 120_000, 50, history);

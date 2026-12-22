@@ -28,7 +28,7 @@ function roundTrip(s: Session): Session {
 
 describe('1. skipping an exercise part-way', () => {
   it('keeps the sets done in sets done and in efficiency; only the sets left are left out', () => {
-    let s = startExercise(startSession('x', 'd', [item('A'), item('B')], {}, T, noSeed), T);
+    let s = startExercise(startSession('x', 'd', [item('A'), item('B')], T, noSeed), T);
     s = log(s, T + 60_000);
     s = log(s, T + 240_000);
     const before = efficiencyOf(s, T + 300_000);
@@ -43,7 +43,7 @@ describe('1. skipping an exercise part-way', () => {
   });
 
   it('an exercise skipped with nothing done is still left out of efficiency', () => {
-    let s = startExercise(startSession('x', 'd', [item('A'), item('B')], {}, T, noSeed), T);
+    let s = startExercise(startSession('x', 'd', [item('A'), item('B')], T, noSeed), T);
     s = log(s, T + 60_000);
     s = goTo(s, s.blocks[1].id, T + 100_000);
     s = startExercise(s, T + 100_000);
@@ -55,7 +55,7 @@ describe('1. skipping an exercise part-way', () => {
 
 describe('2. Undo break', () => {
   it('leaves the time of a superset broken earlier alone', () => {
-    let s = startSession('x', 'd', [item('A1', { superset: 'A' }), item('A2', { superset: 'A' }), item('B1', { superset: 'B' }), item('B2', { superset: 'B' })], {}, T, noSeed);
+    let s = startSession('x', 'd', [item('A1', { superset: 'A' }), item('A2', { superset: 'A' }), item('B1', { superset: 'B' }), item('B2', { superset: 'B' })], T, noSeed);
     s = startExercise(s, T);
     s = log(s, T + 60_000);
     s = log(s, T + 120_000);
@@ -73,7 +73,7 @@ describe('2. Undo break', () => {
   });
 
   it('gives the superset back its time, counting the time after the break once', () => {
-    let s = startSession('x', 'd', [item('A1', { superset: 'A' }), item('A2', { superset: 'A' })], {}, T, noSeed);
+    let s = startSession('x', 'd', [item('A1', { superset: 'A' }), item('A2', { superset: 'A' })], T, noSeed);
     s = startExercise(s, T);
     const A = s.curBlock;
     s = breakSuperset(s, A, T + 100_000); // the superset ran 100 s
@@ -84,7 +84,7 @@ describe('2. Undo break', () => {
   });
 
   it('keeps an exercise added after the break, and what happened to other exercises since', () => {
-    let s = startSession('x', 'd', [item('A1', { superset: 'A' }), item('A2', { superset: 'A' }), item('C')], {}, T, noSeed);
+    let s = startSession('x', 'd', [item('A1', { superset: 'A' }), item('A2', { superset: 'A' }), item('C')], T, noSeed);
     const A = s.curBlock;
     s = breakSuperset(s, A, T);
     s = addExercise(s, item('D'), noSeed);
@@ -100,7 +100,7 @@ describe('2. Undo break', () => {
 
 describe('3. moving an exercise in the tray', () => {
   it('moves past the next exercise shown, even after a break', () => {
-    let s = startSession('x', 'd', [item('P'), item('A1', { superset: 'A' }), item('A2', { superset: 'A' }), item('C')], {}, T, noSeed);
+    let s = startSession('x', 'd', [item('P'), item('A1', { superset: 'A' }), item('A2', { superset: 'A' }), item('C')], T, noSeed);
     s = breakSuperset(s, s.blocks[1].id, T);
     expect(names(s)).toEqual(['P', 'A1', 'A2', 'C']);
     const a1 = liveBlocks(s)[1].id;
@@ -109,7 +109,7 @@ describe('3. moving an exercise in the tray', () => {
   });
 
   it('always keeps a hidden superset ahead of the blocks made from it, and survives the round trip', () => {
-    let s = startSession('x', 'd', [item('X', { superset: 'A' }), item('Y', { superset: 'A' }), item('P')], {}, T, noSeed);
+    let s = startSession('x', 'd', [item('X', { superset: 'A' }), item('Y', { superset: 'A' }), item('P')], T, noSeed);
     s = startExercise(s, T);
     s = log(s, T + 1000); s = log(s, T + 2000);
     s = swapExercise(s, s.curMember, item('Z'), noSeed, T + 3000);
@@ -128,7 +128,7 @@ describe('3. moving an exercise in the tray', () => {
 
 describe('4. the budget follows the sets', () => {
   it('a warm-up switch after a break adds one set of work and rest', () => {
-    let s = startSession('x', 'd', [item('A1', { superset: 'A' }), item('A2', { superset: 'A' })], {}, T, noSeed);
+    let s = startSession('x', 'd', [item('A1', { superset: 'A' }), item('A2', { superset: 'A' })], T, noSeed);
     s = breakSuperset(s, s.curBlock, T);
     const b0 = blockBudget(s, blockOf(s, s.curBlock));
     expect(b0).toBe(4 * 45 + 3 * 120);
@@ -137,7 +137,7 @@ describe('4. the budget follows the sets', () => {
   });
 
   it('after a part-way superset swap, the same on a phone that resumed the workout from the account', () => {
-    let s = startSession('x', 'd', [item('X', { superset: 'A' }), item('Y', { superset: 'A' })], {}, T, noSeed);
+    let s = startSession('x', 'd', [item('X', { superset: 'A' }), item('Y', { superset: 'A' })], T, noSeed);
     s = startExercise(s, T);
     for (let i = 0; i < 4; i++) s = log(s, T + (i + 1) * 60_000);
     s = swapExercise(s, s.curMember, item('Z'), noSeed, T + 400_000);
@@ -152,7 +152,7 @@ describe('4. the budget follows the sets', () => {
 
 describe('5. reopening a workout that finished itself while paused', () => {
   it('is not paused, and its clock runs', () => {
-    let s = startSession('x', 'd', [item('A')], {}, T, noSeed);
+    let s = startSession('x', 'd', [item('A')], T, noSeed);
     s = pauseSession(s, T + 1000);
     s = autoFinishIfIdle(s, T + 3 * 3600_000);
     expect(s.endedAt).toBe(T + 1000);
@@ -165,7 +165,7 @@ describe('5. reopening a workout that finished itself while paused', () => {
 
 describe('6. at most 24 sets an exercise', () => {
   it('+ Set and a warm-up switch stop at the 24 sets the account accepts', () => {
-    let s = startSession('x', 'd', [item('A', { sets: 23 })], {}, T, noSeed);
+    let s = startSession('x', 'd', [item('A', { sets: 23 })], T, noSeed);
     const b = s.curBlock;
     s = addSetToBlock(s, b, T);
     expect(s.exercises[s.curMember].types.length).toBe(MAX_SETS);
@@ -178,7 +178,7 @@ describe('6. at most 24 sets an exercise', () => {
 
 describe('7. Delete on a set from before a superset swap', () => {
   it('removes only that exercise\'s set, as the confirmation now says', () => {
-    let s = startSession('x', 'd', [item('X', { superset: 'A' }), item('Y', { superset: 'A' })], {}, T, noSeed);
+    let s = startSession('x', 'd', [item('X', { superset: 'A' }), item('Y', { superset: 'A' })], T, noSeed);
     s = startExercise(s, T);
     for (let i = 0; i < 4; i++) s = log(s, T + (i + 1) * 60_000);
     s = swapExercise(s, s.curMember, item('Z'), noSeed, T + 400_000);

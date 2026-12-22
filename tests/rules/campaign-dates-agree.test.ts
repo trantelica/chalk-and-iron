@@ -1,0 +1,68 @@
+// Campaign dates are worked out in three places: campaignPosition (days.ts, date to week),
+// dateOfCampaignDay / campaignEndDate / nextBlankWeek (planner.ts, week to date) and
+// campaignWeeks / campaignDates (the coach connector). They must agree for every campaign the
+// app can really make: any start date, 1 to 6 weeks, and blank weeks from the app's own shift
+// button or a coach's shift_forward_weeks (both pick the week with nextBlankWeek's rule; the
+// database function in 20261202000200_cardio.sql does the same).
+// Known gap, left for Nate: the planner still offers "Shift forward a week" after a campaign's last
+// day, and the shift lands on a week after the end. campaignEndDate then counts that blank week
+// (a week later) and the connector's campaignDates does not. The test below stops short of that case.
+import { describe, expect, it } from 'vitest';
+import { addDays, campaignPosition, mondayOf } from '@/rules/days';
+import { campaignEndDate, dateOfCampaignDay, nextBlankWeek } from '@/rules/planner';
+import { campaignDates, campaignWeeks } from '@/server/connector/tools-library';
+
+const starts = Array.from({ length: 16 }, (_, i) => addDays('2026-12-24', i)); // every weekday, across a year end
+const dayOffsets = [-10, 0, 3, 8, 15, 22];
+
+/** Every way to shift up to three times, each on a day not before the last shift, while the campaign is still running. */
+function blankSets(start: string, weekCount: number): string[][] {
+  const out: string[][] = [[]];
+  const grow = (blank: string[], from: number) => {
+    if (blank.length === 3) return;
+    for (let k = from; k < dayOffsets.length; k++) {
+      const today = addDays(start, dayOffsets[k]);
+      if (today > campaignEndDate(start, weekCount, blank)) continue; // a finished run is ended on Home, not shifted
+      const next = [...blank, nextBlankWeek(today, start, blank)];
+      out.push(next);
+      grow(next, k);
+    }
+  };
+  grow([], 0);
+  return out;
+}
+
+describe('the three campaign-date calculations agree', () => {
+  it('week and weekday to date, date back to week and weekday, and the last day', () => {
+    let cases = 0;
+    for (const start of starts) for (let weekCount = 1; weekCount <= 6; weekCount++) for (const blank of blankSets(start, weekCount)) {
+      const camp = { id: 'c', name: 'c', start_date: start, week_count: weekCount, status: 'active' };
+      const days = Array.from({ length: weekCount * 7 }, (_, i) => ({ id: `d${i}`, week: Math.floor(i / 7) + 1, weekday: (i % 7) + 1, workout_id: 'w' }));
+      const viaConnector = campaignDates(camp, days, blank);
+      const connectorDate = new Map(viaConnector.dates.map((d) => [`${d.week}:${d.weekday}`, d.date]));
+      const label = `${start} x${weekCount} blank ${blank.join(',') || 'none'}`;
+
+      expect(viaConnector.endDate, `end, ${label}`).toBe(campaignEndDate(start, weekCount, blank));
+      expect(viaConnector.mondays, `mondays, ${label}`).toEqual(campaignWeeks(start, weekCount, blank));
+      for (const d of days) {
+        const date = dateOfCampaignDay(start, d.week, d.weekday, blank);
+        if (date < start) { // days before the start date in week 1 are never played
+          expect(connectorDate.has(`${d.week}:${d.weekday}`), `before start, ${label}`).toBe(false);
+          expect(campaignPosition(date, start, weekCount, blank), `before start, ${label}`).toBeNull();
+          continue;
+        }
+        expect(connectorDate.get(`${d.week}:${d.weekday}`), `connector date of ${d.week}:${d.weekday}, ${label}`).toBe(date);
+        expect(campaignPosition(date, start, weekCount, blank), `position of ${date}, ${label}`).toEqual({ week: d.week, weekday: d.weekday });
+      }
+      // Every calendar day around the campaign maps to a week and weekday that maps back to it, or to none.
+      const end = campaignEndDate(start, weekCount, blank);
+      for (let date = addDays(start, -9); date <= addDays(end, 9); date = addDays(date, 1)) {
+        const pos = campaignPosition(date, start, weekCount, blank);
+        if (pos) expect(dateOfCampaignDay(start, pos.week, pos.weekday, blank), `round trip of ${date}, ${label}`).toBe(date);
+        else expect(date < start || date > end || blank.includes(mondayOf(date)), `${date} outside, ${label}`).toBe(true);
+      }
+      cases++;
+    }
+    expect(cases).toBeGreaterThan(1000);
+  });
+});

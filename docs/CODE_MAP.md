@@ -1,6 +1,6 @@
 # Code map
 
-Where each part of the code lives, one line each. Made from the file tree on 20 December 2026; if you add, move or rename a part, change its line here in the same pull request. How the parts work is in `docs/TECHNICAL_DESIGN.md`; what they must do is in `docs/SPEC.md`.
+Where each part of the code lives, one line each. Made from the file tree on 22 December 2026; if you add, move or rename a part, change its line here in the same pull request. How the parts work is in `docs/TECHNICAL_DESIGN.md`; what they must do is in `docs/SPEC.md`.
 
 ## The phone app (`/app`)
 
@@ -15,8 +15,8 @@ Where each part of the code lives, one line each. Made from the file tree on 20 
 
 - Screens: `src/app/planner/(shell)/`, one folder each for `active`, `plan`, `history`, `library` (`exercises`, `workouts`, `campaigns`), `vocabulary`, `profile`, `proposals` (Input from Coach), `coach-setup` and `settings`; the frame and menu are `shell.tsx` and `layout.tsx` there.
 - Account (delete) and Admin (invites, resets): `src/app/planner/account/` and `src/app/planner/admin/` (`links-list.ts` picks which links show before Show older links).
-- Shared planner pieces (exercise panel, graph, editable cells, data loading): the files directly in `src/app/planner/`. The exercise search box every planner exercise choice uses: `src/app/planner/exercise-picker.tsx` (a combobox; its list is drawn on the page itself), with its search and labels in `src/rules/exercise-search.ts`. Tests: `tests/rules/exercise-search.test.ts`, `tests/browser/exercise-picker.spec.ts`.
-- Shared screen pieces for phone and planner: `src/components/`.
+- Shared planner pieces (exercise panel, editable cells, data loading): the files directly in `src/app/planner/`. The exercise search box every planner exercise choice uses: `src/app/planner/exercise-picker.tsx` (a combobox; its list is drawn on the page itself), with its search and labels in `src/rules/exercise-search.ts`. Tests: `tests/rules/exercise-search.test.ts`, `tests/browser/exercise-picker.spec.ts`.
+- Shared screen pieces for phone and planner: `src/components/` (among them `exercise-graph.tsx`, the one exercise graph the phone's Stats and the planner's exercise panel both draw).
 
 ## Rules
 
@@ -52,7 +52,7 @@ Where each part of the code lives, one line each. Made from the file tree on 20 
 
 ## Tests
 
-- Unit tests (no accounts needed, `npm test`): `tests/rules/`, `tests/connector/`, `tests/*.test.ts`.
+- Unit tests (no accounts needed, `npm test`): `tests/rules/` (`campaign-dates-agree.test.ts` holds the three campaign-date calculations to the same answers), `tests/connector/`, `tests/*.test.ts`.
 - Database tests on a local in-memory Postgres (also in `npm test`): `tests/db/`.
 - Database and account tests on Supabase's own local version (`npm run test:supabase`): `tests/supabase/`.
 - Browser tests in a test browser (`npm run test:browser`): `tests/browser/`.

@@ -38,7 +38,7 @@ describe('a session as rows and back', () => {
   it('a superset broken part-way, a skipped exercise and a running rest survive the round trip', () => {
     let s = startSession('Push', '2026-11-17', [
       item('A1', { sets: 4, superset: 'A' }), item('A2', { sets: 4, rest: 90, superset: 'A' }), item('Solo'), item('Skip me'),
-    ], {}, T0, noSeed, 'workout-1');
+    ], T0, noSeed, 'workout-1');
     s = startExercise(s, T0 + 1000);
     s = log(log(log(log(s, T0 + 2000), T0 + 3000), T0 + 4000), T0 + 5000); // 2 rounds
     s = breakSuperset(s, s.curBlock, T0 + 6000);
@@ -50,7 +50,7 @@ describe('a session as rows and back', () => {
   });
 
   it('a finished session keeps its reason and end, and sets left undone are Skipped', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A'), item('B')], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A'), item('B')], T0, noSeed), T0);
     s = log(s, T0 + 1000);
     s = finishSession(s, T0 + 60000);
     const rows = sessionRows(s);
@@ -62,13 +62,13 @@ describe('a session as rows and back', () => {
 
 describe('the changes between two states', () => {
   it('a new session sends the session, then its sets in order, then the rest alert', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A')], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A')], T0, noSeed), T0);
     s = log(log(s, T0 + 1000), T0 + 2000);
     expect(sessionChanges(null, s).map((c) => c.kind)).toEqual(['session.put', 'set.put', 'set.put', 'rest.set']);
   });
 
   it('deleting a set sends the delete first, then the sets that moved up, lowest first', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A', { sets: 4 })], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A', { sets: 4 })], T0, noSeed), T0);
     s = log(log(log(s, T0 + 1000, 50), T0 + 2000, 55), T0 + 3000, 60);
     const key = Object.keys(s.exercises)[0];
     const next = deleteSet(s, key, 0, {}, T0 + 4000);
@@ -78,12 +78,12 @@ describe('the changes between two states', () => {
   });
 
   it('nothing changed, nothing sent', () => {
-    const s = startSession('x', '2026-11-17', [item('A')], {}, T0, noSeed);
+    const s = startSession('x', '2026-11-17', [item('A')], T0, noSeed);
     expect(sessionChanges(s, s)).toEqual([]);
   });
 
   it('finishing cancels the rest alert', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A')], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A')], T0, noSeed), T0);
     s = log(s, T0 + 1000);
     const cs = sessionChanges(s, finishSession(s, T0 + 2000));
     expect(cs.find((c) => c.kind === 'rest.set')?.data.fire_at).toBeNull();
@@ -93,7 +93,7 @@ describe('the changes between two states', () => {
 describe('the outbox queue', () => {
   const q0 = (): Change[] => [];
   it('a later copy of the session folds into the unsent earlier one, keeping its place, with a new id', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A')], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A')], T0, noSeed), T0);
     let q = enqueue(q0(), sessionChanges(null, s), new Set(), 1);
     const firstId = q[0].id;
     const prev = s;
@@ -104,7 +104,7 @@ describe('the outbox queue', () => {
   });
 
   it('an edit to a set is not folded back past a delete that waits after it', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A', { sets: 4 })], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A', { sets: 4 })], T0, noSeed), T0);
     s = log(log(s, T0 + 1000, 50), T0 + 2000, 55);
     let q = enqueue(q0(), sessionChanges(null, s), new Set(), 1);
     const key = Object.keys(s.exercises)[0];
@@ -123,7 +123,7 @@ describe('the outbox queue', () => {
   });
 
   it('records from the server replace the phone\'s badges', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A')], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A')], T0, noSeed), T0);
     s = log(s, T0 + 1000);
     const id = Object.values(s.exercises)[0].logs[0].id;
     const t = applyServerRecords(s, { [id]: ['heaviest'] });
@@ -134,7 +134,7 @@ describe('the outbox queue', () => {
 
 describe('crash-safe sessions (spec Section 8, Resilience)', () => {
   it('closing mid-session and reopening later returns to the same exercise with sets and clocks correct', () => {
-    let s = startSession('x', '2026-11-17', [item('A'), item('B')], {}, T0, noSeed);
+    let s = startSession('x', '2026-11-17', [item('A'), item('B')], T0, noSeed);
     s = startExercise(s, T0 + 10_000);
     s = log(s, T0 + 70_000);
     s = goTo(s, s.blocks[1].id, T0 + 80_000);
@@ -156,7 +156,7 @@ describe('crash-safe sessions (spec Section 8, Resilience)', () => {
   });
 
   it('after 30 minutes with nothing logged, the session ends at its last step, clocks cut back', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A')], {}, T0, noSeed), T0 + 60_000);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A')], T0, noSeed), T0 + 60_000);
     s = log(s, T0 + 120_000);
     expect(autoFinishIfIdle(s, T0 + 120_000 + AUTO_FINISH_MS - 1)).toBe(s);
     const f = autoFinishIfIdle(s, T0 + 120_000 + AUTO_FINISH_MS + 5000);
@@ -168,7 +168,7 @@ describe('crash-safe sessions (spec Section 8, Resilience)', () => {
   });
 
   it('a finished workout reopens within 48 hours with the closed time not counted, and not after', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A')], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A')], T0, noSeed), T0);
     s = log(s, T0 + 60_000);
     s = finishSession(s, T0 + 100_000);
     const r = reopenSession(s, T0 + 3_600_000);
@@ -183,7 +183,7 @@ describe('crash-safe sessions (spec Section 8, Resilience)', () => {
 describe('editing and deleting logged sets (spec Section 10)', () => {
   const past: History = { A: [{ day: '2026-11-10', sessionId: 'old', sets: [{ lb: 60, reps: 8, type: 'working' }] }] };
   it('editing a set works its records out again', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A')], past, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A')], T0, noSeed), T0);
     s = log(s, T0 + 1000, 65, 8, past);
     const key = Object.keys(s.exercises)[0];
     expect(s.exercises[key].logs[0].records).toEqual(['heaviest', '6_plus']);
@@ -192,7 +192,7 @@ describe('editing and deleting logged sets (spec Section 10)', () => {
   });
 
   it('deleting the last set of a finished exercise opens it again and resumes its clock', () => {
-    let s = startExercise(startSession('x', '2026-11-17', [item('A', { sets: 1 })], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-17', [item('A', { sets: 1 })], T0, noSeed), T0);
     s = log(s, T0 + 30_000);
     expect(s.blocks[0].stopped).toBe(true);
     const key = Object.keys(s.exercises)[0];

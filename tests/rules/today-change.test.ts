@@ -54,7 +54,7 @@ describe('ids for new rows', () => {
 
 describe('the phone replaying an accepted change', () => {
   const p = (id: string): PlanItem => ({ ...lib[id], exerciseId: id, sets: 3, reps: 8 });
-  const s0 = startSession('Push', '2026-11-26', [p('bench'), p('curl')], {}, 0, (_, n) => Array.from({ length: n }, () => null));
+  const s0 = startSession('Push', '2026-11-26', [p('bench'), p('curl')], 0, (_, n) => Array.from({ length: n }, () => null));
 
   it('applies each revision it does not have, once, and passes over a change that no longer fits', () => {
     const accepted = [

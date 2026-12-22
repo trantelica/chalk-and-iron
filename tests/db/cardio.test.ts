@@ -179,7 +179,7 @@ describe('a cardio row in a running workout, from the phone', () => {
   it('has one log, a budget of its minutes, counts toward efficiency and never toward volume', async () => {
     const t0 = Date.parse('2026-11-30T17:00:00Z');
     const plan = [await planItem('Barbell Curl'), await planItem('Rowing Machine', { isCardio: true, cardio: { minutes: 10, distance: 2, distanceUnit: 'km', calories: null } })];
-    s = startSession('Lift and Row', '2026-11-30', plan, {}, t0, noSeed);
+    s = startSession('Lift and Row', '2026-11-30', plan, t0, noSeed);
     const rowKey = s.blocks[1].members[0];
     expect(s.exercises[rowKey]).toMatchObject({ work: 600, rest: 0, types: ['working'] });
     s = { ...s, curBlock: s.blocks[1].id, curMember: rowKey };
@@ -211,7 +211,7 @@ describe('a cardio row in a running workout, from the phone', () => {
   it('a cardio row can be skipped like any exercise (Nate, 3 Dec): the account keeps it as Skipped, with nothing logged', async () => {
     const t0 = Date.parse('2026-12-01T17:00:00Z');
     const plan = [await planItem('Rowing Machine', { isCardio: true, cardio: { minutes: 10, distance: null, distanceUnit: null, calories: null } }), await planItem('Barbell Curl')];
-    let k = startSession('Row then Curl', '2026-12-01', plan, {}, t0, noSeed);
+    let k = startSession('Row then Curl', '2026-12-01', plan, t0, noSeed);
     const rowKey = k.blocks[0].members[0];
     k = skipBlock(startExercise(k, t0 + 1000), k.blocks[0].id, t0 + 60_000);
     k = startExercise(k, t0 + 61_000);

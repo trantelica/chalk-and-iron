@@ -11,7 +11,7 @@ const T = 1_000_000;
 const log = (s: Session, now: number) => logSet(s, { lb: 50, enteredValue: 50, enteredUnit: 'lb', reps: 8 }, {}, now).session;
 /** Both planned sets logged; the last at T + 200 s, so no rest is running. */
 const done = (over: Partial<PlanItem> = {}) => {
-  let s = startExercise(startSession('x', 'd', [item('A', over), item('B')], {}, T, noSeed), T);
+  let s = startExercise(startSession('x', 'd', [item('A', over), item('B')], T, noSeed), T);
   s = log(s, T + 100_000);
   s = log(s, T + 200_000);
   return s;
@@ -39,7 +39,7 @@ describe('+ Set after the last set', () => {
   });
 
   it('leaves a rest already running alone when a set is added before the last one', () => {
-    let s = startExercise(startSession('x', 'd', [item('A')], {}, T, noSeed), T);
+    let s = startExercise(startSession('x', 'd', [item('A')], T, noSeed), T);
     s = log(s, T + 100_000);
     const ends = s.restEndsAt;
     expect(ends).toBe(T + 190_000);

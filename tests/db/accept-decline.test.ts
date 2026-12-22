@@ -537,7 +537,7 @@ describe('a change to today, during a running workout', () => {
 
   /** A's phone, mid-workout: two sets of bench logged; row and curl (superset B) not reached. */
   async function running() {
-    let s: Session = startSession('Today A', today, plan(['Barbell Bench Press', 'Barbell Bent-Over Row', 'Barbell Curl'], [null, 'B', 'B']), {}, T0, noSeed);
+    let s: Session = startSession('Today A', today, plan(['Barbell Bench Press', 'Barbell Bent-Over Row', 'Barbell Curl'], [null, 'B', 'B']), T0, noSeed);
     const sent: NewChange[] = [...sessionChanges(null, s)];
     const step = (next: Session) => { sent.push(...sessionChanges(s, next)); s = next; };
     step(startExercise(s, T0 + 60000));

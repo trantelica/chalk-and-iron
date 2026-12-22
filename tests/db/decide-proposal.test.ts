@@ -104,7 +104,7 @@ async function send(user: string, cs: NewChange[]): Promise<SyncAnswer> {
 
 /** A's phone, mid-workout on today's campaign day: two sets of bench logged, curl not reached, rest running. */
 async function midWorkout() {
-  let s: Session = { ...startSession('Push A', '2026-11-20', plan(['Barbell Bench Press', 'Barbell Curl']), {}, T0, noSeed, workout), campaignDayId: day };
+  let s: Session = { ...startSession('Push A', '2026-11-20', plan(['Barbell Bench Press', 'Barbell Curl']), T0, noSeed, workout), campaignDayId: day };
   const sent: NewChange[] = [...sessionChanges(null, s)];
   const step = (next: Session) => { sent.push(...sessionChanges(s, next)); s = next; };
   step(startExercise(s, T0 + 60000));
@@ -221,7 +221,7 @@ describe('Accept mid-workout splits the running session', () => {
     const old = await midWorkout();
     const id = await card(a);
     const r = await decide(a, id, true);
-    const next = { ...startSession('Pull B', '2026-11-20', plan(['Barbell Bent-Over Row']), {}, Date.now(), noSeed), todayPlanId: r.today_plan_id! };
+    const next = { ...startSession('Pull B', '2026-11-20', plan(['Barbell Bent-Over Row']), Date.now(), noSeed), todayPlanId: r.today_plan_id! };
     expect((await send(a, sessionChanges(null, next))).rejected).toEqual([]);
     const [row] = await db.as<{ status: string; split_from_session_id: string }>(a, `select status, split_from_session_id from sessions where id = $1`, [next.id]);
     expect(row).toEqual({ status: 'active', split_from_session_id: old.id });

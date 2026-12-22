@@ -8,13 +8,13 @@ const item = (name: string, over: Partial<PlanItem> = {}): PlanItem => ({
 });
 const noSeed = (_: string, sets: number) => Array.from({ length: sets }, () => null);
 const T = 1_000_000;
-const superset = () => startSession('x', 'd', [item('A', { superset: 'S' }), item('B', { superset: 'S' })], {}, T, noSeed);
+const superset = () => startSession('x', 'd', [item('A', { superset: 'S' }), item('B', { superset: 'S' })], T, noSeed);
 const budget = (s: Session) => blockBudget(s, blockOf(s, s.curBlock));
 const types = (s: Session, k: string) => s.exercises[k].types;
 
 describe('details sheet: Warm-up equals the tap', () => {
   it('on a single exercise adds a working set and grows the budget, like the tap', () => {
-    const s = startSession('x', 'd', [item('A', { rest: 120 })], {}, T, noSeed);
+    const s = startSession('x', 'd', [item('A', { rest: 120 })], T, noSeed);
     const sheet = setDetails(s, s.curMember, 0, 'warm_up', null);
     expect(sheet).toEqual(toggleSet(s, 0));
     expect(types(sheet, s.curMember)).toEqual(['warm_up', 'working', 'working', 'working']);
@@ -40,7 +40,7 @@ describe('details sheet: Warm-up equals the tap', () => {
   });
 
   it('stops at 24 sets: the set keeps its type', () => {
-    const s = startSession('x', 'd', [item('A', { sets: MAX_SETS })], {}, T, noSeed);
+    const s = startSession('x', 'd', [item('A', { sets: MAX_SETS })], T, noSeed);
     const sheet = setDetails(s, s.curMember, 0, 'warm_up', null);
     expect(types(sheet, s.curMember).length).toBe(MAX_SETS);
     expect(types(sheet, s.curMember)[0]).toBe('working');

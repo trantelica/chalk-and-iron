@@ -20,11 +20,6 @@ export function writeStore(k: string, v: unknown) {
   try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage may be full or blocked */ }
 }
 
-/** The phone-only keys from before saving to the account existed. They are left behind. */
-export function forgetOldPhoneOnlyData() {
-  try { for (const k of ['ci-session-v1', 'ci-history-v1', 'ci-units-v1', 'ci-notes-v1']) localStorage.removeItem(k); } catch { /* blocked */ }
-}
-
 /** Everything this app keeps on the phone for a person, cleared at sign-out. */
 export function clearPhone(userId?: string) {
   try {

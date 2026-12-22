@@ -92,7 +92,7 @@ describe('a swap to an alternate not yet in the library', () => {
   it('made offline mid-workout, it reaches the account before the workout that names it', async () => {
     const p = phone(a);
     p.net.on = false;
-    let s = startSession('Push', '2026-11-19', [item(bench.id, 'Barbell Bench Press')], {}, T, noSeed);
+    let s = startSession('Push', '2026-11-19', [item(bench.id, 'Barbell Bench Press')], T, noSeed);
     p.commit(s);
     s = startExercise(s, T + 1000); p.commit(s);
     s = logSet(s, { lb: 135, enteredValue: 135, enteredUnit: 'lb', reps: 8 }, {}, T + 2000).session; p.commit(s);
@@ -125,7 +125,7 @@ describe('two swaps in a superset with no connection, then a move in the tray (P
     const [x, y, z, w, other] = ex.map((e) => item(e.id, e.name, { sets: 4 }));
     const p = phone(a);
     p.net.on = false;
-    let s = startSession('Pull', '2026-11-19', [{ ...x, superset: 'A' }, { ...y, superset: 'A' }, other], {}, T, noSeed);
+    let s = startSession('Pull', '2026-11-19', [{ ...x, superset: 'A' }, { ...y, superset: 'A' }, other], T, noSeed);
     p.commit(s);
     const lift = (t: number) => { s = logSet(s, { lb: 50, enteredValue: 50, enteredUnit: 'lb', reps: 8 }, {}, t).session; p.commit(s); };
     s = startExercise(s, T + 1000); p.commit(s);
