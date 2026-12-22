@@ -41,8 +41,6 @@ export function heaviestBarbell(plates: PlateCount[] | 'none' | null, bar: numbe
 
 const cleanPlates = (p: PlateCount[]) => p.filter((x) => x.count > 0).sort((a, b) => b.size - a.size);
 
-export function isEmpty(w: Weights): boolean { return w.dumbbells === null && w.kettlebells === null && w.plates === null; }
-
 /** Why these weights cannot be written, or '' when they can. */
 export function checkWeights(w: Weights): string {
   const d = w.dumbbells;

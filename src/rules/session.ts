@@ -8,7 +8,6 @@
 import {
   budgetSingle,
   budgetSuperset,
-  celebrationName,
   efficiency,
   newClock,
   pauseClock,
@@ -227,7 +226,7 @@ function freshFields(it: PlanItem, seedOf: (id: string, sets: number, assisted: 
 
 // ---------------------------------------------------------------- starting
 
-export function startSession(name: string, day: string, plan: PlanItem[], history: History, now: number, seedOf: (id: string, sets: number, assisted: boolean) => (number | null)[], workoutId: string | null = null): Session {
+export function startSession(name: string, day: string, plan: PlanItem[], now: number, seedOf: (id: string, sets: number, assisted: boolean) => (number | null)[], workoutId: string | null = null): Session {
   const exercises: Record<string, SessionExercise> = {};
   const blocks: Block[] = [];
   const letterBlock = new Map<string, Block>();
@@ -251,7 +250,6 @@ export function startSession(name: string, day: string, plan: PlanItem[], histor
       if (letter) letterBlock.set(letter, b);
     }
   }
-  void history;
   return {
     id: uid('s'), name, day, startedAt: now, endedAt: null, clock: startClock(newClock(), now), exercises, blocks,
     curBlock: blocks[0].id, curMember: blocks[0].members[0], restEndsAt: null, restTotal: 0, breakUndo: null, pausedAt: null, lastActivityAt: now,
@@ -1146,6 +1144,3 @@ export function toHistory(s: Session, into: History): History {
   return out;
 }
 
-export function recordLabelFor(earned: RecordType[]): RecordType | null {
-  return celebrationName(earned);
-}

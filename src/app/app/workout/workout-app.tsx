@@ -1,4 +1,5 @@
 'use client';
+import { ExerciseGraph, type GraphSession } from '@/components/exercise-graph';
 import { CoachButton } from '@/components/coach-count';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -25,11 +26,11 @@ import {
 } from '@/rules/sync';
 import type { OutboxStatus } from '@/lib/outbox';
 import {
-  activeOnServer, fetchHistory, forgetOldPhoneOnlyData, keyFor, loadServerSession, outboxFor, pushSupported, readStore,
+  activeOnServer, fetchHistory, keyFor, loadServerSession, outboxFor, pushSupported, readStore,
   acceptedTodayFor, registerServiceWorker, replacedOnServer, turnOnRestAlerts, writeStore, type ActiveElsewhere,
 } from '@/lib/phone-store';
 import {
-  RECORD_LABEL, celebrationName, currentRecords, dial, estimatedOneRepMax, mmss, readClock, seedWeights, setVolume,
+  RECORD_LABEL, celebrationName, currentRecords, dial, estimatedOneRepMax, mmss, readClock, seedWeights,
   type RecordType, type SetType,
 } from '@/rules/workout';
 import { useCelebrations } from './celebrations';
@@ -85,7 +86,7 @@ const LAST = 'last' as const;
 const NOTE_PLACEHOLDER = 'Add a note that stays with this exercise';
 
 export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZone, serverUnits, totalsUnit: accountUnit, vocabulary, todayWorkout, startToday, introFacts }: {
-  userId: string; exercises: LibExercise[]; workouts: LibWorkout[]; today: string; timeZone: string; serverUnits: Record<string, WeightUnit>; totalsUnit: WeightUnit;
+  userId: string; exercises: LibExercise[]; workouts: LibWorkout[]; timeZone: string; serverUnits: Record<string, WeightUnit>; totalsUnit: WeightUnit;
   vocabulary: VocabTerm[]; todayWorkout: TodayWorkout | null; startToday: boolean;
   /** What the tour and tips decide from (design Section 14); null when the account could not be read. */
   introFacts: IntroFacts | null;
@@ -248,7 +249,6 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   }, [userId, dropReplaced, box]);
 
   useEffect(() => {
-    forgetOldPhoneOnlyData();
     registerServiceWorker();
     let s = readStore<Session | null>(K('session'), null);
     // The 30-minute auto-finish, on the next open (design Section 7).
@@ -427,7 +427,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     if (!plan.length) return;
     const start = () => {
       const t = Date.now();
-      const s0 = startSession(name, trainingDay(new Date(t), timeZone), plan, history, t, seedOf, workoutId);
+      const s0 = startSession(name, trainingDay(new Date(t), timeZone), plan, t, seedOf, workoutId);
       commit(from ? { ...s0, campaignDayId: from.campaignDayId, todayPlanId: from.todayPlanId } : s0);
       setSheet(null); setTray(false); setOther(null);
     };
@@ -805,7 +805,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       </div>
 
       <SetList
-        s={s} e={e} unit={unit} round={round}
+        e={e} unit={unit} round={round}
         onToggle={(r) => commit(toggleSet(s, r, history, Date.now()))}
         onDetail={(r) => { markUsed('set_details'); setDetailRound(r); setSheet('detail'); }}
       />
@@ -970,10 +970,9 @@ function targetText(e: Session['exercises'][string], unit: WeightUnit | 'bw'): s
   return `Target ${displayNum(fromPounds(w, unit))} ${unit} × ${e.plannedReps}`;
 }
 
-function SetList({ s, e, unit, round, onToggle, onDetail }: { s: Session; e: Session['exercises'][string]; unit: WeightUnit | 'bw'; round: number; onToggle: (r: number) => void; onDetail: (r: number) => void }) {
+function SetList({ e, unit, round, onToggle, onDetail }: { e: Session['exercises'][string]; unit: WeightUnit | 'bw'; round: number; onToggle: (r: number) => void; onDetail: (r: number) => void }) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const long = useRef(false);
-  void s;
   return (
     <div className="sets" role="list" data-intro="sets">
       {e.types.map((type, n) => {
@@ -1403,7 +1402,7 @@ function StatsBody({ s, e, unit, totalsUnit, userId, onTotalsUnit, history, now,
       </div>
       <div className="muted">Efficiency = time allocated for the sets done ÷ time actually spent. Above 100% is ahead of budget.</div>
       <div className="lab accent-text topline">{e.name}</div>
-      <Graph e={e} unit={unit} history={history} s={s} />
+      <PhoneGraph e={e} unit={unit} history={history} />
       <div className="row spread"><span className="muted">Estimated one-rep max</span><b>{e1 === null ? 'n/a' : show(Math.round(e1 * 10) / 10)}</b></div>
       {rows.map(([t, label]) => {
         const r = records[t];
@@ -1413,65 +1412,11 @@ function StatsBody({ s, e, unit, totalsUnit, userId, onTotalsUnit, history, now,
   );
 }
 
-function Graph({ e, unit, history, s }: { e: Session['exercises'][string]; unit: WeightUnit | 'bw'; history: History; s: Session }) {
-  const kind = kindOf(e);
-  const sessions = [...realSessions(history, e.exerciseId).slice(-5).map((p) => ({ label: p.day.slice(5), sets: p.sets })),
+/** The phone's graph: the last five earlier sessions of this exercise, then Today's sets so far. */
+function PhoneGraph({ e, unit, history }: { e: Session['exercises'][string]; unit: WeightUnit | 'bw'; history: History }) {
+  const sessions: GraphSession[] = [...realSessions(history, e.exerciseId).slice(-5).map((p) => ({ label: p.day.slice(5), sets: p.sets })),
     ...(e.logs.length ? [{ label: 'Today', sets: e.logs.map((l) => ({ lb: l.lb, reps: l.reps, type: l.type })) }] : [])];
-  void s;
-  if (!sessions.length) return <div className="muted">No history yet. Log a set to start the graph.</div>;
-  const bw = unit === 'bw';
-  const h = (lb: number | null) => (unit === 'bw' || lb === null ? 1 : fromPounds(lb, unit));
-  const maxBar = Math.max(...sessions.flatMap((x) => x.sets.map((y) => h(y.lb))), 1);
-  // Volume is shown in the account's "Show weights in" unit, like the bars. Bodyweight and assisted volume is reps.
-  const repsOnly = bw || kind.assisted;
-  const vols = sessions.map((x) => {
-    const v = x.sets.reduce((a, y) => a + setVolume({ id: '', lb: y.lb, reps: y.reps, type: y.type, day: '', order: 0 }, kind), 0);
-    return unit === 'bw' || repsOnly ? v : fromPounds(v, unit);
-  });
-  const maxVol = Math.max(...vols, 1);
-  const W = 340, H = 160, x0 = 34, x1 = W - 40, y0 = 26, y1 = H - 6, cw = (x1 - x0) / sessions.length;
-  const pts: string[] = [];
-  const bars = sessions.map((x, i) => {
-    const n = x.sets.length;
-    const bwid = Math.min(14, (cw - 8) / n);
-    const sx = x0 + cw * i + cw / 2 - (n * bwid) / 2;
-    pts.push(`${(x0 + cw * i + cw / 2).toFixed(1)},${(y1 - (vols[i] / maxVol) * (y1 - y0)).toFixed(1)}`);
-    return (
-      <g key={i}>
-        {x.sets.map((y, j) => {
-          const ht = bw ? y1 - y0 - 14 : (h(y.lb) / maxBar) * (y1 - y0 - 14);
-          return (
-            <g key={j}>
-              <rect x={sx + j * bwid} y={y1 - ht} width={bwid - 1} height={ht} className="g-bar" />
-              <text x={sx + j * bwid + (bwid - 1) / 2} y={y1 - ht - 2} textAnchor="middle" className="g-num">{y.reps}</text>
-            </g>
-          );
-        })}
-        <text x={x0 + cw * i + cw / 2} y={H + 10} textAnchor="middle" className="g-label">{x.label}</text>
-      </g>
-    );
-  });
-  // What the line shows: total reps for a bodyweight or assisted exercise, volume in the account's unit otherwise (spec Section 2).
-  const lineWhat = repsOnly ? 'session total reps' : `session volume (${unit})`;
-  const fmt = (n: number) => (n >= 10000 ? `${(n / 1000).toFixed(1)}k` : String(Math.round(n)));
-  return (
-    <>
-      <svg viewBox={`0 0 ${W} ${H + 14}`} role="img" aria-label={`One bar per set by session. The line is ${lineWhat}.`} className="graph">
-        <line x1={x0} y1={y1} x2={x1} y2={y1} className="g-axis" />
-        {bars}
-        <line x1={x0} y1={y0} x2={x0} y2={y1} className="g-axis" />
-        <line x1={x1} y1={y0} x2={x1} y2={y1} className="g-axis-line" />
-        <polyline points={pts.join(' ')} className="g-line" />
-        <text x={x0 - 4} y={10} textAnchor="start" className="g-title">{bw ? 'Reps on bars' : `Weight (${unit})`}</text>
-        <text x={x1 + 4} y={10} textAnchor="end" className="g-line-title">{repsOnly ? 'Total reps' : `Volume (${unit})`}</text>
-        <text x={x0 - 4} y={y0 + 14 + 4} textAnchor="end" className="g-label">{bw ? '1 BW' : fmt(maxBar)}</text>
-        <text x={x0 - 4} y={y1} textAnchor="end" className="g-label">0</text>
-        <text x={x1 + 4} y={y0 + 4} className="g-line-text">{fmt(maxVol)}</text>
-        <text x={x1 + 4} y={y1} className="g-line-text">0</text>
-      </svg>
-      <div className="muted">Each bar is one set: height is {bw ? 'the same for every set (1 BW)' : `weight in ${unit}`}, the number above is reps. The line is {lineWhat}.</div>
-    </>
-  );
+  return <ExerciseGraph sessions={sessions} unit={unit} kind={kindOf(e)} empty="No history yet. Log a set to start the graph." />;
 }
 
 // The "Pick a workout" list: while searching, the matches A to Z; otherwise the

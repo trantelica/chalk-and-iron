@@ -9,7 +9,7 @@ import { CARDIO_RECORDS, cardioText, currentCardioRecords } from '@/rules/cardio
 import { missingFields } from '@/rules/swap-made';
 import { usePlanner } from './planner-data';
 import { loadExerciseSets, sessionsOf, toFacts, type LoggedSet } from './history-data';
-import { Graph } from './graph';
+import { ExerciseGraph } from '@/components/exercise-graph';
 import { ShowUnitToggle } from '@/components/show-unit-toggle';
 
 const TIER: Record<string, string> = { bodyweight: 'Bodyweight', basic_gym: 'Basic gym', full_gym: 'Full gym' };
@@ -91,7 +91,7 @@ function Stats({ sets, kind, view }: { sets: LoggedSet[]; kind: { unit: 'lb' | '
   const unit = kind.unit === 'bw' ? 'bw' : view;
   return (
     <>
-      <Graph sessions={sessions} unit={unit} kind={kind} />
+      <ExerciseGraph sessions={sessions} unit={unit} kind={kind} empty="No history yet. Sets logged on the phone appear here." />
       {kind.unit !== 'bw' && <div className="row spread small-text"><span className="muted">Estimated one-rep max</span><b>{e1 === null ? 'n/a' : viewWeight(Math.round(e1 * 10) / 10, view)}</b></div>}
       {rows.map((t) => {
         const r = recs[t];

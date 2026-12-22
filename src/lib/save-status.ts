@@ -42,5 +42,3 @@ export function trackedFetch(input: RequestInfo | URL, init?: RequestInit): Prom
   });
 }
 
-/** Clears a "Not saved" once the person has seen it and tries again. */
-export function clearFailure(): void { if (current.state === 'failed') set({ state: 'idle' }); }

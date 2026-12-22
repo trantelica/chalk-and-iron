@@ -90,7 +90,7 @@ const T = Date.parse('2026-11-17T17:00:00Z');
 describe('a change sent twice counts once', () => {
   it('the same change id sent twice adds one set', async () => {
     const p = phone(a);
-    let s = startSession('Push', '2026-11-17', plan(['Barbell Curl']), {}, T, noSeed);
+    let s = startSession('Push', '2026-11-17', plan(['Barbell Curl']), T, noSeed);
     p.commit(s);
     s = startExercise(s, T + 1000); p.commit(s);
     s = logSet(s, lbSet(60), {}, T + 2000).session; p.commit(s);
@@ -106,7 +106,7 @@ describe('a change sent twice counts once', () => {
 
   it('when the answer is lost, the outbox keeps the change and the resend does nothing more', async () => {
     const p = phone(a);
-    let s = startExercise(startSession('Pull', '2026-11-17', plan(['Barbell Bent-Over Row']), {}, T, noSeed), T);
+    let s = startExercise(startSession('Pull', '2026-11-17', plan(['Barbell Bent-Over Row']), T, noSeed), T);
     p.commit(s);
     s = logSet(s, lbSet(95), {}, T + 5000).session; p.commit(s);
     p.net.loseAnswers = true;
@@ -123,7 +123,7 @@ describe('offline, then online', () => {
   it('sets logged offline reach the server once, in order, with edits and deletes applied', async () => {
     const p = phone(a);
     p.net.on = false;
-    let s = startExercise(startSession('Arms', '2026-11-17', plan(['Barbell Curl'], { sets: 4 }), {}, T, noSeed), T);
+    let s = startExercise(startSession('Arms', '2026-11-17', plan(['Barbell Curl'], { sets: 4 }), T, noSeed), T);
     p.commit(s);
     for (const [i, w] of [50, 55, 60].entries()) { s = logSet(s, lbSet(w), {}, T + (i + 1) * 60000).session; p.commit(s); }
     const key = Object.keys(s.exercises)[0];
@@ -162,7 +162,7 @@ describe('offline, then online', () => {
 describe('what wins in a conflict (design Section 6)', () => {
   it('a deleted set stays deleted: a later edit from elsewhere does not bring it back', async () => {
     const p = phone(a);
-    let s = startExercise(startSession('Curl day', '2026-11-17', plan(['Barbell Curl']), {}, T, noSeed), T);
+    let s = startExercise(startSession('Curl day', '2026-11-17', plan(['Barbell Curl']), T, noSeed), T);
     p.commit(s);
     s = logSet(s, lbSet(40), {}, T + 1000).session; p.commit(s);
     await p.box.flush();
@@ -182,7 +182,7 @@ describe('what wins in a conflict (design Section 6)', () => {
 
   it('the same set edited in two places: the last change to reach the server wins', async () => {
     const p = phone(a);
-    let s = startExercise(startSession('Row day', '2026-11-17', plan(['Barbell Bent-Over Row']), {}, T, noSeed), T);
+    let s = startExercise(startSession('Row day', '2026-11-17', plan(['Barbell Bent-Over Row']), T, noSeed), T);
     p.commit(s);
     s = logSet(s, lbSet(100), {}, T + 1000).session; p.commit(s);
     await p.box.flush();
@@ -196,13 +196,13 @@ describe('what wins in a conflict (design Section 6)', () => {
 
   it('only one workout runs at a time: a second is held back until the first is finished', async () => {
     const first = phone(a);
-    const s1 = startSession('Phone workout', '2026-11-17', plan(['Barbell Curl']), {}, T, noSeed);
+    const s1 = startSession('Phone workout', '2026-11-17', plan(['Barbell Curl']), T, noSeed);
     first.commit(s1);
     await first.box.flush();
     expect(first.box.count).toBe(0);
 
     const second = phone(a);
-    let s2 = startExercise(startSession('Tablet workout', '2026-11-17', plan(['Barbell Bench Press']), {}, T + 60000, noSeed), T + 60000);
+    let s2 = startExercise(startSession('Tablet workout', '2026-11-17', plan(['Barbell Bench Press']), T + 60000, noSeed), T + 60000);
     second.commit(s2);
     s2 = logSet(s2, lbSet(135, 5), {}, T + 61000).session; second.commit(s2);
     await second.box.flush();
@@ -227,7 +227,7 @@ describe('what wins in a conflict (design Section 6)', () => {
   it('a finished workout can be reopened within 48 hours, and not after', async () => {
     const p = phone(a);
     const now = Date.now();
-    let s = startExercise(startSession('Reopen me', '2026-11-17', plan(['Barbell Curl']), {}, now - 3600000, noSeed), now - 3600000);
+    let s = startExercise(startSession('Reopen me', '2026-11-17', plan(['Barbell Curl']), now - 3600000, noSeed), now - 3600000);
     s = logSet(s, lbSet(50), {}, now - 3500000).session;
     s = finishSession(s, now - 3400000);
     p.commit(s);
@@ -241,7 +241,7 @@ describe('what wins in a conflict (design Section 6)', () => {
 
     // An old one: finished three days ago on the server.
     const q = phone(a);
-    let old = startSession('Old', '2026-11-14', plan(['Barbell Curl']), {}, now - 4 * 86400000, noSeed);
+    let old = startSession('Old', '2026-11-14', plan(['Barbell Curl']), now - 4 * 86400000, noSeed);
     old = finishSession(old, now - 3 * 86400000);
     await finishAllActive();
     q.commit(old);
@@ -258,7 +258,7 @@ describe('the 30-minute auto-finish', () => {
   it('the server job ends an idle session at its last logged step, clocks cut back', async () => {
     const p = phone(a);
     const start = Date.now() - 2 * 3600000;
-    let s = startExercise(startSession('Idle', '2026-11-17', plan(['Barbell Curl', 'Barbell Bent-Over Row']), {}, start, noSeed), start + 60000);
+    let s = startExercise(startSession('Idle', '2026-11-17', plan(['Barbell Curl', 'Barbell Bent-Over Row']), start, noSeed), start + 60000);
     s = logSet(s, lbSet(50), {}, start + 120000).session; // the last logged step, 2 minutes in
     p.commit(s);
     await p.box.flush();
@@ -285,7 +285,7 @@ describe('the 30-minute auto-finish', () => {
 
   it('a session with recent activity is left alone', async () => {
     const p = phone(a);
-    p.commit(startSession('Busy', '2026-11-17', plan(['Barbell Curl']), {}, Date.now() - 60000, noSeed));
+    p.commit(startSession('Busy', '2026-11-17', plan(['Barbell Curl']), Date.now() - 60000, noSeed));
     await p.box.flush();
     expect((await db.server<{ n: number }>(`select app.auto_finish_idle_sessions() as n`))[0].n).toBe(0);
   });
@@ -295,7 +295,7 @@ describe('a paused workout (Nathan, 19 Nov)', () => {
   it('waits 2 hours, not 30 minutes, before finishing itself, and comes back paused', async () => {
     const p = phone(a);
     const start = Date.now() - 4 * 3600000;
-    let s = startExercise(startSession('Paused', '2026-11-19', plan(['Barbell Curl']), {}, start, noSeed), start + 60000);
+    let s = startExercise(startSession('Paused', '2026-11-19', plan(['Barbell Curl']), start, noSeed), start + 60000);
     s = logSet(s, lbSet(50), {}, start + 120000).session;
     const pausedAt = Date.now() - 60 * 60000; // paused an hour ago
     s = pauseSession(s, pausedAt);
@@ -316,7 +316,7 @@ describe('a paused workout (Nathan, 19 Nov)', () => {
 
   it('resume starts the clocks again, and the phone keeps the same 2-hour rule', () => {
     const t0 = 1_000_000_000;
-    let s = startExercise(startSession('P', '2026-11-19', plan(['Barbell Curl']), {}, t0, noSeed), t0);
+    let s = startExercise(startSession('P', '2026-11-19', plan(['Barbell Curl']), t0, noSeed), t0);
     s = pauseSession(s, t0 + 60000);
     expect(autoFinishIfIdle(s, t0 + 60000 + AUTO_FINISH_MS + 1).endedAt).toBeNull();
     expect(autoFinishIfIdle(s, t0 + 60000 + PAUSED_FINISH_MS + 1).finishReason).toBe('auto');
@@ -336,7 +336,7 @@ describe('sets and rest changed in the tray stay in today\'s workout (Nathan, 19
 
     const p = phone(a);
     const t0 = Date.now() - 60000;
-    let s = startExercise(startSession('Tray Test', '2026-11-19', plan(['Barbell Curl']), {}, t0, noSeed, w.id), t0);
+    let s = startExercise(startSession('Tray Test', '2026-11-19', plan(['Barbell Curl']), t0, noSeed, w.id), t0);
     p.commit(s);
     s = addSetToBlock(s, s.curBlock, t0 + 1000); p.commit(s);
     s = addSetToBlock(s, s.curBlock, t0 + 2000); p.commit(s);
@@ -363,7 +363,7 @@ describe('deleting a superset round (Nathan, 19 Nov)', () => {
     const p = phone(a);
     const t0 = Date.now() - 60000;
     const pl = plan(['Barbell Curl', 'Barbell Bent-Over Row'], { superset: 'A' });
-    let s = startExercise(startSession('SS', '2026-11-19', pl, {}, t0, noSeed), t0);
+    let s = startExercise(startSession('SS', '2026-11-19', pl, t0, noSeed), t0);
     p.commit(s);
     for (let i = 0; i < 4; i++) { s = logSet(s, lbSet(40 + i * 5), {}, t0 + (i + 1) * 1000).session; p.commit(s); }
     const [k1] = Object.keys(s.exercises);
@@ -380,7 +380,7 @@ describe('deleting a superset round (Nathan, 19 Nov)', () => {
 describe('records are worked out by the database', () => {
   async function session(day: string, at: number, sets: Array<[number, number, ('warm_up' | 'working')?]>, name = 'Barbell Curl', h: History = {}) {
     const p = phone(a);
-    let s = startExercise(startSession('R', day, plan([name], { sets: sets.length }), h, at, noSeed), at);
+    let s = startExercise(startSession('R', day, plan([name], { sets: sets.length }), at, noSeed), at);
     const key = Object.keys(s.exercises)[0];
     sets.forEach(([, , t], i) => { if (t === 'warm_up') s.exercises[key].types[i] = 'warm_up'; });
     for (const [i, [lb, reps]] of sets.entries()) s = logSet(s, lbSet(lb, reps), h, at + (i + 1) * 1000).session;
@@ -431,7 +431,7 @@ describe('records are worked out by the database', () => {
 
   it('the phone is told the server\'s records for its sets, and they replace its own', async () => {
     const p = phone(a);
-    let s = startExercise(startSession('X', '2026-11-20', plan(['Barbell Curl']), {}, Date.parse('2026-11-20T17:00:00Z'), noSeed), Date.parse('2026-11-20T17:00:00Z'));
+    let s = startExercise(startSession('X', '2026-11-20', plan(['Barbell Curl']), Date.parse('2026-11-20T17:00:00Z'), noSeed), Date.parse('2026-11-20T17:00:00Z'));
     s = logSet(s, lbSet(80, 8), {}, Date.parse('2026-11-20T17:01:00Z')).session; // the phone, with no history, thinks: no record
     p.commit(s);
     let answer: SyncAnswer | null = null;
@@ -470,7 +470,7 @@ describe('rest alerts', () => {
   it('rest start schedules one, +0:15 moves it, Skip cancels it, and finishing cancels it', async () => {
     const p = phone(a);
     const now = Date.now();
-    let s = startExercise(startSession('Rest', '2026-11-17', plan(['Barbell Curl']), {}, now, noSeed), now);
+    let s = startExercise(startSession('Rest', '2026-11-17', plan(['Barbell Curl']), now, noSeed), now);
     p.commit(s);
     s = logSet(s, lbSet(50), {}, now + 1000).session; // rest starts: 90 seconds
     p.commit(s);
@@ -506,7 +506,7 @@ describe('history from the server', () => {
     for (let w = 0; w < 8; w++) {
       const day = `2026-10-${String(1 + w * 3).padStart(2, '0')}`;
       const p = phone(a);
-      let s = startExercise(startSession('H', day, plan(['Barbell Bench Press'], { sets: 2 }), {}, Date.parse(`${day}T17:00:00Z`), noSeed), Date.parse(`${day}T17:00:00Z`));
+      let s = startExercise(startSession('H', day, plan(['Barbell Bench Press'], { sets: 2 }), Date.parse(`${day}T17:00:00Z`), noSeed), Date.parse(`${day}T17:00:00Z`));
       // The best set ever is in the first week.
       s = logSet(s, lbSet(w === 0 ? 225 : 135 + w * 5, 5), {}, Date.parse(`${day}T17:01:00Z`)).session;
       s = logSet(s, lbSet(135, 8), {}, Date.parse(`${day}T17:02:00Z`)).session;
@@ -530,7 +530,7 @@ describe('history from the server', () => {
     let s = startSession('Rebuild', '2026-11-17', [
       ...plan(['Barbell Bench Press', 'Barbell Bent-Over Row'], { superset: 'A', sets: 3 }),
       ...plan(['Barbell Curl']),
-    ], {}, T, noSeed);
+    ], T, noSeed);
     s = startExercise(s, T + 1000);
     s = logSet(s, lbSet(135, 8), {}, T + 2000).session;
     s = logSet(s, lbSet(95, 10), {}, T + 3000).session;
@@ -551,7 +551,7 @@ describe('each person\'s changes stay their own', () => {
   it('A cannot write into B\'s session through the outbox, and a coach cannot send changes at all', async () => {
     const pb = phone(b);
     const [{ id: bCurl, note: bNote }] = await db.server<{ id: string; note: string }>(`select id, note from exercises where user_id = $1 and name = 'Barbell Curl'`, [b]);
-    let sb = startExercise(startSession('B', '2026-11-17', [{ ...plan(['Barbell Curl'])[0], exerciseId: bCurl }], {}, T, noSeed), T);
+    let sb = startExercise(startSession('B', '2026-11-17', [{ ...plan(['Barbell Curl'])[0], exerciseId: bCurl }], T, noSeed), T);
     sb = logSet(sb, lbSet(30), {}, T + 1000).session;
     pb.commit(sb);
     await pb.box.flush();

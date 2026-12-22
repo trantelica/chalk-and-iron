@@ -115,7 +115,7 @@ describe('the campaign week at a glance', () => {
 
 describe('a workout started from the Today panel', () => {
   it('is saved as the campaign day it came from, and names the prepared plan it used', () => {
-    const s0 = startSession('Push', '2026-11-19', [{ exerciseId: 'bench', name: 'Bench', muscle: '', equipment: '', unit: 'lb', assisted: false, loadCount: 1, work: 45, rest: 120, sets: 3, reps: 8, alternates: [] }], {}, 1000, (_i, n) => Array(n).fill(null));
+    const s0 = startSession('Push', '2026-11-19', [{ exerciseId: 'bench', name: 'Bench', muscle: '', equipment: '', unit: 'lb', assisted: false, loadCount: 1, work: 45, rest: 120, sets: 3, reps: 8, alternates: [] }], 1000, (_i, n) => Array(n).fill(null));
     const rows = sessionRows({ ...s0, campaignDayId: 'd-thu', todayPlanId: 'tp1' });
     expect(rows.session).toMatchObject({ source_kind: 'campaign_day', campaign_day_id: 'd-thu' });
     expect(rows.today_plan_id).toBe('tp1');

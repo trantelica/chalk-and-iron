@@ -20,7 +20,7 @@ describe('the phone\'s changes on real Supabase', () => {
     const { data: ex } = await ana.client.from('exercises').select('id').eq('name', 'Barbell Curl').single();
     const item: PlanItem = { exerciseId: ex!.id, name: 'Barbell Curl', muscle: '', equipment: '', unit: 'lb', assisted: false, loadCount: 1, work: 45, rest: 90, sets: 3, reps: 8, alternates: [] };
     const t = Date.now();
-    let s = startExercise(startSession('Arms', '2026-11-17', [item], {}, t, () => [null, null, null]), t);
+    let s = startExercise(startSession('Arms', '2026-11-17', [item], t, () => [null, null, null]), t);
     s = logSet(s, { lb: 60, enteredValue: 60, enteredUnit: 'lb', reps: 8 }, {}, t + 1000).session;
     const batch = enqueue([], sessionChanges(null, s), new Set(), t);
     const first = await send(ana.client, batch);

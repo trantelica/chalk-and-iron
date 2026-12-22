@@ -62,11 +62,11 @@ test('Coach setup: the intake saves, the link is kept, the test turns Connected,
   await page.getByRole('textbox', { name: 'Goals', exact: true }).fill('Bench 225 by March');
   await page.getByRole('textbox', { name: 'Goals', exact: true }).blur();
   await expect(page.getByText(/8 of 13 answered/)).toBeVisible({ timeout: 15000 });
-  const saved = await coachRow(me);
-  expect(saved).toMatchObject({
+  // "8 of 13" counts the priorities as answered once the first is saved, so it does not show the second priority's save has landed: wait for the database itself.
+  await expect.poll(() => coachRow(me), { timeout: 15000 }).toMatchObject({
     coach_style: 'challenging', experience: 'returning', progression_pace: 'steady', workout_minutes: 45, days_per_week: 3, variety: 'some', goals: 'Bench 225 by March',
+    priorities: [{ value: 'strength' }, { value: 'other', text: 'Rock climbing' }],
   });
-  expect(saved.priorities).toEqual([{ value: 'strength' }, { value: 'other', text: 'Rock climbing' }]);
 
   // A priority already chosen is not offered again in another box, and nothing is stored for it.
   const third = page.getByRole('combobox', { name: 'Priority 3rd' });
@@ -190,16 +190,20 @@ test('Profile and gyms: the intake answers are there, and a large gym can be rev
   await gym.getByRole('textbox', { name: 'Filter Big Gym equipment' }).fill('machine 3');
   await expect(gym.getByText('Showing 10 of 41.')).toBeVisible();
   await gym.getByRole('textbox', { name: 'Filter Big Gym equipment' }).fill('');
+  // Each save rewrites the whole list from what is on screen, so wait for the screen to show the saved list (its count line), not just the database, before the next edit.
   await gym.getByRole('button', { name: 'Remove Machine 05' }).click();
   await expect.poll(async () => (await equipment()).includes('Machine 05')).toBe(false);
+  await expect(gym.getByText('40 items, kept in A to Z order')).toBeVisible();
   await gym.getByRole('button', { name: 'Undo' }).click();
   await expect.poll(async () => (await equipment()).includes('Machine 05')).toBe(true);
+  await expect(gym.getByText('41 items, kept in A to Z order')).toBeVisible();
 
   // Rename one item.
   const rename = gym.getByRole('textbox', { name: 'Name of Rower' });
   await rename.fill('Concept2 rower');
   await rename.press('Enter');
   await expect.poll(async () => (await equipment()).includes('Concept2 rower')).toBe(true);
+  await expect(gym.getByRole('textbox', { name: 'Name of Concept2 rower' })).toBeVisible(); // the list on screen has reloaded
 
   // Edit the whole list as text: keep three, add one.
   await gym.getByRole('button', { name: 'Edit as text' }).click();

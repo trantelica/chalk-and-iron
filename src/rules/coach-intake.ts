@@ -69,14 +69,6 @@ export function buildPriorities(slots: PrioritySlot[]): { ok: true; list: Priori
   return { ok: true, list };
 }
 
-export function labelOf(choices: Choice[], value: unknown): string {
-  return choices.find(([v]) => v === value)?.[1] ?? '';
-}
-
-export function priorityLabel(p: Priority): string {
-  return p.value === 'other' ? (p.text ?? '').trim() || 'Other' : labelOf(PRIORITY_CHOICES, p.value) || p.value;
-}
-
 export type Intake = {
   coach_style: string | null; experience: string | null; priorities: unknown; progression_pace: string | null;
   workout_minutes: number | null; days_per_week: number | null; variety: string | null; cardio_plan?: string | null;

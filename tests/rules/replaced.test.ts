@@ -13,7 +13,7 @@ const item = (exerciseId: string, name: string): PlanItem => ({
 const T = Date.parse('2026-11-20T17:00:00Z');
 
 describe('an exercise marked Replaced in the account', () => {
-  const s0 = startExercise(startSession('Push A', '2026-11-20', [item('bench', 'Bench'), item('curl', 'Curl')], {}, T, (_i, n) => Array(n).fill(null)), T + 1000);
+  const s0 = startExercise(startSession('Push A', '2026-11-20', [item('bench', 'Bench'), item('curl', 'Curl')], T, (_i, n) => Array(n).fill(null)), T + 1000);
   const s = finishSession(s0, T + 61000, 'replaced');
   const rows = sessionRows(s);
 

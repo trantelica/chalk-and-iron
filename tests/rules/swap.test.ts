@@ -19,7 +19,7 @@ const pushUp = item('Push-Up', { unit: 'bw', equipment: 'bodyweight', work: 30, 
 
 describe('a swap before any set is logged', () => {
   it('replaces the exercise in place and keeps its sets', () => {
-    const s0 = startSession('x', '2026-11-19', [item('Bench')], {}, T0, noSeed);
+    const s0 = startSession('x', '2026-11-19', [item('Bench')], T0, noSeed);
     const k = s0.curMember;
     const s = swapExercise(s0, k, pushUp, noSeed, T0);
     expect(s.exercises[k].exerciseId).toBe('Push-Up');
@@ -31,7 +31,7 @@ describe('a swap before any set is logged', () => {
 
 describe('a swap part-way through one exercise', () => {
   const twoDone = () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('Bench'), item('Row')], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('Bench'), item('Row')], T0, noSeed), T0);
     s = log(s, T0 + 60_000);
     s = log(s, T0 + 240_000);
     return s;
@@ -74,7 +74,7 @@ describe('a swap part-way through one exercise', () => {
   });
 
   it('cannot swap an exercise that is done or skipped', () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('Bench', { sets: 1 }), item('Row')], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('Bench', { sets: 1 }), item('Row')], T0, noSeed), T0);
     const k = s.curMember;
     s = log(s, T0 + 1000);
     expect(swapBlocked(s, k)).toBe('done');
@@ -92,7 +92,7 @@ describe('a swap part-way through one exercise', () => {
   });
 
   it('ends Undo break, so a break cannot bring back what the swap replaced', () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('A1', { superset: 'A' }), item('A2', { superset: 'A' })], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('A1', { superset: 'A' }), item('A2', { superset: 'A' })], T0, noSeed), T0);
     s = log(log(s, T0 + 1000), T0 + 2000);
     s = breakSuperset(s, s.curBlock, T0 + 3000);
     expect(s.breakUndo).not.toBeNull();
@@ -108,7 +108,7 @@ describe('a swap part-way through one exercise', () => {
 describe('a swap part-way through a superset', () => {
   const ss = () => startExercise(startSession('x', '2026-11-19', [
     item('A1', { sets: 3, superset: 'A' }), item('A2', { sets: 3, work: 40, superset: 'A' }), item('Solo'),
-  ], {}, T0, noSeed), T0);
+  ], T0, noSeed), T0);
   const oneRound = () => log(log(ss(), T0 + 60_000), T0 + 120_000);
   const keyOf = (s: Session, name: string) => Object.values(s.exercises).find((e) => e.name === name)!.key;
 
@@ -174,7 +174,7 @@ describe('a part-way swap saved to the account and opened again', () => {
   it('comes back the same from the rows', () => {
     let s = startExercise(startSession('x', '2026-11-19', [
       item('A1', { sets: 3, superset: 'A' }), item('A2', { sets: 3, superset: 'A' }),
-    ], {}, T0, noSeed), T0);
+    ], T0, noSeed), T0);
     s = log(log(s, T0 + 1000), T0 + 2000);
     const a1 = Object.values(s.exercises).find((e) => e.name === 'A1')!.key;
     s = swapExercise(s, a1, item('C'), noSeed, T0 + 3000);

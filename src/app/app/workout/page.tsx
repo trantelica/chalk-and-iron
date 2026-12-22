@@ -89,7 +89,7 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
     <>
     <WorkoutApp
       userId={auth.user.id} exercises={exercises} workouts={workouts} serverUnits={serverUnits} totalsUnit={totalsUnit} vocabulary={vocabulary} todayWorkout={today.doneToday ? null : today.workout} startToday={startToday} introFacts={introFacts}
-      today={trainingDay(new Date(), timeZone)} timeZone={timeZone}
+      timeZone={timeZone}
     />
     <PageReady />
     </>

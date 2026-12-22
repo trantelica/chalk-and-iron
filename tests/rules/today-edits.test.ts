@@ -14,11 +14,11 @@ const item = (name: string, over: Partial<PlanItem> = {}): PlanItem => ({
 const noSeed = (_id: string, sets: number) => Array.from({ length: sets }, () => null);
 const T0 = 1_000_000;
 const log = (s: Session, now: number) => logSet(s, { lb: 50, enteredValue: 50, enteredUnit: 'lb', reps: 8 }, {}, now).session;
-const superset = () => startSession('x', '2026-11-19', [item('A1', { sets: 3, superset: 'A' }), item('A2', { sets: 3, work: 40, superset: 'A' }), item('Solo')], {}, T0, noSeed);
+const superset = () => startSession('x', '2026-11-19', [item('A1', { sets: 3, superset: 'A' }), item('A2', { sets: 3, work: 40, superset: 'A' }), item('Solo')], T0, noSeed);
 
 describe('adding and removing sets for today', () => {
   it('Add set gives a single exercise one more set and grows its budget by one set and one rest', () => {
-    const s0 = startSession('x', '2026-11-19', [item('Solo', { work: 50, rest: 150 })], {}, T0, noSeed);
+    const s0 = startSession('x', '2026-11-19', [item('Solo', { work: 50, rest: 150 })], T0, noSeed);
     const b = s0.curBlock;
     const s = addSetToBlock(s0, b, T0);
     expect(s.exercises[blockOf(s, b).members[0]].types.length).toBe(4);
@@ -33,7 +33,7 @@ describe('adding and removing sets for today', () => {
   });
 
   it('a finished exercise opens again when a set is added, and its clock carries on', () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 1 })], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 1 })], T0, noSeed), T0);
     s = log(s, T0 + 10_000);
     const b = s.curBlock;
     expect(blockOf(s, b).stopped).toBe(true);
@@ -43,7 +43,7 @@ describe('adding and removing sets for today', () => {
   });
 
   it('Remove set never goes below one set or below what is logged', () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 2 })], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 2 })], T0, noSeed), T0);
     s = log(s, T0 + 1000);
     const b = s.curBlock;
     s = removeSetFromBlock(s, b, T0 + 2000);
@@ -72,7 +72,7 @@ describe('rest for today', () => {
   });
 
   it('the next rest uses the new value', () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('Solo')], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('Solo')], T0, noSeed), T0);
     s = setBlockRest(s, s.curBlock, 45, T0);
     s = log(s, T0 + 1000);
     expect(s.restEndsAt).toBe(T0 + 1000 + 45_000);
@@ -81,7 +81,7 @@ describe('rest for today', () => {
 
 describe('pause', () => {
   it('stops the workout and exercise clocks and ends rest; resume carries on without counting the pause', () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('Solo')], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('Solo')], T0, noSeed), T0);
     s = log(s, T0 + 10_000);
     expect(s.restEndsAt).not.toBeNull();
     s = pauseSession(s, T0 + 20_000);
@@ -107,7 +107,7 @@ describe('pause', () => {
 
 describe('deleting a logged set (Nathan, 19 Nov)', () => {
   it('removes the set and adds no fresh one', () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 3, work: 50, rest: 150 })], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 3, work: 50, rest: 150 })], T0, noSeed), T0);
     s = log(log(s, T0 + 1000), T0 + 2000);
     const key = blockOf(s, s.curBlock).members[0];
     s = deleteSet(s, key, 0, {}, T0 + 3000);
@@ -117,7 +117,7 @@ describe('deleting a logged set (Nathan, 19 Nov)', () => {
   });
 
   it('Undo still puts the set back as one to do', () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 3 })], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 3 })], T0, noSeed), T0);
     s = log(s, T0 + 1000);
     const key = blockOf(s, s.curBlock).members[0];
     s = lastLoggedSetUndo(s, key, {}, T0 + 2000);
@@ -137,7 +137,7 @@ describe('deleting a logged set (Nathan, 19 Nov)', () => {
   });
 
   it('a set still to do can be deleted, so it never has to be done', () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 4 })], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 4 })], T0, noSeed), T0);
     s = log(s, T0 + 1000);
     const key = blockOf(s, s.curBlock).members[0];
     s = deleteSet(s, key, 2, {}, T0 + 2000);
@@ -155,14 +155,14 @@ describe('deleting a logged set (Nathan, 19 Nov)', () => {
   });
 
   it('an exercise is never left with no sets, and a finished one stays finished', () => {
-    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 1 })], {}, T0, noSeed), T0);
+    let s = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 1 })], T0, noSeed), T0);
     s = log(s, T0 + 1000);
     const key = blockOf(s, s.curBlock).members[0];
     s = deleteSet(s, key, 0, {}, T0 + 2000);
     expect(s.exercises[key].types.length).toBe(1);
     expect(canDeleteSet(s, key, 0)).toBe(false); // the last set left, not logged
 
-    let f = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 2 })], {}, T0, noSeed), T0);
+    let f = startExercise(startSession('x', '2026-11-19', [item('Solo', { sets: 2 })], T0, noSeed), T0);
     f = log(log(f, T0 + 1000), T0 + 2000);
     const fk = blockOf(f, f.curBlock).members[0];
     f = deleteSet(f, fk, 0, {}, T0 + 3000);
