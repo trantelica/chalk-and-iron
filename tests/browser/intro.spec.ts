@@ -309,7 +309,7 @@ test('a tip dismissed with no signal stays dismissed, and the account hears of i
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.goto('/app');
   await expect(tip(page)).toContainText('Tell Chalk and Iron what your gym has');
-  await expect.poll(() => page.evaluate(async () => !!(await (await caches.open('ci-app-v2')).match('/app'))), { timeout: 15000 }).toBe(true);
+  await expect.poll(() => page.evaluate(async () => !!(await (await caches.open('ci-app-v3')).match('/app'))), { timeout: 15000 }).toBe(true);
 
   await context.setOffline(true);
   await tip(page).getByRole('button', { name: 'Got it' }).click();
@@ -334,7 +334,7 @@ test('Show tips turned off reaches the phone at once: the workout screen opened 
   await sql(`insert into public.intro_progress (user_id, item, done_at) values ($1, 'tour_workout', now() - interval '3 days')`, [id]);
   await closeSetup(id);
   await finishedWorkouts(id, 2);
-  const kept = (path: string) => page.evaluate(async (p) => !!(await (await caches.open('ci-app-v2')).match(p)), path);
+  const kept = (path: string) => page.evaluate(async (p) => !!(await (await caches.open('ci-app-v3')).match(p)), path);
 
   // Home keeps the phone's own copy of the facts; then the workout screen is kept, later, with tips on.
   await page.goto('/app/workout');
