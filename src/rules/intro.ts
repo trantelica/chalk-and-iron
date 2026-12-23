@@ -132,6 +132,12 @@ export const NO_PROGRESS: Progress = { shownCount: 0, lastShownAt: null, doneAt:
 export interface IntroFacts {
   /** When the account answered: a phone keeps the newer of two copies. */
   readAt: number;
+  /**
+   * On the phone's own copy only: when Show tips was last saved from this
+   * phone (the account's time). Until an answer newer than this arrives, the
+   * switch's setting wins over any older one, such as a page kept with no signal.
+   */
+  tipsSetAt?: number;
   joinedAt: number;
   timeZone: string;
   setupDone: readonly string[];
@@ -249,6 +255,13 @@ export function withMarks(f: IntroFacts, marks: readonly { item: IntroItem; even
   return { ...f, progress };
 }
 
+/**
+ * The phone's own copy with Show tips as the account just saved it (Settings >
+ * Getting started), at `at` (the account's time of the save). See phoneFacts.
+ */
+export const withTipsOn = (f: IntroFacts, on: boolean, at: number): IntroFacts =>
+  ({ ...f, tipsOn: on, tipsSetAt: Math.max(at, f.tipsSetAt ?? 0) });
+
 /** The introduction's marks still waiting in an outbox. */
 export const queuedMarks = (queue: readonly Pick<Change, 'kind' | 'data'>[]) =>
   queue.filter((c) => c.kind === 'intro.mark')
@@ -267,11 +280,18 @@ export const withPending = (f: IntroFacts, queue: readonly Pick<Change, 'kind' |
  * the page loaded from the account, or null; `mine` is the phone's own copy:
  * the newest answer it had, with every mark made on it since. The newer wins,
  * so a page shown from the phone's kept copy with no signal never brings back
- * a tip already dismissed. Null when there is neither: show nothing.
+ * a tip already dismissed. Show tips, switched on this phone, likewise wins
+ * over any answer read before the switch. Null when there is neither: show nothing.
  */
 export function phoneFacts(fresh: IntroFacts | null, mine: IntroFacts | null, queue: readonly Pick<Change, 'kind' | 'data'>[]): IntroFacts | null {
   // The account's answer has every mark already sent; add the ones still waiting.
-  if (fresh && (!mine || fresh.readAt > mine.readAt)) return withPending(fresh, queue);
+  if (fresh && (!mine || fresh.readAt > mine.readAt)) {
+    const f = withPending(fresh, queue);
+    // Show tips was switched on this phone after that answer was read (a page kept from
+    // before the switch): the switch wins until an answer newer than the switch arrives.
+    return mine?.tipsSetAt !== undefined && mine.tipsSetAt >= fresh.readAt
+      ? { ...f, tipsOn: mine.tipsOn, tipsSetAt: mine.tipsSetAt } : f;
+  }
   // The phone's own copy has its marks already; add workouts finished since it was kept.
   return mine ? pendingWorkouts(mine, queue) : null;
 }

@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { trainingDay } from '@/rules/days';
-import { campaignIsOver } from '@/rules/planner';
+import { rolloverAfterDay, trainingDay } from '@/rules/days';
+import { campaignEndDate, campaignIsOver } from '@/rules/planner';
 import { planFromRow, type CardioPlan } from '@/rules/cardio';
 import { ITEM_MAX, LIST_MAX } from '@/rules/gym-equipment';
 import { loadSessionDetails } from '@/app/planner/history-data';
@@ -261,6 +261,7 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
 
   // A shift stands alone: it moves an existing campaign one week forward.
   if (a.shift_forward_weeks !== undefined) {
+    let expires: string | null = null;
     if (!edited) problems.add('shift_forward_weeks', 'Only an existing campaign can be shifted. Give its campaign_id.');
     else if (edited.status === 'finished') problems.add('campaign_id', `"${edited.name}" is finished and cannot be shifted forward.`);
     else if (edited.status === 'active') {
@@ -268,9 +269,12 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
       const { data, error } = await c.db.from('campaign_shifts').select('blank_week_starts_on').eq('campaign_id', edited.id);
       if (error) failed('campaign shifts read', error);
       const blank = (data ?? []).map((s: { blank_week_starts_on: string }) => s.blank_week_starts_on.slice(0, 10));
-      if (campaignIsOver(trainingDay(new Date(), c.me.time_zone), edited.start_date.slice(0, 10), edited.week_count, blank)) {
+      const start = edited.start_date.slice(0, 10);
+      if (campaignIsOver(trainingDay(new Date(), c.me.time_zone), start, edited.week_count, blank)) {
         problems.add('campaign_id', `"${edited.name}" has already had its last day, so it cannot be shifted forward. Propose a new campaign instead, or leave it for the user to start again.`);
       }
+      // Nor can the card be accepted after it: it ends at the 3:00 am after the last day (fresh check, 22 Dec).
+      expires = rolloverAfterDay(campaignEndDate(start, edited.week_count, blank), c.me.time_zone).toISOString();
     }
     for (const f of ['name', 'start_date', 'week_count', 'days', 'new_exercises', 'new_workouts'] as const) {
       if (a[f] !== undefined) problems.add(f, 'A shift goes on its own. Leave this out, or send it in a separate proposal without shift_forward_weeks.');
@@ -279,6 +283,7 @@ async function proposeCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
     return propose(c, 'propose_campaign', a, {
       kind: 'campaign', applies_to: 'campaign', summary_lines: a.summary_lines,
       payload: { campaign_id: edited!.id, shift_forward_weeks: 1 },
+      expires_at: expires,
       targets: [{ record_kind: 'campaigns', record_id: edited!.id, version_seen: edited!.version }],
     });
   }

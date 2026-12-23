@@ -125,10 +125,13 @@ export function appliesToText(c: Pick<InboxCard, 'source' | 'applies_to' | 'kind
 }
 
 /** A line under a card that is no longer waiting, saying why. */
-export function endedNote(c: Pick<InboxCard, 'status' | 'expires_at' | 'decline_reason'>, now: number): string {
+export function endedNote(c: Pick<InboxCard, 'status' | 'expires_at' | 'decline_reason'> & { kind?: string }, now: number): string {
   switch (shownStatus(c, now)) {
     case 'out_of_date': return 'Something this card would change was edited after the coach sent it, so it cannot be accepted. Dismiss it and ask your coach again.';
-    case 'expired': return "This card's day ended at 3:00 am, so it expired. Nothing was changed.";
+    case 'expired': return c.kind === 'campaign'
+      // Only a Shift forward card ends: at 3:00 am after the campaign's last day.
+      ? "The campaign's last day has passed, so this card expired. Nothing was changed."
+      : "This card's day ended at 3:00 am, so it expired. Nothing was changed.";
     case 'rejected': return c.decline_reason ? `Declined. Your reason: ${c.decline_reason}` : 'Declined. Nothing was changed.';
     case 'accepted': return 'Accepted.';
     default: return '';
