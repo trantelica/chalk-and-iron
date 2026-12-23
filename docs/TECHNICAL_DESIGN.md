@@ -859,13 +859,36 @@ Before this, a phone page (`/app` and `/app/...`) waited for the network with no
 - **What the kept copy can show out of date:** Home is drawn on the server, so a kept Home shows the plan, cards and week as they were when it was kept (for example yesterday's Today panel, if the connection is weak the next morning). That was already true with no connection; it now also happens on a weak one. The background refresh brings it up to date for the next open. The save line on the workout screen is not affected: it reports the phone's own outbox ("Saved to your account", "Saving…", or the offline line), which never comes from the kept page. A line saying "This is the copy saved on this phone" is not built (it would need a new piece on Home); see `docs/NEXT.md`.
 - **Unchanged:** code files kept first, push notifications and notification taps.
 
+### Home opens from its kept copy at once (23 Dec 2026)
+
+Nate's yes, 23 Dec, after a speed review. In `public/sw.js`, `src/lib/home-copy.ts` and `src/components/home-update.tsx`. Only `/app` changes; every other phone page keeps the 2.5-second rule above.
+
+**The problem.** The live server's first answer after a quiet spell was slow (2.5, 0.6 and 0.9 seconds, against about 0.3 once awake, measured on `/signin`, 23 Dec). That usually falls inside the 2.5-second wait, so the kept copy was on the phone and not used.
+
+**What happens now.** When a copy of Home is kept, the worker shows it without waiting and fetches the fresh page as before. Home then asks the worker how that ended (a `ci-home-news` message, answered once it is known), and acts on it (`homeStep`):
+
+| How the fresh page ended | What Home does |
+|---|---|
+| Finished, and saved as the new kept copy | Reads its data again in place (`router.refresh()`): only what changed moves |
+| A jump elsewhere (the sign-in ran out) | The worker drops Home's kept copy, and Home loads again, which leads to sign-in |
+| Something else (an error screen, a deactivated account) | Reads again in place, so the server's answer shows, as before |
+| No usable answer (no connection, a server fault) | Nothing: the kept copy stands |
+| The worker was put to sleep and no longer knows | Reads again in place |
+
+- **No reload loop.** After a new release, a kept Home from the older one cannot update in place: Next.js loads the whole new page instead. That is counted in `sessionStorage` and cleared once an update finishes in place; after two in a row (`MOST_TRIES`) Home stops trying.
+- **Acting on an older Home is safe.** Start opens the workout page, which works out today's workout itself. Start today works out the date when tapped and never restarts a running campaign. Cards are read by the browser, not from the kept page.
+- **The tour and tips wait** until Home is up to date, 4 seconds at most (`homeSettled`), so they are not decided from old facts.
+- **Cost:** one more server read of Home each time it opens from the kept copy.
+- **The store is renamed `ci-app-v3`,** because a Home kept before this cannot update itself. Each screen is kept again the next time it is opened with a connection.
+- **Tests:** `tests/service-worker.test.ts`; `tests/browser/slow-connection.spec.ts`.
+
 ### Only finished pages are kept, and every sign-in clears them (fresh check, 20 Dec 2026)
 
 Built by Opus 5.5, high, from the fresh check of fix-order items 1 to 6 (PR #141). Tests: `tests/service-worker.test.ts` and `tests/browser/kept-pages.spec.ts`.
 
 **The problem.** Since the loading screens (item 4a), a phone page is sent in pieces: the server answers "200 OK" and sends the loading screen before it knows whether the page will work. An error, or a sign-in that ran out, arrives inside that 200 answer (an error marker, or a `NEXT_REDIRECT` jump to `/signin`). The worker kept any 200 answer, so one server error while online could become the kept copy of the workout screen, shown the next time the gym had no signal.
 
-**The approach: a marker the real page carries.** Each phone page (`src/app/app/**/page.tsx`) draws `<PageReady />` (`src/components/page-ready.tsx`) last, after its sign-in check: an empty hidden element with `data-ci-page="ready"`. Before keeping an answer, the worker reads a copy of its whole text in the background (`finished` in `public/sw.js`) and keeps it only if the text holds `data-ci-page="ready"` and no `NEXT_REDIRECT`. Why this works and other ways do not:
+**The approach: a marker the real page carries.** Each phone page (`src/app/app/**/page.tsx`) draws `<PageReady />` (`src/components/page-ready.tsx`) last, after its sign-in check: an empty hidden element with `data-ci-page="ready"`. Before keeping an answer, the worker reads a copy of its whole text in the background (`pageEnd` in `public/sw.js`) and keeps it only if the text holds `data-ci-page="ready"` and no `NEXT_REDIRECT`. Why this works and other ways do not:
 - The marker sits inside the part of the page that the loading screen stands in for. React sends that part only once it has finished without an error; if the page throws (an error, or the jump to sign-in for a signed-out person), the error screen takes its place, which has no marker. So a page without the marker never finished, whatever its status.
 - It is an allow-list, so it fails safe: a new kind of failure, or a future Next.js that words its error markers differently, simply is not kept. A page that forgets the marker is not kept either, which costs only its weak-signal copy; a unit test checks that every phone page draws it, after its sign-in check.
 - The search is for the attribute as written in the page (`data-ci-page="ready"`). The copy of the page's data that Next.js also sends spells it differently (`\"data-ci-page\":\"ready\"`), so that copy alone does not count.

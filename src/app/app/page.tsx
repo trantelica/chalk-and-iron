@@ -17,6 +17,7 @@ import { StartCampaign } from '@/components/start-campaign';
 import { readyToStart } from '@/rules/campaign-run';
 import { PageReady } from '@/components/page-ready';
 import { IntroHome } from '@/components/intro-home';
+import { HomeUpdate } from '@/components/home-update';
 import { readIntroFacts } from '@/lib/intro';
 
 const STATE: Record<DayState, string> = { done: 'Done', missed: 'Missed', today: 'Today', upcoming: '', rest: 'Rest', off: '' };
@@ -180,6 +181,7 @@ export default async function PhoneHome() {
       )}
       <HomeActions passkeyCheck />
       <IntroHome userId={auth.user.id} facts={introFacts} coachLink={coachLink} />
+      <HomeUpdate />
       <PageReady />
     </main>
   );

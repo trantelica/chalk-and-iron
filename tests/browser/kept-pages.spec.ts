@@ -8,7 +8,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { randomBytes } from 'node:crypto';
 import { register, sql } from './helpers';
 
-const CACHE = 'ci-app-v2';
+const CACHE = 'ci-app-v3';
 const isKept = (page: Page, path: string) =>
   page.evaluate(async ({ name, p }) => !!(await (await caches.open(name)).match(p)), { name: CACHE, p: path });
 

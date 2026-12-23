@@ -81,7 +81,7 @@ Out of scope: nutrition, habit tracking, in-app messaging, payments, and any AI 
 - **Pause** (Nate, 19 Nov). The tray offers Pause workout. Pause stops the workout clock and the open exercise's clock, and ends any rest and its alert. Resume carries on from there, and paused time is never counted. A paused workout does not finish itself after 30 minutes of no activity; it finishes itself after 2 hours paused, ending at the pause.
 - **While typing a weight or reps** (Nate, 19 Nov), the screen keeps only the exercise name, a slim line with the exercise clock and any rest, the current set, the two boxes and Log set, so the keyboard covers nothing needed. Log set works in one tap without closing the keyboard first. The page stays at the top while the keyboard is up, with no empty space to scroll past. If that cannot be made to work on the iPhone, this layout is dropped and the screen stays as it is while typing (Nate, 19 Nov).
 - A session survives a closed tab, a crash or a lost connection. Sets logged offline sync when the connection returns.
-- **Weak signal** (fix-order item 4, Nate, 17 Dec). With no connection the phone app opens from the copy saved on the phone. On a weak connection it waits at most about 3 seconds for a fresh page, then opens the saved copy, which is brought up to date in the background for the next time. The first time a screen is opened there is no saved copy yet, so it waits for the network. Only a screen that loaded fully for a signed-in person becomes the saved copy, never an error screen or a sign-in page; signing out, or anyone signing in, joining or using a reset link, clears the saved copies (Nate, 20 Dec).
+- **Weak signal** (fix-order item 4, Nate, 17 Dec). With no connection the phone app opens from the copy saved on the phone. **Home opens from its saved copy at once on any connection, then brings itself up to date in place** (Nate, 23 Dec), so for a moment it can show older information, such as yesterday's workout; if the sign-in has run out, it goes to sign-in. On a weak connection every other screen waits at most about 3 seconds for a fresh page, then opens its saved copy, which is brought up to date in the background for the next time. The first time a screen is opened there is no saved copy yet, so it waits for the network. Only a screen that loaded fully for a signed-in person becomes the saved copy, never an error screen or a sign-in page; signing out, or anyone signing in, joining or using a reset link, clears the saved copies (Nate, 20 Dec).
 - The screen stays awake during a session.
 
 ### Supersets
@@ -777,6 +777,7 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 - [x] A set logged with no connection appears exactly once after reconnecting.
 - [x] A phone page that fails, or answers for someone signed out, is never kept as the saved copy; joining from an invite or a reset link clears the saved copies of whoever used the browser before.
 - [ ] On a device: on a weak connection, the home-screen app opens from its saved copy within about 3 seconds (`docs/SETUP.md` step CM).
+- [ ] On a device: Home opens from its saved copy at once, then shows what changed without being opened again (`docs/SETUP.md` step CX).
 - [x] On a device: the screen stays awake for a full session.
 
 ### Friends

@@ -1,6 +1,7 @@
 // The service worker's phone page rule (public/sw.js, design Section 6):
 // fresh when the network answers within PAGE_WAIT_MS, the kept copy at once
-// when it is slow, refreshed in the background; never a kept page across a
+// when it is slow, refreshed in the background; Home always from its kept copy
+// at once, told how the fresh page ended (23 Dec); never a kept page across a
 // sign-out or a sign-in; and only a page that finished for a signed-in person
 // is ever kept (fresh check, 20 Dec). The worker is run as it is, in a
 // stand-in for the phone's browser.
@@ -12,6 +13,7 @@ import { globSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PageReady, READY_MARK } from '../src/components/page-ready';
+import { homeStep, MOST_TRIES } from '../src/lib/home-copy';
 
 type FakeRes = {
   ok: boolean; redirected: boolean; type: string; status: number; headers: Headers; body: string;
@@ -77,7 +79,11 @@ function loadWorker() {
     if (!caches.store.has(name)) caches.store.set(name, new Map());
     caches.store.get(name)!.set(path, r);
   };
-  return { ctx, navigate, network, kept, keep, caches, waitMs: vm.runInContext('PAGE_WAIT_MS', ctx) as number };
+  /** Asks how Home's update went, as src/lib/home-copy.ts does. */
+  const askNews = () => new Promise<string>((resolve) => {
+    listeners.message({ data: { type: 'ci-home-news' }, ports: [{ postMessage: resolve }], waitUntil: () => {} });
+  });
+  return { ctx, navigate, askNews, network, kept, keep, caches, waitMs: vm.runInContext('PAGE_WAIT_MS', ctx) as number };
 }
 
 /** Lets pending promise steps run, without moving the clock. */
@@ -95,13 +101,13 @@ describe('phone pages on a slow, failed or good connection', () => {
 
   it('good connection: shows the fresh page and keeps it, as before', async () => {
     const w = loadWorker();
-    w.keep('/app', page('old', 'd1'));
-    const { shown, settled } = w.navigate('/app');
+    w.keep('/app/coach', page('old', 'd1'));
+    const { shown, settled } = w.navigate('/app/coach');
     await flush();
     w.network[0].resolve(page('new', 'd2'));
     expect((await shown!).body).toBe('new');
     await settled;
-    expect(w.kept('/app')!.body).toBe('new');
+    expect(w.kept('/app/coach')!.body).toBe('new');
   });
 
   it('slow connection: shows the kept copy once the wait is over, and refreshes it in the background', async () => {
@@ -123,7 +129,7 @@ describe('phone pages on a slow, failed or good connection', () => {
 
   it('slow connection with nothing kept: keeps waiting for the network, however long', async () => {
     const w = loadWorker();
-    const { shown, settled } = w.navigate('/app');
+    const { shown, settled } = w.navigate('/app/coach');
     let got: FakeRes | undefined;
     shown!.then((r) => { got = r; });
     await vi.advanceTimersByTimeAsync(90000);
@@ -132,13 +138,13 @@ describe('phone pages on a slow, failed or good connection', () => {
     await flush();
     expect(got!.body).toBe('new');
     await settled;
-    expect(w.kept('/app')!.body).toBe('new');
+    expect(w.kept('/app/coach')!.body).toBe('new');
   });
 
   it('no connection: the kept copy at once, without waiting', async () => {
     const w = loadWorker();
-    w.keep('/app', page('old', 'd1'));
-    const { shown } = w.navigate('/app');
+    w.keep('/app/coach', page('old', 'd1'));
+    const { shown } = w.navigate('/app/coach');
     await flush();
     w.network[0].reject(new TypeError('offline'));
     expect((await shown!).body).toBe('old');
@@ -146,7 +152,7 @@ describe('phone pages on a slow, failed or good connection', () => {
 
   it('no connection and nothing kept: the browser shows its own error, as before', async () => {
     const w = loadWorker();
-    const { shown, settled } = w.navigate('/app');
+    const { shown, settled } = w.navigate('/app/coach');
     await flush();
     w.network[0].reject(new TypeError('offline'));
     await expect(shown!).rejects.toThrow('offline');
@@ -155,25 +161,122 @@ describe('phone pages on a slow, failed or good connection', () => {
 
   it('a failure after the kept copy was shown changes nothing', async () => {
     const w = loadWorker();
-    w.keep('/app', page('old', 'd1'));
-    const { shown, settled } = w.navigate('/app');
+    w.keep('/app/coach', page('old', 'd1'));
+    const { shown, settled } = w.navigate('/app/coach');
     await vi.advanceTimersByTimeAsync(w.waitMs);
     expect((await shown!).body).toBe('old');
     w.network[0].reject(new TypeError('offline'));
     await settled;
-    expect(w.kept('/app')!.body).toBe('old');
+    expect(w.kept('/app/coach')!.body).toBe('old');
   });
 
   it('keeps only a plain, successful answer from this site', async () => {
     for (const bad of [{ ok: false, status: 500 }, { redirected: true }, { type: 'opaqueredirect', ok: false, status: 0 }]) {
       const w = loadWorker();
-      w.keep('/app', page('old', 'd1'));
-      const { shown, settled } = w.navigate('/app');
+      w.keep('/app/coach', page('old', 'd1'));
+      const { shown, settled } = w.navigate('/app/coach');
       await flush();
       w.network[0].resolve(page('bad', 'd2', bad));
       expect((await shown!).body).toBe('bad');
       await settled;
+      expect(w.kept('/app/coach')!.body).toBe('old');
+    }
+  });
+});
+
+describe('Home opens from its kept copy at once, then learns how the fresh page ended (23 Dec)', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('shows the kept copy without waiting, saves the fresh page, then says so', async () => {
+    const w = loadWorker();
+    w.keep('/app', page('old', 'd1'));
+    const { shown, settled } = w.navigate('/app');
+    expect((await shown!).body).toBe('old'); // the clock never moved and the network never answered
+    let news = '';
+    void w.askNews().then((n) => { news = n; });
+    await flush();
+    expect(news).toBe('');
+    w.network[0].resolve(page('new', 'd2'));
+    await settled;
+    await flush();
+    expect(news).toBe('finished');
+    expect(w.kept('/app')!.body).toBe('new');
+  });
+
+  it('nothing kept yet: waits for the network, and there is nothing to update', async () => {
+    const w = loadWorker();
+    const { shown, settled } = w.navigate('/app');
+    await vi.advanceTimersByTimeAsync(60000);
+    w.network[0].resolve(page('new', 'd2'));
+    expect((await shown!).body).toBe('new');
+    await settled;
+    expect(await w.askNews()).toBe('current');
+    expect(w.kept('/app')!.body).toBe('new');
+  });
+
+  it('no connection: the kept copy stands', async () => {
+    const w = loadWorker();
+    w.keep('/app', page('old', 'd1'));
+    const { shown, settled } = w.navigate('/app');
+    w.network[0].reject(new TypeError('offline'));
+    expect((await shown!).body).toBe('old');
+    await settled;
+    expect(await w.askNews()).toBe('failed');
+    expect(w.kept('/app')!.body).toBe('old');
+  });
+
+  it('the sign-in ran out: Home’s kept copy is dropped, and other kept pages are left alone', async () => {
+    const moved = [{ html: SIGNED_OUT }, { redirected: true }, { type: 'opaqueredirect', ok: false, status: 0 }];
+    for (const over of moved) {
+      const w = loadWorker();
+      w.keep('/app', page('old', 'd1'));
+      w.keep('/app/workout', page('workout', 'd1'));
+      const { settled } = w.navigate('/app');
+      await flush();
+      w.network[0].resolve(page('sign in', 'd2', over));
+      await settled;
+      expect(await w.askNews()).toBe('moved');
+      expect(w.kept('/app')).toBeUndefined();
+      expect(w.kept('/app/workout')!.body).toBe('workout');
+    }
+  });
+
+  it('an error screen or a server fault never replaces the kept copy', async () => {
+    for (const [over, news] of [[{ html: ERROR_SCREEN }, 'other'], [{ ok: false, status: 500 }, 'failed']] as const) {
+      const w = loadWorker();
+      w.keep('/app', page('old', 'd1'));
+      const { settled } = w.navigate('/app');
+      await flush();
+      w.network[0].resolve(page('bad', 'd2', over));
+      await settled;
+      expect(await w.askNews()).toBe(news);
       expect(w.kept('/app')!.body).toBe('old');
+    }
+  });
+
+  it('asked after the phone put the worker to sleep: it says it does not know', async () => {
+    expect(await loadWorker().askNews()).toBe('unknown');
+  });
+
+  it('a Home kept before it could update itself is dropped: the store has a new name', () => {
+    expect(vm.runInContext('CACHE', loadWorker().ctx)).toBe('ci-app-v3');
+  });
+});
+
+describe('what Home does with the news', () => {
+  it('updates in place, goes to sign-in, or stays as it is', () => {
+    expect(homeStep('finished', 0)).toBe('refresh');
+    expect(homeStep('other', 0)).toBe('refresh');
+    expect(homeStep('unknown', 0)).toBe('refresh');
+    expect(homeStep('moved', 0)).toBe('reload');
+    expect(homeStep('current', 0)).toBe('nothing');
+    expect(homeStep('failed', 0)).toBe('nothing');
+  });
+  it('never reloads over and over', () => {
+    for (const n of ['finished', 'other', 'unknown', 'moved'] as const) {
+      expect(homeStep(n, 1)).not.toBe('nothing'); // one whole new page is normal after a release
+      expect(homeStep(n, MOST_TRIES)).toBe('nothing');
     }
   });
 });

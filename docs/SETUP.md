@@ -1435,3 +1435,17 @@ Wait a minute after the merge. Close Chalk and Iron completely on your iPhone (s
 2. [x] **The graph on your computer.** Open https://chalkandiron.vercel.app/planner/history, press **Open** on a session, and look at the **Graph and records** panel. **Passes:** the same picture, with the same wording. One small difference is expected: the caption under the planner's graph now says "session volume (lb)" (or kg) where it used to say only "session volume", the same as the phone.
 
 Report back "CU passed", or which step went wrong with a screenshot.
+
+## 66. Home opens at once (23 December 2026)
+
+No database change, so nothing to run first. Home used to wait for the server, which can take a few seconds after a quiet spell. Now it shows the copy saved on your phone at once, then updates itself. The automatic tests cover the update, an expired sign-in, a server fault and no connection. Only your iPhone can show how it feels.
+
+### CX. On your iPhone, after the merge
+
+Wait two minutes after the merge.
+
+1. [ ] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Tap **Start another workout**, then go back to Home. Close the app: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it, wait for Home, and close it the same way once more.
+2. [ ] **It opens at once.** Leave the app closed for at least 15 minutes, then open it from the home screen. **Passes:** Home appears right away, with no gray loading shapes first.
+3. [ ] **It updates itself.** Leave the app closed until the next day, then open it. **Passes:** Home may show yesterday's date for a moment, then changes to today's by itself within a few seconds. Tell me if that change bothers you: a small "Updating…" line can be added.
+
+Report back "CX passed", or which step went wrong with a screenshot.

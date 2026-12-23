@@ -30,7 +30,7 @@ Where each part of the code lives, one line each. Made from the file tree on 22 
 
 ## Offline and the service worker
 
-- The service worker: `public/sw.js` (notifications, the kept copy of phone pages, the 2.5 second wait). Only a page carrying the marker drawn by `src/components/page-ready.tsx` is kept. Tests: `tests/service-worker.test.ts` and `tests/browser/offline.spec.ts`, `tests/browser/slow-connection.spec.ts`, `tests/browser/kept-pages.spec.ts`.
+- The service worker: `public/sw.js` (notifications, the kept copy of phone pages, the 2.5 second wait, Home from its kept copy at once). Home's update after that: `src/lib/home-copy.ts` and `src/components/home-update.tsx`. Only a page carrying the marker drawn by `src/components/page-ready.tsx` is kept. Tests: `tests/service-worker.test.ts` and `tests/browser/offline.spec.ts`, `tests/browser/slow-connection.spec.ts`, `tests/browser/kept-pages.spec.ts`.
 - The outbox (what the phone has logged but not yet sent): `src/lib/outbox.ts`. The phone's own saved copy of an account's data: `src/lib/phone-store.ts`. What gets sent, and how a clash is settled: `src/rules/sync.ts`.
 - The feature introduction's data: reading the facts and recording marks, `src/lib/intro.ts`; on the phone (marks through the outbox, the phone's own copy of the facts), `src/lib/intro-phone.ts` (design Section 14).
 
