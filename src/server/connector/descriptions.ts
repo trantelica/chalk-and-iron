@@ -273,7 +273,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     name: 'propose_campaign',
     title: 'Propose a campaign',
     description: [
-      'Propose a new campaign (1 to 6 weeks; it arrives as a draft the user starts from Active), or changes to one (give "campaign_id"), or on its own "shift_forward_weeks": 1 to shift an existing campaign forward a week. Nothing changes until the user accepts it in the app.',
+      'Propose a new campaign (1 to 6 weeks; it arrives as a draft the user starts from Active), or changes to one (give "campaign_id"), or on its own "shift_forward_weeks": 1 to shift an existing campaign forward a week (that card ends at 3:00 am after the campaign\'s last day). Nothing changes until the user accepts it in the app.',
       'Read get_guide(\'campaign_design\') first and follow it.',
       'Ask the user two or three short questions first (how the last block went, new aches, days available), fewer when the intake already answers them; read the active campaign, list_workouts, the gym and recent history before proposing.',
       'Each day gives its week, weekday (1 is Monday) and a workout or "rest": true, with optional per-day overrides of sets, reps, weight and rest (for a cardio row: minutes, distance and calories, where null removes that day\'s distance or calorie target and a field left out keeps the workout\'s; plan cardio from the intake\'s cardio answer). Bundle every new exercise and new workout the campaign needs into this one proposal, so the user approves it once; never send them as separate cards.',

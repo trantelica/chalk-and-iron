@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   applyMark, factsFromRow, introChange, introNow, markAllowed, MAX_SHOWINGS, NO_PROGRESS, pendingWorkouts, phoneFacts,
-  queuedMarks, setupClosed, tipDone, tipFor, TIPS, TIP_IDS, TOUR_CARDS, withMarks, withPending,
+  queuedMarks, setupClosed, tipDone, tipFor, TIPS, TIP_IDS, TOUR_CARDS, withMarks, withPending, withTipsOn,
   type IntroEvent, type IntroFacts, type IntroItem, type PageMoment, type Progress, type TipId, type WorkoutMoment,
 } from '@/rules/intro';
 import { enqueue, type Change, type NewChange } from '@/rules/sync';
@@ -384,6 +384,29 @@ describe('offline: marks kept on the phone and sent with everything else', () =>
     expect(phoneFacts(null, null, [])).toBeNull();
     // Only the phone's copy (no signal): with workouts finished since.
     expect(phoneFacts(null, mine, q([finished('n1')]))!.finishedWorkouts).toBe(4);
+  });
+
+  it('Show tips turned off reaches the phone\'s own copy at once: a page kept from before shows no tip, and the account\'s next answer still wins (fresh check, 22 Dec)', () => {
+    const mine = onlyTips(['look'], { finishedWorkouts: 3, readAt: NOW - 2 * DAY }); // the phone's own copy, from Home two days ago
+    const page = { ...mine, readAt: NOW - DAY }; // the workout screen, kept since: newer than the phone's copy, tips on
+    expect(tipNow(phoneFacts(page, mine, [])!, home, NOW)).toBe('look');
+    // Settings > Show tips, off: saved to the account an hour ago, then put into the phone's copy.
+    const off = withTipsOn(mine, false, NOW - 3600_000);
+    expect(off.readAt).toBe(mine.readAt); // the answer's time is kept
+    // No signal: the workout screen opens from its kept copy, older than the switch. No tip.
+    const merged = phoneFacts(page, off, [])!;
+    expect(merged.readAt).toBe(page.readAt); // the kept page's other facts are still used
+    expect(merged.tipsOn).toBe(false);
+    expect(merged.tipsSetAt).toBe(NOW - 3600_000); // and the switch is kept with them
+    expect(tipNow(merged, home, NOW)).toBeNull();
+    expect(tipNow(phoneFacts(null, off, [])!, home, NOW)).toBeNull();
+    // The account's next answer is newer than the switch, so it wins: here, tips turned back on in the planner.
+    const later = phoneFacts({ ...page, readAt: NOW }, merged, [])!;
+    expect(later.tipsSetAt).toBeUndefined();
+    expect(tipNow(later, home, NOW)).toBe('look');
+    // Back on, on this phone: the copy takes it too, and a page kept with tips off does not undo it.
+    const on = withTipsOn(off, true, NOW - 60_000);
+    expect(tipNow(phoneFacts({ ...page, tipsOn: false }, on, [])!, home, NOW)).toBe('look');
   });
 
   it('Got it on the phone and later on the planner: the tip stays done, whichever arrives first', () => {

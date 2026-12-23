@@ -80,3 +80,20 @@ export function nextRollover(at: Date, timeZone: string): Date {
   }
   throw new Error('No rollover found');
 }
+
+/**
+ * The 3:00 am that ends a training day: the moment the day after it begins, in
+ * the user's time zone. A coach's Shift forward card ends at the one after the
+ * campaign's last day (fresh check, 22 Dec).
+ */
+export function rolloverAfterDay(date: string, timeZone: string): Date {
+  // Search forward in quarter hours (some time zones are off by :30 or :45) from
+  // well before the day starts anywhere.
+  const next = addDays(date, 1);
+  const step = 15 * 60000;
+  let t = Date.parse(date + 'T00:00:00Z') - 15 * 3600000;
+  for (let i = 0; i < 4 * 72; i++, t += step) {
+    if (trainingDay(new Date(t), timeZone) >= next) return new Date(t);
+  }
+  throw new Error('No rollover found');
+}

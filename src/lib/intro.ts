@@ -11,7 +11,9 @@ interface Answer<T> { data: T | null; error: { message: string } | null }
 /** The few calls this needs from a Supabase client (a stand-in in the tests). */
 export interface IntroDb {
   rpc(fn: string, args?: Record<string, unknown>): PromiseLike<Answer<unknown>>;
-  from(table: string): { update(values: Record<string, unknown>): { eq(column: string, value: unknown): PromiseLike<Answer<unknown>> } };
+  from(table: string): {
+    update(values: Record<string, unknown>): { eq(column: string, value: unknown): PromiseLike<Answer<unknown>> & { select(columns: string): PromiseLike<Answer<unknown>> } };
+  };
 }
 
 /** Everything the introduction decides from, in one read (public.intro_facts). Throws if it cannot be read. */
@@ -37,8 +39,14 @@ export async function markNow(sb: IntroDb, marks: { item: IntroItem; event: Intr
 /** The marks for Settings > Getting started > Show the tour again: part 1 on the next Home visit, part 2 at the next workout. */
 export const TOUR_AGAIN: { item: IntroItem; event: IntroEvent }[] = TOUR_PARTS.map((item) => ({ item, event: 'replay' }));
 
-/** Settings > Getting started > Tips > Show tips. Returns '' when saved, or what went wrong. */
-export async function setShowTips(sb: IntroDb, userId: string, on: boolean): Promise<string> {
-  const { error } = await sb.from('profiles').update({ tips_on: on }).eq('id', userId);
-  return error ? error.message : '';
+/**
+ * Settings > Getting started > Tips > Show tips. Returns `error` '' when saved,
+ * or what went wrong; and `savedAt`, the account's time of the save (for the
+ * phone's own copy of the facts: src/lib/intro-phone.ts).
+ */
+export async function setShowTips(sb: IntroDb, userId: string, on: boolean): Promise<{ error: string; savedAt: number }> {
+  const { data, error } = await sb.from('profiles').update({ tips_on: on }).eq('id', userId).select('updated_at');
+  if (error) return { error: error.message, savedAt: 0 };
+  const at = Date.parse(String((data as { updated_at?: string }[] | null)?.[0]?.updated_at ?? ''));
+  return { error: '', savedAt: Number.isNaN(at) ? Date.now() : at };
 }

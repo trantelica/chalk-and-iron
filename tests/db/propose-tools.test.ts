@@ -4,13 +4,15 @@
 // through a coach's pass: every check that must stop a bad proposal does, and
 // every card the tools store is accepted by the app's own Accept (stage 4D),
 // all of it or none. The coach lock itself is tested in coach-lock.test.ts.
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { makeDb, type Db } from './harness';
 import { pgClient } from './pg-client';
 import { fingerprint } from './fixtures';
 import type { Caller } from '@/server/connector/auth';
 import { callTool, type Deps } from '@/server/connector/mcp';
-import { addDays, mondayOf, trainingDay } from '@/rules/days';
+import { addDays, mondayOf, rolloverAfterDay, trainingDay } from '@/rules/days';
+import { campaignEndDate } from '@/rules/planner';
+import { endedNote, shownStatus } from '@/rules/inbox';
 import { todayDecision, type ProposalContext } from '@/rules/decide';
 
 let db: Db;
@@ -354,6 +356,10 @@ describe('propose_campaign', () => {
     expect(r.isError, JSON.stringify(r)).toBeFalsy();
     expect((await stored(cardOf(r))).payload).toEqual({ campaign_id: draft.id, shift_forward_weeks: 1 });
     expect(await targetsOf(cardOf(r))).toMatchObject([{ record_kind: 'campaigns', record_id: draft.id }]);
+    // The card ends at 3:00 am after the campaign's last day, in the user's time zone (fresh check, 22 Dec).
+    const end = campaignEndDate(mondayOf(today), 4);
+    expect(new Date((await stored(cardOf(r))).expires_at!).toISOString()).toBe(rolloverAfterDay(end, 'America/Denver').toISOString());
+    expect(r.out.expires_at && new Date(r.out.expires_at as string).toISOString()).toBe(rolloverAfterDay(end, 'America/Denver').toISOString());
     expect(await accept(cardOf(r))).toMatchObject({ ok: true, status: 'accepted' });
     expect(Number((await one<{ n: string }>(`select count(*) as n from campaign_shifts where campaign_id = $1`, [draft.id])).n)).toBe(1);
     // Once its last day has passed (4 weeks from a start 10 weeks ago), a shift is refused and nothing is added.
@@ -366,6 +372,45 @@ describe('propose_campaign', () => {
     await db.server(`update campaigns set status = 'finished' where id = $1`, [draft.id]);
     const finished = await call('propose_campaign', { summary_lines: lines('x'), campaign_id: draft.id, shift_forward_weeks: 1 });
     expect(finished.code).toBe('invalid_input');
+  });
+});
+
+describe('a shift card accepted after the campaign\'s last day (fresh check, 22 Dec)', () => {
+  it('proposed while the campaign runs, it has expired by the time it is accepted: nothing is shifted', async () => {
+    // A one-week campaign that ended on a Sunday a week ago.
+    const start = addDays(mondayOf(today), -14);
+    const end = campaignEndDate(start, 1);
+    const c = (await one<{ id: string }>(`insert into campaigns (user_id, name, start_date, week_count, status) values ($1, 'Short Block', $2, 1, 'active') returning id`, [a, start])).id;
+    // The coach proposes on the Thursday of that week, at noon in Denver.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(addDays(start, 3) + 'T19:00:00Z'));
+    let r: Answer;
+    try {
+      r = await call('propose_campaign', { summary_lines: lines('Shift the block a week'), campaign_id: c, shift_forward_weeks: 1 });
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(r.isError, JSON.stringify(r)).toBeFalsy();
+    const card = await stored(cardOf(r));
+    expect(new Date(card.expires_at!).toISOString()).toBe(rolloverAfterDay(end, 'America/Denver').toISOString());
+    // Now, after the last day: the inbox shows it as expired, and Accept is refused and changes nothing.
+    expect(shownStatus({ status: 'pending', expires_at: card.expires_at }, Date.now())).toBe('expired');
+    expect(endedNote({ status: 'pending', expires_at: card.expires_at, decline_reason: null, kind: 'campaign' }, Date.now())).toBe("The campaign's last day has passed, so this card expired. Nothing was changed.");
+    expect(await accept(cardOf(r))).toMatchObject({ ok: false, code: 'expired', status: 'expired' });
+    expect((await stored(cardOf(r))).status).toBe('expired');
+    expect(await db.server(`select id from campaign_shifts where campaign_id = $1`, [c])).toEqual([]);
+    await db.server(`delete from campaigns where id = $1`, [c]);
+  });
+
+  it('a draft campaign\'s shift card has no end, and cannot outlive the draft either: starting it makes the card out of date', async () => {
+    const c = (await one<{ id: string }>(`insert into campaigns (user_id, name, start_date, week_count) values ($1, 'Later Block', $2, 2) returning id`, [a, addDays(mondayOf(today), 14)])).id;
+    const r = await call('propose_campaign', { summary_lines: lines('Start it a week later'), campaign_id: c, shift_forward_weeks: 1 });
+    expect(r.isError, JSON.stringify(r)).toBeFalsy();
+    expect((await stored(cardOf(r))).expires_at).toBeNull();
+    await db.as(a, `update campaigns set status = 'active', start_date = $2 where id = $1`, [c, mondayOf(today)]);
+    expect((await stored(cardOf(r))).status).toBe('out_of_date');
+    expect(await accept(cardOf(r))).toMatchObject({ ok: false, code: 'out_of_date' });
+    await db.server(`delete from campaigns where id = $1`, [c]);
   });
 });
 

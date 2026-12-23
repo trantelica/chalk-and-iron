@@ -14,7 +14,10 @@ describe('the tour and tips on real Supabase', () => {
     expect(first).toMatchObject({ tipsOn: true, finishedWorkouts: 0, progress: {} });
     expect(await markNow(db, [{ item: 'tour_home', event: 'done' }, { item: 'look', event: 'shown' }])).toBe('');
     expect(await markNow(db, TOUR_AGAIN)).toBe('');
-    expect(await setShowTips(db, ana.id, false)).toBe('');
+    const before = Date.now();
+    const saved = await setShowTips(db, ana.id, false);
+    expect(saved.error).toBe('');
+    expect(Math.abs(saved.savedAt - before)).toBeLessThan(60_000); // the account's time of the save
     const after = await readIntroFacts(db);
     expect(after.tipsOn).toBe(false);
     expect(after.progress.look?.shownCount).toBe(1);

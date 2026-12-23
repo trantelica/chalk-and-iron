@@ -10,10 +10,14 @@
 //     uses that copy, so a tip dismissed with no signal never shows again,
 //     before or after the account hears of it;
 //   * a page shown from the phone's kept copy (no signal) carries older facts
-//     than the phone's own copy; the newer one always wins.
+//     than the phone's own copy; the newer one always wins;
+//   * Show tips is saved to the account at once (no outbox), and once saved,
+//     the phone's own copy takes it too, with the time of the save, so a page
+//     kept from before, with tips still on, never shows a tip after they were
+//     turned off.
 
 import { keyFor, outboxFor, readStore, writeStore } from '@/lib/phone-store';
-import { introChange, phoneFacts, withMarks, type IntroEvent, type IntroFacts, type IntroItem } from '@/rules/intro';
+import { introChange, phoneFacts, withMarks, withTipsOn, type IntroEvent, type IntroFacts, type IntroItem } from '@/rules/intro';
 
 const kept = (userId: string) => readStore<IntroFacts | null>(keyFor(userId, 'intro'), null);
 const keep = (userId: string, f: IntroFacts) => writeStore(keyFor(userId, 'intro'), f);
@@ -50,4 +54,10 @@ export function markOnPhone(userId: string, marks: { item: IntroItem; event: Int
   const mine = kept(userId);
   if (mine) keep(userId, withMarks(mine, marks.map((m) => ({ ...m, at: now }))));
   void box.flush();
+}
+
+/** Show tips, just saved to the account at `savedAt` (its time), goes into the phone's own copy too (if it has one). */
+export function tipsOnPhone(userId: string, on: boolean, savedAt: number) {
+  const mine = kept(userId);
+  if (mine) keep(userId, withTipsOn(mine, on, savedAt));
 }

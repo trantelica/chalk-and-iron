@@ -327,6 +327,39 @@ test('a tip dismissed with no signal stays dismissed, and the account hears of i
   await expect.poll(async () => (await progress(id, 'gym_setup'))?.done_at ?? null, { timeout: 30000 }).not.toBeNull();
 });
 
+test('Show tips turned off reaches the phone at once: the workout screen opened from its kept copy shows no tip', async ({ page, context }) => {
+  const email = await register(page, 'Kept Kai');
+  const id = await idOf(email);
+  // Home's tour still waits, so Home plays the tour rather than a tip: no tip has shown today.
+  await sql(`insert into public.intro_progress (user_id, item, done_at) values ($1, 'tour_workout', now() - interval '3 days')`, [id]);
+  await closeSetup(id);
+  await finishedWorkouts(id, 2);
+  const kept = (path: string) => page.evaluate(async (p) => !!(await (await caches.open('ci-app-v2')).match(p)), path);
+
+  // Home keeps the phone's own copy of the facts; then the workout screen is kept, later, with tips on.
+  await page.goto('/app/workout');
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.goto('/app');
+  await expect(tour(page)).toContainText('1 of');
+  await page.goto('/app/workout');
+  await expect(page.getByRole('button', { name: /^Ad-hoc workout/ })).toBeVisible();
+  await expect.poll(() => kept('/app/workout'), { timeout: 15000 }).toBe(true);
+
+  // Tips off, and the app closed without visiting Home.
+  await page.goto('/app/settings');
+  await page.getByRole('switch', { name: 'Show tips' }).click();
+  await expect(page.getByRole('switch', { name: 'Show tips' })).toHaveAttribute('aria-checked', 'false');
+  await expect.poll(async () => (await sql<{ tips_on: boolean }>(`select tips_on from public.profiles where id = $1`, [id]))[0].tips_on).toBe(false);
+  expect(await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null')?.tipsOn, `ci2:${id}:intro`)).toBe(false);
+
+  // No signal: the workout screen opens from its kept copy, which still says tips are on. No tip shows.
+  await context.setOffline(true);
+  await startCurl(page);
+  await page.waitForTimeout(1500);
+  await expect(tip(page)).toHaveCount(0);
+  await context.setOffline(false);
+});
+
 test('the planner opens, counts as used, and shows a planner tip beside its control', async ({ page }) => {
   const id = await readyForTips(page, 'Planner Pip');
   await page.goto('/planner/active');

@@ -2,14 +2,15 @@
 // Settings > Getting started (spec Section 5, Feature introduction): Show
 // setup steps, Show the tour again, Use it on a computer, and Tips (every
 // tip's words in one list, and the Show tips switch). Show tips saves to
-// profiles.tips_on and stops the tips only: the tour is unaffected. Marks go
+// profiles.tips_on, and once saved, to the phone's own copy of the facts too;
+// it stops the tips only: the tour is unaffected. Marks go
 // through the outbox on the phone, so Show the tour again works offline too.
 
 import { useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { ShowSetupSteps } from '@/components/setup-panel';
 import { ComputerAddress } from '@/components/intro-card';
-import { markOnPhone, sendWaitingMarks } from '@/lib/intro-phone';
+import { markOnPhone, sendWaitingMarks, tipsOnPhone } from '@/lib/intro-phone';
 import { markNow, setShowTips, TOUR_AGAIN } from '@/lib/intro';
 import { PLANNER_ADDRESS, TIPS } from '@/rules/intro';
 
@@ -32,8 +33,10 @@ export function GettingStarted({ userId, tipsOn, inPlanner }: { userId: string; 
   async function changeTips(on: boolean) {
     const before = tips;
     setTips(on);
-    const err = await setShowTips(browserClient(), userId, on);
-    if (err) { setTips(before); setTipsMsg('Not saved: ' + err); } else setTipsMsg('');
+    const { error, savedAt } = await setShowTips(browserClient(), userId, on);
+    if (error) { setTips(before); setTipsMsg('Not saved: ' + error); return; }
+    tipsOnPhone(userId, on, savedAt); // so a page kept on the phone from before does not show a tip
+    setTipsMsg('');
   }
 
   return (
