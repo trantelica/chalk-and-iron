@@ -22,6 +22,8 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Open items
 
+- **New ideas (Nate, 24 Dec), on the list only, no work started:** daily steps, body weight, exercise and form help in the app, and a spectacular, dynamic end-of-workout summary. Listed in `docs/SPEC.md` Section 10, Later enhancements.
+
 - **Later idea (item 7a, 20 Dec):** the coach connector knows nothing of the tour or tips. It could one day read which tips were shown, so the coach does not explain what the person already found. Not built.
 
 - **From the Phase 6 review (6 Dec), not blocking:** the Get set up panel does not say when a save fails, and stays blank for a visit if the grant lookup throws (`src/components/setup-panel.tsx`); ticks saved from two devices at once can undo each other for a while; the backup job could pin its GitHub building blocks to exact commits; a skipped GitHub night sends no failure email. Details in design Section 13, "Phase 6 review", Notes.
