@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 23 December 2026 (Home opening at once is built and waits for Nate's yes to merge).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 23 December 2026 (Home opening at once is live and step CX passed; one part of it needs a new day).
 
 ## Now
 
@@ -15,7 +15,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 - **The fresh check of items 7 to 12** (22 Dec): ready to accept, nothing must be fixed. Nate approved fixing both should-fix points (22 Dec): both are fixed in #153 (no database change, no check for Nate: step CW, none needed). Nate said yes to merge and **waived the second fresh check** of these fixes (22 Dec: "Yes, as recommended"), so **fix-order items 7 to 12 are accepted**. What comes next is Nate's call: the later ideas below.
 
-- **Home opens at once** (Nate's yes to build, 23 Dec; Opus 5.6; no database change; branch `feat/instant-home`): Home shows its saved copy immediately, then brings itself up to date. Waits for Nate's yes to merge, then step CX on his iPhone (`docs/SETUP.md` section 66). Design Section 6.
+- **Home opens at once: live** (#154). Nate reported step CX passed the same evening (23 Dec). Its part 3, yesterday's Home changing to today's by itself, needs a new day, so it is left open in `docs/SETUP.md` section 66 until Nate has seen it.
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
 
