@@ -1440,12 +1440,12 @@ Report back "CU passed", or which step went wrong with a screenshot.
 
 No database change, so nothing to run first. Home used to wait for the server, which can take a few seconds after a quiet spell. Now it shows the copy saved on your phone at once, then updates itself. The automatic tests cover the update, an expired sign-in, a server fault and no connection. Only your iPhone can show how it feels.
 
-### CX. On your iPhone, after the merge (passed, 23 Dec; part 3 needs a new day)
+### CX. On your iPhone, after the merge (passed; part 3 on 24 Dec)
 
 Wait two minutes after the merge.
 
 1. [x] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Tap **Start another workout**, then go back to Home. Close the app: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it, wait for Home, and close it the same way once more.
 2. [x] **It opens at once.** Leave the app closed for at least 15 minutes, then open it from the home screen. **Passes:** Home appears right away, with no gray loading shapes first.
-3. [ ] **It updates itself.** Leave the app closed until the next day, then open it. **Passes:** Home may show yesterday's date for a moment, then changes to today's by itself within a few seconds. Tell me if that change bothers you: a small "Updating…" line can be added.
+3. [x] **It updates itself.** Leave the app closed until the next day, then open it. **Passes:** Home may show yesterday's date for a moment, then changes to today's by itself within a few seconds. Tell me if that change bothers you: a small "Updating…" line can be added.
 
 Report back "CX passed", or which step went wrong with a screenshot.
