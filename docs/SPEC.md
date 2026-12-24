@@ -916,3 +916,8 @@ These rules settle what happens outside the normal path. Nate decided them in re
 - The coach's tools showing each exercise's plan beside what was lifted, with a hit, beat or missed verdict and a weekly share of planned sets hit. The plan is already stored with each workout; until then the coach compares against earlier workouts (Nate, 24 Nov: not yet).
 - A weekly summary sent by email, and an accountability partner who receives it after confirming.
 - Earning skins and accent colors by using the app: credits that unlock additional colors and screens (Nate, 2 Dec). Not to be built now; Section 9 row 2 stays the default.
+- Ideas added by Nate on 24 Dec 2026, not yet designed or decided:
+  - **Daily steps:** a step count for each day. To work out: typed in by hand, or read from the phone. A web app on iPhone cannot read Apple Health directly, so reading it would need another route.
+  - **Body weight:** logging body weight over time, with a graph, and the coach able to read it.
+  - **Exercise and form help in the app:** how to do each exercise, form cues and explanations, shown in the app. Written or picture content, not an AI call (Section 1).
+  - **A spectacular, dynamic end-of-workout summary:** a much richer, livelier Workout complete screen than today's (Section 6, "The workout is finished").
