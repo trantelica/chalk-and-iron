@@ -1675,3 +1675,14 @@ Next.js shows a route's `loading.tsx` while its server work runs (the page's Sup
 - **Error:** `src/app/error.tsx` (everything else; Home goes to `/`), `src/app/app/error.tsx` (Home goes to `/app`), `src/app/planner/error.tsx` (Home goes to `/planner`) and `src/app/global-error.tsx` (when the root layout itself fails; it carries its own `html` and `body` and imports the style files).
 - **Test hook:** `src/server/e2e-fault.ts`, called at the top of the phone Settings page and the planner layout, slows (4 seconds) or throws for a request carrying the header `x-e2e-fault` — only when the server runs with `E2E_FAULTS=1`, which only `playwright.config.ts` sets. `tests/browser/loading-screens.spec.ts` adds the header with route interception.
 - The service worker (`public/sw.js`) and the offline fallback are not touched here: that is item 4b.
+
+## 16. Planner edits read only what changed (23 Dec 2026)
+
+Nate's yes, 23 Dec, after the speed review. The planner holds the whole library in the browser (`src/app/planner/planner-data.tsx`), and used to read all of it again after every edit. No database change.
+
+- **Each edit names its lists.** `reload(['items'])` reads only those, plus what the database itself changes with them (`ALSO_CHANGES` in `src/lib/planner-reads.ts`: workout rows and campaign days both take overrides with them). `tests/db/planner-reads.test.ts` makes each kind of edit the planner makes and fails if a list that would not be read has changed.
+- **Everything is still read** when the planner opens, after a save the database refuses (the screen may be behind), after a card is decided in the planner (new: an accepted card used to show only after the next edit), and once more after an edit when the last full read is over a minute old. That last one runs behind the edit, so a change made on the phone still arrives.
+- **Overlapping reads.** Each list shows only the newest read that covers it, so a slow full read never puts back an old value. A list whose read failed is read with the next edit, and the error stays until then.
+- **Fewer rows redrawn.** A row that came back unchanged keeps its object (`keepSameRows`), and the Exercises table redraws only rows that changed (`ExerciseRow`).
+- **Measured** in a test browser with the starter library, 12 workouts and a stand-in database answering in 60 ms. One changed number in a workout: 13 requests and 252 KB became 3 and 21 KB; Enter to the tick, 0.20 s became 0.13 s. One on Exercises: 13 and 252 KB became 2 and 100 KB; 0.24 s became 0.14 s, and on a computer slowed four times, 0.34 s became 0.18 s. Most of what is left is the two trips to the database (save, then read back).
+- Tests: `tests/planner-reads.test.ts`, `tests/db/planner-reads.test.ts`, `tests/browser/planner-reads.spec.ts`.

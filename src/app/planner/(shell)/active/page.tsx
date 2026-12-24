@@ -8,6 +8,7 @@ import {
   type OverrideField, type OverrideRow, type WorkoutRow,
 } from '@/rules/planner';
 import { boxUnit, boxValue } from '@/rules/units';
+import type { ListName } from '@/lib/planner-reads';
 import { plainError, usePlanner, type Ovr } from '../../planner-data';
 import { cardioText } from '@/rules/cardio';
 import { WeekStrip } from '@/components/week-strip';
@@ -79,24 +80,24 @@ export default function Active() {
       minutes: o.minutes ?? null, distance: o.distance ?? null, distance_unit: o.distanceUnit ?? null, calories: o.calories ?? null,
     })), { onConflict: 'campaign_day_id,workout_item_id' });
     if (r.error) setMsg(plainError(r.error.message));
-    await reload();
+    await reload(r.error ? undefined : ['overrides']);
   }
   async function clearAll() {
     if (!day || !overrideCount || !window.confirm(`Clear all ${overrideCount} override${overrideCount === 1 ? '' : 's'} on this day? The library workout is not touched.`)) return;
     const r = await sb.from('campaign_day_overrides').delete().eq('campaign_day_id', day.id);
     if (r.error) setMsg(plainError(r.error.message));
-    await reload();
+    await reload(r.error ? undefined : ['overrides']);
   }
 
   // ---- running a campaign (Nate, 27 Nov)
   const runBlank = useMemo(() => (running ? data.shifts.filter((s) => s.campaign_id === running.id).map((s) => s.blank_week_starts_on.slice(0, 10)) : []), [running, data.shifts]);
   const runOver = running ? campaignIsOver(today, running.start_date.slice(0, 10), running.week_count, runBlank) : false;
 
-  async function step(fn: () => PromiseLike<{ error: { message: string } | null }>) {
+  async function step(edited: ListName[], fn: () => PromiseLike<{ error: { message: string } | null }>) {
     setMsg(''); setNote('');
     const r = await fn();
     if (r.error) setMsg(plainError(r.error.message));
-    await reload();
+    await reload(r.error ? undefined : edited);
     return !r.error;
   }
   /** Starts a campaign from the Library on a chosen date. A finished one starts a new run: its last run's overrides are removed first, so the new run begins from the workouts' own sets and reps. */
@@ -115,26 +116,26 @@ export default function Active() {
       hasShifts: data.shifts.some((x) => x.campaign_id === startPick.id),
     });
     if (r.error) setMsg(plainError(r.error));
-    await reload();
+    await reload(r.error ? undefined : ['campaigns', 'overrides', 'shifts']);
     if (!r.started) return;
     setWeek(1);
     setNote(`${startPick.name} is running from ${pretty(startOn)}.`);
   }
   async function finish() {
     if (!running || !window.confirm(`End "${running.name}" now? It becomes finished. You can copy it into a new draft, or start it again from here.`)) return;
-    await step(() => sb.from('campaigns').update({ status: 'finished' }).eq('id', running.id));
+    await step(['campaigns'], () => sb.from('campaigns').update({ status: 'finished' }).eq('id', running.id));
   }
   async function shiftForward() {
     if (!running || runOver) return; // no shift once the last day has passed (item 12)
     const wk = nextBlankWeek(today, running.start_date.slice(0, 10), runBlank);
     if (!window.confirm(`Leave the week of ${pretty(wk)} empty and push every later day back one week? This does not count toward the six-week limit.`)) return;
-    await step(() => sb.from('campaign_shifts').insert({ user_id: data.userId, campaign_id: running.id, blank_week_starts_on: wk, made_by: 'user' }));
+    await step(['shifts'], () => sb.from('campaign_shifts').insert({ user_id: data.userId, campaign_id: running.id, blank_week_starts_on: wk, made_by: 'user' }));
   }
   async function undoShift() {
     if (!running || !runBlank.length) return;
     const last = data.shifts.filter((x) => x.campaign_id === running.id).sort((a, b) => (a.blank_week_starts_on < b.blank_week_starts_on ? 1 : -1))[0];
     if (!last || !window.confirm(`Take back the shift of the week of ${pretty(last.blank_week_starts_on.slice(0, 10))}?`)) return;
-    await step(() => sb.from('campaign_shifts').delete().eq('id', last.id));
+    await step(['shifts'], () => sb.from('campaign_shifts').delete().eq('id', last.id));
   }
 
   async function send() {
@@ -205,11 +206,11 @@ export default function Active() {
       )}
     </div>
   );
-  if (!c) return <><h1 className="tight-h2">Active campaign</h1><ProposalCards key={inboxKey} />{runPanel}{msg && <div className="error" role="alert">{msg}</div>}</>;
+  if (!c) return <><h1 className="tight-h2">Active campaign</h1><ProposalCards key={inboxKey} onChange={() => void reload()} />{runPanel}{msg && <div className="error" role="alert">{msg}</div>}</>;
   return (
     <>
       <h1 className="tight-h2">Active campaign</h1>
-      <ProposalCards key={inboxKey} />
+      <ProposalCards key={inboxKey} onChange={() => void reload()} />
       {runPanel}
       <div className="muted">{running ? 'What you are going to do: pick a week and a day of the running campaign, and adjust that day for this run.' : `Next up: ${c.name}, not started. Dates show when it would run if started on the date above. A change to a day is kept when you start it.`}</div>
       <div className="row">

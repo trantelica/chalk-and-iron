@@ -6,6 +6,7 @@ import { browserClient } from '@/lib/supabase/browser';
 import { copyName } from '@/rules/planner';
 import { trainingDay } from '@/rules/days';
 import { campaignStatusLine } from '@/rules/campaign-run';
+import type { ListName } from '@/lib/planner-reads';
 import { plainError, usePlanner } from '../../../planner-data';
 import { TextCell } from '../../../fields';
 
@@ -28,11 +29,11 @@ export default function Campaigns() {
   const wkName = (id: string) => data.workouts.find((w) => w.id === id);
   const overridesOn = (dayId: string) => data.overrides.filter((o) => o.campaign_day_id === dayId && (o.exercise_id || o.sets !== null || o.reps !== null || o.rest_seconds !== null || o.weight_lb !== null)).length;
 
-  async function run(fn: () => PromiseLike<{ error: { message: string } | null }>) {
+  async function run(edited: ListName[], fn: () => PromiseLike<{ error: { message: string } | null }>) {
     setMsg('');
     const r = await fn();
     if (r.error) setMsg(plainError(r.error.message));
-    await reload();
+    await reload(r.error ? undefined : edited);
     return !r.error;
   }
 
@@ -41,7 +42,7 @@ export default function Campaigns() {
     if (!name?.trim()) return;
     const r = await sb.from('campaigns').insert({ user_id: data.userId, name: capitalizeName(name), start_date: today, week_count: 4, status: 'draft' }).select('id').single();
     if (r.error) { setMsg(plainError(r.error.message)); return; }
-    await reload(); setSel(r.data.id as string);
+    await reload(['campaigns']); setSel(r.data.id as string);
   }
   async function copy() {
     if (!c) return;
@@ -54,29 +55,29 @@ export default function Campaigns() {
       const ins = await sb.from('campaign_days').insert(newDays.map(({ from, ...rest }) => { void from; return rest; }));
       if (ins.error) { setMsg(plainError(ins.error.message)); await reload(); return; }
     }
-    await reload(); setSel(newId);
+    await reload(['campaigns', 'days']); setSel(newId);
   }
   async function setDay(week: number, weekday: number, workoutId: string) {
     if (!c) return;
     const cur = dayOf(week, weekday);
     if (!workoutId) {
       if (!cur) return;
-      if (overridesOn(cur.id) && !window.confirm('This day has overrides. Making it a rest day removes them. Continue?')) { await reload(); return; }
-      await run(() => sb.from('campaign_days').delete().eq('id', cur.id));
+      if (overridesOn(cur.id) && !window.confirm('This day has overrides. Making it a rest day removes them. Continue?')) { await reload(['days']); return; }
+      await run(['days'], () => sb.from('campaign_days').delete().eq('id', cur.id));
     } else if (cur) {
       if (cur.workout_id === workoutId) return;
-      if (overridesOn(cur.id) && !window.confirm("Changing this day's workout clears that day's overrides. Continue?")) { await reload(); return; }
-      await run(() => sb.from('campaign_days').update({ workout_id: workoutId }).eq('id', cur.id));
+      if (overridesOn(cur.id) && !window.confirm("Changing this day's workout clears that day's overrides. Continue?")) { await reload(['days']); return; }
+      await run(['days'], () => sb.from('campaign_days').update({ workout_id: workoutId }).eq('id', cur.id));
     } else {
-      await run(() => sb.from('campaign_days').insert({ user_id: data.userId, campaign_id: c.id, week, weekday, workout_id: workoutId }));
+      await run(['days'], () => sb.from('campaign_days').insert({ user_id: data.userId, campaign_id: c.id, week, weekday, workout_id: workoutId }));
     }
   }
   async function setWeeks(n: number) {
     if (!c || n === c.week_count) return;
     const cut = data.days.filter((d) => d.campaign_id === c.id && d.week > n);
-    if (cut.length && !window.confirm(`Shortening to ${n} week${n === 1 ? '' : 's'} removes ${cut.length} planned day${cut.length === 1 ? '' : 's'} after it. Continue?`)) { await reload(); return; }
+    if (cut.length && !window.confirm(`Shortening to ${n} week${n === 1 ? '' : 's'} removes ${cut.length} planned day${cut.length === 1 ? '' : 's'} after it. Continue?`)) { await reload(['campaigns']); return; }
     if (cut.length) { const d = await sb.from('campaign_days').delete().eq('campaign_id', c.id).gt('week', n); if (d.error) { setMsg(plainError(d.error.message)); return; } }
-    await run(() => sb.from('campaigns').update({ week_count: n }).eq('id', c.id));
+    await run(['campaigns', 'days'], () => sb.from('campaigns').update({ week_count: n }).eq('id', c.id));
   }
   return (
     <>
@@ -91,7 +92,7 @@ export default function Campaigns() {
       {!c ? <div className="muted">No campaigns yet. Press New campaign, then pick a workout for each day.</div> : (
         <div className="pbox">
           <div className="row">
-            <label>Name<TextCell value={c.name} label="Campaign name" width={220} onSave={async (v) => { if (v.trim()) await run(() => sb.from('campaigns').update({ name: capitalizeName(v) }).eq('id', c.id)); }} /></label>
+            <label>Name<TextCell value={c.name} label="Campaign name" width={220} onSave={async (v) => { if (v.trim()) await run(['campaigns'], () => sb.from('campaigns').update({ name: capitalizeName(v) }).eq('id', c.id)); }} /></label>
             <label>Weeks
               <select value={c.week_count} onChange={(e) => setWeeks(Number(e.target.value))}>
                 {[1, 2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n}</option>)}

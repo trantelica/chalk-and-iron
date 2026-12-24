@@ -91,7 +91,7 @@ export function SettingsPanel() {
     const before = acct;
     setAcct({ ...acct, totals_unit: u });
     const r = await sb.from('profiles').update({ totals_unit: u }).eq('id', userId);
-    if (r.error) { setAcct(before); failed('Not saved: ' + r.error.message); } else { saved(); void planner?.reload(); }
+    if (r.error) { setAcct(before); failed('Not saved: ' + r.error.message); } else { saved(); void planner?.reload(['profile']); }
   }
 
   async function changeNotes(change: NotificationSettingsChange) {
