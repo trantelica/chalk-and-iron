@@ -1,12 +1,14 @@
 'use client';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { readAllRows } from '@/lib/paged';
+import { LIST_COLUMNS, LIST_TABLE, PlannerReads, keepSameRows, type ListName } from '@/lib/planner-reads';
 import type { ViewUnit } from '@/rules/planner';
 
 // What every planner screen reads: the person's library and campaigns, loaded
 // once with their own sign-in (row-level security keeps each person to their
-// own rows) and loaded again after any change.
+// own rows). After a change only the lists it can touch are read again
+// (src/lib/planner-reads.ts).
 
 export interface Term { id: string; kind: 'muscle_group' | 'focus' | 'equipment'; name: string; parent_id: string | null; sort_order: number; archived_at: string | null }
 export interface Ex {
@@ -23,7 +25,7 @@ export interface Item {
   /** A cardio row (stage 5B): minutes, with distance and calories; then sets and reps are empty. */
   minutes?: number | null; distance?: number | null; distance_unit?: string | null; calories?: number | null;
 }
-export interface Camp { id: string; name: string; start_date: string; week_count: number; status: 'draft' | 'active' | 'finished'; updated_at: string }
+export interface Camp { id: string; name: string; start_date: string; week_count: number; status: 'draft' | 'active' | 'finished' }
 export interface Day { id: string; campaign_id: string; week: number; weekday: number; workout_id: string }
 export interface Ovr {
   id: string; campaign_day_id: string; workout_item_id: string; exercise_id: string | null; sets: number | null; reps: number | null;
@@ -43,7 +45,11 @@ export interface Data {
 interface Ctx {
   data: Data | null;
   error: string;
-  reload: () => Promise<void>;
+  /**
+   * Reads again after a change: the lists the change was made to (what the database changes with them is
+   * added here), or everything when none are named, as after a refused save, where the screen may be behind.
+   */
+  reload: (edited?: ListName[]) => Promise<void>;
   /** The account's "Show weights in" setting (Settings); read-only here. */
   view: ViewUnit;
   /** Shows a new account unit at once (the Show toggle saves it, then calls this). */
@@ -76,52 +82,70 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
   const [view, setAccountUnit] = useState<ViewUnit>('lb');
   const [panelId, setPanelId] = useState<string | null>(null);
 
-  const reload = useCallback(async () => {
+  const [reads] = useState(() => new PlannerReads());
+  const userId = useRef('');
+
+  const read = useCallback(async (edited?: ListName[]) => {
+    const turn = reads.begin(edited, Date.now());
+    const want = new Set(turn.lists);
     // Each list is read a page at a time (the database answers at most 1,000 rows
     // per request), in a fixed order, with the id as a tiebreaker so no row is
-    // skipped or repeated between pages.
-    const rows = <T,>(table: string, columns: string, ...order: string[]) => readAllRows<T>((from, to) => {
-      let q = sb.from(table).select(columns);
+    // skipped or repeated between pages. A list not wanted answers null.
+    const rows = async <T,>(list: ListName, ...order: string[]) => (want.has(list) ? readAllRows<T>((from, to) => {
+      let q = sb.from(LIST_TABLE[list]).select(LIST_COLUMNS[list]);
       for (const o of [...order, 'id']) q = q.order(o);
       return q.range(from, to) as unknown as PromiseLike<{ data: T[] | null; error: { message: string } | null }>;
-    });
+    }) : null);
     const [auth, prof, terms, ex, alts, wk, items, camps, days, ovr, shifts, units] = await Promise.all([
-      sb.auth.getUser(),
-      sb.from('profiles').select('time_zone, totals_unit').maybeSingle(),
-      rows<Term>('vocabulary_terms', 'id, kind, name, parent_id, sort_order, archived_at', 'sort_order'),
-      rows<Ex>('exercises', 'id, name, muscle_group_id, focus_id, equipment_id, default_unit, work_seconds, rest_seconds, note, assisted, load_count, created_via, archived_at, is_cardio', 'name'),
-      rows<Alt>('exercise_alternates', 'id, exercise_id, tier, name, alternate_exercise_id'),
-      rows<Wk>('workouts', 'id, name, archived_at', 'name'),
-      rows<Item>('workout_items', 'id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter, minutes, distance, distance_unit, calories', 'position'),
-      rows<Camp>('campaigns', 'id, name, start_date, week_count, status, updated_at', 'created_at'),
-      rows<Day>('campaign_days', 'id, campaign_id, week, weekday, workout_id'),
-      rows<Ovr>('campaign_day_overrides', 'id, campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, weight_entered_value, weight_entered_unit, rest_seconds, minutes, distance, distance_unit, calories'),
-      rows<Shift>('campaign_shifts', 'id, campaign_id, blank_week_starts_on'),
+      edited && userId.current ? null : sb.auth.getUser(),
+      want.has('profile') ? sb.from('profiles').select(LIST_COLUMNS.profile).maybeSingle() : null,
+      rows<Term>('terms', 'sort_order'),
+      rows<Ex>('exercises', 'name'),
+      rows<Alt>('alternates'),
+      rows<Wk>('workouts', 'name'),
+      rows<Item>('items', 'position'),
+      rows<Camp>('campaigns', 'created_at'),
+      rows<Day>('days'),
+      rows<Ovr>('overrides'),
+      rows<Shift>('shifts'),
       // No id column here: one row per exercise, so the exercise is the fixed order.
-      readAllRows<{ exercise_id: string; unit: 'lb' | 'kg' }>((from, to) => sb.from('exercise_display_units').select('exercise_id, unit').order('exercise_id').range(from, to) as unknown as PromiseLike<{ data: { exercise_id: string; unit: 'lb' | 'kg' }[] | null; error: { message: string } | null }>),
+      want.has('entryUnits') ? readAllRows<{ exercise_id: string; unit: 'lb' | 'kg' }>((from, to) => sb.from('exercise_display_units').select('exercise_id, unit').order('exercise_id').range(from, to) as unknown as PromiseLike<{ data: { exercise_id: string; unit: 'lb' | 'kg' }[] | null; error: { message: string } | null }>) : null,
     ]);
-    const bad = [terms, ex, alts, wk, items, camps, days, ovr, shifts, units].find((r) => r.error);
-    if (bad?.error) { setError(bad.error.message); return; }
-    setError('');
-    setAccountUnit((prof.data as { totals_unit?: string } | null)?.totals_unit === 'kg' ? 'kg' : 'lb');
-    setData({
-      userId: auth.data.user?.id ?? '',
-      timeZone: (prof.data as { time_zone?: string } | null)?.time_zone ?? 'America/Denver',
-      terms: (terms.data ?? []) as Term[],
-      exercises: (ex.data ?? []).map((e) => nums(e as unknown as Ex, ['work_seconds', 'rest_seconds', 'load_count'])),
-      alternates: (alts.data ?? []) as Alt[],
-      workouts: (wk.data ?? []) as Wk[],
-      items: (items.data ?? []) as Item[],
-      campaigns: (camps.data ?? []) as Camp[],
-      days: (days.data ?? []) as Day[],
-      overrides: (ovr.data ?? []).map((o) => nums(o as unknown as Ovr, ['weight_lb', 'weight_entered_value'])),
-      shifts: (shifts.data ?? []) as Shift[],
-      entryUnits: Object.fromEntries((units.data ?? []).map((u) => [u.exercise_id, u.unit])),
+    const bad = [prof, terms, ex, alts, wk, items, camps, days, ovr, shifts, units].find((r) => r?.error);
+    if (bad?.error) { reads.failed(turn); setError(bad.error.message); return; }
+    if (auth?.data.user) userId.current = auth.data.user.id;
+    const show = new Set(reads.landed(turn));
+    if (reads.settled) setError('');
+    const profile = show.has('profile') ? (prof?.data as { time_zone?: string; totals_unit?: string } | null) : undefined;
+    if (profile !== undefined) setAccountUnit(profile?.totals_unit === 'kg' ? 'kg' : 'lb');
+    setData((was) => {
+      const list = <T extends { id: string }>(name: ListName, r: { data: T[] | null } | null, before: T[] | undefined, fix: (row: T) => T = (row) => row) =>
+        (show.has(name) ? keepSameRows(before, (r?.data ?? []).map(fix)) : before ?? []);
+      return {
+        userId: userId.current,
+        timeZone: profile !== undefined ? profile?.time_zone ?? 'America/Denver' : was?.timeZone ?? 'America/Denver',
+        terms: list('terms', terms, was?.terms),
+        exercises: list('exercises', ex, was?.exercises, (e) => nums(e, ['work_seconds', 'rest_seconds', 'load_count'])),
+        alternates: list('alternates', alts, was?.alternates),
+        workouts: list('workouts', wk, was?.workouts),
+        items: list('items', items, was?.items),
+        campaigns: list('campaigns', camps, was?.campaigns),
+        days: list('days', days, was?.days),
+        overrides: list('overrides', ovr, was?.overrides, (o) => nums(o, ['weight_lb', 'weight_entered_value'])),
+        shifts: list('shifts', shifts, was?.shifts),
+        entryUnits: show.has('entryUnits') ? Object.fromEntries((units?.data ?? []).map((u) => [u.exercise_id, u.unit])) : was?.entryUnits ?? {},
+      };
     });
-  }, [sb]);
-  useEffect(() => { void reload(); }, [reload]);
+  }, [sb, reads]);
+  const reload = useCallback(async (edited?: ListName[]) => {
+    await read(edited);
+    // Changes made elsewhere (the phone, an accepted card) arrive with this, without holding up the edit.
+    if (reads.fullReadDue(Date.now())) void read();
+  }, [read, reads]);
+  useEffect(() => { void read(); }, [read]);
+  const applyUnit = useCallback((u: ViewUnit) => { reads.setHere('profile'); setAccountUnit(u); }, [reads]);
 
-  const value = useMemo<Ctx>(() => ({ data, error, reload, view, applyUnit: setAccountUnit, panelId, showInPanel: setPanelId }), [data, error, reload, view, panelId]);
+  const value = useMemo<Ctx>(() => ({ data, error, reload, view, applyUnit, panelId, showInPanel: setPanelId }), [data, error, reload, view, applyUnit, panelId]);
   return <PlannerCtx.Provider value={value}>{children}</PlannerCtx.Provider>;
 }
 

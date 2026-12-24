@@ -20,13 +20,13 @@ export default function Vocabulary() {
     setMsg('');
     const r = await fn();
     if (r.error) setMsg(plainError(r.error.message));
-    await reload();
+    await reload(r.error ? undefined : ['terms']);
   }
   const rename = (t: Term, typed: string) => {
     const name = capitalizeName(typed);
     const sib = data.terms.filter((x) => x.kind === t.kind && x.parent_id === t.parent_id);
     if (!name.trim()) return;
-    if (nameTaken(name, sib, t.id)) { setMsg(`"${name.trim()}" is already in this list.`); return reload(); }
+    if (nameTaken(name, sib, t.id)) { setMsg(`"${name.trim()}" is already in this list.`); return reload(['terms']); }
     return run(() => sb.from('vocabulary_terms').update({ name: name.trim() }).eq('id', t.id));
   };
   const add = (kind: Term['kind'], parent: string | null) => {

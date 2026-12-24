@@ -1,9 +1,10 @@
 'use client';
 import { capitalizeName } from '@/rules/capitalize';
-import { useMemo, useState } from 'react';
+import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { checkExerciseName, nearDuplicateGroups } from '@/rules/planner';
 import { missingFields } from '@/rules/swap-made';
+import type { ListName } from '@/lib/planner-reads';
 import { plainError, usePlanner, type Ex, type Term } from '../../../planner-data';
 import { NumCell, TextCell } from '../../../fields';
 import { Heart } from '@/components/heart';
@@ -30,45 +31,56 @@ export default function Exercises() {
     .filter((x) => (archived ? true : !x.archived_at))
     .filter((x) => !q.trim() || x.name.toLowerCase().includes(q.trim().toLowerCase()));
 
-  async function update(id: string, patch: Record<string, unknown>) {
+  async function update(id: string, patch: Record<string, unknown>, also: ListName[] = []) {
     setMsg('');
     const r = await sb.from('exercises').update(patch).eq('id', id);
     if (r.error) setMsg(plainError(r.error.message));
-    await reload();
+    await reload(r.error ? undefined : ['exercises', ...also]);
   }
   // "New…" on a row's picker: make the term, then put it on this exercise.
   async function newTermFor(x: Ex, kind: Term['kind']) {
     setMsg('');
     const r = await addTermInPlace(data.userId, data.terms, kind, kind === 'focus' ? x.muscle_group_id : null);
     if (r && 'error' in r) setMsg(r.error);
-    else if (r) await update(x.id, kind === 'muscle_group' ? { muscle_group_id: r.id, focus_id: null } : kind === 'focus' ? { focus_id: r.id } : { equipment_id: r.id });
-    else await reload();
+    else if (r) await update(x.id, kind === 'muscle_group' ? { muscle_group_id: r.id, focus_id: null } : kind === 'focus' ? { focus_id: r.id } : { equipment_id: r.id }, ['terms']);
+    else await reload(['terms']);
   }
   async function rename(x: Ex, name: string) {
     const c = checkExerciseName(capitalizeName(name), named, x.id);
-    if (c.error) { setMsg(c.error); await reload(); return; }
-    if (c.warning && !window.confirm(`${c.warning}\n\nRename anyway? All of this exercise's history stays with it.`)) { await reload(); return; }
+    if (c.error) { setMsg(c.error); await reload(['exercises']); return; }
+    if (c.warning && !window.confirm(`${c.warning}\n\nRename anyway? All of this exercise's history stays with it.`)) { await reload(['exercises']); return; }
     await update(x.id, { name: capitalizeName(name) });
   }
   async function saveAlt(x: Ex, tier: Tier, name: string) {
     setMsg('');
     const clean = name.trim();
     const existing = data.alternates.find((a) => a.exercise_id === x.id && a.tier === tier);
+    let failed = false;
     if (!clean) {
-      if (existing) await sb.from('exercise_alternates').delete().eq('id', existing.id);
+      if (existing) failed = !!(await sb.from('exercise_alternates').delete().eq('id', existing.id)).error;
     } else {
       const link = data.exercises.find((e) => !e.archived_at && e.id !== x.id && e.name.toLowerCase() === clean.toLowerCase());
       const r = existing
         ? await sb.from('exercise_alternates').update({ name: clean, alternate_exercise_id: link?.id ?? null }).eq('id', existing.id)
         : await sb.from('exercise_alternates').insert({ user_id: data.userId, exercise_id: x.id, tier, name: clean, alternate_exercise_id: link?.id ?? null });
+      failed = !!r.error;
       if (r.error) setMsg(plainError(r.error.message));
     }
-    await reload();
+    await reload(failed ? undefined : ['alternates']);
   }
   async function archive(x: Ex, on: boolean) {
     if (on && !window.confirm(`Archive "${x.name}"? It leaves the pickers but keeps its history, and you can restore it.`)) return;
     await update(x.id, { archived_at: on ? new Date().toISOString() : null });
   }
+
+  const latest = useRef<RowActions>(null!);
+  useLayoutEffect(() => { latest.current = { update, newTermFor, rename, saveAlt, archive, showInPanel }; });
+  const [act] = useState<RowActions>(() => ({
+    update: (id, patch) => latest.current.update(id, patch), newTermFor: (x, kind) => latest.current.newTermFor(x, kind),
+    rename: (x, name) => latest.current.rename(x, name), saveAlt: (x, tier, name) => latest.current.saveAlt(x, tier, name),
+    archive: (x, on) => latest.current.archive(x, on), showInPanel: (id) => latest.current.showInPanel(id),
+  }));
+  const altNames = useMemo(() => new Map(data.alternates.map((a) => [`${a.exercise_id} ${a.tier}`, a.name])), [data.alternates]);
 
   const muscles = data.terms.filter((t) => t.kind === 'muscle_group');
   const equipment = data.terms.filter((t) => t.kind === 'equipment');
@@ -82,82 +94,17 @@ export default function Exercises() {
         <span className="muted">{rows.length} shown</span>
       </div>
       {msg && <div className="error" role="alert">{msg}</div>}
-      {adding && <AddExercise onDone={async (made) => { setAdding(false); await reload(); if (made) showInPanel(made); }} muscles={muscles} equipment={equipment} terms={data.terms} named={named} userId={data.userId} setMsg={setMsg} reload={reload} />}
+      {adding && <AddExercise onDone={async (made) => { setAdding(false); if (made) { await reload(['exercises']); showInPanel(made); } }} muscles={muscles} equipment={equipment} terms={data.terms} named={named} userId={data.userId} setMsg={setMsg} reload={reload} />}
       <div className="pbox scroll">
         <table>
           <thead>
             <tr><th>Name</th><th>Muscle group</th><th>Focus</th><th>Equipment</th><th>Unit</th><th>Work s/set</th><th>Rest s</th><th>Counts</th><th>Note</th>{TIERS.map(([, l]) => <th key={l}>{l}</th>)}<th></th></tr>
           </thead>
           <tbody>
-            {rows.map((x) => {
-              const miss = missingFields(x);
-              const foci = data.terms.filter((t) => t.kind === 'focus' && t.parent_id === x.muscle_group_id && (!t.archived_at || t.id === x.focus_id));
-              const opt = (list: Term[], cur: string | null) => list.filter((t) => !t.archived_at || t.id === cur);
-              return (
-                <tr key={x.id} className={x.archived_at ? 'archived-row' : undefined}>
-                  <td>
-                    <TextCell value={x.name} label={`Name of ${x.name}`} width={200} onSave={(v) => rename(x, v)} />
-                    <div className="row tight">
-                      {x.is_cardio && <span className="tag"><Heart /> Cardio</span>}
-                      {x.archived_at && <span className="tag">Archived</span>}
-                      {miss.length > 0 && <span className="tag on" title="The flag never blocks use of the exercise">Incomplete</span>}
-                      {dupes.has(x.id) && <span className="tag" title={`Looks like ${dupes.get(x.id)!.join(', ')}`}>Near-duplicate</span>}
-                    </div>
-                  </td>
-                  <td>
-                    <select aria-label={`Muscle group of ${x.name}`} className={!x.muscle_group_id && !x.is_cardio ? 'flag' : undefined} value={x.muscle_group_id ?? ''}
-                      onChange={(e) => e.target.value === NEW_TERM ? newTermFor(x, 'muscle_group') : update(x.id, { muscle_group_id: e.target.value || null, focus_id: null })}>
-                      <option value="">(empty)</option>
-                      {opt(muscles, x.muscle_group_id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-                      <option value={NEW_TERM}>New…</option>
-                    </select>
-                  </td>
-                  <td>
-                    <select aria-label={`Focus of ${x.name}`} value={x.focus_id ?? ''} disabled={!x.muscle_group_id}
-                      onChange={(e) => e.target.value === NEW_TERM ? newTermFor(x, 'focus') : update(x.id, { focus_id: e.target.value || null })}>
-                      <option value="">None</option>
-                      {foci.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-                      <option value={NEW_TERM}>New…</option>
-                    </select>
-                  </td>
-                  <td>
-                    <select aria-label={`Equipment of ${x.name}`} className={!x.equipment_id ? 'flag' : undefined} value={x.equipment_id ?? ''}
-                      onChange={(e) => e.target.value === NEW_TERM ? newTermFor(x, 'equipment') : update(x.id, { equipment_id: e.target.value || null })}>
-                      <option value="">(empty)</option>
-                      {opt(equipment, x.equipment_id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-                      <option value={NEW_TERM}>New…</option>
-                    </select>
-                  </td>
-                  <td>
-                    <select aria-label={`Unit of ${x.name}`} value={x.default_unit} disabled={!!x.is_cardio}
-                      onChange={(e) => update(x.id, e.target.value === 'bw' ? { default_unit: 'bw', assisted: false } : { default_unit: e.target.value })}>
-                      <option value="lb">lb</option><option value="kg">kg</option><option value="bw">bodyweight</option>
-                    </select>
-                  </td>
-                  <td><NumCell value={x.work_seconds} label={`Work seconds of ${x.name}`} min={5} max={600} onSave={(v) => update(x.id, { work_seconds: v })} /></td>
-                  <td><NumCell value={x.rest_seconds} label={`Rest seconds of ${x.name}`} min={0} max={600} onSave={(v) => update(x.id, { rest_seconds: v })} /></td>
-                  <td>
-                    <select aria-label={`Load count of ${x.name}`} value={x.load_count} disabled={!!x.is_cardio} onChange={(e) => update(x.id, { load_count: Number(e.target.value) })}>
-                      <option value={1}>1×</option><option value={2}>2×</option><option value={4}>4×</option>
-                    </select>
-                    {x.default_unit !== 'bw' && !x.is_cardio && (
-                      <label className="check"><input type="checkbox" checked={x.assisted} onChange={(e) => update(x.id, { assisted: e.target.checked })} /> Assisted</label>
-                    )}
-                  </td>
-                  <td><TextCell value={x.note} label={`Note of ${x.name}`} width={160} onSave={(v) => update(x.id, { note: v })} /></td>
-                  {TIERS.map(([tier, l]) => (
-                    <td key={tier}><TextCell value={data.alternates.find((a) => a.exercise_id === x.id && a.tier === tier)?.name ?? ''} label={`${l} of ${x.name}`} width={150} onSave={(v) => saveAlt(x, tier, v)} /></td>
-                  ))}
-                  <td>
-                    <div className="row tight">
-                      <button className="btn small" onClick={() => showInPanel(x.id)}>Details</button>
-                      <button className="btn small" onClick={() => archive(x, !x.archived_at)}>{x.archived_at ? 'Restore' : 'Archive'}</button>
-                    </div>
-                    {miss.length > 0 && <div className="muted">Empty: {miss.join(', ')}</div>}
-                  </td>
-                </tr>
-              );
-            })}
+            {rows.map((x) => (
+              <ExerciseRow key={x.id} x={x} terms={data.terms} like={dupes.get(x.id)?.join(', ') ?? ''} act={act}
+                bodyweight={altNames.get(`${x.id} bodyweight`) ?? ''} basicGym={altNames.get(`${x.id} basic_gym`) ?? ''} fullGym={altNames.get(`${x.id} full_gym`) ?? ''} />
+            ))}
           </tbody>
         </table>
       </div>
@@ -166,8 +113,90 @@ export default function Exercises() {
   );
 }
 
+/** What a row can do. One object for the life of the screen, so handing it over never makes a row redraw. */
+interface RowActions {
+  update: (id: string, patch: Record<string, unknown>) => Promise<void>; newTermFor: (x: Ex, kind: Term['kind']) => Promise<void>;
+  rename: (x: Ex, name: string) => Promise<void>; saveAlt: (x: Ex, tier: Tier, name: string) => Promise<void>;
+  archive: (x: Ex, on: boolean) => Promise<void>; showInPanel: (id: string) => void;
+}
+
+// One exercise. Redrawn only when something it shows changes: with 240 exercises, redrawing every
+// row was about a third of the wait after an edit on a slow computer (23 Dec).
+const ExerciseRow = memo(function ExerciseRow({ x, terms, like, bodyweight, basicGym, fullGym, act }: {
+  x: Ex; terms: Term[]; like: string; bodyweight: string; basicGym: string; fullGym: string; act: RowActions;
+}) {
+  const alt: Record<Tier, string> = { bodyweight, basic_gym: basicGym, full_gym: fullGym };
+  const miss = missingFields(x);
+  const foci = terms.filter((t) => t.kind === 'focus' && t.parent_id === x.muscle_group_id && (!t.archived_at || t.id === x.focus_id));
+  const opt = (list: Term[], cur: string | null) => list.filter((t) => !t.archived_at || t.id === cur);
+  return (
+    <tr key={x.id} className={x.archived_at ? 'archived-row' : undefined}>
+      <td>
+        <TextCell value={x.name} label={`Name of ${x.name}`} width={200} onSave={(v) => act.rename(x, v)} />
+        <div className="row tight">
+          {x.is_cardio && <span className="tag"><Heart /> Cardio</span>}
+          {x.archived_at && <span className="tag">Archived</span>}
+          {miss.length > 0 && <span className="tag on" title="The flag never blocks use of the exercise">Incomplete</span>}
+          {like && <span className="tag" title={`Looks like ${like}`}>Near-duplicate</span>}
+        </div>
+      </td>
+      <td>
+        <select aria-label={`Muscle group of ${x.name}`} className={!x.muscle_group_id && !x.is_cardio ? 'flag' : undefined} value={x.muscle_group_id ?? ''}
+          onChange={(e) => e.target.value === NEW_TERM ? act.newTermFor(x, 'muscle_group') : act.update(x.id, { muscle_group_id: e.target.value || null, focus_id: null })}>
+          <option value="">(empty)</option>
+          {opt(terms.filter((t) => t.kind === 'muscle_group'), x.muscle_group_id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+          <option value={NEW_TERM}>New…</option>
+        </select>
+      </td>
+      <td>
+        <select aria-label={`Focus of ${x.name}`} value={x.focus_id ?? ''} disabled={!x.muscle_group_id}
+          onChange={(e) => e.target.value === NEW_TERM ? act.newTermFor(x, 'focus') : act.update(x.id, { focus_id: e.target.value || null })}>
+          <option value="">None</option>
+          {foci.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+          <option value={NEW_TERM}>New…</option>
+        </select>
+      </td>
+      <td>
+        <select aria-label={`Equipment of ${x.name}`} className={!x.equipment_id ? 'flag' : undefined} value={x.equipment_id ?? ''}
+          onChange={(e) => e.target.value === NEW_TERM ? act.newTermFor(x, 'equipment') : act.update(x.id, { equipment_id: e.target.value || null })}>
+          <option value="">(empty)</option>
+          {opt(terms.filter((t) => t.kind === 'equipment'), x.equipment_id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+          <option value={NEW_TERM}>New…</option>
+        </select>
+      </td>
+      <td>
+        <select aria-label={`Unit of ${x.name}`} value={x.default_unit} disabled={!!x.is_cardio}
+          onChange={(e) => act.update(x.id, e.target.value === 'bw' ? { default_unit: 'bw', assisted: false } : { default_unit: e.target.value })}>
+          <option value="lb">lb</option><option value="kg">kg</option><option value="bw">bodyweight</option>
+        </select>
+      </td>
+      <td><NumCell value={x.work_seconds} label={`Work seconds of ${x.name}`} min={5} max={600} onSave={(v) => act.update(x.id, { work_seconds: v })} /></td>
+      <td><NumCell value={x.rest_seconds} label={`Rest seconds of ${x.name}`} min={0} max={600} onSave={(v) => act.update(x.id, { rest_seconds: v })} /></td>
+      <td>
+        <select aria-label={`Load count of ${x.name}`} value={x.load_count} disabled={!!x.is_cardio} onChange={(e) => act.update(x.id, { load_count: Number(e.target.value) })}>
+          <option value={1}>1×</option><option value={2}>2×</option><option value={4}>4×</option>
+        </select>
+        {x.default_unit !== 'bw' && !x.is_cardio && (
+          <label className="check"><input type="checkbox" checked={x.assisted} onChange={(e) => act.update(x.id, { assisted: e.target.checked })} /> Assisted</label>
+        )}
+      </td>
+      <td><TextCell value={x.note} label={`Note of ${x.name}`} width={160} onSave={(v) => act.update(x.id, { note: v })} /></td>
+      {TIERS.map(([tier, l]) => (
+        <td key={tier}><TextCell value={alt[tier]} label={`${l} of ${x.name}`} width={150} onSave={(v) => act.saveAlt(x, tier, v)} /></td>
+      ))}
+      <td>
+        <div className="row tight">
+          <button className="btn small" onClick={() => act.showInPanel(x.id)}>Details</button>
+          <button className="btn small" onClick={() => act.archive(x, !x.archived_at)}>{x.archived_at ? 'Restore' : 'Archive'}</button>
+        </div>
+        {miss.length > 0 && <div className="muted">Empty: {miss.join(', ')}</div>}
+      </td>
+    </tr>
+  );
+});
+
 function AddExercise({ onDone, muscles, equipment, terms, named, userId, setMsg, reload }: {
-  onDone: (madeId: string | null) => void | Promise<void>; muscles: Term[]; equipment: Term[]; terms: Term[]; named: { id: string; name: string; archived: boolean }[]; userId: string; setMsg: (m: string) => void; reload: () => Promise<void> | void;
+  onDone: (madeId: string | null) => void | Promise<void>; muscles: Term[]; equipment: Term[]; terms: Term[]; named: { id: string; name: string; archived: boolean }[]; userId: string; setMsg: (m: string) => void; reload: (edited?: ListName[]) => Promise<void> | void;
 }) {
   const sb = browserClient();
   const [name, setName] = useState('');
@@ -186,7 +215,7 @@ function AddExercise({ onDone, muscles, equipment, terms, named, userId, setMsg,
     const r = await addTermInPlace(userId, terms, kind, kind === 'focus' ? mg : null);
     if (r && 'error' in r) { setMsg(r.error); return; }
     if (!r) return;
-    await reload();
+    await reload(['terms']);
     set(r.id);
   }
   async function save() {

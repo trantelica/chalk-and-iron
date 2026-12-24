@@ -54,7 +54,7 @@ export default function Workouts() {
       p_day_sets: daySets.map((d) => ({ campaign_day_id: d.campaignDayId, workout_item_id: d.workoutItemId, sets: d.sets })),
     });
     if (r.error) setMsg(plainError(r.error.message));
-    await reload();
+    await reload(r.error ? undefined : ['items']);
   }
   const patch = (i: number, p: Partial<WorkoutRow>) => save(rows.map((r, k) => (k === i ? { ...r, ...p } : r)));
 
@@ -63,7 +63,7 @@ export default function Workouts() {
     if (!name?.trim()) return;
     const r = await sb.from('workouts').insert({ user_id: data.userId, name: capitalizeName(name) }).select('id').single();
     if (r.error) { setMsg(plainError(r.error.message)); return; }
-    await reload(); setSel(r.data.id as string);
+    await reload(['workouts']); setSel(r.data.id as string);
   }
   async function copy() {
     if (!w) return;
@@ -76,14 +76,14 @@ export default function Workouts() {
       })));
       if (ins.error) setMsg(plainError(ins.error.message));
     }
-    await reload(); setSel(newId);
+    await reload(['workouts', 'items']); setSel(newId);
   }
   async function archive(on: boolean) {
     if (!w) return;
     if (on && usedBy(w.id) && !window.confirm(`"${w.name}" is still used by ${usedBy(w.id)} campaign day${usedBy(w.id) === 1 ? '' : 's'}. Those days keep running and show an Archived tag. Archive it?`)) return;
     const r = await sb.from('workouts').update({ archived_at: on ? new Date().toISOString() : null }).eq('id', w.id);
     if (r.error) setMsg(plainError(r.error.message));
-    await reload();
+    await reload(r.error ? undefined : ['workouts']);
   }
   async function addRow(exerciseId: string) {
     const ex = exById.get(exerciseId);
@@ -120,7 +120,7 @@ export default function Workouts() {
                 if (!v.trim()) return;
                 const r = await sb.from('workouts').update({ name: capitalizeName(v) }).eq('id', w.id);
                 if (r.error) setMsg(plainError(r.error.message));
-                await reload();
+                await reload(r.error ? undefined : ['workouts']);
               }} /></label>
               {w.archived_at && <span className="tag">Archived</span>}
               <button className="btn" onClick={() => archive(!w.archived_at)}>{w.archived_at ? 'Restore' : 'Archive'}</button>
