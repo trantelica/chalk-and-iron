@@ -777,7 +777,7 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 - [x] A set logged with no connection appears exactly once after reconnecting.
 - [x] A phone page that fails, or answers for someone signed out, is never kept as the saved copy; joining from an invite or a reset link clears the saved copies of whoever used the browser before.
 - [ ] On a device: on a weak connection, the home-screen app opens from its saved copy within about 3 seconds (`docs/SETUP.md` step CM).
-- [ ] On a device: Home opens from its saved copy at once, then shows what changed without being opened again (`docs/SETUP.md` step CX).
+- [x] On a device: Home opens from its saved copy at once, then shows what changed without being opened again (`docs/SETUP.md` step CX).
 - [x] On a device: the screen stays awake for a full session.
 
 ### Friends
