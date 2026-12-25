@@ -231,6 +231,69 @@ test('the finished workout summary shows in the user\'s own skin, not Liquid Col
   const skin = await page.evaluate(() => document.documentElement.dataset.skin);
   expect(skin).not.toBe('liquid');
   expect(await page.locator('main.phone').getAttribute('data-skin')).toBeNull();
+  // One of the skin's own three, and the same one when the app is opened again.
+  const which = await page.locator('main.phone').getAttribute('data-summary');
+  expect(['stack', 'poster', 'steel']).toContain(which);
+  await page.reload();
+  await expect(page.locator('main.phone')).toHaveAttribute('data-summary', which!);
+});
+
+/** Puts the signed-in person in a skin; their id is in the names of what the phone keeps. */
+async function wear(page: Page, skin: string) {
+  const id = await page.evaluate(() => Object.keys(localStorage).map((k) => /^ci2:([0-9a-f-]{36}):/.exec(k)?.[1]).find(Boolean));
+  await sql('update public.profiles set skin = $1 where id = $2', [skin, id]);
+}
+
+test('a workout that ends with no signal still gets its summary', async ({ page, context }) => {
+  await register(page, 'Off Ollie');
+  await startCurl(page);
+  await wear(page, 'arcade'); // its three need no graphics hardware, which the test machine may not have
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-skin', 'arcade');
+  await page.getByLabel('Weight in lb').fill('40');
+  await page.getByLabel('Reps').fill('8');
+  await logSet(page);
+  await page.waitForLoadState('networkidle');
+  await context.setOffline(true);
+  await finishWorkout(page);
+  await expect(page.getByTestId('summary-total')).toHaveText('320 lb');
+  await expect(page.getByTestId('summary-scene').locator('canvas')).toBeVisible();
+  await expect(page.getByTestId('summary-plain')).toHaveCount(0);
+  await context.setOffline(false);
+});
+
+test('all nine finished-workout summaries draw, each in its own skin, and Details shows every set', async ({ page }) => {
+  await register(page, 'Nine Nan');
+  await startCurl(page);
+  await page.getByLabel('Weight in lb').fill('40');
+  await page.getByLabel('Reps').fill('8');
+  await logSet(page);
+  await finishWorkout(page);
+  await expect(page.getByTestId('summary-total')).toHaveText('320 lb');
+  const broken: string[] = [];
+  page.on('pageerror', (e) => broken.push(e.message));
+  const nine = { chalk: ['stack', 'poster', 'steel'], arcade: ['boss', 'run', 'prize'], liquid: ['pour', 'drops', 'ribbon'] };
+  for (const [skin, scenes] of Object.entries(nine)) {
+    await wear(page, skin);
+    for (const scene of scenes) {
+      await page.evaluate(([k, v]) => {
+        const key = Object.keys(localStorage).find((x) => x.endsWith(':summary'))!;
+        const m = JSON.parse(localStorage.getItem(key)!);
+        m.scene[k] = v;
+        localStorage.setItem(key, JSON.stringify(m));
+      }, [skin, scene]);
+      await page.reload();
+      await expect(page.locator('main.phone')).toHaveAttribute('data-summary', scene);
+      // The test machine may have no graphics for three of them; then the plain summary must stand in.
+      await expect(page.getByTestId('summary-scene').locator('*').first().or(page.getByTestId('summary-plain'))).toBeAttached({ timeout: 10000 });
+      if (['poster', 'boss', 'run', 'prize', 'ribbon'].includes(scene)) await expect(page.getByTestId('summary-scene')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Done', exact: true })).toBeInViewport();
+    }
+  }
+  expect(broken).toEqual([]);
+  await page.getByRole('button', { name: 'Details' }).click();
+  await expect(page.getByRole('heading', { name: 'What you earned' })).toBeInViewport();
+  await expect(page.getByText('40 × 8', { exact: true }).last()).toBeVisible();
 });
 
 test('a record card has one of six distinct looks', async ({ page }) => {

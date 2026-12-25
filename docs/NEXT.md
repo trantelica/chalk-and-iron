@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 24 December 2026 (both speed-ups are live and step CX has passed in full).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 24 December 2026 (the nine finished-workout summaries are built).
 
 ## Now
 
@@ -13,13 +13,15 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
+- **The nine finished-workout summaries** (Nate chose all nine, 24 Dec; each skin picks at random from its own three): built on `feat/workout-summaries`, not merged. After his yes to merging: step CY on his iPhone (`docs/SETUP.md` section 67). They have never run on a real iPhone, so smoothness and battery are what to look for.
+
 - **The fresh check of items 7 to 12** (22 Dec): ready to accept, nothing must be fixed. Nate approved fixing both should-fix points (22 Dec): both are fixed in #153 (no database change, no check for Nate: step CW, none needed). Nate said yes to merge and **waived the second fresh check** of these fixes (22 Dec: "Yes, as recommended"), so **fix-order items 7 to 12 are accepted**. What comes next is Nate's call: the later ideas below.
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
 
 ## Open items
 
-- **New ideas (Nate, 24 Dec), on the list only, no work started:** daily steps, body weight, exercise and form help in the app, and a spectacular, dynamic end-of-workout summary. Listed in `docs/SPEC.md` Section 10, Later enhancements.
+- **New ideas (Nate, 24 Dec), on the list only, no work started:** daily steps, body weight, exercise and form help in the app. Listed in `docs/SPEC.md` Section 10, Later enhancements.
 
 - **Later idea (item 7a, 20 Dec):** the coach connector knows nothing of the tour or tips. It could one day read which tips were shown, so the coach does not explain what the person already found. Not built.
 

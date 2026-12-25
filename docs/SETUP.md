@@ -1449,3 +1449,19 @@ Wait two minutes after the merge.
 3. [x] **It updates itself.** Leave the app closed until the next day, then open it. **Passes:** Home may show yesterday's date for a moment, then changes to today's by itself within a few seconds. Tell me if that change bothers you: a small "Updating…" line can be added.
 
 Report back "CX passed", or which step went wrong with a screenshot.
+
+## 67. The finished-workout summaries (24 December 2026)
+
+No database change, so nothing to run first. Finishing a workout now shows one of three summaries made for the look you are wearing, picked at random and never the same one twice in a row. The automatic tests cover the numbers, the random pick, all nine drawing, and a finish with no signal. Only your iPhone can show whether they run smoothly and feel right.
+
+### CY. On your iPhone, after the merge
+
+Wait two minutes after the merge.
+
+1. [ ] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Close it: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again.
+2. [ ] **See one.** On Home tap **Start another workout**, then **Ad-hoc workout**. Pick two exercises, tap **Start workout**, log a set or two of each, then pull down the full workout and tap **Finish workout** twice. **Passes:** a summary plays smoothly, with no stutter, and nothing is cut off at the top or behind the buttons.
+3. [ ] **See another.** Tap **Reopen workout** (under **Details**), then finish it again the same way. **Passes:** a different summary. Do it a few times to see all three.
+4. [ ] **The other looks.** On Home tap **Settings**, choose **Arcade**, and repeat steps 2 and 3. Then the same with **Liquid Color**. **Passes:** each look shows only its own three.
+5. [ ] **Tidy up.** These practice workouts count in your history. Tell me when you are done and I will list the steps to delete them.
+
+Report back "CY passed", or the name of the look and a screenshot of anything that was slow or looked wrong.

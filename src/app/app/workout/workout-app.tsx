@@ -34,6 +34,9 @@ import {
   type RecordType, type SetType,
 } from '@/rules/workout';
 import { useCelebrations } from './celebrations';
+import { WorkoutSummary } from './summary/summary';
+import { readyScenes } from './summary/scenes';
+import { skinOf } from '@/rules/summary';
 import { missingFields, suggestSwapMade, type Tier, type VocabTerm } from '@/rules/swap-made';
 import type { TodayWorkout } from '@/rules/today';
 import { replayAccepted, type ExerciseFacts } from '@/rules/today-change';
@@ -319,6 +322,9 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     return () => clearInterval(t);
   }, [commit]);
 
+  // The finished-workout summaries are fetched while the workout runs, in case it ends with no signal.
+  useEffect(() => { if (activeId) readyScenes(skinOf(document.documentElement.dataset.skin)); }, [activeId]);
+
   // The screen stays awake during a session, and asks again whenever the app returns to the screen.
   useEffect(() => {
     if (!active) return;
@@ -534,7 +540,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     return (
       <>
         <StartScreen
-          totalsUnit={totalsUnit} userId={userId} onTotalsUnit={setTotalsUnit}
+          totalsUnit={totalsUnit} userId={userId} onTotalsUnit={setTotalsUnit} history={history}
           exercises={exercises} workouts={workouts} libById={libById}
           summary={sess && sess.endedAt !== null ? sess : null} lastDone={lastDone} now={now} syncLine={syncLine}
           saved={sync.state === 'saved'}
@@ -1431,9 +1437,10 @@ export function workoutChooser(workouts: LibWorkout[], query: string): { title: 
 }
 
 // ------------------------------------------------------------------ start and finish
-function StartScreen({ totalsUnit, userId, onTotalsUnit, exercises, workouts, libById, summary, lastDone, now, syncLine, saved, onDismiss, onReopen, onStart, alerts, today, replaced }: {
+function StartScreen({ totalsUnit, userId, onTotalsUnit, history, exercises, workouts, libById, summary, lastDone, now, syncLine, saved, onDismiss, onReopen, onStart, alerts, today, replaced }: {
   /** The account's totals unit (Settings): the workout's volume shows in it. */
   totalsUnit: WeightUnit; userId: string; onTotalsUnit: (u: WeightUnit) => void;
+  history: History;
   exercises: LibExercise[]; workouts: LibWorkout[]; libById: Map<string, LibExercise>;
   summary: Session | null; lastDone: Session | null; now: number; syncLine: React.ReactNode; saved: boolean;
   onDismiss: () => void; onReopen: (s: Session) => void; onStart: (name: string, plan: PlanItem[], workoutId?: string | null) => void;
@@ -1450,27 +1457,12 @@ function StartScreen({ totalsUnit, userId, onTotalsUnit, exercises, workouts, li
   const chooser = workoutChooser(workouts, wq);
 
   if (summary) {
-    const eff = efficiencyOf(summary, now);
-    const vol = volumeOf(summary);
-    const recs = Object.values(summary.exercises).flatMap((x) => x.logs.filter((l) => l.records.length).map((l) => `${x.name}: ${RECORD_LABEL[celebrationName(l.records) as RecordType]}`));
-    const total = summary.endedAt ? readClock(summary.clock, summary.endedAt) : 0;
     return (
-      <main className="phone">
-        <div className="lab">Workout complete</div>
-        <h1 className="ex-name"><Marquee text={summary.name} /></h1>
-        <div className="row spread"><span className="lab">Weights</span><ShowUnitToggle unit={totalsUnit} userId={userId} onChange={onTotalsUnit} /></div>
-        <div className="grid3">
-          <div><span className="lab">Time</span><b>{mmss(total)}</b></div>
-          <div><span className="lab">Efficiency</span><b>{eff === null ? 'n/a' : `${eff}%`}</b></div>
-          <div><span className="lab">Volume</span><b>{totalText(vol.lb, totalsUnit)}{vol.bw ? ` · ${vol.bw} BW` : ''}</b></div>
-        </div>
-        <div className="lab">Records</div>
-        {recs.length ? recs.map((r) => <div key={r}>{r}</div>) : <div className="muted">None today</div>}
-        {summary.finishReason === 'auto' && <div className="muted">This workout finished by itself after 30 minutes with nothing logged. It ends at your last logged step.</div>}
-        {syncLine}
-        <button className="btn primary" onClick={onDismiss}>Done</button>
-        {canReopen(summary, now) && <button className="btn" onClick={() => onReopen(summary)}>Reopen workout</button>}
-      </main>
+      <WorkoutSummary
+        key={`${summary.id}:${summary.endedAt}`} s={summary} history={history} userId={userId}
+        unit={totalsUnit} onUnit={onTotalsUnit} syncLine={syncLine}
+        onDone={onDismiss} onReopen={canReopen(summary, now) ? () => onReopen(summary) : null}
+      />
     );
   }
 

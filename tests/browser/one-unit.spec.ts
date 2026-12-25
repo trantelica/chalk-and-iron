@@ -50,12 +50,12 @@ test('a kilograms account sees kg in Stats, the total and the planner, while typ
   await page.getByRole('dialog', { name: 'Full workout' }).getByRole('button', { name: 'Finish workout' }).click();
   await page.getByRole('button', { name: 'Finish workout' }).last().click();
   await expect(page.getByText('Workout complete')).toBeVisible();
-  await expect(page.getByText('454 kg')).toBeVisible();
+  await expect(page.getByTestId('summary-total')).toHaveText('454 kg');
   // The summary has the same toggle.
   await page.getByRole('group', { name: 'Show weights in' }).getByRole('button', { name: 'lb', exact: true }).click();
-  await expect(page.getByText('1,000 lb')).toBeVisible();
+  await expect(page.getByTestId('summary-total')).toHaveText('1,000 lb');
   await page.getByRole('group', { name: 'Show weights in' }).getByRole('button', { name: 'kg', exact: true }).click();
-  await expect(page.getByText('454 kg')).toBeVisible();
+  await expect(page.getByTestId('summary-total')).toHaveText('454 kg');
   await expect.poll(async () => (await profileRow(email)).totals_unit).toBe('kg');
   await page.getByRole('button', { name: 'Done' }).click();
 

@@ -17,7 +17,7 @@ The tappable prototype is the reference for look, layout and interaction: `proto
 3. **The library is never changed by use.** A workout never alters an exercise. A campaign never alters a workout. Day-level changes live on the campaign day only.
 4. **One canonical unit.** Weights are stored in pounds. Each weight is entered in that exercise's own unit (its Enter in setting). Everything shown afterward (graphs, records, history, totals) is in the account's Show weights in unit. The display setting never changes the unit you enter in. (Nate, 20 Dec)
 5. **The app owns the history.** Every set ever logged stays in the app database. The LLM reads it through the connector and holds no data of record.
-6. **One layout, many skins.** Themes change colors, fonts, corners and backgrounds. They never move or resize elements.
+6. **One layout, many skins.** Themes change colors, fonts, corners and backgrounds. They never move or resize elements. One screen is excepted: the finished-workout summary, where each skin has its own three designs (Nate, 24 Dec 2026; Section 6, Celebrations).
 7. **No hard-coded colors or fonts.** Every visual value comes from a theme token.
 8. **Built for non-technical people.** No keys, config files or developer steps for a friend joining. Setup happens in a browser with plain instructions.
 
@@ -455,9 +455,12 @@ The main button reads Start exercise, then Log set, then Next exercise, then Fin
 - After Accept, a banner confirms what changed and what did not.
 - While a workout is running, a highlighted **‹ Workout** button sits beside Home at the top, and a **Back to my workout** bar with the workout's name stays pinned to the bottom of the screen (Nate, 12 Dec: one button under the heading was easy to miss). Both only go back to the workout; they work with no connection.
 
-### Phone: workout complete (prototyped)
+### Phone: workout complete (redesigned, Nate, 24 Dec)
 
-- Shows time, efficiency, volume and the records set.
+- The first screen is one of the skin's three summaries (Section 6, "The workout is finished"). Each shows the workout's name, the total moved, how it compares with last time, the records, time, efficiency and sets done, and each answers to touch.
+- **Details** scrolls to the full list: what was earned (records with the number they beat, every set done, ahead of the clock, exercises that moved more than last time), then every set of every exercise, the Show: lb | kg toggle, and Reopen workout. **Done** stays in reach throughout.
+- The total counts weight moved; if none was moved, reps; if it was all cardio, minutes. Bodyweight reps are never added to pounds.
+- "Last time" is each exercise's latest earlier workout, added up. It shows only when every exercise counted has one. A workout cut short says how many of the planned sets were done instead.
 - The session is saved and appears in History.
 
 ### Phone: new screens
@@ -557,7 +560,7 @@ The tips' order above is their priority when two could show at once.
 
 ## 6. Theming and celebrations
 
-A theme is a set of token values applied to one fixed layout. Switching theme is instant and changes no positions or sizes.
+A theme is a set of token values applied to one fixed layout. Switching theme is instant and changes no positions or sizes. The finished-workout summary is the one exception (see Celebrations).
 
 ### Tokens
 
@@ -607,11 +610,27 @@ The accent overrides the skin's own default. Text on any accent is near-black.
 | --- | --- |
 | A set is logged | A big, dense cloud of chalk smoke billows up from the main button: many large, soft, overlapping wisps with many fine specks, and no round balls, lingering for about one to two seconds, then fading. Its size varies from set to set (Nate, 2 Dec; bigger and denser, no balls, Nate, 3 Dec) |
 | A record is set | The screen cracks and shakes, then opens to a record card in the Arcade skin with color-cycling text. There are six looks, each with its own crack, backdrop and way the name arrives, so they are easy to tell apart. It clears itself in about three seconds |
-| The workout is finished | The summary appears in the user's own chosen skin, with its layout unchanged (Nate, 2 Dec: skins are rewards to unlock, not the look of a celebration). The record card stays in Arcade |
+| The workout is finished | One of three summaries made for the user's own chosen skin, picked at random and never the same one twice in a row (Nate, 24 Dec). The nine are listed below. The record card stays in Arcade (Nate, 2 Dec) |
 
+The nine summaries (Nate, 24 Dec: "Arcade gets the Arcade 3 options, but randomly"):
+
+| Skin | Summary | What it is |
+| --- | --- | --- |
+| Chalk and Iron | The Stack | Each exercise drops as an iron plate, as thick as the weight it moved; a record lands glowing. Drag to spin, tap a plate for its sets |
+| Chalk and Iron | The Poster | The workout slams in as a printed fight poster, then settles into one line per exercise, as tall as the weight it moved. Tap a line for its sets |
+| Chalk and Iron | The Steel | The results are stamped in steel under chalk. Wipe it off with a finger, or it clears itself |
+| Arcade | Boss Fight | A boss with one hit point per planned set. Every set hits him, a record is a critical hit, and finishing every set knocks him out |
+| Arcade | Level Run | Each set is a platform. The runner crosses them, taking coins for sets and stars for records. Slide along the bars to visit any set |
+| Arcade | Prize Machine | Each set is a ball in the machine and each accomplishment a prize it pays out |
+| Liquid Color | The Pour | Each exercise pours in as a layer, as deep as the weight it moved. Records float as pearls; tap one to read it |
+| Liquid Color | The Drops | One great drop divides into the exercises, each as big as what it moved. Drag them, tap one to open it |
+| Liquid Color | The Ribbon | The workout as a length of silk, from start to finish, swelling where the most was moved. Run a finger along it to read each set |
+
+- Coming back to the same finished workout shows the same summary. Finishing it again picks another.
+- A phone that cannot draw a summary, or has not fetched it, shows a plain one with the same numbers.
 - Celebrations vary and never play identically twice in a row.
 - They never block input. The user can keep tapping through any of them.
-- With reduced motion turned on in iOS, smoke and shake are off and the record card fades in and out.
+- With reduced motion turned on in iOS, smoke and shake are off, the record card fades in and out, and a finished-workout summary opens already settled, with nothing flying about.
 
 ## 7. Phased roadmap
 
@@ -769,6 +788,8 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 
 - [x] Switching skins changes no element's position or size on the active workout screen (browser test `tests/browser/theming.spec.ts`; stage 5E).
 - [x] No color or font value appears outside the theme token files.
+- [x] A finished workout shows one of its skin's own three summaries, never the same one twice in a row, and the same one when the app is opened again. All nine draw, including when the workout ends with no signal.
+- [ ] On a device: the summaries play smoothly and read well on the iPhone (`docs/SETUP.md` step CY).
 - [x] With reduced motion on, no dust or shake plays.
 
 ### Resilience
@@ -920,4 +941,3 @@ These rules settle what happens outside the normal path. Nate decided them in re
   - **Daily steps:** a step count for each day. To work out: typed in by hand, or read from the phone. A web app on iPhone cannot read Apple Health directly, so reading it would need another route.
   - **Body weight:** logging body weight over time, with a graph, and the coach able to read it.
   - **Exercise and form help in the app:** how to do each exercise, form cues and explanations, shown in the app. Written or picture content, not an AI call (Section 1).
-  - **A spectacular, dynamic end-of-workout summary:** a much richer, livelier Workout complete screen than today's (Section 6, "The workout is finished").
