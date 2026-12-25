@@ -1,0 +1,205 @@
+/* The finished-workout summaries (spec Section 6, "The workout is finished";
+   src/app/app/workout/summary/). The one screen whose layout differs by skin
+   (Nate, 24 Dec 2026). Each summary's rules start with its own class, .s-boss
+   and so on, never with the skin. Colors and fonts are theme tokens. */
+.phone.sum { padding: env(safe-area-inset-top, 0px) 0 0; gap: 0; font-variant-numeric: tabular-nums; --bar-height: calc(116px + env(safe-area-inset-bottom, 0px)); }
+.sum :is(p, ul) { margin: 0; padding: 0; list-style: none; }
+.sum small { font-size: inherit; }
+.sum-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sum-first { position: relative; container-type: inline-size; height: calc(100dvh - env(safe-area-inset-top, 0px) - var(--bar-height)); min-height: 480px; overflow: clip; }
+.sum-first button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sum-first :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sum-first .cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.sum-first .d { font-family: var(--display-font); font-weight: var(--display-weight); text-transform: var(--display-case); }
+.sum-first .print { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; line-height: 22px; white-space: nowrap; }
+.sum-first .title { overflow-wrap: anywhere; }
+
+/* Last on the page and stuck to the bottom of the screen, so Done is always in reach; the save status sits with it. */
+.sum-act { position: sticky; bottom: 0; z-index: 20; min-height: var(--bar-height); padding: 6px 14px calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+.sum-act::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent, var(--sheet) 20px); }
+.sum-act .sync-line { font-size: 14px; line-height: 18px; text-align: center; text-wrap: balance; }
+.sum-act .row { flex-wrap: nowrap; }
+.sum-act .btn { min-height: 54px; }
+
+.sum-more { margin-top: var(--bar-height); padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 12px; background: var(--surface); scroll-margin-top: env(safe-area-inset-top, 0px); }
+.sum-more h2 { margin: 14px 0 0; font-family: var(--display-font); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: 0; color: var(--text); font-size: 24px; line-height: 1.15; }
+.sum-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.sum-wins li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 13px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.sum-wins b { font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+.sum-value { font-family: var(--display-font); font-weight: var(--display-weight); font-size: 22px; line-height: 1.1; text-align: right; white-space: nowrap; }
+.sum-note, .sum-was { font-size: 14px; color: var(--muted-text); }
+.sum-was { text-align: right; }
+.sum-wins .record .sum-value { color: var(--accent); }
+.sum-ex { border-top: 1px solid var(--line); padding: 12px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.sum-ex-name { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.sum-ex-name b { overflow-wrap: anywhere; }
+.sum-ex-name span { font-size: 14px; color: var(--muted-text); white-space: nowrap; }
+.sum-sets { display: flex; flex-wrap: wrap; gap: 6px; }
+.sum-sets li { border: 1px solid var(--line); border-radius: min(10px, var(--radius-small)); padding: 5px 9px; font-size: 14px; }
+.sum-sets .warm { border-style: dashed; color: var(--muted-text); }
+.sum-sets .record { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.sum-more > .btn { margin-top: 12px; }
+
+.sum-plain { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 16px; font-size: 24px; }
+.sum-plain-number { font-size: min(26cqw, 108px); line-height: 1; }
+.sum-plain-number small { font-size: 0.34em; margin-left: 0.15em; }
+.sum-plain p { font-size: 16px; }
+
+/* ---- Chalk and Iron: The Stack */
+.s-stack .cv { cursor: grab; }
+.s-stack .top { position: absolute; inset: 12px 16px auto; pointer-events: none; z-index: 2; }
+.s-stack .title { font-size: 34px; line-height: 1.1; }
+.s-stack .total { font-size: min(27cqw, 112px); line-height: 0.98; margin-top: 2px; white-space: nowrap; }
+.s-stack .total small { font-size: 0.34em; margin-left: 0.15em; }
+.s-stack .tags button { position: absolute; left: 0; top: 0; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; opacity: 0; transition: opacity 0.35s; will-change: transform; }
+.s-stack .tags button.on { opacity: 1; }
+.s-stack .top p { margin-top: 5px; }
+.s-stack .tags i { width: 20px; height: 2px; background: var(--border); }
+.s-stack .tags b { font-size: 17px; font-weight: 400; line-height: 1; letter-spacing: 0.3px; text-shadow: 0 0 6px var(--sum-night), 0 0 2px var(--sum-night); }
+.s-stack .tags span { font-size: 13px; color: var(--muted-text); text-shadow: 0 0 4px var(--sum-night); }
+.s-stack .tags .hot i { background: var(--accent); }
+.s-stack .tags .hot b { color: var(--accent); }
+.s-stack .tags [aria-pressed='true'] i { width: 30px; height: 4px; background: var(--text); }
+.s-stack .plate { position: absolute; inset: auto 0 0; padding: 26px 16px 4px; z-index: 3; background: linear-gradient(transparent, color-mix(in srgb, var(--sum-night) 88%, transparent) 24%); }
+.s-stack .plate > div { font-size: 22px; line-height: 1.15; display: flex; justify-content: space-between; gap: 12px; }
+.s-stack .plate > div span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-stack .plate .hot, .s-stack .plate > div span + span { color: var(--accent); white-space: nowrap; }
+.s-stack .plate p { font-size: 15px; height: 44px; line-height: 22px; overflow: hidden; color: var(--muted-text); }
+
+/* ---- Chalk and Iron: The Poster */
+.s-poster { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.s-poster svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; font-family: var(--display-font); text-transform: uppercase; }
+.s-poster text { fill: currentColor; }
+.s-poster line { stroke: currentColor; }
+.s-poster .line { position: absolute; left: 0; width: 100%; border: 0; padding: 0; background: none; }
+.s-poster .line svg { overflow: visible; }
+.s-poster .line.hot { background: var(--accent); color: var(--on-accent); }
+.s-poster .facts { position: absolute; inset: auto 14px 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; font: 700 15px/1.3 var(--body-font); text-align: left; opacity: 0; transition: opacity 0.2s; max-height: 68px; overflow: hidden; }
+.s-poster .open .facts { opacity: 1; }
+.s-poster .facts em { font-style: normal; flex-basis: 100%; font-weight: 400; }
+.s-poster .cut { position: absolute; inset: 0; overflow: hidden; z-index: 3; pointer-events: none; }
+.s-poster .print { position: absolute; inset: auto 16px 0; font-weight: 700; }
+
+/* ---- Chalk and Iron: The Steel */
+.s-steel .hint { position: absolute; inset: auto 16px 6px; text-align: center; font-size: 15px; transition: opacity 0.5s; pointer-events: none; text-shadow: 0 1px 3px var(--sum-night); }
+.s-steel::after { content: ''; position: absolute; inset: auto 0 0; height: 44px; background: linear-gradient(transparent, var(--sum-night)); pointer-events: none; }
+.s-steel .hint { z-index: 1; }
+.s-steel .bits { pointer-events: none; }
+
+/* ---- Arcade: Boss Fight */
+.s-boss .top { position: absolute; inset: 14px 16px auto; pointer-events: none; }
+.s-boss .name { font-size: 24px; line-height: 1.1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.s-boss .name .title { min-width: 0; flex: 1; }
+.s-boss .name .left { font: 700 15px var(--body-font); white-space: nowrap; }
+.s-boss .health { display: flex; gap: 3px; height: 22px; margin-top: 9px; padding: 4px; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+.s-boss .health i { flex: 1; border-radius: 3px; background: var(--secondary-accent); transition: transform 0.25s, background 0.1s; }
+.s-boss .health i.off { background: transparent; transform: scaleY(0.2); }
+.s-boss .end { position: absolute; inset: auto 16px 6px; text-align: center; opacity: 0; transform: translateY(16px); transition: opacity 0.3s, transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); pointer-events: none; }
+.s-boss .end.on { opacity: 1; transform: none; }
+.s-boss .verdict { font-size: clamp(34px, 11.6cqw, 46px); line-height: 1; color: var(--accent); text-shadow: 0 4px 0 var(--sum-ink); }
+.s-boss .damage { font-size: 24px; line-height: 1.15; margin-top: 10px; }
+.s-boss .end p { font-size: 15px; }
+.s-boss .stars { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.s-boss .stars li { flex: 1; max-width: 120px; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 4px 9px; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.s-boss .stars svg { display: block; margin: 0 auto 4px; width: 34px; height: 34px; fill: var(--accent); stroke: var(--sum-ink); stroke-width: 1.6; stroke-linejoin: round; }
+.s-boss .print { margin-top: 12px; font-weight: 700; justify-content: center; gap: 18px; font-size: 14px; }
+
+/* ---- Arcade: Level Run */
+.s-run { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: 12px; padding: 14px 16px 6px; }
+.s-run .top, .s-prize .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.s-run .top > :first-child, .s-prize .top > :first-child { min-width: 0; flex: 1; }
+.s-run .title, .s-prize .title { font-size: 24px; line-height: 1.1; }
+.s-run .top p, .s-prize .top p { font-size: 15px; }
+.s-run .score, .s-prize .score { font-size: 26px; line-height: 1.05; color: var(--accent); text-align: right; white-space: nowrap; }
+.s-run .score small, .s-prize .score small { display: block; font: 700 14px/1.3 var(--body-font); color: var(--text); }
+.s-run .world { position: relative; border: 3px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--sum-sky-1); }
+.s-run .cv { image-rendering: pixelated; }
+.s-run .banner-text { position: absolute; inset: 14px 10px auto; text-align: center; font-size: 24px; line-height: 1.1; color: var(--accent); text-shadow: 0 3px 0 var(--sum-ink), 2px 0 0 var(--sum-ink), -2px 0 0 var(--sum-ink), 0 -2px 0 var(--sum-ink); pointer-events: none; }
+.s-run .banner-text small { display: block; font-size: 17px; color: var(--sum-white); margin-top: 4px; }
+.s-run .about { background: var(--surface); border-radius: var(--radius-small); padding: 10px 14px; min-height: 68px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; }
+.s-run .about b { font-size: 17px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-run .about span { font-size: 20px; white-space: nowrap; }
+.s-run .about span.hot { color: var(--accent); }
+.s-run .about span.long { font-size: 14px; }
+.s-run .about small { font-size: 14px; color: var(--muted-text); grid-column: 1 / -1; }
+.s-run .map { display: flex; align-items: flex-end; gap: 2px; height: 76px; position: relative; touch-action: pan-y; cursor: ew-resize; }
+.s-run .map i { flex: 1; min-width: 1px; background: var(--sum-block); border-radius: 4px 4px 0 0; }
+.s-run .map i.gap { margin-left: 5px; }
+.s-run .map i.hot { background: var(--accent); }
+.s-run .map i.ahead { background: none; border: 2px dashed var(--line); border-bottom: 0; }
+.s-run .map i.on { background: var(--border); }
+.s-run .map i.hot.on { background: var(--sum-white); }
+.s-run .print { font-weight: 700; }
+
+/* ---- Arcade: Prize Machine */
+.s-prize .top { position: absolute; inset: 14px 16px auto; pointer-events: none; }
+.s-prize .turn { position: absolute; width: 88px; height: 88px; margin: -44px; border: 0; border-radius: 50%; background: none; }
+.s-prize .shelf { position: absolute; inset: auto 16px 34px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.s-prize .shelf li { height: 74px; border-radius: var(--radius-small); border: 2px dashed var(--line); display: grid; place-content: center; justify-items: center; text-align: center; overflow: hidden; }
+.s-prize .shelf li.on { border: 2px solid var(--border); background: var(--surface); box-shadow: 0 4px 0 var(--sum-ink); animation: prize-in 0.38s cubic-bezier(0.2, 1.7, 0.4, 1); }
+.s-prize .shelf li.record { background: var(--accent); border-color: var(--sum-white); color: var(--on-accent); }
+.s-prize .shelf b { font-weight: 400; font-size: 19px; line-height: 1.15; white-space: nowrap; }
+.s-prize .shelf .up b { font-size: 16px; line-height: 1.4; }
+.s-prize .shelf span { font-size: 12px; font-weight: 700; line-height: 1.25; max-width: 100%; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes prize-in { from { transform: scale(1.5) rotate(-8deg); } }
+.s-prize .print { position: absolute; inset: auto 16px 4px; font-weight: 700; }
+.s-prize .ticket { position: absolute; left: 50%; top: 0; width: min(300px, 82%); translate: -50% 0; padding: 20px 16px 18px; text-align: center; border-radius: 24px; border: 4px solid var(--sum-ink); background: var(--sum-white); color: var(--on-selected); box-shadow: 0 9px 0 var(--sum-ink); pointer-events: none; visibility: hidden; }
+.s-prize .ticket.record { background: var(--accent); color: var(--on-accent); }
+.s-prize .ticket b { display: block; font-weight: 400; font-size: 38px; line-height: 1.05; white-space: nowrap; }
+.s-prize .ticket strong { display: block; font-size: 19px; line-height: 1.2; margin-top: 8px; overflow-wrap: anywhere; }
+.s-prize .ticket span { font-size: 15px; }
+
+/* ---- Liquid Color: The Pour */
+.s-pour .top { position: absolute; inset: 16px 18px auto; pointer-events: none; }
+.s-pour .title, .s-drops .title, .s-ribbon .title { font-size: 30px; line-height: 1.1; }
+.s-pour .total { font-size: min(19cqw, 78px); line-height: 1; letter-spacing: -0.03em; margin-top: 4px; white-space: nowrap; }
+.s-pour .total small { font-size: 0.36em; letter-spacing: 0; margin-left: 0.2em; }
+.s-pour .top p { font-size: 17px; min-height: 25px; }
+.s-pour .layers li { position: absolute; left: 18px; right: 18px; display: flex; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 700; line-height: 22px; opacity: 0; transition: opacity 0.5s; pointer-events: none; text-shadow: 0 1px 5px var(--sum-deep); }
+.s-pour .layers li.on { opacity: 1; }
+.s-pour .layers span { white-space: nowrap; }
+.s-pour .layers span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.s-pour .mark { z-index: 2; position: absolute; left: 0; right: 0; border-top: 2px dashed color-mix(in srgb, var(--sum-white) 73%, transparent); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.s-pour .mark span { position: absolute; left: 50%; top: -12px; translate: -50% 0; padding: 0 11px; border-radius: 99px; background: var(--sum-white); color: var(--sum-grape); font-size: 13px; line-height: 22px; font-weight: 700; }
+.s-pour .mark.on { opacity: 1; }
+.s-pour .pearls button { position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); padding: 0; border: 0; border-radius: 50%; text-align: center; font-size: 14px; line-height: 1.1; will-change: transform; text-shadow: 0 1px 4px var(--sum-deep);
+  background:
+    radial-gradient(circle at 32% 24%, var(--sum-white) 0 5%, color-mix(in srgb, var(--sum-white) 40%, transparent) 9%, transparent 26%),
+    radial-gradient(circle at 70% 82%, color-mix(in srgb, var(--sum-pearl-warm) 27%, transparent), transparent 38%),
+    radial-gradient(circle, transparent 52%, color-mix(in srgb, var(--sum-white) 44%, transparent) 70%),
+    color-mix(in srgb, var(--sum-white) 14%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sum-white) 69%, transparent), 0 8px 18px color-mix(in srgb, var(--sum-deep) 33%, transparent);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.s-pour .pearls b { display: block; font-size: 20px; line-height: 1.1; }
+.s-pour .pearls [aria-pressed='true'] { background: var(--sum-white); color: var(--sum-grape); text-shadow: none; }
+.s-pour .print { position: absolute; inset: auto 18px 8px; pointer-events: none; }
+
+/* ---- Liquid Color: The Drops */
+.s-drops .top { position: absolute; inset: 16px 18px auto; pointer-events: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: start; }
+.s-drops .total { font-size: 38px; line-height: 1; letter-spacing: -0.02em; text-align: right; white-space: nowrap; }
+.s-drops .total small { font-size: 0.5em; margin-left: 0.2em; }
+.s-drops .top p { font-size: 17px; grid-column: 1 / -1; margin-top: 4px; }
+.s-drops .names button { position: absolute; left: 0; top: 0; width: var(--w); height: var(--w); margin: calc(var(--w) / -2); padding: 0; border: 0; border-radius: 50%; background: none; display: grid; place-content: center; justify-items: center; text-align: center; line-height: 1.12; opacity: 0; transition: opacity 0.4s; touch-action: pan-y; text-shadow: 0 1px 6px var(--sum-deep); }
+.s-drops .names button.on { opacity: 1; }
+.s-drops .names span { font-size: var(--n); font-weight: 700; white-space: nowrap; }
+.s-drops .names b { font-size: var(--f); letter-spacing: -0.02em; white-space: nowrap; }
+.s-drops .names small { max-width: 200px; font-size: 14px; line-height: 1.35; display: none; }
+.s-drops .names [aria-pressed='true'] small { display: block; }
+.s-drops .names [aria-pressed='true'] span { font-size: 19px; }
+.s-drops .print { position: absolute; inset: auto 18px 8px; }
+
+/* ---- Liquid Color: The Ribbon */
+.s-ribbon { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 10px; padding: 16px 18px 8px; }
+.s-ribbon .total { font-size: min(17cqw, 68px); line-height: 1.02; letter-spacing: -0.03em; white-space: nowrap; margin-top: 2px; }
+.s-ribbon .total small { font-size: 0.38em; letter-spacing: 0; margin-left: 0.2em; }
+.s-ribbon .top p { font-size: 17px; line-height: 23px; height: 46px; overflow: hidden; }
+.s-ribbon .silk { position: relative; margin: 0 -18px; cursor: ew-resize; touch-action: pan-y; }
+.s-ribbon .ends { position: absolute; inset: auto 18px 0; display: flex; justify-content: space-between; font-size: 14px; pointer-events: none; }
+.s-ribbon .list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 18px; }
+.s-ribbon .list button { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; font-size: 15px; text-align: left; }
+.s-ribbon .list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-ribbon .list b { white-space: nowrap; }
+.s-ribbon .list .on span { font-weight: 700; }
+.s-ribbon .list .hot b { background: var(--accent); color: var(--on-accent); border-radius: 99px; padding: 1px 9px; }
+/* The deepest layer runs on under the buttons. */
+.s-pour ~ .sum-act::before { background: linear-gradient(var(--sum-pour-1), var(--sum-deep)); opacity: 1; }

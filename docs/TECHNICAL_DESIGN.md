@@ -989,6 +989,7 @@ tokens/
   accents.json
   backgrounds.json
   fixed.json
+  summary.json
 ```
 
 ### A skin file
@@ -1053,6 +1054,7 @@ Every skin defines the same token names. Values below are the prototype's.
 - A chosen accent replaces the skin's `accent` and sets `on-accent` to near-black. No choice means the skin's own default.
 - `backgrounds.json` lists flat, steel plate, plate stack and chalkboard for the Chalk and Iron skin. Each names a pre-rendered image file and the few tokens it adjusts (muted text, line, border, sheet), as the prototype does. As built (stage 5E, changed 10 and 11 Dec 2026): the picture is folded into the `background` token, behind the base color (`url(...) center / cover, #base`), so only the Chalk and Iron skin with that `data-bg` ever shows it. All three are photos Nate chose, in `public/backgrounds/` (WebP, re-encoded 19 Dec at quality 75 to 78 with the same crop and colors; the pictures in `public/` went from 5.1 MB to 1.7 MB): the chalkboard (10 Dec; 1179 by 2096 pixels, the most an iPhone's 393-point screen needs at 3x), and steel plate (diamond tread with chalk handprints) and plate stack (11 Dec; 1125 by 2000 pixels, darkened to 45 and 65 per cent brightness so text reads over them). Each one's tokens are matched to its overall tint. The picture is painted on one fixed, click-through `body::before` behind the page (z-index −1), so it fills the screen at its own size and stays still while the page scrolls; painted on the page itself it was stretched to the page's whole length. The body keeps the same background underneath, for the edges an iPhone shows when a page is pulled past its end. The chalkboard's frame (`body::after`, `--frame`) was removed on 11 Dec.
 - `fixed.json` holds the single fixed color, the dial's overage red.
+- `summary.json` holds the colors only the finished-workout summaries use (the boss, the runner, the prize machine, the iron, the poured layers), as `--sum-…`. A test fails if a summary asks for one that is not there.
 - The record celebration's color cycle takes its colors from `accents.json`, so it adds no new colors.
 
 ### How tokens reach the screen
@@ -1062,7 +1064,15 @@ Every skin defines the same token names. Values below are the prototype's.
 - The planner uses the same tokens as the phone.
 - The layout's positions and sizes are written once, apart from the tokens, and never refer to a skin. Text sits in boxes of fixed height, so a skin with a larger heading size cannot push anything else. Text sizes may differ by skin, boxes keep fixed sizes, and nothing moves (decided 17 Nov, question 7).
 - The build fails if a color value or font name appears in any file outside `tokens/`.
-- The record card always shows in the Arcade skin, whichever skin the user has chosen. The finished-workout summary shows in the user's own chosen skin (Nate, 2 Dec: skins are rewards, not the look of a celebration). The per-user gate applies to what the user can select.
+- The record card always shows in the Arcade skin, whichever skin the user has chosen. The finished-workout summary shows in the user's own chosen skin (Nate, 2 Dec), and is the one screen whose layout differs by skin (Nate, 24 Dec; below). The per-user gate applies to what the user can select.
+
+### The finished-workout summaries (24 Dec 2026)
+
+- **What is worked out:** `src/rules/summary.ts` turns a finished session into totals, records with the number each beat, and the comparison with last time. It is pure and tested (`tests/rules/summary.test.ts`). The comparison is worked out once, at the finish, and kept on the phone, because the account's history soon holds this workout too.
+- **Which one shows:** `pickScene` takes one of the skin's three at random, never the last one shown on that phone. The choice is kept on the phone (`keyFor(userId, 'summary')`) with the finish it belongs to. No database change.
+- **How it is drawn:** each summary is one function in `src/app/app/workout/summary/`, given a small kit (`kit.ts`) with the numbers in the chosen unit, the skin's tokens, a frame loop that rests when hidden or scrolled away, and a clean stop. Names people typed are always escaped. The Stack uses three.js; The Steel, The Pour and The Drops use the phone's graphics chip directly; the rest are ordinary canvas or SVG.
+- **Weight and signal:** each summary's code loads on its own, so the workout screen does not carry it. While a workout runs, the phone fetches all three of its skin's, and the service worker keeps them, so a finish with no signal still gets one. If one cannot load within 2.5 seconds or cannot be drawn, the plain summary stands in.
+- **Reading it without seeing it:** the heading, the total, and the full lists below the first screen are ordinary text.
 
 ### The app icon
 

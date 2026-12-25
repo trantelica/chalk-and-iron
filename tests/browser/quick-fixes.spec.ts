@@ -121,7 +121,7 @@ test('volume shows in the totals unit, and Done on the finished workout goes Hom
   await page.getByRole('dialog', { name: 'Full workout' }).getByRole('button', { name: 'Finish workout' }).click();
   await page.getByRole('button', { name: 'Finish workout' }).last().click();
   await expect(page.getByText('Workout complete')).toBeVisible();
-  await expect(page.getByText('454 kg')).toBeVisible();
+  await expect(page.getByTestId('summary-total')).toHaveText('454 kg');
   await expect(page.getByText(/1,000 lb/)).toHaveCount(0);
   await page.getByRole('button', { name: 'Done' }).click();
   await expect(page).toHaveURL(/\/app$/);
