@@ -152,7 +152,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     name: 'get_campaign',
     title: 'Get campaign',
     description: [
-      'The active campaign (or one draft, by id): name, status, start and end dates, shifted weeks and every day with its date, workout, state (upcoming, done, missed or rest) and that day\'s overrides (for a cardio row: its minutes, distance and calories). It also lists the draft campaigns by id and name.',
+      'The active campaign (or one draft, by id): name, status, start and end dates, shifted weeks and every day with its date, workout, state (upcoming, done, missed or rest), done_on (the date it was really done, which can be another day) and that day\'s overrides (for a cardio row: its minutes, distance and calories). It also lists the draft campaigns by id and name.',
       'With no active campaign it says so, which is not an error. Read it before proposing a campaign or a change to one.',
       'If the campaign ends within 7 days, ask the user how it went before proposing the next one.',
       'What the Library designs and what Active runs: get_guide(\'ontology\').',

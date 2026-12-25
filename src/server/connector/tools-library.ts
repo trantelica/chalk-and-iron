@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { addDays, mondayOf, trainingDay } from '@/rules/days';
 import { rowBudget } from '@/rules/planner';
 import { overridePlan, planFromRow } from '@/rules/cardio';
-import { countsForDay } from '@/rules/campaign-run';
+import { doneOnDate } from '@/rules/campaign-run';
 import type { Caller } from './auth';
 import { ConnectorError } from './errors';
 import { nextInput, page, PAGE_SIZE, readNext } from './limits';
@@ -227,8 +227,7 @@ async function getCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
     loadExercises(c.db),
   ]);
   const today = trainingDay(new Date(), c.me.time_zone);
-  const dayDate = new Map(dates.map((d) => [d.dayId, d.date]));
-  const doneDays = new Set(sessions.filter((s) => { const dd = dayDate.get(s.campaign_day_id); return !!dd && countsForDay(s.local_date, dd, start); }).map((s) => s.campaign_day_id));
+  const doneOn = new Map(dates.map((d) => [d.dayId, doneOnDate(sessions.filter((s) => s.campaign_day_id === d.dayId), d.date, start)]));
   const ex = new Map<string, ExerciseRow>(exercises.map((e) => [e.id, e]));
   const workoutName = new Map(workoutsR.map((w) => [w.id, w.name]));
   const byDate = new Map(dates.map((d) => [d.date, d]));
@@ -245,14 +244,15 @@ async function getCampaign(c: Caller, a: z.infer<typeof campaignInput>) {
       shifts: shifts.map((s) => ({ blank_week_starts_on: s.blank_week_starts_on.slice(0, 10), made_by: s.made_by === 'user' ? 'user' : 'coach proposal' })),
       days: calendar.map((date) => {
         const d = byDate.get(date);
-        // done: a finished session of this day; missed: its date passed without one; rest: nothing planned.
+        // done: a finished session of this day, on done_on (another date when it was moved); missed: its date passed without one; rest: nothing planned.
         // A draft has not started, so none of its days are missed.
-        const state = !d ? 'rest' : doneDays.has(d.dayId) ? 'done' : date < today && camp.status !== 'draft' ? 'missed' : 'upcoming';
+        const state = !d ? 'rest' : doneOn.get(d.dayId) ? 'done' : date < today && camp.status !== 'draft' ? 'missed' : 'upcoming';
         return {
           date,
           week: d?.week ?? null,
           workout: d ? { id: d.workoutId, name: workoutName.get(d.workoutId) ?? null } : null,
           state,
+          done_on: d ? doneOn.get(d.dayId) ?? null : null,
           is_today: date === today,
           overrides: d ? overrides.filter((o) => o.campaign_day_id === d.dayId).map((o) => {
             const base = items.find((i) => i.id === o.workout_item_id);

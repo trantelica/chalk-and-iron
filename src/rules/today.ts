@@ -9,8 +9,8 @@
 //      overrides applied (the library workout itself is never changed);
 //   3. otherwise nothing: a rest day, or no active campaign.
 
-import { addDays, campaignPosition, mondayOf } from './days';
-import { countsForDay } from './campaign-run';
+import { addDays, campaignPosition, mondayOf, weekday } from './days';
+import { doneOnDate } from './campaign-run';
 import { overridePlan, planFromRow, type CardioPlan } from './cardio';
 
 export interface TodayItem {
@@ -46,7 +46,7 @@ export interface WorkoutItemRow {
   minutes?: number | null; distance?: number | string | null; distance_unit?: string | null; calories?: number | null;
 }
 export interface TodayPlanRow { id: string; local_date: string; workout_id: string | null; campaign_day_id: string | null; plan: unknown; consumed_at: string | null; created_at: string }
-export interface SessionRow { id: string; local_date: string; status: string; campaign_day_id: string | null; workout_name: string; finish_reason?: string | null }
+export interface SessionRow { id: string; local_date: string; status: string; campaign_day_id: string | null; workout_name: string; finish_reason?: string | null; /** Whether a set or cardio was logged in it. */ logged?: boolean }
 
 export interface TodayInput {
   date: string;
@@ -62,7 +62,15 @@ export interface TodayInput {
 
 export type DayState = 'done' | 'missed' | 'today' | 'upcoming' | 'rest' | 'off';
 
-export interface WeekDay { date: string; weekday: number; label: string; workout: string | null; state: DayState; isToday: boolean }
+export interface WeekDay {
+  date: string; weekday: number; label: string; isToday: boolean;
+  /** The workout planned for this day, and where that plan stands. */
+  workout: string | null; state: DayState;
+  /** When the planned workout was done on another day: that day's short name ("Thu"). */
+  doneOn: string | null;
+  /** Other workouts done on this day: one planned for another day, or one off the plan (Nate, 25 Dec). */
+  alsoDone: string[];
+}
 
 export interface TodayView {
   workout: TodayWorkout | null;
@@ -159,6 +167,7 @@ export function todayView(input: TodayInput): TodayView {
 
   let campaign: TodayView['campaign'] = null;
   if (active) {
+    const finished = input.sessions.filter((s) => s.status === 'finished');
     const monday = mondayOf(date);
     const blank = input.shifts.filter((s) => s.campaign_id === active.id).map((s) => s.blank_week_starts_on.slice(0, 10));
     const days: WeekDay[] = DAY_LABEL.map((label, i) => {
@@ -166,15 +175,21 @@ export function todayView(input: TodayInput): TodayView {
       const pos = campaignPosition(dt, active.start_date.slice(0, 10), active.week_count, blank);
       const cd = pos ? input.days.find((d) => d.campaign_id === active.id && d.week === pos.week && d.weekday === pos.weekday) : undefined;
       const name = cd ? input.workouts.find((w) => w.id === cd.workout_id)?.name ?? null : null;
+      // Only workouts of this run count: a campaign can be run again from a new
+      // start date (Nate, 21 Nov), and the last run's workouts stay in History.
+      const on = cd ? doneOnDate(finished.filter((s) => s.campaign_day_id === cd.id), dt, active.start_date) : null;
       let state: DayState;
       if (!pos) state = 'off';
       else if (!cd) state = 'rest';
-      // Only workouts of this run count: a campaign can be run again from a new
-      // start date (Nate, 21 Nov), and the last run's workouts stay in History.
-      else if (input.sessions.some((s) => s.campaign_day_id === cd.id && s.status === 'finished' && countsForDay(s.local_date, dt, active.start_date))) state = 'done';
+      else if (on) state = 'done';
       else if (dt === date) state = 'today';
       else state = dt < date ? 'missed' : 'upcoming';
-      return { date: dt, weekday: i + 1, label, workout: name, state, isToday: dt === date };
+      // The day a workout was done is where it shows (Nate, 25 Dec). One off the
+      // plan shows only if something was logged in it.
+      const alsoDone = finished
+        .filter((s) => s.local_date.slice(0, 10) === dt && !(cd && s.campaign_day_id === cd.id) && (s.campaign_day_id || s.logged))
+        .map((s) => s.workout_name);
+      return { date: dt, weekday: i + 1, label, isToday: dt === date, workout: name, state, doneOn: on && on !== dt ? DAY_LABEL[weekday(on) - 1] : null, alsoDone };
     });
     const pos = campaignPosition(date, active.start_date.slice(0, 10), active.week_count, blank);
     // The week holding the campaign's end date: Home then asks the user to ask the coach for the next one.

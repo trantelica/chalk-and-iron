@@ -149,10 +149,18 @@ export default async function PhoneHome() {
           )}
           <WeekStrip label="This week" focus={date}>
             {c.days.map((d) => (
-              <div key={d.date} className={`wk-day ${d.state} ${d.isToday ? 'is-today' : ''}`} data-focus={d.isToday ? 'true' : undefined}>
+              <div key={d.date} className={`wk-day ${d.alsoDone.length || (d.state === 'done' && !d.doneOn) ? 'done' : d.state === 'off' ? 'off' : ''} ${d.isToday ? 'is-today' : ''}`} data-focus={d.isToday ? 'true' : undefined}>
                 <b>{d.label}</b>
-                <span className="wk-name">{d.state === 'off' ? '' : d.workout ?? 'Rest'}</span>
-                <span className="lab">{STATE[d.state]}</span>
+                {/* What was done that day comes first, then that day's own plan (Nate, 25 Dec). */}
+                {d.alsoDone.map((name, i) => (
+                  <div key={i} className="wk-item done"><span className="wk-name">{name}</span><span className="lab">{STATE.done}</span></div>
+                ))}
+                {(d.workout || !d.alsoDone.length) && (
+                  <div className={`wk-item ${d.doneOn ? 'moved' : d.state}`}>
+                    <span className="wk-name">{d.state === 'off' ? '' : d.workout ?? 'Rest'}</span>
+                    <span className="lab">{d.doneOn ? `Done ${d.doneOn}` : STATE[d.state]}</span>
+                  </div>
+                )}
               </div>
             ))}
           </WeekStrip>

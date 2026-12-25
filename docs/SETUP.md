@@ -1465,3 +1465,16 @@ Wait two minutes after the merge.
 5. [ ] **Tidy up.** These practice workouts count in your history. Tell me when you are done and I will list the steps to delete them.
 
 Report back "CY passed", or the name of the look and a screenshot of anything that was slow or looked wrong.
+
+## 68. Home's week shows the day you did it (25 December 2026)
+
+No database change, so nothing to run first. Your 24 December workout already has the right date, so there is nothing to correct.
+
+### CZ. On your iPhone, after the merge
+
+Wait two minutes after the merge.
+
+1. [ ] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Close it: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again.
+2. [ ] **Look at the week**, by Sunday 27 December (the week changes on Monday). Scroll Home to the strip of days and swipe it sideways. **Passes:** Thu shows Push Endurance, Done, with Pull Endurance, Missed, under it; Wed shows Push Endurance, "Done Thu", in gray; Tue does not show the empty ad-hoc workout.
+
+Report back "CZ passed", or send a screenshot of the strip.
