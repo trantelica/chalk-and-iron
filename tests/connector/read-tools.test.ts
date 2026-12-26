@@ -314,6 +314,24 @@ describe('get_today', () => {
       expect(p.items[0].last_session.sets[0].weight).toMatchObject({ value: 55, unit: 'kg' });
     }
   });
+
+  it('passes over newer sessions where the exercise has no set: empty, skipped, or its sets deleted; never lifted is null', async () => {
+    const t = data();
+    const items = [{ exercise_id: BENCH, sets: 3, reps: 8 }, { exercise_id: SQUAT, sets: 3, reps: 8 }];
+    // Both days around now, so the person's own day has a plan whatever the hour.
+    t.today_plans = [0, 86400000].map((back, i) => ({ id: U(300 + i), local_date: new Date(Date.now() - back).toISOString().slice(0, 10), workout_id: W1, campaign_day_id: null, plan: { items }, consumed_at: null, created_at: '2026-11-20T00:00:00Z' }));
+    // Six newer sessions, more than one read of the newest few covers.
+    for (let i = 0; i < 6; i++) {
+      const day = `2026-11-1${i + 1}`;
+      t.sessions.push({ ...t.sessions[1], id: U(400 + i), local_date: day, started_at: `${day}T17:00:00Z` });
+      t.session_exercises.push({ ...t.session_exercises[1], id: U(410 + i), session_id: U(400 + i), state: i % 2 ? 'skipped' : 'done' });
+    }
+    t.set_logs.push({ ...t.set_logs[0], id: U(420), session_exercise_id: U(415), deleted_at: '2026-11-16T18:00:00Z' });
+    t.session_exercises.push({ ...t.session_exercises[1], id: U(430), session_id: U(405), exercise_id: SQUAT, state: 'skipped' });
+    const p = (await setup(t)('get_today')).structuredContent.planned;
+    expect(p.items[0].last_session).toMatchObject({ date: '2026-11-09', sets: [{ number: 1 }, { number: 2 }] });
+    expect(p.items[1].last_session).toBeNull();
+  });
 });
 
 describe('get_weekly_summary', () => {
