@@ -707,9 +707,11 @@ The all-powerful database key is used only by background jobs (alerts, auto-fini
 | Active | Start is tapped. The plan is copied into the session at that moment | Start exercise, log, undo, edit or delete sets, switch warm-up, set details (type and RPE), skip, reorder, add, swap, break a superset, navigate, finish (always available, confirms if sets remain) | Changing the library by any of the above. Starting a second session while this one is active |
 | Finished, within 48 hours | Finish workout, or 30 minutes with no activity (end time is the last logged entry) | Reopen: clocks resume and the closed time is not counted. Edit or delete sets from History | |
 | Finished, after 48 hours | Time passes | Edit or delete sets from History. Records are recalculated | Reopening. Restarting clocks |
+| Deleted (26 Dec) | Delete workout in History, only when finished | Nothing: the row and everything under it is gone | Undo. Reopening from a phone's own copy: Reopen asks the account first |
 
 Also:
 
+- **Deleting a workout (26 Dec, `src/lib/delete-workout.ts`)** needs no database change: the person's own access already allows it. Its sets are deleted first through `apply_changes`, which works the records out again, then the session. A failure between the two leaves an empty workout that can be deleted again. A phone with nothing waiting to send drops any workout of its own that the account no longer has from "Last time".
 - A session belongs to the day it started, by the 3:00 am rule. It keeps running across 3:00 am.
 - Only one session can be active at a time, on any device. Starting another offers to resume or finish the first (decided 17 Nov, question 30).
 - Navigating to another exercise pauses the exercise clock of the one left. Coming back resumes it by itself (Section 7).

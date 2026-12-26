@@ -214,7 +214,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     name: 'get_weekly_summary',
     title: 'Get weekly summary',
     description: [
-      'One week (Monday to Sunday) in full: the sessions done with each exercise\'s sets, reps and weights, the planned days missed, total volume, records set, efficiency, cardio (on its own and inside workouts, one list), and the check-ins in a row.',
+      'One week (Monday to Sunday) in full: the sessions done with each exercise\'s sets, reps and weights, the planned days missed, total volume, records set, efficiency, cardio (on its own and inside workouts, one list), and the check-ins in a row. A finished workout with nothing logged in it is left out.',
       'Reading it records the week\'s check-in in the app. Leave out week_of for the most recent full week.',
       'Read get_guide(\'weekly_checkin\') first: it says what to report, when to ask before proposing, and the pace check.',
       'Use it for the weekly check-in, set against the user\'s priorities, with one or two adjustments and at most one proposal.',

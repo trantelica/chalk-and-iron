@@ -27,7 +27,7 @@ import {
 import type { OutboxStatus } from '@/lib/outbox';
 import {
   activeOnServer, fetchHistory, keyFor, loadServerSession, outboxFor, pushSupported, readStore,
-  acceptedTodayFor, registerServiceWorker, replacedOnServer, turnOnRestAlerts, writeStore, type ActiveElsewhere,
+  acceptedTodayFor, dropLocalCopyOf, registerServiceWorker, replacedOnServer, stillOnServer, turnOnRestAlerts, writeStore, type ActiveElsewhere,
 } from '@/lib/phone-store';
 import {
   RECORD_LABEL, celebrationName, currentRecords, dial, estimatedOneRepMax, mmss, readClock, seedWeights,
@@ -116,6 +116,8 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   const [alertsOn, setAlertsOn] = useState(true);
   // The account replaced this phone's workout with a day sent from the planner (spec Section 10, "Proposals").
   const [replacedNotice, setReplacedNotice] = useState(false);
+  /** The name of a workout that could not be reopened because it was deleted in the planner's History. */
+  const [deletedName, setDeletedName] = useState<string | null>(null);
   const router = useRouter();
   const box = useMemo(() => outboxFor(userId), [userId]);
   const K = useCallback((w: Parameters<typeof keyFor>[1]) => keyFor(userId, w), [userId]);
@@ -194,6 +196,8 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   }, [box, userId]);
 
   const refreshHistory = useCallback((activeId: string | null) => {
+    // With nothing waiting to send, the account's answer covers every workout this phone holds: one it does not have was deleted (Nate, 26 Dec).
+    const sent = new Set(box.count ? [] : Object.values(readStore<History>(keyFor(userId, 'history'), {})).flat().map((p) => p.sessionId));
     fetchHistory(activeId).then((h) => {
       setServerHistory(h);
       writeStore(keyFor(userId, 'memory'), h);
@@ -202,14 +206,14 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         const out: History = {};
         for (const [ex, list] of Object.entries(lh)) {
           const known = new Set((h[ex] ?? []).map((p) => p.sessionId));
-          const keep = list.filter((p) => !known.has(p.sessionId)).slice(-10);
+          const keep = list.filter((p) => !known.has(p.sessionId) && !(p.sessionId && sent.has(p.sessionId))).slice(-10);
           if (keep.length) out[ex] = keep;
         }
         writeStore(keyFor(userId, 'history'), out);
         return out;
       });
     }).catch(() => { /* offline: the phone's copy stands */ });
-  }, [userId]);
+  }, [userId, box]);
 
   /**
    * The account ended this phone's workout as 'replaced': a day sent from the
@@ -496,6 +500,16 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     let base = s0;
     if (navigator.onLine && box.count === 0) {
       try {
+        if (!await stillOnServer(s0.id)) {
+          // Deleted in the planner's History: reopening would bring it back in part.
+          dropLocalCopyOf(userId, s0.id);
+          setLastDone(null);
+          if (sessRef.current?.id === s0.id) commit(null, { send: false });
+          setSheet(null);
+          refreshHistory(null);
+          setDeletedName(s0.name);
+          return;
+        }
         const fromAccount = await loadServerSession(s0.id, libFacts);
         if (fromAccount.endedAt !== null) base = fromAccount;
       } catch { /* no answer: carry on with this phone's copy */ }
@@ -550,6 +564,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
           today={todayWorkout && todayPlan.length ? { name: todayWorkout.name, count: todayPlan.length, onStart: startTodayNow } : null}
           alerts={alertsOn ? null : { msg: alertsMsg, onAllow: allowAlerts }}
           replaced={replacedNotice ? () => setReplacedNotice(false) : null}
+          deletedName={deletedName}
         />
         {other && (
           <Sheet title="A workout is already running" onClose={() => setOther(null)}>
@@ -1437,7 +1452,7 @@ export function workoutChooser(workouts: LibWorkout[], query: string): { title: 
 }
 
 // ------------------------------------------------------------------ start and finish
-function StartScreen({ totalsUnit, userId, onTotalsUnit, history, exercises, workouts, libById, summary, lastDone, now, syncLine, saved, onDismiss, onReopen, onStart, alerts, today, replaced }: {
+function StartScreen({ totalsUnit, userId, onTotalsUnit, history, exercises, workouts, libById, summary, lastDone, now, syncLine, saved, onDismiss, onReopen, onStart, alerts, today, replaced, deletedName }: {
   /** The account's totals unit (Settings): the workout's volume shows in it. */
   totalsUnit: WeightUnit; userId: string; onTotalsUnit: (u: WeightUnit) => void;
   history: History;
@@ -1447,7 +1462,7 @@ function StartScreen({ totalsUnit, userId, onTotalsUnit, history, exercises, wor
   alerts: null | { msg: string; onAllow: () => void };
   today: null | { name: string; count: number; onStart: () => void };
   /** Set when the account replaced this phone's workout; closes the notice. */
-  replaced: null | (() => void);
+  replaced: null | (() => void); deletedName: string | null;
 }) {
   const [picked, setPicked] = useState<LibExercise[]>([]);
   const [q, setQ] = useState('');
@@ -1479,6 +1494,7 @@ function StartScreen({ totalsUnit, userId, onTotalsUnit, history, exercises, wor
           <button className="btn small" onClick={replaced}>OK</button>
         </div>
       )}
+      {deletedName && <div className="notice-soft" role="status">{deletedName} was deleted in History, so it can&apos;t be reopened.</div>}
       {alerts && (
         <div className="panel">
           <div>Turn on rest alerts, so &quot;Rest over&quot; reaches you when the app is in the background or the phone is locked.</div>
