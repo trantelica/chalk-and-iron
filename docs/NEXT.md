@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 25 December 2026 (Home's week shows workouts on the day they were done).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 26 December 2026 (Home's week shows workouts on the day they were done: live, step CZ passed).
 
 ## Now
 
@@ -12,8 +12,6 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 - **Rule 1 kept (Nate, 27 Nov):** the app makes no calls to any AI. The coach is the user's own ChatGPT or Claude project; Chalk and Iron receives its cards. Reasons are in `docs/LOG.md`; revisit after real use.
 
 ## Waiting on Nate
-
-- **Home's week shows each workout on the day it was done** (Nate, 25 Dec): built on `claude/affectionate-brahmagupta-5tuclw`, waiting for his yes to merge. Then step CZ (`docs/SETUP.md` section 68). No database change.
 
 - **The nine finished-workout summaries** (Nate chose all nine, 24 Dec; each skin picks at random from its own three): merged 24 Dec (#159). Next: step CY on his iPhone (`docs/SETUP.md` section 67). They have never run on a real iPhone, so smoothness and battery are what to look for.
 

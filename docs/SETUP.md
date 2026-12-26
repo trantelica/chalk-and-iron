@@ -1474,7 +1474,7 @@ No database change, so nothing to run first. Your 24 December workout already ha
 
 Wait two minutes after the merge.
 
-1. [ ] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Close it: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again.
-2. [ ] **Look at the week**, by Sunday 27 December (the week changes on Monday). Scroll Home to the strip of days and swipe it sideways. **Passes:** Thu shows Push Endurance, Done, with Pull Endurance, Missed, under it; Wed shows Push Endurance, "Done Thu", in gray; Tue does not show the empty ad-hoc workout.
+1. [x] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Close it: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again.
+2. [x] **Look at the week**, by Sunday 27 December (the week changes on Monday). Scroll Home to the strip of days and swipe it sideways. **Passes:** Thu shows Push Endurance, Done, with Pull Endurance, Missed, under it; Wed shows Push Endurance, "Done Thu", in gray; Tue does not show the empty ad-hoc workout.
 
 Report back "CZ passed", or send a screenshot of the strip.
