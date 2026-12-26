@@ -163,7 +163,7 @@ export const TOOL_TEXT: Record<string, ToolText> = {
     name: 'get_today',
     title: 'Get today',
     description: [
-      'Today: the date, what is planned (with the day\'s changes applied) with each exercise\'s numbers from the last session, any missed workouts still available,',
+      'Today: the date, what is planned (with the day\'s changes applied) with each exercise\'s numbers from the last session it was logged in, any missed workouts still available,',
       'the live session if one is running (elapsed time, efficiency, volume, current exercise, each exercise\'s logged sets and any Skipped or Replaced marks) and the pending proposals for today.',
       'A cardio row shows its planned minutes, distance and calories, and what was logged.',
       'When the user reports something that happens now, such as a taken machine or a short night, read this and propose the change for today straight away.',
