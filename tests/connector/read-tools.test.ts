@@ -333,6 +333,29 @@ describe('get_weekly_summary', () => {
     expect(recorded).toEqual([{ name: 'record_weekly_checkin', p_week_of: '2026-11-09' }]);
   });
 
+  it('leaves out a finished workout with nothing logged in it, and keeps one with only cardio or still running', async () => {
+    const t = data();
+    const row = (id: number, name: string, more: Row = {}) => ({ ...t.sessions[1], id: U(id), workout_name: name, ...more });
+    const block = (id: number, session: number) => ({ ...t.session_blocks[1], id: U(id), session_id: U(session) });
+    const ex = (id: number, session: number, b: number, more: Row = {}) => ({ ...t.session_exercises[1], id: U(id), session_id: U(session), block_id: U(b), ...more });
+    const before = (await setup(data())('get_weekly_summary', { week_of: '2026-11-11' })).structuredContent;
+    t.sessions.push(row(300, 'Empty'));
+    t.session_blocks.push(block(301, 300));
+    t.session_exercises.push(ex(302, 300, 301));
+    const s = (await setup(t)('get_weekly_summary', { week_of: '2026-11-11' })).structuredContent;
+    expect(s.sessions_done).toBe(1);
+    expect(s.sessions.map((x: Row) => x.workout_name)).toEqual(['Push']);
+    expect(s.average_efficiency_percent).toBe(before.average_efficiency_percent);
+
+    t.sessions.push(row(310, 'Just a row'), row(320, 'Running', { status: 'active', ended_at: null, finish_reason: null }));
+    t.session_blocks.push(block(311, 310), block(321, 320));
+    t.session_exercises.push(ex(312, 310, 311, { exercise_id: ROW, planned_minutes: 10 }), ex(322, 320, 321, { state: 'open' }));
+    t.set_logs.push({ ...t.set_logs[0], id: U(313), session_exercise_id: U(312), weight_lb: null, entered_value: 1, entered_unit: 'bw', reps: null, duration_seconds: 600, distance: null, distance_unit: null, calories: null, record_types: [] });
+    const s2 = (await setup(t)('get_weekly_summary', { week_of: '2026-11-11' })).structuredContent;
+    expect(s2.sessions.map((x: Row) => x.workout_name).sort()).toEqual(['Just a row', 'Push', 'Running']);
+    expect(s2.sessions_done).toBe(2);
+  });
+
   it('turns away a week that has not started, and still answers if the check-in cannot be recorded', async () => {
     const call = setup(data(), () => ({ data: null, error: { message: 'boom' } }));
     expect((await call('get_weekly_summary', { week_of: '2999-01-01' })).structuredContent.error.code).toBe('invalid_input');

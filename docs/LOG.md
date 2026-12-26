@@ -283,3 +283,7 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 ## 25 December 2026
 
 - **Home's week shows each workout on the day it was done** (Nate, 25 Dec; Opus 5.6, kept on Nate's yes since the change was small and already traced; no database change), [#160](https://github.com/trantelica/chalk-and-iron/pull/160), merged with Nate's yes and live. Step CZ passed (`docs/SETUP.md` section 68). Nate did Wednesday's Push Endurance on Thursday; the week showed Wednesday as Done and Thursday as Missed. Now Thursday shows it as Done, above Thursday's own missed workout, and Wednesday says "Done Thu" in gray. Workouts off the plan show too, once something was logged. The coach's `get_campaign` gives each day's real date in `done_on`. Dismissed: marking Wednesday Missed (the app would treat the workout as still owed) and swapping the two days in the campaign (a sent day never changes the campaign). Spec Sections 5 and 10.
+
+## 26 December 2026
+
+- **Delete workout, and empty workouts left out of the coach's week** (Nate, 26 Dec; Opus 5.6; no database change). A workout opened and finished with nothing logged counted as a workout done at 0% efficiency in the coach's weekly summary (that week: 4 workouts at 60%, really 3 at 80%); it is now left out. History gains Delete workout, for any finished workout, after a confirmation; records are worked out again, and a phone cannot bring the workout back. Spec Sections 2, 4, 5 and 10; design Section 5.

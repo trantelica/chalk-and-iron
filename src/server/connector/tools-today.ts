@@ -205,7 +205,8 @@ async function getWeeklySummary(c: Caller, a: z.infer<typeof weeklyInput>) {
 
   const ctx = await context(c);
   const rows = (await loadSessionRows(c.db, { from: monday, to: sunday, all: true })).filter((s) => s.finish_reason !== 'replaced');
-  const sessions = (await loadAndShape(c.db, rows, ctx)).sort((x, y) => (x.date === y.date ? 0 : x.date < y.date ? -1 : 1));
+  // A finished workout with nothing logged in it (opened and closed, say) is not a workout done, and would pull the average efficiency down (Nate, 26 Dec).
+  const sessions = (await loadAndShape(c.db, rows, ctx)).filter((s) => s.status !== 'finished' || s.exercises.some((e) => ('sets' in e ? e.sets.length > 0 : e.logged !== null))).sort((x, y) => (x.date === y.date ? 0 : x.date < y.date ? -1 : 1));
 
   // Planned days: every day of a campaign that has run (active or finished) falling in this week.
   const camps = await c.db.from('campaigns').select('id, name, start_date, week_count, status').neq('status', 'draft');

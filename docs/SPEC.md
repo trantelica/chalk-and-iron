@@ -106,7 +106,7 @@ Out of scope: nutrition, habit tracking, in-app messaging, payments, and any AI 
 - The graph clusters one bar per set by session. Bar height is weight and the number above is reps. A line shows session volume on a right-hand scale.
 - For a bodyweight exercise every bar is the same height (1 BW), with the reps above, and the line shows the session's total reps.
 - **Cardio records** (Nate, 30 Nov): per cardio exercise, longest time, longest distance and most calories, each counted only from entries that include that number. Ties follow the lifting rule: a tie is not a record, but the record moves to the latest date. A record set by a cardio row inside a workout gets the record celebration. Best pace over set distances may come later.
-- The browser History view shows past sessions by workout and by exercise. It is read-only.
+- The browser History view shows past sessions by workout and by exercise. Only logged sets can be edited or deleted, and a whole workout deleted (Section 10).
 
 ### Quick-swap
 
@@ -255,7 +255,7 @@ The coach reads freely but can only propose. A proposal changes nothing until th
 | get_proposal_status | Whether a proposal is pending, accepted, rejected, out of date or expired, and any decline reason |
 | list_proposals | Past and pending proposals, newest first, with their status |
 | list_cardio | Cardio entries over a date range |
-| get_weekly_summary | One week's sessions, sets, reps and weights, total volume, records, efficiency, missed days, cardio and check-ins in a row |
+| get_weekly_summary | One week's sessions (a finished workout with nothing logged is left out; Nate, 26 Dec), sets, reps and weights, total volume, records, efficiency, missed days, cardio and check-ins in a row |
 | get_guide | The coach guide for one kind of request, or with no topic the list of guides (coach guides, 28 Nov). Reads no user data |
 
 There are twenty tools: fifteen read tools and five propose tools (`get_guide` was added on 28 Nov for the coach guides).
@@ -535,7 +535,7 @@ The tips' order above is their priority when two could show at once.
 - **Active** is the future, and shows the running campaign or, when nothing is running, the next pending one: the draft picked in the Start panel, with its days adjustable and dates shown as if started on the chosen date; it cannot send a day to the phone until it runs (Nate, 5 Dec). Finished campaigns are in the Library. Pick a week and a day. The workout pane lists that day's rows, where exercise, sets, reps, weight and rest can be overridden. An overridden value shows the library value beside it. Clicking an exercise loads it in the exercise panel. A button sends the day to the phone as today's workout. If today already has a workout, the sent day arrives in the inbox as a card saying what would replace what, with Accept and Dismiss. Accept makes it today's workout for today only and changes neither the library nor the campaign. Dismiss changes nothing.
 - Changing the sets of one superset member changes every member, so supersets stay equal. This applies to workouts and to day overrides. An exercise joining a superset takes its set count, and a superset holds two or three exercises.
 - **Library** holds three tabs. Exercises is an editable table. An exercise with missing fields, such as one added by a swap and never confirmed, is flagged as incomplete, with the empty fields shown. The flag never blocks its use. Workouts shows the selected workout's rows beside the exercise panel. Campaigns shows a grid of weeks by days.
-- **History** is the past. It lists sessions by workout and shows any exercise's graph and records. Logged sets can be edited or deleted there, and records are worked out again (Section 10; confirmed by Nate, 20 Nov). Nothing else in it can be edited.
+- **History** is the past. It lists sessions by workout and shows any exercise's graph and records. Logged sets can be edited or deleted there, and records are worked out again (Section 10; confirmed by Nate, 20 Nov). A whole finished workout can be deleted (Nate, 26 Dec). Nothing else in it can be edited.
 - The exercise panel shows an exercise's details, swaps, graph and records wherever it appears.
 - **Picking an exercise in the planner is a search box, not a drop-down** (Nate, 17 Dec review; fix-order item 10): a Workouts row's exercise, **Add exercise…**, a day's exercise on Active, and the exercise panel's picker. Click it and type to narrow the list by name: every word typed must be in the name, in any order and any capitals, and names that start with what was typed come first. Up and Down move, Enter chooses, Escape closes. The box shows the current choice. The list keeps the ♥ before cardio and "(archived)" after an archived exercise, and offers the same exercises the drop-down did: no archived exercise except the row's own, and on a day only lifts for a lift and cardio for cardio.
 
@@ -858,6 +858,7 @@ These rules settle what happens outside the normal path. Nate decided them in re
 
 - A logged set can be edited or deleted during the session and later from History. Deleting a set removes it; no fresh set is added in its place. A set still to do can be deleted too, so it never has to be done. In a superset, deleting a set deletes that whole round for every exercise in it (Nate, 19 Nov). To keep a round where one exercise is already done, move on instead: going to another exercise in the tray without logging leaves the rest of that exercise or superset undone, and at Finish those sets are marked Skipped and left out of efficiency. No separate per-set Skip is needed (Nate, 19 Nov).
 - Records are recalculated whenever a set changes. A record that no longer holds is removed.
+- A whole finished workout can be deleted from History, after a confirmation, with everything logged in it (Nate, 26 Dec). Records are recalculated, and its campaign day no longer counts as done. It cannot be undone, and the phone cannot reopen it. A workout still running cannot be deleted.
 - Log set offers Undo for a few seconds after each set.
 
 ### Skipping, finishing and reopening

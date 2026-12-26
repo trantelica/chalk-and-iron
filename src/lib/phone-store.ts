@@ -91,6 +91,13 @@ export async function replacedOnServer(ids: string[]): Promise<string[]> {
   return (data ?? []).map((r) => r.id as string);
 }
 
+/** Whether the account still has this workout: one deleted in the planner's History must not be brought back by this phone's copy (Nate, 26 Dec). */
+export async function stillOnServer(id: string): Promise<boolean> {
+  const { data, error } = await withTimeout(browserClient().from('sessions').select('id').eq('id', id), 5000);
+  if (error) throw new Error(error.message);
+  return (data ?? []).length > 0;
+}
+
 /**
  * The coach's changes to this workout accepted after this phone's copy was
  * made (stage 4D), oldest first, for the phone to replay on its own copy.

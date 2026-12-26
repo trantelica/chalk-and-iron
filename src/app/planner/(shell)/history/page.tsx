@@ -8,13 +8,15 @@ import { ExName } from '@/components/heart';
 import { setsToDelete, summarizeSession, typedToPounds, viewWeight, volumeText, type ViewUnit } from '@/rules/planner';
 import { usePlanner } from '../../planner-data';
 import { loadSessions, loadWorkoutNames, type LoggedSet, type SessionData } from '../../history-data';
+import { deleteWorkout } from '@/lib/delete-workout';
 import { ExercisePanel } from '../../exercise-panel';
 import { ShowUnitToggle } from '@/components/show-unit-toggle';
 
 // History (spec Section 5): the past. Sessions by workout, and any exercise's
 // graph and records (the exercise panel). Logged sets can be edited or
 // deleted here, and records are worked out again by the database (spec
-// Section 10; confirmed by Nate, 20 Nov). Nothing else in History can be edited.
+// Section 10; confirmed by Nate, 20 Nov), and a whole finished workout can be
+// deleted (Nate, 26 Dec). Nothing else in History can be edited.
 export default function History() {
   const { data, view, showInPanel, applyUnit } = usePlanner();
   const sb = browserClient();
@@ -62,10 +64,23 @@ export default function History() {
     return true;
   }
 
+  /** Deletes a whole workout after asking; it cannot be undone. */
+  async function remove(x: SessionData) {
+    const n = x.sets.length;
+    const what = `${x.session.workout_name}, ${x.session.local_date}`;
+    if (!window.confirm(`Delete this workout for good? ${what}${n ? `, with everything logged in it (${n} set${n === 1 ? '' : 's'} or cardio)` : ', with nothing logged in it'}. Records are worked out again${x.session.source_kind === 'campaign_day' ? ', and its campaign day no longer counts as done' : ''}. This cannot be undone.`)) return;
+    setMsg('');
+    const problem = await deleteWorkout(sb, x.session.id);
+    if (problem) setMsg(`The workout was not deleted: ${problem}`);
+    else setSel(null);
+    await load(shown);
+    setNames(await loadWorkoutNames(sb));
+  }
+
   return (
     <div className="cols">
       <div className="stack">
-        <div className="muted">What you already did: past sessions, graphs and records. Click a session to see its sets. A logged set can be edited or deleted with its Edit button (records are worked out again). Nothing else here can be edited.</div>
+        <div className="muted">What you already did: past sessions, graphs and records. Click a session to see its sets. A logged set can be edited or deleted with its Edit button (records are worked out again), and a whole workout can be deleted with Delete workout. Nothing else here can be edited.</div>
         {msg && <div className="error" role="alert">{msg}</div>}
         <div className="row">
           <select aria-label="Show sessions of" value={workout} onChange={(e) => { setWorkout(e.target.value); setShown(10); }}>
@@ -94,7 +109,7 @@ export default function History() {
                       <td><button className="btn small" onClick={(e) => { e.stopPropagation(); toggle(); }}>{isOpen ? 'Close' : 'Open'}</button></td>
                     </tr>
                     {isOpen && (
-                      <tr className="detail-row"><td colSpan={7}><SessionDetail s={x} view={view} onDetails={showInPanel} apply={apply} /></td></tr>
+                      <tr className="detail-row"><td colSpan={7}><SessionDetail s={x} view={view} onDetails={showInPanel} apply={apply} onRemove={() => remove(x)} /></td></tr>
                     )}
                   </Fragment>
                 );
@@ -110,10 +125,11 @@ export default function History() {
   );
 }
 
-function SessionDetail({ s, view, onDetails, apply }: {
+function SessionDetail({ s, view, onDetails, apply, onRemove }: {
   s: SessionData; view: ViewUnit; onDetails: (id: string) => void;
-  apply: (c: { kind: string; data: Record<string, unknown> }[]) => Promise<boolean>;
+  apply: (c: { kind: string; data: Record<string, unknown> }[]) => Promise<boolean>; onRemove: () => Promise<void>;
 }) {
+  const [removing, setRemoving] = useState(false);
   const { data } = usePlanner();
   const cardioIds = useMemo(() => new Set(data.exercises.filter((x) => x.is_cardio).map((x) => x.id)), [data.exercises]);
   const running = s.session.status === 'active';
@@ -162,6 +178,7 @@ function SessionDetail({ s, view, onDetails, apply }: {
           </div>
         );
       })}
+      {!running && <div className="row"><button className="btn small danger" disabled={removing} onClick={async () => { setRemoving(true); await onRemove(); setRemoving(false); }}>{removing ? 'Working…' : 'Delete workout'}</button></div>}
     </div>
   );
 }
