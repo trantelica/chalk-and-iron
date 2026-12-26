@@ -789,7 +789,7 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 - [x] Switching skins changes no element's position or size on the active workout screen (browser test `tests/browser/theming.spec.ts`; stage 5E).
 - [x] No color or font value appears outside the theme token files.
 - [x] A finished workout shows one of its skin's own three summaries, never the same one twice in a row, and the same one when the app is opened again. All nine draw, including when the workout ends with no signal.
-- [ ] On a device: the summaries play smoothly and read well on the iPhone (`docs/SETUP.md` step CY).
+- [x] On a device: the summaries play smoothly and read well on the iPhone (`docs/SETUP.md` step CY).
 - [x] With reduced motion on, no dust or shake plays.
 
 ### Resilience
