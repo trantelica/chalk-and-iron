@@ -21,6 +21,16 @@ export function countsForDay(sessionDate: string, dayDate: string, startDate: st
   return s >= from;
 }
 
+/**
+ * The date a campaign day's workout was done, or null if it was not: the day
+ * itself when it was done then, otherwise the first date that counts.
+ * `sessions` are that day's own finished workouts.
+ */
+export function doneOnDate(sessions: { local_date: string }[], dayDate: string, startDate: string): string | null {
+  const dates = sessions.map((s) => s.local_date.slice(0, 10)).filter((d) => countsForDay(d, dayDate, startDate)).sort();
+  return dates.includes(dayDate) ? dayDate : dates[0] ?? null;
+}
+
 const pretty = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 /** The plain status line under a campaign in the Library. */

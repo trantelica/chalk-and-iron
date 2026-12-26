@@ -103,6 +103,30 @@ describe('the campaign week at a glance', () => {
     expect(v.campaign!.days[1].state).toBe('done');
   });
 
+  // Nate, 25 Dec: Tuesday's workout done on Thursday showed as done on Tuesday, and Thursday as missed.
+  it('a workout done on another day shows on the day it was done, and its own day says when', () => {
+    const v = todayView(base({ date: '2026-11-20', sessions: [{ id: 's1', local_date: '2026-11-19', status: 'finished', campaign_day_id: 'd-tue', workout_name: 'Pull' }] }));
+    expect(v.campaign!.days[1]).toMatchObject({ workout: 'Pull', state: 'done', doneOn: 'Thu', alsoDone: [] });
+    expect(v.campaign!.days[3]).toMatchObject({ workout: 'Push', state: 'missed', doneOn: null, alsoDone: ['Pull'] });
+  });
+
+  it('a workout done on its own day, and again on another, is done on its own day', () => {
+    const s = { status: 'finished', campaign_day_id: 'd-tue', workout_name: 'Pull' };
+    const v = todayView(base({ sessions: [{ ...s, id: 's2', local_date: '2026-11-18' }, { ...s, id: 's1', local_date: '2026-11-17' }] }));
+    expect(v.campaign!.days[1]).toMatchObject({ state: 'done', doneOn: null, alsoDone: [] });
+    expect(v.campaign!.days[2]).toMatchObject({ state: 'rest', alsoDone: ['Pull'] });
+  });
+
+  it('a workout off the plan shows on its day only when something was logged, and never while it runs', () => {
+    const s = { local_date: '2026-11-18', status: 'finished', campaign_day_id: null };
+    const v = todayView(base({ sessions: [
+      { ...s, id: 's1', workout_name: 'Arms', logged: true },
+      { ...s, id: 's2', workout_name: 'Empty', logged: false },
+      { ...s, id: 's3', workout_name: 'Running', logged: true, status: 'active' },
+    ] }));
+    expect(v.campaign!.days[2]).toMatchObject({ workout: null, state: 'rest', alsoDone: ['Arms'] });
+  });
+
   it('days before the campaign starts are not part of it', () => {
     const v = todayView(base({ campaigns: [{ id: 'c1', name: 'Base Block', start_date: '2026-11-18', week_count: 4, status: 'active' }] }));
     expect(v.campaign!.days.slice(0, 2).map((d) => d.state)).toEqual(['off', 'off']);

@@ -180,14 +180,17 @@ describe('the library tools', () => {
     ];
     t.campaign_days = [{ id: U(210), campaign_id: U(200), week: 1, weekday: 1, workout_id: W1 }, { id: U(211), campaign_id: U(200), week: 2, weekday: 1, workout_id: W1 }];
     t.campaign_day_overrides = [{ campaign_day_id: U(211), workout_item_id: U(40), exercise_id: null, sets: 4, reps: null, weight_lb: 132.277, weight_entered_value: 60, weight_entered_unit: 'kg', rest_seconds: null }];
-    t.sessions = [...t.sessions, { id: U(52), local_date: '2026-11-02', workout_name: 'Push', started_at: '2026-11-02T17:00:00Z', status: 'finished', finish_reason: 'user', campaign_day_id: U(210) } as Row];
+    t.sessions = [...t.sessions, { id: U(53), local_date: '2026-11-12', workout_name: 'Push', started_at: '2026-11-12T17:00:00Z', status: 'finished', finish_reason: 'user', campaign_day_id: U(211) } as Row,
+      { id: U(52), local_date: '2026-11-02', workout_name: 'Push', started_at: '2026-11-02T17:00:00Z', status: 'finished', finish_reason: 'user', campaign_day_id: U(210) } as Row];
     const r = await setup(t)('get_campaign');
     const c = r.structuredContent.campaign as Record<string, any>;
     expect(c).toMatchObject({ name: 'Fall', start_date: '2026-11-02', end_date: '2026-11-15', week_count: 2 });
     expect(c.days).toHaveLength(14);
-    expect(c.days[0]).toMatchObject({ date: '2026-11-02', state: 'done', workout: { name: 'Push' } });
-    expect(c.days[1]).toMatchObject({ date: '2026-11-03', state: 'rest', workout: null });
+    expect(c.days[0]).toMatchObject({ date: '2026-11-02', state: 'done', done_on: '2026-11-02', workout: { name: 'Push' } });
+    expect(c.days[1]).toMatchObject({ date: '2026-11-03', state: 'rest', done_on: null, workout: null });
     const w2 = c.days.find((d: Row) => d.date === '2026-11-09');
+    // Planned Monday, done Thursday: done, with the real date.
+    expect(w2).toMatchObject({ state: 'done', done_on: '2026-11-12' });
     expect(w2.overrides[0]).toMatchObject({ workout_exercise: 'Barbell Bench Press', sets: 4, weight: { value: 60, unit: 'kg', lb: 132.277 } });
     expect(r.structuredContent.drafts).toEqual([{ id: U(201), name: 'Winter draft' }]);
   });

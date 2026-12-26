@@ -31,11 +31,16 @@ export async function loadToday(supabase: SupabaseClient, date: string, userId?:
     dayIds.length ? own(supabase.from('campaign_day_overrides').select('campaign_day_id, workout_item_id, exercise_id, sets, reps, weight_lb, rest_seconds, minutes, distance, distance_unit, calories').in('campaign_day_id', dayIds)) : { data: [] },
     workoutIds.length ? own(supabase.from('workouts').select('id, name, archived_at').in('id', workoutIds)) : { data: [] },
     workoutIds.length ? own(supabase.from('workout_items').select('id, workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter, minutes, distance, distance_unit, calories').in('workout_id', workoutIds)) : { data: [] },
-    own(supabase.from('sessions').select('id, local_date, status, campaign_day_id, workout_name, finish_reason').gte('local_date', monday).lte('local_date', addDays(monday, 6))),
+    // Started order, so two workouts on one day show in the order they were done. The sets are read only to know whether anything was logged.
+    own(supabase.from('sessions').select('id, local_date, status, campaign_day_id, workout_name, finish_reason, session_exercises!session_exercises_session_id_user_id_fkey(set_logs(id))')
+      .is('session_exercises.set_logs.deleted_at', null).order('started_at').gte('local_date', monday).lte('local_date', addDays(monday, 6))),
     dayIds.length ? own(supabase.from('sessions').select('id, local_date, status, campaign_day_id, workout_name, finish_reason').in('campaign_day_id', dayIds)) : { data: [] },
   ]);
   const sessions = new Map<string, TodayInput['sessions'][number]>();
-  for (const s of [...(weekSessions.data ?? []), ...(daySessions.data ?? [])] as TodayInput['sessions']) sessions.set(s.id, s);
+  for (const s of (daySessions.data ?? []) as TodayInput['sessions']) sessions.set(s.id, s);
+  for (const { session_exercises, ...s } of (weekSessions.data ?? []) as (TodayInput['sessions'][number] & { session_exercises?: { set_logs: unknown[] }[] })[]) {
+    sessions.set(s.id, { ...s, logged: !!session_exercises?.some((e) => e.set_logs.length) });
+  }
   const view = todayView({
     date, campaigns, todayPlans, days: dayRows,
     shifts: (shifts.data ?? []) as TodayInput['shifts'],

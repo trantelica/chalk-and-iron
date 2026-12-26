@@ -293,8 +293,12 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .screens .btn { flex: 1 1 0; min-width: 0; padding: 0 6px; white-space: nowrap; }
 .wk-day.is-today { border-color: var(--accent); color: var(--text); }
 .wk-day.done { color: var(--text); }
-.wk-day.done .lab { color: var(--accent); }
-.wk-day.missed .lab { color: var(--overage-red); }
+/* One workout on a day card; a day can hold two, what was done and what was planned (Nate, 25 Dec). */
+.wk-item { display: flex; flex-direction: column; gap: 3px; }
+.wk-item + .wk-item { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 6px; }
+.wk-item.done .lab { color: var(--accent); }
+.wk-item.moved, .wk-item.missed { color: var(--muted-text); }
+.wk-item.missed .lab { color: var(--overage-red); }
 .wk-day.off { opacity: 0.4; }
 
 
