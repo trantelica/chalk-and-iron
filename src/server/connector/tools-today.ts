@@ -101,7 +101,11 @@ async function listProposals(c: Caller, a: z.infer<typeof listProposalsInput>) {
 
 interface SetRowT { session_exercise_id: string; set_number: number; weight_lb: number | string | null; entered_value: number | string; entered_unit: 'lb' | 'kg' | 'bw'; reps: number; set_type: string; rpe: number | string | null }
 
-/** Each exercise's most recent finished session before today, with its sets. */
+/**
+ * Each exercise's most recent finished session before today in which it has a
+ * set logged, with those sets. An empty workout, or one where the exercise was
+ * skipped, is passed over, as "Last time" on the phone does (Nate, 26 Dec).
+ */
 async function lastNumbers(db: SupabaseClient, exerciseIds: string[], before: string) {
   if (!exerciseIds.length) return new Map<string, { date: string; sets: SetRowT[] }>();
   const se = await fetchAll<{ id: string; session_id: string; exercise_id: string }>('session exercises read', (x, y) =>
@@ -109,19 +113,26 @@ async function lastNumbers(db: SupabaseClient, exerciseIds: string[], before: st
   const sessions = await fetchAll<{ id: string; local_date: string; started_at: string }>('sessions read', (x, y) =>
     db.from('sessions').select('id, local_date, started_at').lt('local_date', before).eq('status', 'finished').order('id').range(x, y) as never);
   const sess = new Map(sessions.map((s) => [s.id, s]));
-  const newest = new Map<string, { id: string; day: string; started: string }>();
+  const runs = new Map<string, { id: string; day: string; started: string }[]>();
   for (const e of se) {
     const s = sess.get(e.session_id);
     if (!s) continue;
-    const cur = newest.get(e.exercise_id);
-    if (!cur || s.started_at > cur.started) newest.set(e.exercise_id, { id: e.id, day: String(s.local_date).slice(0, 10), started: s.started_at });
+    runs.set(e.exercise_id, [...(runs.get(e.exercise_id) ?? []), { id: e.id, day: String(s.local_date).slice(0, 10), started: s.started_at }]);
   }
-  const sets = await inChunks<SetRowT>('sets read', [...newest.values()].map((n) => n.id), (ids) =>
-    db.from('set_logs').select('session_exercise_id, set_number, weight_lb, entered_value, entered_unit, reps, set_type, rpe').in('session_exercise_id', ids).is('deleted_at', null) as never);
-  return new Map([...newest].map(([exerciseId, n]) => [exerciseId, {
-    date: n.day,
-    sets: sets.filter((s) => s.session_exercise_id === n.id).sort((x, y) => x.set_number - y.set_number),
-  }]));
+  for (const list of runs.values()) list.sort((x, y) => (x.started < y.started ? 1 : -1));
+  const out = new Map<string, { date: string; sets: SetRowT[] }>();
+  // The newest few of each exercise first: almost always enough. Older ones are read only for an exercise still without a set.
+  const STEP = 5;
+  for (let from = 0; ; from += STEP) {
+    const ask = [...runs].filter(([id]) => !out.has(id)).map(([id, list]) => [id, list.slice(from, from + STEP)] as const).filter(([, list]) => list.length);
+    if (!ask.length) return out;
+    const sets = await inChunks<SetRowT>('sets read', ask.flatMap(([, list]) => list.map((n) => n.id)), (ids) =>
+      db.from('set_logs').select('session_exercise_id, set_number, weight_lb, entered_value, entered_unit, reps, set_type, rpe').in('session_exercise_id', ids).is('deleted_at', null) as never);
+    for (const [exerciseId, list] of ask) {
+      const run = list.find((n) => sets.some((s) => s.session_exercise_id === n.id));
+      if (run) out.set(exerciseId, { date: run.day, sets: sets.filter((s) => s.session_exercise_id === run.id).sort((x, y) => x.set_number - y.set_number) });
+    }
+  }
 }
 
 async function getToday(c: Caller) {
