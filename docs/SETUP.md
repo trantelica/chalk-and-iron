@@ -1483,11 +1483,11 @@ Report back "CZ passed", or send a screenshot of the strip.
 
 No database change, so nothing to run first.
 
-### DA. On your computer, after the merge
+### DA. On your computer, after the merge (passed)
 
 Wait two minutes after the merge.
 
-1. [ ] **Open History.** Go to https://chalkandiron.vercel.app/planner/history. If you do not see the words "a whole workout can be deleted" at the top, reload the page.
-2. [ ] **Delete the three empty workouts.** They are **Ad-hoc workout** on 2026-12-22, and **Ad-hoc workout** and **90-Minute Catch-Up** on 2026-12-20. For each: click its row, press **Delete workout** at the bottom of what opens, check that the question says "with nothing logged in it", and press **OK**. **Passes:** each one leaves the list, and your real workouts stay.
+1. [x] **Open History.** Go to https://chalkandiron.vercel.app/planner/history. If you do not see the words "a whole workout can be deleted" at the top, reload the page.
+2. [x] **Delete the three empty workouts.** They are **Ad-hoc workout** on 2026-12-22, and **Ad-hoc workout** and **90-Minute Catch-Up** on 2026-12-20. For each: click its row, press **Delete workout** at the bottom of what opens, check that the question says "with nothing logged in it", and press **OK**. **Passes:** each one leaves the list, and your real workouts stay.
 
 Deleting cannot be undone. Report back "DA passed", or send a screenshot of any message in red.
