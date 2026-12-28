@@ -37,26 +37,58 @@ async function run() {
   writeFileSync(join(folder, 'numbers.txt'), (await report(slug)).text);
   await server.listen();
   const { chromium } = await import('@playwright/test');
-  const browser = await chromium.launch({ executablePath: process.env.FORM_BROWSER || undefined, args: ['--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport: { width: 1500, height: 900 } });
-  page.on('pageerror', (e) => { throw e; });
-  const open = async (query) => { await page.goto(`http://localhost:5198/tests/form/lab/?lift=${slug}&${query}`); await page.waitForSelector('body[data-ready=yes]'); };
-  for (const show of ['sheet', 'grips', 'map']) { await open(`show=${show}`); await page.screenshot({ path: join(folder, `${show}.png`), fullPage: true }); }
+  const browser = await chromium.launch({ executablePath: process.env.FORM_BROWSER || undefined, args: ['--ignore-gpu-blocklist', ...(process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu'] : [])] });
+  const blank = async (viewport) => { const p = await browser.newPage({ viewport }); p.on('pageerror', (e) => { throw e; }); return p; };
+  const page = await blank({ width: 1500, height: 900 });
+  const open = async (page, query) => { await page.goto(`http://localhost:5198/tests/form/lab/?lift=${slug}&${query}`); await page.waitForSelector('body[data-ready=yes]'); };
+  for (const show of ['sheet', 'grips', 'map']) { await open(page, `show=${show}`); await page.screenshot({ path: join(folder, `${show}.png`), fullPage: true }); }
   // Frame by frame, so a slow computer cannot make a smooth lift look jerky.
   const film = async (name, query, reps) => {
+    const page = await blank({ width: 480, height: 480 });
     const frames = mkdtempSync(join(tmpdir(), 'form-'));
-    await open(`show=play&still=1&${query}`);
+    await open(page, `show=play&still=1&${query}`);
     const count = Math.round((await page.evaluate(() => window.repSeconds)) * reps * 20);
     for (let i = 0; i < count; i++) { await page.evaluate((t) => window.go(t), i / 20); await page.screenshot({ path: join(frames, `${String(i).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 88 }); }
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '20', '-i', join(frames, '%05d.jpg'), '-pix_fmt', 'yuv420p', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', join(folder, `${name}.mp4`)]);
     rmSync(frames, { recursive: true });
+    await page.close();
   };
-  await page.setViewportSize({ width: 480, height: 480 });
-  for (const [view] of (await fingerprint(slug)).views) await film(`moving-${view.toLowerCase()}`, `view=${view}`, 1);
-  await film('four-reps', 'view=Side', 4);
-  await film('four-reps-planted-fault', 'view=Side&fault=stall', 4);
+  const { views } = await fingerprint(slug);
+  // The names must not give the planted fault away, so chance picks which one has it.
+  const [good, bad] = Math.random() < 0.5 ? ['recording-A', 'recording-B'] : ['recording-B', 'recording-A'];
+  // Two lanes at a time: quicker, without crowding the computer.
+  await Promise.all([
+    (async () => { await film(good, 'view=Side', 4); await film(bad, 'view=Side&fault=stall', 4); })(),
+    (async () => { for (const [view] of views) await film(`moving-${view.toLowerCase()}`, `view=${view}`, 1); await filmScreen(browser); })(),
+  ]);
   await browser.close();
   const { views: _views, ...seen } = await fingerprint(slug);
   writeFileSync(print, JSON.stringify(seen));
-  console.log(`${readdirSync(folder).join('\n')}\n\nIn four-reps-planted-fault.mp4 the third rep sinks back partway. Do not tell the reviewer.`);
+  writeFileSync(join(folder, 'do-not-send.txt'), `The planted fault is in ${bad}.mp4: in the third rep it sinks back partway.\n`);
+  console.log(`${readdirSync(folder).join('\n')}\n\nThe planted fault is in ${bad}.mp4: in the third rep it sinks back partway. Do not tell the reviewer, and do not send do-not-send.txt or fingerprint.json.`);
+}
+
+/** The app's own Show Me screen, as a phone shows it: each view for a rep, then down the page. Its clock stands still between frames, so the speed is true. */
+async function filmScreen(browser) {
+  const FPS = 15;
+  const page = await browser.newPage({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 1.5 });
+  page.on('pageerror', (e) => { throw e; });
+  const url = `http://localhost:5198/tests/form/lab/screen.html?lift=${slug}`;
+  await page.goto(url); // once at full speed, so that everything is ready to load
+  await page.waitForSelector('.show-word');
+  await page.clock.install({ time: 1_000_000 });
+  await page.goto(url);
+  await page.clock.pauseAt(100_000_000);
+  while (!(await page.locator('.show-word').count())) { await page.clock.runFor(20); await new Promise((r) => setTimeout(r, 30)); }
+  const frames = mkdtempSync(join(tmpdir(), 'form-'));
+  let n = 0;
+  const shoot = async (seconds) => {
+    for (let i = 0; i < Math.round(seconds * FPS); i++) { await page.clock.runFor(Math.round(1000 / FPS)); await page.screenshot({ path: join(frames, `${String(n++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 90 }); }
+  };
+  const views = page.locator('.show-views button');
+  for (let i = 0; i < await views.count(); i++) { await views.nth(i).click(); await shoot(4.7); }
+  for (let i = 1; i <= 60; i++) { await page.locator('.sheet').evaluate((s, part) => { s.scrollTop = (s.scrollHeight - s.clientHeight) * part; }, i / 60); await shoot(1 / FPS); }
+  await shoot(2);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', join(frames, '%05d.jpg'), '-pix_fmt', 'yuv420p', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', join(folder, 'screen.mp4')]);
+  rmSync(frames, { recursive: true });
 }

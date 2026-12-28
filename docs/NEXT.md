@@ -15,7 +15,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Form demos, stage 2: the Show Me screen** (28 Dec): merged, and step DC passed on his iPhone. Waiting on him: the row's second review in his ChatGPT, and "go" for the session that draws the other 39 core lifts.
+- **Form demos** (28 Dec): stage 2 is merged and step DC passed. The one-arm row passed its second review, so all three lifts show for Nate. Next: batch 1 of the other 39 core lifts, in its own session (Nate's go for the first three, 28 Dec). It stops after batch 1 and reports.
 - **The fresh check of items 7 to 12** (22 Dec): ready to accept, nothing must be fixed. Nate approved fixing both should-fix points (22 Dec): both are fixed in #153 (no database change, no check for Nate: step CW, none needed). Nate said yes to merge and **waived the second fresh check** of these fixes (22 Dec: "Yes, as recommended"), so **fix-order items 7 to 12 are accepted**. What comes next is Nate's call: the later ideas below.
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include what Nate and his friends have run into in real use, revising `docs/COACH_INSTRUCTIONS.md` now that Nate has used the coach for real, the later enhancements in `docs/SPEC.md` Section 10, and the open items below (several say "revisit after real use").
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
@@ -50,9 +50,9 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Decided, not yet built
 
 - **Form demos** (Nate, 28 Dec: plan agreed; stages 1 and 2 to be built together): an animated figure showing correct form for an exercise. Plan: `docs/FORM_DEMOS.md`.
-  - Stage 1, the foundation: merged (#171). The squat and the pulldown hold a passing review. **The row is held as a draft:** two faults in it were fixed after its review, so the reviewer must see it again.
-  - Stage 2, the Show Me screen: merged (#173); step DC passed (Nate, 28 Dec). Only the admin sees the button. The buttons +0:15 and Skip rest are gone for everyone. Still to do in this stage: the row's second review, with a recording of all three lifts on the real screen.
-  - The other 39 core lifts: a separate session, when Nate says go (Section 9 of the plan).
+  - Stage 1, the foundation: merged (#171). The squat and the pulldown hold a passing review. The row passed too, after a second review (28 Dec).
+  - Stage 2, the Show Me screen: merged (#173); step DC passed (Nate, 28 Dec). Only the admin sees the button. The buttons +0:15 and Skip rest are gone for everyone. The reviewer has seen all three lifts on the real screen.
+  - The other 39 core lifts: a separate session, batch 1 first (Nate's go for the first three, 28 Dec) (Section 9 of the plan).
 - **Fix order from the 17 Dec review** (four reviews: code, documents, speed, use; Nate agreed the order, 17 Dec). One pull request each, Nate's go-ahead before each:
   - How this list runs (Nate, 18 Dec): one item open at a time; the next starts only when the current one is merged and its iPhone checks pass. A fault found in work just built is fixed inside that item before moving on (for example 3c, below). A new idea is written into this list at a place Nate approves and is not started right away (for example item 7).
   1. Workout screen fits: **done** (#129).

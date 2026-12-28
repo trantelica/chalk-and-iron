@@ -192,15 +192,23 @@ The lead lift is drawn first, and the rest of the family builds on its drawing.
 
 For the agent that draws lifts. The code is listed in `docs/CODE_MAP.md`, "Form demos".
 
-**The tool.** `npm run form -- lab` opens the drawing page; `measure <slug>` prints every number and what is outside its limit; `packet <slug> <folder>` makes the pictures, recordings and numbers for a review in about a minute; `reviewed <slug> <folder>` files what the reviewer saw. The recordings need `ffmpeg`. If Playwright's own browser is not installed, set `FORM_BROWSER` to one that is.
+**The tool.** `npm run form -- lab` opens the drawing page; `measure <slug>` prints every number and what is outside its limit; `packet <slug> <folder>` makes the pictures, recordings and numbers for a review in about half a minute, with a recording of the real Show Me screen; `reviewed <slug> <folder>` files what the reviewer saw. The recordings need `ffmpeg`. If Playwright's own browser is not installed, set `FORM_BROWSER` to one that is.
 
 **The steps, for each lift**
 
 1. Write the brief in `data/form-reviews/<slug>.json`: setup, range, tempo, claims with sources, targets and expected contacts. The slug is the starter library name in lower case with hyphens. Do this before drawing.
 2. Write `src/form/lifts/<slug>.ts`, starting from its family's lead lift, and add it to `src/form/lifts/index.ts` as a `draft`.
 3. Run `measure` until every number is inside its limit. Then look at the sheet, the hands and feet, and the map. Look at every foot and hand on purpose: the sample row passed four rounds with a foot on backwards, and only the gap check found it.
-4. Review it as Section 4 says: the blind standard first, then the packet. The planted fault is in `four-reps-planted-fault.mp4`; ask the reviewer to compare it with `four-reps.mp4`, and do not say what is in it.
+4. Review it as Section 4 says: the blind standard first, then the packet. The packet holds `recording-A.mp4` and `recording-B.mp4`, and one of them has the planted fault. Ask the reviewer to compare them rep by rep, and do not hint. `do-not-send.txt` says which one it is; never send that file or `fingerprint.json`. `screen.mp4` is the real screen, at true speed.
 5. When the reviewer has judged the final packet, run `reviewed` on that packet, fill in the record, and change `draft` to `admin`. If anything changes after that, it needs a new packet and a new verdict.
+
+**Words the reviewer has asked for** (28 Dec), so write them in from the start:
+
+- A lift done one side at a time ends with "Finish your reps, then switch sides."
+- Every pull or press says where to stop, by something the person can see or feel, such as "when your elbow is about level with your back".
+- No rep ends at a feeling of stretch. It ends at a position, such as "until your arm is straight".
+- The setup names every hand, knee and foot that rests on something, and which way the palms face.
+- The cue at a held position is "Hold briefly", never "Pause", which is the name of a button.
 
 **Rules**
 

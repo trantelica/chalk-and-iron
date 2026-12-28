@@ -77,7 +77,7 @@
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "A clip of four squats whose third rep stalls and sinks back partway up",
+      "what": "Two reviews. First: a clip of four squats whose third rep stalls and sinks back partway up. Second: four rows whose third rep goes back up while lowering",
       "found": true
     },
     "points": [
@@ -134,20 +134,69 @@
         "id": "B-01",
         "severity": "Major",
         "point": "Found by the builder: the dumbbell passes 0.2 cm from the thigh at the top",
-        "outcome": "open",
-        "how": "Moved out to 2.6 cm. The reviewer has not seen it"
+        "outcome": "changed",
+        "how": "Moved out to 2.6 cm. The reviewer passed it in the second review"
       },
       {
         "id": "B-02",
         "severity": "Major",
         "point": "Found by the new checks: the kneeling foot was on backwards and 4 cm inside the bench",
-        "outcome": "open",
-        "how": "The foot now hangs relaxed off the end of the bench, and the bench is shorter at that end. The reviewer has not seen it"
+        "outcome": "changed",
+        "how": "The foot now hangs relaxed off the end of the bench, and the bench is shorter at that end. The reviewer passed it in the second review, from every view"
+      },
+      {
+        "id": "S2-ROW-02",
+        "severity": "Moderate",
+        "point": "The words never say to switch sides",
+        "outcome": "changed",
+        "how": "Now: finish your reps, then switch sides"
+      },
+      {
+        "id": "S2-ROW-03",
+        "severity": "Moderate",
+        "point": "Pull has no stopping point",
+        "outcome": "changed",
+        "how": "Now: stop when your elbow is about level with your back, and hold briefly"
+      },
+      {
+        "id": "S2-ROW-04",
+        "severity": "Moderate",
+        "point": "Feeling a stretch is part of finishing the rep, which could lead a beginner to round or twist",
+        "outcome": "changed",
+        "how": "Now it ends with a straight arm and a still back"
+      },
+      {
+        "id": "S2-ROW-05",
+        "severity": "Minor",
+        "point": "The setup does not plainly put the knee on the bench, and leaves out the foot and the grip",
+        "outcome": "changed",
+        "how": "All three are said"
+      },
+      {
+        "id": "S2-UI-01",
+        "severity": "Minor",
+        "point": "The cue \"Pause\" at the top reads like the Pause button",
+        "outcome": "changed",
+        "how": "Now: hold briefly"
+      },
+      {
+        "id": "S2-UI-03",
+        "severity": "Minor",
+        "point": "The lit step seems to keep changing after the figure has scrolled away",
+        "outcome": "withdrawn",
+        "how": "It stops. The reviewer checked every frame of the last three seconds"
+      },
+      {
+        "id": "S2-leave",
+        "severity": "Minor",
+        "point": "Preferences: the word Hang, a mechanical heel, a label for the slider and for Slow, bigger map words",
+        "outcome": "kept by agreement",
+        "how": "The reviewer agreed to leave them"
       }
     ],
-    "verdict": "held",
-    "reason": "The reviewer passed the version before points B-01 and B-02 were fixed. It must see the new one.",
-    "words": "6a2a6a831de0cc30c992817fbd9fbe3687ea64a90e52b5c0b571dbbfee7f6819"
+    "verdict": "pass",
+    "reason": "Passed in a second review of two rounds, with its own blind standard, on this drawing and on recordings of the real Show Me screen. Nothing is left open.",
+    "words": "6c70eaf0951b45ab98aedf3502fdb3a2235cb8a43e83d594b26463f75bd85392"
   },
   "nate": {
     "openToEveryone": null

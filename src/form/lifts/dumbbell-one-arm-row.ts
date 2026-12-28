@@ -14,13 +14,13 @@ export const lift: Lift = {
   phases: [
     { caption: 'Hang', cue: 'Breathe in', seconds: 0.6, from: 0, to: 0, step: 0 },
     { caption: 'Pull', cue: 'Breathe out', seconds: 1.2, from: 0, to: 1, step: 1 },
-    { caption: 'Pull', cue: 'Pause', seconds: 0.4, from: 1, to: 1, step: 1 },
+    { caption: 'Pull', cue: 'Hold briefly', seconds: 0.4, from: 1, to: 1, step: 1 },
     { caption: 'Lower', cue: 'Breathe in', seconds: 2, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Put one hand on the bench under your shoulder, and the knee on that side under your hip. Plant your other foot on the floor, out to the side. Keep your back flat and close to level. Let the dumbbell hang under your other shoulder.'],
-    ['Pull', 'Drive your elbow up and back beside your ribs. Bring the dumbbell toward your waist.'],
-    ['Lower', 'Take about two seconds to lower it, until your arm is straight and you feel your back stretch.'],
+    ['Set up', 'Put one hand and the knee on the same side on the bench. Your hand goes under your shoulder, your knee under your hip, and your foot hangs relaxed off the end. Plant your other foot on the floor, out to the side. Keep your back flat and close to level. Let the dumbbell hang under your other shoulder, palm facing in.'],
+    ['Pull', 'Drive your elbow up and back beside your ribs. Bring the dumbbell toward your waist. Stop when your elbow is about level with your back, and hold briefly.'],
+    ['Lower', 'Take about two seconds to lower it, until your arm is straight. Keep your back still. Finish your reps, then switch sides.'],
   ],
   lookFor: 'Your chest and hips stay facing the floor as your elbow moves up and back.',
   mistake: 'Twisting your body to heave the weight up. If your chest turns away from the floor, use a lighter dumbbell.',
