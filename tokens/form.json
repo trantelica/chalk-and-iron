@@ -1,5 +1,5 @@
 {
-  "_about": "The colors the form demos are drawn in (docs/FORM_DEMOS.md): the figure, the equipment, the floor and the lamps. The main muscles use the chosen accent once the Form screen is built (stage 2); until then these are the colors the sample lifts were reviewed in. Each becomes --form-<name>. Used by src/form/.",
+  "_about": "The colors the form demos are drawn in (docs/FORM_DEMOS.md): the figure, the equipment, the floor and the lamps, and the dark ground they stand on in every skin (back, ink, soft). On the Show Me screen the main muscles take the chosen accent; 'main' and 'help' are what the reviewer sees, and what is used when the accent is white. Each becomes --form-<name>. Used by src/form/ and src/components/show-me.tsx.",
   "colors": {
     "body": "#706d69",
     "rest": "#878480",
@@ -15,6 +15,9 @@
     "light-ground": "#3a322c",
     "light-key": "#fff1e0",
     "light-rim": "#ffd9c4",
-    "light-fill": "#dfe6f2"
+    "light-fill": "#dfe6f2",
+    "back": "#0d0d0d",
+    "ink": "#f2efe6",
+    "soft": "#b5b1a6"
   }
 }

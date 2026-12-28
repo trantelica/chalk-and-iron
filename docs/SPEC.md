@@ -77,7 +77,7 @@ Out of scope: nutrition, habit tracking, in-app messaging, payments, and any AI 
 - Reps are pre-filled from the planned reps.
 - Sets have a type: warm-up, working or drop set. An effort rating (RPE, a 1 to 10 score for how hard a set felt) is optional. A long press on a set row opens set details, where the type and RPE are set. Tapping a set in the set list switches it between warm-up and working, whether or not the workout planned a warm-up. Choosing Warm-up or Working in the set details sheet does exactly the same as the tap (decided 20 Nov): the same added or removed set, the same superset pairing, the same 24-set limit and budget. Drop set and RPE only change the label, and add nothing. When a set becomes a warm-up, a working set is added after it, so the number of working sets stays as planned, and the time budget grows by one set's work and rest. Tapping it back removes the added set if it has not been logged.
 - During a workout the user can skip, reorder or add exercises from the workout tray, and break a superset into individual exercises (see Supersets).
-- **Changes for today only** (Nate, 19 Nov). During a workout the user can add a set (the **+ Set** button beside Skip rest, or the tray), remove a set not yet logged, and change an exercise's rest (the tray, in steps of 15 seconds, 0 to 10 minutes). In a superset these apply to every member, so it stays paired and equal: + Set adds a round. A set added after the last one, once the rest has stopped, gets the rest it would have had, counted from when that last set was logged; none if that time has already passed (Nate, 12 Dec). They change that session only. They never reach the library, the campaign, other days or other scheduled instances of the workout.
+- **Changes for today only** (Nate, 19 Nov). During a workout the user can add a set (the **+ Set** button beside the dial, or the tray), remove a set not yet logged, and change an exercise's rest (the tray, in steps of 15 seconds, 0 to 10 minutes). In a superset these apply to every member, so it stays paired and equal: + Set adds a round. A set added after the last one, once the rest has stopped, gets the rest it would have had, counted from when that last set was logged; none if that time has already passed (Nate, 12 Dec). They change that session only. They never reach the library, the campaign, other days or other scheduled instances of the workout.
 - **Pause** (Nate, 19 Nov). The tray offers Pause workout. Pause stops the workout clock and the open exercise's clock, and ends any rest and its alert. Resume carries on from there, and paused time is never counted. A paused workout does not finish itself after 30 minutes of no activity; it finishes itself after 2 hours paused, ending at the pause.
 - **While typing a weight or reps** (Nate, 19 Nov), the screen keeps only the exercise name, a slim line with the exercise clock and any rest, the current set, the two boxes and Log set, so the keyboard covers nothing needed. Log set works in one tap without closing the keyboard first. The page stays at the top while the keyboard is up, with no empty space to scroll past. If that cannot be made to work on the iPhone, this layout is dropped and the screen stays as it is while typing (Nate, 19 Nov).
 - A session survives a closed tab, a crash or a lost connection. Sets logged offline sync when the connection returns.
@@ -96,7 +96,7 @@ Out of scope: nutrition, habit tracking, in-app messaging, payments, and any AI 
 ### Timers
 
 - **Workout clock:** total elapsed time for the session.
-- **Rest timer:** counts down after a set or superset round. It offers +0:15 and Skip. When it ends the app shows a banner and plays a sound, and sends a notification if the app is not in focus. The sound mixes with music and never stops it. It follows the iPhone's silent mode: on silent there is no sound, only the banner (Nate, 17 Nov, after the iPhone checks).
+- **Rest timer:** counts down after a set or superset round. It never holds anyone back: the next set can be logged, or another exercise opened, while it counts, and logging a set starts a new rest. It has no buttons (Nate, 28 Dec: +0:15 and Skip rest are gone; an exercise's rest is changed in the tray). When it ends the app shows a banner and plays a sound, and sends a notification if the app is not in focus. The sound mixes with music and never stops it. It follows the iPhone's silent mode: on silent there is no sound, only the banner (Nate, 17 Nov, after the iPhone checks).
 - **Exercise clock:** counts down the exercise's time budget from Start exercise. Section 3 defines the budget and Section 5 the dial.
 
 ### Records, stats and graph
@@ -395,15 +395,14 @@ Top to bottom, in a fixed order across all skins:
 2. **Header:** previous and next exercise, workout name with position, and the workout clock labeled Workout.
 3. **Exercise:** superset label when bound, the exercise name (**one line, never wrapped**: a name wider than the screen scrolls slowly sideways, about 35 pixels a second, resting about two seconds at each end, so all of it can be read; a name that fits stays still; with Reduce Motion on, it stays still and ends with "…". Nate, 18 Dec. The workout-complete name does the same), and its muscle group and equipment. New, not prototyped: the superset label offers Break superset. While a superset is in play, this whole panel sits in a box drawn in the accent color, so it is clear at a glance that a superset is active (Nate, 19 Nov). Inside the box, a bracket in the accent color on the left joins the exercise's name to the line naming its partner exercises (Nate, 19 Nov). A single exercise, or the exercises of a broken superset, have no box.
 4. **Note:** one line that stays with the exercise across workouts, 40 points tall. It shows as text, and a long note scrolls the same way as the name (chosen over wrapping to two lines, which would break "It fits one screen"; Nate, 18 Dec). **Tapping it turns it into a typing box** with the keyboard up; leaving the box turns it back into the scrolling text. An empty note shows "Add a note that stays with this exercise", and a tap edits it. The note is saved as it is typed and once more when the box is left.
-5. **Dial row:** the dial, the exercise clock in text, one line with the budget and the rest countdown ("Budget 3:00" beside "Not resting" or "Resting 0:45"), and +0:15, Skip rest and + Set.
+5. **Dial row** (Nate, 28 Dec, to avoid scrolling): the dial, which holds both timers (see "The dial"), and beside it **Show Me** and **+ Set**, one line with the budget, and one line with **Last time** (the previous session's weight and reps for this exercise, which slides when it is long). +0:15 and Skip rest are gone. Show Me opens an animated figure doing the lift (`docs/FORM_DEMOS.md`); cardio has no Show Me, and until lifts open to everyone only the admin sees it.
 6. **Set list:** one row per set showing done, now or planned, with a badge on any record. Tapping a row switches that set between warm-up and working. A long press, or the **⋯** button on the row, opens set details: type (warm-up, working or drop set) and RPE. Choosing Warm-up or Working there does the same as tapping the row.
-7. **Last time:** the previous session's weight and reps for this exercise.
-8. **Entry:** weight with the lb and kg switch, reps, and step buttons labeled with their amount. Tapping a number opens the keypad. After a set is logged, **Undo last set** appears beside the Reps label.
-9. **Actions:** Swap, Stats, and the main button, in one row at the bottom, with weight and reps directly above it.
+7. **Entry:** weight with the lb and kg switch, reps, and step buttons labeled with their amount. Tapping a number opens the keypad. After a set is logged, **Undo last set** appears beside the Reps label.
+8. **Actions:** Swap, Stats, and the main button, in one row at the bottom, with weight and reps directly above it.
 
 The main button reads Start exercise, then Log set, then Next exercise, then Finish workout. Weight and reps sit directly above it.
 
-**It fits one screen** (Nate, 17 Dec). On an iPhone 15 with its safe areas (393 × 759 points), during a superset of four sets with Undo last set showing, the whole screen from the top row to the main button is visible with no scrolling, in every skin. The set list is not made smaller to get there: the room comes from the top of the screen. On an iPhone SE (375 × 667) it does not fit and the page scrolls.
+**It fits one screen** (Nate, 17 Dec). On an iPhone 15 with its safe areas (393 × 759 points), during a superset of four sets with Undo last set showing, the whole screen from the top row to the main button is visible with no scrolling, in every skin. The set list is not made smaller to get there: the room comes from the top of the screen. Since the timers moved into the dial (28 Dec), an exercise of six sets fits too. On an iPhone SE (375 × 667) it does not fit and the page scrolls.
 
 **Back** (Nate, 18 Dec). Every phone screen other than Home and the workout screen (Settings, Cardio and Coach) has a **‹ Back** button at the top and another at the bottom, so a long screen never needs a scroll to leave. Back goes Home. (Admin, which is a planner page, has the same two Back buttons: Nate, 18 Dec. The planner's Settings is its own page, opened from the Menu, with the planner's Home and Menu at the top, so it needs no Back.) The workout screen has its own way out, the **‹** at the left of its top row.
 
@@ -423,7 +422,7 @@ The main button reads Start exercise, then Log set, then Next exercise, then Fin
 - The inner fill is the exercise clock. It starts full and drains as the time budget is used. It is the accent color in every skin and background (Nate, 21 Dec), so it changes with the accent; it is no longer a dark gray in some skins.
 - At zero the fill is empty. Past zero it refills in red at the same pace, and is full red at double the budget.
 - Beyond double, the fill stays full red and the counter keeps counting up.
-- The center shows the rest time while resting, otherwise the exercise time left or over.
+- The center always shows the exercise clock: the time left, or over with a plus sign; before Start exercise, the budget. While resting, a tab at 12 o'clock on the ring shows the rest left (Nate, 28 Dec; before, both were written beside the dial). The clock's color changes at the fill's edge, so it can be read on the fill and off it in every skin and accent.
 
 ### Phone: workout tray (prototyped)
 
@@ -485,7 +484,7 @@ The app teaches itself in two layers, so a new person learns the basics once and
   4. Settings: "Change the look, alerts and more in Settings. This tour is there too."
 - **Part 2, the first workout.** Shown once, on the workout screen while the first exercise waits for Start exercise, before any set is logged.
   1. Weight and reps: "Set the weight and reps, then tap Log set."
-  2. The dial: "After each set, your rest counts down here. Tap Skip rest when you're ready."
+  2. The dial: "After each set, your rest counts down here. Ready early? Just log your next set."
   3. The Workout tab: "Pull down Workout to see the whole workout, skip an exercise or change the order."
 
 **Layer 2: tips.** A tip names one feature that is easy to miss and the moment it helps. It shows only when that moment comes and only if the person has never used the feature. Using the feature marks its tip as done without it ever showing; seeing the tour does not count as using it.
@@ -678,7 +677,7 @@ The build is accepted when every test below passes as an automated test, except 
 - [x] In a two-exercise superset, logging the first member moves to the second with no rest.
 - [x] In a two-exercise superset of 3 rounds, switching round 1 to a warm-up makes round 1 a warm-up for both members and leaves 3 working rounds for both, 4 rounds in all. Switching it back returns both to 3.
 - [x] Logging the second member starts rest and returns to the first.
-- [x] +0:15 adds 15 seconds to a running rest. Skip ends it.
+- [x] The next set can be logged while a rest is running, and starts a new rest. (Until 28 Dec 2026 this line was about +0:15 and Skip, now removed.)
 - [x] When rest reaches zero the app shows a banner and plays a sound. On a device: the sound plays over music without stopping it, and is silent when the iPhone is on silent.
 - [x] On a device: with the app in the background, a notification arrives when rest ends.
 

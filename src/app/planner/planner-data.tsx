@@ -57,6 +57,7 @@ interface Ctx {
   /** An exercise shown in the exercise panel wherever it appears. */
   panelId: string | null;
   showInPanel: (id: string | null) => void;
+  isAdmin: boolean;
 }
 
 const PlannerCtx = createContext<Ctx | null>(null);
@@ -75,7 +76,7 @@ const nums = <T,>(row: T, keys: string[]): T => {
   return out as T;
 };
 
-export function PlannerProvider({ children }: { children: React.ReactNode }) {
+export function PlannerProvider({ children, isAdmin = false }: { children: React.ReactNode; isAdmin?: boolean }) {
   const sb = browserClient();
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
@@ -145,7 +146,7 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { void read(); }, [read]);
   const applyUnit = useCallback((u: ViewUnit) => { reads.setHere('profile'); setAccountUnit(u); }, [reads]);
 
-  const value = useMemo<Ctx>(() => ({ data, error, reload, view, applyUnit, panelId, showInPanel: setPanelId }), [data, error, reload, view, applyUnit, panelId]);
+  const value = useMemo<Ctx>(() => ({ data, error, reload, view, applyUnit, panelId, showInPanel: setPanelId, isAdmin }), [data, error, reload, view, applyUnit, panelId]);
   return <PlannerCtx.Provider value={value}>{children}</PlannerCtx.Provider>;
 }
 

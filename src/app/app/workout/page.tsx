@@ -25,7 +25,7 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
     supabase.from('exercise_alternates').select('exercise_id, tier, name'),
     supabase.from('workouts').select('id, name').is('archived_at', null).order('name'),
     supabase.from('workout_items').select('workout_id, position, exercise_id, sets, reps, rest_seconds, superset_letter, minutes, distance, distance_unit, calories').order('position'),
-    supabase.from('profiles').select('time_zone, totals_unit').maybeSingle(),
+    supabase.from('profiles').select('time_zone, totals_unit, is_admin').maybeSingle(),
     supabase.from('exercise_display_units').select('exercise_id, unit'),
     // When each saved workout was last started, for the chooser's "Recently used" list.
     supabase.from('sessions').select('workout_id, started_at').not('workout_id', 'is', null).order('started_at', { ascending: false }).limit(500),
@@ -88,7 +88,7 @@ export default async function WorkoutPage({ searchParams }: { searchParams: Prom
   return (
     <>
     <WorkoutApp
-      userId={auth.user.id} exercises={exercises} workouts={workouts} serverUnits={serverUnits} totalsUnit={totalsUnit} vocabulary={vocabulary} todayWorkout={today.doneToday ? null : today.workout} startToday={startToday} introFacts={introFacts}
+      userId={auth.user.id} exercises={exercises} workouts={workouts} serverUnits={serverUnits} totalsUnit={totalsUnit} vocabulary={vocabulary} todayWorkout={today.doneToday ? null : today.workout} startToday={startToday} introFacts={introFacts} isAdmin={Boolean((prof.data as { is_admin?: boolean } | null)?.is_admin)}
       timeZone={timeZone}
     />
     <PageReady />

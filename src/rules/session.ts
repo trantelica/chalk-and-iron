@@ -636,11 +636,6 @@ export function editSet(s0: Session, key: string, index: number, input: LogInput
   return s;
 }
 
-export function addRest(s0: Session, seconds: number): Session {
-  const s = clone(s0);
-  if (s.restEndsAt !== null) { s.restEndsAt += seconds * 1000; s.restTotal += seconds; }
-  return s;
-}
 // ---------------------------------------------------------------- pause (Nathan, 19 Nov)
 
 export const isPaused = (s: Session) => s.endedAt === null && s.pausedAt != null;
@@ -747,6 +742,7 @@ export const canRemoveSet = (s: Session, b: Block) =>
 /** Sets (rounds, in a superset) shown in the tray: the most any member has. */
 export const blockSetCount = (s: Session, b: Block) => Math.max(...b.members.map((k) => s.exercises[k].types.length));
 
+/** Ends the rest: when it has run out. */
 export function skipRest(s0: Session): Session {
   const s = clone(s0);
   s.restEndsAt = null;

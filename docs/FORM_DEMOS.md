@@ -14,7 +14,7 @@ The plan, agreed by Nate on 28 December 2026. What is built so far is in `docs/N
 | 2 | What does an exercise with no demo show? | Its main muscle group, the person's own note, the words "No form demo yet", and an **Ask for a demo** button | Nobody sees unreviewed form. Some exercises will have no demo for a long time |
 | 3 | Which lifts come first? | The 3 already made, then the other 39 of the 42 core lifts at the top of the starter library | Covers 24 of the 27 movement families early |
 | 4 | Do we commit to all 227 lifts now? | No. Stop after the 42, look at real use, then decide on the other 185 | The work can stop with something complete |
-| 5 | Is there a disclaimer? | Yes: one small, light line on the Form screen saying a person may want to consult a trainer | Wording in Section 4 |
+| 5 | Is there a disclaimer? | Yes: one small, light line on the Show Me screen saying a person may want to consult a trainer | Wording in Section 4 |
 
 ## 2. What we have to work with
 
@@ -62,7 +62,7 @@ Rules that keep it honest:
 - **Still disagreeing after three rounds?** Nate gets both sides in plain words and decides. A lift with an open Critical or Major point is not shown.
 - **Planted faults.** Each batch includes one recording with a deliberate fault. If the reviewer misses it, that batch's video verdicts don't count. It caught the one planted in the sample.
 - **Three lifts to a chat,** from one family where possible. That is the size already tried.
-- **It is an AI review.** The app and the records never call it coach approval. The Form screen carries one small, light line (Nate, 28 Dec). Suggested wording: "A general guide. Not sure about your form? A qualified trainer can help." It says "trainer" because "coach" in this app means the person's own AI coach.
+- **It is an AI review.** The app and the records never call it coach approval. The Show Me screen carries one small, light line (Nate, 28 Dec). Suggested wording: "A general guide. Not sure about your form? A qualified trainer can help." It says "trainer" because "coach" in this app means the person's own AI coach.
 - **Nate's part:** the review runs in his ChatGPT through his Chrome, so each batch needs his yes and his sign-in, and uses his ChatGPT allowance. Nothing about the app's users is ever sent.
 
 ## 5. "New" exercises
@@ -82,13 +82,13 @@ The screen always names the lift being shown ("Showing: Barbell Bench Press"), s
 | Case | What happens |
 |---|---|
 | Added by hand, or by a coach's accepted card | The three steps above |
-| Created by a swap during a workout | Same, but the app never interrupts the workout to ask. The question waits until the person opens Form |
+| Created by a swap during a workout | Same, but the app never interrupts the workout to ask. The question waits until the person opens Show Me |
 | A starter exercise someone renamed | If the new name no longer matches, the app offers likely lifts to choose from |
 | Name or equipment changed after a link was chosen | The app asks again |
 | A variation, such as a paused bench or sumo deadlift | It is a different lift, so no demo until it has its own. The person can still choose the plain version, and the screen names it |
 | A movement we don't have, such as a Turkish get-up | No demo. The person can ask for one |
 | A new exercise added to the starter library later | It may ship without a demo and joins the queue |
-| Cardio | No Form button |
+| Cardio | No Show Me button |
 | A fault is found in a released demo | It is withdrawn in the next release and goes back to gate 1. A phone that is offline may show the old one until it reconnects |
 
 ### Ask for a demo: a card in the admin's inbox
@@ -115,7 +115,7 @@ Decided by Nate, 28 Dec: a request shows who asked, their contact info, and the 
 | Waiting | "You asked for this demo" with the date |
 | **Make it** | "This demo is being made" |
 | **Decline**, with an optional one-line reason | "No demo is planned for this one", and the reason |
-| Ready (set by the app when a matching demo opens to friends) | The Form button works. Anyone else with a matching exercise gets it too, including ones added long before |
+| Ready (set by the app when a matching demo opens to friends) | The Show Me button works. Anyone else with a matching exercise gets it too, including ones added long before |
 
 **Make it does not draw the lift.** The app has no AI. It puts the lift on the to-make list, and **Copy list** gives Nate the lifts, without names, to paste into a building session. The lift then goes through the same gates as any other.
 
@@ -123,11 +123,11 @@ The user's own AI coach can help choose a match later (stage 5). It can never cr
 
 ## 6. Protecting what people already have
 
-- **Automatic links need no database change.** They are worked out from the name when Form is opened, so existing exercises work and nothing saved is touched.
+- **Automatic links need no database change.** They are worked out from the name when Show Me is opened, so existing exercises work and nothing saved is touched.
 - **A person's choice needs one new table,** separate from the exercise itself. Saving it in the exercise would count as a library edit and could make a waiting coach card out of date. Requests need a second small table. Both only add; no existing row changes. Nate runs the migration before the merge, as usual.
 - **Offline:** a demo opened before works with no signal. One never opened says it needs a connection.
 - **Colors** come from the theme, so the figure fits all three skins. With Reduce Motion on, it stays still and the person steps through it.
-- **The workout screen already fills one phone screen.** Where the Form button goes is a design choice, and Nate will get pictures to choose from. The rest timer keeps running while Form is open.
+- **The workout screen already fills one phone screen.** The Show Me button takes the place of +0:15 and Skip rest beside the dial (Nate, 28 Dec), so it costs no height. The rest timer keeps running while Show Me is open.
 
 ## 7. Stages
 
@@ -136,12 +136,12 @@ One at a time. Each ends with its tests passing and Nate's yes.
 | Stage | What gets built | Done when |
 |---|---|---|
 | 1. Foundation | The figure, the measuring checks, the review records and the release block, with the 3 sample lifts moved in and checked again | A lift with no passing record cannot ship |
-| 2. The Form screen | The button and screen on the phone and in the planner, visible only to Nate | It runs smoothly on Nate's iPhone, online and offline |
+| 2. The Show Me screen | The button and screen on the phone and in the planner, visible only to Nate | It runs smoothly on Nate's iPhone, online and offline |
 | 3. New exercises | Likely matches, saved choices, **Ask for a demo**, the admin's request cards (database change) | Every case in Section 5 passes a test, including on exercises saved before this change |
 | 4. Core lifts, opened to friends | The 3 sample lifts open first, once Nate is happy with them. Then the other 39 core lifts, three at a time (Section 9) | Each has a passing record and Nate's yes |
 | 5. Decide what's next | The other 185 by request and real use, and the user's AI coach helping with matching | Nate's call |
 
-**Drawing the 39 may start early** (Nate, 28 Dec): once stage 1 is merged, and only when Nate says go, a separate session draws and reviews them while stages 2 and 3 are built. Nothing opens to friends any sooner: gates 5 and 6 still need the Form screen and Nate's yes.
+**Drawing the 39 may start early** (Nate, 28 Dec): once stage 1 is merged, and only when Nate says go, a separate session draws and reviews them while stages 2 and 3 are built. Nothing opens to friends any sooner: gates 5 and 6 still need the Show Me screen and Nate's yes.
 
 After stage 1 and the first batch of stage 4, we will know how long a lift really takes. No date is promised for the rest before then.
 

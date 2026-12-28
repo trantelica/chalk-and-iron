@@ -732,7 +732,7 @@ Also:
 - Every other today change accepted mid-session (swap, sets, reps, weight, rest, add, remove, reorder, break a superset) is applied inside the running session, to sets not yet logged. The session carries on.
 - Editing a workout or exercise never changes any session, active or finished.
 - **Built in Phase 2 (18 Nov). This design's own choices, for Nate to confirm:**
-  - *Activity, for the 30-minute auto-finish,* is any step the person takes in the workout: starting, Start exercise, a logged, edited or deleted set, moving between exercises, a skip, +0:15 and the like. Rest running out by itself is not activity. The end time is the moment of that last step, and every clock is cut back to it.
+  - *Activity, for the 30-minute auto-finish,* is any step the person takes in the workout: starting, Start exercise, a logged, edited or deleted set, moving between exercises, a skip and the like. Rest running out by itself is not activity. The end time is the moment of that last step, and every clock is cut back to it.
   - *A second workout on another device.* When Start is tapped with a connection, the phone first asks the account whether a workout is already running. If one is, it offers **Carry on with it here** (the running workout is rebuilt on this phone from the account) or **Finish it, and start this one**. With no connection the new workout starts at once; when the phone is back online the account refuses it while the other is running, and the phone offers **Finish that one, keep this one** or **Finish this one, carry on with that one here**. Every set on both devices is kept whichever is chosen. "Finish it" ends the other workout at its last logged step, as the auto-finish does.
   - *Swap after sets are logged.* Until 19 Nov, Swap was offered only before a set was logged. **Built 19 Nov** (point 10): the sets logged stay with the exercise they were done on, and the sets left are done as the new exercise (spec Section 2, Quick-swap).
   - *Deleting a set* moves the sets after it up one. The set is removed and no fresh set is added; a set still to do can be deleted too, because the point of Delete is not having to do that work. In a superset, Delete removes that whole round from every member, including any of its sets already logged, and the confirmation says how many logged sets go with it (Nate, 19 Nov). This design's own choices: Undo after Log set takes back the log only and the set goes back to being one to do; an exercise is never left with no sets. Records are worked out again on the phone and by the server, and the server's answer wins.
@@ -923,7 +923,7 @@ Each clock is stored as two numbers: seconds already banked, and the moment it l
 |---|---|---|
 | Workout clock | Session start | Finish. Resumes on reopen with the closed time left out. Moving between exercises does not affect it |
 | Exercise clock, one per block | Start exercise | Pauses when the user moves to a different exercise, by previous or next or from the tray. Resumes from where it stopped when the user comes back. Stops for good when the last set of the exercise or superset is logged, or when the superset is broken apart |
-| Rest timer | After a set, or after the last member of a superset round. After a superset is broken, after every set of each exercise | Stored as the moment rest ends. +0:15 moves that moment. Skip clears it |
+| Rest timer | After a set, or after the last member of a superset round. After a superset is broken, after every set of each exercise | Stored as the moment rest ends. The next set logged replaces it; a pause or the exercise's last set clears it. It has no buttons since 28 Dec 2026 |
 
 **After a superset is broken** (decided 17 Nov, question 41). The superset's shared clock stops at the break. Where its time so far goes is this design's own choice: it stays with the superset and counts toward efficiency for the sets logged before the break (Section 2, `session_blocks`). Each exercise then has its own clock, which starts at its own Start exercise, and its own budget by the single-exercise formula for its sets left. Rest follows every set, using that exercise's own planned rest (the day override's, else the workout row's, else the exercise's), since the shared superset rest no longer applies. Own choice: a rest already running at the moment of the break carries on.
 
@@ -941,12 +941,12 @@ A banner and a short sound, made by the app. The sound is set up so it mixes wit
 
 An iPhone suspends a web app shortly after it leaves the screen, so the app cannot ring its own alarm. The server does it.
 
-1. When rest starts, the phone tells the server the moment rest will end. +0:15 updates it. Skip cancels it.
+1. When rest starts, the phone tells the server the moment rest will end. A new rest updates it. A pause, the exercise's last set or finishing cancels it.
 2. A scheduler inside Supabase looks every few seconds for alerts about to come due and hands them to the app's server, which waits out the last moments and sends a push notification on the second.
 3. The phone shows "Rest over. Time for your next set." Tapping it opens the app at the current exercise.
 4. If the app is on screen when rest ends, the app cancels the alert just before, so the user gets the banner and sound and not a notification as well.
 
-**Built in Phase 2 (18 Nov)**, on the method the iPhone test page proved (0.0 seconds late). The rest timer itself tells the account when rest ends, through the outbox (`rest.set`), so +0:15 and Skip follow by themselves. The scheduler hands each alert due within 6 seconds to `/api/rest-due` every 5 seconds (migration `…1200`), which waits to the second, checks the alert is still wanted, marks it sent and sends "Rest over / Time for your next set." to every phone the person turned rest alerts on for (`push_subscriptions`). Tapping it opens `/app/workout`, which returns to the current exercise from the phone's storage. With the app on screen the phone cancels the alert 2.5 seconds before the end, and asks for it again if the app leaves the screen in those seconds. This design's own choice: if the app comes back more than 5 seconds after rest ended, it shows no banner and plays no sound, because the notification already said so. Finishing a workout cancels its alert. Each phone turns rest alerts on once, with **Turn on rest alerts** (on Home, in Settings, and on the workout Start screen; since 17 Dec not on the running workout screen, which has no room for it); the iPhone test page's permission does not carry over, because it kept its own throwaway address book.
+**Built in Phase 2 (18 Nov)**, on the method the iPhone test page proved (0.0 seconds late). The rest timer itself tells the account when rest ends, through the outbox (`rest.set`), so every change to the rest follows by itself. The scheduler hands each alert due within 6 seconds to `/api/rest-due` every 5 seconds (migration `…1200`), which waits to the second, checks the alert is still wanted, marks it sent and sends "Rest over / Time for your next set." to every phone the person turned rest alerts on for (`push_subscriptions`). Tapping it opens `/app/workout`, which returns to the current exercise from the phone's storage. With the app on screen the phone cancels the alert 2.5 seconds before the end, and asks for it again if the app leaves the screen in those seconds. This design's own choice: if the app comes back more than 5 seconds after rest ended, it shows no banner and plays no sound, because the notification already said so. Finishing a workout cancels its alert. Each phone turns rest alerts on once, with **Turn on rest alerts** (on Home, in Settings, and on the workout Start screen; since 17 Dec not on the running workout screen, which has no room for it); the iPhone test page's permission does not carry over, because it kept its own throwaway address book.
 
 Limits, stated plainly:
 
@@ -1118,9 +1118,9 @@ All automated tests run on every pull request. One of the code checks compares `
 | | Breaking a superset after 2 of 4 rounds: the 4 logged sets stay, each exercise has 2 sets left, and the superset's time so far counts toward efficiency | Rules, App |
 | | A `break_superset` today proposal accepted mid-session breaks the superset in the same session | Connector, Database |
 | | Second member starts rest and returns to first | Rules, App |
-| | +0:15 adds 15 seconds, Skip ends rest | Rules, App |
+| | The next set can be logged during a rest, and starts a new one | Rules, App |
 | | Banner and sound at zero | App, with a controlled clock. The sound is checked as "asked to play" |
-| | Background notification at rest end | **Device**. The server side (alert scheduled, moved by +0:15, cancelled on Skip and on finish) is automated (`tests/db/sync.test.ts`) |
+| | Background notification at rest end | **Device**. The server side (alert scheduled, moved, cancelled when the rest is cleared and on finish) is automated (`tests/db/sync.test.ts`) |
 | Time budget, dial, efficiency | Superset budget 11:40. Single budget 7:30 | Rules |
 | | Clock does not run before Start exercise | Rules, App |
 | | Moving away pauses the clock, coming back resumes it, moving within a superset does not pause it | Rules, App |
@@ -1671,6 +1671,20 @@ Nate's yes, 28 Dec: he wants to see when each account was last used, and simple 
 - **Data made before this.** Workouts are counted from the ones already saved. Use and sign-ins start when each person first opens the new version; until then the page shows a dash.
 - **Why a new function** and not more columns on `admin_list_accounts`: changing what a function returns means dropping it first, and the live app calls it.
 - Tests: `tests/db/usage.test.ts`, `tests/rules/usage.test.ts`, `tests/browser/admin-usage.spec.ts`.
+
+## 18. Show Me: the form demos (28 Dec 2026)
+
+The plan, the review and the builder's guide are in `docs/FORM_DEMOS.md`; this is how the screen works. No database change.
+
+- **Who sees it.** `src/form/lifts/index.ts` holds each lift's release: `draft` (nobody), `admin`, `everyone`. The button shows for the admin, and for everyone once any lift is open to everyone (`showMeOffered`). The workout page reads `is_admin` on the server and it travels with the kept page, so it also works offline.
+- **Which demo.** `demoFor` accepts only the very same name for now. Likely matches come in stage 3.
+- **The screen** (`src/components/show-me.tsx`) is a sheet over the workout or the planner, so the workout and its rest timer carry on, and the "Rest over" banner shows above it. The clock of the rep lives outside React; only a change of phase redraws the words. It stops drawing when the figure is scrolled out of view.
+- **One 3D stage for each opening.** The moving figure and the muscle map share it, and it is ended on closing, because a phone allows only a few.
+- **Loading and offline.** The 3D code and the lift load on opening. They are ordinary app files, so the service worker keeps them (Section 6) and a demo opened once works with no signal. If they cannot load, the screen says so and offers Try again. If the browser cannot draw 3D, the written steps stay.
+- **Colors.** The main muscles take the chosen accent and the helpers a paler mix of it; with a white accent (Liquid Color's own) the reviewed orange stays. The figure stands on the same dark ground in every skin, so it is always easy to see.
+- **Reduce Motion:** it starts still. The person moves the slider, or presses Play.
+- **The dial row it sits in** (Nate, 28 Dec). `DialView` in `workout-app.tsx` draws the exercise clock twice, in two colors, each copy clipped to one side of the fill's edge, and the rest in a tab on the ring. Budget and Last time sit beside the dial, which saves a row.
+- Tests: `tests/form/show-me.test.ts`, `tests/browser/show-me.spec.ts`. `tests/form/lab/screen.html` shows the same screen outside the app, for recordings.
 
 ## What happens next
 
