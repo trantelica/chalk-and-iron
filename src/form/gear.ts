@@ -52,31 +52,38 @@ export function disc(r: number, w: number, mat: Material): Mesh {
 export const rod = (pts: Vector3[], r: number, mat: Material, steps = 60, around = 14) => mesh(new TubeGeometry(new CatmullRomCurve3(pts), steps, r, around), mat);
 
 /**
- * A loaded barbell along x. From the side the near plates turn to glass, so
- * they never hide the lifter: call `see` with where the viewer stands.
+ * Equipment that stands on both sides of the lifter: from the side, the near
+ * half turns to glass, so it never hides them. Call the answer with where the
+ * viewer stands. `fade` is how much of it goes.
  */
+export function nearGlass(left: Object3D, right: Object3D, fade = 0.86): (eye: Vector3) => void {
+  const own = [left, right].map((half) => {
+    const mats: MeshStandardMaterial[] = [];
+    half.traverse((o) => {
+      const part = o as Mesh;
+      if (!part.isMesh) return;
+      const mat = (part.material as MeshStandardMaterial).clone();
+      mat.transparent = true;
+      part.material = mat;
+      mats.push(mat);
+    });
+    return mats;
+  });
+  return (eye) => {
+    const side = eye.x / Math.hypot(eye.x, eye.z);
+    ([1, -1] as const).forEach((s, i) => {
+      const o = 1 - fade * Math.min(1, Math.max(0, (side * s - 0.78) / 0.16));
+      for (const mat of own[i]) { mat.opacity = o; mat.depthWrite = o > 0.9; }
+    });
+  };
+}
+
+/** A loaded barbell along x. Call `see` with where the viewer stands, so the near plates turn to glass. */
 export function barbell(m: Materials, plates: [radius: number, width: number, x: number][] = [[0.225, 0.05, 0.71], [0.19, 0.04, 0.757]]) {
   const shaft = cyl(0.0145, 1.32, m.steel, 'x', 16);
-  const own: MeshStandardMaterial[][] = [];
-  const ends = ([1, -1] as const).map((s) => {
-    const e = group(put(cyl(0.025, 0.3, m.steel, 'x'), s * 0.81, 0, 0), put(cyl(0.036, 0.03, m.steel, 'x'), s * 0.665, 0, 0),
-      ...plates.map(([r, w, x]) => put(disc(r, w, m.iron), s * x, 0, 0)));
-    const mats: MeshStandardMaterial[] = [];
-    e.children.forEach((c) => { const part = c as Mesh; const mat = (part.material as MeshStandardMaterial).clone(); mat.transparent = true; part.material = mat; mats.push(mat); });
-    own.push(mats);
-    return e;
-  });
-  return {
-    root: group(shaft, ...ends),
-    shaft,
-    see(eye: Vector3) {
-      const side = eye.x / Math.hypot(eye.x, eye.z);
-      ([1, -1] as const).forEach((s, i) => {
-        const o = 1 - 0.86 * Math.min(1, Math.max(0, (side * s - 0.78) / 0.16));
-        for (const mat of own[i]) { mat.opacity = o; mat.depthWrite = o > 0.9; }
-      });
-    },
-  };
+  const [left, right] = ([1, -1] as const).map((s) => group(put(cyl(0.025, 0.3, m.steel, 'x'), s * 0.81, 0, 0), put(cyl(0.036, 0.03, m.steel, 'x'), s * 0.665, 0, 0),
+    ...plates.map(([r, w, x]) => put(disc(r, w, m.iron), s * x, 0, 0))));
+  return { root: group(shaft, left, right), shaft, see: nearGlass(left, right) };
 }
 
 /** A hex dumbbell along z, held in the middle. */

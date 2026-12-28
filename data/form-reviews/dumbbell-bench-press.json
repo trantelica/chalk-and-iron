@@ -1,0 +1,159 @@
+{
+  "name": "Dumbbell Bench Press",
+  "family": "Chest press and push-up",
+  "brief": {
+    "setup": "Head, upper back and hips on a flat bench 43 cm high, with a small natural arch, shoulder blades drawn back, feet flat on the floor 51 cm apart, toes turned out 22 degrees. One dumbbell above each shoulder, handles across the body, palms toward the feet.",
+    "range": "From arms straight to the elbows about level with the top of the bench, the dumbbells beside the chest.",
+    "tempo": "Ready 0.6 s, lower 2.2 s, hold 0.4 s, press 1.5 s.",
+    "claims": [
+      {
+        "claim": "The chest does most of the work; the triceps and the front of the shoulders help",
+        "judgment": true
+      },
+      {
+        "claim": "Elbows level with the bench is a depth most beginners can reach and can check; a bigger stretch is the mistake to warn about",
+        "judgment": true
+      },
+      {
+        "claim": "Elbows kept in from straight out lower some of the loads on the shoulder; how much that prevents injury is not proven",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/38974522/"
+      },
+      {
+        "claim": "Getting in and out with the dumbbells on the thighs is the safest plain way to do it alone",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "lean",
+        "min": -100.5,
+        "max": -99.5,
+        "why": "The upper back stays on the bench"
+      },
+      {
+        "number": "spineBend",
+        "min": -20.5,
+        "max": -19.5,
+        "why": "A small natural arch that does not change"
+      },
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 172,
+        "max": 179,
+        "why": "The arms finish straight, not locked hard"
+      },
+      {
+        "number": "wristSidewaysR",
+        "max": 10,
+        "why": "The wrist stays close to straight"
+      },
+      {
+        "number": "gripWidth",
+        "at": 0,
+        "min": 36,
+        "max": 44,
+        "why": "Each dumbbell is above its shoulder at the top"
+      },
+      {
+        "number": "elbowHeightR",
+        "at": 1,
+        "min": 41.5,
+        "max": 45,
+        "why": "The elbows stop level with the top of the bench, 43 cm"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 40,
+        "max": 60,
+        "why": "Between tucked and straight out"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "at": 1,
+        "max": 5,
+        "why": "The forearm is upright under the dumbbell at the bottom"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "max": 15,
+        "why": "The forearm never slants far"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bench",
+        "b": "glutes",
+        "upTo": 2,
+        "why": "Lying on it: the pad and the flesh give under the hips"
+      },
+      {
+        "a": "bench",
+        "b": "rear shoulder",
+        "upTo": 1,
+        "why": "The shoulder blades are drawn back into the pad"
+      },
+      {
+        "a": "bench",
+        "b": "head",
+        "upTo": 0.8,
+        "why": "The head rests on the pad"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round; in one of the two the third rep sinks back partway up. Round 1 gave no hint. In round 2 the reviewer had been told that one of each pair is damaged, and the fault was in the same place, so only which recording was new. It named the right one each time",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "DB-01",
+        "severity": "Moderate",
+        "point": "\"Lower them to your chest and sit up\" could be read as a sit-up with the weights on the chest",
+        "outcome": "changed",
+        "how": "Now: bring them in close to your sides, raise your knees to meet them, and rock forward to sit up with the weights on your thighs"
+      },
+      {
+        "id": "DB-02",
+        "severity": "Moderate",
+        "point": "Nothing says where the elbows point on the way down",
+        "outcome": "changed",
+        "how": "Now: about halfway between your sides and straight out"
+      },
+      {
+        "id": "DB-03",
+        "severity": "Minor",
+        "point": "The depth does not allow for stiffer shoulders",
+        "outcome": "changed",
+        "how": "Now: or sooner if your shoulders feel uncomfortable"
+      },
+      {
+        "id": "hold-words",
+        "severity": "Minor",
+        "point": "Preference: a heading HOLD with \"Pause briefly\" at the bottom",
+        "outcome": "kept by agreement",
+        "how": "Pause is the name of a button, and an earlier review asked for \"Hold briefly\". The reviewer did not raise it again"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, on its own blind standard, on this drawing and these words and on a recording of the real Show Me screen. Restated in round 3. Nothing is left open.",
+    "words": "a24ca0c18ac9f3fcba8cde94d6aef4a6beea3d00f8a05bf5b384f0336f329452"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

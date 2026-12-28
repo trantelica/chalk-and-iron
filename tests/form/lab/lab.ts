@@ -1,8 +1,9 @@
 // The form lab: draws a lift outside the app, for building it and for the
 // pictures and recordings its review needs (docs/FORM_DEMOS.md Section 4).
 // Start it with `npm run form -- lab`, then open
-//   /tests/form/lab/?lift=<slug>&show=sheet | grips | map | play
-// show=play takes view=<name>, words=1, and fault=stall, which plants a rep
+//   /tests/form/lab/?lift=<slug>&show=sheet | grips | map | marks | play
+// show=marks names the shoulders, the elbows and the pose's own landmarks at the
+// far end, from the side and from above. show=play takes view=<name>, words=1, and fault=stall, which plants a rep
 // that sinks back halfway for the reviewer to find.
 import { Vector3 } from 'three';
 import { SIDES } from '@/form/figure';
@@ -64,6 +65,33 @@ async function main() {
       stage.view = { az: Number(q.get('az') ?? s * 60), el: 14, dist: 1.25, at: [o.x, o.y, o.z] };
       stage.draw(d);
       shot(stage, grid, 380, 330, `${k === 'L' ? 'Left' : 'Right'} ${part}, ${d ? 'far end' : 'start'}`);
+    }
+  } else if (show === 'marks') {
+    add(out, 'h1', `${lift.name}: where things are at the far end`);
+    const grid = add(out, 'div');
+    grid.className = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(2, 740px)';
+    stage.size(740, 560, 1);
+    const p = lift.pose(1);
+    const mid = p.arm.L.hand.clone().add(p.arm.R.hand).multiplyScalar(0.5);
+    for (const [label, el] of [['Side', 2], ['From above', 89]] as const) {
+      stage.view = { az: 90, el, dist: 2.1, at: [0, mid.y - 0.05, mid.z] };
+      stage.draw(1);
+      shot(stage, grid, 740, 560, label);
+      const pen = (grid.lastElementChild!.firstElementChild as HTMLCanvasElement).getContext('2d')!;
+      const ink = getComputedStyle(document.documentElement);
+      pen.font = `15px ${ink.getPropertyValue('--body-font')}`;
+      const F = stage.rig.F;
+      const marks: [string, Vector3][] = [['shoulder', F.UL.o], ['elbow', F.AL.o], ['hand', p.arm.L.hand], ...Object.entries(p.at ?? {}).map(([k, v]): [string, Vector3] => [k === 'hands' ? 'between the hands' : k, v])];
+      marks.forEach(([name, v], i) => {
+        const q = v.clone().project(stage.cam);
+        const [x, y] = [((q.x + 1) / 2) * 740, ((1 - q.y) / 2) * 560];
+        const row = 60 + i * 26;
+        pen.strokeStyle = pen.fillStyle = ink.getPropertyValue('--form-line');
+        pen.beginPath(); pen.moveTo(150, row - 5); pen.lineTo(x, y); pen.stroke();
+        pen.beginPath(); pen.arc(x, y, 4, 0, 7); pen.fill();
+        pen.fillText(name, 12, row);
+      });
     }
   } else if (show === 'map') {
     add(out, 'h1', `${lift.name}: muscles`);

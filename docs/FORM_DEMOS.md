@@ -198,7 +198,7 @@ For the agent that draws lifts. The code is listed in `docs/CODE_MAP.md`, "Form 
 
 1. Write the brief in `data/form-reviews/<slug>.json`: setup, range, tempo, claims with sources, targets and expected contacts. The slug is the starter library name in lower case with hyphens. Do this before drawing.
 2. Write `src/form/lifts/<slug>.ts`, starting from its family's lead lift, and add it to `src/form/lifts/index.ts` as a `draft`.
-3. Run `measure` until every number is inside its limit. Then look at the sheet, the hands and feet, and the map. Look at every foot and hand on purpose: the sample row passed four rounds with a foot on backwards, and only the gap check found it.
+3. Run `measure` until every number is inside its limit. Then look at the sheet, the hands and feet, and the map. The packet's `marks.png` shows the far end from the side and from directly above, with the joints and the drawing's own landmarks named: use it to prove where a bar touches. Look at every foot and hand on purpose: the sample row passed four rounds with a foot on backwards, and only the gap check found it.
 4. Review it as Section 4 says: the blind standard first, then the packet. The packet holds `recording-A.mp4` and `recording-B.mp4`, and one of them has the planted fault. Ask the reviewer to compare them rep by rep, and do not hint. `do-not-send.txt` says which one it is; never send that file or `fingerprint.json`. `screen.mp4` is the real screen, at true speed.
 5. When the reviewer has judged the final packet, run `reviewed` on that packet, fill in the record, and change `draft` to `admin`. If anything changes after that, it needs a new packet and a new verdict.
 
@@ -209,6 +209,11 @@ For the agent that draws lifts. The code is listed in `docs/CODE_MAP.md`, "Form 
 - No rep ends at a feeling of stretch. It ends at a position, such as "until your arm is straight".
 - The setup names every hand, knee and foot that rests on something, and which way the palms face.
 - The cue at a held position is "Hold briefly", never "Pause", which is the name of a button.
+- A bar over the body: the set up starts with a trained spotter, or safety bars that are tested, not just set to a height. The words say where the bar comes down, "never toward your neck", and end with setting it back on both hooks.
+- Every press or pull says where the elbows point.
+- The last step says how to finish the set safely: back on the hooks, or how to sit up with dumbbells.
+- A check on posture says from which side to look, and at which moment, if it is only true there.
+- The common mistake ends with "Start light, with a weight you can control, and stop if you feel sharp pain."
 
 **Rules**
 
@@ -217,11 +222,22 @@ For the agent that draws lifts. The code is listed in `docs/CODE_MAP.md`, "Form 
 - Reviews run one at a time, because they use one ChatGPT account in one Chrome. Each batch needs Nate's yes and his sign-in.
 - One pull request for each batch. Stop after batch 1 and tell Nate how long it took, how much of his allowance it used and what went wrong, before going on.
 
+**Lying on a bench.** `src/form/bench.ts` has the lying body, the bench, the rack and the press. A new flat press is one line of numbers; an incline press needs the bench and the body tilted there first.
+
+**What batch 1 taught** (28 Dec):
+
+- Before drawing, check that the reviewer's numbers can all be true at once on this figure (upper arm 30 cm, elbow to grip 32 cm). It withdrew one when shown the sum.
+- Name the landmark a bar must touch (the end of the breastbone), and measure from it. The close-grip bar first landed 3 cm too low, which our own checks had allowed.
+- A step holds 340 characters. Write the safety line first, then fit the rest.
+- The planted fault is always the same one, in the third rep at the same second, and the reviewer was told about it after round 1. Rounds 2 and 3 were therefore an easier test. Before batch 2, let the tool vary the fault and where it falls, and do not tell the reviewer about it until the last verdict is in.
+- It took about half an hour, three review rounds and 4 messages to the reviewer. Claude's 5-hour allowance went from 4% to about 12%, the weekly one from 26% to 27%. ChatGPT does not show its own.
+- One message takes 20 files. For three lifts, join the numbers into one file and the marks into one picture.
+
 **The 39 lifts in 13 batches**
 
 | Batch | Lifts |
 |---|---|
-| 1 | Barbell Bench Press, Dumbbell Bench Press, Barbell Close-Grip Bench Press |
+| 1 (passed, 28 Dec) | Barbell Bench Press, Dumbbell Bench Press, Barbell Close-Grip Bench Press |
 | 2 | Dumbbell Incline Press, Bodyweight Push-Up, Cable Standing Fly |
 | 3 | Barbell Bent-Over Row, Cable Seated Row, Cable Face Pull |
 | 4 | Barbell Deadlift, Barbell Romanian Deadlift, Kettlebell Swing |

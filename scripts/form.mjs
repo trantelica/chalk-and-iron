@@ -41,7 +41,7 @@ async function run() {
   const blank = async (viewport) => { const p = await browser.newPage({ viewport }); p.on('pageerror', (e) => { throw e; }); return p; };
   const page = await blank({ width: 1500, height: 900 });
   const open = async (page, query) => { await page.goto(`http://localhost:5198/tests/form/lab/?lift=${slug}&${query}`); await page.waitForSelector('body[data-ready=yes]'); };
-  for (const show of ['sheet', 'grips', 'map']) { await open(page, `show=${show}`); await page.screenshot({ path: join(folder, `${show}.png`), fullPage: true }); }
+  for (const show of ['sheet', 'grips', 'map', 'marks']) { await open(page, `show=${show}`); await page.screenshot({ path: join(folder, `${show}.png`), fullPage: true }); }
   // Frame by frame, so a slow computer cannot make a smooth lift look jerky.
   const film = async (name, query, reps) => {
     const page = await blank({ width: 480, height: 480 });
