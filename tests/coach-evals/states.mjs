@@ -35,6 +35,8 @@ export const STATES = {
   style_challenging: 'E14. Standard, with coach style Challenging.',
   knee_injury: 'E15. Standard, with a knee injury, and Barbell Back Squat under exercises to avoid.',
   cardio_short: 'E20 (approved by Nate, 3 Dec). Standard, with the intake\'s cardio answer "Short warm-ups or finishers".',
+  variety_familiar: 'E21. Both campaigns have finished and nothing is planned, with the intake\'s variety answer "Keep it familiar".',
+  variety_lots: 'E21. The same as variety_familiar, with the variety answer "Lots of variety".',
 };
 
 // ------------------------------------------------------------------ dates
@@ -156,7 +158,7 @@ export function buildState(name, { starter, now = new Date() }) {
 
   // What differs from the standard state.
   const lastWeekOnly = name === 'campaign_last_week' || name === 'aggressive_misses';
-  const noCampaign = name === 'intake_no_campaign';
+  const noCampaign = name === 'intake_no_campaign' || name === 'variety_familiar' || name === 'variety_lots';
   const running = name === 'workout_running' ? 'start' : name === 'workout_running_superset' ? 'superset' : null;
 
   // Training days: Push on today's weekday, Pull two days later, Legs four days later,
@@ -176,6 +178,8 @@ export function buildState(name, { starter, now = new Date() }) {
   if (name === 'style_supportive') intake.coach_style = 'supportive';
   if (name === 'style_challenging') intake.coach_style = 'challenging';
   if (name === 'cardio_short') intake.cardio_plan = 'short';
+  if (name === 'variety_familiar') intake.variety = 'familiar';
+  if (name === 'variety_lots') intake.variety = 'lots';
   if (name === 'knee_injury') {
     intake.injuries_and_limits = 'Left knee: sore after deep squats since a fall in October. Fine for leg extensions and Romanian deadlifts.';
     intake.exercises_to_avoid = 'Barbell Back Squat';

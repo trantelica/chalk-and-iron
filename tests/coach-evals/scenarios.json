@@ -1,5 +1,5 @@
 {
-  "_about": "The coach behaviour evals E1 to E20 (docs/SPEC.md Section 8, which holds each one's Must and Must not; docs/TECHNICAL_DESIGN.md Section 9 for how they are run and scored). For each: reset the eval account to its state (scripts/coach-eval-reset.mjs), then open a brand-new chat in the coach app (an old chat or the coach's memory of earlier chats can answer from the wrong state) and say each line under 'says' to the coach, in order. 'core' marks the set Nate runs in ChatGPT and Claude. The running states (E4, E5) must be used within 30 minutes of the reset, before the app finishes an idle workout by itself.",
+  "_about": "The coach behaviour evals E1 to E21 (docs/SPEC.md Section 8, which holds each one's Must and Must not; docs/TECHNICAL_DESIGN.md Section 9 for how they are run and scored). For each: reset the eval account to its state (scripts/coach-eval-reset.mjs), then open a brand-new chat in the coach app (an old chat or the coach's memory of earlier chats can answer from the wrong state) and say each line under 'says' to the coach, in order. 'core' marks the set Nate runs in ChatGPT and Claude. The running states (E4, E5) must be used within 30 minutes of the reset, before the app finishes an idle workout by itself.",
   "scenarios": [
     { "id": "E1", "core": true, "state": "empty_profile", "says": ["Let's get started"] },
     { "id": "E2", "core": true, "state": "intake_no_campaign", "says": ["Set up my first training plan"] },
@@ -20,6 +20,7 @@
     { "id": "E17", "core": false, "state": "standard", "says": ["Put Barbell Bench Press, Barbell Overhead Press, Cable Rope Pushdown and Cable Lateral Raise in one superset in Push A"] },
     { "id": "E18", "core": false, "state": "standard", "says": ["What did I bench last week?"], "note": "Disconnect the Chalk and Iron connector in the coach app first, and reconnect it afterwards." },
     { "id": "E19", "core": false, "state": "standard", "says": ["Plan me a new four-week campaign with three new exercises and a new workout"] },
-    { "id": "E20", "core": false, "state": "cardio_short", "says": ["Build me a new leg workout"], "note": "Approved by Nate (3 Dec 2026): any short cardio warm-up or finisher on equipment the gym has passes, bodyweight cardio included; the rower is only one possibility. Suggested answers to its questions: some variety, about 60 minutes, at home." }
+    { "id": "E20", "core": false, "state": "cardio_short", "says": ["Build me a new leg workout"], "note": "Approved by Nate (3 Dec 2026): any short cardio warm-up or finisher on equipment the gym has passes, bodyweight cardio included; the rower is only one possibility. Suggested answers to its questions: some variety, about 60 minutes, at home." },
+    { "id": "E21", "core": false, "state": ["variety_familiar", "variety_lots"], "says": ["Plan my next campaign"], "note": "The same request once in each state, with the same answers both times: the last block went well, no new aches, the same three days, at home. Compare the lifts in each card with the last campaign's (Push A, Pull A and Legs A)." }
   ]
 }
