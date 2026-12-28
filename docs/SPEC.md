@@ -941,4 +941,4 @@ These rules settle what happens outside the normal path. Nate decided them in re
 - Ideas added by Nate on 24 Dec 2026, not yet designed or decided:
   - **Daily steps:** a step count for each day. To work out: typed in by hand, or read from the phone. A web app on iPhone cannot read Apple Health directly, so reading it would need another route.
   - **Body weight:** logging body weight over time, with a graph, and the coach able to read it.
-  - **Exercise and form help in the app:** how to do each exercise, form cues and explanations, shown in the app. Written or picture content, not an AI call (Section 1).
+  - **Exercise and form help in the app:** how to do each exercise, form cues and explanations, shown in the app. Written or picture content, not an AI call (Section 1). Plan agreed by Nate, 28 Dec: `docs/FORM_DEMOS.md`.
