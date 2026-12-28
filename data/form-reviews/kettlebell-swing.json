@@ -4,7 +4,7 @@
   "brief": {
     "setup": "Feet wider than the shoulders, toes out a little, both hands on one kettlebell. The swing starts with the bell back between the thighs.",
     "range": "From the bell high between the thighs to about chest height with the body straight.",
-    "tempo": "Up 1.05 s, float 0.15 s, back 1.25 s. Slowed so it can be followed; a real swing is about twice as quick.",
+    "tempo": "Up 1.1 s, float 0.15 s, back 1.35 s. Slowed so it can be followed; a real swing is about twice as quick.",
     "claims": [
       {
         "claim": "The two-handed swing works the glutes and hamstrings hard; the hips drive it",
@@ -16,6 +16,10 @@
       },
       {
         "claim": "The hips finish before the bell reaches the top",
+        "judgment": true
+      },
+      {
+        "claim": "The handle passes high, between the upper thighs",
         "judgment": true
       },
       {
@@ -37,9 +41,14 @@
       {
         "number": "kneeR",
         "at": 0,
-        "min": 125,
+        "min": 140,
         "max": 155,
         "why": "The knees bend only a little"
+      },
+      {
+        "number": "grip.y",
+        "min": 53,
+        "why": "The handle stays above the knees, which are 49 cm up"
       },
       {
         "number": "kneeR",
@@ -73,8 +82,8 @@
       {
         "a": "forearm",
         "b": "thigh",
-        "upTo": 3.8,
-        "why": "The forearms brush the inner thighs at the back of a swing: flesh gives"
+        "upTo": 2.6,
+        "why": "The forearms press lightly on the inner thighs at the back of a swing: flesh gives"
       }
     ],
     "exceptions": []

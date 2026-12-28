@@ -22,7 +22,7 @@ export const lift: Lift = {
   phases: [
     { caption: 'Open', cue: 'Breathe in', seconds: 0.5, from: 0, to: 0, step: 0 },
     { caption: 'Bring together', cue: 'Breathe out', seconds: 1.5, from: 0, to: 1, step: 1 },
-    { caption: 'Bring together', cue: 'Hold briefly', seconds: 0.4, from: 1, to: 1, step: 1 },
+    { caption: 'Hold', cue: 'Keep breathing', seconds: 0.4, from: 1, to: 1, step: 1 },
     { caption: 'Open', cue: 'Breathe in', seconds: 2.2, from: 1, to: 0, step: 2 },
   ],
   steps: [

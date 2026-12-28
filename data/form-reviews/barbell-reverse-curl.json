@@ -1,0 +1,51 @@
+{
+  "name": "Barbell Reverse Curl",
+  "family": "Curl",
+  "brief": {
+    "setup": "Standing tall, feet about hip width apart, a straight bar at the front of the thighs, hands about shoulder width apart, palms facing the body.",
+    "range": "From almost straight arms to forearms close to upright.",
+    "tempo": "Ready 0.6 s, curl 1.4 s, hold 0.4 s, lower 2.2 s.",
+    "claims": [
+      {
+        "claim": "With the backs of the hands on top, the forearms and the muscle under the biceps take more of the work",
+        "judgment": true
+      },
+      {
+        "claim": "Upper arms that stay almost still keep the work on the muscles that bend the elbow",
+        "judgment": true
+      },
+      {
+        "claim": "Leaning back is the sign that the weight is too heavy",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 155,
+        "max": 175,
+        "why": "The arms start almost straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 32,
+        "max": 60,
+        "why": "The forearms finish close to upright"
+      },
+      {
+        "number": "lean",
+        "min": -4,
+        "max": 3,
+        "why": "The body does not swing"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

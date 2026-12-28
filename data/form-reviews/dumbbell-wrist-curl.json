@@ -1,0 +1,70 @@
+{
+  "name": "Dumbbell Wrist Curl",
+  "family": "Wrist curl",
+  "brief": {
+    "setup": "Sitting on the end of a bench, forearms resting on the thighs, palms up, wrists just past the knees.",
+    "range": "From the hands a little below the wrists to the wrists fully bent up.",
+    "tempo": "Ready 0.6 s, curl 1.1 s, hold 0.4 s, lower 1.7 s.",
+    "claims": [
+      {
+        "claim": "The muscles on the palm side of the forearm bend the wrist",
+        "judgment": true
+      },
+      {
+        "claim": "Forearms held still on the thighs keep the arms from helping",
+        "judgment": true
+      },
+      {
+        "claim": "The range is small, so light weights are enough",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "wristBendR",
+        "at": 0,
+        "min": 15,
+        "max": 40,
+        "why": "The hands start a little below the wrists"
+      },
+      {
+        "number": "wristBendR",
+        "at": 1,
+        "min": -65,
+        "max": -40,
+        "why": "The wrists finish well bent"
+      },
+      {
+        "number": "elbowR",
+        "min": 75,
+        "max": 100,
+        "why": "The elbows do not move"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "min": 80,
+        "max": 92,
+        "why": "The forearms lie flat"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bench",
+        "b": "hamstrings",
+        "upTo": 1,
+        "why": "The backs of the thighs rest on the bench"
+      }
+    ],
+    "exceptions": [
+      {
+        "check": "wrist bend",
+        "limit": 55,
+        "why": "Bending the wrist is the exercise"
+      }
+    ]
+  }
+}

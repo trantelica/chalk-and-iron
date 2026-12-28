@@ -1,0 +1,50 @@
+{
+  "name": "Dumbbell Lateral Raise",
+  "family": "Side raise",
+  "brief": {
+    "setup": "Standing tall, feet about hip width apart, a dumbbell at each side, palms facing the legs, elbows a little bent.",
+    "range": "From the sides to the elbows at about shoulder height, slightly in front of the body.",
+    "tempo": "Ready 0.6 s, raise 1.4 s, hold 0.4 s, lower 2.2 s.",
+    "claims": [
+      {
+        "claim": "The side of the shoulders does the lifting; the front of the shoulders and the traps help",
+        "judgment": true
+      },
+      {
+        "claim": "Raising slightly in front of the body, not straight out, suits most shoulders",
+        "judgment": true
+      },
+      {
+        "claim": "Shoulder height is far enough; above it the traps take over",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "min": 158,
+        "max": 175,
+        "why": "The same slight bend all through"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 78,
+        "max": 92,
+        "why": "Elbows stop at about shoulder height"
+      },
+      {
+        "number": "lean",
+        "min": -4,
+        "max": 3,
+        "why": "The body does not swing"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

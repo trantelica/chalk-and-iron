@@ -3,8 +3,8 @@
   "family": "Hinge",
   "brief": {
     "setup": "Standing tall with the bar against the thighs, hands just outside the legs, palms facing back, feet about hip width apart, knees a little bent.",
-    "range": "From standing tall to the bar just below the knees with the hips pushed back.",
-    "tempo": "Tall 0.7 s, down 2.3 s, hold 0.3 s, up 1.5 s.",
+    "range": "From standing tall to the bar at about the knees with the hips pushed back.",
+    "tempo": "Tall 0.7 s, down 2.3 s, hold 0.6 s, up 1.5 s.",
     "claims": [
       {
         "claim": "Hinging with nearly straight knees puts the work on the hamstrings and glutes",
@@ -34,15 +34,15 @@
         "number": "kneeR",
         "at": 0,
         "min": 160,
-        "max": 178,
-        "why": "Knees soft at the top"
+        "max": 170,
+        "why": "Knees soft from the start"
       },
       {
         "number": "kneeR",
         "at": 1,
-        "min": 140,
-        "max": 160,
-        "why": "Only a little more bend at the bottom"
+        "min": 157,
+        "max": 166,
+        "why": "The same small bend as at the top, within about 5 degrees"
       },
       {
         "number": "spineBend",

@@ -25,10 +25,14 @@ export interface Lift {
   name: string;
   /** The short name for headings and tabs. */
   title: string;
+  /** A line under the name that a person must see before they press play, such as a slowed-down demo. */
+  note?: string;
   main: Muscle[];
   help: Muscle[];
   /** Helping muscles that hold the body still rather than move it. */
   steady?: Muscle[];
+  /** A line under the muscle map, when its names leave something out. */
+  mapNote?: string;
   /** For a lift done one arm or leg at a time: the side doing the work. */
   oneSide?: Side;
   view: View;

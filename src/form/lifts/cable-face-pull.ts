@@ -12,18 +12,19 @@ export const lift: Lift = {
   title: 'Cable face pull',
   main: ['rear shoulder'],
   help: ['mid back', 'traps', 'side shoulder'],
+  mapNote: 'The small rotator cuff muscles at the back of your shoulders help turn your arms outward.',
   view: { az: 128, el: 14, dist: 4.1, at: [0, 1.06, 0.3] },
   views: [['Angle', 128], ['Side', 90], ['Back', 180], ['Front', 40]],
   ease: true,
   phases: [
     { caption: 'Reach', cue: 'Breathe in', seconds: 0.6, from: 0, to: 0, step: 0 },
     { caption: 'Pull', cue: 'Breathe out', seconds: 1.3, from: 0, to: 1, step: 1 },
-    { caption: 'Pull', cue: 'Hold briefly', seconds: 0.5, from: 1, to: 1, step: 1 },
+    { caption: 'Hold', cue: 'Keep breathing', seconds: 0.5, from: 1, to: 1, step: 1 },
     { caption: 'Return', cue: 'Breathe in', seconds: 2.1, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Set the pulley at about the height of your forehead and clip on the rope. Hold one end in each hand, palms facing each other, thumbs toward the knots. Step back until your arms are straight and the weights lift off their stack. Stand tall, feet about hip width apart.'],
-    ['Pull', 'Pull the rope toward your face and pull its ends apart. Your elbows go out to the sides at shoulder height, and your hands turn back until they’re beside your forehead. Hold briefly.'],
+    ['Set up', 'Set the pulley at about forehead height. Clip on the rope and check that the clip is fully closed. Start light. Hold one end in each hand, palms facing each other, thumbs toward the knots. Step back until your arms are long and the weights lift. Stand tall, feet hip width apart, knees soft.'],
+    ['Pull', 'Pull toward your forehead and spread the ends of the rope apart. Keep the middle of the rope clear of your face. Your elbows go out at about shoulder height as your hands turn back beside your forehead, higher than your elbows. Keep your wrists straight. Hold briefly.'],
     ['Return', 'Take about two seconds to let your arms straighten in front of you. Keep standing tall. After your last rep, step forward until the weights rest on their stack.'],
   ],
   lookFor: 'At the end, your hands are higher than your elbows, and your elbows are out to the sides.',
@@ -36,7 +37,7 @@ export const lift: Lift = {
       const sh = at(C, s * (0.185 + girdle[0]), 0.245 + girdle[1], -0.012 + girdle[2]);
       const far = V(s * 0.055, 1.49, 0);
       far.z = sh.z + Math.sqrt(((LEN.upper + LEN.fore) * 0.996) ** 2 - (sh.x - far.x) ** 2 - (far.y - sh.y) ** 2);
-      const near = sh.clone().add(V(s * 0.095, 0.215, 0.135));
+      const near = sh.clone().add(V(s * 0.17, 0.235, 0.17));
       const hand = far.clone().lerp(near, d);
       // The hands spread as they come back.
       hand.x += s * 0.03 * Math.sin(Math.PI * d);
@@ -46,7 +47,7 @@ export const lift: Lift = {
       const a = arm[k];
       const sh = at(C, s * (0.185 + a.girdle![0]), 0.245 + a.girdle![1], -0.012 + a.girdle![2]);
       a.elbow = elbowOf(sh, a.hand, a.pole!);
-      a.thumb = across(V(s * lerp(0.05, 0.1, d), lerp(1, 0.55, d), lerp(-0.25, -1, d)), a.elbow, a.hand);
+      a.thumb = across(V(s * lerp(0.05, 0.1, d), lerp(1, 0.75, d), lerp(-0.25, -1, d)), a.elbow, a.hand);
       a.over = V(s, 0, 0);
     }
     return {

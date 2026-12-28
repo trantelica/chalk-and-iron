@@ -18,12 +18,12 @@ export const lift: Lift = {
   phases: [
     { caption: 'Reach', cue: 'Breathe in', seconds: 0.6, from: 0, to: 0, step: 0 },
     { caption: 'Pull', cue: 'Breathe out', seconds: 1.3, from: 0, to: 1, step: 1 },
-    { caption: 'Pull', cue: 'Hold briefly', seconds: 0.4, from: 1, to: 1, step: 1 },
+    { caption: 'Hold', cue: 'Keep breathing', seconds: 0.4, from: 1, to: 1, step: 1 },
     { caption: 'Return', cue: 'Breathe in', seconds: 2.1, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Put both feet flat on the foot plates, knees a little bent. Bend your knees to reach the handle, then slide back until your arms are straight and the weights lift off their stack. Sit tall, chest up, palms facing each other.'],
-    ['Pull', 'Drive your elbows straight back, close to your sides, and bring the handle to your stomach. Let your shoulder blades squeeze together. Stop when your elbows are just behind your back, and hold briefly.'],
+    ['Set up', 'Use the seated row station with a close handle whose grips face each other. Start light, and check that it’s clipped in securely. Sit with both feet flat on the foot plates. Bend your knees to reach the handle, palms facing each other. Slide back until your arms are long and the weights lift. Sit tall, knees still bent.'],
+    ['Pull', 'Pull the handle toward your upper stomach, keeping your elbows close to your sides and your wrists straight. Let your shoulder blades come together. Stop when your elbows reach your sides or move slightly past them, without leaning back or rolling your shoulders forward. Hold briefly.'],
     ['Return', 'Take about two seconds to let the handle go back until your arms are straight. Your shoulder blades slide forward, but your back stays tall. After your last rep, bend your knees and slide forward until the weights rest.'],
   ],
   lookFor: 'From the side, your back stays upright and almost still. Only your arms and shoulder blades move.',
@@ -47,10 +47,10 @@ export const lift: Lift = {
   },
 
   gear(m) {
-    const seat = group(box(0.34, 0.07, 0.5, m.pad, 0, 0.395, -0.03), box(0.07, 0.36, 0.07, m.frame, 0, 0.18, -0.12), box(0.08, 0.06, 1.55, m.frame, 0, 0.03, 0.5), box(0.46, 0.05, 0.07, m.frame, 0, 0.025, -0.24));
+    const seat = group(box(0.34, 0.075, 0.5, m.pad, 0, 0.4005, -0.03), box(0.07, 0.36, 0.07, m.frame, 0, 0.18, -0.12), box(0.08, 0.06, 1.55, m.frame, 0, 0.03, 0.5), box(0.46, 0.05, 0.07, m.frame, 0, 0.025, -0.24));
     const plates = group();
     for (const s of [1, -1]) {
-      const p = box(0.13, 0.3, 0.02, m.iron, s * 0.13, 0.5, 0.878);
+      const p = box(0.13, 0.3, 0.02, m.iron, s * 0.13, 0.5, 0.8755);
       p.rotation.x = 0.3;
       plates.add(p, box(0.04, 0.42, 0.04, m.frame, s * 0.13, 0.25, 0.935));
     }

@@ -167,7 +167,7 @@ export function measure(lift: Lift): Measured {
     for (const [k] of SIDES) {
       const a = p.arm[k];
       limbError = Math.max(limbError,
-        Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(a.hand) - (a.flat ? LEN.wrist : LEN.fore)),
+        Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(a.hand) - (a.flat || a.knuckles ? LEN.wrist : LEN.fore)),
         Math.abs(F[`T${k}`].o.distanceTo(F[`S${k}`].o) - LEN.thigh), Math.abs(F[`S${k}`].o.distanceTo(p.leg[k].ankle) - LEN.shin));
       footSlip = Math.max(footSlip, plantedAt(p.leg[k]).distanceTo(plantedAt(first.leg[k])));
     }

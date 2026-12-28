@@ -1,0 +1,57 @@
+{
+  "name": "Dumbbell Shoulder Press",
+  "family": "Shoulder press",
+  "brief": {
+    "setup": "Standing, feet about hip width apart, a dumbbell beside each shoulder at ear height, palms facing forward, elbows out and a little forward.",
+    "range": "From ear height to straight arms above the shoulders.",
+    "tempo": "Ready 0.7 s, press 1.5 s, hold 0.4 s, lower 2.1 s.",
+    "claims": [
+      {
+        "claim": "The front of the shoulders and the triceps do most of the pressing; the side of the shoulders and the traps help",
+        "judgment": true
+      },
+      {
+        "claim": "Elbows a little in front of the body are more comfortable for most shoulders than straight out",
+        "judgment": true
+      },
+      {
+        "claim": "Ear height is a stopping place a beginner can check in a mirror",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 50,
+        "max": 95,
+        "why": "The dumbbells start beside the shoulders"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 168,
+        "max": 179,
+        "why": "The arms finish straight"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "at": 0,
+        "max": 12,
+        "why": "Wrists above the elbows"
+      },
+      {
+        "number": "lean",
+        "min": -4,
+        "max": 3,
+        "why": "The body does not lean back"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

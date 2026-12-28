@@ -2,8 +2,8 @@
   "name": "Barbell Bent-Over Row",
   "family": "Row",
   "brief": {
-    "setup": "Standing with a flat back leaned well over, knees a little bent, feet about hip width apart. Hands a little wider than the shoulders, palms facing back. The bar hangs from straight arms just below the knees.",
-    "range": "From straight arms up to the bar lightly touching the bottom of the ribs.",
+    "setup": "Standing with a flat back leaned well over, knees bent, feet about hip width apart. Hands a little wider than the shoulders, palms facing back. The bar hangs from straight arms just below the knees.",
+    "range": "From straight arms up to the bar lightly touching the stomach just under the ribs.",
     "tempo": "Hang 0.6 s, pull 1.2 s, hold 0.4 s, lower 2 s.",
     "claims": [
       {
@@ -31,15 +31,15 @@
       {
         "number": "elbowR",
         "at": 0,
-        "min": 150,
+        "min": 162,
         "max": 179,
         "why": "The arms start long"
       },
       {
         "number": "elbowR",
         "at": 1,
-        "min": 45,
-        "max": 75,
+        "min": 55,
+        "max": 90,
         "why": "The elbows finish behind the back"
       },
       {

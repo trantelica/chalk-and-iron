@@ -1,0 +1,69 @@
+{
+  "name": "Barbell Overhead Press",
+  "family": "Shoulder press",
+  "brief": {
+    "setup": "Standing, feet about hip width apart, the bar against the front of the shoulders, hands a little wider than the shoulders, palms facing forward, elbows slightly forward.",
+    "range": "From the front of the shoulders to straight arms with the bar over the shoulders and the middle of the feet.",
+    "tempo": "Ready 0.7 s, press 1.5 s, hold 0.4 s, lower 2.1 s.",
+    "claims": [
+      {
+        "claim": "The front of the shoulders and the triceps do most of the pressing; the side of the shoulders and the traps help raise and steady the arms",
+        "judgment": true
+      },
+      {
+        "claim": "The middle and the buttocks stay tight to stop the lower back arching",
+        "judgment": true
+      },
+      {
+        "claim": "The head moves back a little so the bar can travel close to a straight line",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 30,
+        "max": 60,
+        "why": "The bar starts low, against the front of the shoulders"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 168,
+        "max": 179,
+        "why": "The arms finish straight"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "max": 22,
+        "why": "The forearms stay close to upright; with arms this long and the bar at eye level some slope is unavoidable"
+      },
+      {
+        "number": "bar.z",
+        "at": 0,
+        "min": 6,
+        "max": 11,
+        "why": "The bar starts close to the body"
+      },
+      {
+        "number": "lean",
+        "min": -4,
+        "max": 3,
+        "why": "The body does not lean back"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back does not arch more"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

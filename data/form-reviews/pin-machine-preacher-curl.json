@@ -1,0 +1,56 @@
+{
+  "name": "Pin Machine Preacher Curl",
+  "family": "Curl",
+  "brief": {
+    "setup": "Sitting with the feet flat and the chest close to the pad, the backs of the upper arms on the sloped pad, elbows level with the hinge of the machine, palms up.",
+    "range": "From almost straight arms to forearms close to upright.",
+    "tempo": "Ready 0.6 s, curl 1.4 s, hold 0.4 s, lower 2.4 s.",
+    "claims": [
+      {
+        "claim": "The pad holds the upper arms still, so the biceps do nearly all the work",
+        "judgment": true
+      },
+      {
+        "claim": "Elbows level with the hinge let the machine turn with the arm",
+        "judgment": true
+      },
+      {
+        "claim": "Stopping just short of straight is a cautious default for a loaded elbow on a pad",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 150,
+        "max": 170,
+        "why": "Stops short of straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 45,
+        "max": 70,
+        "why": "Forearms close to upright"
+      },
+      {
+        "number": "elbowOutR",
+        "max": 15,
+        "why": "Upper arms point straight ahead"
+      },
+      {
+        "number": "wristBendR",
+        "min": -5,
+        "max": 5,
+        "why": "Straight wrists"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

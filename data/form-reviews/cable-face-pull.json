@@ -34,15 +34,15 @@
       {
         "number": "elbowR",
         "at": 1,
-        "min": 45,
-        "max": 85,
+        "min": 65,
+        "max": 105,
         "why": "The hands finish beside the head"
       },
       {
         "number": "gripWidth",
         "at": 1,
-        "min": 44,
-        "max": 64,
+        "min": 50,
+        "max": 75,
         "why": "The rope ends come apart"
       },
       {

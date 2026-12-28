@@ -2,7 +2,7 @@
 // the checks measure it, so what is measured is what is shown.
 import { Group, Matrix4, Mesh, Quaternion, SphereGeometry, type Vector3 } from 'three';
 import { makeTubes, type Muscle, type Tube } from './body';
-import { SIDES, STAND, V, at, skeleton, type Frame, type Frames, type Pose, type Side } from './figure';
+import { SIDES, STAND, V, at, gripOf, skeleton, type Frame, type Frames, type Pose, type Side } from './figure';
 import { Hand, mesh, type Gear, type Materials } from './gear';
 import type { Lift } from './lift';
 
@@ -51,7 +51,7 @@ export class Rig {
       const w = F[`W${k}`];
       const hand = this.hands[k];
       if (a.flat) hand.set(w.o.clone().add(V(0, -0.034, -0.012)), V(-s, 0, 0), V(0, 0, 1), V(0, 1, 0), true);
-      else if (a.thumb) hand.set(w.o, a.thumb, a.knuckles ?? w.y, a.over ?? V(s, 0, 0), false);
+      else if (a.thumb) hand.set(gripOf(a), a.thumb, a.knuckles ?? w.y, a.over ?? V(s, 0, 0), false);
       else if (a.over) hand.set(w.o, V(-s, 0, 0), a.knuckles ?? w.y, a.over, false); // overhand: the thumbs point at each other
       else hand.set(w.o, V(0, 0, 1), w.y, V(s, 0, 0), false); // neutral: thumb forward, palm toward the body
     }

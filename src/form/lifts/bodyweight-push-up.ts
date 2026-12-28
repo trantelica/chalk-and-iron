@@ -3,7 +3,7 @@ import { box, group } from '../gear';
 import type { Lift } from '../lift';
 
 /** The balls of the feet stay here; the ankles roll forward over them as the body goes down. */
-const PLANTED = V(0.09, 0.026, -0.733);
+const PLANTED = V(0.09, 0.0215, -0.733);
 const HAND = [0.355, 0.538];
 /** Ankle to hip, legs straight; and on to the shoulders. */
 const LEGS = 0.8397;
@@ -20,11 +20,11 @@ export const lift: Lift = {
   phases: [
     { caption: 'Ready', cue: 'Middle tight', seconds: 0.6, from: 0, to: 0, step: 0 },
     { caption: 'Lower', cue: 'Breathe in', seconds: 2, from: 0, to: 1, step: 1 },
-    { caption: 'Lower', cue: 'Hold briefly', seconds: 0.3, from: 1, to: 1, step: 1 },
+    { caption: 'Hold', cue: 'Keep breathing', seconds: 0.3, from: 1, to: 1, step: 1 },
     { caption: 'Push up', cue: 'Breathe out', seconds: 1.4, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Put your hands flat on the floor, a little wider than your shoulders, fingers pointing forward. Step your feet back until you’re on the balls of your feet. Straighten your arms. Tighten your middle and squeeze your buttocks, so your body makes one straight line from head to heels.'],
+    ['Set up', 'Put your hands flat on the floor, clearly wider than your shoulders, fingers pointing forward. Step your feet back until you’re on the balls of your feet. Straighten your arms. Tighten your middle and squeeze your buttocks, so your body makes one straight line from head to heels.'],
     ['Lower', 'Take about two seconds to lower your whole body as one piece. Let your elbows point back and out, about halfway between your sides and straight out. Stop when your upper arms are about level with the floor, and hold briefly.'],
     ['Push up', 'Push the floor away until your arms are straight. Your chest and hips rise together. After your last rep, lower your knees to the floor.'],
   ],

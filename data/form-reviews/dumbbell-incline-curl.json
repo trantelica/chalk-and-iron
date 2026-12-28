@@ -1,0 +1,64 @@
+{
+  "name": "Dumbbell Incline Curl",
+  "family": "Curl",
+  "brief": {
+    "setup": "Sitting back on a bench set at about 55 degrees, head, upper back and hips on it, feet flat, arms hanging straight down, palms facing forward.",
+    "range": "From almost straight arms to forearms folded up as far as they go with the upper arms still hanging.",
+    "tempo": "Hang 0.6 s, curl 1.4 s, hold 0.4 s, lower 2.4 s.",
+    "claims": [
+      {
+        "claim": "The long head of the biceps crosses the shoulder, so arms hanging behind the body start it from a longer position",
+        "judgment": true
+      },
+      {
+        "claim": "Upper arms that keep hanging keep the work on the biceps",
+        "judgment": true
+      },
+      {
+        "claim": "The stretch at the front of the shoulder is the limit, so the words say to stop sooner if it is uncomfortable",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 155,
+        "max": 175,
+        "why": "The arms start almost straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 40,
+        "max": 65,
+        "why": "Fully curled with the upper arms still"
+      },
+      {
+        "number": "upperArmR",
+        "min": 45,
+        "max": 56,
+        "why": "The upper arms hang straight down, which is behind a body leaning back"
+      },
+      {
+        "number": "wristBendR",
+        "min": -5,
+        "max": 5,
+        "why": "Straight wrists"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bench",
+        "b": "hamstrings",
+        "upTo": 1,
+        "why": "The backs of the thighs rest on the seat"
+      }
+    ],
+    "exceptions": []
+  }
+}

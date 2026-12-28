@@ -99,6 +99,9 @@ function bend(a: Vector3, b: Vector3, l1: number, l2: number, pole: Vector3): Ve
 /** The elbow for a gripping hand here, bent toward `pole`: for a lift that must know it before the body is posed. */
 export const elbowOf = (shoulder: Vector3, hand: Vector3, pole: Vector3) => bend(shoulder, hand, LEN.upper, LEN.fore, pole);
 
+/** Where the fist closes. With a bent wrist, `hand` is the wrist itself and the fist is this far along the knuckles. */
+export const gripOf = (a: Arm): Vector3 => (a.knuckles ? a.hand.clone().addScaledVector(a.knuckles, LEN.fore - LEN.wrist) : a.hand);
+
 /** The part of a foot that stays planted: the ball when the heel is up, or else the ankle, which cannot move without the foot sliding. */
 export function plantedAt(g: Leg): Vector3 {
   if (!g.toes) return g.ankle.clone();
@@ -118,7 +121,7 @@ export function skeleton(p: Pose): Frames {
     const girdle = a.girdle ?? [0, 0, 0];
     const G = frame(at(F.C, s * girdle[0], girdle[1], girdle[2]), F.C.x, F.C.y, F.C.z);
     const shoulder = at(G, s * 0.185, 0.245, -0.012);
-    const elbow = a.elbow ?? bend(shoulder, a.hand, LEN.upper, a.flat ? LEN.wrist : LEN.fore, a.pole ?? V(0, 0, -1));
+    const elbow = a.elbow ?? bend(shoulder, a.hand, LEN.upper, a.flat || a.knuckles ? LEN.wrist : LEN.fore, a.pole ?? V(0, 0, -1));
     const front = shoulder.clone().lerp(a.hand, 0.5).sub(elbow).normalize().addScaledVector(a.front ?? F.C.z, 0.12);
     F[`G${k}`] = G;
     F[`U${k}`] = limb(shoulder, elbow, front, s);
