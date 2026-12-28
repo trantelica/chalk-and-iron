@@ -1,0 +1,66 @@
+{
+  "name": "Dumbbell Bulgarian Split Squat",
+  "family": "Squat",
+  "brief": {
+    "setup": "Standing a long step in front of a bench with the top of one foot on it, the front foot flat, a dumbbell in each hand, arms hanging straight.",
+    "range": "From an almost straight front leg to the front thigh about level with the floor.",
+    "tempo": "Ready 0.7 s, lower 2.1 s, hold 0.3 s, stand 1.4 s.",
+    "claims": [
+      {
+        "claim": "The front leg does nearly all the work; the back leg is for balance",
+        "judgment": true
+      },
+      {
+        "claim": "A small forward lean shares the work between the front of the thigh and the buttocks",
+        "judgment": true
+      },
+      {
+        "claim": "A front foot far enough from the bench lets the heel stay down",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeL",
+        "at": 0,
+        "min": 164,
+        "max": 178,
+        "why": "The front leg starts almost straight"
+      },
+      {
+        "number": "kneeL",
+        "at": 1,
+        "min": 85,
+        "max": 115,
+        "why": "The front knee is well bent"
+      },
+      {
+        "number": "hipAboveKneeL",
+        "at": 1,
+        "min": -3,
+        "max": 6,
+        "why": "The front thigh is about level with the floor"
+      },
+      {
+        "number": "shinL",
+        "at": 1,
+        "min": 8,
+        "max": 28,
+        "why": "The front knee travels forward a little"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": 8,
+        "max": 25,
+        "why": "A small forward lean"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

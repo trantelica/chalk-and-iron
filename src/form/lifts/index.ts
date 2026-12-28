@@ -45,6 +45,9 @@ const all = {
   'cable-kneeling-crunch': { name: 'Cable Kneeling Crunch', release: 'draft', load: () => import('./cable-kneeling-crunch') },
   'cable-pallof-press': { name: 'Cable Pallof Press', release: 'draft', load: () => import('./cable-pallof-press') },
   'cable-woodchop': { name: 'Cable Woodchop', release: 'draft', load: () => import('./cable-woodchop') },
+  'dumbbell-bulgarian-split-squat': { name: 'Dumbbell Bulgarian Split Squat', release: 'draft', load: () => import('./dumbbell-bulgarian-split-squat') },
+  'barbell-hip-thrust': { name: 'Barbell Hip Thrust', release: 'draft', load: () => import('./barbell-hip-thrust') },
+  'plate-loaded-machine-angled-leg-press': { name: 'Plate-Loaded Machine Angled Leg Press', release: 'draft', load: () => import('./plate-loaded-machine-angled-leg-press') },
 } satisfies Record<string, Demo>;
 export type Slug = keyof typeof all;
 export const DEMOS: Record<Slug, Demo> = all;

@@ -9,9 +9,9 @@ export const lift: Lift = {
   name: 'Bodyweight Hanging Knee Raise',
   title: 'Hanging knee raise',
   main: ['abs'],
-  help: ['quads', 'obliques', 'forearms'],
-  steady: ['obliques', 'forearms'],
-  mapNote: 'The hip flexors, deep at the front of your hips, also help lift your knees.',
+  help: ['obliques', 'forearms'],
+  steady: ['forearms'],
+  mapNote: 'Your hip flexors lift your thighs. They work as hard as your abs, but lie deep at the front of your hips, so this map can’t show them. Your abs curl your hips up toward your ribs.',
   view: { az: 52, el: 6, dist: 4.6, at: [0, 1.3, 0.05] },
   views: [['Angle', 52], ['Side', 90], ['Front', 12], ['Back', 200]],
   ease: false,
@@ -23,11 +23,11 @@ export const lift: Lift = {
   ],
   steps: [
     ['Set up', 'Use a fixed bar that can hold you, and a steady step to reach it. Hold the bar about shoulder width apart, palms facing away from you, thumbs wrapped around. Hang with straight arms and your legs together. Pull your shoulders slightly away from your ears and wait until you’re still.'],
-    ['Raise', 'Bend your knees and bring them up toward your chest. As your thighs pass level, curl your hips up toward your ribs. That curl is what works your abs. Hold briefly.'],
+    ['Raise', 'Bend your knees and bring them up toward your chest. As they rise, tighten your abs and curl your hips up toward your ribs. Bring your knees just above hip height without swinging. Hold briefly.'],
     ['Lower', 'Take about two seconds to uncurl your hips and lower your legs until they hang straight. Stop any swing before the next rep. After your last rep, put your feet back on the step before you let go.'],
   ],
   lookFor: 'From the side, your hips curl up at the top and your body doesn’t swing back and forth.',
-  mistake: 'Swinging your legs up. If you can’t stop the swing, raise your knees only as high as you can control. If your grip gives out first, do fewer reps. Stop if you feel pain in your back or shoulder.',
+  mistake: 'Swinging your legs up. Raise your knees only as high as you can control, and finish before your grip slips. If you can’t hang securely or do one controlled rep, start with reverse crunches lying on the floor. Stop if you feel pain in your back or shoulder.',
 
   pose(d) {
     const e = eased(d);

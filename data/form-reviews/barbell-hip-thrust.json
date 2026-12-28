@@ -1,0 +1,66 @@
+{
+  "name": "Barbell Hip Thrust",
+  "family": "Hinge",
+  "brief": {
+    "setup": "Upper back on the edge of a bench, feet flat about shoulder width apart, a padded bar in the crease of the hips, both hands on the bar.",
+    "range": "From the hips a little above the floor to the body level from shoulders to knees.",
+    "tempo": "Ready 0.7 s, lift 1.3 s, hold 0.7 s, lower 2 s.",
+    "claims": [
+      {
+        "claim": "The buttocks do most of the lifting",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/26214739/"
+      },
+      {
+        "claim": "Shins close to upright at the top keep the work on the buttocks instead of the front or back of the thighs",
+        "judgment": true
+      },
+      {
+        "claim": "Ribs down and chin tucked stop the lower back from arching to finish the lift",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 80,
+        "max": 105,
+        "why": "The knees finish about square"
+      },
+      {
+        "number": "shinR",
+        "at": 1,
+        "min": -12,
+        "max": 12,
+        "why": "The shins finish close to upright"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": -95,
+        "max": -82,
+        "why": "The body finishes level"
+      },
+      {
+        "number": "hipR",
+        "at": 1,
+        "min": 155,
+        "max": 180,
+        "why": "The hips finish open"
+      },
+      {
+        "number": "hipHeight",
+        "at": 0,
+        "min": 20,
+        "max": 35,
+        "why": "The hips start a little above the floor"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

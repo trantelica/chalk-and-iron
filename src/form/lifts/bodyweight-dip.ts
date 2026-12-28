@@ -23,12 +23,12 @@ export const lift: Lift = {
     { caption: 'Push up', cue: 'Breathe out', seconds: 1.5, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Use fixed dip bars, and a step to get up to them. Hold one bar in each hand, palms facing in, thumbs wrapped around. Push up until your arms are straight and your shoulders are away from your ears. Bend your knees, tighten your middle and lean forward a little.'],
+    ['Set up', 'Use fixed dip bars about shoulder width apart or a little wider, and a steady step. Hold the bars with your palms facing in, thumbs wrapped around. Push up until your arms are straight and your shoulders are away from your ears. Bend your knees, tighten your middle and lean forward a little.'],
     ['Lower', 'Bend your elbows and take about two seconds to lower yourself, leaning forward as you go. Let your elbows travel back. Stop when your upper arms are about level with the floor, or sooner if your shoulders feel uncomfortable. Hold briefly.'],
     ['Push up', 'Push the bars down until your arms are straight, without snapping your elbows. Keep your shoulders away from your ears. After your last rep, put your feet back on the step before you let go.'],
   ],
   lookFor: 'From the side, your upper arms stop about level with the floor, and your body leans but doesn’t swing.',
-  mistake: 'Dropping too low, which strains the front of your shoulders. If you can’t control the way down, use an assisted dip machine or do push-ups first. Stop if you feel pain in your shoulder, elbow or breastbone.',
+  mistake: 'Dropping deeper than you can control, which can strain the front of your shoulders. If you can’t lower and push back up smoothly, use an assisted dip machine or start with push-ups. Stop if you feel pain in your shoulder, elbow or breastbone.',
 
   pose(d) {
     const lean = lerp(9, 31, d);

@@ -85,18 +85,18 @@ export function inclineBench(m: Materials, rise = 30) {
   back.rotation.x = rad(rise - 90);
   back.position.set(0, 0.424, -0.082);
   const seat = box(0.29, 0.07, 0.34, m.pad, 0, 0.415, 0.13);
-  const bench = group(back, seat, box(0.06, 0.05, 1.15, m.frame, 0, 0.2, -0.3), box(0.05, 0.2, 0.05, m.frame, 0, 0.29, 0.13), rod2(m, V(0, 0.22, -0.62), at(pitched(V(0, 0.424, -0.082), rise - 90), 0, 0.6, -0.09)));
+  const bench = group(back, seat, box(0.06, 0.05, 1.15, m.frame, 0, 0.2, -0.3), box(0.05, 0.2, 0.05, m.frame, 0, 0.29, 0.13), strut(m, V(0, 0.22, -0.62), at(pitched(V(0, 0.424, -0.082), rise - 90), 0, 0.6, -0.09)));
   for (const z of [-0.84, 0.22]) bench.add(box(0.05, 0.2, 0.05, m.frame, 0, 0.1, z), box(0.42, 0.04, 0.05, m.frame, 0, 0.02, z));
   return bench;
 }
 
 /** A square strut between two points. */
-function rod2(m: Materials, a: Vector3, b: Vector3) {
+export function strut(m: Materials, a: Vector3, b: Vector3, wide = 0.05) {
   const run = b.clone().sub(a);
-  const strut = box(0.05, run.length(), 0.05, m.frame, 0, 0, 0);
-  strut.position.copy(a).addScaledVector(run, 0.5);
-  strut.quaternion.setFromUnitVectors(V(0, 1, 0), run.normalize());
-  return strut;
+  const bar = box(wide, run.length(), wide, m.frame, 0, 0, 0);
+  bar.position.copy(a).addScaledVector(run, 0.5);
+  bar.quaternion.setFromUnitVectors(V(0, 1, 0), run.normalize());
+  return bar;
 }
 
 /** Two uprights behind the head with hooks for the bar, and a safety bar along each side. */

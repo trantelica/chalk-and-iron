@@ -35,6 +35,8 @@ export interface Lift {
   mapNote?: string;
   /** For a lift done one arm or leg at a time: the side doing the work. */
   oneSide?: Side;
+  /** For a lift done one leg at a time with both arms holding on: the leg doing the work. */
+  oneLeg?: Side;
   view: View;
   /** Where it can be seen from: a turn, and for a close-up what else changes from `view`. */
   views: [label: string, az: number, close?: Partial<View>][];

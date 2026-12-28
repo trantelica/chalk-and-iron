@@ -1,0 +1,70 @@
+{
+  "name": "Plate-Loaded Machine Angled Leg Press",
+  "family": "Squat",
+  "brief": {
+    "setup": "Lying back in an angled leg press, head, back and hips on the pads, feet flat on the middle of the plate about shoulder width apart, hands on the handles.",
+    "range": "From almost straight legs to the knees bent about square, with the hips still on the pad.",
+    "tempo": "Ready 0.7 s, lower 2.2 s, hold 0.3 s, press 1.5 s.",
+    "claims": [
+      {
+        "claim": "The front of the thighs straightens the knees and the buttocks open the hips",
+        "judgment": true
+      },
+      {
+        "claim": "Hips that curl off the pad put the load on a bent lower back, so that sets the depth",
+        "judgment": true
+      },
+      {
+        "claim": "Legs that stop just short of straight keep the load on the muscles",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 155,
+        "max": 172,
+        "why": "Stops short of locked"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 80,
+        "max": 100,
+        "why": "About square"
+      },
+      {
+        "number": "hipR",
+        "at": 1,
+        "min": 55,
+        "max": 80,
+        "why": "Deep, but with the hips still on the pad"
+      },
+      {
+        "number": "ankleR",
+        "min": -32,
+        "max": 20,
+        "why": "The heels can stay down"
+      },
+      {
+        "number": "stance",
+        "min": 24,
+        "max": 40,
+        "why": "About shoulder width"
+      }
+    ],
+    "contacts": [],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 30,
+        "why": "The feet ride the moving plate"
+      }
+    ]
+  }
+}

@@ -22,7 +22,7 @@ export const lift: Lift = {
   steps: [
     ['Set up', 'Use a fixed bar that can hold you, and a steady step to reach it. Hold the bar a little wider than your shoulders, palms facing away from you, thumbs wrapped around. Hang with your arms straight and your feet off the floor. Tighten your middle and keep your legs still.'],
     ['Pull up', 'Pull your shoulder blades down, then drive your elbows down toward your sides. Lean back slightly so the bar passes close in front of your face. Stop when your chin is just over the bar, without reaching with your neck. Hold briefly.'],
-    ['Lower', 'Take two to three seconds to lower yourself until your arms are straight. Stay tight at the bottom. Don’t drop into the hang. After your last rep, put your feet back on the step before you let go.'],
+    ['Lower', 'Take two to three seconds to lower yourself until your arms are straight. Stay tight at the bottom. Don’t drop into the hang. Finish before your grip starts to slip. After your last rep, put your feet back on the step before you let go.'],
   ],
   lookFor: 'From the side, your body goes up and down as one piece. Your legs don’t swing or kick.',
   mistake: 'Kicking or swinging to get over the bar. If you can’t do a full rep yet, use an assisted pull-up machine or the lat pulldown until you can. Stop if you feel pain in your shoulder or elbow.',
@@ -32,7 +32,7 @@ export const lift: Lift = {
     const lean = lerp(-3, -14, e);
     const girdle: Girdle = [lerp(0, -0.012, e), lerp(0.05, -0.018, e), lerp(0, -0.02, e)];
     // The elbows bend at an even pace and carry the body with them; it drifts back so that the bar clears the face.
-    const bent = rad(lerp(169, 46, e));
+    const bent = rad(lerp(173, 46, e));
     const reach = Math.sqrt(LEN.upper ** 2 + LEN.fore ** 2 - 2 * LEN.upper * LEN.fore * Math.cos(bent));
     const joint = V(0.185 + girdle[0], 0, lerp(-0.005, -0.16, e));
     joint.y = BAR - Math.sqrt(reach ** 2 - (HALF - joint.x) ** 2 - joint.z ** 2);

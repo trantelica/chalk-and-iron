@@ -9,6 +9,7 @@ import type { Lift } from './lift';
 const turnOf = (f: Frame) => new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(f.x, f.y, f.z));
 /** On a one-sided lift these light only on the working side; the rest hold the body on both. */
 const ONE_SIDED: Muscle[] = ['lats', 'mid back', 'rear shoulder', 'biceps'];
+const LEG: Muscle[] = ['quads', 'glutes', 'adductors', 'hamstrings', 'calves', 'shins'];
 
 export class Rig {
   readonly body = new Group();
@@ -35,9 +36,10 @@ export class Rig {
     this.body.add(this.skull, this.hands.L.root, this.hands.R.root);
   }
   /** Colors the working muscles. The muscle map lights both sides even for a one-sided lift. */
-  light(l: Pick<Lift, 'main' | 'help' | 'oneSide'>, bothSides = false): void {
+  light(l: Pick<Lift, 'main' | 'help' | 'oneSide' | 'oneLeg'>, bothSides = false): void {
     for (const t of this.tubes) {
-      const on = bothSides || !l.oneSide || t.side === l.oneSide || !ONE_SIDED.includes(t.muscle as Muscle);
+      const rests = (side: Side | undefined, own: Muscle[]) => side && t.side !== side && own.includes(t.muscle as Muscle);
+      const on = bothSides || !(rests(l.oneSide, ONE_SIDED) || rests(l.oneLeg, LEG));
       t.mesh.material = !t.muscle ? this.m.body : on && l.main.includes(t.muscle) ? this.m.main : on && l.help.includes(t.muscle) ? this.m.help : this.m.rest;
     }
   }
