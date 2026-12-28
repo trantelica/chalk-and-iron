@@ -1,0 +1,87 @@
+{
+  "name": "Dumbbell Incline Press",
+  "family": "Chest press and push-up",
+  "brief": {
+    "setup": "A bench with its back raised to 30 degrees and a flat seat. Head, upper back and hips on it, shoulder blades drawn back, feet flat. A dumbbell above each shoulder, arms straight, palms facing forward.",
+    "range": "From arms straight down to elbows just below shoulder height, dumbbells beside the upper chest.",
+    "tempo": "Ready 0.6 s, lower 2.2 s, hold 0.4 s, press 1.5 s.",
+    "claims": [
+      {
+        "claim": "A back raised to about 30 degrees works the upper chest more; past 45 degrees the front of the shoulder takes over",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/33049982/"
+      },
+      {
+        "claim": "How much the slope matters is modest and studies disagree",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/25799093/"
+      },
+      {
+        "claim": "The chest is the main muscle at this low slope; the front of the shoulders and the triceps help",
+        "judgment": true
+      },
+      {
+        "claim": "Elbows just below the shoulders is a depth most beginners can reach and check",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 172,
+        "max": 179,
+        "why": "The arms finish straight, not locked hard"
+      },
+      {
+        "number": "gripWidth",
+        "at": 0,
+        "min": 36,
+        "max": 44,
+        "why": "Each dumbbell is above its shoulder at the top"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "max": 15,
+        "why": "The forearm stays close to upright"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 40,
+        "max": 65,
+        "why": "Elbows halfway between tucked and straight out"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 70,
+        "max": 100,
+        "why": "The elbow closes to about a right angle"
+      },
+      {
+        "number": "lean",
+        "min": -71.5,
+        "max": -70.5,
+        "why": "The upper back stays on the bench"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bench",
+        "b": "glutes",
+        "upTo": 3,
+        "why": "Sitting on it: the pad and the flesh give"
+      },
+      {
+        "a": "bench",
+        "b": "hamstrings",
+        "upTo": 1.2,
+        "why": "The backs of the thighs rest on the seat"
+      }
+    ],
+    "exceptions": []
+  }
+}

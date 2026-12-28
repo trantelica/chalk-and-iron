@@ -1,0 +1,82 @@
+{
+  "name": "Kettlebell Swing",
+  "family": "Hinge",
+  "brief": {
+    "setup": "Feet wider than the shoulders, toes out a little, both hands on one kettlebell. The swing starts with the bell back between the thighs.",
+    "range": "From the bell high between the thighs to about chest height with the body straight.",
+    "tempo": "Up 1.05 s, float 0.15 s, back 1.25 s. Slowed so it can be followed; a real swing is about twice as quick.",
+    "claims": [
+      {
+        "claim": "The two-handed swing works the glutes and hamstrings hard; the hips drive it",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4637916"
+      },
+      {
+        "claim": "The arms guide the bell and do not lift it",
+        "judgment": true
+      },
+      {
+        "claim": "The hips finish before the bell reaches the top",
+        "judgment": true
+      },
+      {
+        "claim": "Slowing the demo down shows the order of the movement; the words say so",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "min": 165,
+        "max": 179,
+        "why": "The arms stay long"
+      },
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 125,
+        "max": 155,
+        "why": "The knees bend only a little"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 170,
+        "max": 180,
+        "why": "Standing tall at the top"
+      },
+      {
+        "number": "hipR",
+        "at": 1,
+        "min": 166,
+        "max": 180,
+        "why": "Hips straight at the top; the wide stance alone takes 11 degrees"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": -3,
+        "max": 3,
+        "why": "Upright at the top, not leaning back"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back stays flat"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "forearm",
+        "b": "thigh",
+        "upTo": 3.8,
+        "why": "The forearms brush the inner thighs at the back of a swing: flesh gives"
+      }
+    ],
+    "exceptions": []
+  }
+}

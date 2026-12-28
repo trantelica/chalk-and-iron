@@ -1,0 +1,65 @@
+{
+  "name": "Cable Face Pull",
+  "family": "Face pull",
+  "brief": {
+    "setup": "Standing tall, facing a pulley at about forehead height, a rope end in each hand with the thumbs toward the knots. Feet about hip width apart.",
+    "range": "From straight arms to hands beside the forehead with the elbows out at shoulder height.",
+    "tempo": "Reach 0.6 s, pull 1.3 s, hold 0.5 s, return 2.1 s.",
+    "claims": [
+      {
+        "claim": "The rear of the shoulders pulls the elbows out and back (coaching judgment; no direct measurement found)",
+        "judgment": true
+      },
+      {
+        "claim": "Hands finishing higher than the elbows also trains the muscles that turn the arm outward",
+        "judgment": true
+      },
+      {
+        "claim": "The usual fault is too much weight, which turns it into a row to the chest",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 160,
+        "max": 179,
+        "why": "The arms start straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 45,
+        "max": 85,
+        "why": "The hands finish beside the head"
+      },
+      {
+        "number": "gripWidth",
+        "at": 1,
+        "min": 44,
+        "max": 64,
+        "why": "The rope ends come apart"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 80,
+        "max": 105,
+        "why": "The elbows finish out to the sides"
+      },
+      {
+        "number": "lean",
+        "min": -6,
+        "max": 4,
+        "why": "The body stays upright"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

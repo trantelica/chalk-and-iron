@@ -18,6 +18,15 @@ const all = {
   'barbell-bench-press': { name: 'Barbell Bench Press', release: 'admin', load: () => import('./barbell-bench-press') },
   'dumbbell-bench-press': { name: 'Dumbbell Bench Press', release: 'admin', load: () => import('./dumbbell-bench-press') },
   'barbell-close-grip-bench-press': { name: 'Barbell Close-Grip Bench Press', release: 'admin', load: () => import('./barbell-close-grip-bench-press') },
+  'dumbbell-incline-press': { name: 'Dumbbell Incline Press', release: 'draft', load: () => import('./dumbbell-incline-press') },
+  'bodyweight-push-up': { name: 'Bodyweight Push-Up', release: 'draft', load: () => import('./bodyweight-push-up') },
+  'cable-standing-fly': { name: 'Cable Standing Fly', release: 'draft', load: () => import('./cable-standing-fly') },
+  'barbell-bent-over-row': { name: 'Barbell Bent-Over Row', release: 'draft', load: () => import('./barbell-bent-over-row') },
+  'barbell-deadlift': { name: 'Barbell Deadlift', release: 'draft', load: () => import('./barbell-deadlift') },
+  'barbell-romanian-deadlift': { name: 'Barbell Romanian Deadlift', release: 'draft', load: () => import('./barbell-romanian-deadlift') },
+  'kettlebell-swing': { name: 'Kettlebell Swing', release: 'draft', load: () => import('./kettlebell-swing') },
+  'cable-seated-row': { name: 'Cable Seated Row', release: 'draft', load: () => import('./cable-seated-row') },
+  'cable-face-pull': { name: 'Cable Face Pull', release: 'draft', load: () => import('./cable-face-pull') },
 } satisfies Record<string, Demo>;
 export type Slug = keyof typeof all;
 export const DEMOS: Record<Slug, Demo> = all;

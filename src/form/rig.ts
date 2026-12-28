@@ -51,7 +51,8 @@ export class Rig {
       const w = F[`W${k}`];
       const hand = this.hands[k];
       if (a.flat) hand.set(w.o.clone().add(V(0, -0.034, -0.012)), V(-s, 0, 0), V(0, 0, 1), V(0, 1, 0), true);
-      else if (a.over) hand.set(w.o, V(-s, 0, 0), w.y, a.over, false); // overhand: the thumbs point at each other
+      else if (a.thumb) hand.set(w.o, a.thumb, a.knuckles ?? w.y, a.over ?? V(s, 0, 0), false);
+      else if (a.over) hand.set(w.o, V(-s, 0, 0), a.knuckles ?? w.y, a.over, false); // overhand: the thumbs point at each other
       else hand.set(w.o, V(0, 0, 1), w.y, V(s, 0, 0), false); // neutral: thumb forward, palm toward the body
     }
     if (eye) this.gear?.move(p, F, eye);

@@ -1,0 +1,78 @@
+{
+  "name": "Bodyweight Push-Up",
+  "family": "Chest press and push-up",
+  "brief": {
+    "setup": "Hands flat on the floor, a little wider than the shoulders, fingers forward. On the balls of the feet, legs together but not touching. Head, hips and heels in one line.",
+    "range": "From arms straight down until the upper arms are about level with the floor.",
+    "tempo": "Ready 0.6 s, lower 2 s, hold 0.3 s, push 1.4 s.",
+    "claims": [
+      {
+        "claim": "The chest and the triceps work hardest in a standard push-up",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9121296"
+      },
+      {
+        "claim": "The middle works to hold the body in a line, so the abs are shown as holding steady",
+        "judgment": true
+      },
+      {
+        "claim": "Raising the hands makes a push-up easier while keeping the same line; knees down is another way",
+        "judgment": true
+      },
+      {
+        "claim": "Upper arms level with the floor is a depth a beginner can check without touching the floor",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 168,
+        "max": 179,
+        "why": "The arms finish straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 72,
+        "max": 105,
+        "why": "About a right angle at the bottom"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "at": 1,
+        "max": 22,
+        "why": "The elbows stay close to above the hands"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 38,
+        "max": 60,
+        "why": "Elbows about halfway between tucked and straight out"
+      },
+      {
+        "number": "kneeR",
+        "min": 175,
+        "why": "The legs stay straight"
+      },
+      {
+        "number": "hipR",
+        "min": 174,
+        "why": "The hips neither sag nor lift"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back does not change shape"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

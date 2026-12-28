@@ -1,0 +1,64 @@
+{
+  "name": "Cable Seated Row",
+  "family": "Row",
+  "brief": {
+    "setup": "Sitting tall on the bench, feet flat on the foot plates, knees a little bent, both hands on a close handle with palms facing each other.",
+    "range": "From straight arms with the shoulder blades forward to the handle at the stomach.",
+    "tempo": "Reach 0.6 s, pull 1.3 s, hold 0.4 s, return 2.1 s.",
+    "claims": [
+      {
+        "claim": "The seated row works the middle of the back between the shoulder blades hard",
+        "source": "https://link.springer.com/article/10.1186/1476-5918-3-4"
+      },
+      {
+        "claim": "The lats, the rear of the shoulders and the biceps help pull the elbows back",
+        "judgment": true
+      },
+      {
+        "claim": "Keeping the back upright puts the work on the arms and shoulder blades instead of a swing",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 165,
+        "max": 179,
+        "why": "The arms start straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 55,
+        "max": 90,
+        "why": "Elbows just behind the back"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 0,
+        "max": 30,
+        "why": "Elbows close to the sides"
+      },
+      {
+        "number": "lean",
+        "min": -6,
+        "max": 4,
+        "why": "The back stays upright"
+      },
+      {
+        "number": "kneeR",
+        "min": 120,
+        "max": 150,
+        "why": "Knees a little bent"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

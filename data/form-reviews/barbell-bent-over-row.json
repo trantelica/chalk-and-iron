@@ -1,0 +1,74 @@
+{
+  "name": "Barbell Bent-Over Row",
+  "family": "Row",
+  "brief": {
+    "setup": "Standing with a flat back leaned well over, knees a little bent, feet about hip width apart. Hands a little wider than the shoulders, palms facing back. The bar hangs from straight arms just below the knees.",
+    "range": "From straight arms up to the bar lightly touching the bottom of the ribs.",
+    "tempo": "Hang 0.6 s, pull 1.2 s, hold 0.4 s, lower 2 s.",
+    "claims": [
+      {
+        "claim": "The bent-over row works the whole back hard, and loads the lower back more than other rows",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/19197209/"
+      },
+      {
+        "claim": "The lower back holds the lean, so it is shown as holding steady",
+        "judgment": true
+      },
+      {
+        "claim": "A lean of about 60 degrees from upright keeps the pull to the ribs and is one a beginner can hold",
+        "judgment": true
+      },
+      {
+        "claim": "If the back will not stay still, the weight is too heavy",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 150,
+        "max": 179,
+        "why": "The arms start long"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 45,
+        "max": 75,
+        "why": "The elbows finish behind the back"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 30,
+        "max": 60,
+        "why": "Elbows neither pinned nor flared"
+      },
+      {
+        "number": "lean",
+        "min": 60,
+        "max": 66,
+        "why": "The back keeps the same slope"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back stays flat"
+      },
+      {
+        "number": "kneeR",
+        "min": 125,
+        "max": 150,
+        "why": "A small, fixed knee bend"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

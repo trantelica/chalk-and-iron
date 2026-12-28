@@ -1,0 +1,56 @@
+{
+  "name": "Cable Standing Fly",
+  "family": "Fly",
+  "brief": {
+    "setup": "Between two cable columns, pulleys at about shoulder height, one foot in front, a slight lean forward. Arms wide just below shoulder height, elbows a little bent, palms forward.",
+    "range": "From hands level with the front of the chest to hands together in front of it.",
+    "tempo": "Open 0.5 s, together 1.5 s, hold 0.4 s, open 2.2 s.",
+    "claims": [
+      {
+        "claim": "The chest does the work of sweeping the arms together; the front of the shoulders helps",
+        "judgment": true
+      },
+      {
+        "claim": "Stopping with the hands level with the chest keeps a beginner out of an extreme stretch",
+        "judgment": true
+      },
+      {
+        "claim": "A bend that does not change is the plainest sign that this is a fly and not a press",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "min": 155,
+        "max": 162,
+        "why": "The same slight bend all through"
+      },
+      {
+        "number": "gripWidth",
+        "at": 1,
+        "min": 7,
+        "max": 14,
+        "why": "The hands meet without crossing"
+      },
+      {
+        "number": "elbowHeightR",
+        "min": 118,
+        "max": 132,
+        "why": "The arms stay just below shoulder height, 136 cm"
+      },
+      {
+        "number": "lean",
+        "min": 7.5,
+        "max": 8.5,
+        "why": "The body does not rock"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

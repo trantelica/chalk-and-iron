@@ -15,8 +15,11 @@ export const eased = (d: number) => d * d * (3 - 2 * d);
 /** Bone lengths. `fore` runs to the middle of the grip, `wrist` to the wrist of a flat hand. */
 export const LEN = { thigh: 0.42, shin: 0.42, upper: 0.3, fore: 0.32, wrist: 0.25 };
 
+/** The ball of the foot, from the ankle: how far up and how far forward. */
+export const BALL: [number, number] = [-0.055, 0.11];
+
 /** A point in space with its own x, y and z directions. */
-export interface Frame { o: Vector3; x: Vector3; y: Vector3; z: Vector3 }
+export interface Frame { o: Vector3; x: Vector3; y: Vector3; z: Vector3; /** On a foot whose toes are bent: the same foot, turned about its ball. */ toes?: Frame }
 
 export interface Arm {
   hand: Vector3;
@@ -30,8 +33,16 @@ export interface Arm {
   flat?: boolean;
   /** Which way the back of a gripping hand faces, when it holds a bar across the body. Left out: thumb forward, palm in. */
   over?: Vector3;
+  /** For a grip that is neither: which way the thumb side of the handle points. `over` then says where the back of the hand faces. */
+  thumb?: Vector3;
+  /** Which way the knuckles point, when the wrist bends on purpose. Left out: straight on from the forearm. */
+  knuckles?: Vector3;
 }
-export interface Leg { ankle: Vector3; knee?: Vector3; pole?: Vector3; toe: Vector3; sole?: Vector3 }
+export interface Leg {
+  ankle: Vector3; knee?: Vector3; pole?: Vector3; toe: Vector3; sole?: Vector3;
+  /** Which way the toes themselves point, when the heel is up and they stay flat. */
+  toes?: Vector3;
+}
 
 export interface Pose {
   hip: Vector3;
@@ -39,6 +50,8 @@ export interface Pose {
   pelvis: number;
   chest: number;
   head: number;
+  /** How far the hips, the chest and the head turn to the lifter's left, in degrees. Left out: square to the front. */
+  turn?: [hips: number, chest: number, head: number];
   arm: Record<Side, Arm>;
   leg: Record<Side, Leg>;
   /** Where the equipment is, by the name its builder gave it, and any landmark a check needs. */
@@ -55,10 +68,12 @@ const frame = (o: Vector3, x: Vector3, y: Vector3, z: Vector3): Frame => ({ o, x
 export const at = (f: Frame, x: number, y: number, z: number) =>
   f.o.clone().addScaledVector(f.x, x).addScaledVector(f.y, y).addScaledVector(f.z, z);
 
-/** A torso frame leaning forward by this many degrees. */
-export function pitched(o: Vector3, degrees: number): Frame {
+/** A torso frame leaning forward by this many degrees, then turned to the lifter's left. */
+export function pitched(o: Vector3, degrees: number, turn = 0): Frame {
   const a = rad(degrees);
-  return frame(o, V(1, 0, 0), V(0, Math.cos(a), Math.sin(a)), V(0, -Math.sin(a), Math.cos(a)));
+  const f = frame(o, V(1, 0, 0), V(0, Math.cos(a), Math.sin(a)), V(0, -Math.sin(a), Math.cos(a)));
+  if (turn) for (const v of [f.x, f.y, f.z]) v.applyAxisAngle(V(0, 1, 0), rad(turn));
+  return f;
 }
 /** The chest above a hip, for lifts that place a bar against the body. */
 export const chestOf = (hip: Vector3, pelvis: number, chest = pelvis) => pitched(at(pitched(hip, pelvis), 0, 0.22, -0.01), chest);
@@ -81,11 +96,22 @@ function bend(a: Vector3, b: Vector3, l1: number, l2: number, pole: Vector3): Ve
   return a.clone().addScaledVector(d, k).addScaledVector(p, h);
 }
 
+/** The elbow for a gripping hand here, bent toward `pole`: for a lift that must know it before the body is posed. */
+export const elbowOf = (shoulder: Vector3, hand: Vector3, pole: Vector3) => bend(shoulder, hand, LEN.upper, LEN.fore, pole);
+
+/** The part of a foot that stays planted: the ball when the heel is up, or else the ankle, which cannot move without the foot sliding. */
+export function plantedAt(g: Leg): Vector3 {
+  if (!g.toes) return g.ankle.clone();
+  const toe = g.toe.clone().normalize();
+  return g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), BALL[0]).addScaledVector(toe, BALL[1]);
+}
+
 export function skeleton(p: Pose): Frames {
   const F = {} as Frames;
-  F.P = pitched(p.hip, p.pelvis);
-  F.C = pitched(at(F.P, 0, 0.22, -0.01), p.chest);
-  F.H = pitched(at(F.C, 0, 0.33, -0.015), p.head);
+  const turn = p.turn ?? [0, 0, 0];
+  F.P = pitched(p.hip, p.pelvis, turn[0]);
+  F.C = pitched(at(F.P, 0, 0.22, -0.01), p.chest, turn[1]);
+  F.H = pitched(at(F.C, 0, 0.33, -0.015), p.head, turn[2]);
   for (const [k, s] of SIDES) {
     const a = p.arm[k];
     const g = p.leg[k];
@@ -104,11 +130,21 @@ export function skeleton(p: Pose): Frames {
     F[`T${k}`] = limb(hip, knee, kneeFront, s);
     F[`S${k}`] = limb(knee, g.ankle, kneeFront, s);
     const up = g.sole ?? V(0, 1, 0);
-    F[`F${k}`] = frame(g.ankle.clone(), up.clone().cross(g.toe).multiplyScalar(s), up.clone(), g.toe.clone());
+    const foot = F[`F${k}`] = frame(g.ankle.clone(), up.clone().cross(g.toe).multiplyScalar(s), up.clone(), g.toe.clone());
+    if (g.toes) {
+      const z = g.toes.clone().normalize();
+      const y = up.clone().addScaledVector(z, -up.dot(z)).normalize();
+      foot.toes = frame(at(foot, 0, BALL[0], BALL[1]).addScaledVector(y, -BALL[0]).addScaledVector(z, -BALL[1]), foot.x, y, z);
+    }
   }
   return F;
 }
 
+/** This direction, squared off against a limb: which way a handle points in a fist at the end of that forearm. */
+export function across(dir: Vector3, elbow: Vector3, hand: Vector3): Vector3 {
+  const y = hand.clone().sub(elbow).normalize();
+  return dir.clone().addScaledVector(y, -dir.dot(y)).normalize();
+}
 /** Toes turned out by this many degrees. */
 export const toeDir = (s: number, degrees: number) => V(s * Math.sin(rad(degrees)), 0, Math.cos(rad(degrees)));
 /** Builds the left and right half of a pose from one recipe. */

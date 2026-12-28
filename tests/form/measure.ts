@@ -2,7 +2,7 @@
 // angles, wrists, speed, and gaps between the body, itself and the equipment.
 // It measures the same rig the app draws, so a number here is what is on screen.
 import { Box3, Matrix4, Mesh, Vector3, type BufferGeometry, type Object3D } from 'three';
-import { LEN, SIDES, deg, type Frames, type Pose } from '@/form/figure';
+import { LEN, SIDES, deg, plantedAt, type Frames, type Pose } from '@/form/figure';
 import type { Tube } from '@/form/body';
 import type { Lift } from '@/form/lift';
 import { momentAt, repSeconds } from '@/form/lift';
@@ -169,7 +169,7 @@ export function measure(lift: Lift): Measured {
       limbError = Math.max(limbError,
         Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(a.hand) - (a.flat ? LEN.wrist : LEN.fore)),
         Math.abs(F[`T${k}`].o.distanceTo(F[`S${k}`].o) - LEN.thigh), Math.abs(F[`S${k}`].o.distanceTo(p.leg[k].ankle) - LEN.shin));
-      footSlip = Math.max(footSlip, p.leg[k].ankle.distanceTo(first.leg[k].ankle));
+      footSlip = Math.max(footSlip, plantedAt(p.leg[k]).distanceTo(plantedAt(first.leg[k])));
     }
     for (const t of rig.tubes) { t.mesh.geometry.computeBoundingBox(); lowest.body = Math.min(lowest.body, t.mesh.geometry.boundingBox!.min.y); }
     lowest.gear = Math.min(lowest.gear, box.setFromObject(rig.gear!.root).min.y);
