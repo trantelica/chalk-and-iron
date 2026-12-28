@@ -1,8 +1,10 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 26 December 2026 (Delete workout passed step DA).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 27 December 2026 (the app is released).
 
 ## Now
+
+**Released (Nate, 27 December 2026).** Nate uses the app for real and has invited several friends. Changes must now keep existing data working (`AGENTS.md`, "Building rules").
 
 **Phase 6, friends: accepted by Nate on 6 December 2026.** Phases 1 to 6, every phase in `docs/SPEC.md` Section 7, are accepted. The live app is https://chalkandiron.vercel.app, built from `main`. Plan and detail: `docs/TECHNICAL_DESIGN.md` Section 13; history: `docs/LOG.md`, 5 and 6 Dec.
 
@@ -14,7 +16,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Waiting on Nate
 
 - **The fresh check of items 7 to 12** (22 Dec): ready to accept, nothing must be fixed. Nate approved fixing both should-fix points (22 Dec): both are fixed in #153 (no database change, no check for Nate: step CW, none needed). Nate said yes to merge and **waived the second fresh check** of these fixes (22 Dec: "Yes, as recommended"), so **fix-order items 7 to 12 are accepted**. What comes next is Nate's call: the later ideas below.
-- **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include inviting real friends (the pre-release rule in `AGENTS.md` lasts until Nate says the app is released), using the coach for real and revising `docs/COACH_INSTRUCTIONS.md`, the later enhancements in `docs/SPEC.md` Section 10, and the open items below.
+- **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include what Nate and his friends have run into in real use, revising `docs/COACH_INSTRUCTIONS.md` now that Nate has used the coach for real, the later enhancements in `docs/SPEC.md` Section 10, and the open items below (several say "revisit after real use").
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
 
 ## Open items

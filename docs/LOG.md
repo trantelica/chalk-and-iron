@@ -288,3 +288,7 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 
 - **Delete workout, and empty workouts left out of the coach's week** (Nate, 26 Dec; Opus 5.6; no database change), [#164](https://github.com/trantelica/chalk-and-iron/pull/164), merged with Nate's yes. A workout opened and finished with nothing logged counted as a workout done at 0% efficiency in the coach's weekly summary (that week: 4 workouts at 60%, really 3 at 80%); it is now left out. History gains Delete workout, for any finished workout, after a confirmation; records are worked out again, and a phone cannot bring the workout back. Step DA passed: Nate deleted the three empty workouts of 20 and 22 Dec. Spec Sections 2, 4, 5 and 10; design Section 5.
 - **The coach's "last time" numbers** (Nate, 26 Dec; Opus 5.6; no database change), [#165](https://github.com/trantelica/chalk-and-iron/pull/165), merged with Nate's yes. `get_today` gave an exercise's numbers from its newest workout even when nothing was logged for it there (an empty workout, or a skipped exercise), so the coach saw none. It now goes back to the last one with a set, as the phone's "Last time" already did. Design Section 3.
+
+## 27 December 2026
+
+- **The app is released** (Nate, 27 Dec; documents only). Nate uses it for real and has invited several friends. The pre-release rule of 28 Nov ends: from now on every change keeps existing data working, and live data is never reset as a shortcut. `AGENTS.md`, "Building rules".
