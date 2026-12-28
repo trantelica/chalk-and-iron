@@ -22,7 +22,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Open items
 
-- **New ideas (Nate, 24 Dec), on the list only, no work started:** daily steps and body weight. Listed in `docs/SPEC.md` Section 10, Later enhancements.
+- **New ideas (Nate, 24 and 28 Dec), on the list only, no work started:** daily steps, body weight, and a closed **See details** line on a campaign card that opens its lifts and weights. Listed in `docs/SPEC.md` Section 10, Later enhancements.
 
 - **Later idea (item 7a, 20 Dec):** the coach connector knows nothing of the tour or tips. It could one day read which tips were shown, so the coach does not explain what the person already found. Not built.
 
