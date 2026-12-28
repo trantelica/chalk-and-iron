@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 27 December 2026 (the app is released).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 28 December 2026 (the form demos plan).
 
 ## Now
 
@@ -21,7 +21,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Open items
 
-- **New ideas (Nate, 24 Dec), on the list only, no work started:** daily steps, body weight, exercise and form help in the app. Listed in `docs/SPEC.md` Section 10, Later enhancements.
+- **New ideas (Nate, 24 Dec), on the list only, no work started:** daily steps and body weight. Listed in `docs/SPEC.md` Section 10, Later enhancements.
 
 - **Later idea (item 7a, 20 Dec):** the coach connector knows nothing of the tour or tips. It could one day read which tips were shown, so the coach does not explain what the person already found. Not built.
 
@@ -46,6 +46,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Decided, not yet built
 
+- **Form demos** (Nate, 28 Dec: plan agreed, no building yet): an animated figure showing correct form for an exercise. Plan: `docs/FORM_DEMOS.md`. Nothing is in the app. Three sample lifts (squat, one-arm row, lat pulldown) exist outside the repository, on a private page of Nate's. Next: stage 1, the foundation, when Nate says to start. Nate to confirm before stage 3: how **Ask for a demo** reaches the Admin page (Section 5 there).
 - **Fix order from the 17 Dec review** (four reviews: code, documents, speed, use; Nate agreed the order, 17 Dec). One pull request each, Nate's go-ahead before each:
   - How this list runs (Nate, 18 Dec): one item open at a time; the next starts only when the current one is merged and its iPhone checks pass. A fault found in work just built is fixed inside that item before moving on (for example 3c, below). A new idea is written into this list at a place Nate approves and is not started right away (for example item 7).
   1. Workout screen fits: **done** (#129).
