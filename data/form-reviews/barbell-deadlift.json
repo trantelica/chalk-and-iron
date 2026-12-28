@@ -64,5 +64,61 @@
     ],
     "contacts": [],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 4 sinks back partway. Round 3: recording A, rep 2 takes half the time, then waits. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "DL-01",
+        "severity": "Moderate",
+        "point": "\"Once it passes your knees, bend them\" is too absolute: the knees are already bending",
+        "outcome": "changed",
+        "how": "Reworded: let the knees soften, then bend them more"
+      },
+      {
+        "id": "DL-02",
+        "severity": "Moderate",
+        "point": "Small light plates would start the bar lower than shown",
+        "outcome": "changed",
+        "how": "The setup asks for full-size light plates or blocks"
+      },
+      {
+        "id": "DL-03",
+        "severity": "Moderate",
+        "point": "Lower back shown as Main, though it holds still",
+        "outcome": "changed",
+        "how": "Now Holds steady"
+      },
+      {
+        "id": "DL-04",
+        "severity": "Minor",
+        "point": "One muscle label was cut off at the bottom of the phone screen",
+        "outcome": "changed",
+        "how": "The map grows to fit its labels, on every lift"
+      },
+      {
+        "id": "DL-05",
+        "severity": "Minor",
+        "point": "The first view cut off the bottom of the nearest plate",
+        "outcome": "changed",
+        "how": "The camera stands further back"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "b575cd9512b2506f27a21c6cd7e2cffbba4e4b65b4492ff8e3315e882b3f686e"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

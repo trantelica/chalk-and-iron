@@ -65,5 +65,89 @@
     ],
     "contacts": [],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 sinks back partway. Round 2: recording A, rep 3 takes half the time, then waits. Round 3: recording B, rep 4 sinks back partway. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "OP-01",
+        "severity": "Major",
+        "point": "The bar starts held out in front instead of on the shoulders",
+        "outcome": "changed",
+        "how": "It starts against the front of the shoulders"
+      },
+      {
+        "id": "OP-02",
+        "severity": "Moderate",
+        "point": "The elbows swing wide in the middle of the press",
+        "outcome": "changed",
+        "how": "Forearm slope down from 26 to 21 degrees; the rest follows from the arm lengths and clearing the face, accepted"
+      },
+      {
+        "id": "OP-03",
+        "severity": "Moderate",
+        "point": "The finish is not over the shoulders as the words say",
+        "outcome": "changed",
+        "how": "It is now"
+      },
+      {
+        "id": "OP-04",
+        "severity": "Moderate",
+        "point": "Nothing says to keep the knees and hips still",
+        "outcome": "changed",
+        "how": "The press step says so"
+      },
+      {
+        "id": "OP-05",
+        "severity": "Moderate",
+        "point": "Where the bar rests, and when to let go, are unclear",
+        "outcome": "changed",
+        "how": "Setup and return reworded"
+      },
+      {
+        "id": "UI-01",
+        "severity": "Moderate",
+        "point": "\"Hold briefly\" beside the breathing cues could be read as holding the breath",
+        "outcome": "changed",
+        "how": "On every lift the caption is Hold and the cue is Keep breathing"
+      },
+      {
+        "id": "UI-02",
+        "severity": "Moderate",
+        "point": "The safety advice is far down the page",
+        "outcome": "changed",
+        "how": "On every lift a line above the steps says: Start easy. Stop if you feel pain."
+      },
+      {
+        "id": "UI-03",
+        "severity": "Minor",
+        "point": "The small role labels on the muscle map are hard to read",
+        "outcome": "withdrawn",
+        "how": "They match the small labels elsewhere on the screen"
+      },
+      {
+        "id": "UI-04",
+        "severity": "Minor",
+        "point": "\"Sharp pain\" in one place and \"pain\" in another",
+        "outcome": "changed",
+        "how": "\"Pain\" everywhere, on every lift"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "5a993b95f3b29f409e9dea957910018cb7dfc360ff7ffe870bd52aa5862e0dea"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

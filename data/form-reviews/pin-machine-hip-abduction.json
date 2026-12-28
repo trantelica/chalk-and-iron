@@ -59,5 +59,54 @@
         "why": "The feet ride on the machine’s foot rests, which turn with the thighs"
       }
     ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 4 stops short of the far end. Round 2: recording B, rep 1 stops short of the far end. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "AB-01",
+        "severity": "Moderate",
+        "point": "The weights do not rise when the pads move",
+        "outcome": "changed",
+        "how": "They rise about 7 cm"
+      },
+      {
+        "id": "AB-02",
+        "severity": "Moderate",
+        "point": "The whole buttock is lit, though the outside of the hip does the work",
+        "outcome": "changed",
+        "how": "The outside of the hip is Main and the rest is the paler color"
+      },
+      {
+        "id": "AB-03",
+        "severity": "Minor",
+        "point": "The setup leaves out locking the start width and keeping fingers clear",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "AB-04",
+        "severity": "Minor",
+        "point": "Small gaps at the pads and the back",
+        "outcome": "changed",
+        "how": "They touch for the whole rep"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "027c9afe5402534f9bdd1e405e902f01658cb1fb3082aba8ad8bf485ad211ec2"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

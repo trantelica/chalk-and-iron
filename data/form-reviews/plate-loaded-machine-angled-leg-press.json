@@ -66,5 +66,61 @@
         "why": "The feet ride the moving plate"
       }
     ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 2 stops short of the far end. Round 2: recording A, rep 4 stops short of the far end. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "LP-01",
+        "severity": "Major",
+        "point": "The safety catches are neither drawn nor properly explained",
+        "outcome": "changed",
+        "how": "Catches, levers and stops are drawn, with their own view, and the words explain them"
+      },
+      {
+        "id": "LP-02",
+        "severity": "Moderate",
+        "point": "The head hangs off the pad",
+        "outcome": "changed",
+        "how": "There is a head cushion"
+      },
+      {
+        "id": "LP-03",
+        "severity": "Moderate",
+        "point": "The plates hide the heels in the close-ups, and the words say little about them",
+        "outcome": "changed",
+        "how": "Close-ups from the other side, and the words say heels flat"
+      },
+      {
+        "id": "LP-04",
+        "severity": "Minor",
+        "point": "What the lower back should do is unclear",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "LP-05",
+        "severity": "Moderate",
+        "point": "The Catches view shows the catches but not how they lock and release",
+        "outcome": "kept by agreement",
+        "how": "A later improvement: the demo is one repeating rep and cannot show a second state, machines differ, and the steps say how to lock and release them"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "73ea3c37eefa64f20fb4c738deb45ca9bbb2236e4709f58e546b843857a55e19"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

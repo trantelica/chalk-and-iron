@@ -66,5 +66,61 @@
       }
     ],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 sinks back partway. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "IC-01",
+        "severity": "Moderate",
+        "point": "The head and shoulders hang 3 cm off the bench",
+        "outcome": "changed",
+        "how": "The head rests on the pad and the upper back is close against it"
+      },
+      {
+        "id": "IC-02",
+        "severity": "Moderate",
+        "point": "\"Only your forearms move\" is too absolute",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "IC-03",
+        "severity": "Minor",
+        "point": "The dumbbell heads hide the start of the grip",
+        "outcome": "kept by agreement",
+        "how": "The words say it, and the figure turns by dragging"
+      },
+      {
+        "id": "IC-04",
+        "severity": "Minor",
+        "point": "The muscle under the biceps is not named",
+        "outcome": "changed",
+        "how": "A line under the map names the brachialis"
+      },
+      {
+        "id": "QA-01",
+        "severity": "Moderate",
+        "point": "The numbers sheet showed a value over its limit without giving the reason for the exception",
+        "outcome": "changed",
+        "how": "Each exception now prints with its own limit and reason"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "a0f0fb2877e8ce4affbef64e5f1961b3ed2d8726d6f1c8c22765c41624c9fa66"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

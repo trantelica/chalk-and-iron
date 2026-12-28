@@ -83,5 +83,54 @@
       }
     ],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 4,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 stops short of the far end. Round 2: recording A, rep 2 takes half the time, then waits. Round 3: none, the two recordings were the same. Round 4: recording B, rep 3 sinks back partway. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "IP-01",
+        "severity": "Moderate",
+        "point": "\"Straight up\" does not match the path: the weights also travel in and toward the head",
+        "outcome": "changed",
+        "how": "The press now says up and slightly inward"
+      },
+      {
+        "id": "IP-02",
+        "severity": "Moderate",
+        "point": "\"Sides of the upper chest\" is higher than where the weights really come down",
+        "outcome": "changed",
+        "how": "The words now name the place shown"
+      },
+      {
+        "id": "IP-03",
+        "severity": "Moderate",
+        "point": "The setup leaves out the shoulder blades and wrapping the thumbs",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "IP-04",
+        "severity": "Minor",
+        "point": "Front shoulders shown as Main, and one steep-bench angle spoken of as a switch",
+        "outcome": "changed",
+        "how": "Front shoulders now Helps; the warning says a steeper bench shifts more of the work"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 4 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "0ec75232c75bbea8496fde7b78f1e48a5adc2ad35d953c408d92a4bedae36764"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

@@ -65,5 +65,40 @@
         "why": "The feet hang free: the whole body moves"
       }
     ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording A, rep 1 stops short of the far end. Round 3: recording A, rep 3 stops short of the far end. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PL-01",
+        "severity": "Minor",
+        "point": "Nothing says to finish before the grip gives out",
+        "outcome": "changed",
+        "how": "It is in"
+      },
+      {
+        "id": "PL-02",
+        "severity": "Minor",
+        "point": "\"Arms straight\" with 11 degrees of bend left",
+        "outcome": "changed",
+        "how": "Drawn straighter, and both sentences say nearly straight"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "0a914dc74238f0c9647b7b37ecc6759f5ba7639f9a8864c6be18b8223a12809b"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

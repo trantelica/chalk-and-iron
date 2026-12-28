@@ -53,5 +53,47 @@
     ],
     "contacts": [],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 2 takes half the time, then waits. Round 2: recording A, rep 2 sinks back partway. Round 3: recording B, rep 3 stops short of the far end. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SP-01",
+        "severity": "Moderate",
+        "point": "\"Wrists stay above your elbows\" is not true in the middle of the press shown",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "SP-02",
+        "severity": "Moderate",
+        "point": "Getting the weights from the shoulders to the sides is not explained",
+        "outcome": "changed",
+        "how": "It is now"
+      },
+      {
+        "id": "SP-03",
+        "severity": "Minor",
+        "point": "The setup leaves out wrapping the thumbs",
+        "outcome": "changed",
+        "how": "It is in"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "c581a5bb9a681c3da5da1fe628c203f1a033d9da9678b8de3c21015357061175"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

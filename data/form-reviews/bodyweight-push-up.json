@@ -74,5 +74,61 @@
     ],
     "contacts": [],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 4,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 4 stops short of the far end. Round 2: none, the two recordings were the same. Round 3: recording A, rep 2 sinks back partway. Round 4: recording B, rep 3 stops short of the far end. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PU-01",
+        "severity": "Moderate",
+        "point": "The forearms lean 35 degrees at the bottom",
+        "outcome": "changed",
+        "how": "Hands wider and further back, and the feet roll forward over the toes: now about 22 degrees, accepted"
+      },
+      {
+        "id": "PU-02",
+        "severity": "Minor",
+        "point": "The view called Above is really a view from behind",
+        "outcome": "changed",
+        "how": "It is a plain rear view and is called Back"
+      },
+      {
+        "id": "PU-03",
+        "severity": "Minor",
+        "point": "The toes hang half a centimeter above the floor",
+        "outcome": "changed",
+        "how": "The toes rest on the mat for the whole rep"
+      },
+      {
+        "id": "PU-04",
+        "severity": "Minor",
+        "point": "\"A little wider than your shoulders\" understates the hands shown",
+        "outcome": "changed",
+        "how": "The words match the drawing"
+      },
+      {
+        "id": "PU-06",
+        "severity": "Minor",
+        "point": "The elbows lost some straightness at the top after the feet were fixed",
+        "outcome": "changed",
+        "how": "173 degrees again at the top"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 4 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "d84d51d4ab4ba31c4b33df2e019c04deee897bc6f8504c2a4f2f973ff235a509"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

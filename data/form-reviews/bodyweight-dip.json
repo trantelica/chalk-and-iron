@@ -66,5 +66,47 @@
         "why": "The feet hang free: the whole body moves"
       }
     ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 4 stops short of the far end. Round 2: none, the two recordings were the same. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "DP-01",
+        "severity": "Moderate",
+        "point": "How far apart the bars should be is left out",
+        "outcome": "changed",
+        "how": "It is in"
+      },
+      {
+        "id": "DP-02",
+        "severity": "Moderate",
+        "point": "The easier version misses people who cannot push back up",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "hold-caption",
+        "severity": "Minor",
+        "point": "The short Hold caption is on screen for only about half a second",
+        "outcome": "kept by agreement",
+        "how": "The screen has Slow and Pause, and the steps explain the same moment"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "c1767788412924b3a831f3bf35388462cc54c2a5bf2442beb9024d6793a769b7"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

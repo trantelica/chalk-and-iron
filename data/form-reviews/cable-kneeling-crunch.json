@@ -53,5 +53,47 @@
     ],
     "contacts": [],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 sinks back partway. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "KC-01",
+        "severity": "Moderate",
+        "point": "Kneeling first can leave the rope out of reach; keep it clear of the neck",
+        "outcome": "changed",
+        "how": "Take the rope before kneeling, and keep it clear of the neck"
+      },
+      {
+        "id": "KC-02",
+        "severity": "Moderate",
+        "point": "Coming up at the end is unclear",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "KC-03",
+        "severity": "Minor",
+        "point": "Two label lines cross on the map",
+        "outcome": "changed",
+        "how": "They no longer cross"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "115478d86e4463f8f5a6ed511a8c3d7a44175c5f6fe7e1871b2392fbc6b8dbf1"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

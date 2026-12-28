@@ -53,5 +53,54 @@
     ],
     "contacts": [],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 takes half the time, then waits. Round 2: recording A, rep 3 sinks back partway. Round 3: recording B, rep 1 stops short of the far end. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "RD-02",
+        "severity": "Major",
+        "point": "The knees bend more and more on the way down, the very mistake the screen warns about",
+        "outcome": "changed",
+        "how": "The knee bend now stays between 165 and 160 degrees and the bar stops at the knees"
+      },
+      {
+        "id": "RD-03",
+        "severity": "Moderate",
+        "point": "No bracing before lifting the bar off, and the hook height is unclear",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "RD-04",
+        "severity": "Minor",
+        "point": "The depth reads as a fixed target",
+        "outcome": "changed",
+        "how": "Now tied to a stretch and a flat back"
+      },
+      {
+        "id": "RD-05",
+        "severity": "Minor",
+        "point": "\"Knees stay almost still\" mixes up where the knee is with how bent it is",
+        "outcome": "changed",
+        "how": "Now: nearly the same small bend"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "432947be551e4fa5ef4580d87747dc35024901dbb3d0a124ac2dab6a3ef20e0a"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

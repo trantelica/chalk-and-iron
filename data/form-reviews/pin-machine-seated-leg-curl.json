@@ -59,5 +59,54 @@
         "why": "The feet hang free and swing with the shins"
       }
     ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 takes half the time, then waits. Round 2: recording B, rep 1 sinks back partway. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "LC-01",
+        "severity": "Moderate",
+        "point": "How to line up with the hinge and where to start are left out",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "LC-02",
+        "severity": "Minor",
+        "point": "The thigh pad and the roller sit 3 to 4 mm off the legs",
+        "outcome": "changed",
+        "how": "Both touch for the whole rep"
+      },
+      {
+        "id": "LC-03",
+        "severity": "Minor",
+        "point": "The frame comes within 3 mm of the calves",
+        "outcome": "changed",
+        "how": "The crossbar is set back"
+      },
+      {
+        "id": "LC-04",
+        "severity": "Minor",
+        "point": "The calf color runs down toward the heel",
+        "outcome": "kept by agreement",
+        "how": "The figure has one calf region; the label is right"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "04959e6e51628acc32bee17503f2be36577fb1646245614a5f26c971a39ec0c3"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

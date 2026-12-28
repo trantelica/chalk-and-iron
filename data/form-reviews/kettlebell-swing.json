@@ -87,5 +87,68 @@
       }
     ],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 stops short of the far end. Round 3: none, the two recordings were the same. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "KS-01",
+        "severity": "Major",
+        "point": "The bell passes too low between the legs",
+        "outcome": "changed",
+        "how": "The handle stays above knee height"
+      },
+      {
+        "id": "KS-02",
+        "severity": "Major",
+        "point": "The forearms sink 3.5 cm into the thighs",
+        "outcome": "changed",
+        "how": "At most 2.4 cm of soft contact with the inner thighs, accepted"
+      },
+      {
+        "id": "KS-03",
+        "severity": "Moderate",
+        "point": "\"A little\" knee bend against 44 degrees shown",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "KS-04",
+        "severity": "Moderate",
+        "point": "The setup leaves out the grip and bracing",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "KS-05",
+        "severity": "Moderate",
+        "point": "The captions at the top and bottom pass too quickly",
+        "outcome": "changed",
+        "how": "They now change with the movement; none shows for less than about half a second"
+      },
+      {
+        "id": "KS-06",
+        "severity": "Moderate",
+        "point": "That the demo is slowed down is said only far down the page",
+        "outcome": "changed",
+        "how": "A line under the name: Shown at about half speed"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "6801d61184675b348dc3dc60e58723198984425eaa0c21f88958636cdfa5a8a6"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

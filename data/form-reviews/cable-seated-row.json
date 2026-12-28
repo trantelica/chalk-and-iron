@@ -60,5 +60,54 @@
     ],
     "contacts": [],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 2 stops short of the far end. Round 3: recording A, rep 4 stops short of the far end. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SR-01",
+        "severity": "Major",
+        "point": "The words ask for the elbows further back than the drawing goes",
+        "outcome": "changed",
+        "how": "The words match the finish shown"
+      },
+      {
+        "id": "SR-02",
+        "severity": "Moderate",
+        "point": "The setup does not name the handle or check that it is attached",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "SR-03",
+        "severity": "Minor",
+        "point": "Small gaps under the seat and the feet",
+        "outcome": "changed",
+        "how": "The seat and foot plates meet the body"
+      },
+      {
+        "id": "SR-05",
+        "severity": "Minor",
+        "point": "The ending stops before letting go and standing up",
+        "outcome": "changed",
+        "how": "Both are in"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "0a363229f2b0ad96a4a39465839df12e2d1108a4bf104e6d00e738def664793b"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

@@ -59,5 +59,47 @@
     ],
     "contacts": [],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: none, the two recordings were the same. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "CW-01",
+        "severity": "Moderate",
+        "point": "\"The turn moves the weight, not your arms\" goes too far, and the back foot needs to be free to turn",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "CW-02",
+        "severity": "Moderate",
+        "point": "\"Hands in front of your chest\" is not where they finish",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "CW-03",
+        "severity": "Minor",
+        "point": "A mark on the check picture floated off the handle",
+        "outcome": "changed",
+        "how": "It was our mark, not the drawing; it now sits on the handle"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "83291db77727061925091df9661076897fbb785259668945921d38689d152708"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }

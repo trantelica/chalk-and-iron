@@ -61,5 +61,40 @@
     ],
     "contacts": [],
     "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 2 sinks back partway. Round 2: recording B, rep 1 stops short of the far end. Round 3: none, the two recordings were the same. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "FP-02",
+        "severity": "Moderate",
+        "point": "The muscle map leaves out the small muscles at the back of the shoulder",
+        "outcome": "changed",
+        "how": "A line under the map names the rotator cuff"
+      },
+      {
+        "id": "FP-03",
+        "severity": "Moderate",
+        "point": "No check of the clip, and no word on keeping the rope clear of the face",
+        "outcome": "changed",
+        "how": "Both are in"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "9b5aefeac0320a603a3eba300f0a9e749b2bf23e8740386b1a4e144ae323985c"
+  },
+  "nate": {
+    "openToEveryone": null
   }
 }
