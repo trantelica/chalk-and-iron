@@ -17,13 +17,13 @@ export const lift: Lift = {
   phases: [
     { caption: 'Reach', cue: 'Breathe in', seconds: 0.6, from: 0, to: 0, step: 0 },
     { caption: 'Pull down', cue: 'Breathe out', seconds: 1.3, from: 0, to: 1, step: 1 },
-    { caption: 'Pull down', cue: 'Pause', seconds: 0.4, from: 1, to: 1, step: 1 },
+    { caption: 'Pull down', cue: 'Hold briefly', seconds: 0.4, from: 1, to: 1, step: 1 },
     { caption: 'Let it rise', cue: 'Breathe in', seconds: 2.1, from: 1, to: 0, step: 2 },
   ],
   steps: [
     ['Set up', 'Sit with your feet flat and the pad snug on your thighs. Hold the bar a little wider than your shoulders, palms facing away from you. Lift your chest and lean back slightly.'],
     ['Pull down', 'Pull your elbows down toward your sides, letting your shoulder blades move down and back as you pull. Bring the bar to your upper chest, in front of your neck.'],
-    ['Let it rise', 'Take about two seconds to let the bar rise, until your arms are straight and your back stretches.'],
+    ['Let it rise', 'Take about two seconds to let the bar rise, until your arms are straight. Keep your chest lifted.'],
   ],
   lookFor: 'Your chest stays lifted and your body stays almost still.',
   mistake: 'Leaning far back and swinging the bar down. Set a slight lean before you start and hold it there. If you have to swing, use less weight.',

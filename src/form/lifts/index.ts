@@ -13,7 +13,7 @@ export interface Demo { name: string; release: Release; load: () => Promise<{ li
 
 const all = {
   'barbell-back-squat': { name: 'Barbell Back Squat', release: 'admin', load: () => import('./barbell-back-squat') },
-  'dumbbell-one-arm-row': { name: 'Dumbbell One-Arm Row', release: 'draft', load: () => import('./dumbbell-one-arm-row') },
+  'dumbbell-one-arm-row': { name: 'Dumbbell One-Arm Row', release: 'admin', load: () => import('./dumbbell-one-arm-row') },
   'cable-lat-pulldown': { name: 'Cable Lat Pulldown', release: 'admin', load: () => import('./cable-lat-pulldown') },
 } satisfies Record<string, Demo>;
 export type Slug = keyof typeof all;

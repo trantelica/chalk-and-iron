@@ -158,11 +158,25 @@
         "point": "The muscle map lines crowd together",
         "outcome": "changed",
         "how": "Each line now meets the middle of its own muscle"
+      },
+      {
+        "id": "S2-PUL-01",
+        "severity": "Minor",
+        "point": "Feeling a stretch is part of finishing the rep",
+        "outcome": "changed",
+        "how": "Now it ends with straight arms and a lifted chest"
+      },
+      {
+        "id": "S2-UI-01",
+        "severity": "Minor",
+        "point": "The cue \"Pause\" at the top reads like the Pause button",
+        "outcome": "changed",
+        "how": "Now: hold briefly"
       }
     ],
     "verdict": "pass",
-    "reason": "Pass for motion and sequencing, on the video of the sample page. The drawing in the app is the same to the millimeter.",
-    "words": "755369c89689a4ebabb7eb8da1045d1721ab1234b167cc80f2cf8f802c52222b"
+    "reason": "Pass for motion and sequencing, on the video of the sample page. The drawing in the app is the same to the millimeter. The new words passed in the row's second review, on a recording of the real Show Me screen.",
+    "words": "a0e5b85e79deb5f7e607a985c94bee27ac55a8908401d0350badd6b173aa3689"
   },
   "nate": {
     "openToEveryone": null

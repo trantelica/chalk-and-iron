@@ -204,6 +204,13 @@
         "point": "The caption still says Lower during the quarter second at the bottom",
         "outcome": "kept by agreement",
         "how": "A new caption for so short a time would be clutter; the reviewer agreed"
+      },
+      {
+        "id": "S2-SQT-01",
+        "severity": "Minor",
+        "point": "Preference: the front view cuts off the tips of the bar",
+        "outcome": "kept by agreement",
+        "how": "Seen on the real screen in the row's second review; the plates, grip and body all show"
       }
     ],
     "verdict": "pass",

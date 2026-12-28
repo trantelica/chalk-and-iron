@@ -1514,14 +1514,16 @@ No database change, so nothing to run first. Only you see the **Show Me** button
 
 ### DC. On your iPhone, after the merge
 
+**Passed** (Nate, 28 Dec 2026).
+
 Wait two minutes after the merge.
 
-1. [ ] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Close it: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again.
-2. [ ] **Open a demo.** On Home tap **Start another workout**, then **Ad-hoc workout**. Search for **Barbell Back Squat**, tap it, and tap **Start workout**. Tap **Show Me**, beside **+ Set**. **Passes:** the figure moves smoothly, without stopping and starting, and dragging a finger sideways across it turns it.
-3. [ ] **Scroll down.** **Passes:** the page scrolls easily, even when your finger starts on the figure, and everything can be read.
-4. [ ] **Try it with no signal.** Tap **Return to workout**. Turn on Airplane Mode, close the app as in step 1, open it, go back to the workout and tap **Show Me**. **Passes:** the squat still plays. Turn Airplane Mode off.
-5. [ ] **Read the dial at arm's length.** In the workout tap **Start exercise**, enter a weight and tap **Log set**. **Passes:** you can read the exercise clock inside the circle and the rest counting down in the tab at its top.
-6. [ ] **Give me your eye.** Watch the squat, and then **Cable Lat Pulldown** in the same way. Does the form look right to you? Is anything hard to see or read?
+1. [x] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Close it: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again.
+2. [x] **Open a demo.** On Home tap **Start another workout**, then **Ad-hoc workout**. Search for **Barbell Back Squat**, tap it, and tap **Start workout**. Tap **Show Me**, beside **+ Set**. **Passes:** the figure moves smoothly, without stopping and starting, and dragging a finger sideways across it turns it.
+3. [x] **Scroll down.** **Passes:** the page scrolls easily, even when your finger starts on the figure, and everything can be read.
+4. [x] **Try it with no signal.** Tap **Return to workout**. Turn on Airplane Mode, close the app as in step 1, open it, go back to the workout and tap **Show Me**. **Passes:** the squat still plays. Turn Airplane Mode off.
+5. [x] **Read the dial at arm's length.** In the workout tap **Start exercise**, enter a weight and tap **Log set**. **Passes:** you can read the exercise clock inside the circle and the rest counting down in the tab at its top.
+6. [x] **Give me your eye.** Watch the squat, and then **Cable Lat Pulldown** in the same way. Does the form look right to you? Is anything hard to see or read?
 
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
