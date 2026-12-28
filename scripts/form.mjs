@@ -53,19 +53,23 @@ async function run() {
     rmSync(frames, { recursive: true });
     await page.close();
   };
-  const { views } = await fingerprint(slug);
-  // The names must not give the planted fault away, so chance picks which one has it.
+  const { views, moving } = await fingerprint(slug);
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  // Chance picks whether there is a planted fault, what it is and where, so that a reviewer cannot learn where to look.
+  const fault = Math.random() < 0.3 ? null : { kind: pick(['stall', 'short', 'rush']), rep: pick([0, 1, 2, 3]), phase: pick(moving) };
   const [good, bad] = Math.random() < 0.5 ? ['recording-A', 'recording-B'] : ['recording-B', 'recording-A'];
   // Two lanes at a time: quicker, without crowding the computer.
   await Promise.all([
-    (async () => { await film(good, 'view=Side', 4); await film(bad, 'view=Side&fault=stall', 4); })(),
+    (async () => { await film(good, 'view=Side', 4); await film(bad, fault ? `view=Side&fault=${fault.kind}&rep=${fault.rep}&phase=${fault.phase}` : 'view=Side', 4); })(),
     (async () => { for (const [view] of views) await film(`moving-${view.toLowerCase()}`, `view=${view}`, 1); await filmScreen(browser); })(),
   ]);
   await browser.close();
-  const { views: _views, ...seen } = await fingerprint(slug);
+  const { views: _views, moving: _moving, ...seen } = await fingerprint(slug);
   writeFileSync(print, JSON.stringify(seen));
-  writeFileSync(join(folder, 'do-not-send.txt'), `The planted fault is in ${bad}.mp4: in the third rep it sinks back partway.\n`);
-  console.log(`${readdirSync(folder).join('\n')}\n\nThe planted fault is in ${bad}.mp4: in the third rep it sinks back partway. Do not tell the reviewer, and do not send do-not-send.txt or fingerprint.json.`);
+  const does = { stall: 'sinks back partway', short: 'stops short of the far end', rush: 'takes half the time, then waits' };
+  const truth = fault ? `The planted fault is in ${bad}.mp4: rep ${fault.rep + 1} ${does[fault.kind]}${fault.kind === 'short' ? '' : ` (phase ${fault.phase + 1} of the rep)`}.` : 'This pair has no planted fault: the two recordings are the same.';
+  writeFileSync(join(folder, 'do-not-send.txt'), `${truth}\n`);
+  console.log(`${readdirSync(folder).join('\n')}\n\n${truth} Do not tell the reviewer that faults are planted, and do not send do-not-send.txt or fingerprint.json.`);
 }
 
 /** The app's own Show Me screen, as a phone shows it: each view for a rep, then down the page. Its clock stands still between frames, so the speed is true. */

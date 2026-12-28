@@ -3,8 +3,9 @@
 // Start it with `npm run form -- lab`, then open
 //   /tests/form/lab/?lift=<slug>&show=sheet | grips | map | marks | play
 // show=marks names the shoulders, the elbows and the pose's own landmarks at the
-// far end, from the side and from above. show=play takes view=<name>, words=1, and fault=stall, which plants a rep
-// that sinks back halfway for the reviewer to find.
+// far end, from the side and from above. show=play takes view=<name>, words=1, and
+// fault=stall | short | rush with rep=<0 to 3> and phase=<n>, which spoils one rep
+// for the reviewer to find: it sinks back halfway, stops short, or hurries and waits.
 import { Vector3 } from 'three';
 import { SIDES } from '@/form/figure';
 import { momentAt, repSeconds, type Lift } from '@/form/lift';
@@ -110,17 +111,21 @@ async function main() {
     cap.id = 'cap';
     if (q.get('words')) words(lift);
     const all = repSeconds(lift);
-    const stall = q.get('fault') === 'stall';
+    const fault = q.get('fault');
+    const [badRep, badPhase] = [Number(q.get('rep') ?? 2), Number(q.get('phase') ?? lift.phases.length - 1)];
     /** Draws the moment this many seconds in. A recorder calls it frame by frame, so nothing depends on the computer's speed. */
     const go = (t: number) => {
       const { phase, depth } = momentAt(lift, t);
       const p = lift.phases[phase];
       let d = depth;
-      // The third rep's last stretch goes halfway, sinks back a third, then finishes.
-      if (stall && Math.floor(t / all) === 2 && phase === lift.phases.length - 1) {
-        const u = 1 - (depth - p.to) / (p.from - p.to);
-        const back = u < 0.5 ? u * 1.1 : u < 0.7 ? 0.55 - (u - 0.5) * 1.6 : 0.23 + (u - 0.7) * (0.77 / 0.3);
-        d = p.from + (p.to - p.from) * back;
+      if (fault && Math.floor(t / all) === badRep) {
+        if (fault === 'short') d = depth * 0.72;
+        else if (phase === badPhase) {
+          const u = 1 - (depth - p.to) / (p.from - p.to);
+          // Goes halfway, sinks back a third, then finishes; or gets there in half the time.
+          const spoiled = fault === 'rush' ? Math.min(1, u * 2) : u < 0.5 ? u * 1.1 : u < 0.7 ? 0.55 - (u - 0.5) * 1.6 : 0.23 + (u - 0.7) * (0.77 / 0.3);
+          d = p.from + (p.to - p.from) * spoiled;
+        }
       }
       stage.draw(d, 1.05);
       cap.textContent = p.caption;

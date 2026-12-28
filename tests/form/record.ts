@@ -33,7 +33,8 @@ export const RecordShape = z.strictObject({
     /** The model name the reviewer showed. Never the builder's own. */
     model: text,
     dates: z.array(day).min(1),
-    rounds: z.number().int().min(1).max(3),
+    /** As many as it takes to agree (Nate, 28 Dec 2026). */
+    rounds: z.number().int().min(1),
     blindStandard: z.boolean(),
     video: z.boolean(),
     /** The fault planted in this lift's batch, and whether the reviewer found it. */

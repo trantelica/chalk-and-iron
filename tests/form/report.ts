@@ -29,5 +29,6 @@ export async function report(slug: string): Promise<{ text: string; problems: st
 
 export async function fingerprint(slug: string) {
   const lift = await liftOf(slug);
-  return { slug, views: lift.views, words: wordsOf(lift), motion: motionOf(lift) };
+  const moving = lift.phases.flatMap((p, i) => (p.from === p.to ? [] : [i]));
+  return { slug, views: lift.views, moving, words: wordsOf(lift), motion: motionOf(lift) };
 }
