@@ -1,0 +1,155 @@
+{
+  "name": "Dumbbell One-Arm Row",
+  "family": "Row",
+  "brief": {
+    "setup": "Left hand on the bench under the shoulder, left knee on the bench under the hip with the foot off the end, right foot on the floor. Back 14 degrees from level.",
+    "range": "From a straight hanging arm to the elbow past the ribs and the dumbbell at the waist.",
+    "tempo": "Hang 0.6 s, pull 1.2 s, hold 0.4 s, lower 2 s.",
+    "claims": [
+      {
+        "claim": "Lats and mid back do most of the work; the rear shoulder and biceps help",
+        "judgment": true
+      },
+      {
+        "claim": "Pulling toward the waist with the elbow beside the ribs suits a beginner",
+        "judgment": true
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 174,
+        "max": 180,
+        "why": "The arm hangs straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 85,
+        "max": 95,
+        "why": "Pulled with the back, not curled"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "max": 15,
+        "why": "The forearm stays close to upright"
+      },
+      {
+        "number": "lean",
+        "min": 75.5,
+        "max": 76.5,
+        "why": "The body does not move"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back stays flat"
+      },
+      {
+        "number": "shoulderToHeadR",
+        "min": 28,
+        "max": 31,
+        "why": "The shoulder does not shrug toward the ear"
+      },
+      {
+        "number": "wristSidewaysR",
+        "max": 10,
+        "why": "The range the reviewer asked for"
+      },
+      {
+        "number": "palmBendL",
+        "min": 65,
+        "max": 90,
+        "why": "The hand is flat on the bench under the forearm"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A clip of four squats whose third rep stalls and sinks back partway up",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "7",
+        "severity": "Moderate",
+        "point": "The arm never hangs straight, though the words say it should",
+        "outcome": "changed",
+        "how": "The hanging elbow is 175 degrees"
+      },
+      {
+        "id": "8",
+        "severity": "Moderate",
+        "point": "The top looks like a curl, with the forearm slanting forward",
+        "outcome": "changed",
+        "how": "The elbow is 91 degrees at the top and the forearm at most 14 degrees off upright"
+      },
+      {
+        "id": "R2-02",
+        "severity": "Moderate",
+        "point": "The hands were plain blobs, so palm, thumb and wrist could not be read",
+        "outcome": "changed",
+        "how": "Every hand now has a palm, fingers and a thumb"
+      },
+      {
+        "id": "R2-03",
+        "severity": "Minor",
+        "point": "The shoulder may be moving on its own, away from the shoulder blade",
+        "outcome": "withdrawn",
+        "how": "The two move together; the distance to the head stays within 0.3 cm"
+      },
+      {
+        "id": "R2-04",
+        "severity": "Minor",
+        "point": "\"Both shoulders keep facing the floor\" is unclear and stops the shoulder blade moving",
+        "outcome": "changed",
+        "how": "Now: your chest and hips stay facing the floor"
+      },
+      {
+        "id": "R3-02",
+        "severity": "Minor",
+        "point": "The supporting hand looks cut off from its forearm",
+        "outcome": "changed",
+        "how": "The heel of the hand was added; the reviewer closed this on the video"
+      },
+      {
+        "id": "R3-03",
+        "severity": "Minor",
+        "point": "\"Let only your arm and shoulder blade move\" is too strict",
+        "outcome": "changed",
+        "how": "Now it names what a beginner can see: the chest turning away from the floor"
+      },
+      {
+        "id": "B-01",
+        "severity": "Major",
+        "point": "Found by the builder: the dumbbell passes 0.2 cm from the thigh at the top",
+        "outcome": "open",
+        "how": "Moved out to 2.6 cm. The reviewer has not seen it"
+      },
+      {
+        "id": "B-02",
+        "severity": "Major",
+        "point": "Found by the new checks: the kneeling foot was on backwards and 4 cm inside the bench",
+        "outcome": "open",
+        "how": "The foot now hangs relaxed off the end of the bench, and the bench is shorter at that end. The reviewer has not seen it"
+      }
+    ],
+    "verdict": "held",
+    "reason": "The reviewer passed the version before points B-01 and B-02 were fixed. It must see the new one.",
+    "words": "6a2a6a831de0cc30c992817fbd9fbe3687ea64a90e52b5c0b571dbbfee7f6819"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

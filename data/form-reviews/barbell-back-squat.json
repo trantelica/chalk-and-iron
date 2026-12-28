@@ -1,0 +1,216 @@
+{
+  "name": "Barbell Back Squat",
+  "family": "Squat",
+  "brief": {
+    "setup": "High bar, on the muscle across the top of the back. Hands 74 cm apart, ankles 35 cm apart, toes turned out 24 degrees.",
+    "range": "From standing tall to thighs about level with the floor.",
+    "tempo": "Brace 0.8 s, lower 2.2 s, hold 0.25 s, stand up 1.4 s.",
+    "claims": [
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out steadily\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      },
+      {
+        "claim": "Quads and glutes do most of the work; the inner thighs help and the lower back holds the body steady",
+        "judgment": true
+      },
+      {
+        "claim": "Knees caving inward is the mistake to warn a beginner about first, because they can see it themselves",
+        "judgment": true
+      },
+      {
+        "claim": "A 74 cm grip: at 68 cm the elbow closes to 31 degrees, tighter than most beginners can manage",
+        "judgment": true
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 175,
+        "max": 180,
+        "why": "Stands up fully"
+      },
+      {
+        "number": "hipR",
+        "at": 0,
+        "min": 170,
+        "max": 180,
+        "why": "Stands up fully"
+      },
+      {
+        "number": "shinR",
+        "at": 0,
+        "min": 0,
+        "max": 5,
+        "why": "Shins close to upright when standing"
+      },
+      {
+        "number": "hipAboveKneeR",
+        "at": 1,
+        "min": -3,
+        "max": 3,
+        "why": "Thighs about level at the bottom"
+      },
+      {
+        "number": "bar.z",
+        "min": 3.5,
+        "max": 7.5,
+        "why": "The bar stays within 2 cm of the middle of the foot, which is 5.5 cm ahead of the ankle"
+      },
+      {
+        "number": "lean",
+        "min": 0,
+        "max": 40,
+        "why": "The body leans no further than the reviewer accepted"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back keeps its shape"
+      },
+      {
+        "number": "kneeOffToesR",
+        "max": 4,
+        "why": "Knees point the way the toes do"
+      },
+      {
+        "number": "gripWidth",
+        "min": 73,
+        "max": 75,
+        "why": "The grip agreed in round 2"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bar",
+        "b": "traps",
+        "upTo": 2,
+        "why": "The bar rests here"
+      },
+      {
+        "a": "bar",
+        "b": "mid back",
+        "upTo": 2,
+        "why": "The bar rests here"
+      },
+      {
+        "a": "bar",
+        "b": "neck",
+        "upTo": 1.5,
+        "why": "The bar rests against the base of the neck, not on it"
+      },
+      {
+        "a": "bar",
+        "b": "chest",
+        "upTo": 1.5,
+        "why": "The top of the back, under the muscle the bar rests on"
+      },
+      {
+        "a": "bar",
+        "b": "side shoulder",
+        "upTo": 3,
+        "why": "The bar presses into the back of the shoulder muscle"
+      },
+      {
+        "a": "bar",
+        "b": "front shoulder",
+        "upTo": 1,
+        "why": "The top edge of the shoulder muscle meets the bar"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A clip of four squats whose third rep stalls and sinks back partway up",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "1",
+        "severity": "Major",
+        "point": "Tells a beginner to hold their breath for about 3.5 seconds under load",
+        "outcome": "changed",
+        "how": "Now: take a breath, tighten your middle, breathe out steadily on the way up"
+      },
+      {
+        "id": "4",
+        "severity": "Major",
+        "point": "The figure never stands up fully (knee at 160 degrees)",
+        "outcome": "changed",
+        "how": "The standing knee is 176 degrees and the hip 171"
+      },
+      {
+        "id": "9",
+        "severity": "Moderate",
+        "point": "The grip is unusually wide",
+        "outcome": "withdrawn",
+        "how": "68 cm was tried and closes the elbow to 31 degrees; the reviewer accepted 74 cm"
+      },
+      {
+        "id": "R2-02",
+        "severity": "Moderate",
+        "point": "The hands were plain blobs, so palm, thumb and wrist could not be read",
+        "outcome": "changed",
+        "how": "Every hand now has a palm, fingers and a thumb"
+      },
+      {
+        "id": "R3-01",
+        "severity": "Moderate",
+        "point": "The wrists may tilt too far sideways (22 to 23 degrees)",
+        "outcome": "changed",
+        "how": "The bar now crosses the palm slightly diagonally. The reviewer accepts up to 15 degrees; the checks measure 11.5 on the squat and 10.9 on the pulldown"
+      },
+      {
+        "id": "12",
+        "severity": "Minor",
+        "point": "\"Push your knees out\" may make a beginner overdo it",
+        "outcome": "changed",
+        "how": "Now: keep them pointing the same way as your toes"
+      },
+      {
+        "id": "15",
+        "severity": "Minor",
+        "point": "\"Upper back\" does not say where a high bar goes",
+        "outcome": "changed",
+        "how": "Now: on the muscle across the top of your back, below the base of your neck"
+      },
+      {
+        "id": "16",
+        "severity": "Minor",
+        "point": "Lighting the lower back suggests a beginner should use it to lift",
+        "outcome": "changed",
+        "how": "It is labeled Holds steady"
+      },
+      {
+        "id": "R2-06",
+        "severity": "Minor",
+        "point": "Nothing tells a beginner to keep the whole foot down",
+        "outcome": "changed",
+        "how": "The Look for line starts with it"
+      },
+      {
+        "id": "M-02",
+        "severity": "Minor",
+        "point": "The caption still says Lower during the quarter second at the bottom",
+        "outcome": "kept by agreement",
+        "how": "A new caption for so short a time would be clutter; the reviewer agreed"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Pass for motion and sequencing, on the video of the sample page. The drawing in the app is the same to the millimeter.",
+    "words": "efba034639785dd7cc6e2b68b684b7952456a8e7da92982677f45376ac83536d"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

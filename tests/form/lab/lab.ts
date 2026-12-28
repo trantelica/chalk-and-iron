@@ -1,0 +1,107 @@
+// The form lab: draws a lift outside the app, for building it and for the
+// pictures and recordings its review needs (docs/FORM_DEMOS.md Section 4).
+// Start it with `npm run form:lab`, then open
+//   /tests/form/lab/?lift=<slug>&show=sheet | grips | map | play
+// show=play takes view=<name>, words=1, and fault=stall, which plants a rep
+// that sinks back halfway for the reviewer to find.
+import { Vector3 } from 'three';
+import { SIDES } from '@/form/figure';
+import { momentAt, repSeconds, type Lift } from '@/form/lift';
+import { DEMOS, type Slug } from '@/form/lifts';
+import { Stage, formColors } from '@/form/stage';
+
+const q = new URLSearchParams(location.search);
+const out = document.getElementById('out')!;
+const slug = (q.get('lift') ?? Object.keys(DEMOS)[0]) as Slug;
+const show = q.get('show') ?? 'sheet';
+
+function add<K extends keyof HTMLElementTagNameMap>(parent: Element, tag: K, text = ''): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  parent.append(e);
+  return e;
+}
+/** One drawing, copied out so that one stage can fill a whole page. */
+function shot(stage: Stage, grid: Element, w: number, h: number, label: string) {
+  const f = add(grid, 'figure');
+  const c = add(f, 'canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d')!.drawImage(stage.gl.domElement, 0, 0, w, h);
+  add(f, 'figcaption', label);
+}
+function words(lift: Lift) {
+  const list = add(out, 'ol');
+  for (const [title, text] of lift.steps) add(list, 'li', `${title}: ${text}`);
+  add(out, 'p', `Look for: ${lift.lookFor}`);
+  add(out, 'p', `Common mistake: ${lift.mistake}`);
+}
+
+async function main() {
+  const { lift } = await DEMOS[slug].load();
+  const canvas = document.createElement('canvas');
+  const stage = new Stage(canvas, formColors());
+  stage.load(lift);
+  if (show === 'sheet') {
+    add(out, 'h1', lift.name);
+    const grid = add(out, 'div');
+    grid.className = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(5, 300px)';
+    stage.size(300, 330, 1);
+    for (const [label, az] of lift.views) for (const d of [0, 0.25, 0.5, 0.75, 1]) {
+      stage.view.az = az;
+      stage.draw(d, 1.1);
+      shot(stage, grid, 300, 330, `${label} ${d}`);
+    }
+  } else if (show === 'grips') {
+    add(out, 'h1', `${lift.name}: hands and feet`);
+    const grid = add(out, 'div');
+    grid.className = 'grid';
+    grid.style.gridTemplateColumns = 'repeat(4, 380px)';
+    stage.size(380, 330, 1);
+    for (const d of [0, 1]) for (const part of ['hand', 'foot'] as const) for (const [k, s] of SIDES) {
+      const p = lift.pose(d);
+      const o: Vector3 = part === 'hand' ? p.arm[k].hand : p.leg[k].ankle;
+      stage.view = { az: Number(q.get('az') ?? s * 60), el: 14, dist: 1.25, at: [o.x, o.y, o.z] };
+      stage.draw(d);
+      shot(stage, grid, 380, 330, `${k === 'L' ? 'Left' : 'Right'} ${part}, ${d ? 'far end' : 'start'}`);
+    }
+  } else if (show === 'map') {
+    add(out, 'h1', `${lift.name}: muscles`);
+    const map = add(out, 'canvas');
+    const spots = stage.map(lift, map, 720, 480, 1);
+    for (const s of spots) add(out, 'p', `${s.back ? 'Back' : 'Front'} · ${s.muscle} · ${lift.main.includes(s.muscle) ? 'Main' : lift.steady?.includes(s.muscle) ? 'Holds steady' : 'Helps'} · at ${Math.round(s.x)}, ${Math.round(s.y)}`);
+  } else {
+    const view = lift.views.find(([label]) => label === (q.get('view') ?? lift.views[0][0]))!;
+    stage.view.az = view[1];
+    const f = add(out, 'figure');
+    f.append(canvas);
+    const w = Math.min(innerWidth, 720);
+    canvas.style.cssText = `width:${w}px;height:${w}px`;
+    stage.size(w, w, devicePixelRatio);
+    const cap = add(f, 'div');
+    cap.id = 'cap';
+    if (q.get('words')) words(lift);
+    const all = repSeconds(lift);
+    const stall = q.get('fault') === 'stall';
+    /** Draws the moment this many seconds in. A recorder calls it frame by frame, so nothing depends on the computer's speed. */
+    const go = (t: number) => {
+      const { phase, depth } = momentAt(lift, t);
+      const p = lift.phases[phase];
+      let d = depth;
+      // The third rep's last stretch goes halfway, sinks back a third, then finishes.
+      if (stall && Math.floor(t / all) === 2 && phase === lift.phases.length - 1) {
+        const u = 1 - (depth - p.to) / (p.from - p.to);
+        const back = u < 0.5 ? u * 1.1 : u < 0.7 ? 0.55 - (u - 0.5) * 1.6 : 0.23 + (u - 0.7) * (0.77 / 0.3);
+        d = p.from + (p.to - p.from) * back;
+      }
+      stage.draw(d, 1.05);
+      cap.textContent = p.caption;
+      add(cap, 'small', p.cue);
+    };
+    Object.assign(window, { go, repSeconds: all });
+    if (q.get('still')) go(0);
+    else { const t0 = performance.now(); const tick = () => { go((performance.now() - t0) / 1000); requestAnimationFrame(tick); }; tick(); }
+  }
+  document.body.dataset.ready = 'yes';
+}
+void main();

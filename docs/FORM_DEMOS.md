@@ -36,11 +36,13 @@ Every lift goes through these gates in order.
 | 5. Nate's look | Nate says yes to the merge, then sees the lift on his own iPhone. Only he can see it at this point | Nate is happy with it |
 | 6. Open to friends | Nate says yes, and the lift opens to everyone in the next merge | Friends can see it |
 
-**One lift, one record.** Each lift has a file in the repository holding its brief, measurements, every review point and how it was settled, which AI model reviewed it, Nate's yes, and the date. The repository is public, so records hold nothing about the people who use the app.
+**One lift, one record.** Each lift has a file in `data/form-reviews/` holding its brief, measurements, every review point and how it was settled, which AI model reviewed it, Nate's yes, and the date. The repository is public, so records hold nothing about the people who use the app.
 
-**The app enforces the gates.** An automatic test blocks a merge if a lift has no passing record for gates 1 to 4, or if its motion or words changed after its review. It also blocks opening a lift to friends without Nate's yes on record.
+**A lift starts as a draft.** Nobody can see a draft, so unfinished work can be kept safely. A lift is then shown to the admin (gate 5), and last to everyone (gate 6).
 
-**A change to the shared figure** affects every lift. All of them are measured again, and any lift that moved more than a small set limit goes back to review.
+**The app enforces the gates.** An automatic test (`tests/form/records.test.ts`) blocks a merge if a lift has no passing record for gates 1 to 4, or if its motion or words changed after its review. It also blocks opening a lift to friends without Nate's yes on record.
+
+**A change to the shared figure** affects every lift. All of them are measured again, and any lift that moved more than 5 mm anywhere goes back to review.
 
 ## 4. The adversarial review, kept for every lift
 
@@ -136,12 +138,14 @@ One at a time. Each ends with its tests passing and Nate's yes.
 | 1. Foundation | The figure, the measuring checks, the review records and the release block, with the 3 sample lifts moved in and checked again | A lift with no passing record cannot ship |
 | 2. The Form screen | The button and screen on the phone and in the planner, visible only to Nate | It runs smoothly on Nate's iPhone, online and offline |
 | 3. New exercises | Likely matches, saved choices, **Ask for a demo**, the admin's request cards (database change) | Every case in Section 5 passes a test, including on exercises saved before this change |
-| 4. Core lifts, opened to friends | The 3 sample lifts open first, once Nate is happy with them. Then the other 39 core lifts, three at a time | Each has a passing record and Nate's yes |
+| 4. Core lifts, opened to friends | The 3 sample lifts open first, once Nate is happy with them. Then the other 39 core lifts, three at a time (Section 9) | Each has a passing record and Nate's yes |
 | 5. Decide what's next | The other 185 by request and real use, and the user's AI coach helping with matching | Nate's call |
+
+**Drawing the 39 may start early** (Nate, 28 Dec): once stage 1 is merged, and only when Nate says go, a separate session draws and reviews them while stages 2 and 3 are built. Nothing opens to friends any sooner: gates 5 and 6 still need the Form screen and Nate's yes.
 
 After stage 1 and the first batch of stage 4, we will know how long a lift really takes. No date is promised for the rest before then.
 
-**Models:** the figure, the checks, the database work and reviews on Opus at high effort; ordinary screens on Sonnet at medium. Drawing lifts is a new kind of work, so stage 1 adds a row for it to `docs/MODEL_AND_EFFORT.md`.
+**Models:** the figure, the checks, the database work, drawing lifts and running their reviews on Opus at high effort; ordinary screens on Sonnet at medium (`docs/MODEL_AND_EFFORT.md`).
 
 **Biggest risks**
 
@@ -183,3 +187,42 @@ The lead lift is drawn first, and the rest of the family builds on its drawing.
 | Swing and jump | 3 | 1 | Kettlebell Swing |
 | Sled push and drag | 3 | 0 | Plate-Loaded Machine Sled Push |
 | **Total: 27 families** | **227** | **42** | |
+
+## 9. Building a lift: the builder's guide
+
+For the agent that draws lifts. The code is listed in `docs/CODE_MAP.md`, "Form demos".
+
+**The tool.** `npm run form -- lab` opens the drawing page; `measure <slug>` prints every number and what is outside its limit; `packet <slug> <folder>` makes the pictures, recordings and numbers for a review in about a minute; `reviewed <slug> <folder>` files what the reviewer saw. The recordings need `ffmpeg`. If Playwright's own browser is not installed, set `FORM_BROWSER` to one that is.
+
+**The steps, for each lift**
+
+1. Write the brief in `data/form-reviews/<slug>.json`: setup, range, tempo, claims with sources, targets and expected contacts. The slug is the starter library name in lower case with hyphens. Do this before drawing.
+2. Write `src/form/lifts/<slug>.ts`, starting from its family's lead lift, and add it to `src/form/lifts/index.ts` as a `draft`.
+3. Run `measure` until every number is inside its limit. Then look at the sheet, the hands and feet, and the map. Look at every foot and hand on purpose: the sample row passed four rounds with a foot on backwards, and only the gap check found it.
+4. Review it as Section 4 says: the blind standard first, then the packet. The planted fault is in `four-reps-planted-fault.mp4`; ask the reviewer to compare it with `four-reps.mp4`, and do not say what is in it.
+5. When the reviewer has judged the final packet, run `reviewed` on that packet, fill in the record, and change `draft` to `admin`. If anything changes after that, it needs a new packet and a new verdict.
+
+**Rules**
+
+- A target, contact or exception that lets a lift pass needs a reason a reader can check. Never loosen a limit only to get a pass.
+- The figure cannot yet twist or bend sideways at the waist. The woodchop needs that added to `src/form/figure.ts`. Add to the shared figure so that existing lifts do not move, then run all of `tests/form`.
+- Reviews run one at a time, because they use one ChatGPT account in one Chrome. Each batch needs Nate's yes and his sign-in.
+- One pull request for each batch. Stop after batch 1 and tell Nate how long it took, how much of his allowance it used and what went wrong, before going on.
+
+**The 39 lifts in 13 batches**
+
+| Batch | Lifts |
+|---|---|
+| 1 | Barbell Bench Press, Dumbbell Bench Press, Barbell Close-Grip Bench Press |
+| 2 | Dumbbell Incline Press, Bodyweight Push-Up, Cable Standing Fly |
+| 3 | Barbell Bent-Over Row, Cable Seated Row, Cable Face Pull |
+| 4 | Barbell Deadlift, Barbell Romanian Deadlift, Kettlebell Swing |
+| 5 | Barbell Overhead Press, Dumbbell Shoulder Press, Dumbbell Lateral Raise |
+| 6 | Barbell Curl, Dumbbell Hammer Curl, Barbell Reverse Curl |
+| 7 | Dumbbell Incline Curl, Pin Machine Preacher Curl, Dumbbell Wrist Curl |
+| 8 | Cable Rope Pushdown, Cable Overhead Triceps Extension, Dumbbell Skull Crusher |
+| 9 | Bodyweight Pull-Up, Bodyweight Dip, Bodyweight Hanging Knee Raise |
+| 10 | Cable Kneeling Crunch, Cable Pallof Press, Cable Woodchop |
+| 11 | Dumbbell Bulgarian Split Squat, Barbell Hip Thrust, Plate-Loaded Machine Angled Leg Press |
+| 12 | Pin Machine Leg Extension, Pin Machine Seated Leg Curl, Pin Machine Hip Adduction |
+| 13 | Pin Machine Hip Abduction, Pin Machine Standing Calf Raise, Pin Machine Seated Calf Raise |
