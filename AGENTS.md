@@ -27,6 +27,7 @@ Briefing for every agent. One copy in the GitHub repository, one in Nate's proje
 | What to build: rules, phases, acceptance tests, edge cases | `docs/SPEC.md` (Section 1 has eight rules the build must never break) |
 | How it is built (approved by Nate on 17 November 2026) | `docs/TECHNICAL_DESIGN.md` |
 | Where each part of the code lives (screens, rules, server, offline, connector, migrations, tests) | `docs/CODE_MAP.md` |
+| Form demos: the agreed plan, the review every lift goes through, new exercises | `docs/FORM_DEMOS.md` |
 | Look and feel reference (where it disagrees with the spec, the spec wins) | `prototype/index.html` |
 | Setting up the live app, and Nate's iPhone checks | `docs/SETUP.md` |
 | Starter library (240 exercises: 227 lifts and 13 cardio) | `docs/STARTER_LIBRARY.md`, made from `data/starter-library.json` |

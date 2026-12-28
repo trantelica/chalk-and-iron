@@ -34,6 +34,7 @@ export const EXPORT_TABLES: Array<{ file: string; table: string; order: string }
   { file: 'proposal_targets', table: 'proposal_targets', order: 'id' },
   { file: 'weekly_checkins', table: 'weekly_checkins', order: 'id' },
   { file: 'tour_and_tips', table: 'intro_progress', order: 'item' },
+  { file: 'days_used', table: 'usage_days', order: 'first_used_at' },
 ];
 
 /** Left out on purpose: phone push keys, the sync and alert plumbing, and the connector's call log. */

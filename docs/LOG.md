@@ -292,3 +292,8 @@ Pull requests are at `https://github.com/trantelica/chalk-and-iron/pull/<number>
 ## 27 December 2026
 
 - **The app is released** (Nate, 27 Dec; documents only). Nate uses it for real and has invited several friends. The pre-release rule of 28 Nov ends: from now on every change keeps existing data working, and live data is never reset as a shortcut. `AGENTS.md`, "Building rules".
+
+## 28 December 2026
+
+- **Form demos: the plan** (Nate, 28 Dec; Opus 5.6; documents only, nothing built), [#168](https://github.com/trantelica/chalk-and-iron/pull/168), merged with Nate's yes. Every lift gets its own adversarial AI review. Nate decided there is no human coach check: a lift opens to friends after the AI review and his own look, with one small line saying a person may want to consult a trainer. An exercise with no reviewed demo says so and never shows a guess. The 42 core lifts come first, then Nate decides on the rest. **Ask for a demo** reaches the admin as a card showing who asked, their email, the exercise and its equipment. Nate also asked for simple usage figures on the Admin page (`docs/NEXT.md`). `docs/FORM_DEMOS.md`.
+- **Usage on the Admin page** (Nate, 28 Dec; Opus 5.6; migration `20261228000100_usage.sql`, step DB), [#169](https://github.com/trantelica/chalk-and-iron/pull/169). For each account Admin shows when it was last used, days used in the last 30, sign-ins, workouts finished and the last workout's date. Use and sign-ins count from the day it ships, workouts from the start. The Join page's privacy line now says so. Design Section 17.

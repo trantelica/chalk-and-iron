@@ -19,8 +19,8 @@ export function isChange(url: string, method: string): boolean {
   if (!url.includes('/rest/v1/')) return false;
   const m = method.toUpperCase();
   if (m === 'GET' || m === 'HEAD' || m === 'OPTIONS') return false;
-  // exercise_memory is a read the phone makes through a function call.
-  return !url.includes('/rpc/exercise_memory');
+  // exercise_memory is a read the phone makes through a function call; record_use only notes that the app was used.
+  return !/\/rpc\/(exercise_memory|record_use)\b/.test(url);
 }
 
 /** A fetch that reports changes as they start and finish. */

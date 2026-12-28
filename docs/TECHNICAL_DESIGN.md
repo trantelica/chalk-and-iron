@@ -407,6 +407,7 @@ Records are not a separate table. They are worked out from `set_logs` for an exe
 ### Housekeeping
 
 - **admin_actions**: who did what to which account, and when. Written for every admin action. Holds no training data.
+- **usage_days** (28 Dec 2026): the days a person used the app, for the Admin page. See Section 17.
 - **rest_alerts**: `session_id`, `fire_at`, `status`, and from Phase 2 `handed_at`, `sent_at` and `result`. A person may schedule and cancel their own alerts; only the server marks one sent. See Section 7.
 - **notifications** (stage 5C): one row per coach-card notification or daily reminder to send: `user_id`, `kind` ('coach_card' or 'reminder'), `ref` (the card's id, or the day as YYYY-MM-DD), `created_at`, `handed_at`, `sent_at`, `result`. One row per person, kind and ref, ever, which is what makes "once per card" and "at most one reminder a day" hold. Server only: nobody signed in can read or write it. Rows older than 30 days are cleared. See Section 7.
 - **received_changes**: the ids of changes already received from phones, so a repeat is ignored, with the kind of change and whether it was applied or refused (and why). From Phase 2 an id is unique per person, not across everyone, and a person can read and add only their own. See Section 6.
@@ -653,7 +654,7 @@ Decided by Nate on 16 November.
   - **Delete.** Remove an account and all its data, after the same 14-day grace period as a self-service delete. During those 14 days an admin can undo it (decided 17 Nov, question 38).
   - **Make or unmake an admin.**
 - **Safeguards.** The last remaining admin cannot be deactivated, deleted or unmade. Every admin action is recorded with who did it and when.
-- **What an admin cannot do.** An admin sees no one else's workouts, history, notes, coach profile or proposals. The rule that each user sees only their own data has no admin exception. The admin page reads account details only. One honest limit: whoever holds a reset link can get into that account, and an admin makes reset links. So a reset always signs the person out everywhere and shows them a notice the next time they sign in, which means a reset cannot happen quietly.
+- **What an admin cannot do.** An admin sees no one else's workouts, history, notes, coach profile or proposals. The rule that each user sees only their own data has no admin exception. The admin page reads account details and, since 28 Dec 2026, counts and dates of use (Section 17). One honest limit: whoever holds a reset link can get into that account, and an admin makes reset links. So a reset always signs the person out everywhere and shows them a notice the next time they sign in, which means a reset cannot happen quietly.
 
 ### Sign-in without any email (first choice, Decisions row H)
 
@@ -1658,6 +1659,18 @@ Later idea, not built: the coach connector knows nothing of the tour or tips. It
 - **Where the server runs.** `vercel.json` sets `"regions": ["cle1"]` (Cleveland) for every server function: the pages, `/api/*` and `/mcp`. The Supabase project `chalk-and-iron` is in us-east-2 (Ohio); Vercel's default, iad1 (Virginia), is further from it. The scheduled jobs are the database's own (pg_cron calling `/api/rest-due` and `/api/notify-due` over the web), and push sending calls the phone makers' push services over the web, so neither depends on where the function runs. To undo: delete `vercel.json` (or its `regions` line); the project goes back to its Vercel setting (iad1).
 - **Reads side by side.** After the signed-in check (still `auth.getUser()`, still first, still a redirect to sign-in), a page starts every read that needs nothing from another read in one `Promise.all`. Home: profile, running session, campaigns, shifts and the intro facts together; then today's workout and the weekly check-ins together (they need the profile's time zone); then the exercise names (they need today's workout). The workout page reads the intro facts with its eight library reads. The planner layout reads the profile and the intro facts together. Coach, cardio and Settings read one thing after the check and had nothing to run beside it. `loadToday` keeps its three steps, each needing the one before. The proxy's own `getUser` (which keeps the sign-in fresh) is unchanged.
 - Database round trips after the signed-in check: Home 7 to 5, the workout page 5 to 4, the planner layout 2 to 1.
+
+## 17. Usage on the Admin page (28 Dec 2026)
+
+Nate's yes, 28 Dec: he wants to see when each account was last used, and simple figures such as sign-ins and workouts. Migration `20261228000100_usage.sql`; it only adds.
+
+- **What is kept.** `usage_days`: `user_id`, `day` (the training day), `signed_in_at`, `first_used_at`, `last_used_at`; one row per person, day and sign-in. It says when, never what. Each person can read their own, and it is in their export (`days_used`). It goes with the account.
+- **Noting a use.** `record_use()` takes nothing from the phone: the person, day, moment and sign-in are all the database's own. It refuses a coach's pass and a deactivated account. `src/components/record-use.tsx`, in the root layout, calls it when a phone or planner page opens, when the app comes back on screen, and every ten minutes while it stays there, at most once in ten minutes for each page load (`src/rules/usage.ts`). With no connection the note is dropped, not kept for later. It is left out of "Saving…" (`isChange`, `src/lib/save-status.ts`).
+- **A sign-in** is known by when it began (`app.signed_in_at()`), which renewing it keeps. A phone stays signed in, so this figure stays low; "last used" and "days used" say more.
+- **The figures.** `admin_usage()`, for an admin only, gives one line per account: last used, days used in the last 30 training days, sign-ins, workouts (all, and last 30 days) and the last workout's date. A workout counts when it is finished and has a set or cardio row logged, as in the coach's weekly summary; the first part of one split by a coach's change does not. Cardio logged on the Cardio screen, outside a workout, is not counted.
+- **Data made before this.** Workouts are counted from the ones already saved. Use and sign-ins start when each person first opens the new version; until then the page shows a dash.
+- **Why a new function** and not more columns on `admin_list_accounts`: changing what a function returns means dropping it first, and the live app calls it.
+- Tests: `tests/db/usage.test.ts`, `tests/rules/usage.test.ts`, `tests/browser/admin-usage.spec.ts`.
 
 ## What happens next
 

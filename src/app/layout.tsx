@@ -10,6 +10,7 @@ import '@fontsource/outfit/400.css';
 import '@fontsource/outfit/700.css';
 import '@/styles/tokens.generated.css';
 import '@/styles/globals.css';
+import { RecordUse } from '@/components/record-use';
 import { serverClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
@@ -35,7 +36,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const p = await look();
   return (
     <html lang="en" data-skin={p?.skin ?? 'chalk'} data-accent={p?.accent ?? undefined} data-bg={p?.background ?? 'flat'}>
-      <body>{children}</body>
+      <body>{children}<RecordUse /></body>
     </html>
   );
 }

@@ -70,7 +70,7 @@ export default function Register() {
           <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={200} autoComplete="email" aria-describedby="email-note" /></label>
           <p className="muted" id="email-note">Just your account name. Nothing is emailed to you.</p>
           <div className="muted" aria-label="Privacy">
-            <div>The admin sees only your name, email and the date you joined, never your workouts or coach notes.</div>
+            <div>The admin sees your name, email, the date you joined and how often you use the app and finish workouts, never what is in your workouts or your coach notes.</div>
             <div>The app&apos;s owner keeps an encrypted nightly backup for 30 days and does not look at it.</div>
             <div>Your coach sees only what you allow.</div>
             <div>You can download or delete everything at any time.</div>
