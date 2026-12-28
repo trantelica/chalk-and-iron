@@ -15,6 +15,9 @@ const all = {
   'barbell-back-squat': { name: 'Barbell Back Squat', release: 'admin', load: () => import('./barbell-back-squat') },
   'dumbbell-one-arm-row': { name: 'Dumbbell One-Arm Row', release: 'admin', load: () => import('./dumbbell-one-arm-row') },
   'cable-lat-pulldown': { name: 'Cable Lat Pulldown', release: 'admin', load: () => import('./cable-lat-pulldown') },
+  'barbell-bench-press': { name: 'Barbell Bench Press', release: 'admin', load: () => import('./barbell-bench-press') },
+  'dumbbell-bench-press': { name: 'Dumbbell Bench Press', release: 'admin', load: () => import('./dumbbell-bench-press') },
+  'barbell-close-grip-bench-press': { name: 'Barbell Close-Grip Bench Press', release: 'admin', load: () => import('./barbell-close-grip-bench-press') },
 } satisfies Record<string, Demo>;
 export type Slug = keyof typeof all;
 export const DEMOS: Record<Slug, Demo> = all;

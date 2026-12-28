@@ -40,6 +40,10 @@ export function numbersAt(rig: Rig, p: Pose): Record<string, number> {
     const [hip, knee, ankle] = [F[`T${k}`].o, F[`S${k}`].o, p.leg[k].ankle];
     n[`elbow${k}`] = angle(sh, el, hand);
     n[`upperArm${k}`] = deg(el.clone().sub(sh).angleTo(F.C.y.clone().negate()));
+    // The same angle as seen from in front of the chest (from above, for someone lying down): 0 is tucked to the side, 90 straight out.
+    const arm = el.clone().sub(sh);
+    n[`elbowOut${k}`] = deg(Math.atan2(Math.abs(arm.dot(F.C.x)), -arm.dot(F.C.y)));
+    n[`elbowHeight${k}`] = cm(el.y);
     n[`forearmFromPlumb${k}`] = deg(Math.acos(Math.min(1, Math.abs(el.y - hand.y) / el.distanceTo(hand))));
     n[`knee${k}`] = angle(hip, knee, ankle);
     n[`hip${k}`] = 180 - deg(F.P.y.clone().negate().angleTo(knee.clone().sub(hip)));

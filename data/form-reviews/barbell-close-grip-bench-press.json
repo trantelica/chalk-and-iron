@@ -1,0 +1,198 @@
+{
+  "name": "Barbell Close-Grip Bench Press",
+  "family": "Chest press and push-up",
+  "brief": {
+    "setup": "Head, upper back and hips on a flat bench 43 cm high, with a small natural arch, shoulder blades drawn back, feet flat on the floor 51 cm apart, toes turned out 22 degrees. Hands 57 cm apart, about as wide as the figure's shoulders, palms toward the feet. The bar starts above the shoulders. A rack with hooks and safety bars.",
+    "range": "From arms straight to the bar touching the bottom of the breastbone.",
+    "tempo": "Ready 0.6 s, lower 2.2 s, hold 0.4 s, press 1.5 s.",
+    "claims": [
+      {
+        "claim": "A narrower grip makes the triceps work harder than a wide one",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
+      },
+      {
+        "claim": "The chest still does a large share, so both it and the triceps are shown as main muscles",
+        "judgment": true
+      },
+      {
+        "claim": "People have died with a barbell across the neck on a bench, one of them with the safety bars set at bench height, so the words ask for a trained spotter or for safety bars tested with an empty bar, and for the bar to come down to the breastbone, never the neck",
+        "source": "https://www.mdpi.com/2673-6756/2/1/1/htm"
+      },
+      {
+        "claim": "Two more deaths happened with no safety guards on the equipment and nobody spotting",
+        "source": "https://ojp.gov/ncjrs/virtual-library/abstracts/traumatic-asphyxia-weightlifters"
+      },
+      {
+        "claim": "Hands too close together is the mistake to warn about: it forces the wrists to bend sideways",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "lean",
+        "min": -100.5,
+        "max": -99.5,
+        "why": "The upper back stays on the bench"
+      },
+      {
+        "number": "spineBend",
+        "min": -20.5,
+        "max": -19.5,
+        "why": "A small natural arch that does not change"
+      },
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 172,
+        "max": 179,
+        "why": "The arms finish straight, not locked hard"
+      },
+      {
+        "number": "wristSidewaysR",
+        "max": 10,
+        "why": "The wrist stays close to straight"
+      },
+      {
+        "number": "hands.z",
+        "at": 0,
+        "min": -46,
+        "max": -42,
+        "why": "The bar starts above the shoulders"
+      },
+      {
+        "number": "hands.y",
+        "at": 1,
+        "min": 71.5,
+        "max": 73,
+        "why": "The bar comes down to the body"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 25,
+        "max": 45,
+        "why": "Closer to the sides than in the bench press, not pinned to them"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "at": 1,
+        "max": 20,
+        "why": "The forearm leans less than the reviewer's limit"
+      },
+      {
+        "number": "gripWidth",
+        "min": 56.5,
+        "max": 57.5,
+        "why": "The same grip all through"
+      },
+      {
+        "number": "hands.z",
+        "at": 1,
+        "min": -31,
+        "max": -29,
+        "why": "The bar lands at the bottom end of the breastbone, not on the belly"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bench",
+        "b": "glutes",
+        "upTo": 2,
+        "why": "Lying on it: the pad and the flesh give under the hips"
+      },
+      {
+        "a": "bench",
+        "b": "rear shoulder",
+        "upTo": 1,
+        "why": "The shoulder blades are drawn back into the pad"
+      },
+      {
+        "a": "bench",
+        "b": "head",
+        "upTo": 0.8,
+        "why": "The head rests on the pad"
+      },
+      {
+        "a": "bar",
+        "b": "abs",
+        "upTo": 0.3,
+        "why": "The belly muscles start at the ribs beside the bottom of the breastbone, which is where the bar touches"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round; in one of the two the third rep sinks back partway up. Round 1 gave no hint. In rounds 2 and 3 the reviewer had been told that one of each pair is damaged, and the fault was in the same place, so only which recording was new. It named the right one each time",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "CG-01",
+        "severity": "Major",
+        "point": "Setting the safety bars \"just below chest height\" could still leave them too low to free someone",
+        "outcome": "changed",
+        "how": "Now a test, not a height: they let an empty bar touch your chest but catch it if you flatten your back. Or a trained spotter"
+      },
+      {
+        "id": "CG-02",
+        "severity": "Major",
+        "point": "The words say the bar touches the chest, but it lands on the belly",
+        "outcome": "changed",
+        "how": "It landed 3 cm below the breastbone. The bar's edge now meets the breastbone's lower end, the words say so, and a marked picture shows it. The nearest measured surface is still the top of the belly muscle (1 mm; the chest muscle is 6 mm away), which the reviewer accepted"
+      },
+      {
+        "id": "CG-03",
+        "severity": "Moderate",
+        "point": "\"Keep your elbows close to your sides\" invites pinning them to the ribs",
+        "outcome": "changed",
+        "how": "Elbows moved from 19 to 38 degrees out; the words ask for a little space between arms and ribs"
+      },
+      {
+        "id": "CG-04",
+        "severity": "Minor",
+        "point": "\"Keep them\" could mean the wrists",
+        "outcome": "changed",
+        "how": "It now names the hands"
+      },
+      {
+        "id": "CG-05",
+        "severity": "Minor",
+        "point": "\"At shoulder width\" is more exact than the 57 cm grip shown",
+        "outcome": "changed",
+        "how": "Now: shoulder width or a bit wider"
+      },
+      {
+        "id": "CG-forearm",
+        "severity": "Minor",
+        "point": "Noted without a number, not a fault: the forearm leans 22.5 degrees just before the bottom, 18.8 at the bottom, near the reviewer's limit of 20",
+        "outcome": "kept by agreement",
+        "how": "It comes from landing the bar on the breastbone with the elbows further out. The reviewer accepted it"
+      },
+      {
+        "id": "hold-words",
+        "severity": "Minor",
+        "point": "Preference: a heading HOLD with \"Pause briefly\" at the bottom",
+        "outcome": "kept by agreement",
+        "how": "Pause is the name of a button, and an earlier review asked for \"Hold briefly\". The reviewer did not raise it again"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3, on its own blind standard, on the final drawing and words and on a recording of the real Show Me screen. Nothing is left open.",
+    "words": "85274f45f15d103bac5877c5d15a049bbd1e910defa74f03ef1458b718a48c0b"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

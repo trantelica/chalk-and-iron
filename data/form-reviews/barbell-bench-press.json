@@ -1,0 +1,207 @@
+{
+  "name": "Barbell Bench Press",
+  "family": "Chest press and push-up",
+  "brief": {
+    "setup": "Head, upper back and hips on a flat bench 43 cm high, with a small natural arch, shoulder blades drawn back, feet flat on the floor 51 cm apart, toes turned out 22 degrees. Hands 75 cm apart, about one and a half times the figure's shoulder width, palms toward the feet. The bar starts above the shoulders. A rack with hooks and safety bars.",
+    "range": "From arms straight to the bar touching the lower chest.",
+    "tempo": "Ready 0.6 s, lower 2.2 s, hold 0.4 s, press 1.5 s.",
+    "claims": [
+      {
+        "claim": "The chest does most of the work; the triceps and the front of the shoulders help",
+        "judgment": true
+      },
+      {
+        "claim": "A narrower grip and elbows kept in from straight out lower some of the loads on the shoulder; how much that prevents injury is not proven",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/38974522/"
+      },
+      {
+        "claim": "People have died with a barbell across the neck on a bench, one of them with the safety bars set at bench height, so the words ask for a trained spotter or for safety bars tested with an empty bar, and for the bar to come down to the chest, never the neck",
+        "source": "https://www.mdpi.com/2673-6756/2/1/1/htm"
+      },
+      {
+        "claim": "Two more deaths happened with no safety guards on the equipment and nobody spotting",
+        "source": "https://ojp.gov/ncjrs/virtual-library/abstracts/traumatic-asphyxia-weightlifters"
+      },
+      {
+        "claim": "Elbows straight out to the sides is the mistake to warn a beginner about first, because they can feel and fix it",
+        "judgment": true
+      },
+      {
+        "claim": "At the bottom the elbow closes to about 60 degrees. The reviewer's own band starts at 70. With the forearm close to upright and the bar on the chest, the lengths of the arm and the depth of the chest decide the angle",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "lean",
+        "min": -100.5,
+        "max": -99.5,
+        "why": "The upper back stays on the bench"
+      },
+      {
+        "number": "spineBend",
+        "min": -20.5,
+        "max": -19.5,
+        "why": "A small natural arch that does not change"
+      },
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 172,
+        "max": 179,
+        "why": "The arms finish straight, not locked hard"
+      },
+      {
+        "number": "wristSidewaysR",
+        "max": 10,
+        "why": "The wrist stays close to straight"
+      },
+      {
+        "number": "hands.z",
+        "at": 0,
+        "min": -46,
+        "max": -42,
+        "why": "The bar starts above the shoulders"
+      },
+      {
+        "number": "hands.y",
+        "at": 1,
+        "min": 71.5,
+        "max": 73,
+        "why": "The bar reaches the chest"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 40,
+        "max": 65,
+        "why": "Halfway between tucked and straight out"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "at": 1,
+        "max": 10,
+        "why": "The forearm is close to upright under the bar"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "max": 20,
+        "why": "The forearm never slants far"
+      },
+      {
+        "number": "gripWidth",
+        "min": 74.5,
+        "max": 75.5,
+        "why": "The same grip all through"
+      },
+      {
+        "number": "hands.z",
+        "at": 1,
+        "min": -34,
+        "max": -31,
+        "why": "The bar lands on the lower chest, above the bottom end of the breastbone"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bench",
+        "b": "glutes",
+        "upTo": 2,
+        "why": "Lying on it: the pad and the flesh give under the hips"
+      },
+      {
+        "a": "bench",
+        "b": "rear shoulder",
+        "upTo": 1,
+        "why": "The shoulder blades are drawn back into the pad"
+      },
+      {
+        "a": "bench",
+        "b": "head",
+        "upTo": 0.8,
+        "why": "The head rests on the pad"
+      },
+      {
+        "a": "bar",
+        "b": "chest",
+        "upTo": 0.3,
+        "why": "The bar touches the chest and does not sink in"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round; in one of the two the third rep sinks back partway up. Round 1 gave no hint. In rounds 2 and 3 the reviewer had been told that one of each pair is damaged, and the fault was in the same place, so only which recording was new. It named the right one each time",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "BB-01",
+        "severity": "Major",
+        "point": "Setting the safety bars \"just below chest height\" could still leave them too low to free someone",
+        "outcome": "changed",
+        "how": "Now a test, not a height: they let an empty bar touch your chest but catch it if you flatten your back. Or a trained spotter"
+      },
+      {
+        "id": "BB-02",
+        "severity": "Moderate",
+        "point": "The elbow closes to 60 degrees at the bottom; the reviewer's own standard starts at 70",
+        "outcome": "withdrawn",
+        "how": "With the bar on the chest and the forearm upright, 70 degrees would need the bar 22 cm above the shoulder. The reviewer redid the sum, agreed, and called its number too rigid"
+      },
+      {
+        "id": "BB-03",
+        "severity": "Moderate",
+        "point": "\"A little wider than your shoulders\" undersells the grip shown",
+        "outcome": "changed",
+        "how": "Now: wider than your shoulders, with a check that the forearms look nearly upright from the front at the bottom"
+      },
+      {
+        "id": "BB-04",
+        "severity": "Minor",
+        "point": "\"Wrists above your elbows\" is only true at the bottom",
+        "outcome": "changed",
+        "how": "The line now says at the bottom"
+      },
+      {
+        "id": "BB-05",
+        "severity": "Minor",
+        "point": "The bar meets the belly shape a hair before the chest",
+        "outcome": "changed",
+        "how": "Moved 2 cm up the body: it meets the lower chest first, 2 cm clear of the belly"
+      },
+      {
+        "id": "BB-06",
+        "severity": "Minor",
+        "point": "The grip check does not say from which side to look",
+        "outcome": "changed",
+        "how": "Now: from the front"
+      },
+      {
+        "id": "hold-words",
+        "severity": "Minor",
+        "point": "Preference: a heading HOLD with \"Pause briefly\" at the bottom",
+        "outcome": "kept by agreement",
+        "how": "Pause is the name of a button, and an earlier review asked for \"Hold briefly\". The reviewer did not raise it again"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3, on its own blind standard, on the final drawing and words and on a recording of the real Show Me screen. Nothing is left open.",
+    "words": "644bcf1c6b91016f8ebc8cc5b76f7498fefd4ef6a5394510917a198f9af8b8a8"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
