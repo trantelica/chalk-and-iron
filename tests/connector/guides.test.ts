@@ -96,6 +96,8 @@ describe('the guide files', () => {
       const said = { familiar: 'Familiar:', some: 'Some:', lots: 'Lots:' } as Record<string, string>;
       for (const [value] of VARIETY) expect(line, `${topic}: ${value}`).toContain(said[value]);
       expect(line, topic).toContain('No answer: ask.');
+      // Nate, 28 Dec: when lifts are kept for familiarity, the user hears which, and that they can ask for changes.
+      expect(findGuide(topic)!.text, topic).toContain('For Familiar or Some, name those kept as familiar, and remind the user they can ask for changes.');
     }
   });
 

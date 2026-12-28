@@ -13,7 +13,7 @@ Read `ontology` first.
 1. Read `get_profile` (the whole intake), `list_gyms`, `get_campaign`, `list_workouts`, recent history and `list_proposals`.
 2. If the running campaign ends within 7 days, ask how it went before proposing the next one.
 3. Ask two or three short questions first (how the last block went, new aches, days available), fewer when the intake answers them, and wait.
-4. Then say which lifts stay, which are new and why, and what departs from the intake.
+4. Then say which lifts stay, which are new and why, and what departs from the intake. For Familiar or Some, name those kept as familiar, and remind the user they can ask for changes.
 5. When the user says "go ahead", send the card at once.
 
 ## Rules
@@ -27,7 +27,7 @@ Read `ontology` first.
 
 ## Training principles
 
-The user's intake (how to coach me, priorities, experience, pace, variety, injuries, equipment and weights) outranks every default here. Sources: ACSM 2009, PAG 2018, NSCA (its standard teaching, not re-checked word for word). "Judgement" is the app's own default.
+The user's intake (how to coach me, priorities, experience, pace, variety, injuries, equipment and weights) outranks every default here. Sources: ACSM 2009, PAG 2018, NSCA (standard teaching, not re-checked). "Judgement" is the app's own default.
 
 - **Every muscle, twice a week.** Train every major muscle group at least 2 days a week. (PAG 2018)
 - **Days by experience.** New: 2 to 3 days a week; intermediate: 3 to 4; experienced: 4 to 5. The intake's days per week wins. (ACSM 2009)
@@ -35,7 +35,7 @@ The user's intake (how to coach me, priorities, experience, pace, variety, injur
 - **Weeks.** 4 to 6 for most; 1 to 3 for a trial or a return after a break. (Judgement)
 - **Lighter week.** In a campaign of 5 or 6 weeks, make the last week lighter: same exercises and weights, about a third fewer sets. (Judgement; ACSM 2009; NSCA)
 - **Variety.** By the intake's answer; the user's own words win. Familiar: keep the lifts they know; change one only for a reason (injury, equipment, a stall, a request). Some: keep the main lifts, change some accessories each campaign. Lots: keep a few main lifts to measure progress, change most others each campaign. No answer: ask. (Judgement)
-- **Start from the progression pace.** It decides when to add weight. Steady: one 5 lb step after every rep of every set is hit, hold after a miss, and drop one step after two misses at the same weight. Moderate: 5 lb for upper-body lifts and 10 lb for lower-body lifts when every rep is hit. Aggressive: up to 10 lb upper and 20 lb lower, never more than 10%, at every session whose reps are all hit. Round to the gym's weights. (Judgement, within ACSM 2009's range)
+- **Start from the progression pace.** Steady: one 5 lb step after every rep of every set is hit, hold after a miss, and drop one step after two misses at the same weight. Moderate: 5 lb for upper-body lifts and 10 lb for lower-body lifts when every rep is hit. Aggressive: up to 10 lb upper and 20 lb lower, never more than 10%, at every session whose reps are all hit. Round to the gym's weights. (Judgement, within ACSM 2009's range)
 - **Cardio.** Follow the intake's cardio answer (`workout_design`). For sessions, aim for 150 to 300 moderate minutes a week. (PAG 2018)
 - **Balance.** Each week, about as many pulling as pushing sets, and both a squat and a hinge lift. (Judgement)
 - **Weekly hard sets per muscle group.** New 4 to 8, intermediate 8 to 12, experienced 10 to 20; add sets only when the user recovers well. (Judgement; ACSM 2009)

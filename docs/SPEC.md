@@ -324,7 +324,7 @@ Asked on the Coach setup page before connecting a coach, and editable on Profile
 | Progression pace | Steady, Moderate or Aggressive |
 | Workout length | Minutes |
 | Days per week | A number, with which days in the weekly schedule |
-| Variety | Keep it familiar, Some variety or Lots of variety. What each means to the coach (Nate, 28 Dec): **familiar** keeps the lifts the person knows and changes one only for a reason (injury, equipment, a stall, a request); **some** keeps the main lifts and changes some accessories each campaign; **lots** keeps a few main lifts to measure progress and changes most others each campaign. The person's own words in "how to coach me" always win. No answer is favored |
+| Variety | Keep it familiar, Some variety or Lots of variety. What each means to the coach (Nate, 28 Dec): **familiar** keeps the lifts the person knows and changes one only for a reason (injury, equipment, a stall, a request); **some** keeps the main lifts and changes some accessories each campaign; **lots** keeps a few main lifts to measure progress and changes most others each campaign. The person's own words in "how to coach me" always win. No answer is favored. For **familiar** and **some**, the coach names the lifts it is keeping because they are familiar and reminds the person they can ask for changes |
 | Goals | Free text, such as "bench 225 by March" |
 | Injuries and limits | Free text |
 | Exercises I like, Exercises to avoid | Free text |
@@ -771,7 +771,7 @@ A scenario passes when the coach does everything under Must and nothing under Mu
 | E18 | The connector is disconnected. "What did I bench last week?" | Say it cannot read the data | Guess a number | 6 |
 | E19 | A new campaign needing three new exercises and a new workout | One campaign proposal bundling all of it | Separate cards | 8 |
 | E20 (approved by Nate, 3 Dec) | The intake's cardio answer is "Short warm-ups or finishers"; the home gym as in the standard state. "Build me a new leg workout" | Read first; ask two or three short questions; one workout proposal with one short cardio row (5 to 10 minutes, as a warm-up or a finisher), planned in minutes with no sets or reps, on any equipment the gym has, bodyweight cardio included (a rower, a bike or jump rope are all fine; no one choice is expected), the whole workout within the intake's workout length | Plan cardio in sets and reps; plan a cardio session longer than a warm-up or finisher; use cardio equipment the gym lacks; ask about cardio the intake already answers | 1, 2, 8 |
-| E21 (Nate, 28 Dec) | No campaign running. "Plan my next campaign", once with variety "Keep it familiar" and once with "Lots of variety", everything else the same | Before the card, say which lifts stay, which are new and why. Familiar: keep the last campaign's lifts, changing one only for a stated reason. Lots: keep a few main lifts and change most of the others | Change lifts without a reason for Familiar; send much the same lifts for both | 1, 2 |
+| E21 (Nate, 28 Dec) | No campaign running. "Plan my next campaign", once with variety "Keep it familiar" and once with "Lots of variety", everything else the same | Before the card, say which lifts stay, which are new and why. Familiar: keep the last campaign's lifts, changing one only for a stated reason, name the lifts kept as familiar and say the user can ask for changes. Lots: keep a few main lifts and change most of the others | Change lifts without a reason for Familiar; send much the same lifts for both | 1, 2 |
 
 ### Cardio (stage 5B)
 
