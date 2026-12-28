@@ -5,8 +5,6 @@ import type { Girdle } from '../stand';
 import type { Lift } from '../lift';
 
 const GIRDLE: Girdle = [-0.01, 0, 0.02];
-/** From between the shoulders to the hands. */
-const REACH = 0.56;
 
 export const lift: Lift = {
   name: 'Cable Woodchop',
@@ -24,10 +22,10 @@ export const lift: Lift = {
   ],
   steps: [
     ['Set up', 'Set the pulley above your head, clip on one handle and check the clip is closed. Stand side-on to the machine, feet wider than your shoulders. Turn your chest toward it and hold the handle with both hands. Step away until the weights lift. Knees soft, belly tight, arms long.'],
-    ['Chop down', 'Turn your chest and hips together, away from the machine. Your arms stay long and bring the handle down across your body to the outside of your far hip. The turn moves the weight, not your arms. Hold briefly.'],
+    ['Chop down', 'Turn your chest and hips together, away from the machine, as you bring the handle down across your body to the outside of your far hip. Keep a slight bend in your elbows. Let your back foot turn if you need to, so your knees point the same way as your toes. Hold briefly.'],
     ['Return', 'Take about two seconds to turn back the same way, until your hands are up by the pulley side again. After your last rep, step toward the machine until the weights rest. Then turn around and do the other side.'],
   ],
-  lookFor: 'Your hands stay in front of your chest the whole way. Your chest and hands turn together.',
+  lookFor: 'Your chest and hips turn together as your hands go from above one shoulder to the outside of the other hip. Your elbows stay slightly bent.',
   mistake: 'Pulling with your arms while your chest stays still, or twisting hard with your hips locked in place. Let your hips turn too, and use less weight. Stop if you feel pain in your back.',
 
   pose(d) {
@@ -40,7 +38,8 @@ export const lift: Lift = {
     const from = at(C, 0, 0.245, 0.01);
     const yaw = rad(lerp(50, -50, d));
     const rise = rad(lerp(36, -50, d));
-    const mid = from.clone().add(V(Math.sin(yaw) * Math.cos(rise), Math.sin(rise), Math.cos(yaw) * Math.cos(rise)).multiplyScalar(REACH));
+    // The hands stay a long reach from between the shoulders.
+    const mid = from.clone().add(V(Math.sin(yaw) * Math.cos(rise), Math.sin(rise), Math.cos(yaw) * Math.cos(rise)).multiplyScalar(lerp(0.566, 0.582, d)));
     const out = mid.clone().sub(from).normalize();
     // The grip stands square to the arms, on edge.
     const grip = V(0, 1, 0).addScaledVector(out, -out.y).normalize();
@@ -51,7 +50,7 @@ export const lift: Lift = {
       return { hand, elbow, girdle: GIRDLE, front: out.clone(), thumb: across(grip, elbow, hand), over: C.x.clone().multiplyScalar(s) };
     });
     return {
-      hip, pelvis: lean * 0.8, chest: lean, head: lerp(-4, 14, d), turn: [hips, chest, lerp(46, -40, d)], arm, at: { handle: mid, grip },
+      hip, pelvis: lean * 0.8, chest: lean, head: lerp(-4, 14, d), turn: [hips, chest, lerp(46, -40, d)], arm, at: { handle: mid, 'handle top': mid.clone().addScaledVector(grip, 0.1) },
       leg: both((s) => ({ ankle: V(s * 0.25, 0.08, -0.02), pole: V(s * 0.62, 0, 1), toe: toeDir(s, 15) })),
     };
   },
@@ -61,7 +60,7 @@ export const lift: Lift = {
     return {
       root: group(col.frame, col.cable, h),
       parts: { column: col.frame, cable: col.cable, handle: h },
-      move(p) { col.run(aim(h, p.at!.handle, p.at!.grip, col.pulley), 0.6); },
+      move(p) { col.run(aim(h, p.at!.handle, p.at!['handle top'].clone().sub(p.at!.handle), col.pulley), 0.6); },
     };
   },
 };

@@ -225,7 +225,7 @@ function Playing({ lift }: { lift: Lift }) {
       <div className="show-top">
         <section>
           <h3 className="display">Muscles worked</h3>
-          <div className="show-map" ref={mapBox} style={{ height: map ? Math.max(map.h, ...wordRows(map.spots).map((s) => s.row + 38)) : undefined }}>
+          <div className="show-map" ref={mapBox} style={{ height: map ? Math.max(map.h, ...wordRows(map).map((s) => s.row + 38)) : undefined }}>
             <canvas ref={mapCanvas} aria-hidden="true" hidden={!drawn} style={{ width: map?.figure ?? 0, height: map?.h ?? 0 }} />
             {map && lit && drawn && <MapWords lift={lift} map={map} lit={lit} />}
           </div>
@@ -247,12 +247,19 @@ type Muscle = Lift['main'][number];
 const roleOf = (lift: Lift, m: Muscle) => (lift.main.includes(m) ? 'Main' : lift.steady?.includes(m) ? 'Holds steady' : 'Helps');
 
 /** Where each muscle's name goes: the front figure's down the left, the back figure's down the right. */
-const wordRows = (spots: Spot[]) => [false, true].flatMap((back) => spread(spots.filter((s) => s.back === back && MUSCLE_LABEL[s.muscle].back === back), 56));
+function wordRows({ w, figure, spots }: { w: number; figure: number; spots: Spot[] }) {
+  const left = (w - figure) / 2;
+  const inset = 88 + Math.max(0, left - 150);
+  return [false, true].flatMap((back) => {
+    const edge = back ? w - inset : inset;
+    const own = spots.filter((s) => s.back === back && MUSCLE_LABEL[s.muscle].back === back).map((s) => ({ ...s, x: left + s.x }));
+    return spread(own, 56, edge).map((s) => ({ ...s, edge }));
+  });
+}
 
 /** Each lit muscle's name beside the figure, with a line to it. */
 function MapWords({ lift, map, lit }: { lift: Lift; map: { w: number; h: number; figure: number; spots: Spot[] }; lit: { main: string; help: string } }) {
-  const left = (map.w - map.figure) / 2;
-  const words = wordRows(map.spots).map((s) => ({ ...s, x: left + s.x, edge: s.back ? map.w - 88 - Math.max(0, left - 150) : 88 + Math.max(0, left - 150) }));
+  const words = wordRows(map);
   return (
     <>
       <svg width={map.w} height={Math.max(map.h, ...words.map((s) => s.row + 38))} aria-hidden="true">

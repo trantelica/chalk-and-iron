@@ -1,0 +1,57 @@
+{
+  "name": "Pin Machine Standing Calf Raise",
+  "family": "Leg machine",
+  "brief": {
+    "setup": "Standing tall under two shoulder pads, balls of the feet on a step, heels off its edge, knees almost straight, hands on the handles.",
+    "range": "From the heels a little below the step to as high as they go.",
+    "tempo": "Stretch 0.7 s, raise 1.3 s, hold 0.7 s, lower 2.3 s.",
+    "claims": [
+      {
+        "claim": "With straight knees the big outer calf muscle does most of the work",
+        "judgment": true
+      },
+      {
+        "claim": "A slow lower into a mild stretch, then a pause at the top, works the calf through its range without a bounce",
+        "judgment": true
+      },
+      {
+        "claim": "Knees and hips that keep their angle show that the ankles do the lifting",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "min": 165,
+        "max": 176,
+        "why": "Almost straight the whole way"
+      },
+      {
+        "number": "ankleR",
+        "at": 0,
+        "min": -30,
+        "max": -12,
+        "why": "A mild stretch"
+      },
+      {
+        "number": "ankleR",
+        "at": 1,
+        "min": 25,
+        "max": 45,
+        "why": "Well up on the balls of the feet"
+      },
+      {
+        "number": "lean",
+        "min": -3,
+        "max": 6,
+        "why": "The body stays tall"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

@@ -4,8 +4,8 @@ import { box, group } from '../gear';
 import type { Lift } from '../lift';
 
 /** Knees on a mat, toes tucked under; the hips sit back a little behind the knees and stay there. */
-const KNEE = V(0.115, 0.07, 0);
-const ANKLE = V(0.115, 0.137, -0.4146);
+const KNEE = V(0.115, 0.055, 0);
+const ANKLE = V(0.115, 0.137, -0.4119);
 const SIT = 17;
 const HIP = V(0, KNEE.y + 0.42 * Math.cos(rad(SIT)), -0.42 * Math.sin(rad(SIT)));
 
@@ -25,9 +25,9 @@ export const lift: Lift = {
     { caption: 'Return', cue: 'Breathe in', seconds: 2.1, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Set the pulley high, clip on the rope and check the clip is closed. Kneel on a mat facing the machine, a step back. Hold one end of the rope beside each side of your head, palms facing in. Push your hips back a little and lean forward until the weights lift. Your hips stay there for the whole set.'],
+    ['Set up', 'Set the pulley high, clip on the rope and check the clip is closed. Face the machine and take one end in each hand. Step back and kneel carefully on a mat. Hold your hands beside your head, palms facing in, with the rope off your neck. Push your hips back a little and lean forward until the weights lift.'],
     ['Curl down', 'Round your back to bring your ribs toward your hips, like rolling up a rug from the top. Your hands and head come along. Don’t pull with your arms or sit back onto your heels. Stop when you can’t curl further without moving your hips. Hold briefly.'],
-    ['Return', 'Take about two seconds to unroll until your back is long again. Stop before the rope pulls you upright. After your last rep, straighten up and let the weights rest before you let go.'],
+    ['Return', 'Take about two seconds to unroll until your back is long again. Stop before the rope pulls you upright. After your last rep, keep hold of the rope, stand up carefully and step toward the machine. Let the weights rest before you let go.'],
   ],
   lookFor: 'From the side, your hips stay in the same place. Only your back curls and uncurls.',
   mistake: 'Sitting back or bowing from the hips with a straight back. That moves the weight without working your abs much. Use less weight and think ribs to hips. Stop if you feel pain in your back or neck.',

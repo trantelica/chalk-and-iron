@@ -48,6 +48,12 @@ const all = {
   'dumbbell-bulgarian-split-squat': { name: 'Dumbbell Bulgarian Split Squat', release: 'draft', load: () => import('./dumbbell-bulgarian-split-squat') },
   'barbell-hip-thrust': { name: 'Barbell Hip Thrust', release: 'draft', load: () => import('./barbell-hip-thrust') },
   'plate-loaded-machine-angled-leg-press': { name: 'Plate-Loaded Machine Angled Leg Press', release: 'draft', load: () => import('./plate-loaded-machine-angled-leg-press') },
+  'pin-machine-leg-extension': { name: 'Pin Machine Leg Extension', release: 'draft', load: () => import('./pin-machine-leg-extension') },
+  'pin-machine-seated-leg-curl': { name: 'Pin Machine Seated Leg Curl', release: 'draft', load: () => import('./pin-machine-seated-leg-curl') },
+  'pin-machine-hip-adduction': { name: 'Pin Machine Hip Adduction', release: 'draft', load: () => import('./pin-machine-hip-adduction') },
+  'pin-machine-hip-abduction': { name: 'Pin Machine Hip Abduction', release: 'draft', load: () => import('./pin-machine-hip-abduction') },
+  'pin-machine-standing-calf-raise': { name: 'Pin Machine Standing Calf Raise', release: 'draft', load: () => import('./pin-machine-standing-calf-raise') },
+  'pin-machine-seated-calf-raise': { name: 'Pin Machine Seated Calf Raise', release: 'draft', load: () => import('./pin-machine-seated-calf-raise') },
 } satisfies Record<string, Demo>;
 export type Slug = keyof typeof all;
 export const DEMOS: Record<Slug, Demo> = all;

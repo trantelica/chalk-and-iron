@@ -1,0 +1,57 @@
+{
+  "name": "Pin Machine Seated Calf Raise",
+  "family": "Leg machine",
+  "brief": {
+    "setup": "Sitting with the balls of the feet on a step, heels off its edge, knees bent about square, a pad across the thighs just behind the knees, hands on the handles.",
+    "range": "From the heels a little below the step to as high as they go.",
+    "tempo": "Stretch 0.7 s, raise 1.3 s, hold 0.7 s, lower 2.3 s.",
+    "claims": [
+      {
+        "claim": "Bent knees slacken the outer calf muscle, so the deeper soleus does most of the work",
+        "judgment": true
+      },
+      {
+        "claim": "The pad sits on the thighs, not the kneecaps",
+        "judgment": true
+      },
+      {
+        "claim": "A still body shows that the arms and back are not helping",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "min": 78,
+        "max": 100,
+        "why": "Bent about square"
+      },
+      {
+        "number": "ankleR",
+        "at": 0,
+        "min": -30,
+        "max": -12,
+        "why": "A mild stretch"
+      },
+      {
+        "number": "ankleR",
+        "at": 1,
+        "min": 25,
+        "max": 45,
+        "why": "Well up on the balls of the feet"
+      },
+      {
+        "number": "lean",
+        "min": 0,
+        "max": 12,
+        "why": "The body stays still"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

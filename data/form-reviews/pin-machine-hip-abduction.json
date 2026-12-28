@@ -1,0 +1,63 @@
+{
+  "name": "Pin Machine Hip Abduction",
+  "family": "Leg machine",
+  "brief": {
+    "setup": "Sitting with the hips and back against the pads, feet on the rests, a pad against the outside of each thigh just above the knee, hands on the handles.",
+    "range": "From the knees close together to the thighs about 70 degrees apart.",
+    "tempo": "Ready 0.7 s, press out 1.4 s, hold 0.5 s, return 2.3 s.",
+    "claims": [
+      {
+        "claim": "The muscles on the outside of the hips press the legs apart",
+        "judgment": true
+      },
+      {
+        "claim": "Leaning back against the pad keeps the lower back out of the lift",
+        "judgment": true
+      },
+      {
+        "claim": "Both knees moving the same distance show that the hips are not turning",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "min": 85,
+        "max": 105,
+        "why": "The knees stay bent about square"
+      },
+      {
+        "number": "stance",
+        "at": 0,
+        "min": 25,
+        "max": 40,
+        "why": "The knees start close together"
+      },
+      {
+        "number": "stance",
+        "at": 1,
+        "min": 65,
+        "max": 90,
+        "why": "The legs finish well apart"
+      },
+      {
+        "number": "lean",
+        "min": -20,
+        "max": -5,
+        "why": "The back stays on the pad"
+      }
+    ],
+    "contacts": [],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 30,
+        "why": "The feet ride on the machine’s foot rests, which turn with the thighs"
+      }
+    ]
+  }
+}

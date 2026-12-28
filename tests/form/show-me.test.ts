@@ -40,7 +40,11 @@ describe('the lit muscles', () => {
   });
   it('every muscle has a name, and names never crowd each other', () => {
     for (const m of MUSCLES) expect(MUSCLE_LABEL[m].text).not.toBe('');
-    const rows = spread([{ y: 50 }, { y: 10 }, { y: 20 }, { y: 300 }], 56).map((s) => s.row);
+    const rows = spread([{ x: 200, y: 50 }, { x: 200, y: 10 }, { x: 200, y: 20 }, { x: 200, y: 300 }], 56, 88).map((s) => s.row);
     expect(rows).toEqual([10, 66, 122, 300]);
+  });
+  it('the lines from the names to the muscles do not cross', () => {
+    const rows = spread([{ x: 171, y: 182, m: 'abs' }, { x: 151, y: 200, m: 'side abs' }, { x: 114, y: 206, m: 'forearms' }], 56, 88);
+    expect(rows.map((s) => s.m)).toEqual(['abs', 'forearms', 'side abs']);
   });
 });

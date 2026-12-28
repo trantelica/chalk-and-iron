@@ -1,0 +1,63 @@
+{
+  "name": "Pin Machine Seated Leg Curl",
+  "family": "Leg machine",
+  "brief": {
+    "setup": "Sitting with the hips and back against the pads, knees in line with the machine’s hinge, lower calves on the roller, thigh pad snug above the knees, hands on the handles.",
+    "range": "From the legs almost straight to the knees bent a little past square.",
+    "tempo": "Ready 0.7 s, curl 1.4 s, hold 0.5 s, return 2.4 s.",
+    "claims": [
+      {
+        "claim": "The backs of the thighs bend the knees, and the calves help because they cross the knee too",
+        "judgment": true
+      },
+      {
+        "claim": "Sitting bends the hips, which stretches the backs of the thighs while they work",
+        "judgment": true
+      },
+      {
+        "claim": "A snug thigh pad stops the thighs from lifting",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 158,
+        "max": 172,
+        "why": "Almost straight"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 75,
+        "max": 95,
+        "why": "About square or a little more"
+      },
+      {
+        "number": "lean",
+        "min": -20,
+        "max": -5,
+        "why": "The back stays on the pad"
+      },
+      {
+        "number": "ankleR",
+        "min": -10,
+        "max": 20,
+        "why": "The feet stay relaxed"
+      }
+    ],
+    "contacts": [],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 60,
+        "why": "The feet hang free and swing with the shins"
+      }
+    ]
+  }
+}

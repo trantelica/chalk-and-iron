@@ -1,7 +1,7 @@
-import { LEN, V, across, at, both, chestOf, elbowOf, lerp, pitched, rad, type Pose } from '../figure';
+import { LEN, V, at, both, chestOf, lerp, pitched, rad } from '../figure';
 import { strut } from '../bench';
 import { box, cyl, disc, group, nearGlass, put } from '../gear';
-import { shoulderIn, type Girdle } from '../stand';
+import { seatHandles, seatHands } from '../sit';
 import type { Lift } from '../lift';
 
 /** The rails climb at 45 degrees: UP runs along them, ACROSS over the foot plate toward its top. */
@@ -14,7 +14,7 @@ const FACE = UP.clone().multiplyScalar(-Math.cos(TIP)).addScaledVector(ACROSS, M
 const HIP = V(0, 0.42, -0.35);
 const LEAN = -62;
 const GRIP = V(0.3, HIP.y - 0.01, HIP.z + 0.1);
-const GIRDLE: Girdle = [0, -0.01, -0.02];
+const ARMS = () => seatHands(chestOf(HIP, LEAN), GRIP, [0, -0.01, -0.02]);
 const along = (d: number) => {
   const knee = rad(lerp(163, 90, d));
   return Math.sqrt(4 * LEN.thigh ** 2 * Math.sin(knee / 2) ** 2 - 0.03 ** 2 - 0.05 ** 2);
@@ -44,12 +44,7 @@ export const lift: Lift = {
 
   pose(d) {
     const foot = HIP.clone().addScaledVector(UP, along(d)).addScaledVector(ACROSS, 0.03);
-    const C = chestOf(HIP, LEAN);
-    const arm: Pose['arm'] = both((s) => {
-      const hand = GRIP.clone().setX(s * GRIP.x);
-      const elbow = elbowOf(shoulderIn(C, s, GIRDLE), hand, V(s, -0.8, -0.3));
-      return { hand, elbow, girdle: GIRDLE, front: V(0, 0.4, 1), thumb: across(V(0, 1, 0.3), elbow, hand), over: V(s, 0, 0) };
-    });
+    const arm = ARMS();
     return {
       hip: HIP.clone(), pelvis: LEAN, chest: LEAN, head: LEAN + 16, arm, at: { plate: foot.clone().addScaledVector(FACE, -0.08) },
       leg: both((s) => ({ ankle: foot.clone().setX(s * 0.14), pole: ACROSS.clone().setX(s * 0.28), toe: TOE.clone().add(V(s * 0.2, 0, 0)).normalize(), sole: FACE.clone() })),
@@ -64,16 +59,8 @@ export const lift: Lift = {
     seat.position.copy(HIP); seat.rotation.x = rad(LEAN);
     const rail = (s: number) => strut(m, V(s * 0.37, 0.04, HIP.z - 0.02), V(s * 0.37, 1.36, HIP.z + 1.3), 0.055);
     const post = (s: number) => box(0.055, 1.34, 0.055, m.frame, s * 0.37, 0.67, HIP.z + 1.3);
-    const hold = across(V(0, 1, 0.3), elbowOf(shoulderIn(chestOf(HIP, LEAN), 1, GIRDLE), GRIP, V(1, -0.8, -0.3)), GRIP);
-    const grip = (s: number) => {
-      const bar = cyl(0.0155, 0.17, m.steel, 'y', 16);
-      const way = hold.clone().setX(s * hold.x);
-      bar.quaternion.setFromUnitVectors(V(0, 1, 0), way);
-      bar.position.copy(GRIP).setX(s * GRIP.x).addScaledVector(way, -0.02);
-      return bar;
-    };
     const frame = group(rail(1), rail(-1), post(1), post(-1), box(0.8, 0.055, 0.055, m.frame, 0, 0.03, HIP.z + 1.3), box(0.8, 0.055, 0.055, m.frame, 0, 0.03, HIP.z), box(0.055, 0.055, 1.3, m.frame, 0, 0.03, HIP.z + 0.65), strut(m, V(0, 0.03, HIP.z - 0.3), at(B, 0, 0.45, -0.2)), box(0.055, 0.055, 0.4, m.frame, 0, 0.03, HIP.z - 0.15));
-    const grips = group(grip(1), grip(-1));
+    const grips = seatHandles(m, ARMS());
     // Built with y up the rails and z out of the plate toward the lifter.
     const face = group(box(0.62, 0.5, 0.04, m.frame, 0, 0.02, -0.02));
     face.rotation.x = 0;
