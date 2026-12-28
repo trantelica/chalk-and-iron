@@ -3,10 +3,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { BackLink } from '@/components/back-link';
 import { splitLinks } from './links-list';
+import { usageCells, type Usage } from '@/rules/usage';
 import { inviteLink, inviteText, resetLink, resetText } from '@/lib/link-text';
 
-// Admin page (spec Section 5, design Section 4). Accounts and single-use
-// links only. Every action is checked again inside the database.
+// Admin page (spec Section 5, design Sections 4 and 17). Accounts, single-use
+// links, and how much each account is used (counts and dates only). Every action is checked again inside the database.
 
 interface Account { id: string; display_name: string; email: string; joined: string; account_status: string; is_admin: boolean; delete_requested_at: string | null; purge_after: string | null }
 interface LinkRow { id: string; purpose: string; label: string; for_name: string | null; created_at: string; expires_at: string; state: string; used_by_name: string | null }
@@ -21,6 +22,7 @@ export default function Admin() {
   const sb = browserClient();
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [links, setLinks] = useState<LinkRow[]>([]);
+  const [usage, setUsage] = useState<Map<string, Usage>>(new Map());
   const [error, setError] = useState('');
   const [label, setLabel] = useState('');
   const [paste, setPaste] = useState('');
@@ -32,6 +34,9 @@ export default function Admin() {
     setAccounts(a.data as Account[]);
     const l = await sb.rpc('admin_list_links');
     setLinks((l.data ?? []) as LinkRow[]);
+    const u = await sb.rpc('admin_usage');
+    if (u.error) setError(`The usage figures could not be read: ${u.error.message}`);
+    setUsage(new Map(((u.data ?? []) as Usage[]).map((x) => [x.id, x])));
   }, [sb]);
   useEffect(() => { load(); }, [load]);
 
@@ -69,7 +74,7 @@ export default function Admin() {
   return (
     <main className="page wide">
       <div className="row spread"><h1>Admin</h1><BackLink /></div>
-      <p className="muted">Accounts and single-use links. You cannot see anyone&apos;s training data here. The app sends nothing: copy the text and send it from your own email or messages.</p>
+      <p className="muted">Accounts, single-use links and how much each person uses the app. You cannot see what is in anyone&apos;s workouts here. The app sends nothing: copy the text and send it from your own email or messages.</p>
       {error && <div className="error">{error}</div>}
 
       <h2>Invite someone</h2>
@@ -112,6 +117,24 @@ export default function Admin() {
           ))}
         </tbody>
       </table>
+
+      <h2>Usage</h2>
+      <p className="muted">A dash means nothing is recorded yet: use and sign-ins count from when each person first opens the app after this was added. Workouts count from the start.</p>
+      <div className="scroll">
+        <table style={{ whiteSpace: 'nowrap' }}>
+          <thead><tr><th>Name</th><th>Last used</th><th>Days used, last 30</th><th>Workouts, last 30 days</th><th>Workouts, all</th><th>Last workout</th><th>Sign-ins</th></tr></thead>
+          <tbody>
+            {accounts.map((a) => {
+              const c = usageCells(usage.get(a.id));
+              return (
+                <tr key={a.id}>
+                  <td>{a.display_name}</td><td>{c.lastUsed}</td><td>{c.daysUsed}</td><td>{c.workouts30}</td><td>{c.workouts}</td><td>{c.lastWorkout}</td><td>{c.signIns}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
 
       <h2>Links</h2>
       <table>

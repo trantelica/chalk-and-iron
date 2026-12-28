@@ -1491,3 +1491,19 @@ Wait two minutes after the merge.
 2. [x] **Delete the three empty workouts.** They are **Ad-hoc workout** on 2026-12-22, and **Ad-hoc workout** and **90-Minute Catch-Up** on 2026-12-20. For each: click its row, press **Delete workout** at the bottom of what opens, check that the question says "with nothing logged in it", and press **OK**. **Passes:** each one leaves the list, and your real workouts stay.
 
 Deleting cannot be undone. Report back "DA passed", or send a screenshot of any message in red.
+
+## 70. Usage on the Admin page (28 December 2026)
+
+The Admin page gets a **Usage** list: when each person last used the app, days used, sign-ins and workouts. It shows counts and dates, never what is in a workout. The automatic tests cover the counting and who can see it.
+
+### DB. Supabase SQL Editor, **before** merging
+
+**Run this just before you say yes to the merge.** It only adds things; nothing you or your friends have is changed or removed, and the live app keeps working once it has run.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [ ] [`20261228000100_usage.sql`](https://github.com/trantelica/chalk-and-iron/blob/feat/admin-usage/supabase/migrations/20261228000100_usage.sql) It should end with "Success. No rows returned". Safe to run more than once.
+
+After the merge it is also at `.../blob/main/supabase/migrations/20261228000100_usage.sql`.
+
+Report back "DB done", or the message the SQL Editor showed if it was not "Success".
