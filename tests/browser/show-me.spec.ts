@@ -1,0 +1,138 @@
+// Show Me (docs/FORM_DEMOS.md stage 2) in a real browser against Supabase's
+// local version: the button on the workout screen and in the planner, only for
+// the admin; the demo itself; an exercise with none; and no signal. How it
+// looks and moves on an iPhone is on the checklist in docs/SETUP.md (step DC).
+import { expect, test, type Page } from '@playwright/test';
+import { profileRow, register, sql } from './helpers';
+
+// The test machine has no graphics card, so the browser draws 3D in software.
+test.use({ launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } });
+
+async function person(page: Page, name: string, admin: boolean) {
+  const id = (await profileRow(await register(page, name))).id as string;
+  if (admin) await sql(`update public.profiles set is_admin = true where id = $1`, [id]);
+  return id;
+}
+/** An ad-hoc workout of one exercise, with Start exercise pressed. */
+async function start(page: Page, name: string) {
+  await page.goto('/app/workout');
+  await page.getByRole('button', { name: /^Ad-hoc workout/ }).click();
+  await page.getByLabel('Search your library').fill(name);
+  await page.getByRole('button', { name: new RegExp(`^${name}`) }).first().click();
+  await page.getByRole('button', { name: 'Start workout' }).click();
+  await expect(page.getByRole('heading', { name })).toBeVisible({ timeout: 15000 });
+  await page.getByRole('button', { name: 'Start exercise' }).click();
+}
+const button = (page: Page) => page.getByRole('button', { name: 'Show Me', exact: true });
+const screen = (page: Page) => page.getByRole('dialog', { name: /^Show Me/ });
+
+test('anyone: no +0:15 or Skip rest, the next set can be logged while resting, and no Show Me yet', async ({ page }) => {
+  await person(page, 'Friend Fay', false);
+  await start(page, 'Barbell Back Squat');
+  await page.getByLabel('Weight in lb').fill('135');
+  await page.getByRole('button', { name: 'Log set' }).click();
+  // Both timers are in the dial: the exercise clock in the middle, the rest in the tab at the top.
+  const dial = page.locator('svg.dial');
+  await expect(dial).toHaveAttribute('aria-label', /^Exercise clock: \d+:\d\d left\. Resting: \d+:\d\d$/);
+  await expect(dial.locator('.dial-tab')).toHaveText(/^Rest \d+:\d\d$/);
+  await expect(page.getByRole('button', { name: 'Skip rest' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '+0:15' })).toHaveCount(0);
+  await expect(button(page)).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Add a set' })).toBeVisible();
+  // A first time on this lift, so the weight box is empty again for the second set.
+  await page.getByLabel('Weight in lb').fill('140');
+  await page.getByRole('button', { name: 'Log set' }).click();
+  await expect(page.getByText('2 · Done')).toBeVisible();
+});
+
+test('six sets fit one iPhone 15 screen with no scrolling, with Undo last set showing', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 759 });
+  await person(page, 'Admin Ann', true);
+  await start(page, 'Barbell Back Squat');
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Add a set' }).click();
+  await expect(page.locator('.sets .set')).toHaveCount(6);
+  await page.getByLabel('Weight in lb').fill('135');
+  await page.getByRole('button', { name: 'Log set' }).click();
+  await expect(page.getByRole('button', { name: 'Undo last set' })).toBeVisible();
+  await expect(button(page)).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThanOrEqual(0);
+});
+
+test('the admin: the demo opens from a rest, plays, pauses, turns and closes, and the workout is where it was', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await person(page, 'Admin Ada', true);
+  await start(page, 'Barbell Back Squat');
+  await page.getByLabel('Weight in lb').fill('135');
+  await page.getByRole('button', { name: 'Log set' }).click();
+  await button(page).click();
+  const s = screen(page);
+  await expect(s.getByRole('heading', { name: 'Barbell Back Squat' })).toBeVisible();
+  await expect(s.getByText(/^Resting/)).toBeVisible();
+  await expect(s.locator('.show-figure canvas')).toBeVisible({ timeout: 30000 });
+  await expect(s.getByText('Quads').first()).toBeVisible();
+  await expect(s.getByText('A qualified trainer can help.')).toBeVisible();
+  const slider = s.getByLabel('Move through the rep');
+  const at = await slider.inputValue();
+  await expect.poll(() => slider.inputValue(), { timeout: 15000 }).not.toBe(at);
+  await s.getByRole('button', { name: 'Pause' }).click();
+  await expect(s.getByRole('button', { name: 'Play' })).toBeVisible();
+  await s.getByRole('button', { name: 'Side' }).click();
+  await expect(s.getByRole('button', { name: 'Side' })).toHaveAttribute('aria-pressed', 'true');
+  // Nothing hangs off the side of the phone.
+  expect(await s.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await s.getByRole('button', { name: 'Return to workout' }).last().click();
+  await expect(s).toHaveCount(0);
+  await expect(page.getByText('1 · Done')).toBeVisible();
+});
+
+test('an exercise with no reviewed demo says so, and cardio has no button', async ({ page }) => {
+  await person(page, 'Admin Abe', true);
+  await start(page, 'Barbell Curl');
+  await button(page).click();
+  await expect(screen(page).getByText('No form demo yet.')).toBeVisible();
+  await expect(screen(page).locator('canvas')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(screen(page)).toHaveCount(0);
+
+  // The planner's exercise panel: the same button for a lift, none for cardio.
+  await page.goto('/planner/library/workouts');
+  const panel = page.getByRole('combobox', { name: 'Exercise shown in this panel' });
+  await panel.click();
+  await panel.fill('cable lat pulldown');
+  await page.getByRole('listbox').getByRole('option', { name: 'Cable Lat Pulldown', exact: true }).click();
+  await button(page).click();
+  await expect(screen(page).getByRole('heading', { name: 'Cable Lat Pulldown' })).toBeVisible();
+  await expect(screen(page).locator('.show-figure canvas')).toBeVisible({ timeout: 30000 });
+  await screen(page).getByRole('button', { name: 'Close' }).last().click();
+  await panel.click();
+  await panel.fill('rowing machine');
+  await page.getByRole('listbox').getByRole('option', { name: '♥ Rowing Machine', exact: true }).click();
+  await expect(page.getByLabel('Exercise panel').locator('.big-name')).toContainText('Rowing Machine');
+  await expect(button(page)).toHaveCount(0);
+});
+
+test('no signal: a demo opened before still plays, and one never opened says what it needs', async ({ page, context }) => {
+  await person(page, 'Offline Oda', true);
+  await start(page, 'Barbell Back Squat');
+  await expect(page.getByText('Saved to your account')).toBeVisible({ timeout: 15000 });
+  // Opened again so that the service worker is in charge of the page and has kept it.
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.goto('/app/workout');
+  await expect(button(page)).toBeVisible({ timeout: 15000 });
+  expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+
+  await context.setOffline(true);
+  await button(page).click();
+  await expect(screen(page).getByRole('alert')).toContainText('needs a connection the first time');
+  await context.setOffline(false);
+  await screen(page).getByRole('button', { name: 'Try again' }).click();
+  await expect(screen(page).locator('.show-figure canvas')).toBeVisible({ timeout: 30000 });
+
+  // The app is opened again with no signal at all.
+  await context.setOffline(true);
+  await page.goto('/app/workout');
+  await button(page).click();
+  await expect(screen(page).locator('.show-figure canvas')).toBeVisible({ timeout: 30000 });
+  await expect(screen(page).getByText('Quads').first()).toBeVisible();
+  await context.setOffline(false);
+});

@@ -143,7 +143,7 @@ test('the workout tour plays in the first workout, fits one screen, and its cont
   expect(await fits(page)).toBe(true);
   const withCard = await layout(page);
   await tour(page).getByRole('button', { name: 'Next' }).click();
-  await expect(tour(page)).toContainText("After each set, your rest counts down here. Tap Skip rest when you're ready.");
+  await expect(tour(page)).toContainText("After each set, your rest counts down here. Ready early? Just log your next set.");
   expect(await fits(page)).toBe(true);
   await tour(page).getByRole('button', { name: 'Next' }).click();
   await expect(tour(page)).toContainText('Pull down Workout to see the whole workout, skip an exercise or change the order.');

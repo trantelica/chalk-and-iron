@@ -23,3 +23,15 @@ export const DEMOS: Record<Slug, Demo> = all;
 export function demosFor(admin: boolean): Slug[] {
   return (Object.keys(DEMOS) as Slug[]).filter((s) => { const r = DEMOS[s].release; return r === 'everyone' || (admin && r === 'admin'); });
 }
+
+/** Whether this person gets the Show Me button at all: the admin now, everyone once a lift opens to everyone. */
+export const showMeOffered = (admin: boolean) => admin || demosFor(false).length > 0;
+
+const plain = (name: string) => name.trim().toLowerCase().replace(/\s+/g, ' ');
+/**
+ * The demo for an exercise, or null. Only the very same name counts for now;
+ * likely matches, which the person confirms, come in stage 3.
+ */
+export function demoFor(name: string, admin: boolean): Slug | null {
+  return demosFor(admin).find((s) => plain(DEMOS[s].name) === plain(name)) ?? null;
+}

@@ -1,6 +1,6 @@
 // The form lab: draws a lift outside the app, for building it and for the
 // pictures and recordings its review needs (docs/FORM_DEMOS.md Section 4).
-// Start it with `npm run form:lab`, then open
+// Start it with `npm run form -- lab`, then open
 //   /tests/form/lab/?lift=<slug>&show=sheet | grips | map | play
 // show=play takes view=<name>, words=1, and fault=stall, which plants a rep
 // that sinks back halfway for the reviewer to find.

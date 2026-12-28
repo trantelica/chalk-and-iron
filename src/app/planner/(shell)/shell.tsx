@@ -76,5 +76,5 @@ function Body({ children, isAdmin, introFacts }: { children: React.ReactNode; is
 }
 
 export function PlannerShell({ children, isAdmin = false, introFacts = null }: { children: React.ReactNode; isAdmin?: boolean; introFacts?: IntroFacts | null }) {
-  return <PlannerProvider><Body isAdmin={isAdmin} introFacts={introFacts}>{children}</Body></PlannerProvider>;
+  return <PlannerProvider isAdmin={isAdmin}><Body isAdmin={isAdmin} introFacts={introFacts}>{children}</Body></PlannerProvider>;
 }

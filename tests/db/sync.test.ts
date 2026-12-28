@@ -467,7 +467,7 @@ describe('display choices and the note', () => {
 });
 
 describe('rest alerts', () => {
-  it('rest start schedules one, +0:15 moves it, Skip cancels it, and finishing cancels it', async () => {
+  it('rest start schedules one, a changed rest moves it, a cleared rest cancels it, and finishing cancels it', async () => {
     const p = phone(a);
     const now = Date.now();
     let s = startExercise(startSession('Rest', '2026-11-17', plan(['Barbell Curl']), now, noSeed), now);

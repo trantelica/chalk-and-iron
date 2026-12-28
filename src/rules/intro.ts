@@ -31,7 +31,7 @@ export const TOUR_CARDS: Record<TourPart, readonly TourCard[]> = {
   ],
   tour_workout: [
     { id: 'weight_reps', words: 'Set the weight and reps, then tap Log set.' },
-    { id: 'dial', words: "After each set, your rest counts down here. Tap Skip rest when you're ready." },
+    { id: 'dial', words: "After each set, your rest counts down here. Ready early? Just log your next set." },
     { id: 'workout_tab', words: 'Pull down Workout to see the whole workout, skip an exercise or change the order.' },
   ],
 };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  addRest, blockBudget, blockOf, breakSuperset, efficiencyOf, finishSession, goTo, logSet, skipRest, skipBlock,
+  blockBudget, blockOf, breakSuperset, efficiencyOf, finishSession, goTo, logSet, skipRest, skipBlock,
   startExercise, startSession, toggleSet, undoBreak, volumeOf, allDone, setsDone,
   type History, type PlanItem, type Session,
 } from '@/rules/session';
@@ -37,12 +37,10 @@ describe('a superset in play', () => {
     expect(s.restEndsAt).toBe(T0 + 2000 + 120_000); // the first member's rest
   });
 
-  it('the superset budget is 11:40 and +0:15 and Skip work on rest', () => {
+  it('the superset budget is 11:40 and a rest that has run out ends', () => {
     let s = startExercise(superset(), T0);
     expect(blockBudget(s, blockOf(s, s.curBlock))).toBe(700);
     s = log(log(s, T0 + 1000), T0 + 2000);
-    s = addRest(s, 15);
-    expect(s.restEndsAt).toBe(T0 + 2000 + 135_000);
     s = skipRest(s);
     expect(s.restEndsAt).toBeNull();
   });

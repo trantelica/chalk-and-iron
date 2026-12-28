@@ -90,9 +90,9 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .phone {
   max-width: 440px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; gap: 6px;
   padding:
-    calc(8px + env(safe-area-inset-top, 0px))
+    calc(5px + env(safe-area-inset-top, 0px))
     calc(14px + env(safe-area-inset-right, 0px))
-    calc(8px + env(safe-area-inset-bottom, 0px))
+    calc(5px + env(safe-area-inset-bottom, 0px))
     calc(14px + env(safe-area-inset-left, 0px));
 }
 .phone h2 { margin: 10px 0 0; }
@@ -148,8 +148,11 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .back-link { align-self: stretch; }
 .note { height: 40px; padding: 0 10px; background: transparent; color: var(--text); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 16px; }
 .dial-row { display: flex; gap: 12px; align-items: center; height: 100px; }
-.dial { flex: none; width: 96px; height: 96px; }
-.dial-line { display: flex; align-items: center; gap: 8px; height: 22px; overflow: hidden; white-space: nowrap; }
+.dial { flex: none; width: 96px; height: 96px; overflow: visible; }
+.dial text { font-family: var(--body-font); font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; fill: var(--text); }
+.dial .on-fill text { fill: var(--on-accent); }
+.dial-tab rect { fill: var(--text); }
+.dial .dial-tab text { fill: var(--form-back); }
 .dial-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .dial-back { fill: var(--sheet); }
 .dial-fill { fill: var(--accent); }
@@ -163,11 +166,11 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .set.now { border-left: 3px solid var(--accent); font-weight: 700; }
 .set.done .set-main { color: var(--muted-text); }
 .badge { margin-left: 8px; padding: 1px 6px; font-size: 11px; font-weight: 700; letter-spacing: 1px; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-small); }
-.last-time { min-height: 20px; }
+.last-time { height: 20px; }
 .entry { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-top: auto; }
 .entry-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .entry .main { flex: 1; min-width: 0; }
-/* Swap, Stats and the main button share the bottom row, with weight and reps directly above it (spec Section 5, item 9). */
+/* Swap, Stats and the main button share the bottom row, with weight and reps directly above it (spec Section 5, Actions). */
 .entry-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
 .entry-actions .btn:not(.main) { flex: none; min-width: 76px; min-height: 54px; padding: 0 10px; }
 .entry .small { grid-column: 1 / -1; }
@@ -698,3 +701,38 @@ textarea.is-saved { border-color: var(--accent); }
 .ex-picker-list li[aria-selected='true'] { background: var(--accent); color: var(--on-accent); }
 .ex-picker-list li.is-current { font-weight: 700; }
 .ex-picker-list .ex-picker-none { color: var(--muted-text); cursor: default; }
+
+/* Show Me (docs/FORM_DEMOS.md): the figure stands on the same dark ground in every skin. */
+.show-me:focus { outline: none; }
+.show-me .sheet-card { max-width: 440px; }
+.show-me h2, .show-me h3, .show-me p { margin: 0; }
+.show-me h2 { color: var(--text); }
+.show-me h3 { font-size: 20px; line-height: 26px; }
+.show-top { display: flex; flex-direction: column; gap: 16px; }
+.show-top + .show-top { margin-top: 12px; }
+.show-stage { height: min(56dvh, 420px); min-height: 300px; margin: 0 -14px; background: var(--form-back); color: var(--form-ink); display: flex; flex-direction: column; overflow: hidden; }
+.show-figure { flex: 1; min-height: 0; touch-action: pan-y; cursor: grab; }
+.show-stage canvas { display: block; width: 100%; height: 100%; }
+.show-phase { flex: none; height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.show-phase b { font-size: 24px; line-height: 32px; }
+.show-phase span { color: var(--form-soft); }
+.show-play input { flex: 1; min-width: 0; height: 44px; margin: 0 6px; accent-color: var(--accent); }
+.show-play .btn { min-width: 78px; }
+.show-views .btn { flex: 1; min-width: 0; padding: 0 6px; }
+.show-steps { list-style: none; margin: 0; padding: 0; }
+.show-steps li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted-text); }
+.show-steps li h3, .show-steps li.on { color: var(--text); }
+.show-steps li.on h3 { color: var(--accent); }
+.show-map { position: relative; margin: 8px -14px 0; background: var(--form-back); color: var(--form-ink); overflow: hidden; }
+.show-map canvas { display: block; margin: 0 auto; }
+.show-map canvas[hidden] { display: none; }
+.show-map svg { position: absolute; inset: 0; pointer-events: none; stroke: var(--form-ink); fill: var(--form-ink); }
+.show-word { position: absolute; width: 80px; transform: translateY(-50%); font-size: 14px; line-height: 17px; font-weight: 700; }
+.show-word small { display: block; font-size: 12px; white-space: nowrap; font-weight: 400; color: var(--form-soft); }
+.show-me-btn { flex: none; }
+@media (min-width: 860px) {
+  .show-me .sheet-card { max-width: 1080px; }
+  .show-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 32px; }
+  .show-stage { height: 480px; margin: 0; }
+  .show-map { margin: 8px 0 0; }
+}

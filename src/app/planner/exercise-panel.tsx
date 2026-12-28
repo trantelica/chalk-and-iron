@@ -10,6 +10,8 @@ import { missingFields } from '@/rules/swap-made';
 import { usePlanner } from './planner-data';
 import { loadExerciseSets, sessionsOf, toFacts, type LoggedSet } from './history-data';
 import { ExerciseGraph } from '@/components/exercise-graph';
+import { ShowMe } from '@/components/show-me';
+import { showMeOffered } from '@/form/lifts';
 import { ShowUnitToggle } from '@/components/show-unit-toggle';
 
 const TIER: Record<string, string> = { bodyweight: 'Bodyweight', basic_gym: 'Basic gym', full_gym: 'Full gym' };
@@ -17,7 +19,8 @@ const TIER: Record<string, string> = { bodyweight: 'Bodyweight', basic_gym: 'Bas
 // The exercise panel (spec Section 5): an exercise's details, swaps, graph and
 // records, wherever it appears. Weights follow the account's "Show weights in" unit.
 export function ExercisePanel() {
-  const { data, panelId, showInPanel, view, applyUnit } = usePlanner();
+  const { data, panelId, showInPanel, view, applyUnit, isAdmin } = usePlanner();
+  const [showing, setShowing] = useState(false);
   const sb = browserClient();
   const [sets, setSets] = useState<LoggedSet[] | null>(null);
   const ex = data.exercises.find((x) => x.id === panelId) ?? null;
@@ -40,7 +43,11 @@ export function ExercisePanel() {
       <ExercisePicker label="Exercise shown in this panel" options={live} value={panelId} placeholder="Pick an exercise" onPick={(id) => showInPanel(id)} />
       {!ex || !kind ? <div className="muted">Pick an exercise, or press Details on a row, to see its swaps, graph and records.</div> : (
         <>
-          <div className="display big-name"><ExName name={ex.name} cardio={ex.is_cardio} /></div>
+          <div className="row spread">
+            <div className="display big-name"><ExName name={ex.name} cardio={ex.is_cardio} /></div>
+            {!ex.is_cardio && showMeOffered(isAdmin) && <button className="btn small show-me-btn" onClick={() => setShowing(true)}>Show Me</button>}
+          </div>
+          {showing && <ShowMe name={ex.name} admin={isAdmin} muscle={term(ex.muscle_group_id) ?? ''} note={ex.note} onClose={() => setShowing(false)} closeLabel="Close" />}
           <div className="fixed-line"><b>{term(ex.muscle_group_id) ?? 'No muscle group'}</b>{term(ex.focus_id) ? ` · ${term(ex.focus_id)}` : ''}</div>
           <div className="muted">{term(ex.equipment_id) ?? 'No equipment'} · unit {ex.default_unit === 'bw' ? 'bodyweight' : ex.default_unit} · {ex.work_seconds}s work per set · {ex.rest_seconds}s rest{ex.assisted ? ' · assisted' : ''}{ex.load_count > 1 ? ` · counts ${ex.load_count}×` : ''}</div>
           {missingFields(ex).length > 0 && <div><span className="tag">Incomplete</span> <span className="muted">missing {missingFields(ex).join(' and ')}</span></div>}

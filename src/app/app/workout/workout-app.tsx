@@ -8,7 +8,7 @@ import { trainingDay } from '@/rules/days';
 import { ShowUnitToggle } from '@/components/show-unit-toggle';
 import { displayWeight, entryUnit, fromPounds, totalText, stepReps, stepWeight, weightToStore, type StoredWeight, type WeightUnit } from '@/rules/units';
 import {
-  addExercise, addRest, allDone, autoFinishIfIdle, blockBudget, blockDone, blockOf, blockSkipped, breakSuperset, canBreak, canReopen,
+  addExercise, allDone, autoFinishIfIdle, blockBudget, blockDone, blockOf, blockSkipped, breakSuperset, canBreak, canReopen,
   deleteSet, editSet, efficiencyOf, factsFor, finishSession, goTo, kindOf, liveBlocks, logSet, moveBlock, pastFacts, realSessions,
   recordsToday, reopenSession, setDetails, setsDone, setsPlanned, skipBlock, skipRest, startExercise, startSession, swapExercise,
   toggleSet, toHistory, undoBreak, volumeOf, lastLoggedSetUndo,
@@ -42,6 +42,8 @@ import type { TodayWorkout } from '@/rules/today';
 import { replayAccepted, type ExerciseFacts } from '@/rules/today-change';
 import { loadNotificationSettings } from '@/lib/notification-settings';
 import { browserClient } from '@/lib/supabase/browser';
+import { ShowMe } from '@/components/show-me';
+import { showMeOffered } from '@/form/lifts';
 import { WorkoutIntro, type WorkoutNow } from '@/components/intro-workout';
 import { markOnPhone } from '@/lib/intro-phone';
 import type { IntroFacts, TipId } from '@/rules/intro';
@@ -88,11 +90,13 @@ const CANCEL_ALERT_MS = 2500;
 const LAST = 'last' as const;
 const NOTE_PLACEHOLDER = 'Add a note that stays with this exercise';
 
-export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZone, serverUnits, totalsUnit: accountUnit, vocabulary, todayWorkout, startToday, introFacts }: {
+export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZone, serverUnits, totalsUnit: accountUnit, vocabulary, todayWorkout, startToday, introFacts, isAdmin }: {
   userId: string; exercises: LibExercise[]; workouts: LibWorkout[]; timeZone: string; serverUnits: Record<string, WeightUnit>; totalsUnit: WeightUnit;
   vocabulary: VocabTerm[]; todayWorkout: TodayWorkout | null; startToday: boolean;
   /** What the tour and tips decide from (design Section 14); null when the account could not be read. */
   introFacts: IntroFacts | null;
+  /** Show Me is for the admin only until lifts open to everyone (docs/FORM_DEMOS.md stage 4). */
+  isAdmin: boolean;
 }) {
   // Exercises made by a swap on this phone, kept here until the account's library has them.
   const [made, setMade] = useState<LibExercise[]>([]);
@@ -124,7 +128,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   const alertCancelledFor = useRef<number | null>(null);
   const noteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [tray, setTray] = useState(false);
-  const [sheet, setSheet] = useState<null | 'stats' | 'swap' | 'detail' | 'add' | 'finish' | 'summary' | 'confirm'>(null);
+  const [sheet, setSheet] = useState<null | 'stats' | 'show' | 'swap' | 'detail' | 'add' | 'finish' | 'summary' | 'confirm'>(null);
   const [detailRound, setDetailRound] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const [banner, setBanner] = useState('');
@@ -731,6 +735,9 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
     supersetOnScreen: block.members.length > 1,
     minutesAway: awayMinutes,
   };
+  const lastTime = lastSession ? `Last time: ${lastSession.sets.map((x) => x.cardio ? cardioText(x.cardio) : `${unit === 'bw' || x.lb === null ? '1 BW' : displayNum(fromPounds(x.lb, unit))}${unit === 'bw' ? '' : ' ' + unit} × ${x.reps}`).join(' · ')}` : 'No history yet for this exercise';
+  // Show Me (docs/FORM_DEMOS.md): the lift's demo. Cardio has none.
+  const canShow = !e.cardio && showMeOffered(isAdmin);
   const openStats = () => { markUsed('stats'); setSheet('stats'); };
   return (
     <main
@@ -810,18 +817,18 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       )}
 
       <div className={`dial-row hide-typing ${paused ? 'is-paused' : ''}`} data-intro="dial">
-        <DialView fill={d.fill} red={d.red} rest={resting ? restLeft / s.restTotal : 0} />
+        <DialView
+          fill={d.fill} red={d.red} rest={resting ? restLeft / s.restTotal : 0} restText={resting ? mmss(restLeft) : null}
+          time={!block.started ? mmss(budget) : d.remaining >= 0 ? mmss(d.remaining) : `+${mmss(-d.remaining)}`}
+          word={!block.started ? 'budget' : d.remaining >= 0 ? 'left' : 'over'}
+        />
         <div className="dial-text">
-          <div className="display clock-text" aria-label="Exercise clock">{!block.started ? 'Not started' : d.remaining >= 0 ? `${mmss(d.remaining)} left` : `+${mmss(-d.remaining)} over`}</div>
-          <div className="dial-line">
-            <span className="muted">Budget {mmss(budget)}</span>
-            <span className={`rest-line ${resting ? 'on' : ''}`} aria-live="off">{resting ? `Resting ${mmss(restLeft)}` : 'Not resting'}</span>
-          </div>
           <div className="row tight">
-            <button className="btn" disabled={!resting} onClick={() => commit(addRest(s, 15))}>+0:15</button>
-            <button className="btn" disabled={!resting} onClick={() => commit(skipRest(s))}>Skip rest</button>
+            {canShow && <button className="btn" onClick={() => setSheet('show')}>Show Me</button>}
             <button className="btn add-set" data-intro="add-set" disabled={paused || !canAddSet(s, block)} onClick={() => { markUsed('add_set'); commit(addSetToBlock(s, block.id, Date.now())); }} aria-label={block.members.length > 1 ? 'Add a round to this superset' : 'Add a set'}>+ Set</button>
           </div>
+          <div className="muted fixed-line">Budget {mmss(budget)}</div>
+          <div className="last-time muted"><Marquee text={lastTime} /></div>
         </div>
       </div>
 
@@ -830,10 +837,6 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         onToggle={(r) => commit(toggleSet(s, r, history, Date.now()))}
         onDetail={(r) => { markUsed('set_details'); setDetailRound(r); setSheet('detail'); }}
       />
-
-      <div className="last-time muted hide-typing">
-        {lastSession ? `Last time: ${lastSession.sets.map((x) => x.cardio ? cardioText(x.cardio) : `${unit === 'bw' || x.lb === null ? '1 BW' : displayNum(fromPounds(x.lb, unit))}${unit === 'bw' ? '' : ' ' + unit} × ${x.reps}`).join(' · ')}` : 'No history yet for this exercise'}
-      </div>
 
       {!paused && e.cardio && <CardioEntry
         key={`${e.key}-${round}`}
@@ -857,6 +860,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         <div className="row actions hide-typing">
           <button className="btn grow" onClick={() => setSheet('swap')}>Swap</button>
           <button className="btn grow" onClick={openStats}>Stats</button>
+          {canShow && <button className="btn grow" onClick={() => setSheet('show')}>Show Me</button>}
         </div>
       )}
 
@@ -887,6 +891,13 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
         <Sheet title="Stats" onClose={() => setSheet(null)} closeLabel="Return to workout">
           <StatsBody s={s} e={e} unit={unit === 'bw' ? 'bw' : totalsUnit} totalsUnit={totalsUnit} userId={userId} onTotalsUnit={setTotalsUnit} history={history} now={now} records={records} />
         </Sheet>
+      )}
+      {sheet === 'show' && canShow && (
+        <ShowMe
+          name={e.name} admin={isAdmin} muscle={libById.get(e.exerciseId)?.muscle ?? ''} note={noteText}
+          onClose={() => setSheet(null)} closeLabel="Return to workout"
+          top={resting ? <span className="rest-line on">Resting {mmss(restLeft)}</span> : null}
+        />
       )}
       {sheet === 'swap' && (
         <Sheet title={`Swap ${e.name}`} onClose={() => setSheet(null)} closeLabel="Return to workout">
@@ -968,16 +979,40 @@ function SyncLine({ sync, rejected, compact }: { sync: OutboxStatus; rejected: n
 }
 
 // ------------------------------------------------------------------ the dial
-function DialView({ fill, red, rest }: { fill: number; red: boolean; rest: number }) {
+/**
+ * Both timers in one circle (Nate, 28 Dec). The middle holds the exercise
+ * clock; the ring is the rest, counted down in a tab at its top. The clock is
+ * drawn twice, each copy clipped to one side of the fill's edge, so it reads
+ * clearly on the fill and off it in every skin and accent.
+ */
+function DialView({ fill, red, rest, restText, time, word }: { fill: number; red: boolean; rest: number; restText: string | null; time: string; word: string }) {
   const c = 2 * Math.PI * 55;
   const y = 60 + 44 - 88 * fill;
+  const clock = (
+    <>
+      <text x="60" y="66" fontSize={time.length > 5 ? 22 : 26} className="dial-time">{time}</text>
+      <text x="60" y="82" fontSize="14" className="dial-word">{word}</text>
+    </>
+  );
   return (
-    <svg className="dial" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Ring shows rest left. Fill shows exercise time left.">
-      <defs><clipPath id="dial-clip"><circle cx="60" cy="60" r="44" /></clipPath></defs>
+    <svg className="dial" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label={`Exercise clock: ${time} ${word}. ${restText ? `Resting: ${restText}` : 'Not resting'}`}>
+      <defs>
+        <clipPath id="dial-clip"><circle cx="60" cy="60" r="44" /></clipPath>
+        <clipPath id="dial-above"><rect x="0" y="0" width="120" height={Math.max(0, y)} /></clipPath>
+        <clipPath id="dial-below"><rect x="0" y={y} width="120" height={Math.max(0, 120 - y)} /></clipPath>
+      </defs>
       <circle cx="60" cy="60" r="44" className="dial-back" />
       <rect x="16" y={y} width="88" height={88 * fill} clipPath="url(#dial-clip)" className={red ? 'dial-red' : 'dial-fill'} />
+      <g clipPath="url(#dial-above)">{clock}</g>
+      <g clipPath="url(#dial-below)" className={red ? undefined : 'on-fill'}>{clock}</g>
       <circle cx="60" cy="60" r="55" className="dial-track" />
       {rest > 0 && <circle cx="60" cy="60" r="55" className="dial-rest" strokeDasharray={`${(c * Math.min(1, rest)).toFixed(1)} ${c.toFixed(1)}`} transform="rotate(-90 60 60)" />}
+      {restText && (
+        <g className="dial-tab">
+          <rect x="22" y="-5" width="76" height="21" rx="10.5" />
+          <text x="60" y="10.5" fontSize="14.5">Rest {restText}</text>
+        </g>
+      )}
     </svg>
   );
 }
