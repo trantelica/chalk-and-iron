@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form lab</title>
+<link rel="stylesheet" href="/src/styles/tokens.generated.css">
+<style>
+  body { margin: 0; background: var(--background); color: var(--text); font: 15px/1.45 var(--body-font); }
+  h1, h2 { font: 400 26px/1.1 var(--display-font); text-transform: uppercase; margin: 14px 12px 6px; }
+  h2 { font-size: 18px; }
+  p, ol { margin: 6px 12px; }
+  .grid { display: grid; }
+  figure { margin: 0; position: relative; }
+  figcaption { position: absolute; left: 8px; top: 6px; }
+  canvas, img { display: block; }
+  #cap { position: absolute; left: 12px; top: 8px; font: 400 30px/1.1 var(--display-font); text-transform: uppercase; }
+  #cap small { display: block; font: 400 16px/1.4 var(--body-font); text-transform: none; color: var(--muted-text); }
+</style>
+</head>
+<body>
+<main id="out"></main>
+<script type="module" src="./lab.ts"></script>
+</body>
+</html>

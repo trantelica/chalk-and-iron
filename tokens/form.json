@@ -1,0 +1,20 @@
+{
+  "_about": "The colors the form demos are drawn in (docs/FORM_DEMOS.md): the figure, the equipment, the floor and the lamps. The main muscles use the chosen accent once the Form screen is built (stage 2); until then these are the colors the sample lifts were reviewed in. Each becomes --form-<name>. Used by src/form/.",
+  "colors": {
+    "body": "#706d69",
+    "rest": "#878480",
+    "main": "#ff4a12",
+    "help": "#e8a27a",
+    "steel": "#a9a7a2",
+    "iron": "#3a3836",
+    "pad": "#2b2927",
+    "frame": "#4a4743",
+    "line": "#d8d4ca",
+    "floor": "#2a2724",
+    "light-sky": "#fff6ea",
+    "light-ground": "#3a322c",
+    "light-key": "#fff1e0",
+    "light-rim": "#ffd9c4",
+    "light-fill": "#dfe6f2"
+  }
+}
