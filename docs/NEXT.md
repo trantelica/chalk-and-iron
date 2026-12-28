@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 28 December 2026 (the form demos plan).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 28 December 2026 (usage on the Admin page).
 
 ## Now
 
@@ -15,6 +15,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
+- **Usage on the Admin page** (28 Dec): built, in a pull request. Nate runs step DB (`docs/SETUP.md` section 70) in Supabase, then says yes to the merge. Design Section 17.
 - **The fresh check of items 7 to 12** (22 Dec): ready to accept, nothing must be fixed. Nate approved fixing both should-fix points (22 Dec): both are fixed in #153 (no database change, no check for Nate: step CW, none needed). Nate said yes to merge and **waived the second fresh check** of these fixes (22 Dec: "Yes, as recommended"), so **fix-order items 7 to 12 are accepted**. What comes next is Nate's call: the later ideas below.
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include what Nate and his friends have run into in real use, revising `docs/COACH_INSTRUCTIONS.md` now that Nate has used the coach for real, the later enhancements in `docs/SPEC.md` Section 10, and the open items below (several say "revisit after real use").
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
@@ -47,11 +48,6 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Decided, not yet built
 
 - **Form demos** (Nate, 28 Dec: plan agreed, no building yet): an animated figure showing correct form for an exercise. Plan: `docs/FORM_DEMOS.md`. Nothing is in the app. Three sample lifts (squat, one-arm row, lat pulldown) exist outside the repository, on a private page of Nate's. Next: stage 1, the foundation, when Nate says to start.
-- **Usage on the Admin page** (Nate, 28 Dec: yes; its own piece of work, not started). For each account, Admin shows when it was last used, days used in the last 30, sign-ins, workouts finished (all, and in the last 30 days) and the last workout's date. Counts and dates only.
-  - The app records none of the use or sign-in figures today, so those start on the day this ships. Workouts can be counted back to the start, from the sessions already saved.
-  - Sign-ins will stay low because a phone stays signed in, so "last used" and "days used" are the figures to watch. A use counts when the app is opened with a connection.
-  - Needs one small new table (one row per person per day) and a new version of `admin_list_accounts`, so a migration Nate runs first.
-  - The same change rewords the Join page's line that the admin sees only name, email and join date, the Admin page's own line, and `docs/SPEC.md` Sections 2 and 5, which this makes untrue.
 - **Fix order from the 17 Dec review** (four reviews: code, documents, speed, use; Nate agreed the order, 17 Dec). One pull request each, Nate's go-ahead before each:
   - How this list runs (Nate, 18 Dec): one item open at a time; the next starts only when the current one is merged and its iPhone checks pass. A fault found in work just built is fixed inside that item before moving on (for example 3c, below). A new idea is written into this list at a place Nate approves and is not started right away (for example item 7).
   1. Workout screen fits: **done** (#129).

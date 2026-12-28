@@ -112,6 +112,8 @@ describe('the doors, tried with a coach\'s pass', () => {
         [`select save_workout($1, '[]', '{}', '[]')`, [aRecords.workout]],
       'get_notification_settings()': [`select get_notification_settings()`, []],
       'intro_facts()': [`select intro_facts()`, []],
+      'admin_usage()': [`select * from admin_usage()`, []],
+      'record_use()': [`select record_use()`, []],
       'set_notification_settings(p_settings jsonb)': [`select set_notification_settings('{"coach_cards": false}')`, []],
     };
     for (const [f, kind] of Object.entries(CALLABLE_BY_SIGNED_IN)) {

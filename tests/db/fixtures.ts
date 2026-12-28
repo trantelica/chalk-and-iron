@@ -38,6 +38,7 @@ export async function fillAccount(db: Db, user: string) {
   await db.server(`insert into received_changes (change_id, user_id) values (gen_random_uuid(), $1)`, [user]);
   await db.server(`insert into weekly_checkins (user_id, week_start) values ($1, '2026-11-09')`, [user]);
   await db.server(`insert into intro_progress (user_id, item, shown_count, last_shown_at) values ($1, 'look', 1, now())`, [user]);
+  await db.server(`insert into usage_days (user_id, day, signed_in_at) values ($1, '2026-11-17', now())`, [user]);
   return { bench, row, curl, gym, workout, items, campaign, day, session, block, se, proposal };
 }
 
@@ -50,7 +51,7 @@ export const OWNED_TABLES: Array<[table: string, owner: string]> = [
   ['today_plans', 'user_id'], ['sessions', 'user_id'], ['session_blocks', 'user_id'], ['session_exercises', 'user_id'],
   ['set_logs', 'user_id'], ['cardio_logs', 'user_id'], ['proposals', 'user_id'], ['proposal_targets', 'user_id'],
   ['connector_calls', 'user_id'], ['rest_alerts', 'user_id'], ['received_changes', 'user_id'],
-  ['weekly_checkins', 'user_id'], ['intro_progress', 'user_id'],
+  ['weekly_checkins', 'user_id'], ['intro_progress', 'user_id'], ['usage_days', 'user_id'],
 ];
 
 /** One short code per table, made from every row in it: equal codes mean nothing changed. */
@@ -79,6 +80,7 @@ export const CALLABLE_BY_SIGNED_IN: Record<string, 'refuses a coach' | 'read onl
   'admin_set_active(p_user uuid, p_active boolean)': 'refuses a coach',
   'admin_set_admin(p_user uuid, p_admin boolean)': 'refuses a coach',
   'admin_undo_delete(p_user uuid)': 'refuses a coach',
+  'admin_usage()': 'refuses a coach',
   'apply_changes(p_changes jsonb)': 'refuses a coach',
   'cancel_my_account_deletion()': 'refuses a coach',
   'decide_planner_proposal(p_proposal uuid, p_accept boolean)': 'refuses a coach',
@@ -90,6 +92,7 @@ export const CALLABLE_BY_SIGNED_IN: Record<string, 'refuses a coach' | 'read onl
   'my_coach_app()': 'read only',
   'proposal_context(p_proposal uuid)': 'refuses a coach',
   'record_connector_call(p_client_name text, p_tool text, p_ok boolean, p_topic text)': 'coach only',
+  'record_use()': 'refuses a coach',
   'record_weekly_checkin(p_week_of date)': 'coach only',
   'request_my_account_deletion()': 'refuses a coach',
   'save_workout(p_workout uuid, p_items jsonb, p_removed uuid[], p_day_sets jsonb)': 'refuses a coach',
