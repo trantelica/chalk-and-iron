@@ -21,11 +21,11 @@ export const lift: Lift = {
   steps: [
     ['Set up', 'With the weights resting on their stack, push the pin all the way in at a light weight. Sit back with your hips against the pad, feet on the rests and the pads against the insides of your thighs. Use the lever to open the pads only as far as feels like a mild stretch. Hold the handles.'],
     ['Squeeze in', 'Press your knees toward each other by squeezing your inner thighs. Keep your hips and back against the pads. Stop just before the pads touch, and hold briefly.'],
-    ['Return', 'Take two to three seconds to let the pads move apart. Stop at a mild stretch, before the weights touch down. Don’t let them pull your legs open. After your last rep, let the weights rest on their stack, then bring the pads together with the lever before you get out.'],
+    ['Return', 'Take two to three seconds to let the pads move apart. Stop at a mild stretch. Keep control and don’t let the weights slam down or pull your legs open. After your last rep, let the weights rest on their stack, then use the lever to bring the pads together before getting out.'],
   ],
   lookFor: 'From the front, both knees move the same distance, and your hips stay still on the seat.',
   mistake: 'Starting too wide or letting the weight pull your legs apart, which can strain your inner thighs. Start narrower and lighter, and open slowly. Stop if you feel pain in your groin or hip.',
 
   pose: (d) => thighsAt(lerp(START, 9, d)),
-  gear: (m) => thighMachine(m, -1, START, 60),
+  gear: (m) => thighMachine(m, -1, START, 10),
 };

@@ -3,7 +3,7 @@ import { barbell, box, cyl, group } from '../gear';
 import type { Lift } from '../lift';
 
 /** The edge of the bench under the shoulder blades: the body turns over it. */
-const BENCH = 0.4;
+const BENCH = 0.37;
 const EDGE = V(0, BENCH, -0.36);
 const ANKLE = V(0.15, 0.08, 0.385);
 
@@ -23,11 +23,11 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 2, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Use a bench that can’t slide. Start light, with collars on. Sit on the floor with the edge of the bench just under your shoulder blades. Roll the bar over your legs to the crease of your hips, with a thick pad around it. Hold it with both hands. Feet flat, about shoulder width apart.'],
-    ['Lift', 'Push through your whole foot and squeeze your buttocks to raise your hips. Stop when your body is level from shoulders to knees and your shins are close to upright. Keep your ribs down and your chin tucked. Hold briefly.'],
-    ['Lower', 'Take about two seconds to lower your hips, almost to the floor. Your upper back stays on the edge of the bench. After your last rep, lower until the weights rest on the floor, then roll the bar away over your legs.'],
+    ['Set up', 'Use a bench that can’t slide. Start light, with collars and a thick bar pad. Sit with the bench edge just below your shoulder blades. Roll the bar to your hip crease. If it won’t clear your legs, use full-size light plates or get help. Hold the bar with both hands. Plant your feet flat, about shoulder width apart.'],
+    ['Lift', 'Push through both feet and squeeze your buttocks to raise your hips. Stop when your shoulders, hips and knees are roughly in line and your shins are nearly upright. Keep your ribs down and your chin gently tucked. Hold briefly.'],
+    ['Lower', 'Take about two seconds to lower your hips as far as you comfortably can, with your upper back supported and the bar steady. After your last rep, lower until the plates rest on the floor, then roll the bar away over your legs.'],
   ],
-  lookFor: 'From the side, your shoulders, hips and knees make one level line at the top, and your shins are close to upright.',
+  lookFor: 'From the side, your shoulders, hips and knees form a nearly straight line at the top. Your shins are close to upright and your lower back isn’t arching.',
   mistake: 'Arching your lower back to lift the bar higher. Stop when your hips are level with your shoulders and squeeze there. Stop if you feel pain in your back or hips.',
 
   pose(d) {
@@ -36,7 +36,7 @@ export const lift: Lift = {
     const C0 = pitched(V(0, 0, 0), lean);
     const chest = EDGE.clone().addScaledVector(C0.y, -0.13).addScaledVector(C0.z, 0.139);
     const hip = chest.clone().sub(chestOf(V(0, 0, 0), lean).o);
-    const leg: Pose['leg'] = both((s) => ({ ankle: V(s * ANKLE.x, ANKLE.y, ANKLE.z), pole: V(s * 0.25, 1, 0.3), toe: toeDir(s, 15) }));
+    const leg: Pose['leg'] = both((s) => ({ ankle: V(s * ANKLE.x, ANKLE.y, ANKLE.z), pole: V(s * 0.19, 1, 0.3), toe: toeDir(s, 18) }));
     // The bar lies in the crease between the belly and the thighs.
     const flat = Math.hypot(ANKLE.y - hip.y, ANKLE.z - hip.z);
     const toKnee = Math.atan2(ANKLE.y - hip.y, ANKLE.z - hip.z) + Math.acos(flat / (2 * 0.417));

@@ -120,13 +120,22 @@ function fromSkull(p: Vector3, skull: Mesh): number {
   return q < 1e-6 ? -skull.scale.x : v.length() - v.length() / q;
 }
 
-export interface Gap { a: string; b: string; cm: number; depth: number }
+/** `most`: the widest the pair ever gets, in cm, or null if it parts by more than 3 cm at some moment. */
+export interface Gap { a: string; b: string; cm: number; depth: number; most: number | null }
 /** The smallest gap over the whole rep for each pair that comes within 3 cm; below zero, one is inside the other. */
 class Gaps {
   readonly all = new Map<string, Gap>();
+  private readonly near = new Map<string, Map<number, number>>();
   note(a: string, b: string, gap: number, depth: number) {
+    if (gap >= 0.03) return;
     const k = `${a} + ${b}`;
-    if (gap < 0.03 && gap < (this.all.get(k)?.cm ?? Infinity) / 100) this.all.set(k, { a, b, cm: cm(gap), depth });
+    if (gap < (this.all.get(k)?.cm ?? Infinity) / 100) this.all.set(k, { a, b, cm: cm(gap), depth, most: null });
+    const at = this.near.get(k) ?? new Map<number, number>();
+    this.near.set(k, at.set(depth, Math.min(at.get(depth) ?? Infinity, gap)));
+  }
+  done(moments: number): Gap[] {
+    for (const [k, g] of this.all) { const at = this.near.get(k)!; g.most = at.size === moments ? cm(Math.max(...at.values())) : null; }
+    return [...this.all.values()].sort((a, b) => a.cm - b.cm);
   }
 }
 
@@ -213,6 +222,6 @@ export function measure(lift: Lift): Measured {
     if (i > 1) topAcceleration = Math.max(topAcceleration, q.clone().addScaledVector(track[i - 1][j], -2).add(track[i - 2][j]).length() * HZ * HZ);
   });
   rig.dispose();
-  return { numbers, range, limbError: limbError * 1000, topSpeed, topAcceleration, footSlip: footSlip * 100, lowest: { body: cm(lowest.body), gear: cm(lowest.gear) }, gaps: [...gaps.all.values()].sort((a, b) => a.cm - b.cm) };
+  return { numbers, range, limbError: limbError * 1000, topSpeed, topAcceleration, footSlip: footSlip * 100, lowest: { body: cm(lowest.body), gear: cm(lowest.gear) }, gaps: gaps.done(MOMENTS + 1) };
 }
 const joints = (F: Frames) => Object.values(F).map((f) => f.o);

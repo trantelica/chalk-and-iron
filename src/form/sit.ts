@@ -45,7 +45,7 @@ export function legSitting(hip: Vector3, grip: Vector3): Omit<Pose, 'leg'> {
 /** The seat, back pad, handles and stand of a leg machine, for a seat `depth` long. */
 export function legChair(m: Materials, hip: Vector3, grip: Vector3, depth = 0.42) {
   const top = hip.y - 0.098;
-  const back = group(box(0.36, 0.62, 0.07, m.pad, 0, 0.3, -0.189));
+  const back = group(box(0.36, 0.62, 0.07, m.pad, 0, 0.3, -0.182));
   back.position.copy(hip); back.rotation.x = rad(LEG_LEAN);
   const seat = box(0.36, 0.07, depth, m.pad, 0, top - 0.035, hip.z - 0.12 + depth / 2);
   const arm = legSitting(hip, grip).arm;

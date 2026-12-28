@@ -33,6 +33,8 @@ export interface Lift {
   steady?: Muscle[];
   /** A line under the muscle map, when its names leave something out. */
   mapNote?: string;
+  /** The glutes do the main work at the outside of the hip, and only help behind it. */
+  sideHip?: true;
   /** For a lift done one arm or leg at a time: the side doing the work. */
   oneSide?: Side;
   /** For a lift done one leg at a time with both arms holding on: the leg doing the work. */

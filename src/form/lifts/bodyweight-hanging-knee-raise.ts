@@ -11,7 +11,7 @@ export const lift: Lift = {
   main: ['abs'],
   help: ['obliques', 'forearms'],
   steady: ['forearms'],
-  mapNote: 'Your hip flexors lift your thighs. They work as hard as your abs, but lie deep at the front of your hips, so this map can’t show them. Your abs curl your hips up toward your ribs.',
+  mapNote: 'Your hip flexors lift your thighs. Two of the main ones lie deep at the front of your hips and aren’t shown here. Your abs steady your body and curl your hips toward your ribs.',
   view: { az: 52, el: 6, dist: 4.6, at: [0, 1.3, 0.05] },
   views: [['Angle', 52], ['Side', 90], ['Front', 12], ['Back', 200]],
   ease: false,
@@ -22,7 +22,7 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 2.2, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Use a fixed bar that can hold you, and a steady step to reach it. Hold the bar about shoulder width apart, palms facing away from you, thumbs wrapped around. Hang with straight arms and your legs together. Pull your shoulders slightly away from your ears and wait until you’re still.'],
+    ['Set up', 'Use a fixed bar that can hold you, and a steady step to reach it. Hold the bar about shoulder width apart, palms facing away from you, thumbs wrapped around. Hang with your arms nearly straight and your legs together. Pull your shoulders slightly away from your ears and wait until you’re still.'],
     ['Raise', 'Bend your knees and bring them up toward your chest. As they rise, tighten your abs and curl your hips up toward your ribs. Bring your knees just above hip height without swinging. Hold briefly.'],
     ['Lower', 'Take about two seconds to uncurl your hips and lower your legs until they hang straight. Stop any swing before the next rep. After your last rep, put your feet back on the step before you let go.'],
   ],

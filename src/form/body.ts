@@ -100,6 +100,8 @@ export class Tube {
     this.mesh.castShadow = this.mesh.receiveShadow = true;
     this.mesh.frustumCulled = false;
   }
+  /** The muscle at the outside of the hip, as against the big one behind it. */
+  get outer(): boolean { return this.muscle === 'glutes' && this.def[1][0][1] === 0.1; }
   /** Which frames it hangs from, and which part of the body that makes it. */
   get part(): string {
     return this.muscle || { P: 'hips', C: 'chest', H: 'neck', G: 'collarbone', U: 'upper arm', A: 'forearm', T: 'thigh', S: 'shin', F: 'foot', W: 'wrist' }[this.def[1][1][0][0]]!;

@@ -24,7 +24,7 @@ const padAt = (turn: number) => PIVOT.clone().add(V(0, Math.sin(turn), -Math.cos
 function padOn(d: number) {
   const o = both((s) => ({ hand: V(s * 0.2, 0.9, 0) }));
   const F = skeleton({ hip: HIP, pelvis: LEAN, chest: LEAN, head: 0, arm: o, leg: both((s) => ({ ...foot(s, d), pole: V(s * 0.05, 1, 0.5) })) });
-  const p = at(F.TL, 0, 0.35, 0.118).setX(0);
+  const p = at(F.TL, 0, 0.35, 0.107).setX(0);
   return Math.atan2(p.y - PIVOT.y, PIVOT.z - p.z);
 }
 
@@ -33,7 +33,7 @@ export const lift: Lift = {
   title: 'Seated calf raise',
   main: ['calves'],
   help: [],
-  mapNote: 'With your knees bent, the deeper calf muscle, the soleus, does most of the work.',
+  mapNote: 'Bent knees shift the emphasis toward the soleus, the deeper calf muscle. The gastrocnemius still helps, but it contributes less than when your knees are straight.',
   view: { az: 118, el: 10, dist: 4, at: [0, 0.7, 0.2] },
   views: [['Angle', 118], ['Side', 90], ['Back', 150], ['Close-up', 104, { el: 8, dist: 1.6, at: [0, 0.36, 0.12] }]],
   ease: true,
@@ -44,11 +44,11 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 2.3, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'With the weights resting on their stack, push the pin all the way in at a light weight. Sit with the balls of your feet on the step and your heels off its edge. Set the pad snug on your thighs, just behind your knees, not on your kneecaps. Hold the handles. If there’s a stop, lift your heels and move it aside.'],
+    ['Set up', 'With the weights resting, push the pin all the way in at a light weight. Sit with the balls of your feet on the step and your heels free. Secure the pad snugly across the tops of your thighs, just above your kneecaps toward your hips. Hold the handles. If there’s a safety stop, raise your heels slightly to release it.'],
     ['Raise', 'Push through the balls of your feet and lift your heels as high as feels comfortable. Let your legs lift the pad, not your arms. Hold briefly at the top.'],
-    ['Lower', 'Take two to three seconds to lower your heels until you feel a mild stretch in your calves. Don’t bounce. After your last rep, put the stop back or let the weights rest on their stack before you slide your legs out.'],
+    ['Lower', 'Lower your heels over two to three seconds until you feel a mild calf stretch. Don’t bounce. To finish, raise your heels enough to re-engage the safety stop, then lower gently onto it. If there’s no stop, lower until the stack rests. Make sure the weight is supported before sliding your legs out.'],
   ],
-  lookFor: 'From the side, your heels go from just below the step to well above it, and your body stays still.',
+  lookFor: 'From the side, your heels move from slightly below the step to well above it. Your knees and the pad rise together while your hips stay on the seat and your torso stays steady.',
   mistake: 'Pulling the handles or rocking back to help lift the pad. Sit still, use less weight and pause at the top. Stop if you feel pain in the back of your ankle or your heel.',
 
   pose(d) {
@@ -61,14 +61,16 @@ export const lift: Lift = {
     return { hip: HIP.clone(), pelvis: LEAN, chest: LEAN, head: 4, arm, leg: both((s) => ({ ...foot(s, d), pole: V(s * 0.05, 1, 0.5) })), at: { pad: padAt(turn) } };
   },
   gear(m) {
-    const seat = stool(m, SEAT, HIP.z, 0.32, 0.38);
+    const seat = stool(m, SEAT + 0.012, HIP.z - 0.03, 0.26, 0.38);
     const step = group(box(0.5, STEP, 0.22, m.frame, 0, STEP / 2, 0.313), box(0.07, 0.05, 1.1, m.frame, 0, 0.025, 0.2));
     const post = group(box(0.07, PIVOT.y, 0.07, m.frame, 0, PIVOT.y / 2, PIVOT.z), put(cyl(0.05, 0.12, m.iron, 'x', 24), 0, PIVOT.y, PIVOT.z));
     const lever = group(box(0.05, 0.05, REACH - 0.06, m.steel, 0, 0.055, -(REACH - 0.06) / 2), box(0.4, 0.07, 0.13, m.pad, 0, 0, -REACH));
     const bars = group(put(cyl(0.012, 0.3, m.steel, 'x', 12), 0, 0.035, 0));
     for (const s of [1, -1]) bars.add(put(cyl(0.0155, 0.2, m.steel, 'y', 16), s * 0.13, 0.12, 0));
-    const col = column(m, V(0, 0, 1.05), V(0, 0, -1), 0.2, 1.5);
-    const tie = (turn: number) => PIVOT.clone().add(V(0, Math.sin(turn) * 0.2, -Math.cos(turn) * 0.2));
+    // The wire pulls on a crank that hangs beside the post and turns with the pad.
+    lever.add(box(0.03, 0.4, 0.04, m.steel, 0.055, -0.17, 0));
+    const col = column(m, V(0, 0, 1.1), V(0, 0, -1), PIVOT.y - 0.35, 1.5);
+    const tie = (turn: number) => PIVOT.clone().add(V(0.055, -Math.cos(turn) * 0.35, -Math.sin(turn) * 0.35));
     const rest = col.pulley.distanceTo(tie(padOn(0))) - 0.02;
     return {
       root: group(seat, step, post, lever, bars, col.frame, col.cable),

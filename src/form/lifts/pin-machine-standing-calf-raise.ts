@@ -17,7 +17,7 @@ export const lift: Lift = {
   title: 'Standing calf raise',
   main: ['calves'],
   help: [],
-  mapNote: 'With your knees straight, the big outer calf muscle, the gastrocnemius, does most of the work.',
+  mapNote: 'Both calf muscles work here. Keeping your knees nearly straight gives the gastrocnemius, the larger surface muscle, more involvement than in a seated calf raise. The deeper soleus also works throughout.',
   view: { az: 132, el: 8, dist: 4.4, at: [0, 1.02, 0.12] },
   views: [['Angle', 132], ['Side', 90], ['Back', 180], ['Close-up', 118, { el: 8, dist: 1.6, at: [0, 0.34, -0.02] }]],
   ease: true,
@@ -28,11 +28,11 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 2.3, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'With the weights resting on their stack, push the pin all the way in at a light weight. Set the pads just below shoulder height. Bend your knees to get under them, with the balls of your feet on the step and your heels off its edge. Hold the handles, then straighten your legs to lift the weight.'],
+    ['Set up', 'With the weights resting, push the pin all the way in at a light weight. Set and lock the pads just below shoulder height. Bend your knees to get underneath, with the pads on your shoulders, clear of your neck. Place the balls of your feet on the step, heels free. Grip the handles and stand tall to lift the weight.'],
     ['Raise', 'Push through the balls of your feet and lift your heels as high as feels comfortable. Keep your knees almost straight and your body tall. Hold briefly at the top.'],
     ['Lower', 'Take two to three seconds to lower your heels until you feel a mild stretch in your calves. Don’t bounce. After your last rep, bend your knees until the weights rest on their stack, then step out from under the pads.'],
   ],
-  lookFor: 'From the side, your heels go from just below the step to well above it, and your knees and hips don’t bend.',
+  lookFor: 'From the side, your heels move from slightly below the step to well above it. Your knees stay nearly straight and your body rises and falls as one unit.',
   mistake: 'Bouncing through short, fast reps. Pause at the top, lower slowly and use less weight. Stop if you feel pain in the back of your ankle or your heel.',
 
   pose(d) {
@@ -45,7 +45,7 @@ export const lift: Lift = {
       const elbow = elbowOf(shoulderIn(C, s, GIRDLE), hand, V(s * 0.35, -1, 0));
       return { hand, elbow, girdle: GIRDLE, thumb: across(V(0, 1, 0), elbow, hand), over: V(s, 0, 0) };
     });
-    return { hip, pelvis: 1, chest: 1, head: 0, arm, leg: both((s) => ({ ...foot(s, d), pole: V(s * 0.05, 0, 1) })), at: { yoke: at(C, 0, 0.328, 0) } };
+    return { hip, pelvis: 1, chest: 1, head: 0, arm, leg: both((s) => ({ ...foot(s, d), pole: V(s * 0.05, 0, 1) })), at: { yoke: at(C, 0, 0.3235, 0) } };
   },
   gear(m) {
     const step = group(box(0.62, STEP, 0.24, m.frame, 0, STEP / 2, BALL_Z + 0.123));

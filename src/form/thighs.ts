@@ -1,6 +1,6 @@
 // The two machines that swing the thighs apart or together from a seat.
 import { LEN, V, both, deg, rad, type Pose } from './figure';
-import { box, cyl, disc, group, put, type Gear, type Materials } from './gear';
+import { box, cyl, group, put, type Gear, type Materials } from './gear';
 import { column } from './cables';
 import { legChair, legSeat, legSitting } from './sit';
 
@@ -28,7 +28,7 @@ export function thighMachine(m: Materials, side: 1 | -1, start: number, tie: num
   const low = -0.2;
   const foot = -LEN.shin * Math.cos(SHIN) - 0.08;
   const arm = (s: number) => {
-    const x = s * (side > 0 ? 0.127 : -0.102);
+    const x = s * (side > 0 ? 0.125 : -0.098);
     const g = group(
       box(0.045, 0.15, 0.2, m.pad, x, 0.0, 0.33), box(0.03, 0.2, 0.04, m.steel, x, low + 0.1, 0.33),
       box(0.04, 0.04, 0.42, m.steel, s * 0.118, low, 0.2), box(0.13, 0.04, 0.04, m.steel, s * 0.06, low, 0),
@@ -40,14 +40,16 @@ export function thighMachine(m: Materials, side: 1 | -1, start: number, tie: num
     return g;
   };
   const [left, right] = [arm(1), arm(-1)];
-  const wheel = put(disc(0.08, 0.03, m.iron), -0.09, HIP.y + low - 0.05, HIP.z);
-  wheel.rotation.z = Math.PI / 2;
+  // The wire pulls on a crank under the seat that turns with the right-hand arm.
+  const crank = box(0.03, 0.025, 0.17, m.steel, -Math.sin(rad(tie)) * 0.065, low - 0.045, Math.cos(rad(tie)) * 0.065);
+  crank.rotation.y = -rad(tie);
+  right.add(crank);
   stand.add(box(0.26, 0.05, 0.1, m.frame, 0, HIP.y + low - 0.05, HIP.z));
   const col = column(m, V(-0.64, 0, HIP.z - 0.5), V(0, 0, 1), HIP.y + low - 0.05, 1.5);
-  const end = (open: number) => { const a = rad(open + tie); return V(-0.09 - Math.sin(a) * 0.12, HIP.y + low - 0.05, HIP.z + Math.cos(a) * 0.12); };
+  const end = (open: number) => { const a = rad(open + tie); return V(-0.09 - Math.sin(a) * 0.14, HIP.y + low - 0.045, HIP.z + Math.cos(a) * 0.14); };
   const rest = col.pulley.distanceTo(end(start));
   return {
-    root: group(seat, back, handles, stand, left, right, wheel, col.frame, col.cable),
+    root: group(seat, back, handles, stand, left, right, col.frame, col.cable),
     parts: { seat, 'back pad': back, handles, frame: stand, 'left pad': left, 'right pad': right, column: col.frame },
     move(p, _F, eye) {
       const knee = p.leg.L.knee!;

@@ -61,6 +61,12 @@
       }
     ],
     "contacts": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 1.5,
+        "why": "The back foot rolls on the bench, from its toes at the top to its laces at the bottom, so its ball sinks 1.3 cm while the foot stays on the pad. The front foot does not move"
+      }
+    ]
   }
 }

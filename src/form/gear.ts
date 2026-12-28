@@ -33,7 +33,7 @@ export function cyl(r: number, l: number, mat: Material, axis: 'x' | 'y' | 'z' =
   return mesh(g, mat);
 }
 export const put = <T extends Object3D>(o: T, x: number, y: number, z: number): T => { o.position.set(x, y, z); return o; };
-export const group = (...parts: Object3D[]) => new Group().add(...parts);
+export const group = (...parts: Object3D[]) => (parts.length ? new Group().add(...parts) : new Group());
 
 /** A plate with a raised rim, standing on edge along x. */
 export function disc(r: number, w: number, mat: Material): Mesh {

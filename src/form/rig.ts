@@ -36,11 +36,11 @@ export class Rig {
     this.body.add(this.skull, this.hands.L.root, this.hands.R.root);
   }
   /** Colors the working muscles. The muscle map lights both sides even for a one-sided lift. */
-  light(l: Pick<Lift, 'main' | 'help' | 'oneSide' | 'oneLeg'>, bothSides = false): void {
+  light(l: Pick<Lift, 'main' | 'help' | 'oneSide' | 'oneLeg' | 'sideHip'>, bothSides = false): void {
     for (const t of this.tubes) {
       const rests = (side: Side | undefined, own: Muscle[]) => side && t.side !== side && own.includes(t.muscle as Muscle);
       const on = bothSides || !(rests(l.oneSide, ONE_SIDED) || rests(l.oneLeg, LEG));
-      t.mesh.material = !t.muscle ? this.m.body : on && l.main.includes(t.muscle) ? this.m.main : on && l.help.includes(t.muscle) ? this.m.help : this.m.rest;
+      t.mesh.material = !t.muscle ? this.m.body : on && l.main.includes(t.muscle) && !(l.sideHip && t.muscle === 'glutes' && !t.outer) ? this.m.main : on && (l.help.includes(t.muscle) || l.main.includes(t.muscle)) ? this.m.help : this.m.rest;
     }
   }
   place(p: Pose, eye?: Vector3): void {

@@ -20,9 +20,9 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 2.3, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Use a fixed bar that can hold you, and a steady step to reach it. Hold the bar a little wider than your shoulders, palms facing away from you, thumbs wrapped around. Hang with your arms straight and your feet off the floor. Tighten your middle and keep your legs still.'],
+    ['Set up', 'Use a fixed bar that can hold you, and a steady step to reach it. Hold the bar a little wider than your shoulders, palms facing away from you, thumbs wrapped around. Hang with your arms nearly straight and your feet off the floor. Tighten your middle and keep your legs still.'],
     ['Pull up', 'Pull your shoulder blades down, then drive your elbows down toward your sides. Lean back slightly so the bar passes close in front of your face. Stop when your chin is just over the bar, without reaching with your neck. Hold briefly.'],
-    ['Lower', 'Take two to three seconds to lower yourself until your arms are straight. Stay tight at the bottom. Don’t drop into the hang. Finish before your grip starts to slip. After your last rep, put your feet back on the step before you let go.'],
+    ['Lower', 'Take two to three seconds to lower yourself until your arms are nearly straight. Stay tight at the bottom. Don’t drop into the hang. Finish before your grip starts to slip. After your last rep, put your feet back on the step before you let go.'],
   ],
   lookFor: 'From the side, your body goes up and down as one piece. Your legs don’t swing or kick.',
   mistake: 'Kicking or swinging to get over the bar. If you can’t do a full rep yet, use an assisted pull-up machine or the lat pulldown until you can. Stop if you feel pain in your shoulder or elbow.',

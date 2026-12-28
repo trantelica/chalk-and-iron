@@ -6,7 +6,7 @@ import type { Lift } from '../lift';
 /** The front foot, and where the ball of the back foot rests, laces down, on the bench. */
 const FRONT = V(0.1, 0.08, 0.2);
 const BENCH = 0.4;
-const REAR = V(-0.1, BENCH + 0.105, -0.7);
+const REAR = V(-0.1, BENCH + 0.066, -0.65);
 const GIRDLE: Girdle = [-0.004, -0.012, 0];
 
 export const lift: Lift = {
@@ -15,6 +15,7 @@ export const lift: Lift = {
   main: ['quads', 'glutes'],
   help: ['adductors', 'hamstrings', 'forearms'],
   steady: ['forearms'],
+  mapNote: 'Your front leg does most of the work. Switch legs to train both sides.',
   oneLeg: 'L',
   view: { az: 52, el: 9, dist: 3.9, at: [0, 0.82, -0.12] },
   views: [['Angle', 52], ['Side', 90], ['Front', 0], ['Back', 215]],
@@ -27,11 +28,11 @@ export const lift: Lift = {
   ],
   steps: [
     ['Set up', 'Stand a long step in front of a bench that can’t slide, a light dumbbell in each hand, arms straight down. Put the top of one foot on the bench behind you. Keep your front foot flat and pointing ahead, a little to the side of your back foot, so you don’t wobble. Try it with no weight first.'],
-    ['Lower', 'Bend your front knee and let your hips sink straight down, leaning forward a little. Keep your front foot flat and your knee pointing the same way as your toes. Stop when your front thigh is about level with the floor, or sooner if you lose your balance.'],
-    ['Stand up', 'Push the floor away with your whole front foot until your front leg is almost straight. Use your back leg only for balance. After your last rep, take your back foot off the bench, set the weights down, then change legs.'],
+    ['Lower', 'Take about two seconds to bend your front knee and lower your hips, leaning forward a little. Keep your whole front foot down and your knee pointing the same way as your toes. Lower until your front thigh is about level with the floor, or stop sooner if you can’t stay steady.'],
+    ['Stand up', 'Push through your whole front foot to stand until your front leg is almost straight. Let your front leg do most of the work. After your last rep, stand steady, bring your back foot to the floor, then set the dumbbells down. Repeat with the other leg in front.'],
   ],
-  lookFor: 'From the side, your front heel stays down and your body moves straight up and down.',
-  mistake: 'Standing too close to the bench, so your front heel lifts or your knee caves inward. Move your front foot further forward. If you wobble, hold something steady with one hand. Stop if you feel pain in your knee or hip.',
+  lookFor: 'From the side, your front heel stays down and your hips lower smoothly. From the front, your knee follows the direction of your toes.',
+  mistake: 'Letting your front knee fall inward. Keep it pointing the same way as your toes. If you wobble, set the dumbbells down and practice without weight, holding something steady if needed. Adjust your stance until your front foot stays flat. Stop if you feel pain in your knee or hip.',
 
   pose(d) {
     const shin = rad(lerp(3, 11, d));
@@ -42,11 +43,12 @@ export const lift: Lift = {
     const hip = V(0, knee.y + L * Math.cos(thigh), knee.z - L * Math.sin(thigh));
     const lean = lerp(5, 17, d);
     const C = chestOf(hip, lean);
-    // The back heel rises as the back leg straightens; the foot turns over its ball.
-    const tip = rad(lerp(50, 6, d));
+    // The back heel rises as the back leg straightens; the foot turns over its toes.
+    const tip = rad(lerp(47, 19, d));
     const toe = V(0, -Math.sin(tip), -Math.cos(tip));
     const sole = V(0, -Math.cos(tip), Math.sin(tip));
-    const rear = REAR.clone().addScaledVector(toe, -0.11).addScaledVector(sole, 0.055);
+    // The flatter the foot, the lower it lies: its top stays on the pad.
+    const rear = REAR.clone().setY(REAR.y - 0.013 * d).addScaledVector(toe, -0.11).addScaledVector(sole, 0.055);
     return {
       hip, pelvis: lean, chest: lean, head: lean * 0.4,
       arm: both((s) => {
@@ -65,7 +67,7 @@ export const lift: Lift = {
   },
   gear(m) {
     const bells = pair(m, () => V(0, 0, 1));
-    const z = -0.76;
+    const z = -0.71;
     const bench = group(box(1.1, 0.07, 0.29, m.pad, 0, BENCH - 0.035, z), box(1, 0.04, 0.06, m.frame, 0, BENCH - 0.09, z));
     for (const x of [-0.42, 0.42]) bench.add(box(0.05, 0.32, 0.05, m.frame, x, 0.17, z), box(0.05, 0.04, 0.4, m.frame, x, 0.02, z));
     return { root: group(bench, bells.root), parts: { bench, ...bells.parts }, move: bells.move };
