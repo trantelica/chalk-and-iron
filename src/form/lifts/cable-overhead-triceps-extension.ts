@@ -14,7 +14,7 @@ export const lift: Lift = {
   main: ['triceps'],
   help: ['abs', 'forearms'],
   steady: ['abs', 'forearms'],
-  view: { az: 60, el: 10, dist: 4.4, at: [0, 1.12, -0.15] },
+  view: { az: 60, el: 10, dist: 4.7, at: [0, 1.06, -0.15] },
   views: [['Angle', 60], ['Side', 90], ['Front', 0], ['Back', 150]],
   ease: true,
   phases: [
@@ -24,12 +24,12 @@ export const lift: Lift = {
     { caption: 'Return', cue: 'Breathe in', seconds: 2.2, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Set the pulley at about head height and clip on the rope. Hold one end in each hand, palms facing each other, and turn your back to the machine. Step forward until the weights lift, one foot in front of the other. Lean forward a little, elbows up beside your ears, hands behind your head.'],
-    ['Extend', 'Keep your elbows pointing up and forward, and straighten your arms until your hands are above and a little in front of your head. Keep your ribs down and your middle tight. Hold briefly.'],
-    ['Return', 'Take about two seconds to bend your elbows and let your hands go back behind your head, as far as is comfortable. After your last rep, step back until the weights rest on their stack, then lower the rope.'],
+    ['Set up', 'Set the pulley at head height, clip on the rope and check the clip is closed. Hold one end in each hand, palms facing each other. Bring the rope over one shoulder as you turn away. Raise your elbows beside your ears, hands behind your head, cable clear of your neck. Step forward, one foot ahead, and lean forward a little.'],
+    ['Extend', 'Keep your elbows pointing up and a little forward. Straighten your arms, without snapping them, until your hands are above and a little in front of your head. Keep your wrists straight, your ribs down and your middle tight. Hold briefly.'],
+    ['Return', 'Take about two seconds to bend your elbows and let your hands go back behind your head, as far as is comfortable. After your last rep, keep hold of the rope and step back slowly until the weights rest. Then bring the rope over one shoulder as you turn to face the machine.'],
   ],
-  lookFor: 'From the side, your upper arms stay beside your ears. Only your forearms move.',
-  mistake: 'Arching your lower back or letting your elbows drop forward to finish the rep. Use less weight. Start light, and stop if you feel sharp pain in your elbow or shoulder.',
+  lookFor: 'From the side, your upper arms stay nearly still beside your ears while your elbows bend and straighten. Your lower back keeps the same shape.',
+  mistake: 'Arching your lower back or letting your elbows drop forward to finish the rep. Use less weight. Start light, and stop if you feel pain in your elbow or shoulder.',
 
   pose(d) {
     const C = chestOf(HIP, LEAN);

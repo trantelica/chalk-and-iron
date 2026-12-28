@@ -5,7 +5,7 @@
 // lift load when this opens. The service worker keeps them, so a demo opened
 // once works with no signal.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { momentAt, repSeconds, type Lift } from '@/form/lift';
+import { momentAt, repSeconds, viewOf, type Lift } from '@/form/lift';
 import { DEMOS, demoFor } from '@/form/lifts';
 import { MUSCLE_LABEL, litColors, spread } from '@/form/labels';
 import type { FormColors, Spot, Stage } from '@/form/stage';
@@ -166,6 +166,10 @@ function Playing({ lift }: { lift: Lift }) {
     setAz(to);
     if (stage.current) { stage.current.view.az = to; run.current.dirty = true; }
   }, []);
+  const show = (v: Lift['views'][number]) => {
+    if (stage.current) stage.current.view = viewOf(lift, v);
+    turn(v[1]);
+  };
   const drag = useRef<number | null>(null);
   const now = lift.phases[phase];
   const drawn = state === 'on' || state === 'loading';
@@ -174,7 +178,7 @@ function Playing({ lift }: { lift: Lift }) {
     <>
       <div>
         <div className="muted">Showing</div>
-        <h2 className="display big">{lift.name}</h2>
+        <h2 className="display big show-name">{lift.name}</h2>
         {lift.note && <div>{lift.note}</div>}
       </div>
       <div className="show-top">
@@ -206,7 +210,7 @@ function Playing({ lift }: { lift: Lift }) {
                 <button className={`btn ${slow ? 'selected' : ''}`} aria-pressed={slow} onClick={() => setSlow(!slow)}>Slow</button>
               </div>
               <div className="row tight show-views" role="group" aria-label="View">
-                {lift.views.map(([label, to]) => <button key={label} className={`btn ${az === to ? 'selected' : ''}`} aria-pressed={az === to} onClick={() => turn(to)}>{label}</button>)}
+                {lift.views.map((v) => <button key={v[0]} className={`btn ${az === v[1] ? 'selected' : ''}`} aria-pressed={az === v[1]} onClick={() => show(v)}>{v[0]}</button>)}
               </div>
             </>
           )}

@@ -23,8 +23,8 @@ export const lift: Lift = {
     ['Hips back', 'Take about two seconds to push your hips back, as if to close a car door with them. Keep the same small knee bend, your back flat and the bar close to your legs. Stop when you feel a strong stretch behind your thighs, before your back rounds. For many people that’s around the knees. Hold briefly.'],
     ['Stand up', 'Push your hips forward until you’re standing tall, with the bar close to your legs the whole way. Don’t lean back at the top. After your last rep, walk forward and set the bar back on both hooks.'],
   ],
-  lookFor: 'From the side, your knees stay almost still while your hips travel back, and your back stays flat.',
-  mistake: 'Bending your knees more and more, which turns it into a squat. Keep the same small bend and reach your hips back. Start light, with a weight you can control, and stop if you feel sharp pain.',
+  lookFor: 'From the side, your knees keep nearly the same small bend as your hips travel back. Your back stays flat and the bar stays close to your legs.',
+  mistake: 'Bending your knees more and more, which turns it into a squat. Keep the same small bend and reach your hips back. Start light, with a weight you can control, and stop if you feel pain.',
 
   pose: (d) => holding({
     half: 0.115, turnOut: 8, grip: 0.235, barZ: 0.062, headUp: 0.3,

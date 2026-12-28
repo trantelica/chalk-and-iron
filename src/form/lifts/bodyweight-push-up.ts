@@ -29,10 +29,10 @@ export const lift: Lift = {
     ['Push up', 'Push the floor away until your arms are straight. Your chest and hips rise together. After your last rep, lower your knees to the floor.'],
   ],
   lookFor: 'From the side, your head, hips and heels stay in one straight line.',
-  mistake: 'Letting your hips sag or lift. If you can’t hold the line, put your hands on a sturdy bench or a counter that can’t slide. The higher your hands, the easier it gets. Stop if you feel sharp pain.',
+  mistake: 'Letting your hips sag or lift. If you can’t hold the line, put your hands on a sturdy bench or a counter that can’t slide. The higher your hands, the easier it gets. Stop if you feel pain.',
 
   pose(d) {
-    const lean = lerp(70.4, 81.6, d);
+    const lean = lerp(70.2, 81.6, d);
     const up = V(0, Math.cos(rad(lean)), Math.sin(rad(lean)));
     const roll = rad(lerp(9, -23, d));
     const toe = V(0, -Math.cos(roll), Math.sin(roll));

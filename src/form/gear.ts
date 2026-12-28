@@ -57,25 +57,25 @@ export const rod = (pts: Vector3[], r: number, mat: Material, steps = 60, around
  * viewer stands. `fade` is how much of it goes.
  */
 export function nearGlass(left: Object3D, right: Object3D, fade = 0.86): (eye: Vector3) => void {
-  const own = [left, right].map((half) => {
-    const mats: MeshStandardMaterial[] = [];
-    half.traverse((o) => {
-      const part = o as Mesh;
-      if (!part.isMesh) return;
-      const mat = (part.material as MeshStandardMaterial).clone();
-      mat.transparent = true;
-      part.material = mat;
-      mats.push(mat);
-    });
-    return mats;
-  });
+  const own = [left, right].map(glass);
   return (eye) => {
     const side = eye.x / Math.hypot(eye.x, eye.z);
-    ([1, -1] as const).forEach((s, i) => {
-      const o = 1 - fade * Math.min(1, Math.max(0, (side * s - 0.78) / 0.16));
-      for (const mat of own[i]) { mat.opacity = o; mat.depthWrite = o > 0.9; }
-    });
+    ([1, -1] as const).forEach((s, i) => own[i](1 - fade * Math.min(1, Math.max(0, (side * s - 0.78) / 0.16))));
   };
+}
+
+/** Lets a piece of equipment turn to glass: call the answer with how solid it is, 0 to 1. */
+export function glass(piece: Object3D): (solid: number) => void {
+  const mats: MeshStandardMaterial[] = [];
+  piece.traverse((o) => {
+    const part = o as Mesh;
+    if (!part.isMesh) return;
+    const mat = (part.material as MeshStandardMaterial).clone();
+    mat.transparent = true;
+    part.material = mat;
+    mats.push(mat);
+  });
+  return (solid) => { for (const mat of mats) { mat.opacity = solid; mat.depthWrite = solid > 0.9; } };
 }
 
 /** A loaded barbell along x. Call `see` with where the viewer stands, so the near plates turn to glass. */
@@ -86,10 +86,10 @@ export function barbell(m: Materials, plates: [radius: number, width: number, x:
   return { root: group(shaft, left, right), shaft, see: nearGlass(left, right) };
 }
 
-/** A hex dumbbell along z, held in the middle. */
-export function dumbbell(m: Materials) {
+/** A hex dumbbell along z, held in the middle. `size` scales its heads: less for a very light one. */
+export function dumbbell(m: Materials, size = 1) {
   const db = group(cyl(0.0155, 0.14, m.steel, 'z', 16));
-  for (const s of [1, -1]) db.add(put(cyl(0.066, 0.07, m.iron, 'z', 6), 0, 0, s * 0.097), put(cyl(0.054, 0.085, m.iron, 'z', 6), 0, 0, s * 0.097));
+  for (const s of [1, -1]) db.add(put(cyl(0.066 * size, 0.07 * size, m.iron, 'z', 6), 0, 0, s * (0.062 + 0.035 * size)), put(cyl(0.054 * size, 0.085 * size, m.iron, 'z', 6), 0, 0, s * (0.062 + 0.035 * size)));
   return db;
 }
 

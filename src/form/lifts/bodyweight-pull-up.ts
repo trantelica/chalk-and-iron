@@ -1,0 +1,53 @@
+import { LEN, V, at, both, chestOf, eased, lerp, rad } from '../figure';
+import { BAR, carriedBy, pullUpBar } from '../hanging';
+import type { Girdle } from '../stand';
+import type { Lift } from '../lift';
+
+const HALF = 0.29;
+
+export const lift: Lift = {
+  name: 'Bodyweight Pull-Up',
+  title: 'Bodyweight pull-up',
+  main: ['lats'],
+  help: ['mid back', 'biceps', 'rear shoulder', 'forearms'],
+  view: { az: 146, el: 6, dist: 4.7, at: [0, 1.32, 0] },
+  views: [['Angle', 146], ['Side', 90], ['Back', 180], ['Front', 20]],
+  ease: false,
+  phases: [
+    { caption: 'Hang', cue: 'Breathe in', seconds: 0.7, from: 0, to: 0, step: 0 },
+    { caption: 'Pull up', cue: 'Breathe out', seconds: 1.5, from: 0, to: 1, step: 1 },
+    { caption: 'Hold', cue: 'Keep breathing', seconds: 0.4, from: 1, to: 1, step: 1 },
+    { caption: 'Lower', cue: 'Breathe in', seconds: 2.3, from: 1, to: 0, step: 2 },
+  ],
+  steps: [
+    ['Set up', 'Use a fixed bar that can hold you, and a steady step to reach it. Hold the bar a little wider than your shoulders, palms facing away from you, thumbs wrapped around. Hang with your arms straight and your feet off the floor. Tighten your middle and keep your legs still.'],
+    ['Pull up', 'Pull your shoulder blades down, then drive your elbows down toward your sides. Lean back slightly so the bar passes close in front of your face. Stop when your chin is just over the bar, without reaching with your neck. Hold briefly.'],
+    ['Lower', 'Take two to three seconds to lower yourself until your arms are straight. Stay tight at the bottom. Don’t drop into the hang. After your last rep, put your feet back on the step before you let go.'],
+  ],
+  lookFor: 'From the side, your body goes up and down as one piece. Your legs don’t swing or kick.',
+  mistake: 'Kicking or swinging to get over the bar. If you can’t do a full rep yet, use an assisted pull-up machine or the lat pulldown until you can. Stop if you feel pain in your shoulder or elbow.',
+
+  pose(d) {
+    const e = eased(d);
+    const lean = lerp(-3, -14, e);
+    const girdle: Girdle = [lerp(0, -0.012, e), lerp(0.05, -0.018, e), lerp(0, -0.02, e)];
+    // The elbows bend at an even pace and carry the body with them; it drifts back so that the bar clears the face.
+    const bent = rad(lerp(169, 46, e));
+    const reach = Math.sqrt(LEN.upper ** 2 + LEN.fore ** 2 - 2 * LEN.upper * LEN.fore * Math.cos(bent));
+    const joint = V(0.185 + girdle[0], 0, lerp(-0.005, -0.16, e));
+    joint.y = BAR - Math.sqrt(reach ** 2 - (HALF - joint.x) ** 2 - joint.z ** 2);
+    const from = carriedBy(V(0, 0, 0), lean, lean, 1, girdle);
+    const hip = V(0, joint.y - from.y, joint.z - from.z);
+    const legs = rad(lerp(5, 9, e));
+    const point = rad(38);
+    return {
+      hip, pelvis: lean, chest: lean, head: lerp(-6, -10, e), at: { 'chin height': at(chestOf(hip, lean), 0, 0.37, 0.06) },
+      arm: both((s) => ({ hand: V(s * HALF, BAR, 0), pole: V(s * 0.42, -1, lerp(0.1, 0.05, e)), girdle, front: V(0, 0.4, 1), over: V(0, 0, -1) })),
+      leg: both((s) => ({ ankle: V(s * 0.075, hip.y - 0.832 * Math.cos(legs), hip.z + 0.832 * Math.sin(legs)), pole: V(0, 0, 1), toe: V(0, -Math.sin(point), Math.cos(point)), sole: V(0, Math.cos(point), Math.sin(point)) })),
+    };
+  },
+  gear(m) {
+    const g = pullUpBar(m);
+    return { root: g.root, parts: { bar: g.bar }, move(_p, _F, eye) { g.see(eye); } };
+  },
+};

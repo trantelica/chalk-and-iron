@@ -25,7 +25,7 @@ export const lift: Lift = {
     ['Lower', 'Move your head back a little as the bar comes down. Take about two seconds to lower it to the front of your shoulders. After your last rep, walk forward until the bar touches the rack. Lower it onto both hooks and make sure it’s secure before you let go.'],
   ],
   lookFor: 'From the side, the bar finishes above your shoulders and the middle of your feet, and your lower back hasn’t arched more.',
-  mistake: 'Leaning back to push the bar up. Keep your ribs down and your middle tight. If you still lean, use less weight. Start light, with a weight you can control, and stop if you feel sharp pain.',
+  mistake: 'Leaning back to push the bar up. Keep your ribs down and your middle tight. If you still lean, use less weight. Start light, with a weight you can control, and stop if you feel pain.',
 
   pose(d) {
     const girdle: Girdle = [lerp(0, -0.012, d), lerp(-0.004, 0.032, d), lerp(0.012, 0.014, d)];

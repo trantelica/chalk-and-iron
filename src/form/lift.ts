@@ -36,7 +36,8 @@ export interface Lift {
   /** For a lift done one arm or leg at a time: the side doing the work. */
   oneSide?: Side;
   view: View;
-  views: [label: string, az: number][];
+  /** Where it can be seen from: a turn, and for a close-up what else changes from `view`. */
+  views: [label: string, az: number, close?: Partial<View>][];
   phases: Phase[];
   /** True when the drawing must slow the pose at both ends of a phase; false when the pose already does. */
   ease: boolean;
@@ -46,6 +47,9 @@ export interface Lift {
   pose(d: number): Pose;
   gear(m: Materials): Gear;
 }
+
+/** One of a lift's views, whole. */
+export const viewOf = (l: Pick<Lift, 'view'>, [, az, close]: Lift['views'][number]): View => ({ ...l.view, ...close, az });
 
 export const repSeconds = (l: Pick<Lift, 'phases'>) => l.phases.reduce((a, p) => a + p.seconds, 0);
 

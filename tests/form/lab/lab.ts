@@ -8,7 +8,7 @@
 // for the reviewer to find: it sinks back halfway, stops short, or hurries and waits.
 import { Vector3 } from 'three';
 import { SIDES } from '@/form/figure';
-import { momentAt, repSeconds, type Lift } from '@/form/lift';
+import { momentAt, repSeconds, viewOf, type Lift } from '@/form/lift';
 import { DEMOS, type Slug } from '@/form/lifts';
 import { Stage, formColors } from '@/form/stage';
 
@@ -49,10 +49,10 @@ async function main() {
     grid.className = 'grid';
     grid.style.gridTemplateColumns = 'repeat(5, 300px)';
     stage.size(300, 330, 1);
-    for (const [label, az] of lift.views) for (const d of [0, 0.25, 0.5, 0.75, 1]) {
-      stage.view.az = az;
+    for (const v of lift.views) for (const d of [0, 0.25, 0.5, 0.75, 1]) {
+      stage.view = viewOf(lift, v);
       stage.draw(d, 1.1);
-      shot(stage, grid, 300, 330, `${label} ${d}`);
+      shot(stage, grid, 300, 330, `${v[0]} ${d}`);
     }
   } else if (show === 'grips') {
     add(out, 'h1', `${lift.name}: hands and feet`);
@@ -101,7 +101,7 @@ async function main() {
     for (const s of spots) add(out, 'p', `${s.back ? 'Back' : 'Front'} · ${s.muscle} · ${lift.main.includes(s.muscle) ? 'Main' : lift.steady?.includes(s.muscle) ? 'Holds steady' : 'Helps'} · at ${Math.round(s.x)}, ${Math.round(s.y)}`);
   } else {
     const view = lift.views.find(([label]) => label === (q.get('view') ?? lift.views[0][0]))!;
-    stage.view.az = view[1];
+    stage.view = viewOf(lift, view);
     const f = add(out, 'figure');
     f.append(canvas);
     const w = Math.min(innerWidth, 720);

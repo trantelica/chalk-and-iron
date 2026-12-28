@@ -22,7 +22,7 @@ export const lift: Lift = {
     ['Press', 'Press both dumbbells up and slightly inward until your arms are straight and the weights are above your shoulders. They don’t need to touch. After your last rep, bring them in close to your sides, raise your knees to meet them, and sit up with the weights on your thighs.'],
   ],
   lookFor: 'From the side, your forearms stay close to upright the whole way. Your hips stay on the seat.',
-  mistake: 'Setting the bench too steep. A steeper bench shifts more of the work to the front of your shoulders. Keep it closer to flat than to upright. Start light, with a weight you can control, and stop if you feel sharp pain.',
+  mistake: 'Setting the bench too steep. A steeper bench shifts more of the work to the front of your shoulders. Keep it closer to flat than to upright. Start light, with a weight you can control, and stop if you feel pain.',
 
   pose: (d) => pressing({ topHalf: 0.2, lowHalf: 0.4, lowY: 1.03, lowZ: 0.13, tuck: [36, 40], straight: 176 }, d, INCLINE),
 

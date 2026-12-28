@@ -24,7 +24,7 @@ export const lift: Lift = {
     ['Lower', 'Take about two seconds to lower the dumbbells back to your sides. Don’t let them drop or rest against your legs. After your last rep, bend your knees and hips to put them down.'],
   ],
   lookFor: 'From the front, your elbows and hands rise together, elbows level with your hands or slightly higher. Your body stays still and your neck stays relaxed. Let your shoulder blades move naturally as your arms rise.',
-  mistake: 'Swinging your body or shrugging to lift the weights. If you can’t stand still, use less weight. Light dumbbells are normal for this lift. Stop if you feel sharp pain.',
+  mistake: 'Swinging your body or shrugging to lift the weights. If you can’t stand still, use less weight. Light dumbbells are normal for this lift. Stop if you feel pain.',
 
   pose(d) {
     const girdle: Girdle = [lerp(0, -0.012, d), lerp(-0.012, 0.012, d), 0];

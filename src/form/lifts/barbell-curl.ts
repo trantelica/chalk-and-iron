@@ -22,7 +22,7 @@ export const lift: Lift = {
     ['Lower', 'Take about two seconds to lower the bar until your arms are almost straight. After your last rep, set the bar back on its rack, or bend your knees and hips to put it on the floor.'],
   ],
   lookFor: 'From the side, your body stays still and your elbows stay beside your ribs.',
-  mistake: 'Leaning back or swinging the bar up. If your body has to help, use less weight. Start light, with a weight you can control, and stop if you feel sharp pain.',
+  mistake: 'Leaning back or swinging the bar up. If your body has to help, use less weight. Start light, with a weight you can control, and stop if you feel pain.',
 
   pose(d) {
     const girdle: Girdle = [0, -0.008, -0.006];

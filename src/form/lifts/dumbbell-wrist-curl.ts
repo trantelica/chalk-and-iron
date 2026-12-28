@@ -14,8 +14,9 @@ export const lift: Lift = {
   title: 'Dumbbell wrist curl',
   main: ['forearms'],
   help: [],
-  view: { az: 52, el: 20, dist: 2.7, at: [0, 0.62, 0.12] },
-  views: [['Angle', 52], ['Side', 90], ['Front', 0], ['Back', 200]],
+  mapNote: 'The muscles on the palm side of your forearms do the work. Turning your palms down would work the other side.',
+  view: { az: 52, el: 20, dist: 2.9, at: [0, 0.62, 0.12] },
+  views: [['Angle', 52], ['Close-up', 108, { el: 16, dist: 1.25, at: [0.165, 0.65, 0.2] }], ['Side', 90], ['Front', 0]],
   ease: true,
   phases: [
     { caption: 'Ready', cue: 'Breathe in', seconds: 0.6, from: 0, to: 0, step: 0 },
@@ -24,12 +25,12 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 1.7, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Sit on the end of a bench, feet flat, about shoulder width apart. Hold a light dumbbell in each hand. Rest your forearms on your thighs, palms facing up, with your wrists just past your knees so your hands can move freely. Keep your thumbs around the handles.'],
-    ['Curl', 'Bend only your wrists to bring your knuckles up toward you. Your forearms stay down on your thighs. Stop when your wrists won’t bend further, and hold briefly.'],
-    ['Lower', 'Take almost two seconds to lower the dumbbells until your hands are a little below your wrists. Don’t let the weights pull your wrists down hard. After your last rep, lift them off your knees and set them on the floor.'],
+    ['Set up', 'Sit on the end of a bench, feet flat, about shoulder width apart. Hold a light dumbbell in each hand. Rest your forearms on your thighs, palms facing up, with your wrists just past your knees so your hands can move freely. Wrap your thumbs around the handles.'],
+    ['Curl', 'Keep your forearms resting on your thighs. Bend only your wrists to bring your knuckles up toward you. Curl as far as feels comfortable without lifting your forearms or loosening your grip. Hold briefly.'],
+    ['Lower', 'Take almost two seconds to lower the dumbbells until your hands are a little below your wrists. Don’t let the weights pull your wrists down hard. After your last rep, straighten your wrists, bring the weights back onto your thighs, then set them down.'],
   ],
   lookFor: 'From the side, your forearms stay flat on your thighs. Only your hands move.',
-  mistake: 'Using too much weight, so your forearms lift or the weights drop at the bottom. Go light: this is a small movement. Stop if you feel sharp pain in your wrist.',
+  mistake: 'Using too much weight, so your forearms lift or the weights drop at the bottom. Go light: this is a small movement. Stop if you feel pain in your wrist.',
 
   pose(d) {
     const leg = feetFlat(0.17, 0.235, 10);
@@ -47,7 +48,7 @@ export const lift: Lift = {
   gear(m) {
     const bench = flatBench(m);
     bench.position.z = -0.1;
-    const bells = pair(m, () => V(1, 0, 0));
+    const bells = pair(m, () => V(1, 0, 0), 0.72);
     return { root: group(bench, bells.root), parts: { bench, ...bells.parts }, move: bells.move };
   },
 };

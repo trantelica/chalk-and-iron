@@ -30,7 +30,7 @@ export const lift: Lift = {
     ['Swing back', 'Let the bell fall. When your arms come close to your body, push your hips back and let it pass high between your thighs. To finish, let it swing back once more, then set it down in front of you with a flat back.'],
   ],
   lookFor: 'From the side, your hips travel back, your shins stay nearly upright and the handle passes high between your thighs. At the top, you stand tall without leaning back. The bell floats up after your hips drive forward.',
-  mistake: 'Lifting the bell with your arms, or squatting it up. Your hips do the work. This demo is slowed down; a real swing is quicker. Start light, and stop if you feel sharp pain.',
+  mistake: 'Lifting the bell with your arms, or squatting it up. Your hips do the work. This demo is slowed down; a real swing is quicker. Start light, and stop if you feel pain.',
 
   pose(at) {
     // Slow at both ends. The phases run at an even pace, so that the words can change partway.

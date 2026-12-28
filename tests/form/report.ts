@@ -15,10 +15,12 @@ export async function report(slug: string): Promise<{ text: string; problems: st
   const m = measure(lift);
   const brief = RecordShape.shape.brief.safeParse((loadRecord(slug) as { brief?: unknown } | null)?.brief);
   const problems = [...recipeProblems(lift), ...measuredProblems(m, brief.success ? brief.data : { setup: '', range: '', tempo: '', claims: [], targets: [], contacts: [], exceptions: [] })];
+  const own = (k: string) => (brief.success ? brief.data.exceptions.find((e) => e.check === k) : undefined);
+  const limit = (k: string, usual: number) => { const e = own(k); return e ? `(for this lift ${e.limit}, usually ${usual}: ${e.why})` : `(limit ${usual})`; };
   const row = (k: string, v: string) => `  ${k.padEnd(28)}${v}`;
   const text = [
     `${lift.name}`, '',
-    'Every lift has these checked:', ...Object.entries(LIMITS).map(([k, l]) => row(k, `${l.of(m).toFixed(1)} ${l.says} (limit ${l.limit})`)), '',
+    'Every lift has these checked:', ...Object.entries(LIMITS).map(([k, l]) => row(k, `${l.of(m).toFixed(1)} ${l.says} ${limit(k, l.limit)}`)), '',
     'Gaps under 3 cm over the whole rep, in cm (below zero, one presses into the other):', ...m.gaps.map((g) => row(`${g.a} + ${g.b}`, `${g.cm} at depth ${g.depth}`)), '',
     'At nine moments, start to far end (angles in degrees, 180 is straight; lengths in cm):', ...Object.entries(m.numbers).map(([k, v]) => row(k, v.map((x) => x.toFixed(1).padStart(7)).join(''))), '',
     problems.length ? `Outside a limit:\n${problems.map((p) => `  ${p}`).join('\n')}` : 'Every number is inside its limit.',

@@ -1,0 +1,57 @@
+{
+  "name": "Cable Kneeling Crunch",
+  "family": "Core",
+  "brief": {
+    "setup": "Kneeling on a mat facing a high pulley, hips pushed back a little behind the knees, one end of the rope held beside each side of the head, palms facing in.",
+    "range": "From a long back leaning forward a little to the back rounded as far as it goes with the hips in the same place.",
+    "tempo": "Ready 0.7 s, curl down 1.5 s, hold 0.4 s, return 2.1 s.",
+    "claims": [
+      {
+        "claim": "The abs bring the ribs toward the hips by rounding the back",
+        "judgment": true
+      },
+      {
+        "claim": "Hips that stay in one place stop the hip flexors and body weight from doing the work",
+        "judgment": true
+      },
+      {
+        "claim": "Arms that keep their shape only link the rope to the body",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "spineBend",
+        "at": 0,
+        "min": 0,
+        "max": 10,
+        "why": "The back starts long"
+      },
+      {
+        "number": "spineBend",
+        "at": 1,
+        "min": 45,
+        "max": 65,
+        "why": "The back finishes well rounded"
+      },
+      {
+        "number": "hipHeight",
+        "min": 44,
+        "max": 50,
+        "why": "The hips stay at the same height"
+      },
+      {
+        "number": "elbowR",
+        "min": 28,
+        "max": 36,
+        "why": "The arms keep their shape"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

@@ -42,8 +42,8 @@ export function carried(m: Materials, plates?: Parameters<typeof barbell>[1]): G
 }
 
 /** A dumbbell in each hand. `way` gives the direction of the handle for the left (1) and right (-1) hand. */
-export function pair(m: Materials, way: (p: Pose, side: Side, s: number) => Vector3): Gear {
-  const [left, right] = [dumbbell(m), dumbbell(m)];
+export function pair(m: Materials, way: (p: Pose, side: Side, s: number) => Vector3, size = 1): Gear {
+  const [left, right] = [dumbbell(m, size), dumbbell(m, size)];
   const z = V(0, 0, 1);
   return {
     root: group(left, right), parts: { 'left dumbbell': left, 'right dumbbell': right },

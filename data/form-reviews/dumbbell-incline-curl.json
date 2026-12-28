@@ -57,6 +57,12 @@
         "b": "hamstrings",
         "upTo": 1,
         "why": "The backs of the thighs rest on the seat"
+      },
+      {
+        "a": "bench",
+        "b": "glutes",
+        "upTo": 1,
+        "why": "The hips rest in the corner of the seat and the back pad"
       }
     ],
     "exceptions": []

@@ -1,0 +1,63 @@
+{
+  "name": "Cable Woodchop",
+  "family": "Core",
+  "brief": {
+    "setup": "Standing side-on to a high pulley, feet wider than the shoulders, knees soft, chest turned toward the machine, both hands on one handle, arms long.",
+    "range": "From the hands up by the pulley side to outside the far hip.",
+    "tempo": "Ready 0.7 s, chop 1.4 s, hold 0.4 s, return 2.1 s.",
+    "claims": [
+      {
+        "claim": "The obliques turn the ribs over the hips; the hips turn too, which spares the lower back",
+        "judgment": true
+      },
+      {
+        "claim": "Arms that stay long make the turn, not the arms, move the weight",
+        "judgment": true
+      },
+      {
+        "claim": "Hands that stay in front of the chest show that the body is turning",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "min": 132,
+        "max": 170,
+        "why": "The arms stay long"
+      },
+      {
+        "number": "elbowL",
+        "min": 132,
+        "max": 170,
+        "why": "The arms stay long"
+      },
+      {
+        "number": "handle.y",
+        "at": 0,
+        "min": 155,
+        "max": 185,
+        "why": "The hands start above the shoulders"
+      },
+      {
+        "number": "handle.y",
+        "at": 1,
+        "min": 70,
+        "max": 100,
+        "why": "The hands finish at about hip height"
+      },
+      {
+        "number": "stance",
+        "min": 45,
+        "max": 60,
+        "why": "Wider than the shoulders"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

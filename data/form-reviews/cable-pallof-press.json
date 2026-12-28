@@ -1,0 +1,63 @@
+{
+  "name": "Cable Pallof Press",
+  "family": "Core",
+  "brief": {
+    "setup": "Standing side-on to a pulley at chest height, feet about shoulder width apart, knees soft, both hands on one handle against the middle of the chest.",
+    "range": "From the hands at the chest to straight arms, with the body facing straight ahead all the way.",
+    "tempo": "Ready 0.7 s, press 1.5 s, hold 0.8 s, return 1.8 s.",
+    "claims": [
+      {
+        "claim": "The cable tries to turn the body; the muscles around the waist stop it",
+        "judgment": true
+      },
+      {
+        "claim": "The longer the arms, the harder the cable turns, so the hold at arm’s length is the hardest point",
+        "judgment": true
+      },
+      {
+        "claim": "Both sides must be done, since the cable pulls from one side only",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 60,
+        "max": 85,
+        "why": "The hands start at the chest"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 160,
+        "max": 175,
+        "why": "The arms finish straight"
+      },
+      {
+        "number": "handle.x",
+        "min": -1,
+        "max": 1,
+        "why": "The handle stays in line with the middle of the chest"
+      },
+      {
+        "number": "handle.y",
+        "min": 115,
+        "max": 130,
+        "why": "Chest height"
+      },
+      {
+        "number": "lean",
+        "min": -3,
+        "max": 6,
+        "why": "The body stays upright"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  }
+}

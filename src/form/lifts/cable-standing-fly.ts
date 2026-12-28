@@ -31,7 +31,7 @@ export const lift: Lift = {
     ['Open', 'Take about two seconds to open your arms again. Stop when your hands are level with the front of your chest, or sooner if your shoulders feel uncomfortable. After your last rep, step back until the weights rest on their stacks.'],
   ],
   lookFor: 'The bend in your elbows stays the same from start to finish. Your body stays still, and your shoulders stay away from your ears.',
-  mistake: 'Bending and straightening your elbows, which turns it into a press. If you can’t keep the bend still, use less weight. Start light, and stop if you feel sharp pain.',
+  mistake: 'Bending and straightening your elbows, which turns it into a press. If you can’t keep the bend still, use less weight. Start light, and stop if you feel pain.',
 
   pose(d) {
     const C = chestOf(HIP, LEAN);

@@ -23,7 +23,7 @@ export const lift: Lift = {
     ['Lower', 'Take about two seconds to lower the dumbbells to about ear height, or stop higher if that’s more comfortable. After your last rep, bring your elbows in and lower the weights one at a time to your sides. Bend your hips and knees to put them down.'],
   ],
   lookFor: 'From the front, your wrists start over your elbows, and the dumbbells rise together and move slightly inward. From the side, your body stays upright and your lower back doesn’t arch more.',
-  mistake: 'Leaning back to push the weights up. Keep your ribs down and your middle tight. If you still lean, use less weight or sit against an upright bench. Start light, and stop if you feel sharp pain.',
+  mistake: 'Leaning back to push the weights up. Keep your ribs down and your middle tight. If you still lean, use less weight or sit against an upright bench. Start light, and stop if you feel pain.',
 
   pose(d) {
     const girdle: Girdle = [lerp(0.004, -0.012, d), lerp(0, 0.03, d), lerp(-0.004, 0, d)];

@@ -24,10 +24,10 @@ export const lift: Lift = {
   steps: [
     ['Set up', 'Use the seated row station with a close handle whose grips face each other. Start light, and check that it’s clipped in securely. Sit with both feet flat on the foot plates. Bend your knees to reach the handle, palms facing each other. Slide back until your arms are long and the weights lift. Sit tall, knees still bent.'],
     ['Pull', 'Pull the handle toward your upper stomach, keeping your elbows close to your sides and your wrists straight. Let your shoulder blades come together. Stop when your elbows reach your sides or move slightly past them, without leaning back or rolling your shoulders forward. Hold briefly.'],
-    ['Return', 'Take about two seconds to let the handle go back until your arms are straight. Your shoulder blades slide forward, but your back stays tall. After your last rep, bend your knees and slide forward until the weights rest.'],
+    ['Return', 'Take about two seconds to let the handle go back until your arms are straight. Your shoulder blades slide forward, but your back stays tall. After your last rep, bend your knees and slide forward until the weights rest, then let go of the handle and stand up.'],
   ],
   lookFor: 'From the side, your back stays upright and almost still. Only your arms and shoulder blades move.',
-  mistake: 'Rocking back and forth to move the weight. If you can’t sit still, use less weight. Start light, and stop if you feel sharp pain.',
+  mistake: 'Rocking back and forth to move the weight. If you can’t sit still, use less weight. Start light, and stop if you feel pain.',
 
   pose(d) {
     const C = chestOf(HIP, LEAN);

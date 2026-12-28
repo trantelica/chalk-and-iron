@@ -2,7 +2,7 @@
 // runs from it to whatever the hands hold.
 import { Matrix4, type Object3D, type Vector3 } from 'three';
 import { V } from './figure';
-import { box, cyl, group, put, type Materials } from './gear';
+import { box, cyl, glass, group, put, type Materials } from './gear';
 
 /** A thin line drawn between two points that move. */
 export function wire(m: Materials, r = 0.0055) {
@@ -34,11 +34,18 @@ export function column(m: Materials, foot: Vector3, way: Vector3, y: number, hei
   frame.position.copy(foot);
   frame.rotation.y = Math.atan2(w.x, w.z);
   const cable = wire(m);
+  let solid: ReturnType<typeof glass> | undefined;
   return {
     frame: frame as Object3D, cable: cable.line, pulley,
     run(to: Vector3, rest: number) {
       cable.stretch(pulley, to);
       lifted.position.y = Math.max(0, Math.min(height - 0.75, pulley.distanceTo(to) - rest));
+    },
+    /** For a view past the machine: it turns to glass when it stands between the lifter and the viewer. */
+    see(eye: Vector3) {
+      solid ??= glass(frame);
+      const between = -(eye.x * w.x + eye.z * w.z) / Math.hypot(eye.x, eye.z);
+      solid(1 - 0.86 * Math.min(1, Math.max(0, (between - 0.72) / 0.14)));
     },
   };
 }
@@ -47,6 +54,11 @@ export function column(m: Materials, foot: Vector3, way: Vector3, y: number, hei
 export function handle(m: Materials) {
   const strap = (s: number) => { const b = box(0.012, 0.004, 0.13, m.line, s * 0.034, 0, 0.055); b.rotation.y = -s * 0.5; return b; };
   return group(cyl(0.0155, 0.13, m.steel, 'x', 16), strap(1), strap(-1), put(cyl(0.012, 0.02, m.steel, 'z', 12), 0, 0, 0.115));
+}
+/** The same, wide enough for two hands side by side. */
+export function wideHandle(m: Materials) {
+  const strap = (s: number) => { const b = box(0.012, 0.004, 0.16, m.line, s * 0.052, 0, 0.058); b.rotation.y = -s * 0.73; return b; };
+  return group(cyl(0.0155, 0.21, m.steel, 'x', 16), strap(1), strap(-1), put(cyl(0.012, 0.02, m.steel, 'z', 12), 0, 0, 0.115));
 }
 
 /** Puts a handle in a hand, its grip along `grip`, its strap toward the pulley. Answers where the wire ties on. */

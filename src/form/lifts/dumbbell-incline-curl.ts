@@ -5,13 +5,15 @@ import { armBy, curling, pair } from '../stand';
 import type { Lift } from '../lift';
 
 const RISE = 55;
-const BODY = inclined(RISE);
+/** Leaning back into the pad a little more than for a press, so the upper back and head rest on it. */
+const BODY = { ...inclined(RISE), pelvis: RISE - 83, chest: RISE - 106, head: RISE - 92 };
 
 export const lift: Lift = {
   name: 'Dumbbell Incline Curl',
   title: 'Dumbbell incline curl',
   main: ['biceps'],
   help: ['forearms'],
+  mapNote: 'A muscle under your biceps, the brachialis, helps bend your elbows too.',
   view: { az: 48, el: 12, dist: 3.6, at: [0, 0.72, 0.02] },
   views: [['Angle', 48], ['Side', 90], ['Front', 0], ['Back', 180]],
   ease: true,
@@ -22,12 +24,12 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 2.4, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Set the bench a little more upright than halfway, about 55 degrees. Sit back with your head, upper back and hips on it and your feet flat. Let your arms hang straight down beside the bench, a dumbbell in each hand, palms facing forward, thumbs around the handles.'],
-    ['Curl', 'Bend your elbows to bring both dumbbells up toward your shoulders. Keep your upper arms hanging down, pointing at the floor. Stop when you can’t bend further without your elbows moving forward, and hold briefly.'],
-    ['Lower', 'Take about two seconds to lower the dumbbells until your arms are almost straight. Stop sooner if the front of your shoulders feels uncomfortable. After your last rep, rest the weights on your thighs, then sit up.'],
+    ['Set up', 'Lock the bench a little more upright than halfway, about 55 degrees. Sit with a light dumbbell on each thigh, feet flat, then lean back until your head, upper back and hips are on it. Lower the weights to hang straight down beside the bench, palms facing forward, thumbs wrapped around the handles.'],
+    ['Curl', 'Bend both elbows to curl the dumbbells toward your shoulders. Keep your palms facing up and your wrists straight. Let your upper arms hang nearly still. Stop before you need to swing your elbows forward, and hold briefly.'],
+    ['Lower', 'Take about two seconds to lower the dumbbells until your arms are almost straight. Stop sooner if the front of your shoulders feels uncomfortable. After your last rep, bring the weights to your thighs before you sit up.'],
   ],
-  lookFor: 'From the side, your upper arms keep pointing at the floor while only your forearms move.',
-  mistake: 'Letting your elbows swing forward, which takes the work off your biceps. Use lighter dumbbells than for a standing curl. Stop if you feel sharp pain, above all at the front of your shoulder.',
+  lookFor: 'From the side, your upper arms stay nearly upright while your forearms swing up and down. Your back stays against the bench.',
+  mistake: 'Swinging your elbows forward to finish the curl, so your shoulders help lift the weights. Use lighter dumbbells than for a standing curl. Stop if you feel pain, especially at the front of your shoulder.',
 
   pose(d) {
     return {

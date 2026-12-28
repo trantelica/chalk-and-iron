@@ -28,7 +28,7 @@ export const lift: Lift = {
     ['Return', 'Take about two seconds to let your arms straighten in front of you. Keep standing tall. After your last rep, step forward until the weights rest on their stack.'],
   ],
   lookFor: 'At the end, your hands are higher than your elbows, and your elbows are out to the sides.',
-  mistake: 'Using too much weight, so you lean back and pull to your chest. Go light enough to finish with your hands beside your forehead. Stop if you feel sharp pain.',
+  mistake: 'Using too much weight, so you lean back and pull to your chest. Go light enough to finish with your hands beside your forehead. Stop if you feel pain.',
 
   pose(d) {
     const C = chestOf(HIP, LEAN);

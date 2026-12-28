@@ -26,7 +26,7 @@ export const lift: Lift = {
     ['Lower', 'Take about two seconds to lower the bar until your arms hang long. Keep your back flat and your hips still. After your last rep, push through your feet and stand tall with the bar close to your legs. Walk it back to the rack and make sure both ends are supported before you let go.'],
   ],
   lookFor: 'From the side, your back stays at the same slope through the whole rep. Your arms and shoulder blades move while your hips and knees stay still.',
-  mistake: 'Standing up a little with each pull to heave the bar. If your back won’t stay still, use less weight. Start light, and stop if you feel sharp pain.',
+  mistake: 'Standing up a little with each pull to heave the bar. If your back won’t stay still, use less weight. Start light, and stop if you feel pain.',
 
   pose(d) {
     const p = holding(HOLD);

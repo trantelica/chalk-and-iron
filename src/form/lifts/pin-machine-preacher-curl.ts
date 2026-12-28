@@ -22,6 +22,7 @@ export const lift: Lift = {
   title: 'Machine preacher curl',
   main: ['biceps'],
   help: ['forearms'],
+  mapNote: 'A muscle under your biceps, the brachialis, helps bend your elbows too.',
   view: { az: 58, el: 14, dist: 3.6, at: [0, 0.8, 0.25] },
   views: [['Angle', 58], ['Side', 90], ['Front', 18], ['Back', 200]],
   ease: true,
@@ -32,12 +33,12 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 2.4, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Set the seat so the backs of your upper arms lie flat on the sloped pad and your elbows line up with the machine’s hinge. Pick a light weight. Sit with your feet flat and your chest close to the pad. Hold the handles palms up, thumbs wrapped around, about shoulder width apart.'],
+    ['Set up', 'With the weights resting on their stack, push the pin all the way in at a light weight. Set the seat so your upper arms lie on the sloped pad and your elbows line up with the machine’s hinge. Keep your feet flat and your chest close to the pad. Hold the handles palms up, thumbs wrapped around.'],
     ['Curl', 'Bend your elbows to bring the handles up toward your shoulders. Keep the backs of your upper arms on the pad and your wrists straight. Stop when your forearms are close to upright, and hold briefly.'],
     ['Lower', 'Take two to three seconds to lower the handles until your arms are almost straight. Don’t let the weight pull them straight. After your last rep, let the weights rest on their stack before you let go.'],
   ],
   lookFor: 'From the side, your upper arms stay flat on the pad from start to finish, and your elbows don’t slide.',
-  mistake: 'Dropping quickly to the bottom, where your elbows are under the most strain. Stop just short of straight. Start light, and stop if you feel sharp pain in your elbow or upper arm.',
+  mistake: 'Dropping the handles quickly or letting the weight pull your elbows straight. Lower smoothly and stop just short of straight. Start light, and stop if you feel pain in your elbow or upper arm.',
 
   pose(d) {
     const o = bending(d);

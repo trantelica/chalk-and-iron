@@ -24,7 +24,7 @@ export const lift: Lift = {
     ['Lower', 'Push your hips back and let your knees soften. Keep the bar close to your thighs and your shins nearly upright. Once the bar clears your knees, bend them more and set the plates down gently. Let them settle before you get tight again or let go.'],
   ],
   lookFor: 'From the side, your back stays flat and the bar goes nearly straight up and down over the middle of your feet.',
-  mistake: 'Rounding your lower back or yanking the bar. Pull your arms straight and get tight first, then push. If your back rounds, use less weight. Start light, and stop if you feel sharp pain.',
+  mistake: 'Rounding your lower back or yanking the bar. Pull your arms straight and get tight first, then push. If your back rounds, use less weight. Start light, and stop if you feel pain.',
 
   pose(d) {
     const u = Math.min(1, d / 0.62);
