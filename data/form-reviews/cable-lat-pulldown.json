@@ -1,0 +1,170 @@
+{
+  "name": "Cable Lat Pulldown",
+  "family": "Pull-up and pulldown",
+  "brief": {
+    "setup": "Seated, thighs under the pad, feet flat. Overhand grip 62 cm wide, about 1.5 times shoulder width. Leaning back 14 degrees throughout.",
+    "range": "From straight arms overhead to the bar just below the collarbone.",
+    "tempo": "Reach 0.6 s, pull down 1.3 s, hold 0.4 s, let it rise 2.1 s.",
+    "claims": [
+      {
+        "claim": "Grip width makes little difference to how hard the lats work, so a medium grip is a fair default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/24662157/"
+      },
+      {
+        "claim": "Letting the shoulder blades move with the pull is a coaching choice, not a safety rule; some teach setting them first",
+        "source": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/"
+      },
+      {
+        "claim": "Lats do most of the work; the mid back, biceps and rear shoulder help",
+        "judgment": true
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 175,
+        "max": 180,
+        "why": "The arms reach fully overhead"
+      },
+      {
+        "number": "upperArmR",
+        "at": 0,
+        "min": 150,
+        "max": 165,
+        "why": "The arms reach fully overhead"
+      },
+      {
+        "number": "upperArmR",
+        "at": 1,
+        "max": 40,
+        "why": "The upper arms travel down to the sides"
+      },
+      {
+        "number": "lean",
+        "min": -14.5,
+        "max": -13.5,
+        "why": "The body holds still"
+      },
+      {
+        "number": "gripWidth",
+        "min": 55,
+        "max": 62.5,
+        "why": "A little wider than the shoulders"
+      },
+      {
+        "number": "bar.y",
+        "at": 1,
+        "min": 101,
+        "max": 103,
+        "why": "Ends just below the collarbone, which is at 102.5 cm"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "seat",
+        "b": "glutes",
+        "upTo": 2.5,
+        "why": "Sitting on it"
+      },
+      {
+        "a": "seat",
+        "b": "hamstrings",
+        "upTo": 2.5,
+        "why": "Sitting on it"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A clip of four squats whose third rep stalls and sinks back partway up",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "2",
+        "severity": "Major",
+        "point": "The elbow closes too far at the bottom (wanted 75 to 85 degrees)",
+        "outcome": "withdrawn",
+        "how": "With this grip and end point the bones allow only about 42 degrees; the reviewer checked the arithmetic and agreed"
+      },
+      {
+        "id": "3",
+        "severity": "Major",
+        "point": "The grip is almost twice shoulder width, but the words say a little wider",
+        "outcome": "changed",
+        "how": "73 cm became 62 cm"
+      },
+      {
+        "id": "5",
+        "severity": "Moderate",
+        "point": "The bar seems to stop too high",
+        "outcome": "changed",
+        "how": "It ends just below the collarbone, in front of the chest"
+      },
+      {
+        "id": "6",
+        "severity": "Moderate",
+        "point": "The body leans back 8 degrees during the pull",
+        "outcome": "changed",
+        "how": "A constant 14 degrees"
+      },
+      {
+        "id": "10",
+        "severity": "Moderate",
+        "point": "\"Shoulder blades down first\" teaches two separate movements",
+        "outcome": "changed",
+        "how": "They now move with the pull, in the words and the drawing"
+      },
+      {
+        "id": "R2-01",
+        "severity": "Moderate",
+        "point": "The arms may not reach fully overhead",
+        "outcome": "changed",
+        "how": "The upper arm starts 152 degrees from the body, with the elbow at 175"
+      },
+      {
+        "id": "R2-02",
+        "severity": "Moderate",
+        "point": "The hands were plain blobs, so palm, thumb and wrist could not be read",
+        "outcome": "changed",
+        "how": "Every hand now has a palm, fingers and a thumb"
+      },
+      {
+        "id": "R3-01",
+        "severity": "Moderate",
+        "point": "The wrists may tilt too far sideways (22 to 23 degrees)",
+        "outcome": "changed",
+        "how": "The bar now crosses the palm slightly diagonally. The reviewer accepts up to 15 degrees; the checks measure 11.5 on the squat and 10.9 on the pulldown"
+      },
+      {
+        "id": "14",
+        "severity": "Minor",
+        "point": "The setup leaves out the feet",
+        "outcome": "changed",
+        "how": "Now: sit with your feet flat"
+      },
+      {
+        "id": "R2-05",
+        "severity": "Minor",
+        "point": "The muscle map lines crowd together",
+        "outcome": "changed",
+        "how": "Each line now meets the middle of its own muscle"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Pass for motion and sequencing, on the video of the sample page. The drawing in the app is the same to the millimeter.",
+    "words": "755369c89689a4ebabb7eb8da1045d1721ab1234b167cc80f2cf8f802c52222b"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -9,6 +9,7 @@ Which AI model and how much thinking effort to use at Chalk and Iron. This is a 
 | Screens and ordinary features | Sonnet 5.5 | Medium |
 | Hard spots: offline sync, the service worker, timers, connector sign-in, database changes and row-level security (who may see which rows) | Opus 5.5 | High |
 | Reviews, and the fresh check after fixes | Opus 5.5 | High |
+| Form demos: the figure and its checks, drawing a lift, running its review (`docs/FORM_DEMOS.md`) | Opus 5.5 or later | High |
 | Documents and mechanical changes | Sonnet 5.5 | Medium |
 
 A piece of work that mixes kinds goes to the higher row, or is split so each part gets its own (for example item 4 of the 17 Dec fix order: the loading screens on Sonnet, the service worker on Opus).
