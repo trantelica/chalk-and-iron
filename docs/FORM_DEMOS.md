@@ -1,6 +1,6 @@
 # Form demos: how they will be built into the app
 
-The plan, agreed by Nate on 28 December 2026, except the details of **Ask for a demo** (Section 5), which he confirms before stage 3. What is built so far is in `docs/NEXT.md`, not here.
+The plan, agreed by Nate on 28 December 2026. What is built so far is in `docs/NEXT.md`, not here.
 
 **The goal:** tap an exercise, see an animated figure do it with correct form, see which muscles work, and read a few short cues. No AI runs inside the app (spec rule 1).
 
@@ -89,39 +89,33 @@ The screen always names the lift being shown ("Showing: Barbell Bench Press"), s
 | Cardio | No Form button |
 | A fault is found in a released demo | It is withdrawn in the next release and goes back to gate 1. A phone that is offline may show the old one until it reconnects |
 
-### Ask for a demo, and the Admin page
+### Ask for a demo: a card in the admin's inbox
 
-Nate wants this feature (28 Dec). The details below are proposed; he confirms them before stage 3.
+Decided by Nate, 28 Dec: a request shows who asked, their contact info, and the exact exercise and equipment, and arrives as a card in an inbox, like a coach's card in Input from Coach.
 
-**What the person does.** They tap **Ask for a demo** on an exercise that has none, a starter lift or one of their own. The app first offers any likely match, since that may be all they need. Otherwise it shows exactly what will be sent (the exercise's name, muscle group and equipment), says that the app's admin will see it, and sends it only if they agree. One request per exercise. They can take it back.
+**Asking.** On an exercise with no demo, the person taps **Ask for a demo**. If there is a likely match, the app offers it first. The screen says their name and email go with the request. One request per exercise; the exercise then says "You asked for this demo" with the date.
 
-**What an admin sees.** A new **Demo requests** list on the Admin page, one line per lift, most asked for first:
+**The card.** Requests are listed at the top of the Admin page, newest first:
 
-| Lift | Asked by | First asked | State | Actions |
-|---|---|---|---|---|
-| Landmine Press (Shoulders, barbell) | 3 people | 28 Dec | Waiting | Making it, Not planned |
+> **Landmine Press**
+> Barbell · Shoulders · added by their coach
+> Asked by Sam Lee, sam@example.com, 28 Dec
+> **Make it** · **Decline**
 
-- Requests for the same lift in different words are counted together, using the same name comparison as the links.
-- The Admin link on Home shows how many new requests are waiting. No phone notification.
-- Every admin sees the list, not only Nate.
+- "Added by" says where the exercise came from: the starter library, the person, a swap or their coach.
+- If several people ask for the same lift, one card lists all of them.
+- The Admin link on Home shows how many cards are waiting, and the admin's phone gets a notification, as with a coach's card.
 
-**What each state means.**
+**Deciding.**
 
-| State | Set by | What the person sees on the exercise |
-|---|---|---|
-| Waiting | The app | "You asked for this demo" with the date |
-| Making it | An admin | "This demo is being made" |
-| Not planned | An admin | "No demo is planned for this one" |
-| Ready | The app, when a matching demo opens to friends | The Form button works. Anyone else with a matching exercise gets it too, including ones added long before |
+| Card | What the person sees on the exercise |
+|---|---|
+| Waiting | "You asked for this demo" with the date |
+| **Make it** | "This demo is being made" |
+| **Decline**, with an optional one-line reason | "No demo is planned for this one", and the reason |
+| Ready (set by the app when a matching demo opens to friends) | The Form button works. Anyone else with a matching exercise gets it too, including ones added long before |
 
-**Admin does not start the work.** The app has no AI, so no button there can make a demo. **Copy requests** gives Nate a ready-to-paste list for a building session, the way Admin already does for invites. The lift then goes through the same gates as any other.
-
-**Privacy.** Admin promises today that an admin sees no one's training data, and the sign-up note says an admin sees only name, email and date joined. A request is the first thing from someone's library an admin could see, so:
-
-- only the three facts above are sent, only when the person taps, and never their note, workouts, weights or history;
-- the list shows how many people asked, not who (Nate to confirm). The database does know, because each request is stored under the person's account so they can see its state and take it back;
-- the sign-up note, the Admin page's own line and the spec are reworded in the same change, so the promise stays true;
-- deleting an account deletes its requests.
+**Make it does not draw the lift.** The app has no AI. It puts the lift on the to-make list, and **Copy list** gives Nate the lifts, without names, to paste into a building session. The lift then goes through the same gates as any other.
 
 The user's own AI coach can help choose a match later (stage 5). It can never create or approve a demo, or send a request.
 
@@ -141,7 +135,7 @@ One at a time. Each ends with its tests passing and Nate's yes.
 |---|---|---|
 | 1. Foundation | The figure, the measuring checks, the review records and the release block, with the 3 sample lifts moved in and checked again | A lift with no passing record cannot ship |
 | 2. The Form screen | The button and screen on the phone and in the planner, visible only to Nate | It runs smoothly on Nate's iPhone, online and offline |
-| 3. New exercises | Likely matches, saved choices, **Ask for a demo**, the Admin list of requests, the reworded privacy lines (database change) | Every case in Section 5 passes a test, including on exercises saved before this change |
+| 3. New exercises | Likely matches, saved choices, **Ask for a demo**, the admin's request cards (database change) | Every case in Section 5 passes a test, including on exercises saved before this change |
 | 4. Core lifts, opened to friends | The 3 sample lifts open first, once Nate is happy with them. Then the other 39 core lifts, three at a time | Each has a passing record and Nate's yes |
 | 5. Decide what's next | The other 185 by request and real use, and the user's AI coach helping with matching | Nate's call |
 

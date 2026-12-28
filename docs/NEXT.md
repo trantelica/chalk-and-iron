@@ -46,7 +46,12 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Decided, not yet built
 
-- **Form demos** (Nate, 28 Dec: plan agreed, no building yet): an animated figure showing correct form for an exercise. Plan: `docs/FORM_DEMOS.md`. Nothing is in the app. Three sample lifts (squat, one-arm row, lat pulldown) exist outside the repository, on a private page of Nate's. Next: stage 1, the foundation, when Nate says to start. Nate to confirm before stage 3: how **Ask for a demo** reaches the Admin page (Section 5 there).
+- **Form demos** (Nate, 28 Dec: plan agreed, no building yet): an animated figure showing correct form for an exercise. Plan: `docs/FORM_DEMOS.md`. Nothing is in the app. Three sample lifts (squat, one-arm row, lat pulldown) exist outside the repository, on a private page of Nate's. Next: stage 1, the foundation, when Nate says to start.
+- **Usage on the Admin page** (Nate, 28 Dec: yes; its own piece of work, not started). For each account, Admin shows when it was last used, days used in the last 30, sign-ins, workouts finished (all, and in the last 30 days) and the last workout's date. Counts and dates only.
+  - The app records none of the use or sign-in figures today, so those start on the day this ships. Workouts can be counted back to the start, from the sessions already saved.
+  - Sign-ins will stay low because a phone stays signed in, so "last used" and "days used" are the figures to watch. A use counts when the app is opened with a connection.
+  - Needs one small new table (one row per person per day) and a new version of `admin_list_accounts`, so a migration Nate runs first.
+  - The same change rewords the Join page's line that the admin sees only name, email and join date, the Admin page's own line, and `docs/SPEC.md` Sections 2 and 5, which this makes untrue.
 - **Fix order from the 17 Dec review** (four reviews: code, documents, speed, use; Nate agreed the order, 17 Dec). One pull request each, Nate's go-ahead before each:
   - How this list runs (Nate, 18 Dec): one item open at a time; the next starts only when the current one is merged and its iPhone checks pass. A fault found in work just built is fixed inside that item before moving on (for example 3c, below). A new idea is written into this list at a place Nate approves and is not started right away (for example item 7).
   1. Workout screen fits: **done** (#129).
