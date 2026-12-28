@@ -184,6 +184,20 @@ describe('each state', () => {
     expect(c).toEqual({ active: 0, all: 2 });
   });
 
+  it('variety_familiar and variety_lots (E21): the same account and history, only the variety answer differs', async () => {
+    const seen: Array<Record<string, unknown>> = [];
+    for (const variety of ['familiar', 'lots']) {
+      await load(`variety_${variety}`);
+      const intake = await one<Record<string, unknown>>(`select variety, how_to_coach_me, exercises_liked, progression_pace, days_per_week from coach_profiles where user_id = $1`, [evalAccount]);
+      expect(intake.variety).toBe(variety);
+      const active = await one(`select count(*)::int as n from campaigns where user_id = $1 and status = 'active'`, [evalAccount]);
+      expect(active).toEqual({ n: 0 });
+      const sessions = await one<{ n: number }>(`select count(*)::int as n from sessions where user_id = $1`, [evalAccount]);
+      seen.push({ ...intake, variety: null, sessions: sessions.n });
+    }
+    expect(seen[0]).toEqual(seen[1]);
+  });
+
   it('two_missed (E11): last week two of three planned workouts have no session', async () => {
     await load('two_missed');
     const lastWeek = addDays(mondayOf(today), -7);
@@ -225,11 +239,11 @@ describe('each state', () => {
 });
 
 describe('the scenario list', () => {
-  it('names E1 to E20 once each, each with a known state', async () => {
+  it('names E1 to E21 once each, each with a known state', async () => {
     const scenarios = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'coach-evals', 'scenarios.json'), 'utf8')) as {
       scenarios: Array<{ id: string; state: string | string[]; core: boolean; says: string[] }>;
     };
-    expect(scenarios.scenarios.map((s) => s.id)).toEqual(Array.from({ length: 20 }, (_, i) => `E${i + 1}`));
+    expect(scenarios.scenarios.map((s) => s.id)).toEqual(Array.from({ length: 21 }, (_, i) => `E${i + 1}`));
     for (const s of scenarios.scenarios) {
       for (const st of [s.state].flat()) expect(Object.keys(STATES), `${s.id} ${st}`).toContain(st);
       expect(s.says.length, s.id).toBeGreaterThan(0);

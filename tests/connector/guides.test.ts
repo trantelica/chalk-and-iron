@@ -11,6 +11,7 @@ import {
   allGuides, countWords, findGuide, GUIDE_BEFORE, GUIDE_DIR_PARTS, GUIDE_WORD_LIMIT, guideDir, guidesRequired, parseGuide, readGuides,
 } from '@/server/connector/guides';
 import { callTool, type Deps } from '@/server/connector/mcp';
+import { VARIETY } from '@/rules/coach-intake';
 import nextConfig from '../../next.config';
 
 const TOPICS = ['after_decline', 'campaign_design', 'intake', 'ontology', 'today_change', 'weekly_checkin', 'workout_design'];
@@ -83,6 +84,18 @@ describe('the guide files', () => {
         const block = part.slice(part.indexOf(b)).split('\n- ')[0];
         expect(block, `${topic}: ${b.slice(0, 50)}`).toMatch(/\((?:[^)]*)(ACSM 2009|PAG 2018|NSCA|Judgement)[^)]*\)/);
       }
+    }
+  });
+
+  // Nate, 28 Dec 2026: the intake asks for variety, so the guides must say what each answer means,
+  // evenly, with no answer favored and the user's own words first.
+  it('campaign_design and workout_design say what every variety answer means', () => {
+    for (const topic of ['campaign_design', 'workout_design']) {
+      const line = findGuide(topic)!.text.split('\n').find((l) => l.startsWith('- **Variety.**')) ?? '';
+      expect(line, topic).toContain("the user's own words win");
+      const said = { familiar: 'Familiar:', some: 'Some:', lots: 'Lots:' } as Record<string, string>;
+      for (const [value] of VARIETY) expect(line, `${topic}: ${value}`).toContain(said[value]);
+      expect(line, topic).toContain('No answer: ask.');
     }
   });
 
