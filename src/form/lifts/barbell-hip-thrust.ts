@@ -37,11 +37,11 @@ export const lift: Lift = {
     const chest = EDGE.clone().addScaledVector(C0.y, -0.13).addScaledVector(C0.z, 0.139);
     const hip = chest.clone().sub(chestOf(V(0, 0, 0), lean).o);
     const leg: Pose['leg'] = both((s) => ({ ankle: V(s * ANKLE.x, ANKLE.y, ANKLE.z), pole: V(s * 0.19, 1, 0.3), toe: toeDir(s, 18) }));
-    // The bar lies in the crease between the belly and the thighs.
+    // The padded bar rests in the crease between the belly and the thighs, and settles onto the hips as the crease opens.
     const flat = Math.hypot(ANKLE.y - hip.y, ANKLE.z - hip.z);
     const toKnee = Math.atan2(ANKLE.y - hip.y, ANKLE.z - hip.z) + Math.acos(flat / (2 * 0.417));
     const crease = V(0, Math.sin(toKnee), Math.cos(toKnee)).add(C0.y).addScaledVector(C0.z, 0.25).normalize();
-    const bar = hip.clone().addScaledVector(crease, lerp(0.21, 0.174, d));
+    const bar = hip.clone().addScaledVector(crease, 0.144 + 0.063 * (1 - d) ** 2.7);
     return {
       hip, pelvis: lean, chest: lean, head: lerp(-18, -48, d), at: { bar },
       arm: both((s) => ({ hand: V(s * 0.33, bar.y, bar.z), pole: V(s, -0.3, -0.5), girdle: [0, -0.01, 0], front: V(0, 1, 0), over: C0.z.clone() })),

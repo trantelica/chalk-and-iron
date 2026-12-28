@@ -45,7 +45,7 @@ export const lift: Lift = {
       const elbow = elbowOf(shoulderIn(C, s, GIRDLE), hand, V(s * 0.35, -1, 0));
       return { hand, elbow, girdle: GIRDLE, thumb: across(V(0, 1, 0), elbow, hand), over: V(s, 0, 0) };
     });
-    return { hip, pelvis: 1, chest: 1, head: 0, arm, leg: both((s) => ({ ...foot(s, d), pole: V(s * 0.05, 0, 1) })), at: { yoke: at(C, 0, 0.3235, 0) } };
+    return { hip, pelvis: 1, chest: 1, head: 0, arm, leg: both((s) => ({ ...foot(s, d), pole: V(s * 0.05, 0, 1) })), at: { yoke: at(C, 0, 0.322, 0) } };
   },
   gear(m) {
     const step = group(box(0.62, STEP, 0.24, m.frame, 0, STEP / 2, BALL_Z + 0.123));

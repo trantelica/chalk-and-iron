@@ -24,7 +24,7 @@ const padAt = (turn: number) => PIVOT.clone().add(V(0, Math.sin(turn), -Math.cos
 function padOn(d: number) {
   const o = both((s) => ({ hand: V(s * 0.2, 0.9, 0) }));
   const F = skeleton({ hip: HIP, pelvis: LEAN, chest: LEAN, head: 0, arm: o, leg: both((s) => ({ ...foot(s, d), pole: V(s * 0.05, 1, 0.5) })) });
-  const p = at(F.TL, 0, 0.35, 0.107).setX(0);
+  const p = at(F.TL, 0, 0.35, 0.105).setX(0);
   return Math.atan2(p.y - PIVOT.y, PIVOT.z - p.z);
 }
 
@@ -61,7 +61,9 @@ export const lift: Lift = {
     return { hip: HIP.clone(), pelvis: LEAN, chest: LEAN, head: 4, arm, leg: both((s) => ({ ...foot(s, d), pole: V(s * 0.05, 1, 0.5) })), at: { pad: padAt(turn) } };
   },
   gear(m) {
-    const seat = stool(m, SEAT + 0.012, HIP.z - 0.03, 0.26, 0.38);
+    // The back of the seat stands a little higher, so the hips stay held as the thighs rise off the front.
+    const seat = stool(m, SEAT + 0.013, HIP.z - 0.03, 0.26, 0.38);
+    seat.add(box(0.38, 0.03, 0.115, m.pad, 0, SEAT + 0.0065, HIP.z - 0.1025));
     const step = group(box(0.5, STEP, 0.22, m.frame, 0, STEP / 2, 0.313), box(0.07, 0.05, 1.1, m.frame, 0, 0.025, 0.2));
     const post = group(box(0.07, PIVOT.y, 0.07, m.frame, 0, PIVOT.y / 2, PIVOT.z), put(cyl(0.05, 0.12, m.iron, 'x', 24), 0, PIVOT.y, PIVOT.z));
     const lever = group(box(0.05, 0.05, REACH - 0.06, m.steel, 0, 0.055, -(REACH - 0.06) / 2), box(0.4, 0.07, 0.13, m.pad, 0, 0, -REACH));

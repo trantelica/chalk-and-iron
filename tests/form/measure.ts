@@ -71,24 +71,19 @@ export function numbersAt(rig: Rig, p: Pose): Record<string, number> {
 
 // ---- gaps
 
-/** Points all over a part's surface, close enough together that nothing slips between them. */
-function surface(root: Object3D): Vector3[] {
+/** Points all over one piece's surface, close enough together that nothing slips between them, as the piece itself sees them. */
+function surface(m: Mesh): Vector3[] {
+  const geo = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry) as BufferGeometry;
+  const at = geo.attributes.position;
   const pts: Vector3[] = [];
-  const inv = new Matrix4().copy(root.matrixWorld).invert();
-  root.traverse((o) => {
-    const m = o as Mesh;
-    if (!m.isMesh) return;
-    const geo = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry) as BufferGeometry;
-    const at = geo.attributes.position;
-    const local = new Matrix4().multiplyMatrices(inv, m.matrixWorld);
-    for (let i = 0; i < at.count; i += 3) {
-      const [a, b, c] = [0, 1, 2].map((j) => new Vector3().fromBufferAttribute(at, i + j).applyMatrix4(local));
-      const n = Math.min(80, Math.ceil(Math.max(a.distanceTo(b), b.distanceTo(c), a.distanceTo(c)) / 0.012));
-      for (let u = 0; u <= n; u++) for (let v = 0; v <= n - u; v++) pts.push(a.clone().multiplyScalar(1 - (u + v) / Math.max(1, n)).addScaledVector(b, u / Math.max(1, n)).addScaledVector(c, v / Math.max(1, n)));
-    }
-  });
+  for (let i = 0; i < at.count; i += 3) {
+    const [a, b, c] = [0, 1, 2].map((j) => new Vector3().fromBufferAttribute(at, i + j).applyMatrix4(m.matrixWorld));
+    const n = Math.min(80, Math.ceil(Math.max(a.distanceTo(b), b.distanceTo(c), a.distanceTo(c)) / 0.012));
+    for (let u = 0; u <= n; u++) for (let v = 0; v <= n - u; v++) pts.push(a.clone().multiplyScalar(1 - (u + v) / Math.max(1, n)).addScaledVector(b, u / Math.max(1, n)).addScaledVector(c, v / Math.max(1, n)));
+  }
   const seen = new Set<string>();
-  return pts.filter((p) => { const k = `${Math.round(p.x * 250)},${Math.round(p.y * 250)},${Math.round(p.z * 250)}`; return seen.has(k) ? false : seen.add(k); });
+  const inv = new Matrix4().copy(m.matrixWorld).invert();
+  return pts.filter((p) => { const k = `${Math.round(p.x * 250)},${Math.round(p.y * 250)},${Math.round(p.z * 250)}`; return seen.has(k) ? false : seen.add(k); }).map((p) => p.applyMatrix4(inv));
 }
 
 /** How far a point is from a tube's skin, in meters. Below zero is inside. */
@@ -162,7 +157,13 @@ export function measure(lift: Lift): Measured {
   const lowest = { body: Infinity, gear: Infinity };
   const first = lift.pose(0);
   placeAt(rig, lift, 0);
-  const parts = Object.entries(rig.gear!.parts).map(([name, o]) => ({ name, o, pts: surface(o), was: '', now: [] as Vector3[], box: new Box3() }));
+  // Piece by piece, because a part's pieces can move on their own: the foot plate of a leg press, or a thigh pad on its arm.
+  rig.gear!.root.updateMatrixWorld(true);
+  const parts = Object.entries(rig.gear!.parts).flatMap(([name, part]) => {
+    const pieces: Mesh[] = [];
+    part.traverse((o) => { if ((o as Mesh).isMesh) pieces.push(o as Mesh); });
+    return pieces.map((o) => ({ name, o, pts: surface(o), was: '', now: [] as Vector3[], box: new Box3() }));
+  });
   const box = new Box3();
   for (let i = 0; i <= MOMENTS; i++) {
     const depth = i / MOMENTS;
