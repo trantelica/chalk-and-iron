@@ -7,6 +7,10 @@
     "tempo": "Ready 0.7 s, curl down 1.5 s, hold 0.4 s, return 2.1 s.",
     "claims": [
       {
+        "claim": "With the fists beside the head and the palms facing in, the thumbs point back, toward the knots of the rope",
+        "judgment": true
+      },
+      {
         "claim": "The abs bring the ribs toward the hips by rounding the back",
         "judgment": true
       },
@@ -41,8 +45,8 @@
       {
         "number": "hipHeight",
         "min": 44,
-        "max": 50,
-        "why": "The hips stay at the same height"
+        "max": 45,
+        "why": "The hips stay at the same height, and the knees rest on the mat: 1 cm higher and they hover over it"
       },
       {
         "number": "elbowR",
@@ -57,13 +61,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 sinks back partway. It named every fault, and called every matching pair the same",
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 sinks back partway. It named every fault, and called every matching pair the same. Third review (29 Dec), run the same way. Round 1: recording A, rep 4 takes half the time, then waits. Round 2: none, the two recordings were the same. It named every fault again",
       "found": true
     },
     "points": [
@@ -87,11 +92,53 @@
         "point": "Two label lines cross on the map",
         "outcome": "changed",
         "how": "They no longer cross"
+      },
+      {
+        "id": "S3-HAND",
+        "severity": "Major",
+        "point": "Found by us after Nate's note on the barbell curl: each arm carried the other arm's hand, with the thumbs forward along the rope",
+        "outcome": "changed",
+        "how": "The thumbs now point back toward the knots, and the words say so. The rope and the grip did not move; the reviewer confirmed each hand at five moments"
+      },
+      {
+        "id": "S3-KC-03",
+        "severity": "Moderate",
+        "point": "The knees may not touch the mat",
+        "outcome": "changed",
+        "how": "They were 1.2 cm above it. The body is lower and both knees rest on it for the whole rep"
+      },
+      {
+        "id": "S3-KC-02",
+        "severity": "Minor",
+        "point": "The rope turns a sharp corner at the fist",
+        "outcome": "kept by agreement",
+        "how": "Appearance only, and the other rope lifts share it. It is on the list of later improvements"
+      },
+      {
+        "id": "S3-KC-04",
+        "severity": "Minor",
+        "point": "The knees and elbows are more bent than the reviewer prefers",
+        "outcome": "kept by agreement",
+        "how": "The pose is achievable and steady"
+      },
+      {
+        "id": "S3-KC-05",
+        "severity": "Minor",
+        "point": "\"Only your back curls\" is a little too absolute",
+        "outcome": "kept by agreement",
+        "how": "The hips do stay in the same place, and the short sentence points a beginner at the right thing"
+      },
+      {
+        "id": "S3-KC-06",
+        "severity": "Minor",
+        "point": "The figure could be larger in the side and front views",
+        "outcome": "kept by agreement",
+        "how": "Showing the whole cable tells people where the pull comes from"
       }
     ],
     "verdict": "pass",
-    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
-    "words": "115478d86e4463f8f5a6ed511a8c3d7a44175c5f6fe7e1871b2392fbc6b8dbf1"
+    "reason": "It had the same fault that Nate found in the barbell curl. Fixed, then reviewed again in a new chat. Passed in round 2 of that third review on this drawing, these words and a recording of the real Show Me screen. No Critical, Major or Moderate point is open. It judged against a standard it wrote before seeing the lift.",
+    "words": "71ff2789dfcbf072c4300b3d8685730c4777720394fcd850653c044eef0caea0"
   },
   "nate": {
     "openToEveryone": null

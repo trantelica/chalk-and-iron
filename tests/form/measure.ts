@@ -4,6 +4,7 @@
 import { Box3, Matrix4, Mesh, Quaternion, Vector3, type BufferGeometry, type CylinderGeometry, type Object3D } from 'three';
 import { LEN, SIDES, deg, plantedAt, type Frames, type Pose, type Side } from '@/form/figure';
 import type { Tube } from '@/form/body';
+import type { Hand } from '@/form/gear';
 import type { Lift } from '@/form/lift';
 import { momentAt, repSeconds } from '@/form/lift';
 import { Rig } from '@/form/rig';
@@ -175,6 +176,14 @@ function roundAbout(o: Mesh): Vector3 | undefined {
 /** The angle between two lines, whichever way along them: 0 to 90. */
 const between = (a: Vector3, b: Vector3) => { const x = deg(a.angleTo(b)); return Math.min(x, 180 - x); };
 
+/** Which hand is drawn, from where its thumb is: 1 left, -1 right. Seen from the back with the knuckles up, a left thumb is on the right. */
+function drawnAs(h: Hand): number {
+  const turn = h.root.getWorldQuaternion(new Quaternion());
+  const [up, back] = [new Vector3(0, 1, 0), new Vector3(0, 0, 1)].map((v) => v.applyQuaternion(turn));
+  const thumb = new Box3().setFromObject(h.thumb).getCenter(new Vector3()).sub(h.root.getWorldPosition(new Vector3()));
+  return Math.sign(thumb.dot(up.cross(back)));
+}
+
 /** The fastest turn of one thing, in degrees a second, and when in the rep. */
 export interface Turn { what: string; fastest: number; depth: number }
 
@@ -183,6 +192,8 @@ export interface Measured {
   turns: Turn[];
   /** Per hand holding a handle: the most the handle turns inside the fist during the rep, and the most it strays from running straight across it, and how far in cm the fist comes off it. */
   handles: { side: Side; turns: number; off: number; away: number; depth: number }[];
+  /** Moments when an arm carries the other arm's hand, or its palm faces the wrong way. */
+  wrongHands: number;
   /** Hands that grip with nothing in them. */
   empty: number;
   /** At nine evenly spaced depths, 0 to 1. */
@@ -204,6 +215,7 @@ export function measure(lift: Lift): Measured {
   const range: Measured['range'] = {};
   let limbError = 0;
   let footSlip = 0;
+  let wrongHands = 0;
   const lowest = { body: Infinity, gear: Infinity };
   const first = lift.pose(0);
   placeAt(rig, lift, 0);
@@ -224,8 +236,9 @@ export function measure(lift: Lift): Measured {
       if (i % (MOMENTS / 8) === 0) (numbers[k] ??= []).push(v);
     }
     const F = rig.F;
-    for (const [k] of SIDES) {
+    for (const [k, s] of SIDES) {
       const a = p.arm[k];
+      if (rig.hands[k].wrong || drawnAs(rig.hands[k]) !== s) wrongHands++;
       limbError = Math.max(limbError,
         Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(a.hand) - (a.flat || a.knuckles ? LEN.wrist : LEN.fore)),
         Math.abs(F[`T${k}`].o.distanceTo(F[`S${k}`].o) - LEN.thigh), Math.abs(F[`S${k}`].o.distanceTo(p.leg[k].ankle) - LEN.shin));
@@ -303,6 +316,6 @@ export function measure(lift: Lift): Measured {
     if (i > 1) topAcceleration = Math.max(topAcceleration, q.clone().addScaledVector(track[i - 1][j], -2).add(track[i - 2][j]).length() * HZ * HZ);
   });
   rig.dispose();
-  return { turns: [...spin.values()].sort((a, b) => b.fastest - a.fastest), handles: held.map(({ side, turns, off, away, depth }) => ({ side, turns, off, away, depth })), empty, numbers, range, limbError: limbError * 1000, topSpeed, topAcceleration, footSlip: footSlip * 100, lowest: { body: cm(lowest.body), gear: cm(lowest.gear) }, gaps: gaps.done(MOMENTS + 1) };
+  return { turns: [...spin.values()].sort((a, b) => b.fastest - a.fastest), handles: held.map(({ side, turns, off, away, depth }) => ({ side, turns, off, away, depth })), empty, wrongHands, numbers, range, limbError: limbError * 1000, topSpeed, topAcceleration, footSlip: footSlip * 100, lowest: { body: cm(lowest.body), gear: cm(lowest.gear) }, gaps: gaps.done(MOMENTS + 1) };
 }
 const joints = (F: Frames) => Object.values(F).map((f) => f.o);

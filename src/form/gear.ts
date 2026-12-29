@@ -93,17 +93,20 @@ export function dumbbell(m: Materials, size = 1) {
   return db;
 }
 
-/** The hands: a grip and a flat palm, one of which shows. x runs along the bar toward the thumb, y from wrist to knuckles, z out of the back of the hand. */
+/** The hands: a grip and a flat palm, one of which shows. x runs along the bar (toward the thumb on a left hand, away from it on a right one), y from wrist to knuckles, z out of the back of the hand. */
 export class Hand {
   readonly root = new Group();
   /** How far a gripping hand tilts sideways from the forearm, in degrees; + is toward the little finger. */
   wrist = 0;
   private readonly grip = new Group();
   private readonly flat = new Group();
-  private readonly thumb = new Group();
+  /** The recipe asked for a thumb, knuckles and back of the hand that only the other arm's hand has. */
+  wrong = false;
+  readonly thumb = new Group();
   private readonly spread = new Group();
 
-  constructor(mat: Material) {
+  /** `side` is 1 for the left hand and -1 for the right. It is fixed here: a hand can never be drawn as the other one. */
+  constructor(mat: Material, private readonly side: 1 | -1) {
     const tube = (pts: number[][], r: number) => rod(pts.map(([x, y, z]) => V(x, y, z)), r, mat, 20, 10);
     const blob = (x: number, y: number, z: number, sx: number, sy = sx, sz = sx) => { const m = mesh(new SphereGeometry(1, 20, 16), mat, x, y, z); m.scale.set(sx, sy, sz); return m; };
     this.grip.add(blob(0, -0.026, 0.021, 0.043, 0.046, 0.017), blob(0, -0.056, 0.008, 0.029, 0.026, 0.022));
@@ -120,6 +123,7 @@ export class Hand {
     });
     this.spread.add(tube([[0.022, 0.012, -0.006], [0.052, 0.035, -0.008], [0.068, 0.066, -0.012]], 0.0112), blob(0.068, 0.066, -0.012, 0.0112));
     this.flat.add(this.spread);
+    this.thumb.scale.x = this.spread.scale.x = side;
     this.root.add(this.grip, this.flat);
   }
   set(o: Vector3, thumbWay: Vector3, knuckles: Vector3, back: Vector3, open: boolean): void {
@@ -128,15 +132,15 @@ export class Hand {
     const x = thumbWay.clone().normalize();
     const y = knuckles.clone().addScaledVector(x, -knuckles.dot(x)).normalize();
     const z = x.clone().cross(y);
+    // A left hand has its back on this side and a right hand on the other.
+    this.wrong = z.dot(back) * this.side <= 0;
     // A bar can cross the palm a little diagonally, so the wrist takes only about half of the forearm's slant.
     const slant = Math.asin(Math.max(-1, Math.min(1, knuckles.dot(x))));
     const give = open ? 0 : Math.max(-0.21, Math.min(0.21, slant * 0.5));
     x.applyAxisAngle(z, -give);
     y.applyAxisAngle(z, -give);
     this.wrist = deg(slant - give);
-    const flip = z.dot(back) < 0 ? -1 : 1;
-    if (flip < 0) { x.negate(); z.negate(); }
-    this.thumb.scale.x = this.spread.scale.x = flip;
+    if (this.side < 0) { x.negate(); z.negate(); }
     this.root.position.copy(o);
     this.root.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(x, y, z));
   }

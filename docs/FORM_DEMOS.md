@@ -50,7 +50,7 @@ Every lift goes through these gates in order.
 This is the process that worked on the samples. The reviewer is a different AI from the builder: a review project in Nate's own ChatGPT. A variant such as Smith Machine Bench Press gets its own review and its own verdict. It does not inherit a pass from the barbell version.
 
 1. **Blind standard.** The reviewer writes its own standard for the lift before seeing ours.
-2. **Packet.** It gets five moments of the lift in three views, both hands close up at the same five moments, the measured numbers, and every word shown on screen.
+2. **Packet.** It gets five moments of the lift in three views, both hands close up at the same five moments and again from the thumb side, the measured numbers, and every word shown on screen.
 3. **Attack.** It ranks what is wrong as Critical, Major, Moderate or Minor.
 4. **Negotiate.** Each point is accepted, rejected or countered, with reasons. Either side can concede.
 5. **Fix and measure again,** in as many rounds as it takes until both sides agree (Nate, 28 Dec).
@@ -295,6 +295,14 @@ For the agent that draws lifts. The code is listed in `docs/CODE_MAP.md`, "Form 
 - Words must name the exact place to stop. "Near your knees" makes people stop short. The reviewer adds the other half: say when to stop sooner too, before something goes wrong and not after.
 - A rack drawn into a repeating rep hides the lifter. The words cover getting the bar out and back.
 - The numbers sent to the reviewer now name each contact that is allowed and its limit, so it does not have to take the builder's word for it.
+
+**What Nate's second look taught** (29 Dec): he approved all but one, and sent the barbell curl back because the thumbs were on the wrong side of the hands.
+
+- Each arm was carrying the other arm's hand. The palms faced the right way and the bar sat right, so every check passed, and the reviewer passed it too. The same fault was in Cable Kneeling Crunch, which Nate had approved.
+- A hand is now made for its arm (`Hand` in `gear.ts`) and can never be drawn as the other one. `measure` checks both hands at every depth on every lift ("each arm's own hand", limit 0): the thumb is where that arm's thumb belongs, and the palm faces the way the recipe asks.
+- The hand pictures now add each hand up close from its thumb side, with the rest of the body left out. From the outside, a wrong hand looks right.
+- Ask the reviewer about the left and the right hand separately: where the thumb, the palm, the knuckles and the back of the hand are, and whether it is truly that arm's hand.
+- The reviewer also asked whether the crunch's knees touch the mat. They were 1.2 cm above it. The checks look for what presses too far, not for what should touch and does not, so look at whatever carries the body.
 
 **The 39 lifts in 13 batches**
 

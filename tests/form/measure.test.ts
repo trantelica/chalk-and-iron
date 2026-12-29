@@ -34,6 +34,8 @@ describe('a planted fault is caught', () => {
   it('a handle at a slant through the fist', async () => expect(await planted('pin-machine-standing-calf-raise', () => {}, (g) => { g.parts.handles.children[0].quaternion.identity(); })).toMatch(/handle across the fist/));
   it('a hand closed on nothing', async () => expect(await planted('pin-machine-standing-calf-raise', () => {}, (g) => { g.parts.handles.position.y -= 0.3; })).toMatch(/empty hands/));
   it('a bar that leaves the hands', async () => expect(await planted('barbell-curl', (p, d) => { p.at!.bar.y += 0.03 * d; })).toMatch(/handle leaves the hand/));
+  // The thumbs of the barbell curl, found by Nate, and of the kneeling crunch: each arm had carried the other one's hand.
+  it("the other arm's hand", async () => expect(await planted('cable-kneeling-crunch', (p) => arms(p, (a) => { a.thumb!.negate(); }))).toMatch(/each arm's own hand/));
   it('a rounding back', async () => expect(await planted('barbell-back-squat', (p, d) => { p.chest += 15 * d; })).toMatch(/spineBend/));
 });
 
