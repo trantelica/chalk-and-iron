@@ -95,7 +95,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   vocabulary: VocabTerm[]; todayWorkout: TodayWorkout | null; startToday: boolean;
   /** What the tour and tips decide from (design Section 14); null when the account could not be read. */
   introFacts: IntroFacts | null;
-  /** Show Me is for the admin only until lifts open to everyone (docs/FORM_DEMOS.md stage 4). */
+  /** The admin also sees the form demos that are not open to everyone yet (docs/FORM_DEMOS.md Section 3). */
   isAdmin: boolean;
 }) {
   // Exercises made by a swap on this phone, kept here until the account's library has them.

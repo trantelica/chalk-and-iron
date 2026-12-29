@@ -1,6 +1,6 @@
 // Show Me (docs/FORM_DEMOS.md stage 2) in a real browser against Supabase's
-// local version: the button on the workout screen and in the planner, only for
-// the admin; the demo itself; an exercise with none; and no signal. How it
+// local version: the button on the workout screen and in the planner, for
+// everyone; the demo itself; an exercise with none; and no signal. How it
 // looks and moves on an iPhone is on the checklist in docs/SETUP.md (step DC).
 import { expect, test, type Page } from '@playwright/test';
 import { profileRow, register, sql } from './helpers';
@@ -26,7 +26,7 @@ async function start(page: Page, name: string) {
 const button = (page: Page) => page.getByRole('button', { name: 'Show Me', exact: true });
 const screen = (page: Page) => page.getByRole('dialog', { name: /^Show Me/ });
 
-test('anyone: no +0:15 or Skip rest, the next set can be logged while resting, and no Show Me yet', async ({ page }) => {
+test('anyone: no +0:15 or Skip rest, the next set can be logged while resting, and Show Me plays the demo', async ({ page }) => {
   await person(page, 'Friend Fay', false);
   await start(page, 'Barbell Back Squat');
   await page.getByLabel('Weight in lb').fill('135');
@@ -37,8 +37,12 @@ test('anyone: no +0:15 or Skip rest, the next set can be logged while resting, a
   await expect(dial.locator('.dial-tab')).toHaveText(/^Rest \d+:\d\d$/);
   await expect(page.getByRole('button', { name: 'Skip rest' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: '+0:15' })).toHaveCount(0);
-  await expect(button(page)).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Add a set' })).toBeVisible();
+  await button(page).click();
+  await expect(screen(page).getByRole('heading', { name: 'Barbell Back Squat' })).toBeVisible();
+  await expect(screen(page).locator('.show-figure canvas')).toBeVisible({ timeout: 30000 });
+  await screen(page).getByRole('button', { name: 'Return to workout' }).last().click();
+  await expect(screen(page)).toHaveCount(0);
   // A first time on this lift, so the weight box is empty again for the second set.
   await page.getByLabel('Weight in lb').fill('140');
   await page.getByRole('button', { name: 'Log set' }).click();

@@ -139,7 +139,7 @@ One at a time. Each ends with its tests passing and Nate's yes.
 | 1. Foundation | The figure, the measuring checks, the review records and the release block, with the 3 sample lifts moved in and checked again | A lift with no passing record cannot ship |
 | 2. The Show Me screen | The button and screen on the phone and in the planner, visible only to Nate | It runs smoothly on Nate's iPhone, online and offline |
 | 3. New exercises | Likely matches, saved choices, **Ask for a demo**, the admin's request cards (database change) | Every case in Section 5 passes a test, including on exercises saved before this change |
-| 4. Core lifts, opened to friends | The 3 sample lifts open first, once Nate is happy with them. Then the other 39 core lifts (Section 9) | Each has a passing record and Nate's yes |
+| 4. Core lifts, opened to friends | All 42 open together (Nate, 29 Dec; the plan had been the 3 samples first) | Each has a passing record and Nate's yes |
 | 5. Decide what's next | The other 185 by request and real use, and the user's AI coach helping with matching | Nate's call |
 | 6. Guided lessons | A **Step by step** tab in Show Me for four barbell lifts (below). It follows stage 4 and does not wait for stage 5 | Each lesson has a passing record and Nate's yes, and someone new to squats has tried the first one |
 

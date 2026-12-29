@@ -82,8 +82,9 @@ describe('the block itself, on a copy of the squat', () => {
     expect(check({ record: r })).toContain('a claim needs a source');
   });
   it("opens to everyone only with Nate's yes", () => {
-    expect(check({ release: 'everyone' })).toContain("Nate's yes to open it is not on record");
     const r = record();
+    r.nate.openToEveryone = null;
+    expect(check({ release: 'everyone', record: r })).toContain("Nate's yes to open it is not on record");
     r.nate.openToEveryone = '2026-12-31';
     expect(check({ release: 'everyone', record: r })).toBe('');
   });
