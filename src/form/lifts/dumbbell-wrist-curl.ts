@@ -25,11 +25,11 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 1.7, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Sit on the end of a bench, feet flat, about shoulder width apart. Hold a light dumbbell in each hand. Rest your forearms on your thighs, palms facing up, with your wrists just past your knees so your hands can move freely. Wrap your thumbs around the handles.'],
-    ['Curl', 'Keep your forearms resting on your thighs. Bend only your wrists to bring your knuckles up toward you. Curl as far as feels comfortable without lifting your forearms or loosening your grip. Hold briefly.'],
-    ['Lower', 'Take almost two seconds to lower the dumbbells until your hands are a little below your wrists. Don’t let the weights pull your wrists down hard. After your last rep, straighten your wrists, bring the weights back onto your thighs, then set them down.'],
+    ['Set up', 'Sit on the end of a bench, feet flat, about shoulder width apart. Hold a light dumbbell in each hand, thumbs wrapped around the handles. Rest your forearms on your thighs, palms up, wrists just past your knees. Or kneel beside the bench and rest your forearms across it, wrists just past the edge.'],
+    ['Curl', 'Keep your forearms resting on your thighs or the bench. Bend only your wrists to bring your knuckles up toward you. Curl as far as feels comfortable without lifting your forearms or loosening your grip. Hold briefly.'],
+    ['Lower', 'Take almost two seconds to lower the dumbbells until your hands are a little below your wrists. Don’t let the weights pull your wrists down hard. After your last rep, straighten your wrists, then set the weights down.'],
   ],
-  lookFor: 'From the side, your forearms stay flat on your thighs. Only your hands move.',
+  lookFor: 'From the side, your forearms stay flat on your thighs, or on the bench. Only your hands move.',
   mistake: 'Using too much weight, so your forearms lift or the weights drop at the bottom. Go light: this is a small movement. Stop if you feel pain in your wrist.',
 
   pose(d) {

@@ -8,29 +8,29 @@ import type { Lift } from '../lift';
 const UP = V(0, Math.SQRT1_2, Math.SQRT1_2);
 const ACROSS = V(0, Math.SQRT1_2, -Math.SQRT1_2);
 /** The plate tips its top edge away from the lifter, so the ankles bend less. */
-const TIP = rad(14);
+const TIP = rad(17);
 const TOE = ACROSS.clone().multiplyScalar(Math.cos(TIP)).addScaledVector(UP, Math.sin(TIP));
 const FACE = UP.clone().multiplyScalar(-Math.cos(TIP)).addScaledVector(ACROSS, Math.sin(TIP));
 const HIP = V(0, 0.42, -0.35);
-const LEAN = -62;
+const LEAN = -66;
 const GRIP = V(0.3, HIP.y - 0.01, HIP.z + 0.1);
 const ARMS = () => seatHands(chestOf(HIP, LEAN), GRIP, [0, -0.01, -0.02]);
 const along = (d: number) => {
-  const knee = rad(lerp(163, 90, d));
+  const knee = rad(lerp(163, 76, d));
   return Math.sqrt(4 * LEN.thigh ** 2 * Math.sin(knee / 2) ** 2 - 0.03 ** 2 - 0.05 ** 2);
 };
 
-/** How far up the rails the catches hold the sled, and where the safety stops sit. */
-const HELD = 1.02;
-const LOW = 0.7;
+/** How far up the rails the catches hold the sled, just below where the rep starts, and where the safety stops sit, just past where it turns. */
+const HELD = 1.31;
+const LOW = 0.99;
 
 export const lift: Lift = {
   name: 'Plate-Loaded Machine Angled Leg Press',
   title: 'Angled leg press',
   main: ['quads', 'glutes'],
   help: ['adductors', 'hamstrings'],
-  view: { az: 140, el: 24, dist: 4.6, at: [0, 0.72, 0.12] },
-  views: [['Angle', 140], ['Side', 90, { el: 10 }], ['Above', 180, { el: 42, dist: 4 }], ['Catches', 125, { el: 28, dist: 1.9, at: [0.3, 0.66, 0.2] }]],
+  view: { az: 140, el: 24, dist: 4.6, at: [0, 0.72, 0.06] },
+  views: [['Angle', 140], ['Side', 90, { el: 10 }], ['Above', 180, { el: 42, dist: 4 }], ['Catches', 125, { el: 28, dist: 1.9, at: [0.3, 0.84, 0.4] }]],
   ease: true,
   phases: [
     { caption: 'Ready', cue: 'Breathe in', seconds: 0.7, from: 0, to: 0, step: 0 },
@@ -40,11 +40,11 @@ export const lift: Lift = {
   ],
   steps: [
     ['Set up', 'Learn how the catches work and set the safety stops before loading. Start light, with equal weight on both sides. Keep your head, back and hips on the pads. Put both feet near the middle of the plate, about shoulder width apart. Press to take the weight, release both catches, then hold the handles.'],
-    ['Lower', 'Take about two seconds to bend your knees and lower the plate. Keep your heels down and your knees pointing the same way as your toes. Aim for about a right angle at your knees. Stop sooner if your heels lift, your hips curl away from the pad or you lose control.'],
+    ['Lower', 'Take about two seconds to bend your knees and lower the plate. Keep your heels down and your knees pointing the same way as your toes. Go deep: past a right angle at your knees, with your thighs coming toward your chest. Stop before your heels lift, your hips curl away from the pad or you lose control.'],
     ['Press', 'Press through both whole feet until your legs are nearly straight. Don’t snap your knees back. After your last rep, set both catches and slowly lower the plate onto them. Check that both sides are holding the weight before you take your feet off.'],
   ],
   lookFor: 'From the side, your hips and upper back stay on the pad, your lower back keeps its natural shape and both heels stay on the plate.',
-  mistake: 'Lowering so far that your hips curl away from the pad. This can put extra stress on your lower back. Stop higher and use less weight if needed. Stop if you feel pain in your knees or back.',
+  mistake: 'Cutting the rep short because the weight is too heavy, or going so deep that your hips curl away from the pad, which can put extra stress on your lower back. Use less weight, and go as deep as you can with your hips down. Stop if you feel pain in your knees or back.',
 
   pose(d) {
     const foot = HIP.clone().addScaledVector(UP, along(d)).addScaledVector(ACROSS, 0.03);

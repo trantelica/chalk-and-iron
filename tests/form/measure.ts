@@ -1,8 +1,8 @@
 // Measures a lift the way docs/FORM_DEMOS.md gate 3 asks: limb lengths, joint
 // angles, wrists, speed, and gaps between the body, itself and the equipment.
 // It measures the same rig the app draws, so a number here is what is on screen.
-import { Box3, Matrix4, Mesh, Vector3, type BufferGeometry, type Object3D } from 'three';
-import { LEN, SIDES, deg, plantedAt, type Frames, type Pose } from '@/form/figure';
+import { Box3, Matrix4, Mesh, Quaternion, Vector3, type BufferGeometry, type CylinderGeometry, type Object3D } from 'three';
+import { LEN, SIDES, deg, plantedAt, type Frames, type Pose, type Side } from '@/form/figure';
 import type { Tube } from '@/form/body';
 import type { Lift } from '@/form/lift';
 import { momentAt, repSeconds } from '@/form/lift';
@@ -63,6 +63,8 @@ export function numbersAt(rig: Rig, p: Pose): Record<string, number> {
     const bent = deg(Math.atan2(-y.dot(out), y.dot(up)));
     n[`wristBend${k}`] = p.arm[k].flat ? 0 : bent;
     n[`palmBend${k}`] = p.arm[k].flat ? bent : 0;
+    // How the forearm is turned, against the way the elbow bends: 0 is the palm leading (palms up in a curl), 90 the thumb leading, 180 the back of the hand leading.
+    n[`palmTurn${k}`] = deg(out.clone().negate().angleTo(F[`A${k}`].z));
     n[`shoulderToHead${k}`] = cm(sh.distanceTo(rig.skull.position));
   }
   for (const [name, v] of Object.entries(p.at ?? {})) { n[`${name}.x`] = cm(v.x); n[`${name}.y`] = cm(v.y); n[`${name}.z`] = cm(v.z); }
@@ -134,7 +136,55 @@ class Gaps {
   }
 }
 
+// ---- turning
+
+/** The handle in each gripping hand: the piece the fist closes on, and the way it runs there, as the piece itself sees it. */
+interface Held { side: Side; piece: Object3D; way: Vector3; /** Where on the piece the fist closes at the start. */ spot: Vector3 }
+function heldIn(rig: Rig, p: Pose, pieces: { o: Mesh; pts: Vector3[] }[]): Held[] {
+  return SIDES.flatMap(([side]): Held[] => {
+    if (p.arm[side].flat) return [];
+    const fist = rig.hands[side].root.position;
+    let best = { off: 0.03, piece: null as Mesh | null, pts: [] as Vector3[] };
+    for (const { o, pts } of pieces) {
+      const near = pts.filter((q) => q.clone().applyMatrix4(o.matrixWorld).distanceTo(fist) < 0.045);
+      const off = Math.min(...near.map((q) => q.clone().applyMatrix4(o.matrixWorld).distanceTo(fist)));
+      if (near.length > 20 && off < best.off) best = { off, piece: o, pts: near };
+    }
+    return best.piece ? [{ side, piece: best.piece, way: longWay(best.pts), spot: best.piece.worldToLocal(fist.clone()) }] : [];
+  });
+}
+/** The direction these points spread along the most. */
+function longWay(pts: Vector3[]): Vector3 {
+  const mid = pts.reduce((a, q) => a.add(q), new Vector3()).divideScalar(pts.length);
+  let way = new Vector3(0.5, 0.6, 0.62);
+  for (let i = 0; i < 60; i++) {
+    const next = new Vector3();
+    for (const q of pts) { const d = q.clone().sub(mid); next.addScaledVector(d, d.dot(way)); }
+    way = next.normalize();
+  }
+  return way;
+}
+/** The line a round piece is round about, if it is one. A hex dumbbell head is not. */
+function roundAbout(o: Mesh): Vector3 | undefined {
+  if (o.geometry.type !== 'CylinderGeometry' || (o.geometry as CylinderGeometry).parameters.radialSegments < 8) return undefined;
+  o.geometry.computeBoundingBox();
+  const { x, y, z } = o.geometry.boundingBox!.getSize(new Vector3());
+  const same = (a: number, b: number) => Math.abs(a - b) < 0.05 * Math.max(a, b);
+  return same(y, z) ? new Vector3(1, 0, 0) : same(x, z) ? new Vector3(0, 1, 0) : same(x, y) ? new Vector3(0, 0, 1) : undefined;
+}
+/** The angle between two lines, whichever way along them: 0 to 90. */
+const between = (a: Vector3, b: Vector3) => { const x = deg(a.angleTo(b)); return Math.min(x, 180 - x); };
+
+/** The fastest turn of one thing, in degrees a second, and when in the rep. */
+export interface Turn { what: string; fastest: number; depth: number }
+
 export interface Measured {
+  /** The hands and every piece of equipment, fastest first. */
+  turns: Turn[];
+  /** Per hand holding a handle: the most the handle turns inside the fist during the rep, and the most it strays from running straight across it, and how far in cm the fist comes off it. */
+  handles: { side: Side; turns: number; off: number; away: number; depth: number }[];
+  /** Hands that grip with nothing in them. */
+  empty: number;
   /** At nine evenly spaced depths, 0 to 1. */
   numbers: Record<string, number[]>;
   /** The lowest and highest over the whole rep. */
@@ -162,7 +212,7 @@ export function measure(lift: Lift): Measured {
   const parts = Object.entries(rig.gear!.parts).flatMap(([name, part]) => {
     const pieces: Mesh[] = [];
     part.traverse((o) => { if ((o as Mesh).isMesh) pieces.push(o as Mesh); });
-    return pieces.map((o) => ({ name, o, pts: surface(o), was: '', now: [] as Vector3[], box: new Box3() }));
+    return pieces.map((o) => ({ name, o, pts: surface(o), axis: roundAbout(o), was: '', now: [] as Vector3[], box: new Box3() }));
   });
   const box = new Box3();
   for (let i = 0; i <= MOMENTS; i++) {
@@ -212,8 +262,38 @@ export function measure(lift: Lift): Measured {
   const HZ = 100;
   const track: Vector3[][] = [];
   const steps = Math.round(repSeconds(lift) * HZ);
+  // Turning is judged at the same moments. Two things can sit still as points and yet spin: a hand on its wrist, a dumbbell in a fist.
+  const spin = new Map<string, Turn>();
+  const was = new Map<Object3D, Quaternion>();
+  const turned = (what: string, o: Object3D, depth: number, axis?: Vector3) => {
+    const q = o.getWorldQuaternion(new Quaternion());
+    const before = was.get(o);
+    was.set(o, q);
+    if (!before) return;
+    // A round bar or rope rolling about its own length looks the same, so only the way it points counts.
+    const fastest = HZ * (axis ? between(axis.clone().applyQuaternion(before), axis.clone().applyQuaternion(q)) : deg(before.angleTo(q)));
+    if (fastest >= (spin.get(what)?.fastest ?? 0)) spin.set(what, { what, fastest, depth });
+  };
+  placeAt(rig, lift, 0);
+  const held = heldIn(rig, first, parts).map((h) => ({ ...h, start: null as Vector3 | null, turns: 0, off: 0, away: 0, depth: 0 }));
+  const empty = SIDES.filter(([k]) => !first.arm[k].flat && !held.some((h) => h.side === k)).length;
   for (let i = 0; i <= steps; i++) {
-    placeAt(rig, lift, momentAt(lift, (i / HZ) % repSeconds(lift)).depth);
+    const { depth } = momentAt(lift, (i / HZ) % repSeconds(lift));
+    placeAt(rig, lift, depth);
+    for (const [k] of SIDES) turned(`${k === 'L' ? 'left' : 'right'} hand`, rig.hands[k].root, depth);
+    for (const { name, o, axis } of parts) turned(name, o, depth, axis);
+    for (const h of held) {
+      const hand = rig.hands[h.side].root.quaternion.clone().invert();
+      const line = h.way.clone().transformDirection(h.piece.matrixWorld);
+      // Along the handle a hand may shift its grip; off it, never.
+      const gone = rig.hands[h.side].root.position.clone().sub(h.piece.localToWorld(h.spot.clone()));
+      h.away = Math.max(h.away, 100 * gone.addScaledVector(line, -gone.dot(line)).length());
+      const way = line.applyQuaternion(hand);
+      h.start ??= way;
+      const turn = between(way, h.start);
+      if (turn > h.turns) Object.assign(h, { turns: turn, depth });
+      h.off = Math.max(h.off, between(way, new Vector3(1, 0, 0)));
+    }
     track.push([...joints(rig.F), rig.hands.L.root.position, rig.hands.R.root.position].map((v) => v.clone()));
   }
   let topSpeed = 0;
@@ -223,6 +303,6 @@ export function measure(lift: Lift): Measured {
     if (i > 1) topAcceleration = Math.max(topAcceleration, q.clone().addScaledVector(track[i - 1][j], -2).add(track[i - 2][j]).length() * HZ * HZ);
   });
   rig.dispose();
-  return { numbers, range, limbError: limbError * 1000, topSpeed, topAcceleration, footSlip: footSlip * 100, lowest: { body: cm(lowest.body), gear: cm(lowest.gear) }, gaps: gaps.done(MOMENTS + 1) };
+  return { turns: [...spin.values()].sort((a, b) => b.fastest - a.fastest), handles: held.map(({ side, turns, off, away, depth }) => ({ side, turns, off, away, depth })), empty, numbers, range, limbError: limbError * 1000, topSpeed, topAcceleration, footSlip: footSlip * 100, lowest: { body: cm(lowest.body), gear: cm(lowest.gear) }, gaps: gaps.done(MOMENTS + 1) };
 }
 const joints = (F: Frames) => Object.values(F).map((f) => f.o);

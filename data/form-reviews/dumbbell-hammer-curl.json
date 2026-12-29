@@ -39,6 +39,18 @@
         "min": -4,
         "max": 3,
         "why": "The body does not swing"
+      },
+      {
+        "number": "palmTurnL",
+        "min": 45,
+        "max": 100,
+        "why": "The thumbs lead and the palms keep facing each other the whole way"
+      },
+      {
+        "number": "palmTurnR",
+        "min": 45,
+        "max": 100,
+        "why": "The thumbs lead and the palms keep facing each other the whole way"
       }
     ],
     "contacts": [],

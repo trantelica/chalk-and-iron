@@ -19,6 +19,18 @@
         "judgment": true
       },
       {
+        "claim": "Leaning back to press bends the lower back under load, which can strain it. Direct studies of this were not found; coaching sources agree on it",
+        "judgment": true
+      },
+      {
+        "claim": "Someone with a painful or injured back should ask a doctor or physical therapist first",
+        "judgment": true
+      },
+      {
+        "claim": "With normal trunk stability and shoulder movement, pressing overhead in front of the head is safe for the spine and shoulders",
+        "source": "https://research.usc.edu.au/esploro/outputs/journalArticle/Overhead-shoulder-press--In-front-of/99448807302621"
+      },
+      {
         "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
         "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
       }

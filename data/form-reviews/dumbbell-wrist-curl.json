@@ -19,6 +19,10 @@
         "judgment": true
       },
       {
+        "claim": "The forearms can rest on the thighs or across a bench: either holds them still",
+        "judgment": true
+      },
+      {
         "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
         "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
       }

@@ -1,4 +1,4 @@
-import { V, across, at, both, elbowOf, lerp, pitched, rad, toeDir, type Pose } from '../figure';
+import { V, at, both, elbowOf, lerp, pitched, rad, toeDir, type Pose } from '../figure';
 import { aim, column, wideHandle } from '../cables';
 import { group } from '../gear';
 import type { Girdle } from '../stand';
@@ -47,7 +47,7 @@ export const lift: Lift = {
       const hand = mid.clone().addScaledVector(grip, s * 0.046);
       const sh = at(C, s * (0.185 + GIRDLE[0]), 0.245 + GIRDLE[1], -0.012 + GIRDLE[2]);
       const elbow = elbowOf(sh, hand, C.x.clone().multiplyScalar(s * 0.9).add(V(0, -1, 0)));
-      return { hand, elbow, girdle: GIRDLE, front: out.clone(), thumb: across(grip, elbow, hand), over: C.x.clone().multiplyScalar(s) };
+      return { hand, elbow, girdle: GIRDLE, front: out.clone(), thumb: grip.clone(), over: C.x.clone().multiplyScalar(s) };
     });
     return {
       hip, pelvis: lean * 0.8, chest: lean, head: lerp(-4, 14, d), turn: [hips, chest, lerp(46, -40, d)], arm, at: { handle: mid, 'handle top': mid.clone().addScaledVector(grip, 0.1) },

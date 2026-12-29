@@ -73,6 +73,11 @@ export const LIMITS: Record<string, { limit: number; most?: true; of: (m: Measur
   'feet planted': { limit: 0.5, most: true, of: (m) => m.footSlip, says: 'cm a foot slides' },
   'top speed': { limit: 3, most: true, of: (m) => m.topSpeed, says: 'm/s, the fastest joint' },
   'sudden jumps': { limit: 30, most: true, of: (m) => m.topAcceleration, says: 'm/s2, the sharpest change of speed' },
+  'sudden turn': { limit: 300, most: true, of: (m) => Math.max(0, ...m.turns.map((t) => t.fastest)), says: 'degrees a second, the fastest a hand or a piece of equipment turns' },
+  'handle turning in the hand': { limit: 20, most: true, of: (m) => Math.max(0, ...m.handles.map((h) => h.turns)), says: 'degrees a held handle turns against the hand holding it' },
+  'handle across the fist': { limit: 15, most: true, of: (m) => Math.max(0, ...m.handles.map((h) => h.off)), says: 'degrees a held handle strays from running straight across the fist' },
+  'handle leaves the hand': { limit: 0.5, most: true, of: (m) => Math.max(0, ...m.handles.map((h) => h.away)), says: 'cm a hand comes off the handle it holds' },
+  'empty hands': { limit: 0, most: true, of: (m) => m.empty, says: 'gripping hands with nothing in them' },
   'body above the floor': { limit: -0.5, of: (m) => m.lowest.body, says: 'cm, the lowest part of the body' },
   'equipment above the floor': { limit: -0.5, of: (m) => m.lowest.gear, says: 'cm, the lowest piece of equipment' },
 };

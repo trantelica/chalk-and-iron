@@ -1,5 +1,5 @@
-import { V, across, both, lerp } from '../figure';
-import { CHEST, armBy, pair, shoulderIn, standing, type Girdle } from '../stand';
+import { V, both, lerp } from '../figure';
+import { CHEST, armBy, curling, pair, shoulderIn, standing, type Girdle } from '../stand';
 import type { Lift } from '../lift';
 
 export const lift: Lift = {
@@ -27,9 +27,10 @@ export const lift: Lift = {
   pose(d) {
     const girdle: Girdle = [0, -0.008, -0.006];
     return standing(both((s) => {
-      const a = armBy(shoulderIn(CHEST, s, girdle), s, { forward: lerp(2, 10, d ** 1.5), out: 10, elbow: lerp(168, 38, d), handOut: 10 });
-      return { ...a, girdle, front: V(0, 0, 1), over: V(s, 0, 0) };
+      const o = { forward: lerp(2, 10, d ** 1.5), out: 10, elbow: lerp(168, 38, d), handOut: 10 };
+      // The thumb leads the whole way, so the palms go on facing each other.
+      return { ...armBy(shoulderIn(CHEST, s, girdle), s, o), girdle, front: V(0, 0, 1), thumb: curling(o), over: V(s, 0, 0) };
     }));
   },
-  gear: (m) => pair(m, (p, k) => across(V(0, 1, 1), p.arm[k].elbow!, p.arm[k].hand)),
+  gear: (m) => pair(m, (p, k) => p.arm[k].thumb!.clone()),
 };

@@ -43,6 +43,18 @@
         "min": -4,
         "max": 3,
         "why": "The body does not swing"
+      },
+      {
+        "number": "palmTurnL",
+        "min": 150,
+        "max": 180,
+        "why": "The backs of the hands lead the whole way: the grip never turns over"
+      },
+      {
+        "number": "palmTurnR",
+        "min": 150,
+        "max": 180,
+        "why": "The backs of the hands lead the whole way: the grip never turns over"
       }
     ],
     "contacts": [],

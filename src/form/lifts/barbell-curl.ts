@@ -1,5 +1,5 @@
 import { V, both, lerp } from '../figure';
-import { CHEST, armBy, carried, shoulderIn, standing, type Girdle } from '../stand';
+import { CHEST, armBy, carried, curling, shoulderIn, standing, type Girdle } from '../stand';
 import type { Lift } from '../lift';
 
 export const lift: Lift = {
@@ -26,9 +26,10 @@ export const lift: Lift = {
 
   pose(d) {
     const girdle: Girdle = [0, -0.008, -0.006];
-    const { elbow, hand } = armBy(shoulderIn(CHEST, 1, girdle), 1, { forward: lerp(6.5, 11, d ** 1.5), out: 6, elbow: lerp(161, 36, d), handOut: 2 });
+    const o = { forward: lerp(6.5, 11, d ** 1.5), out: 6, elbow: lerp(161, 36, d), handOut: 2 };
+    const { elbow, hand } = armBy(shoulderIn(CHEST, 1, girdle), 1, o);
     const bar = V(0, hand.y, hand.z);
-    return standing(both((s) => ({ elbow: V(s * elbow.x, elbow.y, elbow.z), hand: V(s * hand.x, hand.y, hand.z), girdle, front: V(0, 0, 1), over: V(0, lerp(0, -1, d), -1) })), { bar });
+    return standing(both((s) => ({ elbow: V(s * elbow.x, elbow.y, elbow.z), hand: V(s * hand.x, hand.y, hand.z), girdle, front: V(0, 0, 1), over: curling(o).negate() })), { bar });
   },
   gear: (m) => carried(m, [[0.16, 0.035, 0.7], [0.12, 0.03, 0.735]]),
 };

@@ -3,7 +3,7 @@
   "family": "Squat",
   "brief": {
     "setup": "Lying back in an angled leg press, head, back and hips on the pads, feet flat on the middle of the plate about shoulder width apart, hands on the handles.",
-    "range": "From almost straight legs to the knees bent about square, with the hips still on the pad.",
+    "range": "From almost straight legs to the knees bent well past square and the thighs coming toward the chest, with the hips still on the pad.",
     "tempo": "Ready 0.7 s, lower 2.2 s, hold 0.3 s, press 1.5 s.",
     "claims": [
       {
@@ -16,6 +16,10 @@
       },
       {
         "claim": "Legs that stop just short of straight keep the load on the muscles",
+        "judgment": true
+      },
+      {
+        "claim": "A deeper leg press works the buttocks through more of their range; how deep depends on the person, and the hips staying on the pad is the limit",
         "judgment": true
       },
       {
@@ -34,9 +38,9 @@
       {
         "number": "kneeR",
         "at": 1,
-        "min": 80,
-        "max": 100,
-        "why": "About square"
+        "why": "Deep: well past square",
+        "min": 70,
+        "max": 82
       },
       {
         "number": "hipR",
@@ -62,7 +66,7 @@
     "exceptions": [
       {
         "check": "feet planted",
-        "limit": 30,
+        "limit": 33,
         "why": "The feet ride the moving plate"
       }
     ]

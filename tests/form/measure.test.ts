@@ -2,15 +2,20 @@
 // Each test plants one fault in a good lift.
 import { describe, expect, it } from 'vitest';
 import type { Arm, Pose } from '@/form/figure';
+import type { Gear } from '@/form/gear';
 import type { Lift } from '@/form/lift';
 import { momentAt, repSeconds } from '@/form/lift';
 import { DEMOS, type Slug } from '@/form/lifts';
 import { measure } from './measure';
 import { loadRecord, measuredProblems, recipeProblems, type LiftRecord } from './record';
 
-async function planted(slug: Slug, change: (p: Pose, depth: number) => void): Promise<string> {
+async function planted(slug: Slug, change: (p: Pose, depth: number) => void, spoil?: (g: Gear, depth: number) => void): Promise<string> {
   const { lift } = await DEMOS[slug].load();
-  const bad: Lift = { ...lift, pose: (d) => { const p = lift.pose(d); change(p, d); return p; } };
+  let depth = 0;
+  const bad: Lift = {
+    ...lift, pose: (d) => { depth = d; const p = lift.pose(d); change(p, d); return p; },
+    gear: (m) => { const g = lift.gear(m); return { ...g, move: (p, F, eye) => { g.move(p, F, eye); spoil?.(g, depth); } }; },
+  };
   return measuredProblems(measure(bad), (loadRecord(slug) as LiftRecord).brief).join('\n');
 }
 const arms = (p: Pose, f: (a: Arm) => void) => { f(p.arm.L); f(p.arm.R); };
@@ -23,6 +28,12 @@ describe('a planted fault is caught', () => {
   it('a bar that drifts forward', async () => expect(await planted('barbell-back-squat', (p, d) => { p.at!.bar.z += 0.04 * d; })).toMatch(/bar.z: .* is over 7.5/));
   it('a jerk halfway', async () => expect(await planted('barbell-back-squat', (p, d) => { if (d > 0.5 && d < 0.52) p.hip.y += 0.03; })).toMatch(/sudden jumps/));
   it('a sliding foot', async () => expect(await planted('barbell-back-squat', (p, d) => { p.leg.R.ankle.x -= 0.03 * d; })).toMatch(/feet planted/));
+  // Nate found these two in lifts that had passed (29 Dec 2026): a grip that turned over partway, and dumbbells that twisted in the hands.
+  it('a grip that turns over halfway', async () => expect(await planted('barbell-curl', (p, d) => { if (d > 0.5) arms(p, (a) => { a.over!.negate(); }); })).toMatch(/sudden turn/));
+  it('a dumbbell that twists in the hand', async () => expect(await planted('dumbbell-hammer-curl', () => {}, (g, d) => { g.parts['left dumbbell'].rotateX(1.2 * d); })).toMatch(/handle turning in the hand/));
+  it('a handle at a slant through the fist', async () => expect(await planted('pin-machine-standing-calf-raise', () => {}, (g) => { g.parts.handles.children[0].quaternion.identity(); })).toMatch(/handle across the fist/));
+  it('a hand closed on nothing', async () => expect(await planted('pin-machine-standing-calf-raise', () => {}, (g) => { g.parts.handles.position.y -= 0.3; })).toMatch(/empty hands/));
+  it('a bar that leaves the hands', async () => expect(await planted('barbell-curl', (p, d) => { p.at!.bar.y += 0.03 * d; })).toMatch(/handle leaves the hand/));
   it('a rounding back', async () => expect(await planted('barbell-back-squat', (p, d) => { p.chest += 15 * d; })).toMatch(/spineBend/));
 });
 

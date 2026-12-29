@@ -3,7 +3,7 @@
   "family": "Hinge",
   "brief": {
     "setup": "Standing tall with the bar against the thighs, hands just outside the legs, palms facing back, feet about hip width apart, knees a little bent.",
-    "range": "From standing tall to the bar at about the knees with the hips pushed back.",
+    "range": "From standing tall to the bar just past the knees, right below the kneecaps, with the hips pushed back.",
     "tempo": "Tall 0.7 s, down 2.3 s, hold 0.6 s, up 1.5 s.",
     "claims": [
       {
@@ -16,6 +16,10 @@
       },
       {
         "claim": "Just below the knees is a stopping place a beginner can see; the back rounding is the sign to stop sooner",
+        "judgment": true
+      },
+      {
+        "claim": "Stopping as the bar just clears the knees gives most people the full range without reaching further by rounding the back",
         "judgment": true
       },
       {
@@ -33,22 +37,29 @@
       {
         "number": "kneeR",
         "at": 0,
-        "min": 160,
-        "max": 170,
-        "why": "Knees soft from the start"
+        "why": "Knees soft from the start",
+        "min": 158,
+        "max": 166
       },
       {
         "number": "kneeR",
         "at": 1,
-        "min": 157,
-        "max": 166,
-        "why": "The same small bend as at the top, within about 5 degrees"
+        "why": "Nearly the same small bend as at the top, within about 6 degrees",
+        "min": 153,
+        "max": 162
       },
       {
         "number": "spineBend",
         "min": -0.5,
         "max": 0.5,
         "why": "The back stays flat"
+      },
+      {
+        "number": "bar.y",
+        "at": 1,
+        "min": 41,
+        "max": 46,
+        "why": "The bar just clears the knees: their middle is at 49 cm"
       }
     ],
     "contacts": [],

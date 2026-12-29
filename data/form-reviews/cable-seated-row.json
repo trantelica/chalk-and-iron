@@ -19,6 +19,10 @@
         "judgment": true
       },
       {
+        "claim": "The close handle with palms facing each other is a standard grip for this lift; a wide bar held palms down is a common variation with the elbows wider",
+        "judgment": true
+      },
+      {
         "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
         "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
       }

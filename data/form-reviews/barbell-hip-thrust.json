@@ -3,8 +3,8 @@
   "family": "Hinge",
   "brief": {
     "setup": "Upper back on the edge of a bench, feet flat about shoulder width apart, a padded bar in the crease of the hips, both hands on the bar.",
-    "range": "From the hips a little above the floor to the body level from shoulders to knees.",
-    "tempo": "Ready 0.7 s, lift 1.3 s, hold 0.7 s, lower 2 s.",
+    "range": "From the hips a little above the floor to shoulders, hips and knees about level, with the hips tucked under. The head keeps still.",
+    "tempo": "Ready 0.7 s, lift 1.3 s, hold and squeeze 1 s, lower 2 s.",
     "claims": [
       {
         "claim": "The buttocks do most of the lifting",
@@ -15,7 +15,15 @@
         "judgment": true
       },
       {
-        "claim": "Ribs down and chin tucked stop the lower back from arching to finish the lift",
+        "claim": "Ribs down, chin tucked and hips tucked under stop the lower back from arching to finish the lift",
+        "judgment": true
+      },
+      {
+        "claim": "Pushing through the heels, with the heels below the knees, helps a person feel the buttocks work",
+        "judgment": true
+      },
+      {
+        "claim": "A still head, eyes forward, keeps the neck and chest from swinging. An older published description keeps the head in line with the spine instead",
         "judgment": true
       },
       {
@@ -34,16 +42,16 @@
       {
         "number": "shinR",
         "at": 1,
-        "min": -12,
-        "max": 12,
-        "why": "The shins finish close to upright"
+        "why": "The heels finish below the knees",
+        "min": -5,
+        "max": 5
       },
       {
         "number": "lean",
         "at": 1,
-        "min": -95,
-        "max": -82,
-        "why": "The body finishes level"
+        "why": "The chest finishes just short of flat, because the ribs stay down",
+        "min": -84,
+        "max": -74
       },
       {
         "number": "hipR",
@@ -58,6 +66,20 @@
         "min": 20,
         "max": 35,
         "why": "The hips start a little above the floor"
+      },
+      {
+        "number": "spineBend",
+        "at": 1,
+        "min": 5,
+        "max": 14,
+        "why": "The hips finish tucked under the ribs, not arched"
+      },
+      {
+        "number": "hipAboveKneeR",
+        "at": 1,
+        "min": -3,
+        "max": 3,
+        "why": "The hips finish level with the knees"
       }
     ],
     "contacts": [],

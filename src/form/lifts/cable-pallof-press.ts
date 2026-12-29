@@ -1,4 +1,4 @@
-import { LEN, V, across, both, elbowOf, lerp, rad, toeDir, type Pose } from '../figure';
+import { LEN, V, both, elbowOf, lerp, rad, toeDir, type Pose } from '../figure';
 import { aim, column, wideHandle } from '../cables';
 import { group } from '../gear';
 import { CHEST, shoulderIn, standing, type Girdle } from '../stand';
@@ -40,8 +40,8 @@ export const lift: Lift = {
     const arm: Pose['arm'] = both((s) => {
       const hand = V(0, HEIGHT + s * 0.046, out);
       const girdle = blade(s);
-      const elbow = elbowOf(shoulderIn(CHEST, s, girdle), hand, V(s * 0.8, -1, -0.35));
-      return { hand, elbow, girdle, front: V(0, 0, 1), thumb: across(V(0, 1, 0), elbow, hand), over: V(s, 0, 0) };
+      const elbow = elbowOf(shoulderIn(CHEST, s, girdle), hand, V(s * 0.8, lerp(-0.25, -1, d), -0.35));
+      return { hand, elbow, girdle, front: V(0, 0, 1), thumb: V(0, 1, 0), over: V(s, 0, 0) };
     });
     return { ...standing(arm, { handle: V(0, HEIGHT, arm.L.hand.z) }), leg: both((s) => ({ ankle: V(s * 0.17, 0.08, -0.03), pole: V(s * 0.16, 0, 1), toe: toeDir(s, 12) })) };
   },

@@ -7,6 +7,7 @@ const HALF = 0.275;
 export const lift: Lift = {
   name: 'Barbell Overhead Press',
   title: 'Barbell overhead press',
+  note: 'Protect your lower back: don’t lean back to press',
   main: ['front shoulder', 'triceps'],
   help: ['side shoulder', 'traps', 'abs'],
   steady: ['abs'],
@@ -14,18 +15,18 @@ export const lift: Lift = {
   views: [['Angle', 40], ['Side', 90], ['Front', 0], ['Back', 180]],
   ease: true,
   phases: [
-    { caption: 'Ready', cue: 'Breathe in', seconds: 0.7, from: 0, to: 0, step: 0 },
-    { caption: 'Press', cue: 'Breathe out', seconds: 1.5, from: 0, to: 1, step: 1 },
+    { caption: 'Ready', cue: 'Breathe in, tighten your middle', seconds: 0.7, from: 0, to: 0, step: 0 },
+    { caption: 'Press', cue: 'Breathe out, ribs down', seconds: 1.5, from: 0, to: 1, step: 1 },
     { caption: 'Hold', cue: 'Keep breathing', seconds: 0.4, from: 1, to: 1, step: 1 },
     { caption: 'Lower', cue: 'Breathe in', seconds: 2.1, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Set the rack just below shoulder height. Grip the bar a little wider than your shoulders, palms forward, thumbs wrapped around it. Bring it against the front of your shoulders, elbows slightly forward. Tighten your middle, stand up to lift it off the hooks and take two small steps back. Stand with your feet hip width apart.'],
-    ['Press', 'Keep your knees and hips still. Press the bar up close to your face, moving your head back a little to let it pass. Once it clears your head, bring your head forward again. Finish with your arms straight and the bar balanced over the middle of your feet. Hold briefly.'],
+    ['Set up', 'Set the rack just below shoulder height. Grip the bar a little wider than your shoulders, palms forward, thumbs wrapped around it. Bring it against the front of your shoulders, elbows slightly forward. Tighten your middle and buttocks, stand up to lift it off the hooks and take two small steps back, feet hip width apart.'],
+    ['Press', 'Keep your ribs down, your buttocks tight and your knees and hips still, so your lower back doesn’t arch. Press the bar up close to your face, moving only your head back to let it pass, then bring your head forward again. Finish with your arms straight and the bar over the middle of your feet. Hold briefly.'],
     ['Lower', 'Move your head back a little as the bar comes down. Take about two seconds to lower it to the front of your shoulders. After your last rep, walk forward until the bar touches the rack. Lower it onto both hooks and make sure it’s secure before you let go.'],
   ],
-  lookFor: 'From the side, the bar finishes above your shoulders and the middle of your feet, and your lower back hasn’t arched more.',
-  mistake: 'Leaning back to push the bar up. Keep your ribs down and your middle tight. If you still lean, use less weight. Start light, with a weight you can control, and stop if you feel pain.',
+  lookFor: 'From the side, your ribs stay over your hips and your lower back never arches more than when you stand tall. The bar finishes above your shoulders and the middle of your feet.',
+  mistake: 'Leaning back to push the bar up. It bends your lower back under the weight and can strain it. If you can’t press without leaning, put the bar down and use less weight. If your back hurts now, or has been injured, ask a doctor or physical therapist before you try this lift. Stop if you feel pain.',
 
   pose(d) {
     const girdle: Girdle = [lerp(0, -0.012, d), lerp(-0.004, 0.032, d), lerp(0.012, 0.014, d)];

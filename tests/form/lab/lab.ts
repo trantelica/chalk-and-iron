@@ -58,14 +58,16 @@ async function main() {
     add(out, 'h1', `${lift.name}: hands and feet`);
     const grid = add(out, 'div');
     grid.className = 'grid';
-    grid.style.gridTemplateColumns = 'repeat(4, 380px)';
-    stage.size(380, 330, 1);
-    for (const d of [0, 1]) for (const part of ['hand', 'foot'] as const) for (const [k, s] of SIDES) {
+    grid.style.gridTemplateColumns = 'repeat(5, 300px)';
+    stage.size(300, 300, 1);
+    // The hands all the way through the rep, since one can turn over partway and be right at both ends; the feet at both ends.
+    const rows = [...SIDES.map(([k, s]) => ({ part: 'hand' as const, k, s, depths: [0, 0.25, 0.5, 0.75, 1] })), ...SIDES.map(([k, s]) => ({ part: 'foot' as const, k, s, depths: [0, 1] }))];
+    for (const { part, k, s, depths } of rows) for (const d of depths) {
       const p = lift.pose(d);
       const o: Vector3 = part === 'hand' ? p.arm[k].hand : p.leg[k].ankle;
-      stage.view = { az: Number(q.get('az') ?? s * (part === 'foot' && o.y > 0.7 ? 150 : 60)), el: 14, dist: 1.25, at: [o.x, o.y, o.z] };
+      stage.view = { az: Number(q.get('az') ?? s * (part === 'foot' && o.y > 0.7 ? 150 : 60)), el: 14, dist: 1.1, at: [o.x, o.y, o.z] };
       stage.draw(d);
-      shot(stage, grid, 380, 330, `${k === 'L' ? 'Left' : 'Right'} ${part}, ${d ? 'far end' : 'start'}`);
+      shot(stage, grid, 300, 300, `${k === 'L' ? 'Left' : 'Right'} ${part}, ${d}`);
     }
   } else if (show === 'marks') {
     add(out, 'h1', `${lift.name}: where things are at the far end`);

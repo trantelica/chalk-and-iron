@@ -1,4 +1,4 @@
-import { LEN, V, across, at, both, chestOf, elbowOf, lerp, rad, type Pose } from '../figure';
+import { LEN, V, at, both, chestOf, elbowOf, lerp, rad, type Pose } from '../figure';
 import { overBall } from '../calves';
 import { column } from '../cables';
 import { box, cyl, group, put } from '../gear';
@@ -8,6 +8,8 @@ import type { Lift } from '../lift';
 const STEP = 0.16;
 const BALL_Z = 0.03;
 const GIRDLE: Girdle = [0, 0.004, 0.01];
+/** The handles lean back toward the lifter, so they run straight across the fists with the wrists nearly straight. */
+const GRIP = V(0, Math.cos(rad(25)), -Math.sin(rad(25)));
 /** Hip to ankle with the knees just short of straight. */
 const LEG = 2 * LEN.thigh * Math.sin(rad(172) / 2);
 const foot = (s: number, d: number) => overBall(s, 0.1, STEP, BALL_Z, lerp(-13, 38, d));
@@ -43,7 +45,7 @@ export const lift: Lift = {
     const arm: Pose['arm'] = both((s) => {
       const hand = at(C, s * 0.2, 0.2, 0.36);
       const elbow = elbowOf(shoulderIn(C, s, GIRDLE), hand, V(s * 0.35, -1, 0));
-      return { hand, elbow, girdle: GIRDLE, thumb: across(V(0, 1, 0), elbow, hand), over: V(s, 0, 0) };
+      return { hand, elbow, girdle: GIRDLE, thumb: GRIP.clone(), over: V(s, 0, 0) };
     });
     return { hip, pelvis: 1, chest: 1, head: 0, arm, leg: both((s) => ({ ...foot(s, d), pole: V(s * 0.05, 0, 1) })), at: { yoke: at(C, 0, 0.322, 0) } };
   },
@@ -53,9 +55,10 @@ export const lift: Lift = {
     // The yoke: a pad on each shoulder, on arms from a slide on the column.
     const yoke = group(box(0.44, 0.09, 0.06, m.steel, 0, 0.03, 0.6), put(cyl(0.012, 0.09, m.steel, 'y', 12), 0, -0.03, 0.57));
     const bars = group();
+    const grip = (s: number) => { const b = put(cyl(0.0155, 0.2, m.steel, 'y', 16), s * 0.2, -0.13, 0.36); b.quaternion.setFromUnitVectors(V(0, 1, 0), GRIP); return b; };
     for (const s of [1, -1]) {
       yoke.add(box(0.1, 0.07, 0.24, m.pad, s * 0.15, 0.035, -0.01), box(0.045, 0.045, 0.6, m.steel, s * 0.15, 0.092, 0.31));
-      bars.add(put(cyl(0.0155, 0.2, m.steel, 'y', 16), s * 0.2, -0.13, 0.36), box(0.08, 0.03, 0.03, m.steel, s * 0.17, -0.03, 0.36), box(0.03, 0.1, 0.03, m.steel, s * 0.15, 0.03, 0.36));
+      bars.add(grip(s), box(0.08, 0.03, 0.03, m.steel, s * 0.17, -0.04, 0.318), box(0.03, 0.11, 0.03, m.steel, s * 0.15, 0.025, 0.318));
     }
     let rest = 0;
     return {
