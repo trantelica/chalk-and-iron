@@ -1563,3 +1563,27 @@ Wait two minutes after the merge.
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
 Report back "DE passed", or say what you saw and on which lift.
+
+## 74. Ask for a demo (29 December 2026)
+
+An exercise with no form demo gets an **Ask for a demo** button. Each request arrives as a card at the top of your Admin page. The automatic tests cover asking, deciding, who can see what, and no signal.
+
+### DF. Supabase SQL Editor, **before** merging
+
+**Run this just before you say yes to the merge.** It only adds things. Nothing you or your friends have is changed or removed, and the live app keeps working once it has run.
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**. Open the file below, click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**.
+
+1. [ ] [`20261229000100_demo_requests.sql`](https://github.com/trantelica/chalk-and-iron/blob/feat/ask-for-a-demo/supabase/migrations/20261229000100_demo_requests.sql) It should end with "Success. No rows returned". Safe to run more than once.
+
+After the merge it is also at `.../blob/main/supabase/migrations/20261229000100_demo_requests.sql`.
+
+Report back "DF done", or the message the SQL Editor showed if it was not "Success".
+
+### DG. On your iPhone, after the merge
+
+Your own requests do not notify you, so this needs a friend.
+
+1. [ ] Ask a friend to open **Show Me** on any exercise with no demo and tap **Ask for a demo**. **Passes:** your iPhone shows "Demo request:" and the exercise's name, and tapping it opens the Admin page with their card at the top.
+
+Report back "DG passed", or say what you saw.

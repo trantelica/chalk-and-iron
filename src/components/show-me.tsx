@@ -10,10 +10,12 @@ import { DEMOS, demoFor } from '@/form/lifts';
 import { MUSCLE_LABEL, litColors, spread } from '@/form/labels';
 import type { FormColors, Spot, Stage } from '@/form/stage';
 
-export function ShowMe({ name, admin, muscle, note, top = null, onClose, closeLabel }: {
+export function ShowMe({ name, admin, muscle, note, ask = null, top = null, onClose, closeLabel }: {
   name: string; admin: boolean;
   /** The exercise's main muscle group and the person's own note, for an exercise with no demo. */
   muscle: string; note: string;
+  /** Ask for a demo, shown when there is none. */
+  ask?: ReactNode;
   /** Shown at the top: the rest countdown, while a rest is running. */
   top?: ReactNode;
   onClose: () => void; closeLabel: string;
@@ -39,6 +41,7 @@ export function ShowMe({ name, admin, muscle, note, top = null, onClose, closeLa
             <div>No form demo yet.</div>
             {muscle && <div><span className="muted">Main muscle: </span>{muscle}</div>}
             {note && <div><span className="muted">Your note: </span>{note}</div>}
+            {ask}
           </>
         )}
         <button className="btn" onClick={onClose}>{closeLabel}</button>

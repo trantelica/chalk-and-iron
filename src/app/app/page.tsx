@@ -6,6 +6,7 @@ import { HomeActions } from './home-actions';
 import { ProposalCards } from '@/components/proposal-cards';
 import { trainingDay, addDays, mondayOf } from '@/rules/days';
 import { checkInWeeks, checkInLine } from '@/rules/checkins';
+import { demoCards, type AskedDemo } from '@/rules/demo-requests';
 import { OpenCoachLink } from '@/components/coach-guide';
 import { safeCoachLink } from '@/rules/coach-intake';
 import { SetupPanel } from '@/components/setup-panel';
@@ -61,10 +62,13 @@ export default async function PhoneHome() {
     (shifts ?? []) as { campaign_id: string; blank_week_starts_on: string }[],
   );
   // Today's workout and the weeks the coach read the weekly summary (spec Section 5, Home): marks and the count in a row.
-  const [today, { data: marks }] = await Promise.all([
+  const [today, { data: marks }, { data: asked }] = await Promise.all([
     loadToday(supabase, date),
     supabase.from('weekly_checkins').select('week_start').gte('week_start', addDays(mondayOf(date), -7 * 60)),
+    // Requests for form demos waiting for an admin (docs/FORM_DEMOS.md Section 5).
+    p.is_admin ? supabase.rpc('admin_demo_requests') : { data: null },
   ]);
+  const demosWaiting = demoCards((asked ?? []) as AskedDemo[]).filter((d) => d.waiting).length;
   const checkInStarts = (marks ?? []).map((m) => m.week_start as string);
   const checkLine = checkInLine(checkInStarts, date);
   const coachLink = safeCoachLink((p as { coach_link?: string | null }).coach_link);
@@ -101,7 +105,7 @@ export default async function PhoneHome() {
         <Link className="btn link-btn" href="/planner" data-intro="nav-planner">Planner</Link>
         <Link className="btn link-btn" href="/app/settings" data-intro="nav-settings">Settings</Link>
         <Link className="btn link-btn" href="/planner/account">Account</Link>
-        {p.is_admin && <Link className="btn link-btn" href="/planner/admin">Admin</Link>}
+        {p.is_admin && <Link className="btn link-btn" href="/planner/admin">Admin{demosWaiting > 0 && <span className="badge" aria-label={`${demosWaiting} waiting`}>{demosWaiting}</span>}</Link>}
       </nav>
       <SetupPanel />
       {/* A card waiting for a decision sits above Today, so it cannot be missed (Nate, 21 Nov). */}

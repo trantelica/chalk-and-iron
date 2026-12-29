@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { BackLink } from '@/components/back-link';
 import { splitLinks } from './links-list';
+import { DemoRequests } from './demo-requests';
 import { usageCells, type Usage } from '@/rules/usage';
 import { inviteLink, inviteText, resetLink, resetText } from '@/lib/link-text';
 
@@ -76,6 +77,8 @@ export default function Admin() {
       <div className="row spread"><h1>Admin</h1><BackLink /></div>
       <p className="muted">Accounts, single-use links and how much each person uses the app. You cannot see what is in anyone&apos;s workouts here. The app sends nothing: copy the text and send it from your own email or messages.</p>
       {error && <div className="error">{error}</div>}
+
+      <DemoRequests />
 
       <h2>Invite someone</h2>
       <div className="row">
