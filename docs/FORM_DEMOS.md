@@ -32,7 +32,7 @@ Every lift goes through these gates in order.
 |---|---|---|
 | 1. Brief | The builder writes down the setup, joint positions, range, tempo, muscles and cues, with sources for any safety or muscle claim | Every claim has a source or is marked as judgment |
 | 2. Draw | The lift is drawn using its family's shared base | It plays from every view |
-| 3. Measure | Automatic checks: limb lengths, joint angles, bar path, wrist tilt, gaps between body and equipment, sudden jumps | Every number is inside its limit |
+| 3. Measure | Automatic checks: limb lengths, joint angles, bar path, wrist tilt, gaps between body and equipment, sudden jumps, a hand or a piece of equipment turning suddenly, and a handle turning, slanting or slipping in the hand | Every number is inside its limit |
 | 4. Adversarial review | Section 4 | No Critical or Major point is open |
 | 5. Nate's look | Nate says yes to the merge, then sees the lift on his own iPhone. Only he can see it at this point | Nate is happy with it |
 | 6. Open to friends | Nate says yes, and the lift opens to everyone in the next merge | Friends can see it |
@@ -50,21 +50,21 @@ Every lift goes through these gates in order.
 This is the process that worked on the samples. The reviewer is a different AI from the builder: a review project in Nate's own ChatGPT. A variant such as Smith Machine Bench Press gets its own review and its own verdict. It does not inherit a pass from the barbell version.
 
 1. **Blind standard.** The reviewer writes its own standard for the lift before seeing ours.
-2. **Packet.** It gets five moments of the lift in three views, the measured numbers, and every word shown on screen.
+2. **Packet.** It gets five moments of the lift in three views, both hands close up at the same five moments and again from the thumb side, the measured numbers, and every word shown on screen.
 3. **Attack.** It ranks what is wrong as Critical, Major, Moderate or Minor.
 4. **Negotiate.** Each point is accepted, rejected or countered, with reasons. Either side can concede.
-5. **Fix and measure again.** Up to three rounds.
+5. **Fix and measure again,** in as many rounds as it takes until both sides agree (Nate, 28 Dec).
 6. **Video.** It watches a recording of the real screen, because still pictures miss timing faults.
 7. **Verdict.** Pass, or held with the reason.
 
 Rules that keep it honest:
 
 - **The builder never passes its own lift.** If the reviewer is unavailable, the lift waits.
-- **Still disagreeing after three rounds?** Nate gets both sides in plain words and decides. A lift with an open Critical or Major point is not shown.
-- **Planted faults.** Each batch includes one recording with a deliberate fault. If the reviewer misses it, that batch's video verdicts don't count. It caught the one planted in the sample.
-- **Three lifts to a chat,** from one family where possible. That is the size already tried.
+- **Stuck on a point?** Nate gets both sides in plain words and decides. A lift with an open Critical or Major point is not shown.
+- **Planted faults.** Every packet holds two recordings of the lift. Chance decides whether one of them has a deliberate fault, which one, what kind and in which rep; some pairs are the same on purpose. The reviewer is not told that faults are planted. If it misses one, that round's video verdict doesn't count.
+- **Three lifts to a chat,** from one family where possible, and a brand-new chat for every batch (Nate, 28 Dec).
 - **It is an AI review.** The app and the records never call it coach approval. The Show Me screen carries one small, light line (Nate, 28 Dec). Suggested wording: "A general guide. Not sure about your form? A qualified trainer can help." It says "trainer" because "coach" in this app means the person's own AI coach.
-- **Nate's part:** the review runs in his ChatGPT through his Chrome, so each batch needs his yes and his sign-in, and uses his ChatGPT allowance. Nothing about the app's users is ever sent.
+- **Nate's part:** the review runs in his ChatGPT through his Chrome, so it needs his yes and his sign-in, and uses his ChatGPT allowance. Nothing about the app's users is ever sent.
 
 ## 5. "New" exercises
 
@@ -139,7 +139,7 @@ One at a time. Each ends with its tests passing and Nate's yes.
 | 1. Foundation | The figure, the measuring checks, the review records and the release block, with the 3 sample lifts moved in and checked again | A lift with no passing record cannot ship |
 | 2. The Show Me screen | The button and screen on the phone and in the planner, visible only to Nate | It runs smoothly on Nate's iPhone, online and offline |
 | 3. New exercises | Likely matches, saved choices, **Ask for a demo**, the admin's request cards (database change) | Every case in Section 5 passes a test, including on exercises saved before this change |
-| 4. Core lifts, opened to friends | The 3 sample lifts open first, once Nate is happy with them. Then the other 39 core lifts, three at a time (Section 9) | Each has a passing record and Nate's yes |
+| 4. Core lifts, opened to friends | The 3 sample lifts open first, once Nate is happy with them. Then the other 39 core lifts (Section 9) | Each has a passing record and Nate's yes |
 | 5. Decide what's next | The other 185 by request and real use, and the user's AI coach helping with matching | Nate's call |
 | 6. Guided lessons | A **Step by step** tab in Show Me for four barbell lifts (below). It follows stage 4 and does not wait for stage 5 | Each lesson has a passing record and Nate's yes, and someone new to squats has tried the first one |
 
@@ -245,19 +245,26 @@ For the agent that draws lifts. The code is listed in `docs/CODE_MAP.md`, "Form 
 - Every pull or press says where to stop, by something the person can see or feel, such as "when your elbow is about level with your back".
 - No rep ends at a feeling of stretch. It ends at a position, such as "until your arm is straight".
 - The setup names every hand, knee and foot that rests on something, and which way the palms face.
-- The cue at a held position is "Hold briefly", never "Pause", which is the name of a button.
+- The caption at a held position is "Hold" and its cue is "Keep breathing". Never "Pause", which is the name of a button, and nothing that could be read as holding the breath.
 - A bar over the body: the set up starts with a trained spotter, or safety bars that are tested, not just set to a height. The words say where the bar comes down, "never toward your neck", and end with setting it back on both hooks.
 - Every press or pull says where the elbows point.
 - The last step says how to finish the set safely: back on the hooks, or how to sit up with dumbbells.
 - A check on posture says from which side to look, and at which moment, if it is only true there.
-- The common mistake ends with "Start light, with a weight you can control, and stop if you feel sharp pain."
+- The common mistake ends with stopping for pain: "pain", never "sharp pain". Stop comes first; a lighter try comes later.
+- The setup says how to pick the weight up, to start light, and to check what can come loose: collars tight, thumbs wrapped, the clip closed, the pin pushed all the way in with the weights resting.
+- The last step says how to put it down: let the weights rest, then let go. Stop before the grip gives out.
+- "Nearly straight" when it isn't straight. No absolutes ("only your forearms move"), and no claim about a muscle that isn't in the sources.
+- A bodyweight lift gives an easier version for someone who can't do one rep.
 
 **Rules**
 
 - A target, contact or exception that lets a lift pass needs a reason a reader can check. Never loosen a limit only to get a pass.
-- The figure cannot yet twist or bend sideways at the waist. The woodchop needs that added to `src/form/figure.ts`. Add to the shared figure so that existing lifts do not move, then run all of `tests/form`.
-- Reviews run one at a time, because they use one ChatGPT account in one Chrome. Each batch needs Nate's yes and his sign-in.
-- One pull request for each batch. Stop after batch 1 and tell Nate how long it took, how much of his allowance it used and what went wrong, before going on.
+- The figure can twist at the waist (the woodchop) but not bend sideways. Add to the shared figure so that existing lifts do not move, then run all of `tests/form`.
+- What must touch must touch for the whole rep. `measure` prints the closest and the widest each contact gets ("never more than"): read the second number too.
+- On a machine the weights must be seen to rise.
+- Extras a lift may have (`src/form/lift.ts`): `note`, a line under the name; `mapNote`, a line under the muscle map; `oneLeg` and `sideHip`, for the map; a view of its own, such as Close-up or Catches.
+- Several batches can be under review at the same time, each in its own chat and tab. They need Nate's yes and his sign-in.
+- **All at once** (Nate, 28 Dec, after batch 1): batches 2 to 13 were drawn and reviewed without stopping, in one pull request. Nate approves them in one sitting, lift by lift, before the merge.
 
 **Lying on a bench.** `src/form/bench.ts` has the lying body, the bench, the rack and the press. A new flat press is one line of numbers; an incline press needs the bench and the body tilted there first.
 
@@ -266,24 +273,51 @@ For the agent that draws lifts. The code is listed in `docs/CODE_MAP.md`, "Form 
 - Before drawing, check that the reviewer's numbers can all be true at once on this figure (upper arm 30 cm, elbow to grip 32 cm). It withdrew one when shown the sum.
 - Name the landmark a bar must touch (the end of the breastbone), and measure from it. The close-grip bar first landed 3 cm too low, which our own checks had allowed.
 - A step holds 340 characters. Write the safety line first, then fit the rest.
-- The planted fault is always the same one, in the third rep at the same second, and the reviewer was told about it after round 1. Rounds 2 and 3 were therefore an easier test. Before batch 2, let the tool vary the fault and where it falls, and do not tell the reviewer about it until the last verdict is in.
+- The planted fault was always the same one, in the third rep at the same second, and the reviewer was told about it after round 1, so rounds 2 and 3 were an easier test. Since batch 2 chance varies it, and the reviewer is told nothing.
 - It took about half an hour, three review rounds and 4 messages to the reviewer. Claude's 5-hour allowance went from 4% to about 12%, the weekly one from 26% to 27%. ChatGPT does not show its own.
 - One message takes 20 files. For three lifts, join the numbers into one file and the marks into one picture.
+
+**What batches 2 to 13 taught** (28 Dec):
+
+- Agree on the words first: many of the reviewer's points were about words, and the same few came back in every batch. They are now in the list above.
+- Our gap check had two holes, both fixed. It showed only the closest a contact gets, so a foot could float above a bench for most of a rep. And it did not follow a piece that moves inside a larger part, such as the foot plate of a leg press.
+- A verdict of Pass can come with Moderate points. Fix them anyway when the fix is small, and send that lift once more.
+- A shared part saves the most time on machines and cables: `cables.ts`, `sit.ts`, `thighs.ts`, `hinge.ts`, `stand.ts`, `hanging.ts` and `calves.ts`.
+- In a long chat the reviewer may no longer see its own standard from the start. The record says so where that happened (batches 3, 4, 9 and 12).
+
+**What Nate's first sitting taught** (29 Dec): he sent back six lifts and noted three more.
+
+- The barbell curl and the reverse curl swapped grips halfway up, in one frame, and the dumbbells of the hammer curl turned in the hands. The measurements and the reviewer had both passed them. The hand pictures showed only the start and the end, where both grips looked right, and no check followed the hand between them.
+- `measure` now checks five more things on every lift: how fast each hand and each piece of equipment turns ("sudden turn"), a held handle turning in the hand, lying across the fist at a slant, or leaving the hand, and a hand closed on nothing. Each has a planted fault in `tests/form/measure.test.ts`. The hand pictures now show both hands at five moments.
+- Run on all 42 lifts, the checks also found handles lying across the fist at a slant in Cable Pallof Press, Cable Woodchop and Pin Machine Standing Calf Raise. Those were redrawn and reviewed again too. The six lifts already in the app passed.
+- In a curl, give the direction the hand travels, square to the forearm (`curling` in `stand.ts`), not a fixed direction in the room. A fixed one flips when the forearm passes it.
+- Ask what the lift should feel like, not only whether it is safe. The hip thrust measured fine, but the chest and head did the moving instead of the hips.
+- Words must name the exact place to stop. "Near your knees" makes people stop short. The reviewer adds the other half: say when to stop sooner too, before something goes wrong and not after.
+- A rack drawn into a repeating rep hides the lifter. The words cover getting the bar out and back.
+- The numbers sent to the reviewer now name each contact that is allowed and its limit, so it does not have to take the builder's word for it.
+
+**What Nate's second look taught** (29 Dec): he approved all but one, and sent the barbell curl back because the thumbs were on the wrong side of the hands.
+
+- Each arm was carrying the other arm's hand. The palms faced the right way and the bar sat right, so every check passed, and the reviewer passed it too. The same fault was in Cable Kneeling Crunch, which Nate had approved.
+- A hand is now made for its arm (`Hand` in `gear.ts`) and can never be drawn as the other one. `measure` checks both hands at every depth on every lift ("each arm's own hand", limit 0): the thumb is where that arm's thumb belongs, and the palm faces the way the recipe asks.
+- The hand pictures now add each hand up close from its thumb side, with the rest of the body left out. From the outside, a wrong hand looks right.
+- Ask the reviewer about the left and the right hand separately: where the thumb, the palm, the knuckles and the back of the hand are, and whether it is truly that arm's hand.
+- The reviewer also asked whether the crunch's knees touch the mat. They were 1.2 cm above it. The checks look for what presses too far, not for what should touch and does not, so look at whatever carries the body.
 
 **The 39 lifts in 13 batches**
 
 | Batch | Lifts |
 |---|---|
 | 1 (passed, 28 Dec) | Barbell Bench Press, Dumbbell Bench Press, Barbell Close-Grip Bench Press |
-| 2 | Dumbbell Incline Press, Bodyweight Push-Up, Cable Standing Fly |
-| 3 | Barbell Bent-Over Row, Cable Seated Row, Cable Face Pull |
-| 4 | Barbell Deadlift, Barbell Romanian Deadlift, Kettlebell Swing |
-| 5 | Barbell Overhead Press, Dumbbell Shoulder Press, Dumbbell Lateral Raise |
-| 6 | Barbell Curl, Dumbbell Hammer Curl, Barbell Reverse Curl |
-| 7 | Dumbbell Incline Curl, Pin Machine Preacher Curl, Dumbbell Wrist Curl |
-| 8 | Cable Rope Pushdown, Cable Overhead Triceps Extension, Dumbbell Skull Crusher |
-| 9 | Bodyweight Pull-Up, Bodyweight Dip, Bodyweight Hanging Knee Raise |
-| 10 | Cable Kneeling Crunch, Cable Pallof Press, Cable Woodchop |
-| 11 | Dumbbell Bulgarian Split Squat, Barbell Hip Thrust, Plate-Loaded Machine Angled Leg Press |
-| 12 | Pin Machine Leg Extension, Pin Machine Seated Leg Curl, Pin Machine Hip Adduction |
-| 13 | Pin Machine Hip Abduction, Pin Machine Standing Calf Raise, Pin Machine Seated Calf Raise |
+| 2 (passed, 28 Dec) | Dumbbell Incline Press, Bodyweight Push-Up, Cable Standing Fly |
+| 3 (passed, 28 Dec) | Barbell Bent-Over Row, Cable Seated Row, Cable Face Pull |
+| 4 (passed, 28 Dec) | Barbell Deadlift, Barbell Romanian Deadlift, Kettlebell Swing |
+| 5 (passed, 28 Dec) | Barbell Overhead Press, Dumbbell Shoulder Press, Dumbbell Lateral Raise |
+| 6 (passed, 28 Dec) | Barbell Curl, Dumbbell Hammer Curl, Barbell Reverse Curl |
+| 7 (passed, 28 Dec) | Dumbbell Incline Curl, Pin Machine Preacher Curl, Dumbbell Wrist Curl |
+| 8 (passed, 28 Dec) | Cable Rope Pushdown, Cable Overhead Triceps Extension, Dumbbell Skull Crusher |
+| 9 (passed, 28 Dec) | Bodyweight Pull-Up, Bodyweight Dip, Bodyweight Hanging Knee Raise |
+| 10 (passed, 28 Dec) | Cable Kneeling Crunch, Cable Pallof Press, Cable Woodchop |
+| 11 (passed, 28 Dec) | Dumbbell Bulgarian Split Squat, Barbell Hip Thrust, Plate-Loaded Machine Angled Leg Press |
+| 12 (passed, 28 Dec) | Pin Machine Leg Extension, Pin Machine Seated Leg Curl, Pin Machine Hip Adduction |
+| 13 (passed, 28 Dec) | Pin Machine Hip Abduction, Pin Machine Standing Calf Raise, Pin Machine Seated Calf Raise |

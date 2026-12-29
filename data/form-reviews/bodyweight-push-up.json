@@ -1,0 +1,134 @@
+{
+  "name": "Bodyweight Push-Up",
+  "family": "Chest press and push-up",
+  "brief": {
+    "setup": "Hands flat on the floor, clearly wider than the shoulders, fingers forward. On the balls of the feet, legs together but not touching. Head, hips and heels in one line.",
+    "range": "From arms straight down until the upper arms are about level with the floor.",
+    "tempo": "Ready 0.6 s, lower 2 s, hold 0.3 s, push 1.4 s.",
+    "claims": [
+      {
+        "claim": "The chest and the triceps work hardest in a standard push-up",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9121296"
+      },
+      {
+        "claim": "The middle works to hold the body in a line, so the abs are shown as holding steady",
+        "judgment": true
+      },
+      {
+        "claim": "Raising the hands makes a push-up easier while keeping the same line; knees down is another way",
+        "judgment": true
+      },
+      {
+        "claim": "Upper arms level with the floor is a depth a beginner can check without touching the floor",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 168,
+        "max": 179,
+        "why": "The arms finish straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 72,
+        "max": 105,
+        "why": "About a right angle at the bottom"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "at": 1,
+        "max": 22,
+        "why": "The elbows stay close to above the hands"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 38,
+        "max": 60,
+        "why": "Elbows about halfway between tucked and straight out"
+      },
+      {
+        "number": "kneeR",
+        "min": 175,
+        "why": "The legs stay straight"
+      },
+      {
+        "number": "hipR",
+        "min": 174,
+        "why": "The hips neither sag nor lift"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back does not change shape"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 4,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 4 stops short of the far end. Round 2: none, the two recordings were the same. Round 3: recording A, rep 2 sinks back partway. Round 4: recording B, rep 3 stops short of the far end. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PU-01",
+        "severity": "Moderate",
+        "point": "The forearms lean 35 degrees at the bottom",
+        "outcome": "changed",
+        "how": "Hands wider and further back, and the feet roll forward over the toes: now about 22 degrees, accepted"
+      },
+      {
+        "id": "PU-02",
+        "severity": "Minor",
+        "point": "The view called Above is really a view from behind",
+        "outcome": "changed",
+        "how": "It is a plain rear view and is called Back"
+      },
+      {
+        "id": "PU-03",
+        "severity": "Minor",
+        "point": "The toes hang half a centimeter above the floor",
+        "outcome": "changed",
+        "how": "The toes rest on the mat for the whole rep"
+      },
+      {
+        "id": "PU-04",
+        "severity": "Minor",
+        "point": "\"A little wider than your shoulders\" understates the hands shown",
+        "outcome": "changed",
+        "how": "The words match the drawing"
+      },
+      {
+        "id": "PU-06",
+        "severity": "Minor",
+        "point": "The elbows lost some straightness at the top after the feet were fixed",
+        "outcome": "changed",
+        "how": "173 degrees again at the top"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 4 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "d84d51d4ab4ba31c4b33df2e019c04deee897bc6f8504c2a4f2f973ff235a509"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

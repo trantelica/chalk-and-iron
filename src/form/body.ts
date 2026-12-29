@@ -8,7 +8,7 @@ export const MUSCLES = [
 ] as const;
 export type Muscle = (typeof MUSCLES)[number];
 
-/** [frame, x, y, z]. Frames T S U A F W G exist per side, so those tubes are made twice; torso points marked '*' mirror their x. */
+/** [frame, x, y, z]. B is the toes. Frames T S U A F W G exist per side, so those tubes are made twice; torso points marked '*' mirror their x. */
 type Point = [string, number, number, number];
 /** [muscle, points, width, depth, belly position, ends: 0 tapered, 1 blunt, 2 round] */
 type TubeDef = [Muscle | '', [Point, Point, Point], number, number, number, 0 | 1 | 2];
@@ -24,7 +24,7 @@ export const BODY: TubeDef[] = [
   ['', [['S', 0, -0.03, 0], ['S', 0, 0.18, -0.004], ['S', 0, 0.43, 0]], 0.044, 0.047, 0.4, 1],
   ['', [['U', 0, -0.03, 0], ['U', 0, 0.14, 0], ['U', 0, 0.31, 0]], 0.045, 0.046, 0.4, 1],
   ['', [['A', 0, -0.02, 0], ['A', 0, 0.1, 0], ['A', 0, 0.256, 0]], 0.036, 0.032, 0.35, 1],
-  ['', [['F', 0, -0.045, -0.055], ['F', 0, -0.04, 0.06], ['F', 0, -0.055, 0.185]], 0.046, 0.036, 0.45, 2],
+  ['', [['F', 0, -0.045, -0.055], ['F', 0, -0.04, 0.06], ['B', 0, -0.055, 0.185]], 0.046, 0.036, 0.45, 2],
   ['', [['F', 0, 0.04, -0.012], ['F', 0, -0.01, 0.02], ['F', 0, -0.045, 0.09]], 0.036, 0.04, 0.4, 1],
   // legs
   ['glutes', [['P*', 0.035, 0.085, -0.07], ['P*', 0.085, 0.005, -0.085], ['T', 0.045, 0.13, -0.035]], 0.083, 0.058, 0.5, 1],
@@ -100,11 +100,14 @@ export class Tube {
     this.mesh.castShadow = this.mesh.receiveShadow = true;
     this.mesh.frustumCulled = false;
   }
+  /** The muscle at the outside of the hip, as against the big one behind it. */
+  get outer(): boolean { return this.muscle === 'glutes' && this.def[1][0][1] === 0.1; }
   /** Which frames it hangs from, and which part of the body that makes it. */
   get part(): string {
     return this.muscle || { P: 'hips', C: 'chest', H: 'neck', G: 'collarbone', U: 'upper arm', A: 'forearm', T: 'thigh', S: 'shin', F: 'foot', W: 'wrist' }[this.def[1][1][0][0]]!;
   }
   private frame(F: Frames, f: string): Frame {
+    if (f === 'B') { const foot = F[`F${this.side}`]; return foot.toes ?? foot; }
     return F[f[0] as FrameName] ?? F[`${f[0]}${this.side}` as FrameName];
   }
   private point(F: Frames, [f, x, y, z]: Point): Vector3 {

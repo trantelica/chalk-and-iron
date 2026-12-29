@@ -1535,12 +1535,31 @@ No database change, so nothing to run first. Only you see these. The measurement
 
 ### DD. On your iPhone, after the merge
 
+**Passed** (Nate, 28 Dec 2026).
+
 Wait two minutes after the merge.
 
-1. [ ] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Close it: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again.
-2. [ ] **Open the first one.** On Home tap **Start another workout**, then **Ad-hoc workout**. Search for **Barbell Bench Press**, tap it, and tap **Start workout**. Tap **Show Me**, beside **+ Set**. Watch it from each view, then scroll down and read the words. **Passes:** the form and the words look right to you.
-3. [ ] **The other two.** Do the same with **Dumbbell Bench Press** and **Barbell Close-Grip Bench Press**. **Passes:** they look right, and the close grip is easy to tell from the regular bench press.
+1. [x] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Close it: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again.
+2. [x] **Open the first one.** On Home tap **Start another workout**, then **Ad-hoc workout**. Search for **Barbell Bench Press**, tap it, and tap **Start workout**. Tap **Show Me**, beside **+ Set**. Watch it from each view, then scroll down and read the words. **Passes:** the form and the words look right to you.
+3. [x] **The other two.** Do the same with **Dumbbell Bench Press** and **Barbell Close-Grip Bench Press**. **Passes:** they look right, and the close grip is easy to tell from the regular bench press.
 
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
 Report back "DD passed", or say which lift looks wrong and at which moment.
+
+## 73. The other 36 core lifts in Show Me (28 December 2026)
+
+No database change, so nothing to run first. Only you see these. You approved the drawings and the words on the approval page; this step only checks that the heavier drawings run well on your iPhone.
+
+### DE. On your iPhone, after the merge
+
+Wait two minutes after the merge.
+
+1. [ ] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Close it: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again.
+2. [ ] **A big machine.** On Home tap **Start another workout**, then **Ad-hoc workout**. Search for **Plate-Loaded Machine Angled Leg Press**, tap it, and tap **Start workout**. Tap **Show Me**, beside **+ Set**. Tap each view: **Angle**, **Side**, **Above** and **Catches**. **Passes:** the figure moves smoothly, and the machine never hides the legs.
+3. [ ] **A cable lift.** Do the same with **Cable Woodchop**. **Passes:** it moves smoothly, and the muscle names below are not cut off.
+4. [ ] **A line under the name.** Do the same with **Barbell Overhead Press**. **Passes:** the line about protecting your lower back is under the name, and nothing covers it.
+
+When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
+
+Report back "DE passed", or say what you saw and on which lift.

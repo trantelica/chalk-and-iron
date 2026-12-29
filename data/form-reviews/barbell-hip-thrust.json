@@ -1,0 +1,166 @@
+{
+  "name": "Barbell Hip Thrust",
+  "family": "Hinge",
+  "brief": {
+    "setup": "Upper back on the edge of a bench, feet flat about shoulder width apart, a padded bar in the crease of the hips, both hands on the bar.",
+    "range": "From the hips a little above the floor to shoulders, hips and knees about level, with the hips tucked under. The head keeps still.",
+    "tempo": "Ready 0.7 s, lift 1.3 s, hold and squeeze 1 s, lower 2 s.",
+    "claims": [
+      {
+        "claim": "The buttocks do most of the lifting",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/26214739/"
+      },
+      {
+        "claim": "Shins close to upright at the top keep the work on the buttocks instead of the front or back of the thighs",
+        "judgment": true
+      },
+      {
+        "claim": "Ribs down, chin tucked and hips tucked under stop the lower back from arching to finish the lift",
+        "judgment": true
+      },
+      {
+        "claim": "Pushing through the heels, with the heels below the knees, helps a person feel the buttocks work",
+        "judgment": true
+      },
+      {
+        "claim": "A still head, eyes forward, keeps the neck and chest from swinging. An older published description keeps the head in line with the spine instead",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 80,
+        "max": 105,
+        "why": "The knees finish about square"
+      },
+      {
+        "number": "shinR",
+        "at": 1,
+        "why": "The heels finish below the knees",
+        "min": -5,
+        "max": 5
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "why": "The chest finishes just short of flat, because the ribs stay down",
+        "min": -84,
+        "max": -74
+      },
+      {
+        "number": "hipR",
+        "at": 1,
+        "min": 155,
+        "max": 180,
+        "why": "The hips finish open"
+      },
+      {
+        "number": "hipHeight",
+        "at": 0,
+        "min": 20,
+        "max": 35,
+        "why": "The hips start a little above the floor"
+      },
+      {
+        "number": "spineBend",
+        "at": 1,
+        "min": 5,
+        "max": 14,
+        "why": "The hips finish tucked under the ribs, not arched"
+      },
+      {
+        "number": "hipAboveKneeR",
+        "at": 1,
+        "min": -3,
+        "max": 3,
+        "why": "The hips finish level with the knees"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "rounds": 5,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 3 stops short of the far end. Round 2: recording B, rep 2 sinks back partway. Round 3: recording A, rep 3 stops short of the far end. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 1 takes half the time, then waits. Round 2: recording A, rep 3 sinks back partway. It named every fault again",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "HT-01",
+        "severity": "Moderate",
+        "point": "The hips finish 5 cm above the knees, not level as the words say",
+        "outcome": "changed",
+        "how": "The bench is 3 cm lower and the finish is level"
+      },
+      {
+        "id": "HT-02",
+        "severity": "Moderate",
+        "point": "Whether the plates clear the legs when the bar rolls on is not said",
+        "outcome": "changed",
+        "how": "It is in"
+      },
+      {
+        "id": "HT-03",
+        "severity": "Moderate",
+        "point": "How far down to go is unclear",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "HT-04",
+        "severity": "Minor",
+        "point": "The knees sit a little outside the feet",
+        "outcome": "changed",
+        "how": "Knees narrower and toes turned out a little more"
+      },
+      {
+        "id": "QA-01",
+        "severity": "Moderate",
+        "point": "The numbers do not show whether the padded bar stays on the hips for the whole rep",
+        "outcome": "changed",
+        "how": "It did not: it floated 3 cm above them at the top. It now rests on them throughout, and the check follows every moving piece"
+      },
+      {
+        "id": "S2-HT-02",
+        "severity": "Minor",
+        "point": "The middle of the back sits 0.6 cm off the bench",
+        "outcome": "changed",
+        "how": "It touches for the whole rep"
+      },
+      {
+        "id": "S2-HT-03",
+        "severity": "Moderate",
+        "point": "\"Keep your head still\" could make a beginner hold the head rigid while the upper back turns on the bench",
+        "outcome": "changed",
+        "how": "The words now rule out throwing the head or chest back. The head keeps its angle to the room, chin tucked and eyes forward, as Nate asked"
+      },
+      {
+        "id": "S2-HT-04",
+        "severity": "Minor",
+        "point": "The numbers do not show whether the bar pad stays on the hips",
+        "outcome": "kept by agreement",
+        "how": "The number is the outside of the pad. It starts 1.2 cm off and touches from a third of the way up; the reviewer finds that too small to see on a phone"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "28e78f220e1e423d49326f62d5b19032496038c0f7596f4c9bc7ea6ef4c83c7a"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

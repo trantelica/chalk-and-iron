@@ -33,7 +33,7 @@ export function cyl(r: number, l: number, mat: Material, axis: 'x' | 'y' | 'z' =
   return mesh(g, mat);
 }
 export const put = <T extends Object3D>(o: T, x: number, y: number, z: number): T => { o.position.set(x, y, z); return o; };
-export const group = (...parts: Object3D[]) => new Group().add(...parts);
+export const group = (...parts: Object3D[]) => (parts.length ? new Group().add(...parts) : new Group());
 
 /** A plate with a raised rim, standing on edge along x. */
 export function disc(r: number, w: number, mat: Material): Mesh {
@@ -57,25 +57,25 @@ export const rod = (pts: Vector3[], r: number, mat: Material, steps = 60, around
  * viewer stands. `fade` is how much of it goes.
  */
 export function nearGlass(left: Object3D, right: Object3D, fade = 0.86): (eye: Vector3) => void {
-  const own = [left, right].map((half) => {
-    const mats: MeshStandardMaterial[] = [];
-    half.traverse((o) => {
-      const part = o as Mesh;
-      if (!part.isMesh) return;
-      const mat = (part.material as MeshStandardMaterial).clone();
-      mat.transparent = true;
-      part.material = mat;
-      mats.push(mat);
-    });
-    return mats;
-  });
+  const own = [left, right].map(glass);
   return (eye) => {
     const side = eye.x / Math.hypot(eye.x, eye.z);
-    ([1, -1] as const).forEach((s, i) => {
-      const o = 1 - fade * Math.min(1, Math.max(0, (side * s - 0.78) / 0.16));
-      for (const mat of own[i]) { mat.opacity = o; mat.depthWrite = o > 0.9; }
-    });
+    ([1, -1] as const).forEach((s, i) => own[i](1 - fade * Math.min(1, Math.max(0, (side * s - 0.78) / 0.16))));
   };
+}
+
+/** Lets a piece of equipment turn to glass: call the answer with how solid it is, 0 to 1. */
+export function glass(piece: Object3D): (solid: number) => void {
+  const mats: MeshStandardMaterial[] = [];
+  piece.traverse((o) => {
+    const part = o as Mesh;
+    if (!part.isMesh) return;
+    const mat = (part.material as MeshStandardMaterial).clone();
+    mat.transparent = true;
+    part.material = mat;
+    mats.push(mat);
+  });
+  return (solid) => { for (const mat of mats) { mat.opacity = solid; mat.depthWrite = solid > 0.9; } };
 }
 
 /** A loaded barbell along x. Call `see` with where the viewer stands, so the near plates turn to glass. */
@@ -86,24 +86,27 @@ export function barbell(m: Materials, plates: [radius: number, width: number, x:
   return { root: group(shaft, left, right), shaft, see: nearGlass(left, right) };
 }
 
-/** A hex dumbbell along z, held in the middle. */
-export function dumbbell(m: Materials) {
+/** A hex dumbbell along z, held in the middle. `size` scales its heads: less for a very light one. */
+export function dumbbell(m: Materials, size = 1) {
   const db = group(cyl(0.0155, 0.14, m.steel, 'z', 16));
-  for (const s of [1, -1]) db.add(put(cyl(0.066, 0.07, m.iron, 'z', 6), 0, 0, s * 0.097), put(cyl(0.054, 0.085, m.iron, 'z', 6), 0, 0, s * 0.097));
+  for (const s of [1, -1]) db.add(put(cyl(0.066 * size, 0.07 * size, m.iron, 'z', 6), 0, 0, s * (0.062 + 0.035 * size)), put(cyl(0.054 * size, 0.085 * size, m.iron, 'z', 6), 0, 0, s * (0.062 + 0.035 * size)));
   return db;
 }
 
-/** The hands: a grip and a flat palm, one of which shows. x runs along the bar toward the thumb, y from wrist to knuckles, z out of the back of the hand. */
+/** The hands: a grip and a flat palm, one of which shows. x runs along the bar (toward the thumb on a left hand, away from it on a right one), y from wrist to knuckles, z out of the back of the hand. */
 export class Hand {
   readonly root = new Group();
   /** How far a gripping hand tilts sideways from the forearm, in degrees; + is toward the little finger. */
   wrist = 0;
   private readonly grip = new Group();
   private readonly flat = new Group();
-  private readonly thumb = new Group();
+  /** The recipe asked for a thumb, knuckles and back of the hand that only the other arm's hand has. */
+  wrong = false;
+  readonly thumb = new Group();
   private readonly spread = new Group();
 
-  constructor(mat: Material) {
+  /** `side` is 1 for the left hand and -1 for the right. It is fixed here: a hand can never be drawn as the other one. */
+  constructor(mat: Material, private readonly side: 1 | -1) {
     const tube = (pts: number[][], r: number) => rod(pts.map(([x, y, z]) => V(x, y, z)), r, mat, 20, 10);
     const blob = (x: number, y: number, z: number, sx: number, sy = sx, sz = sx) => { const m = mesh(new SphereGeometry(1, 20, 16), mat, x, y, z); m.scale.set(sx, sy, sz); return m; };
     this.grip.add(blob(0, -0.026, 0.021, 0.043, 0.046, 0.017), blob(0, -0.056, 0.008, 0.029, 0.026, 0.022));
@@ -120,6 +123,7 @@ export class Hand {
     });
     this.spread.add(tube([[0.022, 0.012, -0.006], [0.052, 0.035, -0.008], [0.068, 0.066, -0.012]], 0.0112), blob(0.068, 0.066, -0.012, 0.0112));
     this.flat.add(this.spread);
+    this.thumb.scale.x = this.spread.scale.x = side;
     this.root.add(this.grip, this.flat);
   }
   set(o: Vector3, thumbWay: Vector3, knuckles: Vector3, back: Vector3, open: boolean): void {
@@ -128,15 +132,15 @@ export class Hand {
     const x = thumbWay.clone().normalize();
     const y = knuckles.clone().addScaledVector(x, -knuckles.dot(x)).normalize();
     const z = x.clone().cross(y);
+    // A left hand has its back on this side and a right hand on the other.
+    this.wrong = z.dot(back) * this.side <= 0;
     // A bar can cross the palm a little diagonally, so the wrist takes only about half of the forearm's slant.
     const slant = Math.asin(Math.max(-1, Math.min(1, knuckles.dot(x))));
     const give = open ? 0 : Math.max(-0.21, Math.min(0.21, slant * 0.5));
     x.applyAxisAngle(z, -give);
     y.applyAxisAngle(z, -give);
     this.wrist = deg(slant - give);
-    const flip = z.dot(back) < 0 ? -1 : 1;
-    if (flip < 0) { x.negate(); z.negate(); }
-    this.thumb.scale.x = this.spread.scale.x = flip;
+    if (this.side < 0) { x.negate(); z.negate(); }
     this.root.position.copy(o);
     this.root.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(x, y, z));
   }

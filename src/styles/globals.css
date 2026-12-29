@@ -708,6 +708,7 @@ textarea.is-saved { border-color: var(--accent); }
 .show-me h2, .show-me h3, .show-me p { margin: 0; }
 .show-me h2 { color: var(--text); }
 .show-me h3 { font-size: 20px; line-height: 26px; }
+.display.show-name { height: auto; white-space: normal; }
 .show-top { display: flex; flex-direction: column; gap: 16px; }
 .show-top + .show-top { margin-top: 12px; }
 .show-stage { height: min(56dvh, 420px); min-height: 300px; margin: 0 -14px; background: var(--form-back); color: var(--form-ink); display: flex; flex-direction: column; overflow: hidden; }

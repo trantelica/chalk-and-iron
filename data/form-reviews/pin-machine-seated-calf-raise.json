@@ -1,0 +1,113 @@
+{
+  "name": "Pin Machine Seated Calf Raise",
+  "family": "Leg machine",
+  "brief": {
+    "setup": "Sitting with the balls of the feet on a step, heels off its edge, knees bent about square, a pad across the thighs just behind the knees, hands on the handles.",
+    "range": "From the heels a little below the step to as high as they go.",
+    "tempo": "Stretch 0.7 s, raise 1.3 s, hold 0.7 s, lower 2.3 s.",
+    "claims": [
+      {
+        "claim": "Bent knees slacken the outer calf muscle, so the deeper soleus does most of the work",
+        "judgment": true
+      },
+      {
+        "claim": "The pad sits on the thighs, not the kneecaps",
+        "judgment": true
+      },
+      {
+        "claim": "A still body shows that the arms and back are not helping",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "min": 78,
+        "max": 100,
+        "why": "Bent about square"
+      },
+      {
+        "number": "ankleR",
+        "at": 0,
+        "min": -30,
+        "max": -12,
+        "why": "A mild stretch"
+      },
+      {
+        "number": "ankleR",
+        "at": 1,
+        "min": 25,
+        "max": 45,
+        "why": "Well up on the balls of the feet"
+      },
+      {
+        "number": "lean",
+        "min": 0,
+        "max": 12,
+        "why": "The body stays still"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 takes half the time, then waits. Round 2: recording B, rep 4 sinks back partway. Round 3: recording A, rep 3 sinks back partway. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SE-01",
+        "severity": "Major",
+        "point": "How to put the safety stop back is unclear",
+        "outcome": "changed",
+        "how": "Spelled out, with and without a stop"
+      },
+      {
+        "id": "SE-02",
+        "severity": "Moderate",
+        "point": "The pad hangs above the thighs",
+        "outcome": "changed",
+        "how": "It touches for the whole rep"
+      },
+      {
+        "id": "SE-03",
+        "severity": "Moderate",
+        "point": "\"Just behind your knees\" could mean the back of the knee",
+        "outcome": "changed",
+        "how": "Now: across the tops of your thighs, just above your kneecaps"
+      },
+      {
+        "id": "SE-04",
+        "severity": "Minor",
+        "point": "The seat sits 1.4 cm below the hips",
+        "outcome": "changed",
+        "how": "The seat is higher, and its back edge holds the hips for the whole rep"
+      },
+      {
+        "id": "SE-06",
+        "severity": "Moderate",
+        "point": "The ball of the foot lifts up to 5 mm off the step as the heel rises",
+        "outcome": "changed",
+        "how": "Fixed as on the standing calf raise"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "97baa1ba118f52abdf544f8229109a3c098f4d23002ad37545dbdf24a325c3af"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

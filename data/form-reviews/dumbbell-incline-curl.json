@@ -1,0 +1,126 @@
+{
+  "name": "Dumbbell Incline Curl",
+  "family": "Curl",
+  "brief": {
+    "setup": "Sitting back on a bench set at about 55 degrees, head, upper back and hips on it, feet flat, arms hanging straight down, palms facing forward.",
+    "range": "From almost straight arms to forearms folded up as far as they go with the upper arms still hanging.",
+    "tempo": "Hang 0.6 s, curl 1.4 s, hold 0.4 s, lower 2.4 s.",
+    "claims": [
+      {
+        "claim": "The long head of the biceps crosses the shoulder, so arms hanging behind the body start it from a longer position",
+        "judgment": true
+      },
+      {
+        "claim": "Upper arms that keep hanging keep the work on the biceps",
+        "judgment": true
+      },
+      {
+        "claim": "The stretch at the front of the shoulder is the limit, so the words say to stop sooner if it is uncomfortable",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 155,
+        "max": 175,
+        "why": "The arms start almost straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 40,
+        "max": 65,
+        "why": "Fully curled with the upper arms still"
+      },
+      {
+        "number": "upperArmR",
+        "min": 45,
+        "max": 56,
+        "why": "The upper arms hang straight down, which is behind a body leaning back"
+      },
+      {
+        "number": "wristBendR",
+        "min": -5,
+        "max": 5,
+        "why": "Straight wrists"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bench",
+        "b": "hamstrings",
+        "upTo": 1,
+        "why": "The backs of the thighs rest on the seat"
+      },
+      {
+        "a": "bench",
+        "b": "glutes",
+        "upTo": 1,
+        "why": "The hips rest in the corner of the seat and the back pad"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 sinks back partway. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "IC-01",
+        "severity": "Moderate",
+        "point": "The head and shoulders hang 3 cm off the bench",
+        "outcome": "changed",
+        "how": "The head rests on the pad and the upper back is close against it"
+      },
+      {
+        "id": "IC-02",
+        "severity": "Moderate",
+        "point": "\"Only your forearms move\" is too absolute",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "IC-03",
+        "severity": "Minor",
+        "point": "The dumbbell heads hide the start of the grip",
+        "outcome": "kept by agreement",
+        "how": "The words say it, and the figure turns by dragging"
+      },
+      {
+        "id": "IC-04",
+        "severity": "Minor",
+        "point": "The muscle under the biceps is not named",
+        "outcome": "changed",
+        "how": "A line under the map names the brachialis"
+      },
+      {
+        "id": "QA-01",
+        "severity": "Moderate",
+        "point": "The numbers sheet showed a value over its limit without giving the reason for the exception",
+        "outcome": "changed",
+        "how": "Each exception now prints with its own limit and reason"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "a0f0fb2877e8ce4affbef64e5f1961b3ed2d8726d6f1c8c22765c41624c9fa66"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

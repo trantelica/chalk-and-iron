@@ -1,0 +1,146 @@
+{
+  "name": "Barbell Romanian Deadlift",
+  "family": "Hinge",
+  "brief": {
+    "setup": "Standing tall with the bar against the thighs, hands just outside the legs, palms facing back, feet about hip width apart, knees a little bent.",
+    "range": "From standing tall to the bar just past the knees, right below the kneecaps, with the hips pushed back.",
+    "tempo": "Tall 0.7 s, down 2.3 s, hold 0.6 s, up 1.5 s.",
+    "claims": [
+      {
+        "claim": "Hinging with nearly straight knees puts the work on the hamstrings and glutes",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/34875981/"
+      },
+      {
+        "claim": "A flat back is the coaching standard, though the evidence on rounding is not settled",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9837526"
+      },
+      {
+        "claim": "Just below the knees is a stopping place a beginner can see; the back rounding is the sign to stop sooner",
+        "judgment": true
+      },
+      {
+        "claim": "Stopping as the bar just clears the knees gives most people the full range without reaching further by rounding the back",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "min": 174,
+        "max": 179,
+        "why": "The arms hang straight"
+      },
+      {
+        "number": "kneeR",
+        "at": 0,
+        "why": "Knees soft from the start",
+        "min": 158,
+        "max": 166
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "why": "Nearly the same small bend as at the top, within about 6 degrees",
+        "min": 153,
+        "max": 162
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back stays flat"
+      },
+      {
+        "number": "bar.y",
+        "at": 1,
+        "min": 41,
+        "max": 46,
+        "why": "The bar just clears the knees: their middle is at 49 cm"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "rounds": 5,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 takes half the time, then waits. Round 2: recording A, rep 3 sinks back partway. Round 3: recording B, rep 1 stops short of the far end. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording B, rep 2 sinks back partway. Round 2: recording B, rep 2 stops short of the far end. It named every fault again",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "RD-02",
+        "severity": "Major",
+        "point": "The knees bend more and more on the way down, the very mistake the screen warns about",
+        "outcome": "changed",
+        "how": "The knee bend now stays between 165 and 160 degrees and the bar stops at the knees"
+      },
+      {
+        "id": "RD-03",
+        "severity": "Moderate",
+        "point": "No bracing before lifting the bar off, and the hook height is unclear",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "RD-04",
+        "severity": "Minor",
+        "point": "The depth reads as a fixed target",
+        "outcome": "changed",
+        "how": "Now tied to a stretch and a flat back"
+      },
+      {
+        "id": "RD-05",
+        "severity": "Minor",
+        "point": "\"Knees stay almost still\" mixes up where the knee is with how bent it is",
+        "outcome": "changed",
+        "how": "Now: nearly the same small bend"
+      },
+      {
+        "id": "S2-RD-02",
+        "severity": "Major",
+        "point": "The words allow stopping sooner only once the back starts to round",
+        "outcome": "changed",
+        "how": "Stop just below the kneecaps and go no lower, as Nate asked; stop sooner at a strong hamstring stretch or before the back would round"
+      },
+      {
+        "id": "S2-RD-03",
+        "severity": "Moderate",
+        "point": "The lifter does not quite stand tall at the top",
+        "outcome": "changed",
+        "how": "The hips finish straighter and the trunk more upright"
+      },
+      {
+        "id": "S2-RD-04",
+        "severity": "Moderate",
+        "point": "The numbers do not show how close the bar stays to the legs",
+        "outcome": "changed",
+        "how": "Measured all the way down, and drawn closer: 5.5 cm at most, where it passes the kneecap"
+      },
+      {
+        "id": "S2-RD-05",
+        "severity": "Minor",
+        "point": "Where to look is not said",
+        "outcome": "changed",
+        "how": "It is in"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "6360a5fc092559fb2eee81a3eafa871e831c613b40896583653008af6818e111"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

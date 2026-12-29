@@ -11,10 +11,24 @@ export const MUSCLE_LABEL: Record<Muscle, { text: string; back: boolean }> = {
   forearms: { text: 'Forearms', back: false },
 };
 
-/** Labels in one column, top to bottom, each level with its muscle unless that would crowd the one above. */
-export function spread<T extends { y: number }>(spots: T[], gap: number): (T & { row: number })[] {
+type Rowed<T> = (T & { row: number })[];
+const stacked = <T extends { y: number }>(spots: T[], gap: number): Rowed<T> => {
   let prev = -Infinity;
-  return [...spots].sort((a, b) => a.y - b.y).map((s) => { prev = Math.max(s.y, prev + gap); return { ...s, row: prev }; });
+  return spots.map((s) => { prev = Math.max(s.y, prev + gap); return { ...s, row: prev }; });
+};
+/**
+ * Labels in one column at `edge`, top to bottom, each level with its muscle unless that would crowd the one
+ * above. Two neighbors change places when their lines to the muscles would cross.
+ */
+export function spread<T extends { x: number; y: number }>(spots: T[], gap: number, edge: number): Rowed<T> {
+  let rows = stacked([...spots].sort((a, b) => a.y - b.y), gap);
+  for (let i = 1; i < rows.length; i++) {
+    const [a, b] = [rows[i - 1], rows[i]];
+    const near = Math.abs(a.x - edge) < Math.abs(b.x - edge) ? a.x : b.x;
+    const heightOf = (s: Rowed<T>[number]) => s.row + ((s.y - s.row) * (near - edge)) / (s.x - edge);
+    if (heightOf(a) > heightOf(b)) rows = stacked(rows.map((s, j) => (j === i - 1 ? b : j === i ? a : s)), gap);
+  }
+  return rows;
 }
 
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));

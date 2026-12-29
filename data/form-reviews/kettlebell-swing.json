@@ -1,0 +1,176 @@
+{
+  "name": "Kettlebell Swing",
+  "family": "Hinge",
+  "brief": {
+    "setup": "Feet wider than the shoulders, toes out a little, both hands on one kettlebell. The swing starts with the bell back between the thighs.",
+    "range": "From the bell high between the thighs to about chest height with the body straight.",
+    "tempo": "Up 1.1 s, float 0.15 s, back 1.35 s. Slowed so it can be followed; a real swing is about twice as quick.",
+    "claims": [
+      {
+        "claim": "The two-handed swing works the glutes and hamstrings hard; the hips drive it",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4637916"
+      },
+      {
+        "claim": "The arms guide the bell and do not lift it",
+        "judgment": true
+      },
+      {
+        "claim": "The hips finish before the bell reaches the top",
+        "judgment": true
+      },
+      {
+        "claim": "The handle passes high, between the upper thighs",
+        "judgment": true
+      },
+      {
+        "claim": "Slowing the demo down shows the order of the movement; the words say so",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "min": 165,
+        "max": 179,
+        "why": "The arms stay long"
+      },
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 140,
+        "max": 155,
+        "why": "The knees bend only a little"
+      },
+      {
+        "number": "grip.y",
+        "min": 53,
+        "why": "The handle stays above the knees, which are 49 cm up"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 170,
+        "max": 180,
+        "why": "Standing tall at the top"
+      },
+      {
+        "number": "hipR",
+        "at": 1,
+        "min": 166,
+        "max": 180,
+        "why": "Hips straight at the top; the wide stance alone takes 11 degrees"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": -3,
+        "max": 3,
+        "why": "Upright at the top, not leaning back"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back stays flat"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "forearm",
+        "b": "thigh",
+        "upTo": 2.4,
+        "why": "The forearms press lightly on the inner thighs at the back of a swing: flesh gives"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "rounds": 5,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 stops short of the far end. Round 3: none, the two recordings were the same. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 2 sinks back partway. Round 2: none, the two recordings were the same. It named every fault again",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "KS-01",
+        "severity": "Major",
+        "point": "The bell passes too low between the legs",
+        "outcome": "changed",
+        "how": "The handle stays above knee height"
+      },
+      {
+        "id": "KS-02",
+        "severity": "Major",
+        "point": "The forearms sink 3.5 cm into the thighs",
+        "outcome": "changed",
+        "how": "At most 2.4 cm of soft contact with the inner thighs, accepted"
+      },
+      {
+        "id": "KS-03",
+        "severity": "Moderate",
+        "point": "\"A little\" knee bend against 44 degrees shown",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "KS-04",
+        "severity": "Moderate",
+        "point": "The setup leaves out the grip and bracing",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "KS-05",
+        "severity": "Moderate",
+        "point": "The captions at the top and bottom pass too quickly",
+        "outcome": "changed",
+        "how": "They now change with the movement; none shows for less than about half a second"
+      },
+      {
+        "id": "KS-06",
+        "severity": "Moderate",
+        "point": "That the demo is slowed down is said only far down the page",
+        "outcome": "changed",
+        "how": "A line under the name: Shown at about half speed"
+      },
+      {
+        "id": "S2-KS-02",
+        "severity": "Major",
+        "point": "The forearms press 2.4 cm into the inner thighs at the back of the swing",
+        "outcome": "withdrawn",
+        "how": "Flesh gives there. Every trial that removed it dropped the handle too low"
+      },
+      {
+        "id": "S2-KS-03",
+        "severity": "Minor",
+        "point": "How to grip the handle is unclear",
+        "outcome": "changed",
+        "how": "Overhand, both hands, thumbs wrapped"
+      },
+      {
+        "id": "S2-KS-04",
+        "severity": "Minor",
+        "point": "The numbers do not say that this contact is allowed",
+        "outcome": "changed",
+        "how": "The report now names each allowed contact and its limit"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "b609f6972d93425b1f92734d63a8c853d0be71998b3fcc58517e74d2cd643193"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

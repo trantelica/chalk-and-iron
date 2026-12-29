@@ -1,0 +1,98 @@
+{
+  "name": "Pin Machine Preacher Curl",
+  "family": "Curl",
+  "brief": {
+    "setup": "Sitting with the feet flat and the chest close to the pad, the backs of the upper arms on the sloped pad, elbows level with the hinge of the machine, palms up.",
+    "range": "From almost straight arms to forearms close to upright.",
+    "tempo": "Ready 0.6 s, curl 1.4 s, hold 0.4 s, lower 2.4 s.",
+    "claims": [
+      {
+        "claim": "The pad holds the upper arms still, so the biceps do nearly all the work",
+        "judgment": true
+      },
+      {
+        "claim": "Elbows level with the hinge let the machine turn with the arm",
+        "judgment": true
+      },
+      {
+        "claim": "Stopping just short of straight is a cautious default for a loaded elbow on a pad",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 150,
+        "max": 170,
+        "why": "Stops short of straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 45,
+        "max": 70,
+        "why": "Forearms close to upright"
+      },
+      {
+        "number": "elbowOutR",
+        "max": 15,
+        "why": "Upper arms point straight ahead"
+      },
+      {
+        "number": "wristBendR",
+        "min": -5,
+        "max": 5,
+        "why": "Straight wrists"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: none, the two recordings were the same. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PC-01",
+        "severity": "Minor",
+        "point": "\"The most strain at the bottom\" is too certain for every machine",
+        "outcome": "changed",
+        "how": "The claim is gone"
+      },
+      {
+        "id": "PC-02",
+        "severity": "Minor",
+        "point": "Nothing says the weights must be resting before the pin is moved",
+        "outcome": "changed",
+        "how": "It is in, on every pin machine"
+      },
+      {
+        "id": "PC-03",
+        "severity": "Minor",
+        "point": "The muscle under the biceps is not named",
+        "outcome": "changed",
+        "how": "A line under the map names the brachialis"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "580988958fafadd7b3c96e7d489513c8454bef914f8d93af327d3f13652fa8e2"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

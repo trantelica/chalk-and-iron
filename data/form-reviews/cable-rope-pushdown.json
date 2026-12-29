@@ -1,0 +1,112 @@
+{
+  "name": "Cable Rope Pushdown",
+  "family": "Triceps",
+  "brief": {
+    "setup": "Standing a step back from a high pulley, feet about hip width apart, knees soft, leaning forward a little, elbows by the sides, palms facing each other.",
+    "range": "From the hands a little higher than the elbows to straight arms with the rope ends apart.",
+    "tempo": "Ready 0.6 s, push 1.3 s, hold 0.4 s, return 2 s.",
+    "claims": [
+      {
+        "claim": "The triceps straighten the elbow; the forearms hold the rope",
+        "judgment": true
+      },
+      {
+        "claim": "Elbows kept by the sides stop the shoulders and back from helping",
+        "judgment": true
+      },
+      {
+        "claim": "Letting the ends of the rope part gives the hands room beside the thighs",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 65,
+        "max": 95,
+        "why": "The hands start a little above the elbows"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 168,
+        "max": 179,
+        "why": "The arms finish straight"
+      },
+      {
+        "number": "upperArmR",
+        "max": 20,
+        "why": "The upper arms stay by the sides"
+      },
+      {
+        "number": "gripWidth",
+        "at": 1,
+        "min": 40,
+        "max": 60,
+        "why": "The rope ends come apart"
+      },
+      {
+        "number": "lean",
+        "min": 5,
+        "max": 12,
+        "why": "A small, steady lean"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 takes half the time, then waits. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PD-01",
+        "severity": "Moderate",
+        "point": "The machine hides an arm in the front view",
+        "outcome": "changed",
+        "how": "A machine turns to glass when it stands in the way"
+      },
+      {
+        "id": "PD-02",
+        "severity": "Moderate",
+        "point": "How to let the weights rest and let go is unclear",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "PD-03",
+        "severity": "Minor",
+        "point": "\"Only your forearms move\" is too absolute",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "PD-04",
+        "severity": "Minor",
+        "point": "The common mistake misses driving the elbows back",
+        "outcome": "changed",
+        "how": "It is in"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "9e7b97ee55786670142de1119fe23a94e800135e5f01aca3365db46f034dedd7"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

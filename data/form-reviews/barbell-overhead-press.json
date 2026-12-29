@@ -1,0 +1,187 @@
+{
+  "name": "Barbell Overhead Press",
+  "family": "Shoulder press",
+  "brief": {
+    "setup": "Standing, feet about hip width apart, the bar against the front of the shoulders, hands a little wider than the shoulders, palms facing forward, elbows slightly forward.",
+    "range": "From the front of the shoulders to straight arms with the bar over the shoulders and the middle of the feet.",
+    "tempo": "Ready 0.7 s, press 1.5 s, hold 0.4 s, lower 2.1 s.",
+    "claims": [
+      {
+        "claim": "The front of the shoulders and the triceps do most of the pressing; the side of the shoulders and the traps help raise and steady the arms",
+        "judgment": true
+      },
+      {
+        "claim": "The middle and the buttocks stay tight to stop the lower back arching",
+        "judgment": true
+      },
+      {
+        "claim": "The head moves back a little so the bar can travel close to a straight line",
+        "judgment": true
+      },
+      {
+        "claim": "Leaning back to press bends the lower back under load, which can strain it. Direct studies of this were not found; coaching sources agree on it",
+        "judgment": true
+      },
+      {
+        "claim": "Someone with a painful or injured back should ask a doctor or physical therapist first",
+        "judgment": true
+      },
+      {
+        "claim": "With normal trunk stability and shoulder movement, pressing overhead in front of the head is safe for the spine and shoulders",
+        "source": "https://research.usc.edu.au/esploro/outputs/journalArticle/Overhead-shoulder-press--In-front-of/99448807302621"
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 30,
+        "max": 60,
+        "why": "The bar starts low, against the front of the shoulders"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 168,
+        "max": 179,
+        "why": "The arms finish straight"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "max": 22,
+        "why": "The forearms stay close to upright; with arms this long and the bar at eye level some slope is unavoidable"
+      },
+      {
+        "number": "bar.z",
+        "at": 0,
+        "min": 6,
+        "max": 11,
+        "why": "The bar starts close to the body"
+      },
+      {
+        "number": "lean",
+        "min": -4,
+        "max": 3,
+        "why": "The body does not lean back"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back does not arch more"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "rounds": 5,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 sinks back partway. Round 2: recording A, rep 3 takes half the time, then waits. Round 3: recording B, rep 4 sinks back partway. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 3 stops short of the far end. Round 2: recording A, rep 1 sinks back partway. It named every fault again",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "OP-01",
+        "severity": "Major",
+        "point": "The bar starts held out in front instead of on the shoulders",
+        "outcome": "changed",
+        "how": "It starts against the front of the shoulders"
+      },
+      {
+        "id": "OP-02",
+        "severity": "Moderate",
+        "point": "The elbows swing wide in the middle of the press",
+        "outcome": "changed",
+        "how": "Forearm slope down from 26 to 21 degrees; the rest follows from the arm lengths and clearing the face, accepted"
+      },
+      {
+        "id": "OP-03",
+        "severity": "Moderate",
+        "point": "The finish is not over the shoulders as the words say",
+        "outcome": "changed",
+        "how": "It is now"
+      },
+      {
+        "id": "OP-04",
+        "severity": "Moderate",
+        "point": "Nothing says to keep the knees and hips still",
+        "outcome": "changed",
+        "how": "The press step says so"
+      },
+      {
+        "id": "OP-05",
+        "severity": "Moderate",
+        "point": "Where the bar rests, and when to let go, are unclear",
+        "outcome": "changed",
+        "how": "Setup and return reworded"
+      },
+      {
+        "id": "UI-01",
+        "severity": "Moderate",
+        "point": "\"Hold briefly\" beside the breathing cues could be read as holding the breath",
+        "outcome": "changed",
+        "how": "On every lift the caption is Hold and the cue is Keep breathing"
+      },
+      {
+        "id": "UI-02",
+        "severity": "Moderate",
+        "point": "The safety advice is far down the page",
+        "outcome": "changed",
+        "how": "On every lift a line above the steps says: Start easy. Stop if you feel pain."
+      },
+      {
+        "id": "UI-03",
+        "severity": "Minor",
+        "point": "The small role labels on the muscle map are hard to read",
+        "outcome": "withdrawn",
+        "how": "They match the small labels elsewhere on the screen"
+      },
+      {
+        "id": "UI-04",
+        "severity": "Minor",
+        "point": "\"Sharp pain\" in one place and \"pain\" in another",
+        "outcome": "changed",
+        "how": "\"Pain\" everywhere, on every lift"
+      },
+      {
+        "id": "S2-OP-02",
+        "severity": "Major",
+        "point": "The bar starts too high and off the shoulders, and no rack is drawn",
+        "outcome": "changed",
+        "how": "The bar starts lower and against the front of the shoulders. The reviewer withdrew the rack: a drawn one hid the lifter, and the words cover it"
+      },
+      {
+        "id": "S2-OP-03",
+        "severity": "Moderate",
+        "point": "What the lower back should do is unclear",
+        "outcome": "changed",
+        "how": "Reworded: ribs over hips, keep the natural curve, do not lean back or arch more"
+      },
+      {
+        "id": "S2-OP-04",
+        "severity": "Minor",
+        "point": "What to do when the weight is too heavy is vague",
+        "outcome": "changed",
+        "how": "Return the bar to both hooks and use less weight"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "9a732f7008ca86be5aac2a14ae7dab5db16cb3223475756a3296268fd5dcda03"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -87,7 +87,7 @@ test('the admin: the demo opens from a rest, plays, pauses, turns and closes, an
 
 test('an exercise with no reviewed demo says so, and cardio has no button', async ({ page }) => {
   await person(page, 'Admin Abe', true);
-  await start(page, 'Barbell Curl');
+  await start(page, 'Barbell Good Morning');
   await button(page).click();
   await expect(screen(page).getByText('No form demo yet.')).toBeVisible();
   await expect(screen(page).locator('canvas')).toHaveCount(0);

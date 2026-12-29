@@ -27,7 +27,7 @@ Where each part of the code lives, one line each. Made from the file tree on 22 
 
 The plan, the gates and the builder's guide: `docs/FORM_DEMOS.md`. How the screen works: design Section 18.
 
-- The figure: `src/form/figure.ts` (joints and bones, pure math), `body.ts` (muscles), `gear.ts` (equipment and hands), `bench.ts` (lying on a flat bench, the bench, the rack and the press the bench lifts share), `rig.ts` (all of it posed, with no screen), `stage.ts` (lamps, camera, drawing, the muscle map). Its colors: `tokens/form.json`.
+- The figure: `src/form/figure.ts` (joints and bones, pure math), `body.ts` (muscles), `gear.ts` (equipment and hands), `bench.ts` (lying on a flat or tilted bench, the bench, the rack and the presses), `stand.ts` (standing with a bar or dumbbells), `hinge.ts` (bending at the hips), `hanging.ts` (hanging from a bar or held up by the arms), `cables.ts` (pulleys, weight stacks, handles and rope), `sit.ts` (seats, seated machines and their handles), `thighs.ts` (the two hip machines), `calves.ts` (a foot over the edge of a step), `rig.ts` (all of it posed, with no screen), `stage.ts` (lamps, camera, drawing, the muscle map). Its colors: `tokens/form.json`.
 - What a lift is made of: `src/form/lift.ts`. The lifts, one file each, and who may see them: `src/form/lifts/`.
 - The Show Me screen, on the phone and in the planner: `src/components/show-me.tsx`; the muscle names and lit colors: `src/form/labels.ts`.
 - The review records, one for each lift: `data/form-reviews/`; the drawing as it was reviewed: `data/form-reviews/motion/`.

@@ -1,0 +1,104 @@
+{
+  "name": "Bodyweight Pull-Up",
+  "family": "Pull",
+  "brief": {
+    "setup": "Hanging from a fixed bar with straight arms, hands a little wider than the shoulders, palms facing away, legs together and still.",
+    "range": "From straight arms to the chin just over the bar.",
+    "tempo": "Hang 0.7 s, up 1.5 s, hold 0.4 s, down 2.3 s.",
+    "claims": [
+      {
+        "claim": "The lats pull the upper arms down to the sides; the biceps bend the elbows and the upper back draws the shoulder blades down",
+        "judgment": true
+      },
+      {
+        "claim": "A slight lean back lets the bar pass in front of the face",
+        "judgment": true
+      },
+      {
+        "claim": "People who cannot do one yet get further with an assisted machine or the lat pulldown than by kicking",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 164,
+        "max": 176,
+        "why": "The arms start straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 35,
+        "max": 60,
+        "why": "The chin reaches the bar"
+      },
+      {
+        "number": "gripWidth",
+        "min": 48,
+        "max": 66,
+        "why": "A little wider than the shoulders"
+      },
+      {
+        "number": "chin height.y",
+        "at": 1,
+        "min": 230,
+        "why": "The chin finishes over a bar at 230 cm"
+      },
+      {
+        "number": "lean",
+        "min": -18,
+        "max": 0,
+        "why": "Only a slight lean back"
+      }
+    ],
+    "contacts": [],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 65,
+        "why": "The feet hang free: the whole body moves"
+      }
+    ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording A, rep 1 stops short of the far end. Round 3: recording A, rep 3 stops short of the far end. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PL-01",
+        "severity": "Minor",
+        "point": "Nothing says to finish before the grip gives out",
+        "outcome": "changed",
+        "how": "It is in"
+      },
+      {
+        "id": "PL-02",
+        "severity": "Minor",
+        "point": "\"Arms straight\" with 11 degrees of bend left",
+        "outcome": "changed",
+        "how": "Drawn straighter, and both sentences say nearly straight"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "0a914dc74238f0c9647b7b37ecc6759f5ba7639f9a8864c6be18b8223a12809b"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

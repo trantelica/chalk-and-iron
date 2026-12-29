@@ -1,0 +1,138 @@
+{
+  "name": "Dumbbell Wrist Curl",
+  "family": "Wrist curl",
+  "brief": {
+    "setup": "Sitting on the end of a bench, forearms resting on the thighs, palms up, wrists just past the knees.",
+    "range": "From the hands a little below the wrists to the wrists fully bent up.",
+    "tempo": "Ready 0.6 s, curl 1.1 s, hold 0.4 s, lower 1.7 s.",
+    "claims": [
+      {
+        "claim": "The muscles on the palm side of the forearm bend the wrist",
+        "judgment": true
+      },
+      {
+        "claim": "Forearms held still on the thighs keep the arms from helping",
+        "judgment": true
+      },
+      {
+        "claim": "The range is small, so light weights are enough",
+        "judgment": true
+      },
+      {
+        "claim": "The forearms can rest on the thighs or across a bench: either holds them still",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "wristBendR",
+        "at": 0,
+        "min": 15,
+        "max": 40,
+        "why": "The hands start a little below the wrists"
+      },
+      {
+        "number": "wristBendR",
+        "at": 1,
+        "min": -65,
+        "max": -40,
+        "why": "The wrists finish well bent"
+      },
+      {
+        "number": "elbowR",
+        "min": 75,
+        "max": 100,
+        "why": "The elbows do not move"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "min": 80,
+        "max": 92,
+        "why": "The forearms lie flat"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bench",
+        "b": "hamstrings",
+        "upTo": 1,
+        "why": "The backs of the thighs rest on the bench"
+      }
+    ],
+    "exceptions": [
+      {
+        "check": "wrist bend",
+        "limit": 55,
+        "why": "Bending the wrist is the exercise"
+      }
+    ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "rounds": 4,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 stops short of the far end. Round 2: recording B, rep 2 stops short of the far end. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording B, rep 2 sinks back partway. Round 2: recording B, rep 1 stops short of the far end. It named every fault again",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "WC-01",
+        "severity": "Moderate",
+        "point": "\"Until your wrists won’t bend further\" asks for the very end of the range",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "WC-02",
+        "severity": "Moderate",
+        "point": "The wrist, the point of the lift, is hard to see",
+        "outcome": "changed",
+        "how": "A Close-up view, and smaller dumbbell heads"
+      },
+      {
+        "id": "WC-03",
+        "severity": "Minor",
+        "point": "The map lights the whole forearm",
+        "outcome": "changed",
+        "how": "A line under the map says the palm side does the work"
+      },
+      {
+        "id": "S2-WC-02",
+        "severity": "Moderate",
+        "point": "The forearms look slightly off the thighs",
+        "outcome": "changed",
+        "how": "They are lower and follow the thighs"
+      },
+      {
+        "id": "S2-WC-03",
+        "severity": "Minor",
+        "point": "The kneeling version is unclear",
+        "outcome": "changed",
+        "how": "It says which side of the bench to face and where the wrists go"
+      },
+      {
+        "id": "S2-WC-04",
+        "severity": "Minor",
+        "point": "\"Forearms\" is broader than the muscles at work",
+        "outcome": "withdrawn",
+        "how": "Every lift shares the label, and the line under the map says which side works"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "a9d78de0f04088ab225902b64e992e2df959a0ec42f8bbac29cb6c07034428d0"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

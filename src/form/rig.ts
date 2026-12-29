@@ -2,13 +2,14 @@
 // the checks measure it, so what is measured is what is shown.
 import { Group, Matrix4, Mesh, Quaternion, SphereGeometry, type Vector3 } from 'three';
 import { makeTubes, type Muscle, type Tube } from './body';
-import { SIDES, STAND, V, at, skeleton, type Frame, type Frames, type Pose, type Side } from './figure';
+import { SIDES, STAND, V, at, gripOf, skeleton, type Frame, type Frames, type Pose, type Side } from './figure';
 import { Hand, mesh, type Gear, type Materials } from './gear';
 import type { Lift } from './lift';
 
 const turnOf = (f: Frame) => new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(f.x, f.y, f.z));
 /** On a one-sided lift these light only on the working side; the rest hold the body on both. */
 const ONE_SIDED: Muscle[] = ['lats', 'mid back', 'rear shoulder', 'biceps'];
+const LEG: Muscle[] = ['quads', 'glutes', 'adductors', 'hamstrings', 'calves', 'shins'];
 
 export class Rig {
   readonly body = new Group();
@@ -31,14 +32,15 @@ export class Rig {
       a.setZ(i, a.getZ(i) * (1 - 0.26 * t) + 0.24 * t);
     }
     this.skull.geometry.computeVertexNormals();
-    this.hands = { L: new Hand(m.body), R: new Hand(m.body) };
+    this.hands = { L: new Hand(m.body, 1), R: new Hand(m.body, -1) };
     this.body.add(this.skull, this.hands.L.root, this.hands.R.root);
   }
   /** Colors the working muscles. The muscle map lights both sides even for a one-sided lift. */
-  light(l: Pick<Lift, 'main' | 'help' | 'oneSide'>, bothSides = false): void {
+  light(l: Pick<Lift, 'main' | 'help' | 'oneSide' | 'oneLeg' | 'sideHip'>, bothSides = false): void {
     for (const t of this.tubes) {
-      const on = bothSides || !l.oneSide || t.side === l.oneSide || !ONE_SIDED.includes(t.muscle as Muscle);
-      t.mesh.material = !t.muscle ? this.m.body : on && l.main.includes(t.muscle) ? this.m.main : on && l.help.includes(t.muscle) ? this.m.help : this.m.rest;
+      const rests = (side: Side | undefined, own: Muscle[]) => side && t.side !== side && own.includes(t.muscle as Muscle);
+      const on = bothSides || !(rests(l.oneSide, ONE_SIDED) || rests(l.oneLeg, LEG));
+      t.mesh.material = !t.muscle ? this.m.body : on && l.main.includes(t.muscle) && !(l.sideHip && t.muscle === 'glutes' && !t.outer) ? this.m.main : on && (l.help.includes(t.muscle) || l.main.includes(t.muscle)) ? this.m.help : this.m.rest;
     }
   }
   place(p: Pose, eye?: Vector3): void {
@@ -51,7 +53,11 @@ export class Rig {
       const w = F[`W${k}`];
       const hand = this.hands[k];
       if (a.flat) hand.set(w.o.clone().add(V(0, -0.034, -0.012)), V(-s, 0, 0), V(0, 0, 1), V(0, 1, 0), true);
-      else if (a.over) hand.set(w.o, V(-s, 0, 0), w.y, a.over, false); // overhand: the thumbs point at each other
+      else if (a.thumb) hand.set(gripOf(a), a.thumb, a.knuckles ?? w.y, a.over ?? V(s, 0, 0), false);
+      else if (a.over) { // a bar across the body: overhand, the thumbs point at each other; underhand, away from each other
+        const knuckles = a.knuckles ?? w.y;
+        hand.set(w.o, V(Math.sign(knuckles.clone().cross(a.over).x * s) || -s, 0, 0), knuckles, a.over, false);
+      }
       else hand.set(w.o, V(0, 0, 1), w.y, V(s, 0, 0), false); // neutral: thumb forward, palm toward the body
     }
     if (eye) this.gear?.move(p, F, eye);

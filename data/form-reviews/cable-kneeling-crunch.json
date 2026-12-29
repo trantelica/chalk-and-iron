@@ -1,0 +1,146 @@
+{
+  "name": "Cable Kneeling Crunch",
+  "family": "Core",
+  "brief": {
+    "setup": "Kneeling on a mat facing a high pulley, hips pushed back a little behind the knees, one end of the rope held beside each side of the head, palms facing in.",
+    "range": "From a long back leaning forward a little to the back rounded as far as it goes with the hips in the same place.",
+    "tempo": "Ready 0.7 s, curl down 1.5 s, hold 0.4 s, return 2.1 s.",
+    "claims": [
+      {
+        "claim": "With the fists beside the head and the palms facing in, the thumbs point back, toward the knots of the rope",
+        "judgment": true
+      },
+      {
+        "claim": "The abs bring the ribs toward the hips by rounding the back",
+        "judgment": true
+      },
+      {
+        "claim": "Hips that stay in one place stop the hip flexors and body weight from doing the work",
+        "judgment": true
+      },
+      {
+        "claim": "Arms that keep their shape only link the rope to the body",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "spineBend",
+        "at": 0,
+        "min": 0,
+        "max": 10,
+        "why": "The back starts long"
+      },
+      {
+        "number": "spineBend",
+        "at": 1,
+        "min": 45,
+        "max": 65,
+        "why": "The back finishes well rounded"
+      },
+      {
+        "number": "hipHeight",
+        "min": 44,
+        "max": 45,
+        "why": "The hips stay at the same height, and the knees rest on the mat: 1 cm higher and they hover over it"
+      },
+      {
+        "number": "elbowR",
+        "min": 28,
+        "max": 36,
+        "why": "The arms keep their shape"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "rounds": 4,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 sinks back partway. It named every fault, and called every matching pair the same. Third review (29 Dec), run the same way. Round 1: recording A, rep 4 takes half the time, then waits. Round 2: none, the two recordings were the same. It named every fault again",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "KC-01",
+        "severity": "Moderate",
+        "point": "Kneeling first can leave the rope out of reach; keep it clear of the neck",
+        "outcome": "changed",
+        "how": "Take the rope before kneeling, and keep it clear of the neck"
+      },
+      {
+        "id": "KC-02",
+        "severity": "Moderate",
+        "point": "Coming up at the end is unclear",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "KC-03",
+        "severity": "Minor",
+        "point": "Two label lines cross on the map",
+        "outcome": "changed",
+        "how": "They no longer cross"
+      },
+      {
+        "id": "S3-HAND",
+        "severity": "Major",
+        "point": "Found by us after Nate's note on the barbell curl: each arm carried the other arm's hand, with the thumbs forward along the rope",
+        "outcome": "changed",
+        "how": "The thumbs now point back toward the knots, and the words say so. The rope and the grip did not move; the reviewer confirmed each hand at five moments"
+      },
+      {
+        "id": "S3-KC-03",
+        "severity": "Moderate",
+        "point": "The knees may not touch the mat",
+        "outcome": "changed",
+        "how": "They were 1.2 cm above it. The body is lower and both knees rest on it for the whole rep"
+      },
+      {
+        "id": "S3-KC-02",
+        "severity": "Minor",
+        "point": "The rope turns a sharp corner at the fist",
+        "outcome": "kept by agreement",
+        "how": "Appearance only, and the other rope lifts share it. It is on the list of later improvements"
+      },
+      {
+        "id": "S3-KC-04",
+        "severity": "Minor",
+        "point": "The knees and elbows are more bent than the reviewer prefers",
+        "outcome": "kept by agreement",
+        "how": "The pose is achievable and steady"
+      },
+      {
+        "id": "S3-KC-05",
+        "severity": "Minor",
+        "point": "\"Only your back curls\" is a little too absolute",
+        "outcome": "kept by agreement",
+        "how": "The hips do stay in the same place, and the short sentence points a beginner at the right thing"
+      },
+      {
+        "id": "S3-KC-06",
+        "severity": "Minor",
+        "point": "The figure could be larger in the side and front views",
+        "outcome": "kept by agreement",
+        "how": "Showing the whole cable tells people where the pull comes from"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "It had the same fault that Nate found in the barbell curl. Fixed, then reviewed again in a new chat. Passed in round 2 of that third review on this drawing, these words and a recording of the real Show Me screen. No Critical, Major or Moderate point is open. It judged against a standard it wrote before seeing the lift.",
+    "words": "71ff2789dfcbf072c4300b3d8685730c4777720394fcd850653c044eef0caea0"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

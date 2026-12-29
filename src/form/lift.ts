@@ -25,14 +25,23 @@ export interface Lift {
   name: string;
   /** The short name for headings and tabs. */
   title: string;
+  /** A line under the name that a person must see before they press play, such as a slowed-down demo. */
+  note?: string;
   main: Muscle[];
   help: Muscle[];
   /** Helping muscles that hold the body still rather than move it. */
   steady?: Muscle[];
+  /** A line under the muscle map, when its names leave something out. */
+  mapNote?: string;
+  /** The glutes do the main work at the outside of the hip, and only help behind it. */
+  sideHip?: true;
   /** For a lift done one arm or leg at a time: the side doing the work. */
   oneSide?: Side;
+  /** For a lift done one leg at a time with both arms holding on: the leg doing the work. */
+  oneLeg?: Side;
   view: View;
-  views: [label: string, az: number][];
+  /** Where it can be seen from: a turn, and for a close-up what else changes from `view`. */
+  views: [label: string, az: number, close?: Partial<View>][];
   phases: Phase[];
   /** True when the drawing must slow the pose at both ends of a phase; false when the pose already does. */
   ease: boolean;
@@ -42,6 +51,9 @@ export interface Lift {
   pose(d: number): Pose;
   gear(m: Materials): Gear;
 }
+
+/** One of a lift's views, whole. */
+export const viewOf = (l: Pick<Lift, 'view'>, [, az, close]: Lift['views'][number]): View => ({ ...l.view, ...close, az });
 
 export const repSeconds = (l: Pick<Lift, 'phases'>) => l.phases.reduce((a, p) => a + p.seconds, 0);
 

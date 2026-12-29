@@ -1,0 +1,173 @@
+{
+  "name": "Plate-Loaded Machine Angled Leg Press",
+  "family": "Squat",
+  "brief": {
+    "setup": "Lying back in an angled leg press, head, back and hips on the pads, feet flat on the middle of the plate about shoulder width apart, hands on the handles.",
+    "range": "From almost straight legs to the knees bent well past square and the thighs coming toward the chest, with the hips still on the pad.",
+    "tempo": "Ready 0.7 s, lower 2.2 s, hold 0.6 s, press 1.5 s.",
+    "claims": [
+      {
+        "claim": "The front of the thighs straightens the knees and the buttocks open the hips",
+        "judgment": true
+      },
+      {
+        "claim": "Hips that curl off the pad put the load on a bent lower back, so that sets the depth",
+        "judgment": true
+      },
+      {
+        "claim": "Legs that stop just short of straight keep the load on the muscles",
+        "judgment": true
+      },
+      {
+        "claim": "A deeper leg press works the buttocks through more of their range; how deep depends on the person, and the hips staying on the pad is the limit",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 155,
+        "max": 172,
+        "why": "Stops short of locked"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "why": "Deep: well past square",
+        "min": 70,
+        "max": 82
+      },
+      {
+        "number": "hipR",
+        "at": 1,
+        "min": 55,
+        "max": 80,
+        "why": "Deep, but with the hips still on the pad"
+      },
+      {
+        "number": "ankleR",
+        "min": -32,
+        "max": 20,
+        "why": "The heels can stay down"
+      },
+      {
+        "number": "stance",
+        "min": 24,
+        "max": 40,
+        "why": "About shoulder width"
+      }
+    ],
+    "contacts": [],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 33,
+        "why": "The feet ride the moving plate"
+      }
+    ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "rounds": 5,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 2 stops short of the far end. Round 2: recording A, rep 4 stops short of the far end. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 2 stops short of the far end. Round 2: recording A, rep 4 stops short of the far end. Round 3: recording A, rep 1 sinks back partway. It named every fault again",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "LP-01",
+        "severity": "Major",
+        "point": "The safety catches are neither drawn nor properly explained",
+        "outcome": "changed",
+        "how": "Catches, levers and stops are drawn, with their own view, and the words explain them"
+      },
+      {
+        "id": "LP-02",
+        "severity": "Moderate",
+        "point": "The head hangs off the pad",
+        "outcome": "changed",
+        "how": "There is a head cushion"
+      },
+      {
+        "id": "LP-03",
+        "severity": "Moderate",
+        "point": "The plates hide the heels in the close-ups, and the words say little about them",
+        "outcome": "changed",
+        "how": "Close-ups from the other side, and the words say heels flat"
+      },
+      {
+        "id": "LP-04",
+        "severity": "Minor",
+        "point": "What the lower back should do is unclear",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "LP-05",
+        "severity": "Moderate",
+        "point": "The Catches view shows the catches but not how they lock and release",
+        "outcome": "kept by agreement",
+        "how": "A later improvement: the demo is one repeating rep and cannot show a second state, machines differ, and the steps say how to lock and release them"
+      },
+      {
+        "id": "S2-LP-02",
+        "severity": "Major",
+        "point": "The words make the full depth a rule for everyone",
+        "outcome": "changed",
+        "how": "They aim a little past a right angle, as shown, and say when to stop sooner. The drawn depth stays as Nate asked"
+      },
+      {
+        "id": "S2-LP-03",
+        "severity": "Major",
+        "point": "The catches and the safety stops are hard to tell apart, and locking them is not shown",
+        "outcome": "changed",
+        "how": "The words say what each does and how to tell them apart in the Catches view. Showing them lock is a later improvement"
+      },
+      {
+        "id": "S2-LP-04",
+        "severity": "Minor",
+        "point": "The hips, back and head sit up to 1 cm off the pads",
+        "outcome": "changed",
+        "how": "They touch; the natural curves of the lower back and neck stay clear"
+      },
+      {
+        "id": "S2-LP-05",
+        "severity": "Moderate",
+        "point": "The hold at the bottom is too short to read its caption",
+        "outcome": "changed",
+        "how": "0.6 seconds"
+      },
+      {
+        "id": "S2-UI-01",
+        "severity": "Moderate",
+        "point": "The safety words are below the moving figure",
+        "outcome": "changed",
+        "how": "A line under the name says to check the stops and catches first. A link to the setup words, for every lift, is a later idea"
+      },
+      {
+        "id": "S2-LP-07",
+        "severity": "Minor",
+        "point": "\"Before your hips or heels move\" is unclear on a moving plate",
+        "outcome": "changed",
+        "how": "Now: before your hips leave the pad or your heels lift off the plate"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 3 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "c4b6be7ce5cb37b377f08e6e7ad994a5920c582eed36b3b1b73058f505dc7cd1"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

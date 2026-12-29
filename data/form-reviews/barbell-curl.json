@@ -1,0 +1,131 @@
+{
+  "name": "Barbell Curl",
+  "family": "Curl",
+  "brief": {
+    "setup": "Standing tall, feet about hip width apart, a straight bar at the front of the thighs, hands about shoulder width apart, palms facing forward.",
+    "range": "From almost straight arms to forearms close to upright.",
+    "tempo": "Ready 0.6 s, curl 1.4 s, hold 0.4 s, lower 2.2 s.",
+    "claims": [
+      {
+        "claim": "With the palms facing up the thumbs point outward, away from each other",
+        "judgment": true
+      },
+      {
+        "claim": "The biceps do the work with the palms facing up; the forearms help hold the bar",
+        "judgment": true
+      },
+      {
+        "claim": "Upper arms that stay almost still keep the work on the muscles that bend the elbow",
+        "judgment": true
+      },
+      {
+        "claim": "Leaning back is the sign that the weight is too heavy",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 155,
+        "max": 175,
+        "why": "The arms start almost straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 32,
+        "max": 60,
+        "why": "The forearms finish close to upright"
+      },
+      {
+        "number": "lean",
+        "min": -4,
+        "max": 3,
+        "why": "The body does not swing"
+      },
+      {
+        "number": "palmTurnL",
+        "min": 0,
+        "max": 30,
+        "why": "The palms lead the bar up the whole way: the grip never turns over"
+      },
+      {
+        "number": "palmTurnR",
+        "min": 0,
+        "max": 30,
+        "why": "The palms lead the bar up the whole way: the grip never turns over"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "rounds": 5,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 4 stops short of the far end. Round 2: recording B, rep 3 takes half the time, then waits. Round 3: recording A, rep 4 takes half the time, then waits. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording B, rep 3 takes half the time, then waits. It named every fault again. Third review (29 Dec), run the same way. Round 1: recording B, rep 1 stops short of the far end. It named every fault again",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "BC-01",
+        "severity": "Moderate",
+        "point": "Picking the bar up and securing the plates are left out",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "BC-02",
+        "severity": "Minor",
+        "point": "\"Forearms close to upright\" could pull the elbows forward",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "BC-03",
+        "severity": "Minor",
+        "point": "\"Sharp pain\" here and \"pain\" above the steps",
+        "outcome": "changed",
+        "how": "\"Pain\" in both"
+      },
+      {
+        "id": "S3-NATE",
+        "severity": "Major",
+        "point": "Nate: the thumbs are on the wrong side of the hands and are not anatomically accurate",
+        "outcome": "changed",
+        "how": "Each arm carried the other arm's hand. The left hand is now on the left arm and the right on the right, thumbs outward the whole way; the reviewer confirmed each hand at five moments"
+      },
+      {
+        "id": "S3-BC-02",
+        "severity": "Minor",
+        "point": "The arms start slightly more bent than the reviewer prefers",
+        "outcome": "kept by agreement",
+        "how": "More extension brings the bar into the thighs, and the words say almost straight"
+      },
+      {
+        "id": "S3-BC-03",
+        "severity": "Minor",
+        "point": "\"Your middle tight\" could be more exact, and soft knees are not mentioned",
+        "outcome": "kept by agreement",
+        "how": "The cue is understandable and the figure shows soft knees"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Nate sent it back: the thumbs were on the wrong side of the hands. Fixed, then reviewed again in a new chat. Passed in round 1 of that third review on this drawing, these words and a recording of the real Show Me screen. No Critical, Major or Moderate point is open. It judged against a standard it wrote before seeing the lift.",
+    "words": "ed59a700d76be74ae0b8f15e7d45ee7c664c5f8ac4661a8bbb0114e3ce85ee83"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

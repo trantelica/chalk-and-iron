@@ -1,0 +1,132 @@
+{
+  "name": "Cable Seated Row",
+  "family": "Row",
+  "brief": {
+    "setup": "Sitting tall on the bench, feet flat on the foot plates, knees a little bent, both hands on a close handle with palms facing each other.",
+    "range": "From straight arms with the shoulder blades forward to the handle at the stomach.",
+    "tempo": "Reach 0.6 s, pull 1.3 s, hold 0.4 s, return 2.1 s.",
+    "claims": [
+      {
+        "claim": "The seated row works the middle of the back between the shoulder blades hard",
+        "source": "https://link.springer.com/article/10.1186/1476-5918-3-4"
+      },
+      {
+        "claim": "The lats, the rear of the shoulders and the biceps help pull the elbows back",
+        "judgment": true
+      },
+      {
+        "claim": "Keeping the back upright puts the work on the arms and shoulder blades instead of a swing",
+        "judgment": true
+      },
+      {
+        "claim": "The close handle with palms facing each other is a standard grip for this lift; a wide bar held palms down is a common variation with the elbows wider",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 165,
+        "max": 179,
+        "why": "The arms start straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 55,
+        "max": 90,
+        "why": "Elbows just behind the back"
+      },
+      {
+        "number": "elbowOutR",
+        "at": 1,
+        "min": 0,
+        "max": 30,
+        "why": "Elbows close to the sides"
+      },
+      {
+        "number": "lean",
+        "min": -6,
+        "max": 4,
+        "why": "The back stays upright"
+      },
+      {
+        "number": "kneeR",
+        "min": 120,
+        "max": 150,
+        "why": "Knees a little bent"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "rounds": 5,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 2 stops short of the far end. Round 3: recording A, rep 4 stops short of the far end. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 1 sinks back partway. Round 2: recording A, rep 1 stops short of the far end. It named every fault again",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SR-01",
+        "severity": "Major",
+        "point": "The words ask for the elbows further back than the drawing goes",
+        "outcome": "changed",
+        "how": "The words match the finish shown"
+      },
+      {
+        "id": "SR-02",
+        "severity": "Moderate",
+        "point": "The setup does not name the handle or check that it is attached",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "SR-03",
+        "severity": "Minor",
+        "point": "Small gaps under the seat and the feet",
+        "outcome": "changed",
+        "how": "The seat and foot plates meet the body"
+      },
+      {
+        "id": "SR-05",
+        "severity": "Minor",
+        "point": "The ending stops before letting go and standing up",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "S2-CR-02",
+        "severity": "Moderate",
+        "point": "The words assume a seat that slides",
+        "outcome": "changed",
+        "how": "Reworded for getting into place and out again"
+      },
+      {
+        "id": "S2-CR-03",
+        "severity": "Minor",
+        "point": "\"Wrists straight\" says slightly more than the drawing shows",
+        "outcome": "changed",
+        "how": "Now: in line with your forearms"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "a590bd678f54e36638467930e3d39a13dec981ecd26a3e7d5e8c44bbb036832f"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

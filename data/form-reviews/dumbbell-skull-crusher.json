@@ -1,0 +1,119 @@
+{
+  "name": "Dumbbell Skull Crusher",
+  "family": "Triceps",
+  "brief": {
+    "setup": "Lying on a flat bench, head, upper back and hips on it, feet flat, a dumbbell in each hand above the shoulders, palms facing each other, arms tipped back a little.",
+    "range": "From straight arms to the dumbbells beside the head at about ear height.",
+    "tempo": "Ready 0.6 s, lower 2.1 s, hold 0.3 s, straighten 1.4 s.",
+    "claims": [
+      {
+        "claim": "The triceps do the work; the shoulders hold the upper arms still",
+        "judgment": true
+      },
+      {
+        "claim": "Two dumbbells pass beside the head instead of over the face, which suits someone training alone",
+        "judgment": true
+      },
+      {
+        "claim": "Arms tipped back a little keep the triceps loaded at the top",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 168,
+        "max": 179,
+        "why": "The arms start straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 65,
+        "max": 95,
+        "why": "The dumbbells reach the sides of the head"
+      },
+      {
+        "number": "gripWidth",
+        "min": 36,
+        "max": 50,
+        "why": "The dumbbells stay outside the head"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bench",
+        "b": "glutes",
+        "upTo": 2,
+        "why": "Lying on it: the pad and the flesh give under the hips"
+      },
+      {
+        "a": "bench",
+        "b": "rear shoulder",
+        "upTo": 1,
+        "why": "The shoulder blades are drawn back into the pad"
+      },
+      {
+        "a": "bench",
+        "b": "head",
+        "upTo": 0.8,
+        "why": "The head rests on the pad"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 2 stops short of the far end. Round 2: recording B, rep 3 takes half the time, then waits. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SC-02",
+        "severity": "Moderate",
+        "point": "\"Level with your ears\" does not describe where the weights stop",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "SC-03",
+        "severity": "Moderate",
+        "point": "Sitting up at the end is unclear",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "SC-04",
+        "severity": "Minor",
+        "point": "The look-for line is too absolute about the upper arms",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "SC-05",
+        "severity": "Minor",
+        "point": "The nearest foot is cut off",
+        "outcome": "changed",
+        "how": "The camera stands further back"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "bda8cacf1faf552bf45a694f8eb87eefbf70d0fdf3f09045c0a83763a48d01c9"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

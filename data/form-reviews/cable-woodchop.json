@@ -1,0 +1,120 @@
+{
+  "name": "Cable Woodchop",
+  "family": "Core",
+  "brief": {
+    "setup": "Standing side-on to a high pulley, feet wider than the shoulders, knees soft, chest turned toward the machine, both hands on one handle, arms long.",
+    "range": "From the hands up by the pulley side to outside the far hip.",
+    "tempo": "Ready 0.7 s, chop 1.4 s, hold 0.4 s, return 2.1 s.",
+    "claims": [
+      {
+        "claim": "The obliques turn the ribs over the hips; the hips turn too, which spares the lower back",
+        "judgment": true
+      },
+      {
+        "claim": "Arms that stay long make the turn, not the arms, move the weight",
+        "judgment": true
+      },
+      {
+        "claim": "Hands that stay in front of the chest show that the body is turning",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "min": 132,
+        "max": 170,
+        "why": "The arms stay long"
+      },
+      {
+        "number": "elbowL",
+        "min": 132,
+        "max": 170,
+        "why": "The arms stay long"
+      },
+      {
+        "number": "handle.y",
+        "at": 0,
+        "min": 155,
+        "max": 185,
+        "why": "The hands start above the shoulders"
+      },
+      {
+        "number": "handle.y",
+        "at": 1,
+        "min": 70,
+        "max": 100,
+        "why": "The hands finish at about hip height"
+      },
+      {
+        "number": "stance",
+        "min": 45,
+        "max": 60,
+        "why": "Wider than the shoulders"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28",
+      "2026-12-29"
+    ],
+    "rounds": 4,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: none, the two recordings were the same. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 3 takes half the time, then waits. Round 2: recording A, rep 3 stops short of the far end. It named every fault again",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "CW-01",
+        "severity": "Moderate",
+        "point": "\"The turn moves the weight, not your arms\" goes too far, and the back foot needs to be free to turn",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "CW-02",
+        "severity": "Moderate",
+        "point": "\"Hands in front of your chest\" is not where they finish",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "CW-03",
+        "severity": "Minor",
+        "point": "A mark on the check picture floated off the handle",
+        "outcome": "changed",
+        "how": "It was our mark, not the drawing; it now sits on the handle"
+      },
+      {
+        "id": "S2-CW-02",
+        "severity": "Moderate",
+        "point": "\"Back foot\" is unclear",
+        "outcome": "changed",
+        "how": "Now: the heel nearest the machine"
+      },
+      {
+        "id": "S2-CW-03",
+        "severity": "Minor",
+        "point": "How the hands hold the handle is unclear",
+        "outcome": "changed",
+        "how": "Both ways are described"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "ea2acdeda9e1ccf43ff6ee54618253c5a90b0c92623053da2179e361fca216df"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

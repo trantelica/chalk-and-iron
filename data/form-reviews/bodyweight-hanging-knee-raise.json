@@ -1,0 +1,120 @@
+{
+  "name": "Bodyweight Hanging Knee Raise",
+  "family": "Core",
+  "brief": {
+    "setup": "Hanging from a fixed bar with straight arms, hands about shoulder width, legs together and still.",
+    "range": "From straight hanging legs to the thighs a little above level with the hips curled up.",
+    "tempo": "Hang 0.7 s, raise 1.5 s, hold 0.4 s, lower 2.2 s.",
+    "claims": [
+      {
+        "claim": "The abs curl the hips toward the ribs; the hip flexors lift the thighs",
+        "judgment": true
+      },
+      {
+        "claim": "Without the curl at the top the hip flexors do most of the work",
+        "judgment": true
+      },
+      {
+        "claim": "A swing means momentum is lifting the legs",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "min": 164,
+        "max": 178,
+        "why": "The arms stay straight"
+      },
+      {
+        "number": "spineBend",
+        "at": 0,
+        "min": -3,
+        "max": 5,
+        "why": "The back starts straight"
+      },
+      {
+        "number": "spineBend",
+        "at": 1,
+        "min": 25,
+        "max": 45,
+        "why": "The hips curl up toward the ribs"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 75,
+        "max": 110,
+        "why": "The knees finish bent"
+      }
+    ],
+    "contacts": [],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 100,
+        "why": "The feet hang free: the whole body moves"
+      }
+    ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 4 takes half the time, then waits. Round 2: none, the two recordings were the same. Round 3: recording B, rep 1 takes half the time, then waits. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "KR-01",
+        "severity": "Major",
+        "point": "The map showed the front of the thighs instead of the hip flexors",
+        "outcome": "changed",
+        "how": "The thighs are no longer lit, and a line under the map explains the hip flexors"
+      },
+      {
+        "id": "KR-02",
+        "severity": "Moderate",
+        "point": "The words put the hip curl later than it is drawn",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "KR-03",
+        "severity": "Major",
+        "point": "No workable easier version, and \"if your grip gives out\" comes too late",
+        "outcome": "changed",
+        "how": "Both reworded"
+      },
+      {
+        "id": "KR-04",
+        "severity": "Minor",
+        "point": "Two label lines cross on the map",
+        "outcome": "changed",
+        "how": "They no longer cross, on any lift"
+      },
+      {
+        "id": "KR-05",
+        "severity": "Moderate",
+        "point": "\"They work as hard as your abs\" is not proven",
+        "outcome": "changed",
+        "how": "Replaced with the reviewer’s sentence"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "553949189d6560192e5ee69c62a989761ee03ec76e89848456711d267e7de1dc"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

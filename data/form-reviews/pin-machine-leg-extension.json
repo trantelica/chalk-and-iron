@@ -1,0 +1,112 @@
+{
+  "name": "Pin Machine Leg Extension",
+  "family": "Leg machine",
+  "brief": {
+    "setup": "Sitting with the hips and back against the pads, knees in line with the machine’s hinge, roller low on the shins, hands on the handles.",
+    "range": "From the knees bent about square to the legs almost straight.",
+    "tempo": "Ready 0.7 s, straighten 1.4 s, hold 0.5 s, lower 2.4 s.",
+    "claims": [
+      {
+        "claim": "The front of the thighs is the only muscle group that straightens the knees",
+        "judgment": true
+      },
+      {
+        "claim": "Knees in line with the hinge let the roller follow the shins without sliding",
+        "judgment": true
+      },
+      {
+        "claim": "Hips that stay on the seat show that the weight is light enough",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 80,
+        "max": 95,
+        "why": "About square"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 165,
+        "max": 176,
+        "why": "Almost straight, not snapped"
+      },
+      {
+        "number": "lean",
+        "min": -20,
+        "max": -5,
+        "why": "The back stays on the pad"
+      },
+      {
+        "number": "ankleR",
+        "min": -10,
+        "max": 20,
+        "why": "The feet stay relaxed"
+      }
+    ],
+    "contacts": [],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 60,
+        "why": "The feet hang free and swing with the shins"
+      }
+    ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 1 sinks back partway. Round 2: recording A, rep 2 takes half the time, then waits. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "LE-01",
+        "severity": "Major",
+        "point": "\"Stop if you feel pain\" above, but \"make it lighter\" below",
+        "outcome": "changed",
+        "how": "Stop first; try again lighter afterward"
+      },
+      {
+        "id": "LE-02",
+        "severity": "Minor",
+        "point": "The hinge is hard to see from the side",
+        "outcome": "changed",
+        "how": "The Side view now looks from the hinge’s side"
+      },
+      {
+        "id": "LE-03",
+        "severity": "Minor",
+        "point": "The roller sits 2 mm off the shins",
+        "outcome": "changed",
+        "how": "It touches for the whole rep"
+      },
+      {
+        "id": "VIS-01",
+        "severity": "Minor",
+        "point": "The back pad sits 8 mm off the back",
+        "outcome": "changed",
+        "how": "It touches, on all four seated leg machines"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "d30791ef5e47255d18ae9a6443239f0933eeef3456ca20e7a9cb362780177d0e"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

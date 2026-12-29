@@ -1,0 +1,112 @@
+{
+  "name": "Bodyweight Dip",
+  "family": "Press",
+  "brief": {
+    "setup": "Held up on two parallel bars with straight arms, shoulders away from the ears, knees bent, leaning forward a little.",
+    "range": "From straight arms to the upper arms about level with the floor.",
+    "tempo": "Ready 0.7 s, down 2.2 s, hold 0.3 s, up 1.5 s.",
+    "claims": [
+      {
+        "claim": "Leaning forward gives the lower chest more of the work; an upright body gives the triceps more",
+        "judgment": true
+      },
+      {
+        "claim": "Going far below level puts a large strain on the front of the shoulder, so level is the cautious default",
+        "judgment": true
+      },
+      {
+        "claim": "People who cannot control the way down should start with help or with push-ups",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 164,
+        "max": 178,
+        "why": "The arms start straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 78,
+        "max": 100,
+        "why": "About a right angle at the bottom"
+      },
+      {
+        "number": "shoulders.y",
+        "at": 1,
+        "min": 150,
+        "max": 158,
+        "why": "The shoulders come down about level with the elbows, which are 152 cm up"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": 20,
+        "max": 40,
+        "why": "A forward lean, for the chest"
+      },
+      {
+        "number": "forearmFromPlumbR",
+        "max": 15,
+        "why": "The forearms stay close to upright over the bars"
+      }
+    ],
+    "contacts": [],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 30,
+        "why": "The feet hang free: the whole body moves"
+      }
+    ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 4 stops short of the far end. Round 2: none, the two recordings were the same. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "DP-01",
+        "severity": "Moderate",
+        "point": "How far apart the bars should be is left out",
+        "outcome": "changed",
+        "how": "It is in"
+      },
+      {
+        "id": "DP-02",
+        "severity": "Moderate",
+        "point": "The easier version misses people who cannot push back up",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "hold-caption",
+        "severity": "Minor",
+        "point": "The short Hold caption is on screen for only about half a second",
+        "outcome": "kept by agreement",
+        "how": "The screen has Slow and Pause, and the steps explain the same moment"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "c1767788412924b3a831f3bf35388462cc54c2a5bf2442beb9024d6793a769b7"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

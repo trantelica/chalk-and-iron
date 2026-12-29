@@ -1,0 +1,120 @@
+{
+  "name": "Cable Overhead Triceps Extension",
+  "family": "Triceps",
+  "brief": {
+    "setup": "Facing away from a pulley at about head height, one foot in front of the other, leaning forward a little, elbows up beside the ears, hands behind the head, palms facing each other.",
+    "range": "From the hands behind the head to straight arms above and a little in front of it.",
+    "tempo": "Ready 0.6 s, extend 1.4 s, hold 0.4 s, return 2.2 s.",
+    "claims": [
+      {
+        "claim": "Triceps training with the arms overhead grew the triceps more than with the arms by the sides over 12 weeks",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/35819335/"
+      },
+      {
+        "claim": "The middle works to stop the lower back arching against the pull from behind",
+        "judgment": true
+      },
+      {
+        "claim": "Going back only as far as is comfortable protects the elbow and shoulder",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 50,
+        "max": 80,
+        "why": "The hands start behind the head"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 164,
+        "max": 179,
+        "why": "The arms finish straight"
+      },
+      {
+        "number": "lean",
+        "min": 10,
+        "max": 20,
+        "why": "A small, steady lean"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back does not arch"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording A, rep 3 stops short of the far end. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "OE-01",
+        "severity": "Major",
+        "point": "Turning away with the rope is not explained",
+        "outcome": "changed",
+        "how": "The setup walks through it"
+      },
+      {
+        "id": "OE-02",
+        "severity": "Moderate",
+        "point": "Getting the rope back out from behind the head is not explained",
+        "outcome": "changed",
+        "how": "It is now"
+      },
+      {
+        "id": "OE-03",
+        "severity": "Moderate",
+        "point": "Wrists, and not forcing the elbows straight, are left out",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "OE-04",
+        "severity": "Minor",
+        "point": "The end of the long name is cut off on the phone",
+        "outcome": "changed",
+        "how": "Long names wrap"
+      },
+      {
+        "id": "OE-05",
+        "severity": "Minor",
+        "point": "\"Only your forearms move\" is too absolute",
+        "outcome": "changed",
+        "how": "Reworded"
+      },
+      {
+        "id": "OE-06",
+        "severity": "Minor",
+        "point": "The front foot is partly out of the picture",
+        "outcome": "changed",
+        "how": "The camera stands further back"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "words": "807eb8ae1424e233dbcd60fd7eeeaaabde085aca557ae758280d124efc7913e4"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

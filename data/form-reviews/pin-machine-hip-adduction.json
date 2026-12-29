@@ -1,0 +1,105 @@
+{
+  "name": "Pin Machine Hip Adduction",
+  "family": "Leg machine",
+  "brief": {
+    "setup": "Sitting with the hips and back against the pads, feet on the rests, a pad against the inside of each thigh just above the knee, hands on the handles.",
+    "range": "From the thighs about 80 degrees apart to the pads almost touching.",
+    "tempo": "Ready 0.7 s, squeeze 1.4 s, hold 0.5 s, return 2.3 s.",
+    "claims": [
+      {
+        "claim": "The inner thighs pull the legs together",
+        "judgment": true
+      },
+      {
+        "claim": "A start at a mild stretch, not the widest setting, is easier on the groin",
+        "judgment": true
+      },
+      {
+        "claim": "Both knees moving the same distance show that the hips are not turning",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "min": 85,
+        "max": 105,
+        "why": "The knees stay bent about square"
+      },
+      {
+        "number": "stance",
+        "at": 0,
+        "min": 70,
+        "max": 90,
+        "why": "The legs start well apart"
+      },
+      {
+        "number": "stance",
+        "at": 1,
+        "min": 25,
+        "max": 40,
+        "why": "The pads almost meet"
+      },
+      {
+        "number": "lean",
+        "min": -20,
+        "max": -5,
+        "why": "The back stays on the pad"
+      }
+    ],
+    "contacts": [],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 30,
+        "why": "The feet ride on the machine’s foot rests, which turn with the thighs"
+      }
+    ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-28"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 4 stops short of the far end. Round 2: recording A, rep 4 takes half the time, then waits. It named every fault, and called every matching pair the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "AD-01",
+        "severity": "Minor",
+        "point": "\"Before the weights touch down\" is an extra rule nobody needs",
+        "outcome": "changed",
+        "how": "Gone"
+      },
+      {
+        "id": "AD-02",
+        "severity": "Minor",
+        "point": "The pads sit a few millimeters off the thighs",
+        "outcome": "changed",
+        "how": "They touch for the whole rep"
+      },
+      {
+        "id": "AD-03",
+        "severity": "Minor",
+        "point": "The inner-thigh color is short",
+        "outcome": "kept by agreement",
+        "how": "It is the region the figure has, and changing it would change lifts already approved"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
+    "words": "91e81808605aab4a906872b89a08951d359dfb911fa19c13b58f2ba0fba5a007"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
