@@ -82,7 +82,7 @@
       {
         "a": "forearm",
         "b": "thigh",
-        "upTo": 2.6,
+        "upTo": 2.4,
         "why": "The forearms press lightly on the inner thighs at the back of a swing: flesh gives"
       }
     ],
@@ -91,13 +91,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 stops short of the far end. Round 3: none, the two recordings were the same. It named every fault, and called every matching pair the same",
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 1 stops short of the far end. Round 3: none, the two recordings were the same. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 2 sinks back partway. Round 2: none, the two recordings were the same. It named every fault again",
       "found": true
     },
     "points": [
@@ -142,11 +143,32 @@
         "point": "That the demo is slowed down is said only far down the page",
         "outcome": "changed",
         "how": "A line under the name: Shown at about half speed"
+      },
+      {
+        "id": "S2-KS-02",
+        "severity": "Major",
+        "point": "The forearms press 2.4 cm into the inner thighs at the back of the swing",
+        "outcome": "withdrawn",
+        "how": "Flesh gives there. Every trial that removed it dropped the handle too low"
+      },
+      {
+        "id": "S2-KS-03",
+        "severity": "Minor",
+        "point": "How to grip the handle is unclear",
+        "outcome": "changed",
+        "how": "Overhand, both hands, thumbs wrapped"
+      },
+      {
+        "id": "S2-KS-04",
+        "severity": "Minor",
+        "point": "The numbers do not say that this contact is allowed",
+        "outcome": "changed",
+        "how": "The report now names each allowed contact and its limit"
       }
     ],
     "verdict": "pass",
-    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
-    "words": "6801d61184675b348dc3dc60e58723198984425eaa0c21f88958636cdfa5a8a6"
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "b609f6972d93425b1f92734d63a8c853d0be71998b3fcc58517e74d2cd643193"
   },
   "nate": {
     "openToEveryone": null

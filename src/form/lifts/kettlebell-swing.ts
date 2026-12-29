@@ -25,7 +25,7 @@ export const lift: Lift = {
     { caption: 'Swing back', cue: 'Hips back', seconds: 0.1, from: 0, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Clear the space in front and behind you. Stand a little wider than your shoulders, the bell a step ahead. Push your hips back, soften your knees and grip the handle with both hands, palms facing you, thumbs wrapped. Keep your back flat and your middle tight. Tip the bell toward you and pull it high between your thighs.'],
+    ['Set up', 'Clear the space in front and behind you. Stand a little wider than your shoulders, the bell a step ahead. Push your hips back and soften your knees. Grip the handle overhand with both hands, thumbs wrapped. Keep your back flat and your middle tight. Tip the bell toward you and pull it high between your thighs.'],
     ['Snap up', 'Stand up fast by driving your hips forward and squeezing your buttocks. That drive floats the bell up to about chest height. Your arms stay long and just guide it. Finish standing tall.'],
     ['Swing back', 'Let the bell fall. When your arms come close to your body, push your hips back and let it pass high between your thighs. To finish, let it swing back once more, then set it down in front of you with a flat back.'],
   ],

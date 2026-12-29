@@ -27,7 +27,7 @@ export const lift: Lift = {
   pose(d) {
     const girdle: Girdle = [0, -0.008, -0.006];
     return standing(both((s) => {
-      const o = { forward: lerp(2, 10, d ** 1.5), out: 10, elbow: lerp(168, 38, d), handOut: 10 };
+      const o = { forward: lerp(2, 10, d ** 1.5), out: 10, elbow: lerp(168, 43, d), handOut: lerp(10, -5, d) };
       // The thumb leads the whole way, so the palms go on facing each other.
       return { ...armBy(shoulderIn(CHEST, s, girdle), s, o), girdle, front: V(0, 0, 1), thumb: curling(o), over: V(s, 0, 0) };
     }));

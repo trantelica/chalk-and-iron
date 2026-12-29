@@ -68,13 +68,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 takes half the time, then waits. Round 2: recording A, rep 3 sinks back partway. Round 3: recording B, rep 1 stops short of the far end. It named every fault, and called every matching pair the same",
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 takes half the time, then waits. Round 2: recording A, rep 3 sinks back partway. Round 3: recording B, rep 1 stops short of the far end. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording B, rep 2 sinks back partway. Round 2: recording B, rep 2 stops short of the far end. It named every fault again",
       "found": true
     },
     "points": [
@@ -105,11 +106,39 @@
         "point": "\"Knees stay almost still\" mixes up where the knee is with how bent it is",
         "outcome": "changed",
         "how": "Now: nearly the same small bend"
+      },
+      {
+        "id": "S2-RD-02",
+        "severity": "Major",
+        "point": "The words allow stopping sooner only once the back starts to round",
+        "outcome": "changed",
+        "how": "Stop just below the kneecaps and go no lower, as Nate asked; stop sooner at a strong hamstring stretch or before the back would round"
+      },
+      {
+        "id": "S2-RD-03",
+        "severity": "Moderate",
+        "point": "The lifter does not quite stand tall at the top",
+        "outcome": "changed",
+        "how": "The hips finish straighter and the trunk more upright"
+      },
+      {
+        "id": "S2-RD-04",
+        "severity": "Moderate",
+        "point": "The numbers do not show how close the bar stays to the legs",
+        "outcome": "changed",
+        "how": "Measured all the way down, and drawn closer: 5.5 cm at most, where it passes the kneecap"
+      },
+      {
+        "id": "S2-RD-05",
+        "severity": "Minor",
+        "point": "Where to look is not said",
+        "outcome": "changed",
+        "how": "It is in"
       }
     ],
     "verdict": "pass",
-    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
-    "words": "432947be551e4fa5ef4580d87747dc35024901dbb3d0a124ac2dab6a3ef20e0a"
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "6360a5fc092559fb2eee81a3eafa871e831c613b40896583653008af6818e111"
   },
   "nate": {
     "openToEveryone": null

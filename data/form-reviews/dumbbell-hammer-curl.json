@@ -15,6 +15,10 @@
         "judgment": true
       },
       {
+        "claim": "The forearm turns no more than about 15 degrees about its own length during the rep, so it stays a hammer grip",
+        "judgment": true
+      },
+      {
         "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe in, breathe out\" is a cautious default",
         "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
       }
@@ -42,13 +46,13 @@
       },
       {
         "number": "palmTurnL",
-        "min": 45,
+        "min": 73,
         "max": 100,
         "why": "The thumbs lead and the palms keep facing each other the whole way"
       },
       {
         "number": "palmTurnR",
-        "min": 45,
+        "min": 73,
         "max": 100,
         "why": "The thumbs lead and the palms keep facing each other the whole way"
       }
@@ -59,13 +63,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 1 takes half the time, then waits. Round 2: none, the two recordings were the same. It named every fault, and called every matching pair the same",
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 1 takes half the time, then waits. Round 2: none, the two recordings were the same. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 2 takes half the time, then waits. Round 2: recording A, rep 3 stops short of the far end. It named every fault again",
       "found": true
     },
     "points": [
@@ -89,10 +94,17 @@
         "point": "The common mistake misses turning the palms up",
         "outcome": "changed",
         "how": "It is in"
+      },
+      {
+        "id": "S2-HC-02",
+        "severity": "Moderate",
+        "point": "The palms may turn a little near the top; the numbers do not settle it",
+        "outcome": "changed",
+        "how": "The turn is now measured and is 10 degrees over the whole curl, down from 38"
       }
     ],
     "verdict": "pass",
-    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
     "words": "84d190f36475e7af5d3770b79e5deeacdf0366ee4b14d72416aefca019371c6c"
   },
   "nate": {

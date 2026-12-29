@@ -27,6 +27,7 @@ const LOW = 0.99;
 export const lift: Lift = {
   name: 'Plate-Loaded Machine Angled Leg Press',
   title: 'Angled leg press',
+  note: 'Before you start, check the safety stops and learn how both catches lock and release',
   main: ['quads', 'glutes'],
   help: ['adductors', 'hamstrings'],
   view: { az: 140, el: 24, dist: 4.6, at: [0, 0.72, 0.06] },
@@ -35,16 +36,16 @@ export const lift: Lift = {
   phases: [
     { caption: 'Ready', cue: 'Breathe in', seconds: 0.7, from: 0, to: 0, step: 0 },
     { caption: 'Lower', cue: 'Keep your middle tight', seconds: 2.2, from: 0, to: 1, step: 1 },
-    { caption: 'Hold', cue: 'Keep breathing', seconds: 0.3, from: 1, to: 1, step: 1 },
+    { caption: 'Hold', cue: 'Keep breathing', seconds: 0.6, from: 1, to: 1, step: 1 },
     { caption: 'Press', cue: 'Breathe out', seconds: 1.5, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Learn how the catches work and set the safety stops before loading. Start light, with equal weight on both sides. Keep your head, back and hips on the pads. Put both feet near the middle of the plate, about shoulder width apart. Press to take the weight, release both catches, then hold the handles.'],
-    ['Lower', 'Take about two seconds to bend your knees and lower the plate. Keep your heels down and your knees pointing the same way as your toes. Go deep: past a right angle at your knees, with your thighs coming toward your chest. Stop before your heels lift, your hips curl away from the pad or you lose control.'],
+    ['Set up', 'Learn how both catches work. With the sled resting on them, set the safety stops, which limit how far it can drop. Start light, the same on both sides. Keep your head, back and hips on the pads. Place your feet flat near the middle, shoulder width apart. Press to take the weight, release both catches, then hold the handles.'],
+    ['Lower', 'Take about two seconds to lower the plate. Keep your whole feet down and your knees pointing the same way as your toes. Aim to go a little past a right angle at your knees, as shown. Stop sooner if that’s as far as you can go before your heels lift, your hips curl off the pad, your lower back rounds or you lose control.'],
     ['Press', 'Press through both whole feet until your legs are nearly straight. Don’t snap your knees back. After your last rep, set both catches and slowly lower the plate onto them. Check that both sides are holding the weight before you take your feet off.'],
   ],
-  lookFor: 'From the side, your hips and upper back stay on the pad, your lower back keeps its natural shape and both heels stay on the plate.',
-  mistake: 'Cutting the rep short because the weight is too heavy, or going so deep that your hips curl away from the pad, which can put extra stress on your lower back. Use less weight, and go as deep as you can with your hips down. Stop if you feel pain in your knees or back.',
+  lookFor: 'From the side, your hips and upper back stay on the pad and both heels stay on the plate. In the Catches view, the round pins higher up are the catches, swung out of the way. The square blocks lower down are the safety stops.',
+  mistake: 'Going so deep that your hips curl off the pad or your heels lift, or loading so much that you only move a few inches. Use a weight you can control through your full range. Stop before your hips leave the pad or your heels lift off the plate. Stop if you feel pain in your knees or back.',
 
   pose(d) {
     const foot = HIP.clone().addScaledVector(UP, along(d)).addScaledVector(ACROSS, 0.03);
@@ -56,8 +57,8 @@ export const lift: Lift = {
   },
   gear(m) {
     // The back pad and the seat follow the body.
-    const back = group(box(0.34, 0.86, 0.07, m.pad, 0, 0.36, -0.189));
-    const cushion = group(box(0.24, 0.17, 0.08, m.pad, 0, 0.7, -0.14));
+    const back = group(box(0.34, 0.86, 0.07, m.pad, 0, 0.36, -0.181));
+    const cushion = group(box(0.24, 0.17, 0.08, m.pad, 0, 0.7, -0.134));
     const B = pitched(HIP, LEAN);
     for (const pad of [back, cushion]) { pad.position.copy(HIP); pad.rotation.x = rad(LEAN); }
     const seat = group(box(0.36, 0.05, 0.27, m.pad, 0, -0.17, -0.05));

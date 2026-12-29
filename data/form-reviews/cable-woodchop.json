@@ -63,13 +63,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: none, the two recordings were the same. It named every fault, and called every matching pair the same",
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: none, the two recordings were the same. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 3 takes half the time, then waits. Round 2: recording A, rep 3 stops short of the far end. It named every fault again",
       "found": true
     },
     "points": [
@@ -93,11 +94,25 @@
         "point": "A mark on the check picture floated off the handle",
         "outcome": "changed",
         "how": "It was our mark, not the drawing; it now sits on the handle"
+      },
+      {
+        "id": "S2-CW-02",
+        "severity": "Moderate",
+        "point": "\"Back foot\" is unclear",
+        "outcome": "changed",
+        "how": "Now: the heel nearest the machine"
+      },
+      {
+        "id": "S2-CW-03",
+        "severity": "Minor",
+        "point": "How the hands hold the handle is unclear",
+        "outcome": "changed",
+        "how": "Both ways are described"
       }
     ],
     "verdict": "pass",
-    "reason": "Passed in round 2 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
-    "words": "83291db77727061925091df9661076897fbb785259668945921d38689d152708"
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "ea2acdeda9e1ccf43ff6ee54618253c5a90b0c92623053da2179e361fca216df"
   },
   "nate": {
     "openToEveryone": null

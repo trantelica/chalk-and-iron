@@ -23,9 +23,9 @@ export const lift: Lift = {
     { caption: 'Return', cue: 'Breathe in', seconds: 2.1, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Clip a close-grip handle (often called a V-bar) to the seated row station, and check that it’s secure. Start light. Sit with both feet flat on the foot plates. Bend your knees to reach the handle, palms facing each other. Slide back until your arms are long and the weights lift. Sit tall, knees still bent.'],
-    ['Pull', 'Pull the handle toward your upper stomach, keeping your elbows close to your sides and your wrists straight. Let your shoulder blades come together. Stop when your elbows reach your sides or move slightly past them, without leaning back or rolling your shoulders forward. Hold briefly.'],
-    ['Return', 'Take about two seconds to let the handle go back until your arms are straight. Your shoulder blades slide forward, but your back stays tall. After your last rep, bend your knees and slide forward until the weights rest, then let go of the handle and stand up.'],
+    ['Set up', 'Clip on a close-grip handle, often called a V-bar, and check it’s secure. Start light. Sit with both feet flat on the plates. Bend your knees to take the two grips, palms facing each other, thumbs wrapped. Push through your feet to sit back until your arms are long and the weights lift. Keep your knees bent and hips planted.'],
+    ['Pull', 'Pull the handle toward your upper stomach, keeping your elbows close to your sides and your wrists in line with your forearms. Let your shoulder blades come together. Stop when your elbows reach your sides or move slightly past them, without leaning back or rolling your shoulders forward. Hold briefly.'],
+    ['Return', 'Take about two seconds to reach forward until your arms are nearly straight. Let your shoulder blades slide forward, but keep your back tall and your hips still. After your last rep, bend your knees and move forward under control until the weights rest. Then let go of the handle and stand up.'],
   ],
   lookFor: 'From the side, your back stays upright and almost still. Only your arms and shoulder blades move.',
   mistake: 'Rocking back and forth to move the weight. If you can’t sit still, use less weight. A wide bar held palms down is a common variation, but your elbows go wider, so it isn’t the pull shown here. Start light, and stop if you feel pain.',

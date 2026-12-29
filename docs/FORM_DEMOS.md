@@ -31,7 +31,7 @@ Every lift goes through these gates in order.
 |---|---|---|
 | 1. Brief | The builder writes down the setup, joint positions, range, tempo, muscles and cues, with sources for any safety or muscle claim | Every claim has a source or is marked as judgment |
 | 2. Draw | The lift is drawn using its family's shared base | It plays from every view |
-| 3. Measure | Automatic checks: limb lengths, joint angles, bar path, wrist tilt, gaps between body and equipment, sudden jumps | Every number is inside its limit |
+| 3. Measure | Automatic checks: limb lengths, joint angles, bar path, wrist tilt, gaps between body and equipment, sudden jumps, a hand or a piece of equipment turning suddenly, and a handle turning, slanting or slipping in the hand | Every number is inside its limit |
 | 4. Adversarial review | Section 4 | No Critical or Major point is open |
 | 5. Nate's look | Nate says yes to the merge, then sees the lift on his own iPhone. Only he can see it at this point | Nate is happy with it |
 | 6. Open to friends | Nate says yes, and the lift opens to everyone in the next merge | Friends can see it |
@@ -49,7 +49,7 @@ Every lift goes through these gates in order.
 This is the process that worked on the samples. The reviewer is a different AI from the builder: a review project in Nate's own ChatGPT. A variant such as Smith Machine Bench Press gets its own review and its own verdict. It does not inherit a pass from the barbell version.
 
 1. **Blind standard.** The reviewer writes its own standard for the lift before seeing ours.
-2. **Packet.** It gets five moments of the lift in three views, the measured numbers, and every word shown on screen.
+2. **Packet.** It gets five moments of the lift in three views, both hands close up at the same five moments, the measured numbers, and every word shown on screen.
 3. **Attack.** It ranks what is wrong as Critical, Major, Moderate or Minor.
 4. **Negotiate.** Each point is accepted, rejected or countered, with reasons. Either side can concede.
 5. **Fix and measure again,** in as many rounds as it takes until both sides agree (Nate, 28 Dec).
@@ -247,6 +247,17 @@ For the agent that draws lifts. The code is listed in `docs/CODE_MAP.md`, "Form 
 - A verdict of Pass can come with Moderate points. Fix them anyway when the fix is small, and send that lift once more.
 - A shared part saves the most time on machines and cables: `cables.ts`, `sit.ts`, `thighs.ts`, `hinge.ts`, `stand.ts`, `hanging.ts` and `calves.ts`.
 - In a long chat the reviewer may no longer see its own standard from the start. The record says so where that happened (batches 3, 4, 9 and 12).
+
+**What Nate's first sitting taught** (29 Dec): he sent back six lifts and noted three more.
+
+- The barbell curl and the reverse curl swapped grips halfway up, in one frame, and the dumbbells of the hammer curl turned in the hands. The measurements and the reviewer had both passed them. The hand pictures showed only the start and the end, where both grips looked right, and no check followed the hand between them.
+- `measure` now checks five more things on every lift: how fast each hand and each piece of equipment turns ("sudden turn"), a held handle turning in the hand, lying across the fist at a slant, or leaving the hand, and a hand closed on nothing. Each has a planted fault in `tests/form/measure.test.ts`. The hand pictures now show both hands at five moments.
+- Run on all 42 lifts, the checks also found handles lying across the fist at a slant in Cable Pallof Press, Cable Woodchop and Pin Machine Standing Calf Raise. Those were redrawn and reviewed again too. The six lifts already in the app passed.
+- In a curl, give the direction the hand travels, square to the forearm (`curling` in `stand.ts`), not a fixed direction in the room. A fixed one flips when the forearm passes it.
+- Ask what the lift should feel like, not only whether it is safe. The hip thrust measured fine, but the chest and head did the moving instead of the hips.
+- Words must name the exact place to stop. "Near your knees" makes people stop short. The reviewer adds the other half: say when to stop sooner too, before something goes wrong and not after.
+- A rack drawn into a repeating rep hides the lifter. The words cover getting the bar out and back.
+- The numbers sent to the reviewer now name each contact that is allowed and its limit, so it does not have to take the builder's word for it.
 
 **The 39 lifts in 13 batches**
 

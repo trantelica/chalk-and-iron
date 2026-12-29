@@ -23,7 +23,7 @@ export const lift: Lift = {
     { caption: 'Return', cue: 'Breathe in', seconds: 1.8, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Set the pulley at chest height, clip on one handle and check the clip is closed. Stand side-on to the machine and hold the handle with both hands against your chest. Step away until the weights lift. Feet hip to shoulder width apart, knees soft, belly tight. Your chest faces straight ahead.'],
+    ['Set up', 'Set the pulley at chest height. Clip on a handle and check the clip is closed. Stand side-on to the machine. Hold the handle at your chest with both hands, one above the other, or one over the other if it’s short. Step away until the weights lift. Feet hip to shoulder width apart, knees soft, belly tight, chest facing straight ahead.'],
     ['Press out', 'Push the handle straight out from the middle of your chest until your arms are nearly straight, elbows soft. Keep your shoulders level. The cable will try to turn you toward the machine. Keep your chest and hips facing ahead. Hold briefly.'],
     ['Return', 'Take about two seconds to bring the handle back to your chest. After your last rep, step toward the machine until the weights rest. Then turn around and do the other side.'],
   ],

@@ -26,10 +26,10 @@ export const lift: Lift = {
   ],
   steps: [
     ['Set up', 'Use a bench that can’t slide. Start light, with collars and a thick bar pad. Sit with the bench edge just below your shoulder blades. Roll the bar to your hip crease. If it won’t clear your legs, use full-size light plates or get help. Hold it with both hands. Plant your feet flat, shoulder width apart, heels under your knees at the top.'],
-    ['Lift', 'Tuck your chin, look forward and keep your head still. Push down through your heels and squeeze your glutes to raise your hips. Your hips do the moving, not your chest. Stop when your shoulders, hips and knees are about level, with your heels below your knees. Keep your ribs down, squeeze your glutes hard and hold briefly.'],
+    ['Lift', 'Tuck your chin and look forward. Push down through your heels and squeeze your glutes to raise your hips. Let your upper back pivot on the bench without throwing your head or chest back. Stop when your shoulders, hips and knees are about level, heels below your knees. Keep your ribs down, squeeze your glutes hard and hold briefly.'],
     ['Lower', 'Take about two seconds to lower your hips as far as you comfortably can, with your upper back supported and the bar steady. After your last rep, lower until the plates rest on the floor, then roll the bar away over your legs.'],
   ],
-  lookFor: 'From the side, at the top, your heels are below your knees, and your shoulders, hips and knees form a nearly straight line. Your chin stays tucked, your eyes look forward and your head doesn’t rock.',
+  lookFor: 'From the side, at the top, your heels are below your knees, and your shoulders, hips and knees form a nearly straight line. Your chin stays tucked, your eyes look forward and your head never rocks back.',
   mistake: 'Swinging your chest or arching your lower back to lift the bar higher. Push through your heels, stop when your hips are level with your shoulders, and squeeze your glutes there. Stop if you feel pain in your back, neck or hips.',
 
   pose(d) {
@@ -40,7 +40,7 @@ export const lift: Lift = {
     const C = pitched(V(0, 0, 0), chestLean);
     const P = pitched(V(0, 0, 0), lean);
     // The point of the back that rests on the bench stays there.
-    const chest = EDGE.clone().addScaledVector(C.y, -0.13).addScaledVector(C.z, 0.139);
+    const chest = EDGE.clone().addScaledVector(C.y, -0.13).addScaledVector(C.z, 0.133);
     const hip = chest.clone().sub(chestOf(V(0, 0, 0), lean).o);
     const leg: Pose['leg'] = both((s) => ({ ankle: V(s * ANKLE.x, ANKLE.y, ANKLE.z), pole: V(s * 0.19, 1, 0.3), toe: toeDir(s, 18) }));
     // The padded bar rests in the crease between the belly and the thighs, and settles onto the hips as the crease opens.

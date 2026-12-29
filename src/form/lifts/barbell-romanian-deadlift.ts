@@ -20,15 +20,15 @@ export const lift: Lift = {
   ],
   steps: [
     ['Set up', 'Set the hooks just below where the bar hangs when you stand tall with straight arms. Grip just outside your legs, palms facing you. Bend your knees a little, tighten your middle and stand up to clear the hooks. Take two small steps back. Stand with your feet hip width apart, the bar against your thighs, knees soft.'],
-    ['Hips back', 'Take about two seconds to push your hips back, as if to close a car door with them. Keep the same small knee bend, your back flat and the bar close to your legs. Stop when the bar has just cleared your knees, right below your kneecaps, and go no lower. Stop sooner only if your back starts to round. Hold briefly.'],
+    ['Hips back', 'Push your hips back over about two seconds. Keep your knees softly bent, your back flat and the bar close to your legs. Look toward the floor as you hinge. Stop when the bar has just cleared your knees, right below your kneecaps. Go no lower. Stop sooner at a strong hamstring stretch, or before your back would round. Hold briefly.'],
     ['Stand up', 'Push your hips forward until you’re standing tall, with the bar close to your legs the whole way. Don’t lean back at the top. After your last rep, walk forward and set the bar back on both hooks.'],
   ],
-  lookFor: 'From the side, your knees keep nearly the same small bend as your hips travel back. Your back stays flat, and the bar stays close to your legs and stops just below your kneecaps.',
+  lookFor: 'From the side, your knees keep nearly the same small bend as your hips travel back. Your back stays flat, with your neck in line. The bar stays close to your legs and turns just below your kneecaps, or sooner if you need to.',
   mistake: 'Bending your knees more and more, which turns it into a squat. Keep the same small bend and reach your hips back. Start light, with a weight you can control, and stop if you feel pain.',
 
   pose: (d) => holding({
-    half: 0.115, turnOut: 8, grip: 0.235, barZ: 0.062, headUp: 0.3,
-    shin: lerp(6, -10.5, d), thigh: lerp(12, 34.5, d), ahead: lerp(-0.11, 0.025, d ** 0.8),
+    half: 0.115, turnOut: 8, grip: 0.235, barZ: lerp(0.06, 0.034, d), headUp: 0.3,
+    shin: lerp(5.5, -10.5, d), thigh: lerp(9, 34.5, d), ahead: lerp(-0.125, 0.05, d ** 0.8),
   }),
   gear(m) {
     const bar = barbell(m);

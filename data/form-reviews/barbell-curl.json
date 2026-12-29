@@ -63,13 +63,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "rounds": 3,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 4 stops short of the far end. Round 2: recording B, rep 3 takes half the time, then waits. Round 3: recording A, rep 4 takes half the time, then waits. It named every fault, and called every matching pair the same",
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 4 stops short of the far end. Round 2: recording B, rep 3 takes half the time, then waits. Round 3: recording A, rep 4 takes half the time, then waits. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording B, rep 3 takes half the time, then waits. It named every fault again",
       "found": true
     },
     "points": [
@@ -96,7 +97,7 @@
       }
     ],
     "verdict": "pass",
-    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 1 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
     "words": "ed59a700d76be74ae0b8f15e7d45ee7c664c5f8ac4661a8bbb0114e3ce85ee83"
   },
   "nate": {

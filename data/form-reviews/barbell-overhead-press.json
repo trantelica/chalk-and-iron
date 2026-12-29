@@ -81,13 +81,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 sinks back partway. Round 2: recording A, rep 3 takes half the time, then waits. Round 3: recording B, rep 4 sinks back partway. It named every fault, and called every matching pair the same",
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 sinks back partway. Round 2: recording A, rep 3 takes half the time, then waits. Round 3: recording B, rep 4 sinks back partway. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 3 stops short of the far end. Round 2: recording A, rep 1 sinks back partway. It named every fault again",
       "found": true
     },
     "points": [
@@ -153,11 +154,32 @@
         "point": "\"Sharp pain\" in one place and \"pain\" in another",
         "outcome": "changed",
         "how": "\"Pain\" everywhere, on every lift"
+      },
+      {
+        "id": "S2-OP-02",
+        "severity": "Major",
+        "point": "The bar starts too high and off the shoulders, and no rack is drawn",
+        "outcome": "changed",
+        "how": "The bar starts lower and against the front of the shoulders. The reviewer withdrew the rack: a drawn one hid the lifter, and the words cover it"
+      },
+      {
+        "id": "S2-OP-03",
+        "severity": "Moderate",
+        "point": "What the lower back should do is unclear",
+        "outcome": "changed",
+        "how": "Reworded: ribs over hips, keep the natural curve, do not lean back or arch more"
+      },
+      {
+        "id": "S2-OP-04",
+        "severity": "Minor",
+        "point": "What to do when the weight is too heavy is vague",
+        "outcome": "changed",
+        "how": "Return the bar to both hooks and use less weight"
       }
     ],
     "verdict": "pass",
-    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
-    "words": "5a993b95f3b29f409e9dea957910018cb7dfc360ff7ffe870bd52aa5862e0dea"
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "9a732f7008ca86be5aac2a14ae7dab5db16cb3223475756a3296268fd5dcda03"
   },
   "nate": {
     "openToEveryone": null

@@ -68,13 +68,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 2 stops short of the far end. Round 3: recording A, rep 4 stops short of the far end. It named every fault, and called every matching pair the same",
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 2 stops short of the far end. Round 3: recording A, rep 4 stops short of the far end. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: recording A, rep 1 sinks back partway. Round 2: recording A, rep 1 stops short of the far end. It named every fault again",
       "found": true
     },
     "points": [
@@ -105,11 +106,25 @@
         "point": "The ending stops before letting go and standing up",
         "outcome": "changed",
         "how": "Both are in"
+      },
+      {
+        "id": "S2-CR-02",
+        "severity": "Moderate",
+        "point": "The words assume a seat that slides",
+        "outcome": "changed",
+        "how": "Reworded for getting into place and out again"
+      },
+      {
+        "id": "S2-CR-03",
+        "severity": "Minor",
+        "point": "\"Wrists straight\" says slightly more than the drawing shows",
+        "outcome": "changed",
+        "how": "Now: in line with your forearms"
       }
     ],
     "verdict": "pass",
-    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It wrote its own standard before seeing the lift, but could no longer see that answer when it judged, and said it applied an equal standard.",
-    "words": "0a363229f2b0ad96a4a39465839df12e2d1108a4bf104e6d00e738def664793b"
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "a590bd678f54e36638467930e3d39a13dec981ecd26a3e7d5e8c44bbb036832f"
   },
   "nate": {
     "openToEveryone": null

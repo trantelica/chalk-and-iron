@@ -57,13 +57,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 3 stops short of the far end. Round 3: recording B, rep 3 stops short of the far end. It named every fault, and called every matching pair the same",
+      "what": "First review (28 Dec): A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, the two recordings were the same. Round 2: recording B, rep 3 stops short of the far end. Round 3: recording B, rep 3 stops short of the far end. It named every fault, and called every matching pair the same. Second review (29 Dec), run the same way. Round 1: none, the two recordings were the same. Round 2: recording A, rep 2 sinks back partway. It named every fault again",
       "found": true
     },
     "points": [
@@ -94,11 +95,25 @@
         "point": "The ball of the foot lifts up to 6 mm off the step as the heel rises",
         "outcome": "changed",
         "how": "The toes press down as the heel climbs, so the foot stays on the step"
+      },
+      {
+        "id": "S2-SC-01",
+        "severity": "Moderate",
+        "point": "\"Shoulder height\" could be read from the floor or from the step",
+        "outcome": "changed",
+        "how": "Set the pads so you can get under them with a small knee bend, and check that the heels can lower"
+      },
+      {
+        "id": "S2-SC-02",
+        "severity": "Minor",
+        "point": "The advice on bouncing names the wrong pause",
+        "outcome": "changed",
+        "how": "Pause at the bottom"
       }
     ],
     "verdict": "pass",
-    "reason": "Passed in round 3 on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against the standard it wrote before seeing the lift.",
-    "words": "ff7d47a0c3a2679833b1463842f23cf4b8937eb59209d9e871e919daef6fe747"
+    "reason": "Changed after Nate's first sitting, then reviewed again in a new chat. Passed in round 2 of that second review on this drawing, these words and a recording of the real Show Me screen. Nothing is left open. It judged against a standard it wrote before seeing the lift.",
+    "words": "cc8aa12189b2056500824468b61cb4e5805eb444bbaa0caa2c2e3b38805c3441"
   },
   "nate": {
     "openToEveryone": null

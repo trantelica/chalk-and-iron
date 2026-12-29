@@ -5,9 +5,9 @@ import type { Lift } from '../lift';
 export const lift: Lift = {
   name: 'Barbell Reverse Curl',
   title: 'Barbell reverse curl',
-  main: ['forearms', 'biceps'],
-  help: [],
-  mapNote: 'The muscle beneath your biceps and the muscle on the thumb side of your forearm do much of the curling. Your biceps also help.',
+  main: ['forearms'],
+  help: ['biceps'],
+  mapNote: 'The muscle beneath your biceps and the muscle on the thumb side of your forearm do much of the work. Your biceps help bend your elbows, and other forearm muscles keep your wrists straight.',
   view: { az: 42, el: 8, dist: 4, at: [0, 0.98, 0.05] },
   views: [['Angle', 42], ['Side', 90], ['Front', 0], ['Back', 180]],
   ease: true,

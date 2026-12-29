@@ -30,12 +30,12 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 2.3, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'With the weights resting, push the pin all the way in at a light weight. Set and lock the pads just below shoulder height. Bend your knees to get underneath, with the pads on your shoulders, clear of your neck. Place the balls of your feet on the step, heels free. Grip the handles and stand tall to lift the weight.'],
+    ['Set up', 'With the weights resting, push the pin all the way in at a light weight. Set and lock the pads so you can get under them with a small knee bend. Place the balls of both feet on the step, heels free. Rest the pads on your shoulders, clear of your neck. Grip the handles and stand tall. Check that your heels can lower freely.'],
     ['Raise', 'Push through the balls of your feet and lift your heels as high as feels comfortable. Keep your knees almost straight and your body tall. Hold briefly at the top.'],
     ['Lower', 'Take two to three seconds to lower your heels until you feel a mild stretch in your calves. Don’t bounce. After your last rep, bend your knees until the weights rest on their stack, then step out from under the pads.'],
   ],
   lookFor: 'From the side, your heels move from slightly below the step to well above it. Your knees stay nearly straight and your body rises and falls as one unit.',
-  mistake: 'Bouncing through short, fast reps. Pause at the top, lower slowly and use less weight. Stop if you feel pain in the back of your ankle or your heel.',
+  mistake: 'Bouncing through short, fast reps. Lower slowly, pause at the bottom, then raise your heels without a bounce. Use less weight if you need to. Stop if you feel pain in the back of your ankle or your heel.',
 
   pose(d) {
     const ankle = foot(1, d).ankle;

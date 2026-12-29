@@ -1558,6 +1558,7 @@ Wait two minutes after the merge.
 1. [ ] **Get the new version.** Open Chalk and Iron from your home screen and wait for Home. Close it: swipe up from the bottom edge and hold, then push Chalk and Iron off the top. Open it again.
 2. [ ] **A big machine.** On Home tap **Start another workout**, then **Ad-hoc workout**. Search for **Plate-Loaded Machine Angled Leg Press**, tap it, and tap **Start workout**. Tap **Show Me**, beside **+ Set**. Tap each view: **Angle**, **Side**, **Above** and **Catches**. **Passes:** the figure moves smoothly, and the machine never hides the legs.
 3. [ ] **A cable lift.** Do the same with **Cable Woodchop**. **Passes:** it moves smoothly, and the muscle names below are not cut off.
+4. [ ] **A line under the name.** Do the same with **Barbell Overhead Press**. **Passes:** the line about protecting your lower back is under the name, and nothing covers it.
 
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 

@@ -25,11 +25,11 @@ export const lift: Lift = {
     { caption: 'Lower', cue: 'Breathe in', seconds: 1.7, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Sit on the end of a bench, feet flat, about shoulder width apart. Hold a light dumbbell in each hand, thumbs wrapped around the handles. Rest your forearms on your thighs, palms up, wrists just past your knees. Or kneel beside the bench and rest your forearms across it, wrists just past the edge.'],
+    ['Set up', 'Sit on the end of a bench, feet flat and shoulder width apart. Hold light dumbbells, thumbs wrapped. Rest your forearms on your thighs, palms up, wrists just past your knees. Or kneel facing the long side of a bench. Rest both forearms across it, palms up, with your wrists just past the far edge.'],
     ['Curl', 'Keep your forearms resting on your thighs or the bench. Bend only your wrists to bring your knuckles up toward you. Curl as far as feels comfortable without lifting your forearms or loosening your grip. Hold briefly.'],
     ['Lower', 'Take almost two seconds to lower the dumbbells until your hands are a little below your wrists. Don’t let the weights pull your wrists down hard. After your last rep, straighten your wrists, then set the weights down.'],
   ],
-  lookFor: 'From the side, your forearms stay flat on your thighs, or on the bench. Only your hands move.',
+  lookFor: 'From the side, your forearms stay supported on your thighs, or on the bench. Your elbows stay still. Only your hands move.',
   mistake: 'Using too much weight, so your forearms lift or the weights drop at the bottom. Go light: this is a small movement. Stop if you feel pain in your wrist.',
 
   pose(d) {
@@ -38,8 +38,8 @@ export const lift: Lift = {
       hip: HIP.clone(), pelvis: LEAN, chest: LEAN, head: 18, leg,
       arm: both((s) => {
         // Along the top of the thigh, the wrist just past the knee.
-        const wrist = V(s * 0.165, 0.607, 0.262);
-        const a = rad(lerp(-30, 48, d));
+        const wrist = V(s * 0.165, 0.576, 0.264);
+        const a = rad(lerp(-34, 43, d));
         const out = V(0, Math.sin(a), Math.cos(a));
         return { hand: wrist, pole: V(s * 0.6, -0.5, -1), girdle: GIRDLE, front: V(0, 1, 0), knuckles: out, thumb: V(s, 0, 0), over: V(0, -Math.cos(a), Math.sin(a)) };
       }),

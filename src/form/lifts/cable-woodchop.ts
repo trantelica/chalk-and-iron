@@ -21,8 +21,8 @@ export const lift: Lift = {
     { caption: 'Return', cue: 'Breathe in', seconds: 2.1, from: 1, to: 0, step: 2 },
   ],
   steps: [
-    ['Set up', 'Set the pulley above your head, clip on one handle and check the clip is closed. Stand side-on to the machine, feet wider than your shoulders. Turn your chest toward it and hold the handle with both hands. Step away until the weights lift. Knees soft, belly tight, arms long.'],
-    ['Chop down', 'Turn your chest and hips together, away from the machine, as you bring the handle down across your body to the outside of your far hip. Keep a slight bend in your elbows. Let your back foot turn if you need to, so your knees point the same way as your toes. Hold briefly.'],
+    ['Set up', 'Set the pulley above your head. Clip on a handle and check the clip is closed. Stand side-on to the machine, feet wider than your shoulders. Turn your chest toward it. Hold the handle with both hands, one above the other, or one over the other if it’s short. Step away until the weights lift. Knees soft, belly tight, arms long.'],
+    ['Chop down', 'Turn your chest and hips together, away from the machine, as you bring the handle down across your body to the outside of your far hip. Keep a slight bend in your elbows. If you need to, lift the heel nearest the machine and turn on the ball of that foot. Keep your knees pointing the same way as your toes. Hold briefly.'],
     ['Return', 'Take about two seconds to turn back the same way, until your hands are up by the pulley side again. After your last rep, step toward the machine until the weights rest. Then turn around and do the other side.'],
   ],
   lookFor: 'Your chest and hips turn together as your hands go from above one shoulder to the outside of the other hip. Your elbows stay slightly bent.',
