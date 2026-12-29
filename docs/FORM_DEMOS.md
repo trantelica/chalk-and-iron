@@ -15,6 +15,7 @@ The plan, agreed by Nate on 28 December 2026. What is built so far is in `docs/N
 | 3 | Which lifts come first? | The 3 already made, then the other 39 of the 42 core lifts at the top of the starter library | Covers 24 of the 27 movement families early |
 | 4 | Do we commit to all 227 lifts now? | No. Stop after the 42, look at real use, then decide on the other 185 | The work can stop with something complete |
 | 5 | Is there a disclaimer? | Yes: one small, light line on the Show Me screen saying a person may want to consult a trainer | Wording in Section 4 |
+| 6 | Which lifts get a step-by-step lesson, and when? | Back squat, bench press, deadlift and overhead press, after demos open to friends | Section 7, "Guided lessons" |
 
 ## 2. What we have to work with
 
@@ -140,6 +141,7 @@ One at a time. Each ends with its tests passing and Nate's yes.
 | 3. New exercises | Likely matches, saved choices, **Ask for a demo**, the admin's request cards (database change) | Every case in Section 5 passes a test, including on exercises saved before this change |
 | 4. Core lifts, opened to friends | The 3 sample lifts open first, once Nate is happy with them. Then the other 39 core lifts (Section 9) | Each has a passing record and Nate's yes |
 | 5. Decide what's next | The other 185 by request and real use, and the user's AI coach helping with matching | Nate's call |
+| 6. Guided lessons | A **Step by step** tab in Show Me for four barbell lifts (below). It follows stage 4 and does not wait for stage 5 | Each lesson has a passing record and Nate's yes, and someone new to squats has tried the first one |
 
 **Drawing the 39 may start early** (Nate, 28 Dec): once stage 1 is merged, and only when Nate says go, a separate session draws and reviews them while stages 2 and 3 are built. Nothing opens to friends any sooner: gates 5 and 6 still need the Show Me screen and Nate's yes.
 
@@ -152,6 +154,41 @@ After stage 1 and the first batch of stage 4, we will know how long a lift reall
 - **Machines.** 48 of the 227 lifts use pin or plate-loaded machines, which differ by brand. Those demos can show the movement and body position, not the exact machine.
 - **One body.** The figure has one build. Cues must say what changes for different people.
 - **Agreement is not proof.** Two AIs can share a mistake, and no qualified person checks the lifts (decision 1). What guards against it: sources for safety and muscle claims, measured limits, planted faults, Nate's look, and withdrawing a lift quickly if a fault turns up.
+
+### Guided lessons (stage 6)
+
+Agreed by Nate, 28 December 2026. The plan came from a sample made outside the app: a guided back squat that passed the adversarial review in three rounds.
+
+**What it is.** A second tab in Show Me that teaches the lift one step at a time, with pointers on the figure and a common mistake shown wrong, then right.
+
+- **Two tabs, only for a lift that has a lesson.** **Quick look** is the Show Me screen as it is, and it opens first. **Step by step** is the lesson. A lift with no lesson shows no tabs and looks as it does now.
+- **Quick look is the short reminder.** No separate short lesson is made.
+- **No scrolling in the lesson,** with the return button, the rest countdown and the tabs showing. On a mock-up at 393 x 759 the figure had about 400 px of height; at 375 x 553, 220 px; at 320 x 480, 125 px.
+- **It works around a rest.** The squat lesson runs about 109 seconds, longer than many rests. Going back to the workout and opening Show Me again returns to the same step. The phone remembers this for that workout only.
+- **Offline:** the lesson (about 8 KB) loads when Show Me opens for that lift, so it then works with no signal.
+- **Reduce Motion:** the figure stays still and the person steps through.
+- **No database change.**
+
+**Which lifts.** A lift gets a lesson only when getting into it, or safely out of it, is hard to show in one repeating rep. The first four: **Barbell Back Squat, Barbell Bench Press, Barbell Deadlift and Barbell Overhead Press.** Whether more are worth it is decided after those.
+
+**Approval.** A lesson goes through the gates in Section 3 on its own: its own record, review, look by Nate and yes to open it to friends. It never opens to friends before its lift does. The release block covers its words, its motion at set moments in every step, and its pointers. A lesson that isn't approved doesn't hold up the lift's demo.
+
+**Order,** once stage 4 has opened demos to friends:
+
+1. Build the Step by step tab with the squat lesson, open to the admin only.
+2. Someone new to squats tries it, and what confuses them is fixed.
+3. Make the other three lessons.
+4. Nate decides whether to make more.
+
+**What the sample taught**
+
+- Say "the highlighted muscles", not a color. In the app the main muscles take the person's chosen accent.
+- The squat's Quick look never mentions the rack or the safety bars. Add a line when the lesson is built. That changes reviewed words, so that demo needs a new review.
+- Show the equipment: setting the hooks and safety bars, taking the bar out, putting it back, and what to do if you can't stand up. Use an empty bar throughout.
+- After the bar is back on the hooks, move the lifter away from it, so it is clear the hooks are holding it.
+- Show a mistake where it really happens in the rep, then show the same moment done right, and end on the right one.
+- Fade between views that are far apart. Spinning the figure from back to front confuses.
+- Anchor every pointer to the body or the equipment. Arrows that float were marked down.
 
 ## 8. The 27 movement families
 
