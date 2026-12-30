@@ -73,8 +73,8 @@ const back = (t: number) => { const [d, much] = along([[0, 0.25, 0], [1.3, 0.6, 
 
 /** Where the bar has just cleared the top of the head: one step ends here and the next goes on from it. */
 const PAST = 0.62;
-const up = (t: number) => PAST * along([[0.5, 0], [2.6, 1]], t)[0];
-const finish = (t: number) => along([[0.2, PAST], [1.9, 1]], t)[0];
+const up = (t: number) => PAST * along([[3.6, 0], [6.5, 1]], t)[0];
+const finish = (t: number) => along([[0, PAST], [1.9, 1]], t)[0];
 const lower = (t: number) => along([[0.5, 1], [2.9, 0]], t)[0];
 
 const rep = repSeconds(press);
@@ -105,8 +105,8 @@ export const lesson: Lesson = {
   rests: { hook: HOOK, uprights: 1 },
   steps: [
     {
-      title: 'Set the hooks', text: 'Set both hooks just below your shoulders. Check for room to step back and press overhead.',
-      seconds: 5.2, still: 3, view: { ...RACKED, az: 116 }, pose: () => moving([[0, BEHIND], [1, BEHIND]], 0),
+      title: 'Set the hooks', text: 'Set hooks just below your shoulders. Check for room to step back and press overhead.',
+      seconds: 5.4, still: 3, view: { ...RACKED, az: 116 }, pose: () => moving([[0, BEHIND], [1, BEHIND]], 0),
       marks: (rig) => [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'Hooks', side: -1, dy: 52 }, { line: [V(0.2, rig.F.UL.o.y, FAR + 0.02), V(0.2, rig.F.UL.o.y, HOOK.z)], dash: true, label: 'Shoulder height' }],
     },
     {
@@ -116,14 +116,14 @@ export const lesson: Lesson = {
     },
     { title: 'Take it out', text: 'Breathe in and tighten up. Stand to clear both hooks, then take two small steps back.', seconds: 5.4, still: 3.2, view: RACKED, pose: takeOut },
     {
-      title: 'Stand tall', text: 'Take a fresh breath and tighten your middle. Squeeze your glutes. Keep your ribs over your hips.',
-      seconds: 5.4, still: 4, view: { ...SIDE, at: [0, 0.95, 0], dist: 3.9 }, pose: (t) => ({ ...press.pose(0), brace: smooth((t - 0.8) / 1.4) }),
+      title: 'Stand tall', text: 'Stand with your feet hip width apart. Take a fresh breath and tighten your middle. Squeeze your glutes, ribs over your hips.',
+      seconds: 7, still: 4, view: { ...SIDE, at: [0, 0.95, 0], dist: 3.9 }, pose: (t) => ({ ...press.pose(0), brace: smooth((t - 0.8) / 1.4) }),
       marks(rig) { const [hips, ribs] = stack(rig); return [{ line: [hips, ribs] }, { dot: ribs, label: 'Ribs', side: 1, dy: -30 }, { dot: hips, label: 'Hips', side: 1, dy: 30 }, { line: [V(0.19, 1.3, MID), V(0.19, 0.004, MID)], dash: true }]; },
     },
     {
-      title: 'Press', text: 'Move your head back a little. Press close past your face, then over your shoulders. Breathe out.',
-      seconds: 5.6, still: 1.5, view: SIDE, pose: (t) => press.pose(up(t)),
-      marks: (_rig, t) => { const b = press.pose(up(t)).at!.bar; return [{ line: Array.from({ length: 17 }, (_, i) => press.pose(i / 16).at!.bar.clone()), dash: true }, ...(t > 0.3 && t < 2.4 ? [{ arrow: [b.clone(), b.clone().add(V(0, 0.16, 0))] as [Vector3, Vector3] }] : [])]; },
+      title: 'Press', text: 'Keep your knees still. Move your head back a little. Press close past your face, then over your shoulders. Breathe out.',
+      seconds: 6.6, still: 5, view: SIDE, pose: (t) => press.pose(up(t)),
+      marks: (_rig, t) => { const b = press.pose(up(t)).at!.bar; return [{ line: Array.from({ length: 17 }, (_, i) => press.pose(i / 16).at!.bar.clone()), dash: true }, ...(t > 0.3 && t < 6.2 ? [{ arrow: [b.clone(), b.clone().add(V(0, 0.16, 0))] as [Vector3, Vector3] }] : [])]; },
     },
     {
       title: 'Finish overhead', text: 'Bring your head forward again. Arms straight, bar over your shoulders and the middle of your feet.',

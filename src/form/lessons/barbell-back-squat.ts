@@ -154,7 +154,7 @@ export const lesson: Lesson = {
   rests: { hook: V(0, HOOK, RACK_Z), uprights: 1, safety: SAFETY },
   steps: [
     {
-      title: 'Set the rack', text: 'Set both hooks just below your shoulders. Set both safety bars just below the bar’s lowest point.',
+      title: 'Set the rack', text: 'Set hooks just below your shoulders. Set safety bars just below the bar’s lowest point.',
       seconds: 5.4, still: 3, view: { ...RACKED, az: 118 }, pose: beside,
       marks: () => [
         { dot: V(RACK_X, HOOK, RACK_Z), label: 'Hooks', side: -1, dy: 46 }, { dot: V(RACK_X, SAFETY, RACK_Z - 0.6), label: 'Safety bars', side: 1, dy: 66 },
@@ -172,7 +172,7 @@ export const lesson: Lesson = {
     },
     { title: 'Get under the bar', text: 'Grip a little wider than your shoulders. Duck under, with both feet under the bar.', seconds: 5.5, still: 2.7, view: RACKED, pose: getUnder },
     {
-      title: 'Make a shelf', text: 'Squeeze your shoulder blades together. Rest the bar on that muscle, below your neck. This is “high bar.”',
+      title: 'Make a shelf', text: 'Squeeze your shoulder blades together. Rest the bar across your upper traps, below your neck. That’s “high bar.”',
       seconds: 5.6, still: 2.6, view: { az: 154, el: 27, dist: 1.75, at: [0, 1.36, 0] }, pose: shelf,
       marks(rig, t) {
         const [a, b] = [0.085, -0.085].map((x) => squat.pose(0).at!.bar.clone().add(V(x, 0.012, -0.015)));
@@ -191,7 +191,7 @@ export const lesson: Lesson = {
         ...(t > 2.2 ? [...feetLines(squat.pose(0)), { line: [V(-0.2, 0.004, 0.02), V(0.2, 0.004, 0.02)], label: 'Shoulder width' }] : [])],
     },
     {
-      title: 'Brace', text: 'Before every rep, breathe in and tighten your middle, as if you’re about to be bumped.',
+      title: 'Brace', text: 'Breathe in before every rep. Tighten your middle, as if you’re about to be bumped.',
       seconds: 5.4, still: 4, view: { az: 18, el: 6, dist: 2.5, at: [0, 1.13, 0.03] }, pose: (t) => ({ ...squat.pose(0), brace: braced(t) }),
       marks(rig, t) {
         const grow = 0.012 * braced(t);
@@ -227,7 +227,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 3 && t < 4.6 ? [{ dot: V(RACK_X, HOOK, RACK_Z), label: 'On both hooks', side: 1, dy: -58 }, { dot: V(-RACK_X, HOOK, RACK_Z) }] : []),
     },
     {
-      title: 'If you get stuck', text: 'Can’t stand up? Lower the bar onto both safety bars. Once they hold it, duck out. Practice with an empty bar.',
+      title: 'If you get stuck', text: 'Stay tight and lower onto both safety bars. Once they hold it, duck forward and step clear. Practice with an empty bar.',
       seconds: 7, still: 3.3, view: { ...RACKED, az: 74, el: 6, at: [0, 0.84, 0.12] }, pose: failing,
       badge: (t) => (t > 0.7 && t < 1.7 ? 'Stuck' : null),
       marks: (_rig, t) => (t > 3 && t < 5.8 ? [{ dot: V(RACK_X, SAFETY, CAUGHT.z), label: 'On both safety bars', side: 1, dy: -70 }] : []),

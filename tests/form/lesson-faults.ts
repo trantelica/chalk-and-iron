@@ -75,7 +75,7 @@ const FAULTS: Record<string, Record<string, Fault>> = {
   },
   'Barbell Overhead Press': {
     // The knees give the bar a push.
-    'knee-push': { step: 'Press', pose: (own, t) => { const p = own(t); const by = V(0, -0.07 * Math.sin(Math.PI * Math.min(1, Math.max(0, t / 0.9))) ** 2, 0); p.hip.add(by); return barBy(p, by); } },
+    'knee-push': { step: 'Press', pose: (own, t) => { const p = own(t); const by = V(0, -0.07 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 3.1) / 0.9))) ** 2, 0); p.hip.add(by); return barBy(p, by); } },
     // The bar ends in front of the head instead of over the feet.
     'in-front': { step: 'Finish overhead', pose: (own, t) => barBy(own(t), V(0, -0.035, 0.16).multiplyScalar(smooth(t / 1.7))) },
     'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.2) / 0.9))) },

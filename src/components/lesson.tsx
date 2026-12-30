@@ -108,7 +108,7 @@ function Player({ lesson, start, onStep }: { lesson: Lesson; start: number; onSt
         before = at;
         if (!r.seen) return;
         if (r.glide < 1) { r.glide = Math.min(1, r.glide + dt / GLIDE); r.dirty = true; } else if (r.playing) { r.t += dt; r.dirty = true; }
-        // Someone turning the figure is looking, so the step stays. The last one goes on repeating.
+        // Someone turning the figure is looking, so the step stays. The last one plays on: it repeats, or rests where it ends.
         if (r.playing && !r.held && r.t >= steps[r.step].seconds && r.step < last) go(r.step + 1);
         if (!r.dirty) return;
         r.dirty = false;
