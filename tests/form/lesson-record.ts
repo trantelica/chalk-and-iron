@@ -109,6 +109,7 @@ export function lessonProblems(l: Lesson): string[] {
     const says = (what: string) => bad.add(`${s.title}: ${what}`);
     if (s.title.length > 22) says('its title is too long for one line');
     if (s.text.length > 135) says('its words need more than three lines');
+    if (![2, 3].includes(s.text.match(/[.?!]["”]?(?= |$)/g)?.length ?? 0)) says('it needs two or three sentences');
     if (/hold(ing)? your breath/i.test(s.text)) says('tells a beginner to hold their breath');
     if (s.text.split(/\s+/).length > 2.8 * (s.seconds + (n ? 0.9 : 0))) says('there is no time to read its words'); // McEwan, 29 Dec 2026; nothing plays before the first step
     if (s.seconds < 5 || s.seconds > 12 || s.still < 0 || s.still > s.seconds) says('its timing is off');

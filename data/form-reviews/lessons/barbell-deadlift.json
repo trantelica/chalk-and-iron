@@ -1,0 +1,138 @@
+{
+  "name": "Barbell Deadlift",
+  "claims": [
+    {
+      "claim": "A flat back is the coaching standard, though the evidence that some rounding causes injury is not settled, so the lesson says natural shape and to stop if it starts to round",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9837526"
+    },
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "A bar over the middle of the foot stays in balance and close to the legs",
+      "judgment": true
+    },
+    {
+      "claim": "Standing up to the bar, it is about an inch from the shins",
+      "judgment": true
+    },
+    {
+      "claim": "When a rep fails, stop pulling, or lower the bar gently if it is off the floor, and let the plates settle before letting go",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "Round 1, one of two recordings of the same steps: the rep ending before the hips and knees are straight. Round 2: chance put no fault in either, and the reviewer reported none",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "DL-02",
+        "severity": "Major",
+        "point": "The bar starts 4.5 cm in front of mid-foot",
+        "outcome": "changed",
+        "how": "It starts 2.8 cm in front. The bar moved closer to the shins, and the middle of the drawn foot had been given 1 cm too far back"
+      },
+      {
+        "id": "DL-03",
+        "severity": "Major",
+        "point": "A good set never ends: the bar goes up again",
+        "outcome": "changed",
+        "how": "The plates settle, the hands open and the lifter stands up without the bar"
+      },
+      {
+        "id": "DL-04",
+        "severity": "Moderate",
+        "point": "Pull your arms straight can be read as pulling with the arms",
+        "outcome": "changed",
+        "how": "Arms straight, then pull gently until you feel tension"
+      },
+      {
+        "id": "DL-05",
+        "severity": "Moderate",
+        "point": "Never let your back bend is too absolute",
+        "outcome": "changed",
+        "how": "Keep your back in its natural shape"
+      },
+      {
+        "id": "DL-06",
+        "severity": "Moderate",
+        "point": "Nothing shows how high the hips should be",
+        "outcome": "changed",
+        "how": "Hips above knees is marked"
+      },
+      {
+        "id": "DL-07",
+        "severity": "Moderate",
+        "point": "A bar that never moves and one that stalls are mixed up",
+        "outcome": "changed",
+        "how": "Said apart, with less weight next time"
+      },
+      {
+        "id": "DL-08",
+        "severity": "Moderate",
+        "point": "No collars, and the near plate is see-through",
+        "outcome": "changed",
+        "how": "Both plates are solid at the start, with collars"
+      },
+      {
+        "id": "DL-09",
+        "severity": "Moderate",
+        "point": "The grip is hard to see",
+        "outcome": "changed",
+        "how": "A close-up of one hand"
+      },
+      {
+        "id": "DL-10",
+        "severity": "Moderate",
+        "point": "The bar passes the knees too fast",
+        "outcome": "changed",
+        "how": "The way up takes 2.9 seconds instead of 2.1, the way down 3.0 instead of 2.5"
+      },
+      {
+        "id": "DL-11",
+        "severity": "Minor",
+        "point": "Step up to it is one long sentence",
+        "outcome": "changed",
+        "how": "Two short ones"
+      },
+      {
+        "id": "DL-12",
+        "severity": "Minor",
+        "point": "It ends on the first cue of another rep",
+        "outcome": "changed",
+        "how": "It ends with the bar down"
+      },
+      {
+        "id": "DL-13",
+        "severity": "Moderate",
+        "point": "The bar now moves 5.1 cm forward and back, up from 3.7",
+        "outcome": "open",
+        "how": "It follows the front of the legs, and less would put it through them. The reviewer saw no loop, passed the lesson, and keeps this as a later refinement"
+      },
+      {
+        "id": "DL-14",
+        "severity": "Minor",
+        "point": "The last words show for under a second in the recording",
+        "outcome": "kept by agreement",
+        "how": "In the app they stay until the person taps, which the reviewer said settles it"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every Critical and Major point settled. DL-01 was about a recording with a planted fault, not the lesson.",
+    "words": "fe9183cea549f8d4e33c085cb117e491d7cd35e188b6d54e7dcb231e97ad4845"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -6,9 +6,9 @@ import { demoFor, type Release, type Slug } from '../lifts';
 
 export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promise<{ lesson: Lesson }> }>> = {
   'barbell-back-squat': { release: 'everyone', load: () => import('./barbell-back-squat') },
-  'barbell-bench-press': { release: 'draft', load: () => import('./barbell-bench-press') },
-  'barbell-deadlift': { release: 'draft', load: () => import('./barbell-deadlift') },
-  'barbell-overhead-press': { release: 'draft', load: () => import('./barbell-overhead-press') },
+  'barbell-bench-press': { release: 'admin', load: () => import('./barbell-bench-press') },
+  'barbell-deadlift': { release: 'admin', load: () => import('./barbell-deadlift') },
+  'barbell-overhead-press': { release: 'admin', load: () => import('./barbell-overhead-press') },
 };
 
 /** Whether this person gets the Step by step tab on this exercise. */

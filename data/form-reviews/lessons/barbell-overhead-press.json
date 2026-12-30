@@ -1,0 +1,141 @@
+{
+  "name": "Barbell Overhead Press",
+  "claims": [
+    {
+      "claim": "With normal trunk stability and shoulder movement, pressing overhead in front of the head is safe for the spine and shoulders",
+      "source": "https://research.usc.edu.au/esploro/outputs/journalArticle/Overhead-shoulder-press--In-front-of/99448807302621"
+    },
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Leaning back to press bends the lower back under load, which can strain it. Direct studies of this were not found; coaching sources agree on it",
+      "judgment": true
+    },
+    {
+      "claim": "When a rep stalls, lower the bar under control to the shoulders and walk it back onto both hooks",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "rounds": 4,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the bar let go short of the rack. Round 2: the knees dip to start the press. Rounds 3 and 4: the finish in front of the shoulders",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "OP-02",
+        "severity": "Major",
+        "point": "The bar comes down before the finish is taught",
+        "outcome": "changed",
+        "how": "Press ends above the head, and Finish overhead goes on from there"
+      },
+      {
+        "id": "OP-03",
+        "severity": "Moderate",
+        "point": "Lower ends by pressing again",
+        "outcome": "changed",
+        "how": "One way down, and it stays on the shoulders"
+      },
+      {
+        "id": "OP-04",
+        "severity": "Moderate",
+        "point": "The grip is wider than the reviewer would teach",
+        "outcome": "kept by agreement",
+        "how": "Seen from the front, the forearms are 8 degrees from upright, inside the 15 the reviewer set, so the grip stays"
+      },
+      {
+        "id": "OP-05",
+        "severity": "Moderate",
+        "point": "Straight up is not the path shown",
+        "outcome": "changed",
+        "how": "Close past your face, then over your shoulders"
+      },
+      {
+        "id": "OP-06",
+        "severity": "Moderate",
+        "point": "The right way never reaches the top",
+        "outcome": "changed",
+        "how": "It finishes overhead and holds"
+      },
+      {
+        "id": "OP-07",
+        "severity": "Moderate",
+        "point": "One breath has to last 14 seconds",
+        "outcome": "changed",
+        "how": "Stand tall says to take a fresh breath"
+      },
+      {
+        "id": "OP-08",
+        "severity": "Moderate",
+        "point": "The failed rep assumes the lifter stays in control",
+        "outcome": "changed",
+        "how": "It says to lower it under control, and step 1 to check for room"
+      },
+      {
+        "id": "OP-09",
+        "severity": "Moderate",
+        "point": "Nothing says to check the space overhead",
+        "outcome": "changed",
+        "how": "Step 1 does"
+      },
+      {
+        "id": "OP-10",
+        "severity": "Minor",
+        "point": "The hook marks stay up as the lifter walks across them",
+        "outcome": "changed",
+        "how": "They go as the hands leave"
+      },
+      {
+        "id": "OP-11",
+        "severity": "Minor",
+        "point": "It ends on the start of another rep",
+        "outcome": "changed",
+        "how": "It ends with the bar on the shoulders"
+      },
+      {
+        "id": "OP-13",
+        "severity": "Moderate",
+        "point": "Keep your knees still was dropped",
+        "outcome": "changed",
+        "how": "It is the first thing Press says"
+      },
+      {
+        "id": "OP-14",
+        "severity": "Moderate",
+        "point": "How far apart the feet go was dropped",
+        "outcome": "changed",
+        "how": "Stand tall starts with it"
+      },
+      {
+        "id": "OP-15",
+        "severity": "Minor",
+        "point": "The bar waits partway for about four seconds between two steps",
+        "outcome": "changed",
+        "how": "About one second"
+      },
+      {
+        "id": "OP-17",
+        "severity": "Minor",
+        "point": "Press has four sentences, against the two or three agreed",
+        "outcome": "changed",
+        "how": "Three, with every cue kept, and the checks now count them"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every Critical and Major point settled. OP-01, OP-12, OP-16 and OP-18 were about recordings with a planted fault, not the lesson.",
+    "words": "735aa2f94174b111cd26ff65010b6dc1f8e0694c291188d3341d8e366cf1ce8f"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

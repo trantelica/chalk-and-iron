@@ -121,7 +121,7 @@ export const lesson: Lesson = {
       marks(rig) { const [hips, ribs] = stack(rig); return [{ line: [hips, ribs] }, { dot: ribs, label: 'Ribs', side: 1, dy: -30 }, { dot: hips, label: 'Hips', side: 1, dy: 30 }, { line: [V(0.19, 1.3, MID), V(0.19, 0.004, MID)], dash: true }]; },
     },
     {
-      title: 'Press', text: 'Keep your knees still. Move your head back a little. Press close past your face, then over your shoulders. Breathe out.',
+      title: 'Press', text: 'Keep your knees still. Move your head back a little. Press close past your face, then over your shoulders, breathing out.',
       seconds: 6.6, still: 5, view: SIDE, pose: (t) => press.pose(up(t)),
       marks: (_rig, t) => { const b = press.pose(up(t)).at!.bar; return [{ line: Array.from({ length: 17 }, (_, i) => press.pose(i / 16).at!.bar.clone()), dash: true }, ...(t > 0.3 && t < 6.2 ? [{ arrow: [b.clone(), b.clone().add(V(0, 0.16, 0))] as [Vector3, Vector3] }] : [])]; },
     },

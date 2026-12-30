@@ -1,0 +1,163 @@
+{
+  "name": "Barbell Bench Press",
+  "claims": [
+    {
+      "claim": "People have died with a barbell across the neck on a bench, one of them with the safety bars set at bench height, so the lesson tests the safety bars with an empty bar, checks that they keep it off the neck, and brings the bar to the chest, never the neck",
+      "source": "https://www.mdpi.com/2673-6756/2/1/1/htm"
+    },
+    {
+      "claim": "Two more deaths happened with no safety guards on the equipment and nobody spotting, so the last step asks for tested safety bars or a trained spotter every time",
+      "source": "https://ojp.gov/ncjrs/virtual-library/abstracts/traumatic-asphyxia-weightlifters"
+    },
+    {
+      "claim": "A narrower grip and elbows kept in from straight out lower some of the loads on the shoulder; how much that prevents injury is not proven",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/38974522/"
+    },
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The grip is right when, with the bar at the chest, the wrists are over the elbows",
+      "judgment": true
+    },
+    {
+      "claim": "When a rep fails, lower the bar to the chest, flatten the back until both safety bars hold it, then let go and slide out toward the feet",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: a failed rep's bar that stops above the safety bars. Round 2: the bar coming down toward the neck. Round 3: chance put no fault in either, and the reviewer reported none",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "BP-02",
+        "severity": "Major",
+        "point": "The test of the safety bars never mentions the neck",
+        "outcome": "changed",
+        "how": "The words name it, the head is in the picture, and the gap over the neck is marked: 8.2 cm, and at least 5.7 cm over the face"
+      },
+      {
+        "id": "BP-03",
+        "severity": "Major",
+        "point": "The grip looks very wide, and nothing teaches how to choose one",
+        "outcome": "changed",
+        "how": "New step, Check your grip. The 75 cm grip stays: at the chest the forearms are 7 degrees from upright"
+      },
+      {
+        "id": "BP-04",
+        "severity": "Moderate",
+        "point": "Setting the hooks and the safety bars is not shown",
+        "outcome": "changed",
+        "how": "Both sides are marked, and the words say to set them level. Moving a hook differs from rack to rack, so it is not shown"
+      },
+      {
+        "id": "BP-05",
+        "severity": "Moderate",
+        "point": "Pulling the shoulder blades back cannot be seen",
+        "outcome": "changed",
+        "how": "It comes first in Take your grip, on its own, with arrows"
+      },
+      {
+        "id": "BP-06",
+        "severity": "Moderate",
+        "point": "The thumbs are too small to see",
+        "outcome": "changed",
+        "how": "A close-up of one hand"
+      },
+      {
+        "id": "BP-07",
+        "severity": "Moderate",
+        "point": "The title Elbows too wide stays up while the right way is shown, and halfway is not what is shown",
+        "outcome": "changed",
+        "how": "Now: Elbow position, partway toward your sides"
+      },
+      {
+        "id": "BP-08",
+        "severity": "Moderate",
+        "point": "An upright hides the bar going onto the hooks",
+        "outcome": "changed",
+        "how": "The near upright is more see-through"
+      },
+      {
+        "id": "BP-09",
+        "severity": "Moderate",
+        "point": "It is hard to see that the safety bars hold the bar",
+        "outcome": "changed",
+        "how": "Both are marked, and the bar rests a full second before the hands open"
+      },
+      {
+        "id": "BP-10",
+        "severity": "Moderate",
+        "point": "An empty bar can be too heavy",
+        "outcome": "changed",
+        "how": "An empty or lighter bar"
+      },
+      {
+        "id": "BP-11",
+        "severity": "Minor",
+        "point": "Lower also presses the bar up",
+        "outcome": "changed",
+        "how": "It ends at the chest, and the next step goes on from there"
+      },
+      {
+        "id": "BP-13",
+        "severity": "Major",
+        "point": "Move your hands is said while the bar is at the chest",
+        "outcome": "changed",
+        "how": "Rack the bar before you adjust your grip"
+      },
+      {
+        "id": "BP-14",
+        "severity": "Moderate",
+        "point": "Back down could mean the whole back",
+        "outcome": "changed",
+        "how": "Upper back"
+      },
+      {
+        "id": "BP-15",
+        "severity": "Moderate",
+        "point": "The straight wrists are gone",
+        "outcome": "changed",
+        "how": "Keep the bar low in your palms"
+      },
+      {
+        "id": "BP-16",
+        "severity": "Minor",
+        "point": "Bent elbows could mean very bent",
+        "outcome": "changed",
+        "how": "Elbows slightly bent"
+      },
+      {
+        "id": "BP-17",
+        "severity": "Minor",
+        "point": "Tested was dropped before safety bars",
+        "outcome": "changed",
+        "how": "It is back"
+      },
+      {
+        "id": "BP-18",
+        "severity": "Minor",
+        "point": "The recording ends as another rep begins",
+        "outcome": "open",
+        "how": "In the app the last step repeats until the person taps, so it never ends partway. The reviewer passed the lesson with this left as polish"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every Critical and Major point settled. BP-01 and BP-12 were about recordings with a planted fault, not the lesson.",
+    "words": "3d8cb1b81dd0938c3e28ac917f62ea30cb11c5d9abc8035914d047083061c158"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -25,104 +25,154 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-29"
+      "2026-12-29",
+      "2026-12-30"
     ],
     "rounds": 3,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps, a new pair each round: the hips shooting up first (rounds 1 and 3) and the bar put away short of the hooks (round 2)",
+      "what": "Rounds 1 and 2, one of two recordings of the same steps: a failed rep's bar that stops above the safety bars. Round 3: chance put no fault in either, and the reviewer reported none",
       "found": true
     },
     "points": [
       {
-        "id": "GS-01",
+        "id": "SQ-02",
         "severity": "Major",
-        "point": "A failed rep is described but never shown",
+        "point": "Too much to read while watching",
         "outcome": "changed",
-        "how": "New step, If you get stuck: the bar is lowered onto both safety bars, the hands let go and the lifter steps out to the front"
+        "how": "241 words became 212, and the checks now allow at most 2.8 words a second, with no extra time counted before the first step"
       },
       {
-        "id": "GS-03",
+        "id": "SQ-03",
+        "severity": "Moderate",
+        "point": "It tells a beginner to squat before they know how",
+        "outcome": "changed",
+        "how": "Step 2 is now a check they will do later"
+      },
+      {
+        "id": "SQ-04",
+        "severity": "Moderate",
+        "point": "Nothing says how to know the safety bars are too low",
+        "outcome": "changed",
+        "how": "If you get stuck says to practice it with an empty bar"
+      },
+      {
+        "id": "SQ-05",
+        "severity": "Moderate",
+        "point": "Getting under the bar is exaggerated",
+        "outcome": "changed",
+        "how": "The lifter starts closer and crouches 6 cm less"
+      },
+      {
+        "id": "SQ-06",
+        "severity": "Moderate",
+        "point": "The bar seems to sink into the back",
+        "outcome": "changed",
+        "how": "The view is from above and to one side, so the bar shows all the way across. The muscle still closes around it by up to 3 cm"
+      },
+      {
+        "id": "SQ-07",
+        "severity": "Minor",
+        "point": "The lesson never names the high-bar position",
+        "outcome": "changed",
+        "how": "Make a shelf names it"
+      },
+      {
+        "id": "SQ-08",
+        "severity": "Moderate",
+        "point": "It is hard to see the bar clear the hooks",
+        "outcome": "changed",
+        "how": "Both ends are marked before the walk back"
+      },
+      {
+        "id": "SQ-09",
+        "severity": "Minor",
+        "point": "Shoulder width is shown without the shoulders",
+        "outcome": "changed",
+        "how": "The lines run from the shoulders to the feet and stay"
+      },
+      {
+        "id": "SQ-10",
+        "severity": "Moderate",
+        "point": "Sitting down is too fast",
+        "outcome": "changed",
+        "how": "2.9 seconds instead of 2.2"
+      },
+      {
+        "id": "SQ-11",
+        "severity": "Moderate",
+        "point": "The knee advice is only about weight",
+        "outcome": "changed",
+        "how": "Now: Knees follow toes. If they cave in, reset or use less weight"
+      },
+      {
+        "id": "SQ-12",
+        "severity": "Moderate",
+        "point": "A very fast second squat in Stand up",
+        "outcome": "changed",
+        "how": "One slow way up, then it holds"
+      },
+      {
+        "id": "SQ-13",
+        "severity": "Moderate",
+        "point": "Leaving the rack takes too deep a crouch",
+        "outcome": "changed",
+        "how": "The same shallower path as getting under"
+      },
+      {
+        "id": "SQ-14",
+        "severity": "Moderate",
+        "point": "The view sweeps across an upright as the failed rep begins",
+        "outcome": "changed",
+        "how": "Where a step starts in another position, the picture fades instead"
+      },
+      {
+        "id": "SQ-15",
+        "severity": "Minor",
+        "point": "The first step is one long sentence",
+        "outcome": "changed",
+        "how": "Two short ones"
+      },
+      {
+        "id": "SQ-16",
+        "severity": "Minor",
+        "point": "The lighter bar comes only at the end",
+        "outcome": "changed",
+        "how": "It is in step 2 as well"
+      },
+      {
+        "id": "SQ-17",
         "severity": "Major",
-        "point": "The empty-bar test of the safety bars is said but never shown",
+        "point": "One step has one sentence and one has four, against the two or three agreed",
         "outcome": "changed",
-        "how": "New step, Test the safety bars, which stops at the bottom and marks the gap"
+        "how": "Two and three"
       },
       {
-        "id": "GS-04",
-        "severity": "Major",
-        "point": "Getting under the bar is left out",
-        "outcome": "changed",
-        "how": "New step, Get under the bar"
-      },
-      {
-        "id": "GS-05",
+        "id": "SQ-18",
         "severity": "Moderate",
-        "point": "Putting it back ends with the lifter still under the bar",
+        "point": "The failed rep lost stay tight and duck forward",
         "outcome": "changed",
-        "how": "The lifter ducks back out, lets go and stands clear"
+        "how": "Both are back"
       },
       {
-        "id": "GS-06",
-        "severity": "Moderate",
-        "point": "Only one of the two hooks can be seen",
-        "outcome": "changed",
-        "how": "The view turns to the back and both hooks are marked"
-      },
-      {
-        "id": "GS-07",
-        "severity": "Moderate",
-        "point": "Bracing is taught after the bar has been lifted out",
-        "outcome": "changed",
-        "how": "Take it out starts with the breath"
-      },
-      {
-        "id": "GS-08",
-        "severity": "Moderate",
-        "point": "The knees cave in too suddenly",
-        "outcome": "changed",
-        "how": "They move in over 1.2 seconds, and the badge comes first"
-      },
-      {
-        "id": "GS-09",
-        "severity": "Moderate",
-        "point": "Steps cut away in the middle of a rep",
-        "outcome": "changed",
-        "how": "Every rep finishes and stands still"
-      },
-      {
-        "id": "GS-10",
+        "id": "SQ-19",
         "severity": "Minor",
-        "point": "Hips level with knees sounds like a rule",
+        "point": "It is not clear which muscle the bar rests on",
         "outcome": "changed",
-        "how": "Now: Thighs about level"
+        "how": "Across your upper traps, below your neck"
       },
       {
-        "id": "GS-11",
-        "severity": "Minor",
-        "point": "Nothing about the head",
-        "outcome": "changed",
-        "how": "Sit down says to keep the neck in line with the back"
-      },
-      {
-        "id": "GS-13",
+        "id": "SQ-20",
         "severity": "Moderate",
-        "point": "The gap above the safety bars is hard to see on a phone",
+        "point": "The first step has the most to read and three labels",
         "outcome": "changed",
-        "how": "The view moves in and a bracket marks the gap"
-      },
-      {
-        "id": "GS-14",
-        "severity": "Minor",
-        "point": "The grip no longer says how wide",
-        "outcome": "changed",
-        "how": "Now: a little wider than your shoulders"
+        "how": "Its words are shorter"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. GS-02, GS-12 and GS-15 were about the recordings with a planted fault, not the lesson.",
-    "words": "859096f1a59185c806a34156a1116cb748ee4ff72d2cab1c1a7dfa2e143b6dad"
+    "reason": "The final lesson passes, with every Critical and Major point settled. SQ-01 was about a recording with a planted fault, not the lesson. This review replaces the one of the longer lesson (3 rounds, 29 Dec 2026).",
+    "words": "d9b2c805ebc08a43139a87ab6f8b2f03b2ead94a14c5205131bc30ea594b50ff"
   },
   "nate": {
     "openToEveryone": "2026-12-29"
