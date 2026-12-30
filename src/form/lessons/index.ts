@@ -5,7 +5,7 @@ import type { Lesson } from '../lesson';
 import { demoFor, type Release, type Slug } from '../lifts';
 
 export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promise<{ lesson: Lesson }> }>> = {
-  'barbell-back-squat': { release: 'admin', load: () => import('./barbell-back-squat') },
+  'barbell-back-squat': { release: 'everyone', load: () => import('./barbell-back-squat') },
 };
 
 /** Whether this person gets the Step by step tab on this exercise. */

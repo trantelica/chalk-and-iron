@@ -180,7 +180,7 @@ test('a guided lesson: Quick look first, no scrolling on any phone, and the same
   await context.setOffline(false);
 });
 
-test('Reduce Motion: the lesson stands still until Play, and a friend does not see a lesson that is not open yet', async ({ page, browser }) => {
+test('Reduce Motion: the lesson stands still until Play, and a friend has the lesson too', async ({ page, browser }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await person(page, 'Admin Mo', true);
   await start(page, 'Barbell Back Squat');
@@ -202,6 +202,8 @@ test('Reduce Motion: the lesson stands still until Play, and a friend does not s
   await start(friend, 'Barbell Back Squat');
   await button(friend).click();
   await expect(screen(friend).locator('.show-figure canvas')).toBeVisible({ timeout: 30000 });
-  await expect(screen(friend).getByRole('button', { name: 'Step by step' })).toHaveCount(0);
+  await screen(friend).getByRole('button', { name: 'Step by step' }).click();
+  await expect(screen(friend).locator('.lesson-stage canvas')).toBeVisible({ timeout: 30000 });
+  await expect(screen(friend).getByText('Step 1 of 15')).toBeVisible();
   await friend.context().close();
 });

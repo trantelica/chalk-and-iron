@@ -173,7 +173,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 
 **Order,** once stage 4 has opened demos to friends:
 
-1. Build the Step by step tab with the squat lesson, open to the admin only.
+1. Build the Step by step tab with the squat lesson, open to the admin only. Done; Nate opened it to everyone on 29 Dec, without waiting for step 2.
 2. Someone new to squats tries it, and what confuses them is fixed.
 3. Make the other three lessons.
 4. Nate decides whether to make more.
