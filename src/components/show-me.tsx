@@ -7,20 +7,33 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { momentAt, repSeconds, viewOf, type Lift } from '@/form/lift';
 import { DEMOS, demoFor } from '@/form/lifts';
-import { MUSCLE_LABEL, litColors, spread } from '@/form/labels';
-import type { FormColors, Spot, Stage } from '@/form/stage';
+import { LESSONS, lessonFor } from '@/form/lessons';
+import { MUSCLE_LABEL, spread } from '@/form/labels';
+import type { Spot, Stage } from '@/form/stage';
+import { openStage, reduceMotion } from './form-stage';
+import { StepByStep } from './lesson';
 
-export function ShowMe({ name, admin, muscle, note, ask = null, top = null, onClose, closeLabel }: {
+/** Where someone was in a lesson, so that opening Show Me again in the same workout goes back there. */
+export interface LessonPlace { get(): number | null; set(step: number | null): void }
+
+export function ShowMe({ name, admin, muscle, note, ask = null, place, top = null, onClose, closeLabel }: {
   name: string; admin: boolean;
   /** The exercise's main muscle group and the person's own note, for an exercise with no demo. */
   muscle: string; note: string;
   /** Ask for a demo, shown when there is none. */
   ask?: ReactNode;
+  place?: LessonPlace;
   /** Shown at the top: the rest countdown, while a rest is running. */
   top?: ReactNode;
   onClose: () => void; closeLabel: string;
 }) {
   const slug = demoFor(name, admin);
+  const lesson = lessonFor(name, admin);
+  const [step, setStep] = useState(() => (lesson && place?.get()) ?? 0);
+  const [guided, setGuided] = useState(() => !!lesson && (place?.get() ?? null) !== null);
+  // Loaded with the demo, not when its tab is opened, so that it then works with no signal.
+  useEffect(() => { if (lesson) LESSONS[lesson]!.load().catch(() => {}); }, [lesson]);
+  const onStep = (n: number, last: boolean) => { setStep(n); place?.set(last ? null : n); };
   const box = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   useEffect(() => { close.current = onClose; });
@@ -32,10 +45,16 @@ export function ShowMe({ name, admin, muscle, note, ask = null, top = null, onCl
     return () => { document.removeEventListener('keydown', key); from?.focus?.(); };
   }, []);
   return (
-    <div className="sheet show-me" role="dialog" aria-modal="true" aria-label={`Show Me: ${name}`} ref={box} tabIndex={-1}>
+    <div className={`sheet show-me ${guided ? 'guided' : ''}`} role="dialog" aria-modal="true" aria-label={`Show Me: ${name}`} ref={box} tabIndex={-1}>
       <div className="sheet-card">
         <div className="row spread"><button className="btn" onClick={onClose}>‹ {closeLabel}</button>{top}</div>
-        {slug ? <Demo key={slug} slug={slug} /> : (
+        {lesson && (
+          <div className="row tight show-views" role="group" aria-label="How to see it">
+            <button className={`btn ${guided ? '' : 'selected'}`} aria-pressed={!guided} onClick={() => { setGuided(false); place?.set(null); }}>Quick look</button>
+            <button className={`btn ${guided ? 'selected' : ''}`} aria-pressed={guided} onClick={() => setGuided(true)}>Step by step</button>
+          </div>
+        )}
+        {lesson && guided ? <StepByStep slug={lesson} start={step} onStep={onStep} /> : slug ? <Demo key={slug} slug={slug} /> : (
           <>
             <div className="display big">{name}</div>
             <div>No form demo yet.</div>
@@ -44,7 +63,7 @@ export function ShowMe({ name, admin, muscle, note, ask = null, top = null, onCl
             {ask}
           </>
         )}
-        <button className="btn" onClick={onClose}>{closeLabel}</button>
+        {!guided && <button className="btn" onClick={onClose}>{closeLabel}</button>}
       </div>
     </div>
   );
@@ -75,7 +94,6 @@ function Demo({ slug }: { slug: keyof typeof DEMOS }) {
 }
 
 const SLOW = 0.4;
-const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function Playing({ lift }: { lift: Lift }) {
   const all = repSeconds(lift);
@@ -105,18 +123,10 @@ function Playing({ lift }: { lift: Lift }) {
     // A canvas of its own each time: one whose drawing was ended cannot be used again.
     const canvas = document.createElement('canvas');
     void (async () => {
-      let tools: typeof import('@/form/stage');
-      try { tools = await import('@/form/stage'); } catch { if (live) setState('offline'); return; }
-      if (!live) return;
-      let s: Stage;
-      let colors: FormColors;
-      try {
-        colors = tools.formColors();
-        const mine = litColors(getComputedStyle(host).getPropertyValue('--accent').trim(), colors);
-        colors = { ...colors, main: mine.main, help: mine.help };
-        s = new tools.Stage(canvas, colors);
-        s.load(lift);
-      } catch { setState('cannot'); return; }
+      const opened = await openStage(host, canvas, lift);
+      if (typeof opened === 'string') { if (live) setState(opened); return; }
+      const { stage: s, colors } = opened;
+      if (!live) { s.end(); return; }
       stage.current = s;
       setLit({ main: colors.main, help: colors.help });
       host.prepend(canvas);

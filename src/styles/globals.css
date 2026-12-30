@@ -731,8 +731,36 @@ textarea.is-saved { border-color: var(--accent); }
 .show-word { position: absolute; width: 80px; transform: translateY(-50%); font-size: 14px; line-height: 17px; font-weight: 700; }
 .show-word small { display: block; font-size: 12px; white-space: nowrap; font-weight: 400; color: var(--form-soft); }
 .show-me-btn { flex: none; }
+/* Step by step: the figure takes the height that is left, so the lesson never scrolls. */
+.guided .sheet-card { height: 100dvh; gap: 8px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+.guided .display.big { font-size: 30px; line-height: 36px; }
+.lesson-bars { display: flex; gap: 5px; }
+.lesson-bars span { flex: 1; height: 4px; background: var(--line); overflow: hidden; }
+.lesson-bars i { display: block; height: 100%; background: var(--text); transform: scaleX(0); transform-origin: left; }
+.lesson-stage { flex: 1; min-height: 0; position: relative; display: flex; margin: 0 -14px; background: var(--form-back); color: var(--form-ink); overflow: hidden; }
+.lesson-stage .show-figure { min-width: 0; }
+.lesson-stage canvas { display: block; width: 100%; height: 100%; }
+.lesson-marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--form-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lesson-marks .dash { stroke-dasharray: 3 7; }
+.lesson-marks .thick { stroke-width: 4; }
+.lesson-marks .dot { fill: var(--form-ink); stroke: var(--form-back); }
+.lesson-marks .bad { stroke-dasharray: 6 6; stroke-width: 3; }
+.lesson-marks text { font-size: 15px; font-weight: 700; fill: var(--form-ink); stroke: var(--form-back); stroke-width: 4; paint-order: stroke; }
+.lesson-said, .lesson-badge { position: absolute; top: 8px; left: 14px; font-weight: 700; pointer-events: none; }
+.lesson-badge { padding: 3px 12px; border-radius: var(--radius-small); background: var(--form-ink); color: var(--form-back); }
+.lesson-badge.bad { background: var(--overage-red); color: var(--form-ink); }
+.show-me .lesson-text { min-height: 4.35em; line-height: 1.45; }
+.lesson-nav { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; }
+.lesson-nav .btn { min-width: 0; min-height: 50px; padding: 0 6px; white-space: nowrap; }
+@media (max-height: 620px) {
+  .guided .sheet-card { padding-top: calc(10px + env(safe-area-inset-top, 0px)); gap: 6px; }
+  .guided .display.big { font-size: 26px; line-height: 30px; }
+  .show-me .lesson-text { font-size: 15px; }
+  .lesson-nav .btn { min-height: 44px; }
+}
 @media (min-width: 860px) {
   .show-me .sheet-card { max-width: 1080px; }
+  .show-me.guided .sheet-card { max-width: 640px; }
   .show-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 32px; }
   .show-stage { height: 480px; margin: 0; }
   .show-map { margin: 8px 0 0; }

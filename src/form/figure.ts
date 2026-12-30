@@ -56,6 +56,8 @@ export interface Pose {
   leg: Record<Side, Leg>;
   /** Where the equipment is, by the name its builder gave it, and any landmark a check needs. */
   at?: Record<string, Vector3>;
+  /** How full of air the middle is, 0 to 1. For a lesson; left out: as drawn. */
+  brace?: number;
 }
 
 type OneFrame = 'P' | 'C' | 'H';

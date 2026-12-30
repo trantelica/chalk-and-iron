@@ -140,3 +140,68 @@ test('no signal: a demo opened before still plays, and one never opened says wha
   await expect(screen(page).getByText('Quads').first()).toBeVisible();
   await context.setOffline(false);
 });
+
+const step = (page: Page) => screen(page).locator('.show-name');
+test('a guided lesson: Quick look first, no scrolling on any phone, and the same step after going back to the workout', async ({ page, context }) => {
+  await page.setViewportSize({ width: 393, height: 759 });
+  await person(page, 'Admin Lee', true);
+  await start(page, 'Barbell Back Squat');
+  await page.getByLabel('Weight in lb').fill('45');
+  await page.getByRole('button', { name: 'Log set' }).click();
+  await button(page).click();
+  const s = screen(page);
+  await expect(s.getByRole('button', { name: 'Quick look' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(s.getByText('Squat inside a rack')).toBeVisible();
+  await s.getByRole('button', { name: 'Step by step' }).click();
+  await expect(s.locator('.lesson-stage canvas')).toBeVisible({ timeout: 30000 });
+  await s.getByRole('button', { name: 'Pause' }).click();
+  await expect(step(page)).toHaveText('Barbell back squat');
+  await expect(s.getByText('Step 1 of 12')).toBeVisible();
+  await expect(s.getByText(/^Resting/)).toBeVisible();
+  for (const [width, height] of [[393, 759], [375, 553], [320, 480]]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(() => s.evaluate((el) => [el.scrollHeight - el.clientHeight, el.scrollWidth - el.clientWidth])).toEqual([0, 0]);
+    await expect(s.getByRole('button', { name: 'Next' })).toBeInViewport({ ratio: 1 });
+  }
+  await s.getByRole('button', { name: 'Next' }).click();
+  await s.getByRole('button', { name: 'Next' }).click();
+  await expect(step(page)).toHaveText('Make a shelf');
+  await s.getByRole('button', { name: 'Return to workout' }).click();
+  await expect(s).toHaveCount(0);
+  await expect(page.getByText('1 · Done')).toBeVisible();
+  await button(page).click();
+  await expect(step(page)).toHaveText('Make a shelf');
+  await expect(s.locator('.lesson-stage canvas')).toBeVisible({ timeout: 30000 });
+  // It has loaded, so it needs no signal from here on.
+  await context.setOffline(true);
+  await s.getByRole('button', { name: 'Return to workout' }).click();
+  await button(page).click();
+  await expect(s.locator('.lesson-stage canvas')).toBeVisible({ timeout: 30000 });
+  await context.setOffline(false);
+});
+
+test('Reduce Motion: the lesson stands still until Play, and a friend does not see a lesson that is not open yet', async ({ page, browser }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await person(page, 'Admin Mo', true);
+  await start(page, 'Barbell Back Squat');
+  await button(page).click();
+  const s = screen(page);
+  await s.getByRole('button', { name: 'Step by step' }).click();
+  await expect(s.locator('.lesson-stage canvas')).toBeVisible({ timeout: 30000 });
+  await expect(s.getByRole('button', { name: 'Play' })).toBeVisible();
+  const bar = s.locator('.lesson-bars i').first();
+  const at = await bar.getAttribute('style');
+  await page.waitForTimeout(1000);
+  expect(await bar.getAttribute('style')).toBe(at);
+  await s.getByRole('button', { name: 'Next' }).click();
+  await expect(step(page)).toHaveText('Set the rack');
+  await s.getByRole('button', { name: 'Return to workout' }).click();
+
+  const friend = await (await browser.newContext()).newPage();
+  await person(friend, 'Friend Flo', false);
+  await start(friend, 'Barbell Back Squat');
+  await button(friend).click();
+  await expect(screen(friend).locator('.show-figure canvas')).toBeVisible({ timeout: 30000 });
+  await expect(screen(friend).getByRole('button', { name: 'Step by step' })).toHaveCount(0);
+  await friend.context().close();
+});

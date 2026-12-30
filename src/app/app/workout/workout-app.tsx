@@ -43,7 +43,7 @@ import type { TodayWorkout } from '@/rules/today';
 import { replayAccepted, type ExerciseFacts } from '@/rules/today-change';
 import { loadNotificationSettings } from '@/lib/notification-settings';
 import { browserClient } from '@/lib/supabase/browser';
-import { ShowMe } from '@/components/show-me';
+import { ShowMe, type LessonPlace } from '@/components/show-me';
 import { showMeOffered } from '@/form/lifts';
 import { WorkoutIntro, type WorkoutNow } from '@/components/intro-workout';
 import { markOnPhone } from '@/lib/intro-phone';
@@ -739,6 +739,11 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
   const lastTime = lastSession ? `Last time: ${lastSession.sets.map((x) => x.cardio ? cardioText(x.cardio) : `${unit === 'bw' || x.lb === null ? '1 BW' : displayNum(fromPounds(x.lb, unit))}${unit === 'bw' ? '' : ' ' + unit} × ${x.reps}`).join(' · ')}` : 'No history yet for this exercise';
   // Show Me (docs/FORM_DEMOS.md): the lift's demo. Cardio has none.
   const canShow = !e.cardio && showMeOffered(isAdmin);
+  // Where the person was in a guided lesson, for this workout only (docs/FORM_DEMOS.md Section 7).
+  const lessonPlace = (exercise: string): LessonPlace => ({
+    get: () => { const p = readStore<{ workout: string; exercise: string; step: number } | null>(K('lesson'), null); return p?.workout === s.id && p.exercise === exercise ? p.step : null; },
+    set: (step) => writeStore(K('lesson'), step === null ? null : { workout: s.id, exercise, step }),
+  });
   const openStats = () => { markUsed('stats'); setSheet('stats'); };
   return (
     <main
@@ -896,7 +901,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       {sheet === 'show' && canShow && (
         <ShowMe
           name={e.name} admin={isAdmin} muscle={libById.get(e.exerciseId)?.muscle ?? ''} note={noteText}
-          ask={<AskForDemo exerciseId={e.exerciseId} name={e.name} />}
+          ask={<AskForDemo exerciseId={e.exerciseId} name={e.name} />} place={lessonPlace(e.exerciseId)}
           onClose={() => setSheet(null)} closeLabel="Return to workout"
           top={resting ? <span className="rest-line on">Resting {mmss(restLeft)}</span> : null}
         />
