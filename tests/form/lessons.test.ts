@@ -23,6 +23,15 @@ it('offers a lesson only for its own lift, never a draft, and to friends only wh
     expect(lessonFor(DEMOS[slug].name, true)).toBe(release === 'draft' ? null : slug);
     expect(lessonFor(DEMOS[slug].name, false)).toBe(release === 'everyone' ? slug : null);
   }
+  // Every lesson so far is open, so the other two states are tried on the squat's.
+  const squat = LESSONS['barbell-back-squat']!;
+  const was = squat.release;
+  const seen = (release: typeof was) => { squat.release = release; return [true, false].map((admin) => lessonFor('Barbell Back Squat', admin)); };
+  try {
+    expect(seen('draft')).toEqual([null, null]);
+    expect(seen('admin')).toEqual(['barbell-back-squat', null]);
+    expect(seen('everyone')).toEqual(['barbell-back-squat', 'barbell-back-squat']);
+  } finally { squat.release = was; }
 });
 
 it('turns the nearest way round to the next view', () => {
