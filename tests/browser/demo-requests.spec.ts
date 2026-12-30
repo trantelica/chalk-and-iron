@@ -73,3 +73,21 @@ test('no signal: it says asking needs a connection, and works once there is one'
   await screen(page).getByRole('button', { name: 'Try again' }).click();
   await expect(screen(page).getByRole('button', { name: 'Ask for a demo' })).toBeVisible();
 });
+
+test('with a connection it never blames the connection: a fault on our side is said as one, and one lost answer is asked again', async ({ page, context }) => {
+  await register(page, 'Online Asker');
+  await page.goto('/planner/library/workouts');
+  const panel = page.getByRole('combobox', { name: 'Exercise shown in this panel' });
+  await panel.click();
+  await panel.fill('barbell good morning');
+  await page.getByRole('listbox').getByRole('option', { name: 'Barbell Good Morning', exact: true }).click();
+  // What the live database answered on 29 Dec 2026.
+  const table = /\/rest\/v1\/demo_requests/;
+  await context.route(table, (r) => r.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: JSON.stringify({ code: 'PGRST205', message: 'Could not find the table' }) }));
+  await showMe(page).click();
+  await expect(screen(page).getByRole('alert')).toHaveText('Something went wrong on our side. Your connection is fine. Try again later.');
+  await context.unroute(table);
+  await context.route(table, (r) => r.abort(), { times: 1 });
+  await screen(page).getByRole('button', { name: 'Try again' }).click();
+  await expect(screen(page).getByRole('button', { name: 'Ask for a demo' })).toBeVisible();
+});

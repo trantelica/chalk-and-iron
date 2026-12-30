@@ -1700,7 +1700,8 @@ Nate, 29 Dec: "If a demo doesn't exist we should expose the request a demo butto
 - **Deciding.** `admin_demo_requests()` and `admin_decide_demo(requests, status, reason)`, for an admin only. One decision covers everyone on the card.
 - **"Ready" is not stored.** The app knows which demos are open (`demoFor`). Once a lift's demo opens, the exercise plays it, and its card and its place on the to-make list go.
 - **The notification** is a third kind in the `notifications` queue (`demo_request`), one for each admin whose phone allows them, never for the admin's own request. It is dropped if the request was decided first. It has no switch of its own.
-- **No connection:** the button says so. Nothing is kept on the phone to send later.
+- **No connection:** the button says so, and only when the phone itself has none (`askProblem` in `src/rules/demo-requests.ts`). Any other failure says what it is: no answer from the account (asked twice), or a fault on our side. Show Me's own files say the same way why they did not load (`src/lib/online.ts`). Nothing is kept on the phone to send later.
+- **What went wrong on 29 Dec.** The first friends to ask were told they needed a connection. The live database did not have this migration's table, and the app called every failure "no connection". `npm run live-check` (`scripts/live-check.mjs`) now asks the live database, reading only and signed out, whether it knows every table the migration files create. Run it after Nate runs a migration and before the merge.
 - **Data made before this:** nothing changes. Every exercise already saved can be asked about, including one a swap made with no muscle group or equipment.
 - Tests: `tests/db/demo-requests.test.ts`, `tests/rules/demo-requests.test.ts`, `tests/supabase/notifications.test.ts`, `tests/browser/demo-requests.spec.ts`.
 
