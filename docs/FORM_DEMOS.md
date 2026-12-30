@@ -162,7 +162,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 - **Two tabs, only for a lift that has a lesson.** **Quick look** is the Show Me screen as it is, and it opens first. **Step by step** is the lesson. A lift with no lesson shows no tabs and looks as it does now.
 - **Quick look is the short reminder.** No separate short lesson is made.
 - **No scrolling in the lesson,** with the return button, the rest countdown and the tabs showing. On a mock-up at 393 x 759 the figure had about 400 px of height; at 375 x 553, 220 px; at 320 x 480, 125 px.
-- **It works around a rest.** The squat lesson runs about 109 seconds, longer than many rests. Going back to the workout and opening Show Me again returns to the same step. The phone remembers this for that workout only.
+- **It works around a rest.** The squat lesson runs just under two minutes, longer than many rests. Going back to the workout and opening Show Me again returns to the same step. The phone remembers this for that workout only.
 - **Offline:** the lesson (about 8 KB) loads when Show Me opens for that lift, so it then works with no signal.
 - **Reduce Motion:** the figure stays still and the person steps through.
 - **No database change.**
@@ -187,6 +187,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 - Show a mistake where it really happens in the rep, then show the same moment done right, and end on the right one.
 - Fade between views that are far apart. Spinning the figure from back to front confuses.
 - Anchor every pointer to the body or the equipment. Arrows that float were marked down.
+- Show the awkward parts, not only the lift: getting under the bar, testing the safety bars, and getting out of a rep that fails. The sample only said them, and its second review held the lesson for it.
 - Measure the walk too. The sample passed its review by eye with a knee that jumped 2 cm as the walk out began, and a shin that stretched. The lesson's own checks found both.
 
 **Building one.** A lesson is a file in `src/form/lessons/`, made of steps (`src/form/lesson.ts`): words, seconds, a pose for every moment, a view, pointers, and the moment shown when the figure is still. `npm run form -- lesson <slug> <folder>` makes the packet for the reviewer: a still of every step, the whole lesson filmed on the real screen, and a pair of recordings that may hold a planted fault (`tests/form/lesson-faults.ts`). `npm run form -- reviewed <slug> <folder>` then files the lesson that was reviewed. Its record is `data/form-reviews/lessons/<slug>.json`.

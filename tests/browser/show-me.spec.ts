@@ -156,7 +156,7 @@ test('a guided lesson: Quick look first, no scrolling on any phone, and the same
   await expect(s.locator('.lesson-stage canvas')).toBeVisible({ timeout: 30000 });
   await s.getByRole('button', { name: 'Pause' }).click();
   await expect(step(page)).toHaveText('Barbell back squat');
-  await expect(s.getByText('Step 1 of 12')).toBeVisible();
+  await expect(s.getByText('Step 1 of 15')).toBeVisible();
   await expect(s.getByText(/^Resting/)).toBeVisible();
   for (const [width, height] of [[393, 759], [375, 553], [320, 480]]) {
     await page.setViewportSize({ width, height });
@@ -165,12 +165,12 @@ test('a guided lesson: Quick look first, no scrolling on any phone, and the same
   }
   await s.getByRole('button', { name: 'Next' }).click();
   await s.getByRole('button', { name: 'Next' }).click();
-  await expect(step(page)).toHaveText('Make a shelf');
+  await expect(step(page)).toHaveText('Test the safety bars');
   await s.getByRole('button', { name: 'Return to workout' }).click();
   await expect(s).toHaveCount(0);
   await expect(page.getByText('1 · Done')).toBeVisible();
   await button(page).click();
-  await expect(step(page)).toHaveText('Make a shelf');
+  await expect(step(page)).toHaveText('Test the safety bars');
   await expect(s.locator('.lesson-stage canvas')).toBeVisible({ timeout: 30000 });
   // It has loaded, so it needs no signal from here on.
   await context.setOffline(true);

@@ -51,7 +51,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Decided, not yet built
 
 - **Form demos** (Nate, 28 Dec: plan agreed; stages 1 and 2 to be built together): an animated figure showing correct form for an exercise. Plan: `docs/FORM_DEMOS.md`.
-  - Guided lessons, a **Step by step** tab for four barbell lifts: plan agreed (Nate, 28 Dec; Section 7 of the plan, stage 6). The tab and the squat lesson are built, for the admin only at first. Then: someone new to squats tries it, and the other three lessons follow.
+  - Guided lessons, a **Step by step** tab for four barbell lifts: plan agreed (Nate, 28 Dec; Section 7 of the plan, stage 6). The tab and the squat lesson are built and passed the review (29 Dec), open to the admin only; step DH is Nate's look on his iPhone. Then: someone new to squats tries it, Nate decides whether to open it to friends, and the other three lessons follow.
   - Stage 1, the foundation: merged (#171). The squat and the pulldown hold a passing review. The row passed too, after a second review (28 Dec).
   - Stage 2, the Show Me screen: merged (#173); step DC passed (Nate, 28 Dec). The buttons +0:15 and Skip rest are gone for everyone. The reviewer has seen all three lifts on the real screen.
   - The other 39 core lifts, in 13 batches (Section 9 of the plan): merged (#175 and #176). Nate looked at every lift in three sittings and approved them all (29 Dec). Steps DD (28 Dec) and DE (29 Dec) passed. All 42 are open to everyone (#178), so stage 4 is done.

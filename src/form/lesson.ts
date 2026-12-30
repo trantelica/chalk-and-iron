@@ -23,12 +23,12 @@ export interface Step {
   /** The moment that shows the point best: what someone with Reduce Motion sees. */
   still: number;
   view: View;
-  /** A second view, and the second it starts to move there. */
-  then?: { view: View; from: number };
+  /** A second view, the second it starts to move there and, if it comes back, the second it starts to. */
+  then?: { view: View; from: number; until?: number };
   pose(t: number): Pose;
   /** The spoken part of the rep, for a step that plays whole reps. */
   caption?(t: number): string;
-  badge?(t: number): 'Mistake' | 'Correct' | null;
+  badge?(t: number): 'Mistake' | 'Correct' | 'Stuck' | null;
   marks?(rig: Rig, t: number): Mark[];
 }
 
@@ -45,7 +45,7 @@ const mix = (a: number, b: number, u: number) => a + (b - a) * u;
 export const between = (a: View, b: View, u: number): View => ({ az: mix(a.az, b.az, u), el: mix(a.el, b.el, u), dist: mix(a.dist, b.dist, u), at: b.at.map((y, i) => mix(a.at[i], y, u)) as View['at'] });
 
 /** Where a step is seen from at this moment. */
-export const viewAt = (s: Step, t: number): View => (s.then ? between(s.view, s.then.view, smooth(t - s.then.from)) : { ...s.view });
+export const viewAt = (s: Step, t: number): View => (s.then ? between(s.view, s.then.view, smooth(t - s.then.from) * (1 - smooth(t - (s.then.until ?? Infinity)))) : { ...s.view });
 /** The same view, turned to the nearest way round from another. */
 export function nearest(from: View, to: View): View { return { ...from, az: to.az + ((((from.az - to.az) % 360) + 540) % 360) - 180 }; }
 

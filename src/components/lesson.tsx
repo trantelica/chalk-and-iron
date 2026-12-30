@@ -43,7 +43,7 @@ function Player({ lesson, start, onStep }: { lesson: Lesson; start: number; onSt
   const run = useRef({ step: start, t: 0, playing: true, glide: 1, from: steps[start].view as View, fade: false, held: false, dirty: true, seen: true });
   const [step, setStep] = useState(start);
   const [playing, setPlaying] = useState(true);
-  const [said, setSaid] = useState<{ badge: 'Mistake' | 'Correct' | null; caption: string }>({ badge: null, caption: '' });
+  const [said, setSaid] = useState<{ badge: 'Mistake' | 'Correct' | 'Stuck' | null; caption: string }>({ badge: null, caption: '' });
   const [state, setState] = useState<'loading' | 'on' | 'cannot' | 'offline'>('loading');
   const [tries, setTries] = useState(0);
   const last = steps.length - 1;
@@ -156,7 +156,7 @@ function Player({ lesson, start, onStep }: { lesson: Lesson; start: number; onSt
           <svg className="lesson-marks" ref={marks} aria-hidden="true" />
           {state === 'loading' && <div className="lesson-said">Loading…</div>}
           {said.caption && <div className="lesson-said">{said.caption}</div>}
-          {said.badge && <div className={`lesson-badge ${said.badge === 'Mistake' ? 'bad' : ''}`}>{said.badge}</div>}
+          {said.badge && <div className={`lesson-badge ${said.badge !== 'Correct' ? 'bad' : ''}`}>{said.badge}</div>}
         </div>
       ) : (
         <div role="alert">

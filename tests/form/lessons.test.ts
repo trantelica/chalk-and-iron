@@ -55,20 +55,25 @@ describe('the block itself, on a copy of the squat lesson', () => {
     expect(check({ lesson: change('Brace', { text: 'Breathe in.' }) })).toContain('changed after its review');
     const down = lesson.steps.find((s) => s.title === 'Sit down')!;
     expect(check({ lesson: change('Sit down', { pose: (t) => { const p = down.pose(t); p.hip.z -= 0.01; return p; } }) })).toContain('its drawing moved');
-    expect(check({ lesson: change('Sit down', { marks: (r, t) => { const m = down.marks!(r, t); if ('dot' in m[0]) m[0].dot.y += 0.02; return m; } }) })).toContain('7 pointer');
+    expect(check({ lesson: change('Sit down', { marks: (r, t) => { const m = down.marks!(r, t); if ('dot' in m[0]) m[0].dot.y += 0.02; return m; } }) })).toContain('9 pointer');
   });
   it('never opens wider than its lift, and to friends only with a yes from Nate', () => {
     expect(check({ lift: 'draft' })).toContain('more people than its lift');
     expect(check({ release: 'everyone' })).toContain("Nate's yes");
     expect(check({ release: 'everyone', record: { ...record, nate: { openToEveryone: '2026-12-31' } } })).toBe('');
   });
-  it('sees a bar below the safety bars, and a hand off the bar', () => {
+  it('sees a bar below the safety bars, a bar through the body, and a hand off the bar', () => {
     const turn = lesson.steps.find((s) => s.title === 'Your turn')!;
     const only = (to: Partial<typeof turn>): Lesson => ({ ...lesson, steps: [{ ...turn, ...to }] });
     expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.at!.bar.y -= 0.1; return p; } })).join()).toMatch(/below the safety bars/);
+    expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.at!.bar.z += 0.1; return p; } })).join()).toMatch(/into the body/);
     expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.arm.L.hand.y += 0.03; return p; } })).join()).toMatch(/hand comes off/);
   });
   it('each fault for the reviewer changes the lesson', () => {
     for (const fault of FAULTS) expect(check({ lesson: spoiled(lesson, fault) })).toContain('its drawing moved');
+    for (const [fault, title] of [['short', 'Put it back'], ['floating', 'If you get stuck']]) {
+      const l = spoiled(lesson, fault);
+      expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before the rack holds it');
+    }
   });
 });
