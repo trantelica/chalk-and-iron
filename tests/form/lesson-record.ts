@@ -85,9 +85,9 @@ function barDepth(rig: Rig, bar: Vector3): number {
 const CLOSES_IN = ['Make a shelf'];
 const lean = (f: Frames['P']) => deg(Math.atan2(f.y.z, f.y.y));
 const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number }> = {
-  'Knees caving in': { least: 0.05, much: (F, p) => p.leg.L.ankle.x - p.leg.R.ankle.x - (F.SL.o.x - F.SR.o.x) },
+  'Knees follow toes': { least: 0.05, much: (F, p) => p.leg.L.ankle.x - p.leg.R.ankle.x - (F.SL.o.x - F.SR.o.x) },
   'Rounding your back': { least: 20, much: (F) => lean(F.C) - lean(F.P) },
-  'Elbows too wide': { least: 70, much: (F) => { const a = F.AL.o.clone().sub(F.UL.o); return deg(a.angleTo(F.C.y.clone().negate())); } },
+  'Elbow position': { least: 70, much: (F) => { const a = F.AL.o.clone().sub(F.UL.o); return deg(a.angleTo(F.C.y.clone().negate())); } },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
 };
 
@@ -104,12 +104,13 @@ export function lessonProblems(l: Lesson): string[] {
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
   if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
   if (new Set(l.steps.map((s) => s.title)).size !== l.steps.length) bad.add('two steps have the same title');
+  if (floor !== undefined && Math.abs(floor - 0.225) > 0.002) bad.add('full-size plates are not on the floor when the bar is down');
   for (const s of l.steps) {
     const says = (what: string) => bad.add(`${s.title}: ${what}`);
     if (s.title.length > 22) says('its title is too long for one line');
     if (s.text.length > 135) says('its words need more than three lines');
     if (/hold(ing)? your breath/i.test(s.text)) says('tells a beginner to hold their breath');
-    if (s.text.length > 17 * (s.seconds + 0.9)) says('there is no time to read its words');
+    if (s.text.split(/\s+/).length > 2.8 * (s.seconds + 0.9)) says('there is no time to read its words'); // McEwan, 29 Dec 2026
     if (s.seconds < 5 || s.seconds > 12 || s.still < 0 || s.still > s.seconds) says('its timing is off');
     const track: Vector3[][] = [];
     let before: Pose | null = null;

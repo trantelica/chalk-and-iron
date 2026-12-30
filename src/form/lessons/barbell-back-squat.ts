@@ -74,14 +74,14 @@ function moving(keys: Keys, t: number, bar: Vector3, held: boolean): Pose {
 }
 const RACKED_BAR = V(0, HOOK, RACK_Z);
 const UNDER = bodyOf(walking(0, 0));
-const [NEAR, FAR] = [UNDER.feet[0], UNDER.feet[0] - 0.44];
+const [NEAR, FAR] = [UNDER.feet[0], UNDER.feet[0] - 0.36];
 /** Standing at this place with empty hands. */
 const standing = (z: number): Body => { const b = bodyOf(squat.pose(0)); return { ...b, hip: [b.hip[0], b.hip[1] + z], hand: V(0.32, 0.8, z + 0.03), elbow: V(0.3, 0, -1), front: V(-0.1, 0, 1), back: V(0.2, 0, 1), girdle: V(0, 0, 0), feet: [z, z] }; };
 const reach = { hand: V(0.37, HOOK, RACK_Z), front: V(0, 1, 0.4), girdle: V(0, 0, 0.02) };
 const BEHIND = standing(FAR);
 const GRIP: Body = { ...BEHIND, ...reach, elbow: V(0.5, -1, 0), back: V(0, 1, -0.1) };
-const DUCK: Body = { ...GRIP, hip: [0.63, FAR - 0.2], lean: 48, neck: 40, elbow: V(0.4, -1, -0.1), back: V(0, 1, -0.4), knee: V(0.12, 0.05, 0.3) };
-const PASSING: Body = { ...DUCK, hip: [0.63, FAR + 0.12], elbow: V(0.2, -1, -0.3), back: V(0, 0.7, -0.8), feet: [NEAR, FAR] };
+const DUCK: Body = { ...GRIP, hip: [0.69, FAR - 0.2], lean: 48, neck: 40, elbow: V(0.4, -1, -0.1), back: V(0, 1, -0.4), knee: V(0.12, 0.05, 0.3) };
+const PASSING: Body = { ...DUCK, hip: [0.72, FAR + 0.1], elbow: V(0.2, -1, -0.3), back: V(0, 0.7, -0.8), feet: [NEAR, FAR] };
 const LOW: Body = { ...UNDER, hip: [UNDER.hip[0] - 0.12, UNDER.hip[1] - 0.03], lean: UNDER.lean + 8, feet: [NEAR, NEAR] };
 /** From behind the racked bar to standing under it. */
 const ENTER: Keys = [[0.3, BEHIND], [1.3, GRIP], [2.4, DUCK], [3.3, PASSING], [4.2, LOW], [4.9, UNDER]];
@@ -120,9 +120,9 @@ const wholeRep = (t: number) => {
   const p = t < rep ? squat.phases[momentAt(squat, t).phase] : squat.phases.at(-1)!;
   return `${p.caption}: ${p.caption === 'Stand up' ? 'stay tight, then breathe out' : p.cue.toLowerCase()}`;
 };
-const sink = once(loop(2.2, 2.4, 1.5, 0), 6.1);
+const sink = once(loop(2.9, 1.7, 1.5, 0), 6.1);
 const testing = (t: number) => once(loop(2, 2.2, 1.4, 0), 5.6)(Math.max(0, t - 0.2));
-const rise = (t: number) => along([[0.3, 1], [1.9, 0], [2.3, 0], [3.2, 1], [3.4, 1], [5, 0]], t)[0];
+const rise = (t: number) => along([[0.4, 1], [2.6, 0]], t)[0];
 /** Two reps that stop at the same spot on the way up, caved in and then right: by this second, how deep and how caved. */
 const caving = (t: number) => { const [depth, much] = along([[0, 0, 0], [1.2, 1, 0], [1.3, 1, 0], [2.3, 0.72, 1], [3.4, 0.72, 1], [4.1, 0, 0], [5.2, 1, 0], [5.3, 1, 0], [6.3, 0.72, 0], [7.2, 0.72, 0], [7.8, 0, 0]], t); return { depth, much }; };
 const braced = (t: number) => smooth((t - 0.6) / 1.4);
@@ -154,7 +154,7 @@ export const lesson: Lesson = {
   rests: { hook: V(0, HOOK, RACK_Z), uprights: 1, safety: SAFETY },
   steps: [
     {
-      title: 'Set the rack', text: 'Set both hooks a little below your shoulders, and both safety bars just under the bar’s lowest point.',
+      title: 'Set the rack', text: 'Set both hooks just below your shoulders. Set both safety bars just below the bar’s lowest point.',
       seconds: 5.4, still: 3, view: { ...RACKED, az: 118 }, pose: beside,
       marks: () => [
         { dot: V(RACK_X, HOOK, RACK_Z), label: 'Hooks', side: -1, dy: 46 }, { dot: V(RACK_X, SAFETY, RACK_Z - 0.6), label: 'Safety bars', side: 1, dy: 66 },
@@ -162,7 +162,7 @@ export const lesson: Lesson = {
       ],
     },
     {
-      title: 'Test the safety bars', text: 'Try one squat with an empty bar. At your lowest, the bar should just clear both safety bars.',
+      title: 'Test the safety bars', text: 'You’ll check this with an empty bar, or a lighter one. At your lowest, it just clears both.',
       seconds: 6, still: 3.6, view: RACKED, then: { view: { az: 112, el: 5, dist: 1.7, at: [0.3, 0.86, 0.02] }, from: 1.6, until: 4.1 }, pose: (t) => racked(squat.pose(testing(t))),
       marks: (_rig, t) => (testing(t) > 0.97 ? [
         // From the underside of the bar to the top of the near safety bar, with an end mark at each.
@@ -170,25 +170,28 @@ export const lesson: Lesson = {
         { dot: V(RACK_X, (LOWEST - 0.0145 + SAFETY) / 2, 0.055), label: 'Small gap', side: 1, dy: 60 },
       ] : [{ dot: V(RACK_X, SAFETY, -0.45), label: 'Safety bars', side: 1, dy: 52 }]),
     },
-    { title: 'Get under the bar', text: 'Grip the bar a little wider than your shoulders. Duck under it and center yourself, with both feet under it.', seconds: 5.5, still: 2.7, view: RACKED, pose: getUnder },
+    { title: 'Get under the bar', text: 'Grip a little wider than your shoulders. Duck under, with both feet under the bar.', seconds: 5.5, still: 2.7, view: RACKED, pose: getUnder },
     {
-      title: 'Make a shelf', text: 'Squeeze your shoulder blades together. Rest the bar on the muscle just below your neck, not on bone.',
-      seconds: 5.2, still: 2.6, view: { az: 180, el: 12, dist: 1.75, at: [0, 1.33, 0] }, pose: shelf,
+      title: 'Make a shelf', text: 'Squeeze your shoulder blades together. Rest the bar on that muscle, below your neck. This is “high bar.”',
+      seconds: 5.6, still: 2.6, view: { az: 154, el: 27, dist: 1.75, at: [0, 1.36, 0] }, pose: shelf,
       marks(rig, t) {
         const [a, b] = [0.085, -0.085].map((x) => squat.pose(0).at!.bar.clone().add(V(x, 0.012, -0.015)));
         const squeezing = t > 0.9;
         return [{ line: [a, b] }, { dot: a, label: 'Muscle, not bone', side: 1, dy: -64 }, { dot: b }, ...(squeezing ? [1, -1].map((x): Mark => ({ arrow: [at(rig.F.C, x * 0.17, 0.13, -0.13), at(rig.F.C, x * 0.085, 0.13, -0.13)] })) : [])];
       },
     },
-    { title: 'Take it out', text: 'Breathe in and tighten your middle. Stand up to clear both hooks, then take two small steps back.', seconds: 5.7, still: 3.6, view: RACKED, pose: takeOut },
     {
-      title: 'Plant your feet', text: 'Stand about shoulder width, with your toes turned out a little. Keep your whole foot down.',
-      seconds: 5, still: 4, view: { az: 0, el: 10, dist: 3.75, at: [0, 0.86, 0] }, then: { view: { az: 0, el: 34, dist: 1.75, at: [0, 0.24, 0.05] }, from: 1.3 }, pose: () => squat.pose(0),
-      marks: (rig, t) => (t < 1.3 ? SIDES.map(([k, s]) => ({ line: [outer(rig.F[`U${k}`].o, s * 0.2), V(s * 0.2, 0.004, 0.02)], dash: true }))
-        : t > 2.2 ? [...feetLines(squat.pose(0)), { line: [V(-0.175, 0.004, -0.17), V(0.175, 0.004, -0.17)], label: 'Shoulder width' }] : []),
+      title: 'Take it out', text: 'Breathe in and tighten up. Stand to clear both hooks, then take two small steps back.', seconds: 5.7, still: 2.5, view: { ...RACKED, az: 112, el: 7 }, pose: takeOut,
+      marks: (_rig, t) => (t > 2 && t < 3.1 ? SIDES.map(([, s]): Mark => ({ dot: V(s * RACK_X, squat.pose(0).at!.bar.y, RACK_Z), ...(s > 0 ? { label: 'Clear of both hooks', side: 1 as const, dy: -58 } : {}) })) : []),
     },
     {
-      title: 'Brace', text: 'Before every rep, breathe in and tighten your whole middle, as if you’re about to be bumped. Stay tight.',
+      title: 'Plant your feet', text: 'Feet about shoulder width, toes turned out a little. Keep your whole foot down.',
+      seconds: 5, still: 4, view: { az: 0, el: 10, dist: 3.75, at: [0, 0.86, 0] }, then: { view: { az: 0, el: 34, dist: 1.75, at: [0, 0.24, 0.05] }, from: 1.3 }, pose: () => squat.pose(0),
+      marks: (rig, t) => [...SIDES.map(([k, s]): Mark => ({ line: [outer(rig.F[`U${k}`].o, s * 0.2), V(s * 0.2, 0.004, 0.02)], dash: true })),
+        ...(t > 2.2 ? [...feetLines(squat.pose(0)), { line: [V(-0.2, 0.004, 0.02), V(0.2, 0.004, 0.02)], label: 'Shoulder width' }] : [])],
+    },
+    {
+      title: 'Brace', text: 'Before every rep, breathe in and tighten your middle, as if you’re about to be bumped.',
       seconds: 5.4, still: 4, view: { az: 18, el: 6, dist: 2.5, at: [0, 1.13, 0.03] }, pose: (t) => ({ ...squat.pose(0), brace: braced(t) }),
       marks(rig, t) {
         const grow = 0.012 * braced(t);
@@ -197,7 +200,7 @@ export const lesson: Lesson = {
       },
     },
     {
-      title: 'Sit down', text: 'Bend your hips and knees together. Stop when your thighs are about level, or sooner if your back starts to round.',
+      title: 'Sit down', text: 'Bend your hips and knees together. Stop with your thighs about level, or sooner if your back rounds.',
       seconds: 6.4, still: 3.4, view: SIDE, pose: (t) => squat.pose(sink(t)),
       marks(rig, t) {
         const [hip, knee] = [outer(rig.F.TL.o, 0.2), outer(rig.F.SL.o, 0.2)];
@@ -208,23 +211,23 @@ export const lesson: Lesson = {
       },
     },
     {
-      title: 'Knees caving in', text: 'Keep your knees pointing the same way as your toes. If they cave in, use less weight.',
+      title: 'Knees follow toes', text: 'Keep your knees moving with your toes. If they cave in, reset or use less weight.',
       seconds: 8, still: 6.8, view: { az: 0, el: 14, dist: 3.75, at: [0, 0.88, 0] }, pose: (t) => { const c = caving(t); return cave(squat.pose(c.depth), c.much); },
       badge: (t) => (t > 1.3 && t < 3.8 ? 'Mistake' : t > 5.2 ? 'Correct' : null),
       marks(rig, t) { const bad = caving(t).much > 0.3; return [...SIDES.map(([k]): Mark => ({ ring: rig.F[`S${k}`].o.clone(), r: 0.085, bad })), ...feetLines(squat.pose(0))]; },
     },
     {
-      title: 'Stand up', text: 'Push the floor away. Hips and chest rise together, neck in line with your back. Breathe out as you finish.',
-      seconds: 5.4, still: 1.1, view: SIDE, pose: (t) => squat.pose(rise(t)),
-      marks: (rig, t) => (t > 1.9 && t < 3.3 ? [] : [outer(rig.F.TL.o, 0.2), outer(rig.F.UL.o, 0.25)].flatMap((o): Mark[] => [{ arrow: [o, o.clone().add(V(0, 0.13, 0))] }, { dot: o }])),
+      title: 'Stand up', text: 'Push the floor away. Hips and chest rise together. Breathe out as you finish.',
+      seconds: 5, still: 1.4, view: SIDE, pose: (t) => squat.pose(rise(t)),
+      marks: (rig, t) => (t > 2.5 ? [] : [outer(rig.F.TL.o, 0.2), outer(rig.F.UL.o, 0.25)].flatMap((o): Mark[] => [{ arrow: [o, o.clone().add(V(0, 0.13, 0))] }, { dot: o }])),
     },
     {
-      title: 'Put it back', text: 'Walk forward until the bar touches both uprights. Bend your knees to lower it. Check both hooks, then duck out.',
+      title: 'Put it back', text: 'Walk in until the bar touches both uprights. Lower it, check both hooks, then duck out.',
       seconds: 8, still: 3.3, view: RACKED, then: { view: { ...RACKED, az: 134, el: 8 }, from: 1.8 }, pose: putBack,
-      marks: (_rig, t) => (t > 3 && t < 6 ? [{ dot: V(RACK_X, HOOK, RACK_Z), label: 'On both hooks', side: 1, dy: -58 }, { dot: V(-RACK_X, HOOK, RACK_Z) }] : []),
+      marks: (_rig, t) => (t > 3 && t < 4.6 ? [{ dot: V(RACK_X, HOOK, RACK_Z), label: 'On both hooks', side: 1, dy: -58 }, { dot: V(-RACK_X, HOOK, RACK_Z) }] : []),
     },
     {
-      title: 'If you get stuck', text: 'Can’t stand up? Stay tight and lower the bar onto both safety bars. Once they hold it, duck forward and step clear.',
+      title: 'If you get stuck', text: 'Can’t stand up? Lower the bar onto both safety bars. Once they hold it, duck out. Practice with an empty bar.',
       seconds: 7, still: 3.3, view: { ...RACKED, az: 74, el: 6, at: [0, 0.84, 0.12] }, pose: failing,
       badge: (t) => (t > 0.7 && t < 1.7 ? 'Stuck' : null),
       marks: (_rig, t) => (t > 3 && t < 5.8 ? [{ dot: V(RACK_X, SAFETY, CAUGHT.z), label: 'On both safety bars', side: 1, dy: -70 }] : []),

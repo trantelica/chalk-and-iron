@@ -56,8 +56,10 @@ function Player({ lesson, start, onStep }: { lesson: Lesson; start: number; onSt
     const r = run.current;
     const to = steps[n];
     const from = nearest(stage.current ? { ...stage.current.view } : to.view, to.view);
-    // A big turn, or the rack coming or going, fades in: swinging the figure round confuses.
-    const fade = Math.abs(from.az - to.view.az) > 80 || hasRack(steps[r.step]) !== hasRack(to);
+    // A big turn, the rack coming or going, or a figure that must start somewhere else fades in: swinging round or jumping confuses.
+    const [was, will] = [steps[r.step].pose(r.t), to.pose(0)];
+    const jumps = was.hip.distanceTo(will.hip) > 0.05 || was.at!.bar.distanceTo(will.at!.bar) > 0.05;
+    const fade = jumps || Math.abs(from.az - to.view.az) > 80 || hasRack(steps[r.step]) !== hasRack(to);
     Object.assign(r, { step: n, t: still.current ? to.still : 0, glide: still.current ? 1 : 0, from, fade, held: false, dirty: true });
     setStep(n);
   }, [steps]);
