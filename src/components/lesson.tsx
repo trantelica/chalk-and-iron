@@ -56,8 +56,10 @@ function Player({ lesson, start, onStep }: { lesson: Lesson; start: number; onSt
     const r = run.current;
     const to = steps[n];
     const from = nearest(stage.current ? { ...stage.current.view } : to.view, to.view);
-    // A big turn, or the rack coming or going, fades in: swinging the figure round confuses.
-    const fade = Math.abs(from.az - to.view.az) > 80 || hasRack(steps[r.step]) !== hasRack(to);
+    // A big turn, the rack coming or going, or a figure that must start somewhere else fades in: swinging round or jumping confuses.
+    const [was, will] = [steps[r.step].pose(r.t), to.pose(0)];
+    const jumps = was.hip.distanceTo(will.hip) > 0.05 || was.at!.bar.distanceTo(will.at!.bar) > 0.05;
+    const fade = jumps || Math.abs(from.az - to.view.az) > 80 || hasRack(steps[r.step]) !== hasRack(to);
     Object.assign(r, { step: n, t: still.current ? to.still : 0, glide: still.current ? 1 : 0, from, fade, held: false, dirty: true });
     setStep(n);
   }, [steps]);
@@ -106,7 +108,7 @@ function Player({ lesson, start, onStep }: { lesson: Lesson; start: number; onSt
         before = at;
         if (!r.seen) return;
         if (r.glide < 1) { r.glide = Math.min(1, r.glide + dt / GLIDE); r.dirty = true; } else if (r.playing) { r.t += dt; r.dirty = true; }
-        // Someone turning the figure is looking, so the step stays. The last one goes on repeating.
+        // Someone turning the figure is looking, so the step stays. The last one plays on: it repeats, or rests where it ends.
         if (r.playing && !r.held && r.t >= steps[r.step].seconds && r.step < last) go(r.step + 1);
         if (!r.dirty) return;
         r.dirty = false;
@@ -196,7 +198,7 @@ function drawing(list: Mark[], s: Stage, w: number, h: number): string {
       const side = m.side ?? 1;
       const long = m.label.length * 8 + 8;
       const ly = inside(y + (m.dy ?? 0) * near);
-      const lx = side > 0 ? Math.min(w - 12 - long, Math.max(x + 46, w * 0.7)) : Math.max(12 + long, Math.min(x - 46, w * 0.3));
+      const lx = side > 0 ? Math.min(w - 20 - long, Math.max(x + 46, w * 0.7)) : Math.max(20 + long, Math.min(x - 46, w * 0.3));
       return `${dot}<path d="${to([[x, y], [lx, ly]])}"/><text x="${f(lx + side * 6)}" y="${f(ly + 5)}" text-anchor="${side > 0 ? 'start' : 'end'}">${words(m.label)}</text>`;
     }
     if ('line' in m) {

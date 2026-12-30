@@ -1,7 +1,33 @@
 // Faults put into a lesson on purpose for its review (docs/FORM_DEMOS.md
 // Section 4). Never part of the app.
-import { SIDES, at, pitched, type Pose } from '@/form/figure';
-import type { Lesson } from '@/form/lesson';
+import type { Vector3 } from 'three';
+import { SIDES, V, at, pitched, type Pose } from '@/form/figure';
+import { smooth, type Lesson } from '@/form/lesson';
+
+type Own = (t: number) => Pose;
+type Fault = { step: string; pose(own: Own, t: number, l: Lesson): Pose };
+
+/** The bar moves by this much, with the hands if they hold it. */
+function barBy(p: Pose, by: Vector3): Pose {
+  p.at!.bar.add(by);
+  if (!p.at!.free) for (const [k] of SIDES) p.arm[k].hand.add(by);
+  return p;
+}
+/** The whole lifter and the bar move by this much. */
+function allBy(p: Pose, by: Vector3): Pose {
+  p.hip.add(by);
+  p.at!.bar.add(by);
+  for (const [k] of SIDES) { p.arm[k].hand.add(by); p.leg[k].ankle.add(by); p.leg[k].knee?.add(by); }
+  return p;
+}
+/** How far through the way up a step is at this moment, 0 to 1, by the height of what rises; 0 on the way down. */
+function rising(own: Own, t: number, seconds: number, height: (p: Pose) => number): number {
+  const all = Array.from({ length: 61 }, (_, i) => height(own((seconds * i) / 60)));
+  const [low, high] = [Math.min(...all), Math.max(...all)];
+  const [now, next] = [height(own(t)), height(own(t + 0.02))];
+  return next > now ? (now - low) / (high - low) : 0;
+}
+const secondsOf = (l: Lesson, title: string) => l.steps.find((s) => s.title === title)!.seconds;
 
 /** The chest tips further forward, with the bar and the hands. */
 function tipped(p: Pose, degrees: number): Pose {
@@ -9,24 +35,57 @@ function tipped(p: Pose, degrees: number): Pose {
   p.pelvis += degrees;
   p.chest += degrees;
   const P1 = pitched(p.hip, p.pelvis);
-  const carry = (q: Pose['hip']) => { const v = q.clone().sub(P0.o); return at(P1, v.dot(P0.x), v.dot(P0.y), v.dot(P0.z)); };
+  const carry = (q: Vector3) => { const v = q.clone().sub(P0.o); return at(P1, v.dot(P0.x), v.dot(P0.y), v.dot(P0.z)); };
   for (const [k] of SIDES) p.arm[k].hand = carry(p.arm[k].hand);
   p.at!.bar = carry(p.at!.bar);
   return p;
 }
-const steps: Record<string, { step: string; pose(own: (t: number) => Pose, t: number): Pose }> = {
-  // The hips shoot up and the chest is left behind.
-  'hips-first': { step: 'Stand up', pose: (own, t) => { const x = (Math.min(t, 5.9) % 3.6) - 0.7; return tipped(own(t), x > 0 && x < 1.6 ? 24 * Math.sin((Math.PI * x) / 1.6) : 0); } },
-  // Put away with a step still to go: the bar never reaches the uprights.
-  'short': { step: 'Put it back', pose: (own, t) => { const p = own(t); if (t > 1.6) { const by = p.hip.clone().set(0, 0, -0.12 * Math.min(1, (t - 1.6) / 0.8)); for (const v of [p.hip, p.at!.bar]) v.add(by); for (const [k] of SIDES) { p.arm[k].hand.add(by); p.leg[k].ankle.add(by); p.leg[k].knee?.add(by); } } return p; } },
-  // The hands let go while the bar still hangs in the air above the safety bars.
-  'floating': { step: 'If you get stuck', pose: (own, t) => { const p = own(t); const up = 0.05 * Math.min(1, Math.max(0, t - 2.7)); p.at!.bar.y += up; if (!p.at!.free) for (const [k] of SIDES) p.arm[k].hand.y += up; return p; } },
+/** The hips go up around the shoulders, which stay where they are, with the hands and the bar. */
+function hipsUp(p: Pose, degrees: number): Pose {
+  const shoulder = () => at(pitched(p.hip, p.pelvis), 0, 0.45, 0);
+  const was = shoulder();
+  p.pelvis += degrees;
+  p.chest += degrees;
+  p.hip.add(was.sub(shoulder()));
+  return p;
+}
+/** Hands off while the bar still hangs in the air: from this second on, the bar stays 5 cm above what should hold it. */
+const floating = (step: string, from: number): Fault => ({ step, pose: (own, t) => barBy(own(t), V(0, 0.05 * smooth((t - from) / 0.9), 0)) });
+
+const FAULTS: Record<string, Record<string, Fault>> = {
+  'Barbell Back Squat': {
+    // The hips shoot up and the chest is left behind.
+    'hips-first': { step: 'Stand up', pose: (own, t, l) => tipped(own(t), 24 * Math.sin(Math.PI * rising(own, t, secondsOf(l, 'Stand up'), (p) => p.hip.y))) },
+    // Put away with a step still to go: the bar never reaches the uprights.
+    'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.4) / 0.9))) },
+    'floating': floating('If you get stuck', 2.2),
+  },
+  'Barbell Bench Press': {
+    // The bar comes down toward the neck.
+    'toward-the-neck': { step: 'Lower', pose: (own, t) => { const p = own(t); const high = own(0).at!.bar.y; return barBy(p, V(0, 0, -0.12 * smooth((high - p.at!.bar.y) / 0.38))); } },
+    // Let go with the bar still in front of the hooks.
+    'short': { step: 'Put it back', pose: (own, t) => barBy(own(t), V(0, 0, 0.08 * smooth((t - 0.8) / 1.4))) },
+    'floating': floating('If you get stuck', 2.6),
+  },
+  'Barbell Deadlift': {
+    'hips-first': { step: 'Push the floor away', pose: (own, t, l) => hipsUp(own(t), 15 * Math.sin(Math.PI * rising(own, t, secondsOf(l, 'Push the floor away'), (p) => p.at!.bar.y))) },
+    // The rep ends before the hips and knees are straight.
+    'not-tall': { step: 'Stand tall', pose: (own, t) => own(0.95 * (1 - Math.exp(-t / 0.95))) },
+    'floating': floating('If it’s too heavy', 2.3),
+  },
+  'Barbell Overhead Press': {
+    // The knees give the bar a push.
+    'knee-push': { step: 'Press', pose: (own, t) => { const p = own(t); const by = V(0, -0.07 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 3.1) / 0.9))) ** 2, 0); p.hip.add(by); return barBy(p, by); } },
+    // The bar ends in front of the head instead of over the feet.
+    'in-front': { step: 'Finish overhead', pose: (own, t) => barBy(own(t), V(0, -0.035, 0.16).multiplyScalar(smooth(t / 1.7))) },
+    'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.2) / 0.9))) },
+  },
 };
+export const faultsOf = (l: Lesson): string[] => Object.keys(FAULTS[l.name] ?? {});
 /** The steps to film twice: every one a fault can be in, and the one before. */
-export const FILMED = (l: Lesson): [number, number] => { const at = Object.values(steps).map((f) => l.steps.findIndex((s) => s.title === f.step)); return [Math.min(...at) - 1, Math.max(...at) + 1]; };
-export const FAULTS = Object.keys(steps);
+export const filmed = (l: Lesson): [number, number] => { const i = Object.values(FAULTS[l.name]).map((f) => l.steps.findIndex((s) => s.title === f.step)); return [Math.min(...i) - 1, Math.max(...i) + 1]; };
 export function spoiled(l: Lesson, fault: string): Lesson {
-  const f = steps[fault];
-  if (!f) throw new Error(`No fault is called ${fault}`);
-  return { ...l, steps: l.steps.map((s) => (s.title === f.step ? { ...s, pose: (t: number) => f.pose(s.pose, t) } : s)) };
+  const f = FAULTS[l.name]?.[fault];
+  if (!f || !l.steps.some((s) => s.title === f.step)) throw new Error(`${l.name} has no fault called ${fault}`);
+  return { ...l, steps: l.steps.map((s) => (s.title === f.step ? { ...s, pose: (t: number) => f.pose(s.pose, t, l) } : s)) };
 }

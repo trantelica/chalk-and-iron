@@ -6,10 +6,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Box3, PerspectiveCamera, Raycaster, Vector3, type Mesh } from 'three';
 import { z } from 'zod';
-import { LEN, SIDES, V, skeleton, type Pose } from '@/form/figure';
+import { LEN, SIDES, V, deg, skeleton, type Frames, type Pose } from '@/form/figure';
 import { aim, viewAt, zoomFor, type Lesson, type Mark, type Step } from '@/form/lesson';
 import type { Release } from '@/form/lifts';
-import { HOOK, RACK_Z, SAFETY } from '@/form/lessons/barbell-back-squat';
 import { MAY_MOVE, moved, type Motion } from './fingerprint';
 import type { Rig } from '@/form/rig';
 import { rigFor } from './measure';
@@ -67,18 +66,30 @@ export function lessonMotion(l: Lesson): Motion {
 /**
  * How deep the bar is in the head, trunk or legs, in millimeters: how far it must
  * back away, straight out from the chest, before its middle touches nothing.
- * Resting on the upper back it presses a little into the muscle, as in the lift itself.
+ * Where it rests on the body it presses a little into the muscle, as in the lift itself.
  */
 function barDepth(rig: Rig, bar: Vector3): number {
   const ray = new Raycaster();
   const parts = [rig.skull, ...rig.tubes.filter((t) => !/arm|wrist|biceps|triceps|shoulder/.test(t.part)).map((t) => t.mesh)];
   for (const mesh of parts) { mesh.geometry.computeBoundingSphere(); mesh.updateMatrixWorld(true); }
+  const out = Math.sign(bar.clone().sub(rig.F.C.o).dot(rig.F.C.z)) || 1;
   for (let mm = 0; mm < 200; mm += 4) {
-    ray.set(bar.clone().addScaledVector(rig.F.C.z, -mm / 1000).setX(-0.5), V(1, 0, 0));
+    ray.set(bar.clone().addScaledVector(rig.F.C.z, (out * mm) / 1000).setX(-0.5), V(1, 0, 0));
     if (!ray.intersectObjects(parts, false).some((h) => Math.abs(h.point.x) < 0.4)) return mm;
   }
   return 200;
 }
+
+/** How far a step's mistake shows, by its title, and the least that can be seen on a phone. A step that shows one must be here. */
+/** Here the muscle closes round the bar on purpose. */
+const CLOSES_IN = ['Make a shelf'];
+const lean = (f: Frames['P']) => deg(Math.atan2(f.y.z, f.y.y));
+const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number }> = {
+  'Knees follow toes': { least: 0.05, much: (F, p) => p.leg.L.ankle.x - p.leg.R.ankle.x - (F.SL.o.x - F.SR.o.x) },
+  'Rounding your back': { least: 20, much: (F) => lean(F.C) - lean(F.P) },
+  'Elbow position': { least: 70, much: (F) => { const a = F.AL.o.clone().sub(F.UL.o); return deg(a.angleTo(F.C.y.clone().negate())); } },
+  'Leaning back': { least: 14, much: (F) => -lean(F.C) },
+};
 
 const HZ = 60;
 /** The boxes the figure gets on real phones, in pixels: iPhone 15, iPhone SE, and the smallest. */
@@ -88,20 +99,23 @@ const BOXES = [[393, 411], [375, 241], [320, 168]];
 export function lessonProblems(l: Lesson): string[] {
   const bad = new Set<string>();
   const rig = rigFor(l.lift);
+  const { hook, uprights = 1, safety, floor } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
-  if (total > 120) bad.add(`it runs ${Math.round(total)} seconds; two minutes is the most`);
+  if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
   if (new Set(l.steps.map((s) => s.title)).size !== l.steps.length) bad.add('two steps have the same title');
-  for (const s of l.steps) {
+  if (floor !== undefined && Math.abs(floor - 0.225) > 0.002) bad.add('full-size plates are not on the floor when the bar is down');
+  for (const [n, s] of l.steps.entries()) {
     const says = (what: string) => bad.add(`${s.title}: ${what}`);
     if (s.title.length > 22) says('its title is too long for one line');
     if (s.text.length > 135) says('its words need more than three lines');
+    if (![2, 3].includes(s.text.match(/[.?!]["”]?(?= |$)/g)?.length ?? 0)) says('it needs two or three sentences');
     if (/hold(ing)? your breath/i.test(s.text)) says('tells a beginner to hold their breath');
-    if (s.text.length > 17 * (s.seconds + 0.9)) says('there is no time to read its words');
+    if (s.text.split(/\s+/).length > 2.8 * (s.seconds + (n ? 0.9 : 0))) says('there is no time to read its words'); // McEwan, 29 Dec 2026; nothing plays before the first step
     if (s.seconds < 5 || s.seconds > 12 || s.still < 0 || s.still > s.seconds) says('its timing is off');
     const track: Vector3[][] = [];
     let before: Pose | null = null;
-    let caved = Infinity;
+    let shown = 0;
     let worst = 0;
     for (let i = 0; i <= Math.round(s.seconds * HZ); i++) {
       const t = i / HZ;
@@ -109,7 +123,7 @@ export function lessonProblems(l: Lesson): string[] {
       const F = skeleton(p);
       const bar = p.at!.bar;
       const wrong = s.badge?.(t) === 'Mistake';
-      const holding = !p.at!.free && Math.abs(p.arm.L.hand.y - bar.y) < 0.2;
+      const holding = !p.at!.free && p.arm.L.hand.distanceTo(bar.clone().setX(p.arm.L.hand.x)) < 0.2;
       for (const [k] of SIDES) {
         const g = p.leg[k];
         const stretch = Math.max(Math.abs(F[`T${k}`].o.distanceTo(F[`S${k}`].o) - LEN.thigh), Math.abs(F[`S${k}`].o.distanceTo(g.ankle) - LEN.shin), Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(p.arm[k].hand) - LEN.fore));
@@ -120,20 +134,25 @@ export function lessonProblems(l: Lesson): string[] {
         const off = Math.abs((knee.x - g.ankle.x) * g.toe.z - (knee.z - g.ankle.z) * g.toe.x);
         if (!wrong && !p.at!.rack && s.badge === undefined && off > 0.08) says('a knee strays from the line of its toes');
       }
-      if (wrong) caved = Math.min(caved, F.SL.o.x - F.SR.o.x - (p.leg.L.ankle.x - p.leg.R.ankle.x));
-      if (before && SIDES.every(([k]) => p.leg[k].ankle.distanceTo(before!.leg[k].ankle) > 0.0001)) says('both feet move at once');
-      if (p.at!.rack) {
-        if (bar.y - 0.0145 < SAFETY - 0.0005) says('the bar goes below the safety bars');
-        const held = Math.abs(bar.z - RACK_Z) < 0.001 && Math.abs(bar.y - HOOK) < 0.001 || Math.abs(bar.y - 0.0145 - SAFETY) < 0.001;
-        if (p.at!.free && !held) says('the hands are off the bar before the rack holds it');
-        if (bar.z > RACK_Z + 0.001) says('the bar goes through the uprights');
-        if (bar.z > RACK_Z - 0.03 && bar.y < HOOK - 0.001) says('the bar drops below the hooks');
+      if (wrong) shown = Math.max(shown, MISTAKES[s.title]?.much(F, p) ?? 0);
+      if (before && SIDES.every(([k]) => p.leg[k].ankle.distanceTo(before!.leg[k].ankle) > 0.0005)) says('both feet move at once');
+      const at = (h?: number) => h !== undefined && Math.abs(bar.y - h) < 0.001;
+      const held = (hook && bar.distanceTo(hook) < 0.0015) || at(safety === undefined ? undefined : safety + 0.0145) || at(floor);
+      if (p.at!.free && !held) says('the hands are off the bar before something holds it');
+      if (floor !== undefined && bar.y < floor - 0.001) says('the plates go through the floor');
+      if (p.at!.rack && hook) {
+        if (safety !== undefined && Math.abs(bar.z - hook.z) > 0.1 && bar.y - 0.0145 < safety - 0.0005) says('the bar goes below the safety bars');
+        const past = (bar.z - hook.z) * uprights;
+        if (past > 0.001) says('the bar goes through the uprights');
+        if (past > -0.03 && bar.y < hook.y - 0.001) says('the bar drops below the hooks');
+        // The lip in front of the hook stands 3 cm above the bar's middle.
+        if (past < -0.012 && past > -0.05 && bar.y < hook.y + 0.036) says('the bar goes through the lip of the hooks');
       }
       track.push([...Object.values(F).map((f) => f.o.clone()), bar.clone()]);
       before = p;
       if (i % 6) continue;
       rig.place(p, EYE); // the whole body only here: a pointer may sit on a muscle
-      const deep = p.at!.rack ? barDepth(rig, bar) : 0;
+      const deep = CLOSES_IN.includes(s.title) ? 0 : barDepth(rig, bar);
       if (deep > worst) worst = deep;
       // Every pointer must be inside the picture, on every size of phone.
       const spots = (s.marks?.(rig, t) ?? []).flatMap((m) => ('dot' in m || 'arrow' in m ? pointsOf(m) : []));
@@ -145,7 +164,7 @@ export function lessonProblems(l: Lesson): string[] {
       }
     }
     if (worst > 0) says(`the bar goes ${worst} mm into the body`);
-    if (caved < Infinity && caved > -0.05) says('the mistake does not show: the knees never come inside the feet');
+    if (s.badge && [...Array(Math.ceil(s.seconds * 10))].some((_, i) => s.badge!(i / 10) === 'Mistake') && shown < (MISTAKES[s.title]?.least ?? Infinity)) says('the mistake does not show');
     for (let i = 1; i < track.length; i++) track[i].forEach((q, j) => {
       if (q.distanceTo(track[i - 1][j]) * HZ > 3) says('something moves faster than 3 m/s');
       if (i > 1 && q.clone().addScaledVector(track[i - 1][j], -2).add(track[i - 2][j]).length() * HZ * HZ > 30) says('something jumps');

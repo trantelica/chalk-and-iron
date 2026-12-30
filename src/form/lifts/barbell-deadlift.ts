@@ -3,6 +3,16 @@ import { barbell, group } from '../gear';
 import { holding } from '../hinge';
 import type { Lift } from '../lift';
 
+/** The body at this depth. `barZ` is how near the ankles the bar may be; the legs push it further out. */
+export function pull(d: number, barZ = 0.082, shin = 9.5, thigh = 61) {
+  const u = Math.min(1, d / 0.62);
+  const legs = 1 - (1 - u) ** 1.7;
+  return holding({
+    half: 0.125, turnOut: 12, grip: 0.245, barZ, headUp: 0.35,
+    shin: lerp(shin, 1.5, 1 - (1 - Math.min(1, d / 0.45)) ** 2), thigh: lerp(thigh, 0, 0.62 * d + 0.38 * d * legs), ahead: lerp(0.032, -0.112, d ** 2.6),
+  });
+}
+
 export const lift: Lift = {
   name: 'Barbell Deadlift',
   title: 'Barbell deadlift',
@@ -26,14 +36,7 @@ export const lift: Lift = {
   lookFor: 'From the side, your back stays flat and the bar goes nearly straight up and down over the middle of your feet.',
   mistake: 'Rounding your lower back or yanking the bar. Pull your arms straight and get tight first, then push. If your back rounds, use less weight. Start light, and stop if you feel pain.',
 
-  pose(d) {
-    const u = Math.min(1, d / 0.62);
-    const legs = 1 - (1 - u) ** 1.7;
-    return holding({
-      half: 0.125, turnOut: 12, grip: 0.245, barZ: 0.082, headUp: 0.35,
-      shin: lerp(9.5, 1.5, 1 - (1 - Math.min(1, d / 0.45)) ** 2), thigh: lerp(61, 0, 0.62 * d + 0.38 * d * legs), ahead: lerp(0.032, -0.112, d ** 2.6),
-    });
-  },
+  pose: (d) => pull(d),
   gear(m) {
     const bar = barbell(m);
     return { root: group(bar.root), parts: { bar: bar.root }, move(p, _F, eye) { bar.root.position.copy(p.at!.bar); bar.see(eye); } };

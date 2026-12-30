@@ -37,6 +37,15 @@ export interface Lesson {
   name: string;
   /** The lift's muscles, with the lesson's own equipment. */
   lift: Lift;
+  /** Where the bar can rest, so where the hands may leave it. The checks read this; the drawing does not. */
+  rests: {
+    /** The bar's middle when it lies in the hooks, and which side of it the uprights are on: 1 in front of the lifter, -1 behind their head. */
+    hook?: Vector3; uprights?: 1 | -1;
+    /** The top of the safety bars. */
+    safety?: number;
+    /** The bar's height with its plates on the floor. */
+    floor?: number;
+  };
   steps: Step[];
 }
 
