@@ -1608,11 +1608,11 @@ A friend with a good connection was told that asking needs a connection. The liv
 
 **Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**.
 
-1. [ ] Open [`20261229000100_demo_requests.sql`](https://github.com/trantelica/chalk-and-iron/blob/main/supabase/migrations/20261229000100_demo_requests.sql), click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**. It should end with "Success. No rows returned".
-2. [ ] Click **New query** again, paste the line below, and click **Run**. It makes the database refresh its list, and should also say "Success".
+1. [x] (done, Nate, 29 Dec) Open [`20261229000100_demo_requests.sql`](https://github.com/trantelica/chalk-and-iron/blob/main/supabase/migrations/20261229000100_demo_requests.sql), click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**. It should end with "Success. No rows returned".
+2. [x] (done, Nate, 29 Dec) Click **New query** again, paste the line below, and click **Run**. It makes the database refresh its list, and should also say "Success".
 
 ```sql
 notify pgrst, 'reload schema';
 ```
 
-Report back "DI done", or the message the SQL Editor showed. The agent then checks the live database from outside with `npm run live-check`.
+Report back "DI done", or the message the SQL Editor showed. The agent then checks the live database from outside with `npm run live-check`. It passed on 29 Dec.
