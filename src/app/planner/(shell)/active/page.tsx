@@ -37,7 +37,7 @@ const toOverride = (o: Ovr): OverrideRow => ({
 // and rest can be overridden for that day only; an override shows the library
 // value beside it. A button sends the day to the phone.
 export default function Active() {
-  const { data, reload, showInPanel, view } = usePlanner();
+  const { data, reload, openPanel, view } = usePlanner();
   const sb = browserClient();
   const today = trainingDay(new Date(), data.timeZone);
   const [week, setWeek] = useState(1);
@@ -257,7 +257,7 @@ export default function Active() {
                             {/* A day swaps a cardio row only for another cardio exercise, and a lift for another lift (stage 5B). */}
                             <ExercisePicker label={`Exercise ${i + 1} for this day`} className={libEx ? 'ov-input' : undefined} value={r.exerciseId} onPick={(id) => change(r.id, 'exerciseId', id)}
                               options={data.exercises.filter((e) => (!e.archived_at || e.id === r.exerciseId) && !!e.is_cardio === !!r.cardio)} />
-                            <button className="btn small" onClick={() => showInPanel(r.exerciseId)}>Details</button>
+                            <button className="btn small" onClick={() => openPanel(r.exerciseId)}>Details</button>
                             </div>
                             {libEx && <div className="override-note">library: {libEx.name}</div>}
                           </td>

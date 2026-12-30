@@ -18,7 +18,7 @@ import { ShowUnitToggle } from '@/components/show-unit-toggle';
 // Section 10; confirmed by Nate, 20 Nov), and a whole finished workout can be
 // deleted (Nate, 26 Dec). Nothing else in History can be edited.
 export default function History() {
-  const { data, view, showInPanel, applyUnit } = usePlanner();
+  const { data, view, openPanel, applyUnit } = usePlanner();
   const sb = browserClient();
   const [list, setList] = useState<SessionData[] | null>(null);
   const [workout, setWorkout] = useState('');
@@ -109,7 +109,7 @@ export default function History() {
                       <td><button className="btn small" onClick={(e) => { e.stopPropagation(); toggle(); }}>{isOpen ? 'Close' : 'Open'}</button></td>
                     </tr>
                     {isOpen && (
-                      <tr className="detail-row"><td colSpan={7}><SessionDetail s={x} view={view} onDetails={showInPanel} apply={apply} onRemove={() => remove(x)} /></td></tr>
+                      <tr className="detail-row"><td colSpan={7}><SessionDetail s={x} view={view} onDetails={openPanel} apply={apply} onRemove={() => remove(x)} /></td></tr>
                     )}
                   </Fragment>
                 );

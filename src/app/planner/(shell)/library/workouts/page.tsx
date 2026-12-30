@@ -16,7 +16,7 @@ import { ExercisePicker } from '../../../exercise-picker';
 // equal in sets: changing one member's sets changes them all, and a row that
 // joins a superset takes its set count. Workouts are archived, never deleted.
 export default function Workouts() {
-  const { data, reload, showInPanel } = usePlanner();
+  const { data, reload, openPanel } = usePlanner();
   const sb = browserClient();
   const [sel, setSel] = useState<string | null>(null);
   const [msg, setMsg] = useState('');
@@ -139,7 +139,7 @@ export default function Workouts() {
                         <td>
                           <div className="row tight">
                           <ExercisePicker label={`Exercise ${i + 1}`} options={pickable.concat(ex && ex.archived_at ? [ex] : [])} value={r.exerciseId} onPick={(id) => changeExercise(i, id)} />
-                          <button className="btn small" onClick={() => showInPanel(r.exerciseId)}>Details</button>
+                          <button className="btn small" onClick={() => openPanel(r.exerciseId)}>Details</button>
                           </div>
                         </td>
                         {r.cardio ? (
