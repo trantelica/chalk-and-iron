@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 30 December 2026 (four guided lessons).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 30 December 2026 (all four guided lessons open to everyone).
 
 ## Now
 
@@ -15,7 +15,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Four guided lessons** (30 Dec): his yes to merge [#184](https://github.com/trantelica/chalk-and-iron/pull/184), then step DJ, his look at the three new lessons on his iPhone. After that, his yes to open them to everyone.
+- **The three new guided lessons, open to everyone** (30 Dec): his yes to merge the pull request that opens them. Step DJ passed.
 - **Ask for a demo** (29 Dec): the live database was missing step DF's table. Step DI put it there (Nate, 29 Dec) and `npm run live-check` passes. Step DG (`docs/SETUP.md` section 74) waits: it needs a friend to ask for one.
 - **The fresh check of items 7 to 12** (22 Dec): ready to accept, nothing must be fixed. Nate approved fixing both should-fix points (22 Dec): both are fixed in #153 (no database change, no check for Nate: step CW, none needed). Nate said yes to merge and **waived the second fresh check** of these fixes (22 Dec: "Yes, as recommended"), so **fix-order items 7 to 12 are accepted**. What comes next is Nate's call: the later ideas below.
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include what Nate and his friends have run into in real use, revising `docs/COACH_INSTRUCTIONS.md` now that Nate has used the coach for real, the later enhancements in `docs/SPEC.md` Section 10, and the open items below (several say "revisit after real use").
@@ -52,7 +52,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Decided, not yet built
 
 - **Form demos** (Nate, 28 Dec: plan agreed; stages 1 and 2 to be built together): an animated figure showing correct form for an exercise. Plan: `docs/FORM_DEMOS.md`.
-  - Guided lessons, a **Step by step** tab for four barbell lifts (Nate, 28 Dec; Section 7 of the plan, stage 6). The squat lesson is open to everyone. Every lesson must run 60 to 90 seconds (Nate, 29 Dec). The shorter squat lesson and the new bench press, deadlift and overhead press lessons passed the review (30 Dec) and are in [#184](https://github.com/trantelica/chalk-and-iron/pull/184). The three new ones open to the admin first: step DJ (`docs/SETUP.md` section 77) is Nate's look, after the merge.
+  - Guided lessons, a **Step by step** tab for four barbell lifts (Nate, 28 Dec; Section 7 of the plan, stage 6). Every lesson must run 60 to 90 seconds (Nate, 29 Dec). The shorter squat lesson and the new bench press, deadlift and overhead press lessons passed the review and are merged ([#184](https://github.com/trantelica/chalk-and-iron/pull/184), 30 Dec). Step DJ passed and Nate opened all four to everyone (30 Dec). Left to decide: whether to make more.
   - Stage 1, the foundation: merged (#171). The squat and the pulldown hold a passing review. The row passed too, after a second review (28 Dec).
   - Stage 2, the Show Me screen: merged (#173); step DC passed (Nate, 28 Dec). The buttons +0:15 and Skip rest are gone for everyone. The reviewer has seen all three lifts on the real screen.
   - The other 39 core lifts, in 13 batches (Section 9 of the plan): merged (#175 and #176). Nate looked at every lift in three sittings and approved them all (29 Dec). Steps DD (28 Dec) and DE (29 Dec) passed. All 42 are open to everyone (#178), so stage 4 is done.

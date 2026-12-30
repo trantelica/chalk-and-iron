@@ -1619,12 +1619,12 @@ Report back "DI done", or the message the SQL Editor showed. The agent then chec
 
 ## 77. Three more guided lessons (30 December 2026)
 
-Barbell Bench Press, Barbell Deadlift and Barbell Overhead Press get a **Step by step** tab, for you only until you say yes. The squat's lesson is shorter for everyone. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+Barbell Bench Press, Barbell Deadlift and Barbell Overhead Press get a **Step by step** tab. They were yours only until DJ passed; then you opened them to everyone. The squat's lesson is shorter for everyone. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
 
 ### DJ. On your iPhone, after the merge
 
-1. [ ] Open the app and start an ad-hoc workout with **Barbell Bench Press**, **Barbell Deadlift** and **Barbell Overhead Press**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, under a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
-2. [ ] Do the same for the other two.
+1. [x] (passed, Nate, 30 Dec) Open the app and start an ad-hoc workout with **Barbell Bench Press**, **Barbell Deadlift** and **Barbell Overhead Press**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, under a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [x] (passed, Nate, 30 Dec) Do the same for the other two.
 
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
