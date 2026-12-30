@@ -1,6 +1,6 @@
 // Ask for a demo: what the person reads, and the admin's cards.
 import { describe, expect, it } from 'vitest';
-import { askLine, askedText, demoCards, makeList, stillFor, type AskedDemo } from '@/rules/demo-requests';
+import { askLine, askedText, askProblem, demoCards, makeList, stillFor, type AskedDemo } from '@/rules/demo-requests';
 import { demoRequestPush } from '@/rules/notifications';
 
 const at = '2026-12-29T18:00:00Z';
@@ -21,6 +21,16 @@ it('a renamed exercise may ask again', () => {
   expect(stillFor(r, ' landmine  PRESS ')).toBe(r);
   expect(stillFor(r, 'Zercher Squat')).toBeNull();
   expect(stillFor(null, 'Zercher Squat')).toBeNull();
+});
+
+it('says there is no connection only when there is none', () => {
+  const failed = (status: number, code = '', message = 'x') => ({ status, error: { code, message } });
+  expect(askProblem(failed(0), true)).toBe('Asking for a demo needs a connection.');
+  // What the live database answered on 29 Dec, before it had the table.
+  for (const r of [failed(0), failed(404, 'PGRST205', "Could not find the table 'public.demo_requests' in the schema cache"), failed(404, 'PGRST202'), failed(401, 'PGRST303'), failed(500)]) {
+    expect(askProblem(r, false)).not.toMatch(/needs a connection|schema|PGRST/);
+  }
+  expect(askProblem(failed(404, 'P0002', 'This exercise is not in your account yet.'), false)).toBe('This exercise is not in your account yet.');
 });
 
 describe('the cards', () => {

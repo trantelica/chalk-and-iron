@@ -1599,3 +1599,20 @@ Show Me on Barbell Back Squat gets a second tab, **Step by step**. It was yours 
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
 Report back "DH passed", or say what you saw and on which step.
+
+## 76. Ask for a demo: put the missing table in place (29 December 2026)
+
+A friend with a good connection was told that asking needs a connection. The live database does not have what step DF adds, and the app blamed the connection. Running DF's file again puts it right. It only adds things, is safe to run again, and touches no workout or record.
+
+### DI. Supabase SQL Editor. It does not wait for a merge
+
+**Where:** open https://supabase.com/dashboard, click the project `chalk-and-iron`, then **SQL Editor** in the left-hand menu, then **New query**.
+
+1. [x] (done, Nate, 29 Dec) Open [`20261229000100_demo_requests.sql`](https://github.com/trantelica/chalk-and-iron/blob/main/supabase/migrations/20261229000100_demo_requests.sql), click **Copy raw file** (the two overlapping squares at the top right of the file), paste it into the new query, and click **Run**. It should end with "Success. No rows returned".
+2. [x] (done, Nate, 29 Dec) Click **New query** again, paste the line below, and click **Run**. It makes the database refresh its list, and should also say "Success".
+
+```sql
+notify pgrst, 'reload schema';
+```
+
+Report back "DI done", or the message the SQL Editor showed. The agent then checks the live database from outside with `npm run live-check`. It passed on 29 Dec.

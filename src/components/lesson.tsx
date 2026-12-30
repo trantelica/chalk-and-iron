@@ -10,9 +10,8 @@ import { LESSONS } from '@/form/lessons';
 import type { Slug } from '@/form/lifts';
 import type { View } from '@/form/lift';
 import type { Stage } from '@/form/stage';
+import { notLoaded } from '@/lib/online';
 import { openStage, reduceMotion } from './form-stage';
-
-const NO_SIGNAL = 'This needs a connection the first time. After that it works with no signal.';
 
 export function StepByStep({ slug, start, onStep }: { slug: Slug; start: number; onStep: (step: number, last: boolean) => void }) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
@@ -26,7 +25,7 @@ export function StepByStep({ slug, start, onStep }: { slug: Slug; start: number;
   }, [slug, tries]);
   if (lesson) return <Player lesson={lesson} start={Math.min(start, lesson.steps.length - 1)} onStep={onStep} />;
   if (!failed) return <div className="muted" role="status">Loading…</div>;
-  return <><div role="alert">{NO_SIGNAL}</div><button className="btn" onClick={() => setTries(tries + 1)}>Try again</button></>;
+  return <><div role="alert">{notLoaded('This lesson')}</div><button className="btn" onClick={() => setTries(tries + 1)}>Try again</button></>;
 }
 
 const GLIDE = 0.9; // seconds between one step's view and the next
@@ -160,7 +159,7 @@ function Player({ lesson, start, onStep }: { lesson: Lesson; start: number; onSt
         </div>
       ) : (
         <div role="alert">
-          {state === 'cannot' ? 'This browser can’t draw the figure. The written steps still work.' : 'The figure needs a connection the first time. The written steps still work.'}
+          {state === 'cannot' ? 'This browser can’t draw the figure. The written steps still work.' : `${notLoaded('The figure')} The written steps still work.`}
           {state === 'offline' && <div><button className="btn" onClick={() => { setState('loading'); setTries(tries + 1); }}>Try again</button></div>}
         </div>
       )}

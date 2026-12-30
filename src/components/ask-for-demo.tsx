@@ -4,9 +4,8 @@
 // needs a connection; nothing is kept on the phone to send later.
 import { useCallback, useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
-import { askedText, stillFor, type MyRequest } from '@/rules/demo-requests';
-
-const NO_SIGNAL = 'Asking for a demo needs a connection.';
+import { offline } from '@/lib/online';
+import { askedText, askProblem, stillFor, type MyRequest } from '@/rules/demo-requests';
 
 export function AskForDemo({ exerciseId, name }: { exerciseId: string; name: string }) {
   const sb = browserClient();
@@ -16,9 +15,11 @@ export function AskForDemo({ exerciseId, name }: { exerciseId: string; name: str
 
   const load = useCallback(async () => {
     setError('');
-    // No quiet retries: with no signal they would leave "Loading…" up for seven seconds.
-    const r = await sb.from('demo_requests').select('name, status, reason, created_at').eq('exercise_id', exerciseId).maybeSingle().retry(false);
-    if (r.error) { setError(NO_SIGNAL); return; }
+    // Our own single retry: the library's three would leave "Loading…" up for seven seconds with no signal.
+    const read = () => sb.from('demo_requests').select('name, status, reason, created_at').eq('exercise_id', exerciseId).maybeSingle().retry(false);
+    let r = await read();
+    if (r.error && r.status === 0 && !offline()) { await new Promise((go) => setTimeout(go, 800)); r = await read(); }
+    if (r.error) { console.error('demo_requests', r.status, r.error.code, r.error.message); setError(askProblem({ status: r.status, error: r.error }, offline())); return; }
     setAsked(stillFor(r.data as MyRequest | null, name));
   }, [sb, exerciseId, name]);
   useEffect(() => { void load(); }, [load]);
@@ -28,8 +29,7 @@ export function AskForDemo({ exerciseId, name }: { exerciseId: string; name: str
     setError('');
     const r = await sb.rpc('request_demo', { p_exercise: exerciseId });
     setBusy(false);
-    // A refusal from the account has a code and says why; with no connection there is none.
-    if (r.error) { setError(r.error.code ? r.error.message : NO_SIGNAL); return; }
+    if (r.error) { console.error('request_demo', r.status, r.error.code, r.error.message); setError(askProblem({ status: r.status, error: r.error }, offline())); return; }
     setAsked(r.data as MyRequest);
   }
 

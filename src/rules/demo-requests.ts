@@ -25,6 +25,19 @@ const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 
 /** A request counts only while the exercise still has the name it was asked under. */
 export const stillFor = (r: MyRequest | null, name: string): MyRequest | null => (r && same(r.name) === same(name) ? r : null);
 
+/**
+ * Why asking did not work, in plain words. "Needs a connection" is said only
+ * when the phone has none: a friend with a good connection was told so while
+ * the fault was ours (29 Dec 2026). `status` is 0 when no answer came at all.
+ * The two codes are request_demo's own refusals, already in plain words.
+ */
+export function askProblem(r: { status: number; error: { code?: string; message: string } }, offline: boolean): string {
+  if (offline) return 'Asking for a demo needs a connection.';
+  if (r.status === 0) return 'Your account did not answer. Check your connection, then try again.';
+  if (r.error.code === 'P0002' || r.error.code === '22023') return r.error.message;
+  return 'Something went wrong on our side. Your connection is fine. Try again later.';
+}
+
 /** What the exercise says once its demo has been asked for. */
 export function askedText(r: MyRequest): string {
   if (r.status === 'making') return 'This demo is being made.';

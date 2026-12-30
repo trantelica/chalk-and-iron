@@ -11,6 +11,7 @@ import { LESSONS, lessonFor } from '@/form/lessons';
 import { MUSCLE_LABEL, spread } from '@/form/labels';
 import type { Spot, Stage } from '@/form/stage';
 import { openStage, reduceMotion } from './form-stage';
+import { notLoaded } from '@/lib/online';
 import { StepByStep } from './lesson';
 
 /** Where someone was in a lesson, so that opening Show Me again in the same workout goes back there. */
@@ -85,7 +86,7 @@ function Demo({ slug }: { slug: keyof typeof DEMOS }) {
       <div className="display big">{DEMOS[slug].name}</div>
       {failed ? (
         <>
-          <div role="alert">This demo needs a connection the first time. After that it works with no signal.</div>
+          <div role="alert">{notLoaded('This demo')}</div>
           <button className="btn" onClick={() => setTries(tries + 1)}>Try again</button>
         </>
       ) : <div className="muted" role="status">Loading…</div>}
@@ -208,7 +209,7 @@ function Playing({ lift }: { lift: Lift }) {
             </div>
           ) : (
             <div role="alert">
-              {state === 'cannot' ? 'This browser can’t draw the figure. The written steps still work.' : 'The figure needs a connection the first time. The written steps still work.'}
+              {state === 'cannot' ? 'This browser can’t draw the figure. The written steps still work.' : `${notLoaded('The figure')} The written steps still work.`}
               {state === 'offline' && <div><button className="btn" onClick={() => { setState('loading'); setTries(tries + 1); }}>Try again</button></div>}
             </div>
           )}

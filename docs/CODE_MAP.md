@@ -69,4 +69,5 @@ The plan, the gates and the builder's guide: `docs/FORM_DEMOS.md`. How the scree
 - Database tests on a local in-memory Postgres (also in `npm test`): `tests/db/`.
 - Database and account tests on Supabase's own local version (`npm run test:supabase`): `tests/supabase/`.
 - Browser tests in a test browser (`npm run test:browser`): `tests/browser/`.
+- Whether the live database has every migration, asked from outside: `npm run live-check` (`scripts/live-check.mjs`).
 - Automatic checks that run before the unit tests: `scripts/check-no-hardcoded-style.mjs`, `scripts/check-no-llm.mjs`; after the build: `scripts/check-guides-traced.mjs`. The order is in `.github/workflows/test.yml`.
