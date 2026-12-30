@@ -1,4 +1,5 @@
 'use client';
+import { usePathname } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
 import { readAllRows } from '@/lib/paged';
@@ -57,6 +58,10 @@ interface Ctx {
   /** An exercise shown in the exercise panel wherever it appears. */
   panelId: string | null;
   showInPanel: (id: string | null) => void;
+  /** Details was pressed on this page, so where no panel stands beside the page it opens over it. */
+  panelOpen: boolean;
+  /** Shows an exercise and opens the panel over the page if it has to; also closes it again (null). */
+  openPanel: (id: string | null) => void;
   isAdmin: boolean;
 }
 
@@ -82,6 +87,11 @@ export function PlannerProvider({ children, isAdmin = false }: { children: React
   const [error, setError] = useState('');
   const [view, setAccountUnit] = useState<ViewUnit>('lb');
   const [panelId, setPanelId] = useState<string | null>(null);
+  // Kept with the page it was opened on, so it never follows the person to another page.
+  const path = usePathname();
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  useEffect(() => { setOpenOn(null); }, [path]);
+  const openPanel = useCallback((id: string | null) => { if (id) setPanelId(id); setOpenOn(id ? path : null); }, [path]);
 
   const [reads] = useState(() => new PlannerReads());
   const userId = useRef('');
@@ -146,7 +156,7 @@ export function PlannerProvider({ children, isAdmin = false }: { children: React
   useEffect(() => { void read(); }, [read]);
   const applyUnit = useCallback((u: ViewUnit) => { reads.setHere('profile'); setAccountUnit(u); }, [reads]);
 
-  const value = useMemo<Ctx>(() => ({ data, error, reload, view, applyUnit, panelId, showInPanel: setPanelId, isAdmin }), [data, error, reload, view, applyUnit, panelId]);
+  const value = useMemo<Ctx>(() => ({ data, error, reload, view, applyUnit, panelId, showInPanel: setPanelId, panelOpen: openOn === path, openPanel, isAdmin }), [data, error, reload, view, applyUnit, panelId, openOn, path, openPanel, isAdmin]);
   return <PlannerCtx.Provider value={value}>{children}</PlannerCtx.Provider>;
 }
 

@@ -8,6 +8,7 @@ import type { ListName } from '@/lib/planner-reads';
 import { plainError, usePlanner, type Ex, type Term } from '../../../planner-data';
 import { NumCell, TextCell } from '../../../fields';
 import { Heart } from '@/components/heart';
+import { ExercisePanel } from '../../../exercise-panel';
 import { NEW_TERM, addTermInPlace } from '../../../new-term';
 
 type Tier = 'bodyweight' | 'basic_gym' | 'full_gym';
@@ -18,7 +19,7 @@ const TIERS: [Tier, string][] = [['bodyweight', 'Bodyweight swap'], ['basic_gym'
 // missing fields is flagged Incomplete with the empty fields shown, and the
 // flag never blocks its use. Exercises are archived, never deleted.
 export default function Exercises() {
-  const { data, reload, showInPanel } = usePlanner();
+  const { data, reload, showInPanel, openPanel } = usePlanner();
   const sb = browserClient();
   const [msg, setMsg] = useState('');
   const [q, setQ] = useState('');
@@ -74,11 +75,11 @@ export default function Exercises() {
   }
 
   const latest = useRef<RowActions>(null!);
-  useLayoutEffect(() => { latest.current = { update, newTermFor, rename, saveAlt, archive, showInPanel }; });
+  useLayoutEffect(() => { latest.current = { update, newTermFor, rename, saveAlt, archive, openPanel }; });
   const [act] = useState<RowActions>(() => ({
     update: (id, patch) => latest.current.update(id, patch), newTermFor: (x, kind) => latest.current.newTermFor(x, kind),
     rename: (x, name) => latest.current.rename(x, name), saveAlt: (x, tier, name) => latest.current.saveAlt(x, tier, name),
-    archive: (x, on) => latest.current.archive(x, on), showInPanel: (id) => latest.current.showInPanel(id),
+    archive: (x, on) => latest.current.archive(x, on), openPanel: (id) => latest.current.openPanel(id),
   }));
   const altNames = useMemo(() => new Map(data.alternates.map((a) => [`${a.exercise_id} ${a.tier}`, a.name])), [data.alternates]);
 
@@ -109,6 +110,7 @@ export default function Exercises() {
         </table>
       </div>
       <div className="muted">Renaming keeps all history. Work and rest seconds set each exercise&apos;s time budget. The load count is how many times the logged weight is moved in one rep (2 for a pair of dumbbells).</div>
+      <ExercisePanel beside={false} />
     </>
   );
 }
@@ -117,7 +119,7 @@ export default function Exercises() {
 interface RowActions {
   update: (id: string, patch: Record<string, unknown>) => Promise<void>; newTermFor: (x: Ex, kind: Term['kind']) => Promise<void>;
   rename: (x: Ex, name: string) => Promise<void>; saveAlt: (x: Ex, tier: Tier, name: string) => Promise<void>;
-  archive: (x: Ex, on: boolean) => Promise<void>; showInPanel: (id: string) => void;
+  archive: (x: Ex, on: boolean) => Promise<void>; openPanel: (id: string) => void;
 }
 
 // One exercise. Redrawn only when something it shows changes: with 240 exercises, redrawing every
@@ -132,7 +134,10 @@ const ExerciseRow = memo(function ExerciseRow({ x, terms, like, bodyweight, basi
   return (
     <tr key={x.id} className={x.archived_at ? 'archived-row' : undefined}>
       <td>
-        <TextCell value={x.name} label={`Name of ${x.name}`} width={200} onSave={(v) => act.rename(x, v)} />
+        <div className="row tight">
+          <TextCell value={x.name} label={`Name of ${x.name}`} width={200} onSave={(v) => act.rename(x, v)} />
+          <button className="btn small" onClick={() => act.openPanel(x.id)}>Details</button>
+        </div>
         <div className="row tight">
           {x.is_cardio && <span className="tag"><Heart /> Cardio</span>}
           {x.archived_at && <span className="tag">Archived</span>}
@@ -186,7 +191,6 @@ const ExerciseRow = memo(function ExerciseRow({ x, terms, like, bodyweight, basi
       ))}
       <td>
         <div className="row tight">
-          <button className="btn small" onClick={() => act.showInPanel(x.id)}>Details</button>
           <button className="btn small" onClick={() => act.archive(x, !x.archived_at)}>{x.archived_at ? 'Restore' : 'Archive'}</button>
         </div>
         {miss.length > 0 && <div className="muted">Empty: {miss.join(', ')}</div>}

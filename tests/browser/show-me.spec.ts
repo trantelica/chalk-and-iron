@@ -115,6 +115,52 @@ test('an exercise with no reviewed demo says so, and cardio has no button', asyn
   await expect(button(page)).toHaveCount(0);
 });
 
+test('the planner: Details opens the exercise and its Show Me from every list, on a phone and on a computer', async ({ page }) => {
+  test.setTimeout(150000); // four demos, each drawn in software
+  const id = await person(page, 'Planner Pip', false);
+  const w = (await sql<{ id: string }>(`insert into public.workouts (user_id, name) values ($1, 'Push Day') returning id`, [id]))[0].id;
+  await sql(`insert into public.workout_items (user_id, workout_id, position, exercise_id, sets, reps)
+    select $1, $2, 0, id, 3, 8 from public.exercises where user_id = $1 and name = 'Barbell Bench Press'`, [id, w]);
+  const sheet = page.getByRole('dialog', { name: 'Details: Barbell Bench Press' });
+  const plays = async () => {
+    await button(page).click();
+    await expect(screen(page).locator('.show-figure canvas')).toBeVisible({ timeout: 30000 });
+    // Escape closes one thing at a time: Show Me, and what is under it stays.
+    await page.keyboard.press('Escape');
+    await expect(screen(page)).toHaveCount(0);
+  };
+  for (const size of [{ width: 393, height: 759 }, { width: 1280, height: 800 }]) {
+    await page.setViewportSize(size);
+    // Library, Exercises: over the page on any screen, and back to the same row.
+    await page.goto('/planner/library/exercises');
+    const details = page.locator('tr', { has: page.getByLabel('Name of Barbell Bench Press', { exact: true }) }).getByRole('button', { name: 'Details' });
+    await details.click();
+    await expect(sheet).toBeInViewport();
+    await plays();
+    await expect(sheet).toBeVisible();
+    // A swap opens in its place.
+    await sheet.getByRole('button', { name: 'Dumbbell Bench Press' }).click();
+    await expect(page.getByRole('dialog', { name: 'Details: Dumbbell Bench Press' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(details).toBeInViewport();
+
+    // Library, Workouts: over the page on a phone, beside it on a computer.
+    await page.goto('/planner/library/workouts');
+    await page.getByRole('button', { name: 'Details' }).first().click();
+    if (size.width < 900) {
+      await expect(sheet).toBeInViewport();
+      await plays();
+      await sheet.getByRole('button', { name: 'Close' }).click();
+      await expect(sheet).toHaveCount(0);
+    } else {
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page.getByLabel('Exercise panel').locator('.big-name')).toContainText('Barbell Bench Press');
+      await plays();
+    }
+  }
+});
+
 test('no signal: a demo opened before still plays, and one never opened says what it needs', async ({ page, context }) => {
   await person(page, 'Offline Oda', true);
   await start(page, 'Barbell Back Squat');

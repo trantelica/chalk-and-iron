@@ -339,6 +339,8 @@ th { color: var(--muted-text); font-size: 12px; letter-spacing: 1px; text-transf
 .flag { border-color: var(--accent) !important; border-width: 2px !important; }
 .archived-row { opacity: 0.6; }
 .ex-panel { position: sticky; top: 12px; }
+.ex-over:focus { outline: none; }
+.ex-over .show-me-btn { min-height: 44px; }
 .big-name { font-size: 22px; line-height: 28px; }
 .link { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; text-align: left; }
 .btn.small-primary { min-height: 40px; font-size: 15px; }
