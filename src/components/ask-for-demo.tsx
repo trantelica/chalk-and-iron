@@ -16,7 +16,8 @@ export function AskForDemo({ exerciseId, name }: { exerciseId: string; name: str
 
   const load = useCallback(async () => {
     setError('');
-    const r = await sb.from('demo_requests').select('name, status, reason, created_at').eq('exercise_id', exerciseId).maybeSingle();
+    // No quiet retries: with no signal they would leave "Loading…" up for seven seconds.
+    const r = await sb.from('demo_requests').select('name, status, reason, created_at').eq('exercise_id', exerciseId).maybeSingle().retry(false);
     if (r.error) { setError(NO_SIGNAL); return; }
     setAsked(stillFor(r.data as MyRequest | null, name));
   }, [sb, exerciseId, name]);

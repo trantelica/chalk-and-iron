@@ -36,12 +36,13 @@ test('a friend asks, the admin says make it, then declines, and the friend sees 
   await link.click();
   await admin.waitForURL('**/planner/admin');
   const requests = admin.getByRole('region', { name: 'Demo requests' });
-  const card = requests.locator('.panel').filter({ hasText: name }).filter({ has: admin.getByRole('button', { name: 'Make it' }) });
+  const card = requests.locator('.panel').filter({ hasText: name }).filter({ hasNotText: 'To make' });
   await expect(card).toContainText(`Asking Amy, ${friend}`);
   await expect(card).toContainText('Barbell · Back');
   await card.getByRole('button', { name: 'Make it' }).click();
   const back = requests.getByRole('button', { name: `Put back ${name}` });
   await expect(back).toBeVisible();
+  await expect(card).toHaveCount(0);
 
   // Opened again, the exercise shows the answer.
   const reopen = async () => { await page.keyboard.press('Escape'); await expect(screen(page)).toHaveCount(0); await showMe(page).click(); };
