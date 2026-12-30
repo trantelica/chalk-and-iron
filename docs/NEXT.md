@@ -15,7 +15,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Ask for a demo does not work on the live app** (29 Dec): the live database is missing step DF's table. Nate runs step DI (`docs/SETUP.md` section 76); the agent then runs `npm run live-check`, which must pass. Step DG (section 74) follows, and needs a friend to ask for one.
+- **Ask for a demo** (29 Dec): the live database was missing step DF's table. Step DI put it there (Nate, 29 Dec) and `npm run live-check` passes. Step DG (`docs/SETUP.md` section 74) waits: it needs a friend to ask for one.
 - **The fresh check of items 7 to 12** (22 Dec): ready to accept, nothing must be fixed. Nate approved fixing both should-fix points (22 Dec): both are fixed in #153 (no database change, no check for Nate: step CW, none needed). Nate said yes to merge and **waived the second fresh check** of these fixes (22 Dec: "Yes, as recommended"), so **fix-order items 7 to 12 are accepted**. What comes next is Nate's call: the later ideas below.
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include what Nate and his friends have run into in real use, revising `docs/COACH_INSTRUCTIONS.md` now that Nate has used the coach for real, the later enhancements in `docs/SPEC.md` Section 10, and the open items below (several say "revisit after real use").
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
