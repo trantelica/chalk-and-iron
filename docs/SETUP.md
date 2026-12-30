@@ -1587,3 +1587,15 @@ Your own requests do not notify you, so this needs a friend.
 1. [ ] Ask a friend to open **Show Me** on any exercise with no demo and tap **Ask for a demo**. **Passes:** your iPhone shows "Demo request:" and the exercise's name, and tapping it opens the Admin page with their card at the top.
 
 Report back "DG passed", or say what you saw.
+
+## 75. The guided squat lesson (29 December 2026)
+
+Show Me on Barbell Back Squat gets a second tab, **Step by step**. Only you see it for now. The automatic tests cover the steps, coming back to the same step, no signal and no scrolling. There is no database change.
+
+### DH. On your iPhone, after the merge
+
+1. [ ] Open the app, start an ad-hoc workout with **Barbell Back Squat**, tap **Start exercise**, then **Show Me**, then **Step by step**. Let it run to the end, about two minutes. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never squatted.
+
+When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
+
+Report back "DH passed", or say what you saw and on which step.

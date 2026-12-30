@@ -1,0 +1,16 @@
+// The guided lessons, and who may see each. A lesson has a release of its own,
+// apart from its lift's demo, and never opens wider than the demo does
+// (tests/form/lessons.test.ts).
+import type { Lesson } from '../lesson';
+import { demoFor, type Release, type Slug } from '../lifts';
+
+export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promise<{ lesson: Lesson }> }>> = {
+  'barbell-back-squat': { release: 'admin', load: () => import('./barbell-back-squat') },
+};
+
+/** Whether this person gets the Step by step tab on this exercise. */
+export function lessonFor(name: string, admin: boolean): Slug | null {
+  const slug = demoFor(name, admin);
+  const release = slug && LESSONS[slug]?.release;
+  return release === 'everyone' || (admin && release === 'admin') ? slug : null;
+}

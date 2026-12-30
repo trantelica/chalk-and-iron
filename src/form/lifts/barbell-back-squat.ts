@@ -5,6 +5,7 @@ import type { Lift } from '../lift';
 export const lift: Lift = {
   name: 'Barbell Back Squat',
   title: 'Barbell back squat',
+  note: 'Squat inside a rack, with its safety bars just below the lowest point the bar reaches.',
   main: ['quads', 'glutes'],
   help: ['adductors', 'lower back'],
   steady: ['lower back'],

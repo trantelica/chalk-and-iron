@@ -4,8 +4,9 @@ import {
   type Vector3,
 } from 'three';
 import type { Muscle } from './body';
-import { STAND, V, at, rad } from './figure';
+import { STAND, V, at, rad, type Pose } from './figure';
 import { mesh, type Materials } from './gear';
+import { aim } from './lesson';
 import type { Lift, View } from './lift';
 import { Rig } from './rig';
 
@@ -99,17 +100,15 @@ export class Stage {
     this.cam.aspect = w / h;
   }
   private aim(zoom: number): Vector3 {
-    const { az, el, dist, at: c } = this.view;
-    const D = dist * zoom;
-    this.cam.position.set(c[0] + D * Math.sin(rad(az)) * Math.cos(rad(el)), c[1] + D * Math.sin(rad(el)), c[2] + D * Math.cos(rad(az)) * Math.cos(rad(el)));
-    this.cam.lookAt(...c);
-    this.cam.updateProjectionMatrix();
-    this.lamps.rotation.y = rad(az); // the light follows the viewer, so no side is ever dark
-    return this.cam.position;
+    this.lamps.rotation.y = rad(this.view.az); // the light follows the viewer, so no side is ever dark
+    return aim(this.cam, this.view, zoom);
   }
   draw(depth: number, zoom = 1): void {
-    if (!this.lift) return;
-    this.rig.place(this.lift.pose(depth), this.aim(zoom));
+    if (this.lift) this.show(this.lift.pose(depth), zoom);
+  }
+  /** Draws one pose, with the equipment of the lift that is loaded. */
+  show(p: Pose, zoom = 1): void {
+    this.rig.place(p, this.aim(zoom));
     this.gl.render(this.world, this.cam);
   }
   /**

@@ -1,6 +1,6 @@
 // The posed lifter with the equipment, but no screen: the stage draws it and
 // the checks measure it, so what is measured is what is shown.
-import { Group, Matrix4, Mesh, Quaternion, SphereGeometry, type Vector3 } from 'three';
+import { Group, Matrix4, Mesh, Quaternion, SphereGeometry, Vector3 } from 'three';
 import { makeTubes, type Muscle, type Tube } from './body';
 import { SIDES, STAND, V, at, gripOf, skeleton, type Frame, type Frames, type Pose, type Side } from './figure';
 import { Hand, mesh, type Gear, type Materials } from './gear';
@@ -46,6 +46,7 @@ export class Rig {
   place(p: Pose, eye?: Vector3): void {
     const F = (this.F = skeleton(p));
     for (const t of this.tubes) t.update(F);
+    if (p.brace) this.fill(p.brace);
     this.skull.position.copy(at(F.H, 0, 0.148, 0.01));
     this.skull.quaternion.copy(turnOf(F.H));
     for (const [k, s] of SIDES) {
@@ -61,6 +62,23 @@ export class Rig {
       else hand.set(w.o, V(0, 0, 1), w.y, V(s, 0, 0), false); // neutral: thumb forward, palm toward the body
     }
     if (eye) this.gear?.move(p, F, eye);
+  }
+  /** The middle filling with air: the trunk widens all the way around, not only in front. */
+  private fill(much: number): void {
+    const { P } = this.F;
+    const v = new Vector3();
+    for (const t of this.tubes) {
+      if (!['hips', 'abs', 'obliques', 'lower back'].includes(t.part)) continue;
+      const a = t.mesh.geometry.attributes.position;
+      for (let i = 0; i < a.count; i++) {
+        v.set(a.getX(i), a.getY(i), a.getZ(i)).sub(P.o);
+        const wider = Math.exp(-(((v.dot(P.y) - 0.15) / 0.085) ** 2)) * 0.075 * much;
+        const [side, deep] = [v.dot(P.x), v.dot(P.z)];
+        v.addScaledVector(P.x, side * wider).addScaledVector(P.z, deep * wider).add(P.o);
+        a.setXYZ(i, v.x, v.y, v.z);
+      }
+      a.needsUpdate = true;
+    }
   }
   dispose(): void {
     for (const root of [this.body, this.gear?.root]) root?.traverse((o) => { (o as Mesh).geometry?.dispose(); });

@@ -125,9 +125,10 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "rounds": 3,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
@@ -211,11 +212,18 @@
         "point": "Preference: the front view cuts off the tips of the bar",
         "outcome": "kept by agreement",
         "how": "Seen on the real screen in the row's second review; the plates, grip and body all show"
+      },
+      {
+        "id": "QL",
+        "severity": "Minor",
+        "point": "Nothing on the screen mentions the rack or the safety bars",
+        "outcome": "changed",
+        "how": "One line under the name. The reviewer judged it on the real screen, 29 Dec: accurate, kept as written"
       }
     ],
     "verdict": "pass",
     "reason": "Pass for motion and sequencing, on the video of the sample page. The drawing in the app is the same to the millimeter.",
-    "words": "efba034639785dd7cc6e2b68b684b7952456a8e7da92982677f45376ac83536d"
+    "words": "0dd1385bb95a06f5b488658c3dd904775f4fcf2e0796b6cbf16c328e3c5ec0cc"
   },
   "nate": {
     "openToEveryone": "2026-12-29"

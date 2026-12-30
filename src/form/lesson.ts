@@ -1,0 +1,70 @@
+// A guided lesson (docs/FORM_DEMOS.md Section 7): one lift taught a step at a
+// time on the same live figure, with pointers. Pure recipe and math, so the
+// checks in tests/form can run a lesson with no screen. Changing any of it
+// after its review sends it back to review.
+import { PerspectiveCamera, type Vector3 } from 'three';
+import { SIDES, rad, type Pose } from './figure';
+import type { Lift, View } from './lift';
+import type { Rig } from './rig';
+
+/** Something drawn over the figure. Every point is a place on the body or the equipment, so nothing floats. */
+export type Mark =
+  /** A spot, and its name if it has one: written to one side, `dy` pixels lower. */
+  | { dot: Vector3; label?: string; side?: 1 | -1; dy?: number }
+  | { line: Vector3[]; dash?: boolean; label?: string; /** An arrowhead at its end. */ end?: boolean; /** How far above the line its label sits. */ up?: number }
+  | { ring: Vector3; r: number; bad?: boolean }
+  | { arrow: [Vector3, Vector3] };
+
+export interface Step {
+  title: string;
+  text: string;
+  /** How long it plays before the lesson moves on. */
+  seconds: number;
+  /** The moment that shows the point best: what someone with Reduce Motion sees. */
+  still: number;
+  view: View;
+  /** A second view, the second it starts to move there and, if it comes back, the second it starts to. */
+  then?: { view: View; from: number; until?: number };
+  pose(t: number): Pose;
+  /** The spoken part of the rep, for a step that plays whole reps. */
+  caption?(t: number): string;
+  badge?(t: number): 'Mistake' | 'Correct' | 'Stuck' | null;
+  marks?(rig: Rig, t: number): Mark[];
+}
+
+export interface Lesson {
+  /** Its lift's name in the starter library, exactly. */
+  name: string;
+  /** The lift's muscles, with the lesson's own equipment. */
+  lift: Lift;
+  steps: Step[];
+}
+
+export const smooth = (u: number) => { const x = Math.min(1, Math.max(0, u)); return x * x * (3 - 2 * x); };
+const mix = (a: number, b: number, u: number) => a + (b - a) * u;
+export const between = (a: View, b: View, u: number): View => ({ az: mix(a.az, b.az, u), el: mix(a.el, b.el, u), dist: mix(a.dist, b.dist, u), at: b.at.map((y, i) => mix(a.at[i], y, u)) as View['at'] });
+
+/** Where a step is seen from at this moment. */
+export const viewAt = (s: Step, t: number): View => (s.then ? between(s.view, s.then.view, smooth(t - s.then.from) * (1 - smooth(t - (s.then.until ?? Infinity)))) : { ...s.view });
+/** The same view, turned to the nearest way round from another. */
+export function nearest(from: View, to: View): View { return { ...from, az: to.az + ((((from.az - to.az) % 360) + 540) % 360) - 180 }; }
+
+/** Stands the camera where the view says. `zoom` above 1 steps back, for a narrow or a very wide box. */
+export function aim(cam: PerspectiveCamera, v: View, zoom: number): Vector3 {
+  const D = v.dist * zoom;
+  const c = v.at;
+  cam.position.set(c[0] + D * Math.sin(rad(v.az)) * Math.cos(rad(v.el)), c[1] + D * Math.sin(rad(v.el)), c[2] + D * Math.cos(rad(v.az)) * Math.cos(rad(v.el)));
+  cam.lookAt(...c);
+  cam.updateProjectionMatrix();
+  return cam.position;
+}
+/** How far back to stand for a box this shape. */
+export const zoomFor = (aspect: number) => Math.max(1, 0.92 / aspect);
+
+/** Everything about one arm and leg, moved together. */
+export function shifted(p: Pose, by: Vector3): Pose {
+  p.hip.add(by);
+  for (const v of Object.values(p.at ?? {})) v.add(by);
+  for (const [k] of SIDES) { p.arm[k].hand.add(by); p.arm[k].elbow?.add(by); p.leg[k].ankle.add(by); p.leg[k].knee?.add(by); }
+  return p;
+}

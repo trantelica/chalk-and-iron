@@ -1677,7 +1677,7 @@ Nate's yes, 28 Dec: he wants to see when each account was last used, and simple 
 The plan, the review and the builder's guide are in `docs/FORM_DEMOS.md`; this is how the screen works. No database change.
 
 - **Who sees it.** `src/form/lifts/index.ts` holds each lift's release: `draft` (nobody), `admin`, `everyone`. All 42 lifts are open to everyone (29 Dec), so everyone has the button (`showMeOffered`); a new lift starts again at `draft`, then `admin`. The workout page reads `is_admin` on the server and it travels with the kept page, so it also works offline.
-- **Which demo.** `demoFor` accepts only the very same name for now. Likely matches come in stage 3.
+- **Which demo.** `demoFor` accepts only the very same name. An exercise with any other name asks for its own (Section 19); the app does not suggest lookalikes (Nate, 29 Dec).
 - **The screen** (`src/components/show-me.tsx`) is a sheet over the workout or the planner, so the workout and its rest timer carry on, and the "Rest over" banner shows above it. The clock of the rep lives outside React; only a change of phase redraws the words. It stops drawing when the figure is scrolled out of view.
 - **One 3D stage for each opening.** The moving figure and the muscle map share it, and it is ended on closing, because a phone allows only a few.
 - **Loading and offline.** The 3D code and the lift load on opening. They are ordinary app files, so the service worker keeps them (Section 6) and a demo opened once works with no signal. If they cannot load, the screen says so and offers Try again. If the browser cannot draw 3D, the written steps stay.
@@ -1685,7 +1685,11 @@ The plan, the review and the builder's guide are in `docs/FORM_DEMOS.md`; this i
 - **Lines and views a lift may add** (28 Dec, `src/form/lift.ts`): `note` under the name, `mapNote` under the muscle map, and close-up views, which bring the camera nearer. "Start easy. Stop if you feel pain." stands above the steps on every lift. The map grows so that no muscle's name is cut off, and two lines never cross. A machine part between the eye and the body turns to glass (`nearGlass` in `gear.ts`).
 - **Reduce Motion:** it starts still. The person moves the slider, or presses Play.
 - **The dial row it sits in** (Nate, 28 Dec). `DialView` in `workout-app.tsx` draws the exercise clock twice, in two colors, each copy clipped to one side of the fill's edge, and the rest in a tab on the ring. Budget and Last time sit beside the dial, which saves a row.
-- Tests: `tests/form/show-me.test.ts`, `tests/browser/show-me.spec.ts`. `tests/form/lab/screen.html` shows the same screen outside the app, for recordings.
+- **Step by step** (29 Dec): a second tab for a lift with a guided lesson, first the squat's. `src/form/lessons/index.ts` holds each lesson's own release (`draft`, `admin`, `everyone`), and a test stops it from opening wider than its lift. The lesson file loads when Show Me opens, so it works with no signal afterwards.
+  - The player fills the height that is left, so the lesson never scrolls. Its clock moves on by itself, waits while the person turns the figure, and fades instead of turning when two views are more than 80 degrees apart or the rack comes or goes. Pointers are drawn over the figure from its real joints at every frame.
+  - The step is kept on the phone with the workout's id (`lesson` in `src/lib/phone-store.ts`), so another workout starts afresh. It is never sent to the server. The last step clears it. In the planner nothing is kept.
+  - Reduce Motion: each step stands still at its chosen moment; Next moves on; Play plays that step.
+- Tests: `tests/form/show-me.test.ts`, `tests/form/lessons.test.ts`, `tests/browser/show-me.spec.ts`. `tests/form/lab/screen.html` shows the same screen outside the app, for recordings.
 
 ## 19. Ask for a demo (29 Dec 2026)
 

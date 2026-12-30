@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 29 December 2026 (form demos open to everyone).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 29 December 2026 (the guided squat lesson).
 
 ## Now
 
@@ -51,11 +51,11 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 ## Decided, not yet built
 
 - **Form demos** (Nate, 28 Dec: plan agreed; stages 1 and 2 to be built together): an animated figure showing correct form for an exercise. Plan: `docs/FORM_DEMOS.md`.
-  - Guided lessons, a **Step by step** tab for four barbell lifts: plan agreed (Nate, 28 Dec), nothing built. It starts after demos open to friends (Section 7 of the plan, stage 6).
+  - Guided lessons, a **Step by step** tab for four barbell lifts: plan agreed (Nate, 28 Dec; Section 7 of the plan, stage 6). The tab and the squat lesson are built and passed the review (29 Dec), open to the admin only; step DH is Nate's look on his iPhone. Then: someone new to squats tries it, Nate decides whether to open it to friends, and the other three lessons follow.
   - Stage 1, the foundation: merged (#171). The squat and the pulldown hold a passing review. The row passed too, after a second review (28 Dec).
   - Stage 2, the Show Me screen: merged (#173); step DC passed (Nate, 28 Dec). The buttons +0:15 and Skip rest are gone for everyone. The reviewer has seen all three lifts on the real screen.
   - The other 39 core lifts, in 13 batches (Section 9 of the plan): merged (#175 and #176). Nate looked at every lift in three sittings and approved them all (29 Dec). Steps DD (28 Dec) and DE (29 Dec) passed. All 42 are open to everyone (#178), so stage 4 is done.
-  - **Ask for a demo** (Nate, 29 Dec), the first part of stage 3: merged (#179), step DF done; step DG waits ("Waiting on Nate"). The second part, suggesting likely matches (a friend's "Back Squat" finding Barbell Back Squat) and saving the person's choice, is not built.
+  - **Ask for a demo** (Nate, 29 Dec), stage 3: merged (#179), step DF done; step DG waits ("Waiting on Nate"). Suggesting likely matches is dropped (Nate, 29 Dec): a request belongs to its exercise, and the demo made from it goes there (Section 5 of the plan).
   - Later improvements, not blocking: a view that shows the leg press catches locked and then released (the demo is one repeating rep and cannot show a second state), and a check that measures a bar against the whole area it may rest on instead of one body part at a time. From the second review (29 Dec): a separate drawing of the rack setup for the lifts that start from a rack (a rack drawn into the overhead press hid the lifter), and a link from the moving figure to the setup words. From the third (29 Dec): the closed fingers are the same shape on both hands, so a right hand's slightly shorter little finger (about 3 mm) is on the thumb side; changing it would alter every lift; and a rounded bend where a rope leaves the fist, for all the rope lifts.
 - **Fix order from the 17 Dec review** (four reviews: code, documents, speed, use; Nate agreed the order, 17 Dec). One pull request each, Nate's go-ahead before each:
   - How this list runs (Nate, 18 Dec): one item open at a time; the next starts only when the current one is merged and its iPhone checks pass. A fault found in work just built is fixed inside that item before moving on (for example 3c, below). A new idea is written into this list at a place Nate approves and is not started right away (for example item 7).

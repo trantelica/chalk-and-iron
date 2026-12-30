@@ -68,25 +68,22 @@ Rules that keep it honest:
 
 ## 5. "New" exercises
 
-### How the app finds the right demo
+### How an exercise gets its demo
 
-1. **Same name: linked automatically.** The app already compares names in a way that ignores word order, capitals, plurals and common short forms. "Seated Cable Row" finds Cable Seated Row, and "Barbell RDL" finds Barbell Romanian Deadlift. If the exercise's equipment disagrees with the demo's, the app asks instead.
-2. **Close name: the person chooses.** The app offers up to three likely lifts and **None of these**. Nothing is linked until they tap.
-3. **No match: no demo.** The exercise shows what decision 2 (Section 1) says.
+Simplified by Nate, 29 Dec: "the demo request should be attached to the specific exercise and not a separate search experience". The earlier plan, where the app suggested likely lifts and the person picked one, is dropped.
 
-The screen always names the lift being shown ("Showing: Barbell Bench Press"), so a wrong link is easy to spot, with **Not this lift?** beside it.
-
-*A small test of this (28 Dec):* 24 made-up names were tried against the 227 lifts. 4 linked automatically, none of them wrongly. 12 more had a true match, and it was in the top three each time. The other 8 had no true match, and none was linked. The names were written by the agent, so real names need checking too.
+1. **Same name: the demo plays.** The exercise's name must be the demo's name. Capitals and extra spaces don't matter.
+2. **Any other name: no demo yet,** and an **Ask for a demo** button on that exercise. There is nothing to search and nothing to choose.
+3. **A demo made from a request goes to the exercise it was asked for.** The lift is filed under the name the request carries, so it shows on that exercise by itself. If the request turns out to be a lift we already have under another name, that demo is given the requested name as well, after Nate confirms it is the same lift. (The code for a second name is written when the first such request comes.)
 
 ### Each case
 
 | Case | What happens |
 |---|---|
-| Added by hand, or by a coach's accepted card | The three steps above |
-| Created by a swap during a workout | Same, but the app never interrupts the workout to ask. The question waits until the person opens Show Me |
-| A starter exercise someone renamed | If the new name no longer matches, the app offers likely lifts to choose from |
-| Name or equipment changed after a link was chosen | The app asks again |
-| A variation, such as a paused bench or sumo deadlift | It is a different lift, so no demo until it has its own. The person can still choose the plain version, and the screen names it |
+| Added by hand, or by a coach's accepted card | The rules above |
+| Created by a swap during a workout | Same. The app never interrupts the workout about it |
+| A starter exercise someone renamed | The new name has no demo until one is asked for. Changing the name back brings the demo back |
+| A variation, such as a paused bench or sumo deadlift | It is a different lift, so no demo until it has its own |
 | A movement we don't have, such as a Turkish get-up | No demo. The person can ask for one |
 | A new exercise added to the starter library later | It may ship without a demo and joins the queue |
 | Cardio | No Show Me button |
@@ -96,7 +93,7 @@ The screen always names the lift being shown ("Showing: Barbell Bench Press"), s
 
 Decided by Nate, 28 Dec: a request shows who asked, their contact info, and the exact exercise and equipment, and arrives as a card in an inbox, like a coach's card in Input from Coach.
 
-**Asking.** On an exercise with no demo, the person taps **Ask for a demo**. If there is a likely match, the app offers it first. The screen says their name and email go with the request. One request per exercise; the exercise then says "You asked for this demo" with the date.
+**Asking.** On an exercise with no demo, the person taps **Ask for a demo**. The request belongs to that exercise. The screen says their name and email go with the request. One request per exercise; the exercise then says "You asked for this demo" with the date.
 
 **The card.** Requests are listed at the top of the Admin page, newest first:
 
@@ -117,16 +114,16 @@ Decided by Nate, 28 Dec: a request shows who asked, their contact info, and the 
 | Waiting | "You asked for this demo" with the date |
 | **Make it** | "This demo is being made" |
 | **Decline**, with an optional one-line reason | "No demo is planned for this one", and the reason |
-| Ready (set by the app when a matching demo opens to friends) | The Show Me button works. Anyone else with a matching exercise gets it too, including ones added long before |
+| Ready (set by the app when the demo opens to friends) | The demo plays on that exercise. Anyone else with an exercise of the same name gets it too, including ones added long before |
 
 **Make it does not draw the lift.** The app has no AI. It puts the lift on the to-make list, and **Copy list** gives Nate the lifts, without names, to paste into a building session. The lift then goes through the same gates as any other.
 
-The user's own AI coach can help choose a match later (stage 5). It can never create or approve a demo, or send a request.
+The user's own AI coach can never create or approve a demo, or send a request.
 
 ## 6. Protecting what people already have
 
-- **Automatic links need no database change.** They are worked out from the name when Show Me is opened, so existing exercises work and nothing saved is touched.
-- **A person's choice needs one new table,** separate from the exercise itself. Saving it in the exercise would count as a library edit and could make a waiting coach card out of date. Requests need a second small table. Both only add; no existing row changes. Nate runs the migration before the merge, as usual.
+- **Finding a demo needs no database change.** It is worked out from the name when Show Me is opened, so existing exercises work and nothing saved is touched.
+- **Requests have one small table of their own.** It only adds; no existing row changed.
 - **Offline:** a demo opened before works with no signal. One never opened says it needs a connection.
 - **Colors** come from the theme, so the figure fits all three skins. With Reduce Motion on, it stays still and the person steps through it.
 - **The workout screen already fills one phone screen.** The Show Me button takes the place of +0:15 and Skip rest beside the dial (Nate, 28 Dec), so it costs no height. The rest timer keeps running while Show Me is open.
@@ -139,9 +136,9 @@ One at a time. Each ends with its tests passing and Nate's yes.
 |---|---|---|
 | 1. Foundation | The figure, the measuring checks, the review records and the release block, with the 3 sample lifts moved in and checked again | A lift with no passing record cannot ship |
 | 2. The Show Me screen | The button and screen on the phone and in the planner, visible only to Nate | It runs smoothly on Nate's iPhone, online and offline |
-| 3. New exercises | In two parts (Nate, 29 Dec). First **Ask for a demo** and the admin's request cards (database change). Then likely matches and saved choices; until those exist, asking does not offer a likely match first | Every case in Section 5 passes a test, including on exercises saved before this change |
+| 3. New exercises | **Ask for a demo** and the admin's request cards (database change). Suggesting likely matches was dropped (Nate, 29 Dec) | Every case in Section 5 passes a test, including on exercises saved before this change |
 | 4. Core lifts, opened to friends | All 42 open together (Nate, 29 Dec; the plan had been the 3 samples first) | Each has a passing record and Nate's yes |
-| 5. Decide what's next | The other 185 by request and real use, and the user's AI coach helping with matching | Nate's call |
+| 5. Decide what's next | The other 185, by request and real use | Nate's call |
 | 6. Guided lessons | A **Step by step** tab in Show Me for four barbell lifts (below). It follows stage 4 and does not wait for stage 5 | Each lesson has a passing record and Nate's yes, and someone new to squats has tried the first one |
 
 **Drawing the 39 may start early** (Nate, 28 Dec): once stage 1 is merged, and only when Nate says go, a separate session draws and reviews them while stages 2 and 3 are built. Nothing opens to friends any sooner: gates 5 and 6 still need the Show Me screen and Nate's yes.
@@ -165,14 +162,14 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 - **Two tabs, only for a lift that has a lesson.** **Quick look** is the Show Me screen as it is, and it opens first. **Step by step** is the lesson. A lift with no lesson shows no tabs and looks as it does now.
 - **Quick look is the short reminder.** No separate short lesson is made.
 - **No scrolling in the lesson,** with the return button, the rest countdown and the tabs showing. On a mock-up at 393 x 759 the figure had about 400 px of height; at 375 x 553, 220 px; at 320 x 480, 125 px.
-- **It works around a rest.** The squat lesson runs about 109 seconds, longer than many rests. Going back to the workout and opening Show Me again returns to the same step. The phone remembers this for that workout only.
+- **It works around a rest.** The squat lesson runs just under two minutes, longer than many rests. Going back to the workout and opening Show Me again returns to the same step. The phone remembers this for that workout only.
 - **Offline:** the lesson (about 8 KB) loads when Show Me opens for that lift, so it then works with no signal.
 - **Reduce Motion:** the figure stays still and the person steps through.
 - **No database change.**
 
 **Which lifts.** A lift gets a lesson only when getting into it, or safely out of it, is hard to show in one repeating rep. The first four: **Barbell Back Squat, Barbell Bench Press, Barbell Deadlift and Barbell Overhead Press.** Whether more are worth it is decided after those.
 
-**Approval.** A lesson goes through the gates in Section 3 on its own: its own record, review, look by Nate and yes to open it to friends. It never opens to friends before its lift does. The release block covers its words, its motion at set moments in every step, and its pointers. A lesson that isn't approved doesn't hold up the lift's demo.
+**Approval.** A lesson goes through the gates in Section 3 on its own: its own record, review, look by Nate and yes to open it to friends. It never opens to friends before its lift does. The release block (`tests/form/lesson-record.ts`) covers its words, its motion at eight moments in every step, and its pointers. A lesson that isn't approved doesn't hold up the lift's demo.
 
 **Order,** once stage 4 has opened demos to friends:
 
@@ -184,12 +181,16 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 **What the sample taught**
 
 - Say "the highlighted muscles", not a color. In the app the main muscles take the person's chosen accent.
-- The squat's Quick look never mentions the rack or the safety bars. Add a line when the lesson is built. That changes reviewed words, so that demo needs a new review.
+- The squat's Quick look never mentioned the rack or the safety bars. A line was added with the lesson, so its words were due a new review.
 - Show the equipment: setting the hooks and safety bars, taking the bar out, putting it back, and what to do if you can't stand up. Use an empty bar throughout.
 - After the bar is back on the hooks, move the lifter away from it, so it is clear the hooks are holding it.
 - Show a mistake where it really happens in the rep, then show the same moment done right, and end on the right one.
 - Fade between views that are far apart. Spinning the figure from back to front confuses.
 - Anchor every pointer to the body or the equipment. Arrows that float were marked down.
+- Show the awkward parts, not only the lift: getting under the bar, testing the safety bars, and getting out of a rep that fails. The sample only said them, and its second review held the lesson for it.
+- Measure the walk too. The sample passed its review by eye with a knee that jumped 2 cm as the walk out began, and a shin that stretched. The lesson's own checks found both.
+
+**Building one.** A lesson is a file in `src/form/lessons/`, made of steps (`src/form/lesson.ts`): words, seconds, a pose for every moment, a view, pointers, and the moment shown when the figure is still. `npm run form -- lesson <slug> <folder>` makes the packet for the reviewer: a still of every step, the whole lesson filmed on the real screen, and a pair of recordings that may hold a planted fault (`tests/form/lesson-faults.ts`). `npm run form -- reviewed <slug> <folder>` then files the lesson that was reviewed. Its record is `data/form-reviews/lessons/<slug>.json`.
 
 ## 8. The 27 movement families
 

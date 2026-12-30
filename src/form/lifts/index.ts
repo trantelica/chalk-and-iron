@@ -68,8 +68,8 @@ export const showMeOffered = (admin: boolean) => admin || demosFor(false).length
 
 const plain = (name: string) => name.trim().toLowerCase().replace(/\s+/g, ' ');
 /**
- * The demo for an exercise, or null. Only the very same name counts for now;
- * likely matches, which the person confirms, come in stage 3.
+ * The demo for an exercise, or null. Only the very same name counts. Any other
+ * exercise asks for its own demo (Nate, 29 Dec: no search, no lookalikes).
  */
 export function demoFor(name: string, admin: boolean): Slug | null {
   return demosFor(admin).find((s) => plain(DEMOS[s].name) === plain(name)) ?? null;

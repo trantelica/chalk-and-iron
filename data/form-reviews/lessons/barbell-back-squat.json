@@ -1,0 +1,130 @@
+{
+  "name": "Barbell Back Squat",
+  "claims": [
+    {
+      "claim": "Safety bars are tested with an empty bar: at the bottom of the squat the bar clears them, and they would catch it if a rep failed",
+      "source": "https://www.roguefitness.com/theindex/gear-how-tos/how-to-use-a-rogue-rack-safely-effectively"
+    },
+    {
+      "claim": "The hooks sit where the bar clears them without a partial squat and without rising onto the toes",
+      "source": "https://www.roguefitness.com/theindex/gear-how-tos/how-to-use-a-rogue-rack-safely-effectively"
+    },
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "When a rep fails, lower the bar onto the safety bars, let go once they hold it, and leave forward",
+      "judgment": true
+    },
+    {
+      "claim": "Two small steps back are enough to clear the hooks",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-29"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, a new pair each round: the hips shooting up first (rounds 1 and 3) and the bar put away short of the hooks (round 2)",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "GS-01",
+        "severity": "Major",
+        "point": "A failed rep is described but never shown",
+        "outcome": "changed",
+        "how": "New step, If you get stuck: the bar is lowered onto both safety bars, the hands let go and the lifter steps out to the front"
+      },
+      {
+        "id": "GS-03",
+        "severity": "Major",
+        "point": "The empty-bar test of the safety bars is said but never shown",
+        "outcome": "changed",
+        "how": "New step, Test the safety bars, which stops at the bottom and marks the gap"
+      },
+      {
+        "id": "GS-04",
+        "severity": "Major",
+        "point": "Getting under the bar is left out",
+        "outcome": "changed",
+        "how": "New step, Get under the bar"
+      },
+      {
+        "id": "GS-05",
+        "severity": "Moderate",
+        "point": "Putting it back ends with the lifter still under the bar",
+        "outcome": "changed",
+        "how": "The lifter ducks back out, lets go and stands clear"
+      },
+      {
+        "id": "GS-06",
+        "severity": "Moderate",
+        "point": "Only one of the two hooks can be seen",
+        "outcome": "changed",
+        "how": "The view turns to the back and both hooks are marked"
+      },
+      {
+        "id": "GS-07",
+        "severity": "Moderate",
+        "point": "Bracing is taught after the bar has been lifted out",
+        "outcome": "changed",
+        "how": "Take it out starts with the breath"
+      },
+      {
+        "id": "GS-08",
+        "severity": "Moderate",
+        "point": "The knees cave in too suddenly",
+        "outcome": "changed",
+        "how": "They move in over 1.2 seconds, and the badge comes first"
+      },
+      {
+        "id": "GS-09",
+        "severity": "Moderate",
+        "point": "Steps cut away in the middle of a rep",
+        "outcome": "changed",
+        "how": "Every rep finishes and stands still"
+      },
+      {
+        "id": "GS-10",
+        "severity": "Minor",
+        "point": "Hips level with knees sounds like a rule",
+        "outcome": "changed",
+        "how": "Now: Thighs about level"
+      },
+      {
+        "id": "GS-11",
+        "severity": "Minor",
+        "point": "Nothing about the head",
+        "outcome": "changed",
+        "how": "Sit down says to keep the neck in line with the back"
+      },
+      {
+        "id": "GS-13",
+        "severity": "Moderate",
+        "point": "The gap above the safety bars is hard to see on a phone",
+        "outcome": "changed",
+        "how": "The view moves in and a bracket marks the gap"
+      },
+      {
+        "id": "GS-14",
+        "severity": "Minor",
+        "point": "The grip no longer says how wide",
+        "outcome": "changed",
+        "how": "Now: a little wider than your shoulders"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. GS-02, GS-12 and GS-15 were about the recordings with a planted fault, not the lesson.",
+    "words": "859096f1a59185c806a34156a1116cb748ee4ff72d2cab1c1a7dfa2e143b6dad"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

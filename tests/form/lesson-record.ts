@@ -1,0 +1,179 @@
+// A guided lesson's own checks and release block (docs/FORM_DEMOS.md Section 7).
+// data/form-reviews/lessons/<slug>.json is its record; lessons/motion/<slug>.json
+// is the lesson as it was reviewed: the figure, the bar and every pointer.
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Box3, PerspectiveCamera, Raycaster, Vector3, type Mesh } from 'three';
+import { z } from 'zod';
+import { LEN, SIDES, V, skeleton, type Pose } from '@/form/figure';
+import { aim, viewAt, zoomFor, type Lesson, type Mark, type Step } from '@/form/lesson';
+import type { Release } from '@/form/lifts';
+import { HOOK, RACK_Z, SAFETY } from '@/form/lessons/barbell-back-squat';
+import { MAY_MOVE, moved, type Motion } from './fingerprint';
+import type { Rig } from '@/form/rig';
+import { rigFor } from './measure';
+import { RecordShape } from './record';
+
+export const LessonShape = z.strictObject({
+  name: RecordShape.shape.name,
+  claims: RecordShape.shape.brief.shape.claims,
+  review: RecordShape.shape.review,
+  nate: RecordShape.shape.nate,
+});
+export type LessonRecord = z.infer<typeof LessonShape>;
+const FOLDER = join(import.meta.dirname, '../../data/form-reviews/lessons');
+const read = (p: string) => (existsSync(join(FOLDER, p)) ? JSON.parse(readFileSync(join(FOLDER, p), 'utf8')) : null);
+export const loadLessonRecord = (slug: string): unknown => read(`${slug}.json`);
+export const loadLessonMotion = (slug: string): Motion | null => read(`motion/${slug}.json`);
+
+const EYE = V(2, 1.2, 2);
+/** The moments that are kept: spread over the step, and its still picture. */
+const moments = (s: Step) => [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1].map((u) => u * s.seconds).concat(s.still);
+const pointsOf = (m: Mark): Vector3[] => ('dot' in m ? [m.dot] : 'line' in m ? m.line : 'ring' in m ? [m.ring] : m.arrow);
+
+/** Everything a person reads, the timing, and where each step is seen from. */
+export function lessonWords(l: Lesson): string {
+  const rig = rigFor(l.lift);
+  const said = [l.name, l.lift.main, l.lift.help, l.steps.map((s) => [s.title, s.text, s.seconds, s.still, s.view, s.then ?? null, moments(s).map((t) => {
+    rig.place(s.pose(t), EYE);
+    return [s.caption?.(t) ?? '', s.badge?.(t) ?? '', (s.marks?.(rig, t) ?? []).map((m) => ({ kind: Object.keys(m)[0], ...m, dot: 0, line: 0, ring: 0, arrow: 0 }))];
+  })])];
+  rig.dispose();
+  return createHash('sha256').update(JSON.stringify(said)).digest('hex');
+}
+/** Where every joint, hand, the bar and every pointer is, in whole millimeters. */
+export function lessonMotion(l: Lesson): Motion {
+  const rig = rigFor(l.lift);
+  const out: Motion = {};
+  // Every piece of the equipment, once: the rack never moves, and the bar is followed below.
+  let j = 0;
+  rig.place(l.steps[0].pose(0), EYE);
+  rig.gear!.root.traverse((o) => { if ((o as Mesh).isMesh) { const b = new Box3().setFromObject(o); out[`piece ${j++}`] = [...b.min.toArray(), ...b.max.toArray()].map((x) => Math.round(x * 1000)); } });
+  l.steps.forEach((s, i) => moments(s).forEach((t) => {
+    const p = s.pose(t);
+    rig.place(p, EYE);
+    const note = (name: string, v: Vector3) => (out[`${i + 1} ${name}`] ??= []).push(...v.toArray().map((x) => Math.round(x * 1000)));
+    for (const [name, f] of Object.entries(rig.F)) note(name, f.o);
+    for (const k of ['L', 'R'] as const) note(`hand ${k}`, rig.hands[k].root.position);
+    for (const [name, v] of Object.entries(p.at ?? {})) note(name, v);
+    (s.marks?.(rig, t) ?? []).flatMap(pointsOf).forEach((v) => note('pointer', v));
+    if (p.brace) note('brace', V(p.brace, 0, 0));
+  }));
+  rig.dispose();
+  return out;
+}
+
+/**
+ * How deep the bar is in the head, trunk or legs, in millimeters: how far it must
+ * back away, straight out from the chest, before its middle touches nothing.
+ * Resting on the upper back it presses a little into the muscle, as in the lift itself.
+ */
+function barDepth(rig: Rig, bar: Vector3): number {
+  const ray = new Raycaster();
+  const parts = [rig.skull, ...rig.tubes.filter((t) => !/arm|wrist|biceps|triceps|shoulder/.test(t.part)).map((t) => t.mesh)];
+  for (const mesh of parts) { mesh.geometry.computeBoundingSphere(); mesh.updateMatrixWorld(true); }
+  for (let mm = 0; mm < 200; mm += 4) {
+    ray.set(bar.clone().addScaledVector(rig.F.C.z, -mm / 1000).setX(-0.5), V(1, 0, 0));
+    if (!ray.intersectObjects(parts, false).some((h) => Math.abs(h.point.x) < 0.4)) return mm;
+  }
+  return 200;
+}
+
+const HZ = 60;
+/** The boxes the figure gets on real phones, in pixels: iPhone 15, iPhone SE, and the smallest. */
+const BOXES = [[393, 411], [375, 241], [320, 168]];
+
+/** What is wrong with the lesson as it is drawn and written. */
+export function lessonProblems(l: Lesson): string[] {
+  const bad = new Set<string>();
+  const rig = rigFor(l.lift);
+  const cam = new PerspectiveCamera(30, 1, 0.1, 30);
+  const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
+  if (total > 120) bad.add(`it runs ${Math.round(total)} seconds; two minutes is the most`);
+  if (new Set(l.steps.map((s) => s.title)).size !== l.steps.length) bad.add('two steps have the same title');
+  for (const s of l.steps) {
+    const says = (what: string) => bad.add(`${s.title}: ${what}`);
+    if (s.title.length > 22) says('its title is too long for one line');
+    if (s.text.length > 135) says('its words need more than three lines');
+    if (/hold(ing)? your breath/i.test(s.text)) says('tells a beginner to hold their breath');
+    if (s.text.length > 17 * (s.seconds + 0.9)) says('there is no time to read its words');
+    if (s.seconds < 5 || s.seconds > 12 || s.still < 0 || s.still > s.seconds) says('its timing is off');
+    const track: Vector3[][] = [];
+    let before: Pose | null = null;
+    let caved = Infinity;
+    let worst = 0;
+    for (let i = 0; i <= Math.round(s.seconds * HZ); i++) {
+      const t = i / HZ;
+      const p = s.pose(t);
+      const F = skeleton(p);
+      const bar = p.at!.bar;
+      const wrong = s.badge?.(t) === 'Mistake';
+      const holding = !p.at!.free && Math.abs(p.arm.L.hand.y - bar.y) < 0.2;
+      for (const [k] of SIDES) {
+        const g = p.leg[k];
+        const stretch = Math.max(Math.abs(F[`T${k}`].o.distanceTo(F[`S${k}`].o) - LEN.thigh), Math.abs(F[`S${k}`].o.distanceTo(g.ankle) - LEN.shin), Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(p.arm[k].hand) - LEN.fore));
+        if (stretch > 0.002) says('a limb changes length');
+        if (holding && Math.hypot(p.arm[k].hand.y - bar.y, p.arm[k].hand.z - bar.z) > 0.005) says('a hand comes off the bar');
+        if (g.ankle.y < 0.079) says('a foot sinks into the floor');
+        const knee = F[`S${k}`].o;
+        const off = Math.abs((knee.x - g.ankle.x) * g.toe.z - (knee.z - g.ankle.z) * g.toe.x);
+        if (!wrong && !p.at!.rack && s.badge === undefined && off > 0.08) says('a knee strays from the line of its toes');
+      }
+      if (wrong) caved = Math.min(caved, F.SL.o.x - F.SR.o.x - (p.leg.L.ankle.x - p.leg.R.ankle.x));
+      if (before && SIDES.every(([k]) => p.leg[k].ankle.distanceTo(before!.leg[k].ankle) > 0.0001)) says('both feet move at once');
+      if (p.at!.rack) {
+        if (bar.y - 0.0145 < SAFETY - 0.0005) says('the bar goes below the safety bars');
+        const held = Math.abs(bar.z - RACK_Z) < 0.001 && Math.abs(bar.y - HOOK) < 0.001 || Math.abs(bar.y - 0.0145 - SAFETY) < 0.001;
+        if (p.at!.free && !held) says('the hands are off the bar before the rack holds it');
+        if (bar.z > RACK_Z + 0.001) says('the bar goes through the uprights');
+        if (bar.z > RACK_Z - 0.03 && bar.y < HOOK - 0.001) says('the bar drops below the hooks');
+      }
+      track.push([...Object.values(F).map((f) => f.o.clone()), bar.clone()]);
+      before = p;
+      if (i % 6) continue;
+      rig.place(p, EYE); // the whole body only here: a pointer may sit on a muscle
+      const deep = p.at!.rack ? barDepth(rig, bar) : 0;
+      if (deep > worst) worst = deep;
+      // Every pointer must be inside the picture, on every size of phone.
+      const spots = (s.marks?.(rig, t) ?? []).flatMap((m) => ('dot' in m || 'arrow' in m ? pointsOf(m) : []));
+      if (spots.length) for (const [w, h] of BOXES) {
+        cam.aspect = w / h;
+        aim(cam, viewAt(s, t), zoomFor(cam.aspect));
+        cam.updateMatrixWorld();
+        for (const v of spots) { const q = v.clone().project(cam); if (Math.max(Math.abs(q.x), Math.abs(q.y)) > 0.98) says(`a pointer leaves the picture at ${w} x ${h}`); }
+      }
+    }
+    if (worst > 0) says(`the bar goes ${worst} mm into the body`);
+    if (caved < Infinity && caved > -0.05) says('the mistake does not show: the knees never come inside the feet');
+    for (let i = 1; i < track.length; i++) track[i].forEach((q, j) => {
+      if (q.distanceTo(track[i - 1][j]) * HZ > 3) says('something moves faster than 3 m/s');
+      if (i > 1 && q.clone().addScaledVector(track[i - 1][j], -2).add(track[i - 2][j]).length() * HZ * HZ > 30) says('something jumps');
+    });
+  }
+  rig.dispose();
+  return [...bad];
+}
+
+/** Why this lesson may not be shown as widely as it asks to be. Empty means it may. */
+export function lessonBlock(o: { lesson: Lesson; release: Release; lift: Release; record: unknown; motion: Motion | null; problems?: string[] }): string[] {
+  const bad = [...(o.problems ?? lessonProblems(o.lesson))];
+  const wide = { draft: 0, admin: 1, everyone: 2 };
+  if (wide[o.release] > wide[o.lift]) bad.push('it is open to more people than its lift is');
+  if (o.release === 'draft' && !o.record) return bad;
+  const parsed = LessonShape.safeParse(o.record);
+  if (!parsed.success) return [...bad, o.record ? `its record is incomplete: ${z.prettifyError(parsed.error)}` : 'it has no record'];
+  if (parsed.data.name !== o.lesson.name) bad.push('its record is for another lift');
+  if (o.release === 'draft') return bad;
+  const v = parsed.data.review;
+  if (v.verdict !== 'pass') bad.push(`its review is held: ${v.reason}`);
+  for (const p of v.points) if (p.outcome === 'open' && (p.severity === 'Critical' || p.severity === 'Major')) bad.push(`point ${p.id} (${p.severity}) is still open`);
+  if (!v.blindStandard || !v.video || !v.planted.found) bad.push('its review missed a part: the blind standard, the video or the planted fault');
+  if (/claude|opus|sonnet|haiku|fable/i.test(v.model)) bad.push('the builder cannot pass its own lesson');
+  if (v.words !== lessonWords(o.lesson)) bad.push('its words, timing, views or labels changed after its review');
+  const m = o.motion ? moved(o.motion, lessonMotion(o.lesson)) : null;
+  if (!m) bad.push('the lesson that was reviewed is not on file');
+  else if (m.mm > MAY_MOVE) bad.push(`its drawing moved after its review: ${m.what} by ${m.mm} mm`);
+  if (o.release === 'everyone' && !parsed.data.nate.openToEveryone) bad.push("Nate's yes to open it is not on record");
+  return bad;
+}

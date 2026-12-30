@@ -1,0 +1,79 @@
+// The guided lessons' release block, and which exercise gets one.
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { Lesson } from '@/form/lesson';
+import { nearest } from '@/form/lesson';
+import { LESSONS, lessonFor } from '@/form/lessons';
+import { DEMOS, type Slug } from '@/form/lifts';
+import { FAULTS, spoiled } from './lesson-faults';
+import { lessonBlock, lessonMotion, lessonProblems, lessonWords, loadLessonMotion, loadLessonRecord, type LessonRecord } from './lesson-record';
+
+describe.each(Object.keys(LESSONS) as Slug[])('%s', (slug) => {
+  it('may be shown as widely as it is', async () => {
+    const { lesson } = await LESSONS[slug]!.load();
+    expect(lesson.name).toBe(DEMOS[slug].name);
+    expect(lessonBlock({ lesson, release: LESSONS[slug]!.release, lift: DEMOS[slug].release, record: loadLessonRecord(slug), motion: loadLessonMotion(slug) })).toEqual([]);
+  });
+});
+
+it('offers a lesson only for its own lift, never a draft, and to friends only when it is open', () => {
+  expect(lessonFor('Cable Lat Pulldown', true)).toBeNull();
+  expect(lessonFor('Back Squat', true)).toBeNull();
+  for (const slug of Object.keys(LESSONS) as Slug[]) {
+    const { release } = LESSONS[slug]!;
+    expect(lessonFor(DEMOS[slug].name, true)).toBe(release === 'draft' ? null : slug);
+    expect(lessonFor(DEMOS[slug].name, false)).toBe(release === 'everyone' ? slug : null);
+  }
+});
+
+it('turns the nearest way round to the next view', () => {
+  const v = (az: number) => ({ az, el: 0, dist: 1, at: [0, 0, 0] as [number, number, number] });
+  expect(nearest(v(350), v(10)).az).toBe(-10);
+  expect(nearest(v(-170), v(180)).az).toBe(190);
+});
+
+describe('the block itself, on a copy of the squat lesson', () => {
+  let lesson: Lesson;
+  let record: LessonRecord;
+  let motion: ReturnType<typeof lessonMotion>;
+  // The lesson's own faults are looked for once, above and in the fourth test here; these are about the record.
+  const check = (o: Partial<Parameters<typeof lessonBlock>[0]> = {}) => lessonBlock({ lesson, release: 'admin', lift: 'everyone', record, motion, problems: [], ...o }).join('\n');
+  beforeAll(async () => {
+    lesson = (await LESSONS['barbell-back-squat']!.load()).lesson;
+    motion = lessonMotion(lesson);
+    record = {
+      name: lesson.name, claims: [{ claim: 'A claim', judgment: true }], nate: { openToEveryone: null },
+      review: { model: 'GPT', dates: ['2026-12-30'], rounds: 1, blindStandard: true, video: true, planted: { what: 'a fault', found: true }, points: [], verdict: 'pass', reason: 'It passed', words: lessonWords(lesson) },
+    };
+  });
+  const change = (title: string, to: Partial<Lesson['steps'][number]>): Lesson => ({ ...lesson, steps: lesson.steps.map((s) => (s.title === title ? { ...s, ...to } : s)) });
+
+  it('lets a reviewed lesson through, and stops one with no record', () => {
+    expect(check()).toBe('');
+    expect(check({ record: null })).toContain('it has no record');
+  });
+  it('stops a changed word, a moved figure and a moved pointer', () => {
+    expect(check({ lesson: change('Brace', { text: 'Breathe in.' }) })).toContain('changed after its review');
+    const down = lesson.steps.find((s) => s.title === 'Sit down')!;
+    expect(check({ lesson: change('Sit down', { pose: (t) => { const p = down.pose(t); p.hip.z -= 0.01; return p; } }) })).toContain('its drawing moved');
+    expect(check({ lesson: change('Sit down', { marks: (r, t) => { const m = down.marks!(r, t); if ('dot' in m[0]) m[0].dot.y += 0.02; return m; } }) })).toContain('9 pointer');
+  });
+  it('never opens wider than its lift, and to friends only with a yes from Nate', () => {
+    expect(check({ lift: 'draft' })).toContain('more people than its lift');
+    expect(check({ release: 'everyone' })).toContain("Nate's yes");
+    expect(check({ release: 'everyone', record: { ...record, nate: { openToEveryone: '2026-12-31' } } })).toBe('');
+  });
+  it('sees a bar below the safety bars, a bar through the body, and a hand off the bar', () => {
+    const turn = lesson.steps.find((s) => s.title === 'Your turn')!;
+    const only = (to: Partial<typeof turn>): Lesson => ({ ...lesson, steps: [{ ...turn, ...to }] });
+    expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.at!.bar.y -= 0.1; return p; } })).join()).toMatch(/below the safety bars/);
+    expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.at!.bar.z += 0.1; return p; } })).join()).toMatch(/into the body/);
+    expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.arm.L.hand.y += 0.03; return p; } })).join()).toMatch(/hand comes off/);
+  });
+  it('each fault for the reviewer changes the lesson', () => {
+    for (const fault of FAULTS) expect(check({ lesson: spoiled(lesson, fault) })).toContain('its drawing moved');
+    for (const [fault, title] of [['short', 'Put it back'], ['floating', 'If you get stuck']]) {
+      const l = spoiled(lesson, fault);
+      expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before the rack holds it');
+    }
+  });
+});
