@@ -135,7 +135,7 @@ export const lesson: Lesson = {
     {
       title: 'Take your grip', text: 'Grip wider than your shoulders, thumbs around the bar. Pull your shoulder blades back and keep them there.',
       seconds: 5.6, still: 4, view: { az: 14, el: 38, dist: 2.7, at: [0, 0.72, -0.5] }, pose: (t) => moving(REACH, t, HOOK, t > 1.3),
-      marks: (rig, t) => (t > 1.6 ? [...SIDES.map(([k, s]): Mark => ({ line: [rig.F[`U${k}`].o.clone().setX(s * 0.2), V(s * 0.2, HOOK.y, HOOK.z)], dash: true })), ...SIDES.map(([, s]): Mark => ({ dot: V(s * HALF, HOOK.y + 0.02, HOOK.z), ...(s > 0 ? { label: 'Thumbs around', side: -1 as const, dy: -44 } : {}) }))] : []),
+      marks: (rig, t) => (t > 1.6 ? [...SIDES.map(([k, s]): Mark => ({ line: [rig.F[`U${k}`].o.clone().setX(s * 0.2), V(s * 0.2, HOOK.y, HOOK.z)], dash: true })), ...SIDES.map(([, s]): Mark => ({ dot: V(s * HALF, HOOK.y + 0.02, HOOK.z), ...(s > 0 ? { label: 'Thumbs', side: 1 as const, dy: -44 } : {}) }))] : []),
     },
     {
       title: 'Lift it out', text: 'Breathe in and tighten up. Straighten your arms to clear both hooks, then bring the bar over your shoulders.',

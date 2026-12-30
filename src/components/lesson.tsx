@@ -196,7 +196,7 @@ function drawing(list: Mark[], s: Stage, w: number, h: number): string {
       const side = m.side ?? 1;
       const long = m.label.length * 8 + 8;
       const ly = inside(y + (m.dy ?? 0) * near);
-      const lx = side > 0 ? Math.min(w - 12 - long, Math.max(x + 46, w * 0.7)) : Math.max(12 + long, Math.min(x - 46, w * 0.3));
+      const lx = side > 0 ? Math.min(w - 20 - long, Math.max(x + 46, w * 0.7)) : Math.max(20 + long, Math.min(x - 46, w * 0.3));
       return `${dot}<path d="${to([[x, y], [lx, ly]])}"/><text x="${f(lx + side * 6)}" y="${f(ly + 5)}" text-anchor="${side > 0 ? 'start' : 'end'}">${words(m.label)}</text>`;
     }
     if ('line' in m) {
