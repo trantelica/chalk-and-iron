@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 29 December 2026 (form demos, opening to everyone).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 29 December 2026 (form demos open to everyone).
 
 ## Now
 
@@ -15,8 +15,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Form demos** (29 Dec): the 36 lifts are merged (#176) with Nate's yes to every one. He then said "Open for all", and all 42 are open to everyone (#178, merged 29 Dec). Step DE (`docs/SETUP.md` section 73) is still to do on his iPhone.
-- **Ask for a demo** (29 Dec): built, in its own pull request. **Before it merges Nate runs step DF** (`docs/SETUP.md` section 74), a database change that only adds.
+- **Ask for a demo** (29 Dec): merged and live (#179). Step DG (`docs/SETUP.md` section 74) is still to do on Nate's iPhone; it needs a friend to ask for one.
 - **The fresh check of items 7 to 12** (22 Dec): ready to accept, nothing must be fixed. Nate approved fixing both should-fix points (22 Dec): both are fixed in #153 (no database change, no check for Nate: step CW, none needed). Nate said yes to merge and **waived the second fresh check** of these fixes (22 Dec: "Yes, as recommended"), so **fix-order items 7 to 12 are accepted**. What comes next is Nate's call: the later ideas below.
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include what Nate and his friends have run into in real use, revising `docs/COACH_INSTRUCTIONS.md` now that Nate has used the coach for real, the later enhancements in `docs/SPEC.md` Section 10, and the open items below (several say "revisit after real use").
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).
@@ -55,8 +54,8 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
   - Guided lessons, a **Step by step** tab for four barbell lifts: plan agreed (Nate, 28 Dec), nothing built. It starts after demos open to friends (Section 7 of the plan, stage 6).
   - Stage 1, the foundation: merged (#171). The squat and the pulldown hold a passing review. The row passed too, after a second review (28 Dec).
   - Stage 2, the Show Me screen: merged (#173); step DC passed (Nate, 28 Dec). The buttons +0:15 and Skip rest are gone for everyone. The reviewer has seen all three lifts on the real screen.
-  - The other 39 core lifts, in 13 batches (Section 9 of the plan): merged (#175 and #176). Nate looked at every lift in three sittings and approved them all (29 Dec). Step DD passed (28 Dec).
-  - **Ask for a demo** (Nate, 29 Dec), the first part of stage 3: built, waiting on step DF ("Waiting on Nate"). The second part, suggesting likely matches (a friend's "Back Squat" finding Barbell Back Squat) and saving the person's choice, is not built.
+  - The other 39 core lifts, in 13 batches (Section 9 of the plan): merged (#175 and #176). Nate looked at every lift in three sittings and approved them all (29 Dec). Steps DD (28 Dec) and DE (29 Dec) passed. All 42 are open to everyone (#178), so stage 4 is done.
+  - **Ask for a demo** (Nate, 29 Dec), the first part of stage 3: merged (#179), step DF done; step DG waits ("Waiting on Nate"). The second part, suggesting likely matches (a friend's "Back Squat" finding Barbell Back Squat) and saving the person's choice, is not built.
   - Later improvements, not blocking: a view that shows the leg press catches locked and then released (the demo is one repeating rep and cannot show a second state), and a check that measures a bar against the whole area it may rest on instead of one body part at a time. From the second review (29 Dec): a separate drawing of the rack setup for the lifts that start from a rack (a rack drawn into the overhead press hid the lifter), and a link from the moving figure to the setup words. From the third (29 Dec): the closed fingers are the same shape on both hands, so a right hand's slightly shorter little finger (about 3 mm) is on the thumb side; changing it would alter every lift; and a rounded bend where a rope leaves the fist, for all the rope lifts.
 - **Fix order from the 17 Dec review** (four reviews: code, documents, speed, use; Nate agreed the order, 17 Dec). One pull request each, Nate's go-ahead before each:
   - How this list runs (Nate, 18 Dec): one item open at a time; the next starts only when the current one is merged and its iPhone checks pass. A fault found in work just built is fixed inside that item before moving on (for example 3c, below). A new idea is written into this list at a place Nate approves and is not started right away (for example item 7).
