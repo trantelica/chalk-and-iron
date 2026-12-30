@@ -4,7 +4,7 @@ import type { Lesson } from '@/form/lesson';
 import { nearest } from '@/form/lesson';
 import { LESSONS, lessonFor } from '@/form/lessons';
 import { DEMOS, type Slug } from '@/form/lifts';
-import { FAULTS, spoiled } from './lesson-faults';
+import { faultsOf, spoiled } from './lesson-faults';
 import { lessonBlock, lessonMotion, lessonProblems, lessonWords, loadLessonMotion, loadLessonRecord, type LessonRecord } from './lesson-record';
 
 describe.each(Object.keys(LESSONS) as Slug[])('%s', (slug) => {
@@ -23,7 +23,7 @@ it('offers a lesson only for its own lift, never a draft, and to friends only wh
     expect(lessonFor(DEMOS[slug].name, true)).toBe(release === 'draft' ? null : slug);
     expect(lessonFor(DEMOS[slug].name, false)).toBe(release === 'everyone' ? slug : null);
   }
-  // Every lesson so far is open, so the other two states are tried on the squat's.
+  // Each state is tried on the squat's.
   const squat = LESSONS['barbell-back-squat']!;
   const was = squat.release;
   const seen = (release: typeof was) => { squat.release = release; return [true, false].map((admin) => lessonFor('Barbell Back Squat', admin)); };
@@ -64,7 +64,7 @@ describe('the block itself, on a copy of the squat lesson', () => {
     expect(check({ lesson: change('Brace', { text: 'Breathe in.' }) })).toContain('changed after its review');
     const down = lesson.steps.find((s) => s.title === 'Sit down')!;
     expect(check({ lesson: change('Sit down', { pose: (t) => { const p = down.pose(t); p.hip.z -= 0.01; return p; } }) })).toContain('its drawing moved');
-    expect(check({ lesson: change('Sit down', { marks: (r, t) => { const m = down.marks!(r, t); if ('dot' in m[0]) m[0].dot.y += 0.02; return m; } }) })).toContain('9 pointer');
+    expect(check({ lesson: change('Sit down', { marks: (r, t) => { const m = down.marks!(r, t); for (const x of m) if ('dot' in x) x.dot.y += 0.02; return m; } }) })).toMatch(/moved after its review: \d+ pointer/);
   });
   it('never opens wider than its lift, and to friends only with a yes from Nate', () => {
     expect(check({ lift: 'draft' })).toContain('more people than its lift');
@@ -78,11 +78,22 @@ describe('the block itself, on a copy of the squat lesson', () => {
     expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.at!.bar.z += 0.1; return p; } })).join()).toMatch(/into the body/);
     expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.arm.L.hand.y += 0.03; return p; } })).join()).toMatch(/hand comes off/);
   });
-  it('each fault for the reviewer changes the lesson', () => {
-    for (const fault of FAULTS) expect(check({ lesson: spoiled(lesson, fault) })).toContain('its drawing moved');
-    for (const [fault, title] of [['short', 'Put it back'], ['floating', 'If you get stuck']]) {
-      const l = spoiled(lesson, fault);
-      expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before the rack holds it');
-    }
+});
+
+describe('the faults for the reviewer', () => {
+  const load = async (slug: Slug) => (await LESSONS[slug]!.load()).lesson;
+  it.each(Object.keys(LESSONS) as Slug[])('three for %s, and each one moves the drawing', async (slug) => {
+    const lesson = await load(slug);
+    const was = JSON.stringify(lessonMotion(lesson));
+    expect(faultsOf(lesson)).toHaveLength(3);
+    for (const fault of faultsOf(lesson)) expect(JSON.stringify(lessonMotion(spoiled(lesson, fault)))).not.toBe(was);
+  });
+  it.each<[Slug, string, string]>([
+    ['barbell-back-squat', 'short', 'Put it back'], ['barbell-back-squat', 'floating', 'If you get stuck'],
+    ['barbell-bench-press', 'short', 'Put it back'], ['barbell-bench-press', 'floating', 'If you get stuck'],
+    ['barbell-deadlift', 'floating', 'If it’s too heavy'], ['barbell-overhead-press', 'short', 'Put it back'],
+  ])('%s: the checks see the hands leave the bar too early (%s)', async (slug, fault, title) => {
+    const l = spoiled(await load(slug), fault);
+    expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before something holds it');
   });
 });

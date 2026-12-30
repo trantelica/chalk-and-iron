@@ -155,8 +155,8 @@ test('a guided lesson: Quick look first, no scrolling on any phone, and the same
   await s.getByRole('button', { name: 'Step by step' }).click();
   await expect(s.locator('.lesson-stage canvas')).toBeVisible({ timeout: 30000 });
   await s.getByRole('button', { name: 'Pause' }).click();
-  await expect(step(page)).toHaveText('Barbell back squat');
-  await expect(s.getByText('Step 1 of 15')).toBeVisible();
+  await expect(step(page)).toHaveText('Set the rack');
+  await expect(s.getByText('Step 1 of 13')).toBeVisible();
   await expect(s.getByText(/^Resting/)).toBeVisible();
   for (const [width, height] of [[393, 759], [375, 553], [320, 480]]) {
     await page.setViewportSize({ width, height });
@@ -165,12 +165,12 @@ test('a guided lesson: Quick look first, no scrolling on any phone, and the same
   }
   await s.getByRole('button', { name: 'Next' }).click();
   await s.getByRole('button', { name: 'Next' }).click();
-  await expect(step(page)).toHaveText('Test the safety bars');
+  await expect(step(page)).toHaveText('Get under the bar');
   await s.getByRole('button', { name: 'Return to workout' }).click();
   await expect(s).toHaveCount(0);
   await expect(page.getByText('1 · Done')).toBeVisible();
   await button(page).click();
-  await expect(step(page)).toHaveText('Test the safety bars');
+  await expect(step(page)).toHaveText('Get under the bar');
   await expect(s.locator('.lesson-stage canvas')).toBeVisible({ timeout: 30000 });
   // It has loaded, so it needs no signal from here on.
   await context.setOffline(true);
@@ -194,7 +194,7 @@ test('Reduce Motion: the lesson stands still until Play, and a friend has the le
   await page.waitForTimeout(1000);
   expect(await bar.getAttribute('style')).toBe(at);
   await s.getByRole('button', { name: 'Next' }).click();
-  await expect(step(page)).toHaveText('Set the rack');
+  await expect(step(page)).toHaveText('Test the safety bars');
   await s.getByRole('button', { name: 'Return to workout' }).click();
 
   const friend = await (await browser.newContext()).newPage();
@@ -204,6 +204,6 @@ test('Reduce Motion: the lesson stands still until Play, and a friend has the le
   await expect(screen(friend).locator('.show-figure canvas')).toBeVisible({ timeout: 30000 });
   await screen(friend).getByRole('button', { name: 'Step by step' }).click();
   await expect(screen(friend).locator('.lesson-stage canvas')).toBeVisible({ timeout: 30000 });
-  await expect(screen(friend).getByText('Step 1 of 15')).toBeVisible();
+  await expect(screen(friend).getByText('Step 1 of 13')).toBeVisible();
   await friend.context().close();
 });

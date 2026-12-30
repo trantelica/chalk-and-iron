@@ -79,7 +79,7 @@ async function run() {
 async function lessonPacket(print) {
   const { LESSONS } = await server.ssrLoadModule('/src/form/lessons/index.ts');
   const { lessonProblems, lessonWords, lessonMotion } = await server.ssrLoadModule('/tests/form/lesson-record.ts');
-  const { FAULTS, FILMED } = await server.ssrLoadModule('/tests/form/lesson-faults.ts');
+  const { faultsOf, filmed } = await server.ssrLoadModule('/tests/form/lesson-faults.ts');
   if (!LESSONS[slug]) throw new Error(`${slug} has no lesson`);
   const { lesson } = await LESSONS[slug].load();
   const problems = lessonProblems(lesson);
@@ -129,10 +129,11 @@ async function lessonPacket(print) {
   };
   await film('lesson', 0, lesson.steps.length);
   // As for a lift: chance picks whether there is a fault and which, and the same stretch is filmed twice.
+  const FAULTS = faultsOf(lesson);
   const fault = Math.random() < 0.3 ? null : FAULTS[Math.floor(Math.random() * FAULTS.length)];
   const [good, bad] = Math.random() < 0.5 ? ['recording-A', 'recording-B'] : ['recording-B', 'recording-A'];
-  await film(good, ...FILMED(lesson));
-  await film(bad, ...FILMED(lesson), fault);
+  await film(good, ...filmed(lesson));
+  await film(bad, ...filmed(lesson), fault);
   await browser.close();
   writeFileSync(print, JSON.stringify({ slug, lesson: true, words: lessonWords(lesson), motion: lessonMotion(lesson) }));
   const truth = fault ? `The planted fault is in ${bad}.mp4: ${fault} (tests/form/lesson-faults.ts).` : 'This pair has no planted fault: the two recordings are the same.';
