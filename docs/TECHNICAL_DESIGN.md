@@ -1676,7 +1676,7 @@ Nate's yes, 28 Dec: he wants to see when each account was last used, and simple 
 
 The plan, the review and the builder's guide are in `docs/FORM_DEMOS.md`; this is how the screen works. No database change.
 
-- **Who sees it.** `src/form/lifts/index.ts` holds each lift's release: `draft` (nobody), `admin`, `everyone`. The button shows for the admin, and for everyone once any lift is open to everyone (`showMeOffered`). The workout page reads `is_admin` on the server and it travels with the kept page, so it also works offline.
+- **Who sees it.** `src/form/lifts/index.ts` holds each lift's release: `draft` (nobody), `admin`, `everyone`. All 42 lifts are open to everyone (29 Dec), so everyone has the button (`showMeOffered`); a new lift starts again at `draft`, then `admin`. The workout page reads `is_admin` on the server and it travels with the kept page, so it also works offline.
 - **Which demo.** `demoFor` accepts only the very same name for now. Likely matches come in stage 3.
 - **The screen** (`src/components/show-me.tsx`) is a sheet over the workout or the planner, so the workout and its rest timer carry on, and the "Rest over" banner shows above it. The clock of the rep lives outside React; only a change of phase redraws the words. It stops drawing when the figure is scrolled out of view.
 - **One 3D stage for each opening.** The moving figure and the muscle map share it, and it is ended on closing, because a phone allows only a few.

@@ -23,6 +23,10 @@ describe('which demo an exercise gets', () => {
     expect(showMeOffered(true)).toBe(true);
     expect(showMeOffered(false)).toBe(demosFor(false).length > 0);
   });
+  it('the 42 core lifts are open to everyone (Nate, 29 Dec)', () => {
+    expect(demosFor(false).length).toBeGreaterThanOrEqual(42);
+    expect(demoFor('Barbell Back Squat', false)).toBe('barbell-back-squat');
+  });
 });
 
 describe('the lit muscles', () => {

@@ -1549,7 +1549,7 @@ Report back "DD passed", or say which lift looks wrong and at which moment.
 
 ## 73. The other 36 core lifts in Show Me (28 December 2026)
 
-No database change, so nothing to run first. Only you see these. You approved the drawings and the words on the approval page; this step only checks that the heavier drawings run well on your iPhone.
+No database change, so nothing to run first. You approved the drawings and the words on the approval page; this step only checks that the heavier drawings run well on your iPhone.
 
 ### DE. On your iPhone, after the merge
 
