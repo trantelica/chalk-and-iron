@@ -11,6 +11,7 @@ import { usePlanner } from './planner-data';
 import { loadExerciseSets, sessionsOf, toFacts, type LoggedSet } from './history-data';
 import { ExerciseGraph } from '@/components/exercise-graph';
 import { ShowMe } from '@/components/show-me';
+import { AskForDemo } from '@/components/ask-for-demo';
 import { showMeOffered } from '@/form/lifts';
 import { ShowUnitToggle } from '@/components/show-unit-toggle';
 
@@ -47,7 +48,7 @@ export function ExercisePanel() {
             <div className="display big-name"><ExName name={ex.name} cardio={ex.is_cardio} /></div>
             {!ex.is_cardio && showMeOffered(isAdmin) && <button className="btn small show-me-btn" onClick={() => setShowing(true)}>Show Me</button>}
           </div>
-          {showing && <ShowMe name={ex.name} admin={isAdmin} muscle={term(ex.muscle_group_id) ?? ''} note={ex.note} onClose={() => setShowing(false)} closeLabel="Close" />}
+          {showing && <ShowMe name={ex.name} admin={isAdmin} muscle={term(ex.muscle_group_id) ?? ''} note={ex.note} ask={<AskForDemo exerciseId={ex.id} name={ex.name} />} onClose={() => setShowing(false)} closeLabel="Close" />}
           <div className="fixed-line"><b>{term(ex.muscle_group_id) ?? 'No muscle group'}</b>{term(ex.focus_id) ? ` · ${term(ex.focus_id)}` : ''}</div>
           <div className="muted">{term(ex.equipment_id) ?? 'No equipment'} · unit {ex.default_unit === 'bw' ? 'bodyweight' : ex.default_unit} · {ex.work_seconds}s work per set · {ex.rest_seconds}s rest{ex.assisted ? ' · assisted' : ''}{ex.load_count > 1 ? ` · counts ${ex.load_count}×` : ''}</div>
           {missingFields(ex).length > 0 && <div><span className="tag">Incomplete</span> <span className="muted">missing {missingFields(ex).join(' and ')}</span></div>}

@@ -2,6 +2,7 @@
 // Section 7): the three switches on the account, and what each notification
 // says. Plain functions, so the tests can run them.
 
+import { capitalizeName } from './capitalize';
 import { cardHeading } from './inbox';
 
 /** The account's notification settings, as get_notification_settings answers. */
@@ -44,6 +45,8 @@ export interface PushMessage { title: string; body: string; url: string; tag: st
 
 /** The Coach screen on the phone. */
 export const COACH_URL = '/app/coach';
+/** The Admin page. */
+export const ADMIN_URL = '/planner/admin';
 /** Home on the phone. */
 export const HOME_URL = '/app';
 
@@ -64,6 +67,12 @@ export function coachCardPush(card: { id: string; source: string; kind: string; 
     url: COACH_URL,
     tag: `card-${card.id}`,
   };
+}
+
+/** Someone asked an admin for a form demo: the lift, and who asked. Opens the Admin page. */
+export function demoRequestPush(r: { id: string; name: string; muscle: string; equipment: string }, askedBy: string): PushMessage {
+  const what = [r.equipment, r.muscle].filter(Boolean).map(capitalizeName).join(' · ');
+  return { title: `Demo request: ${r.name}`, body: clip(`${what ? `${what}. ` : ''}Asked by ${askedBy}.`), url: ADMIN_URL, tag: `demo-${r.id}` };
 }
 
 /** The daily reminder: "Today: Push A". Opens Home. */

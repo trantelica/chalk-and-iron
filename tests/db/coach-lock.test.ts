@@ -113,6 +113,9 @@ describe('the doors, tried with a coach\'s pass', () => {
       'get_notification_settings()': [`select get_notification_settings()`, []],
       'intro_facts()': [`select intro_facts()`, []],
       'admin_usage()': [`select * from admin_usage()`, []],
+      'admin_demo_requests()': [`select * from admin_demo_requests()`, []],
+      'admin_decide_demo(p_requests uuid[], p_status text, p_reason text)': [`select admin_decide_demo(array[gen_random_uuid()], 'making')`, []],
+      'request_demo(p_exercise uuid)': [`select request_demo($1)`, [aRecords.bench]],
       'record_use()': [`select record_use()`, []],
       'set_notification_settings(p_settings jsonb)': [`select set_notification_settings('{"coach_cards": false}')`, []],
     };

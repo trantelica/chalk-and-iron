@@ -155,6 +155,40 @@ describe('the daily reminder', () => {
   });
 });
 
+describe('a request for a form demo', () => {
+  const ask = async () => {
+    const [x] = await sql<{ id: string }>(`select id from public.exercises where user_id = $1 and name = 'Barbell Good Morning'`, [person.id]);
+    const { data, error } = await person.client.rpc('request_demo', { p_exercise: x.id });
+    expect(error).toBeNull();
+    return data as { id: string; name: string; status: string };
+  };
+  const forAdmin = async (admin: string, ref: string) =>
+    (await sql<{ id: string }>(`select id from public.notifications where user_id = $1 and kind = 'demo_request' and ref = $2`, [admin, ref]))[0]?.id;
+
+  it('is sent once to an admin, opening the Admin page, and not once it is decided', async () => {
+    // An admin of its own: the first account here may be the admin already, and nobody is told of their own request.
+    const admin = await registerAccount('Demo Admin');
+    await sql(`update public.profiles set is_admin = true where id = $1`, [admin.id]);
+    await sql(`insert into public.push_subscriptions (user_id, endpoint, keys) values ($1, 'https://push.example/admin-demos', '{}') on conflict do nothing`, [admin.id]);
+    const r = await ask();
+    expect(r).toMatchObject({ name: 'Barbell Good Morning', status: 'waiting' });
+    const id = await forAdmin(admin.id, r.id);
+    expect(id).toBeDefined();
+    sent.length = 0;
+    expect(await send(id)).toMatchObject({ sent: true });
+    expect((await send(id)).sent).toBe(false);
+    expect(sent.map((s) => [s.user, s.push.title, s.push.url])).toEqual([[admin.id, 'Demo request: Barbell Good Morning', '/planner/admin']]);
+    expect(sent[0].push.body).toMatch(/Asked by /);
+
+    await sql(`delete from public.demo_requests where id = $1`, [r.id]);
+    const again = await ask();
+    const { error } = await admin.client.rpc('admin_decide_demo', { p_requests: [again.id], p_status: 'making' });
+    expect(error).toBeNull();
+    expect(await send(await forAdmin(admin.id, again.id))).toMatchObject({ sent: false, reason: 'request already decided or gone' });
+    await sql(`delete from public.push_subscriptions where endpoint = 'https://push.example/admin-demos'`);
+  });
+});
+
 describe('rest alerts', () => {
   beforeAll(() => {
     const k = generateVAPIDKeys();

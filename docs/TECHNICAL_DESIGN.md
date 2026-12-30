@@ -1687,6 +1687,19 @@ The plan, the review and the builder's guide are in `docs/FORM_DEMOS.md`; this i
 - **The dial row it sits in** (Nate, 28 Dec). `DialView` in `workout-app.tsx` draws the exercise clock twice, in two colors, each copy clipped to one side of the fill's edge, and the rest in a tab on the ring. Budget and Last time sit beside the dial, which saves a row.
 - Tests: `tests/form/show-me.test.ts`, `tests/browser/show-me.spec.ts`. `tests/form/lab/screen.html` shows the same screen outside the app, for recordings.
 
+## 19. Ask for a demo (29 Dec 2026)
+
+Nate, 29 Dec: "If a demo doesn't exist we should expose the request a demo button there." The plan is `docs/FORM_DEMOS.md` Section 5. Migration `20261229000100_demo_requests.sql`; it only adds.
+
+- **What is kept.** `demo_requests`: who asked, the exercise, its name, muscle group and equipment as they were then, how the exercise was added, and the decision (`waiting`, `making`, `declined` with an optional reason). One row for each exercise. The person's name and email are read from the account when the card is shown, never copied. Each person can read their own rows, and they are in the export.
+- **Asking.** `request_demo(exercise)` takes only the exercise; the database fills in the rest. It refuses a coach's pass, another person's exercise, one not yet saved to the account, and cardio. Asking again answers with the request already there. After a rename it is a new request, because it may be another lift.
+- **Deciding.** `admin_demo_requests()` and `admin_decide_demo(requests, status, reason)`, for an admin only. One decision covers everyone on the card.
+- **"Ready" is not stored.** The app knows which demos are open (`demoFor`). Once a lift's demo opens, the exercise plays it, and its card and its place on the to-make list go.
+- **The notification** is a third kind in the `notifications` queue (`demo_request`), one for each admin whose phone allows them, never for the admin's own request. It is dropped if the request was decided first. It has no switch of its own.
+- **No connection:** the button says so. Nothing is kept on the phone to send later.
+- **Data made before this:** nothing changes. Every exercise already saved can be asked about, including one a swap made with no muscle group or equipment.
+- Tests: `tests/db/demo-requests.test.ts`, `tests/rules/demo-requests.test.ts`, `tests/supabase/notifications.test.ts`, `tests/browser/demo-requests.spec.ts`.
+
 ## What happens next
 
 1. Nate answered every row of the decisions table on 16 November, and Section 10 on 17 November. Both sets of answers are recorded in this document, and the spec is updated wherever an answer changes a product rule.

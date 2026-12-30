@@ -35,6 +35,7 @@ import {
 } from '@/rules/workout';
 import { useCelebrations } from './celebrations';
 import { WorkoutSummary } from './summary/summary';
+import { AskForDemo } from '@/components/ask-for-demo';
 import { readyScenes } from './summary/scenes';
 import { skinOf } from '@/rules/summary';
 import { missingFields, suggestSwapMade, type Tier, type VocabTerm } from '@/rules/swap-made';
@@ -895,6 +896,7 @@ export function WorkoutApp({ userId, exercises: serverExercises, workouts, timeZ
       {sheet === 'show' && canShow && (
         <ShowMe
           name={e.name} admin={isAdmin} muscle={libById.get(e.exerciseId)?.muscle ?? ''} note={noteText}
+          ask={<AskForDemo exerciseId={e.exerciseId} name={e.name} />}
           onClose={() => setSheet(null)} closeLabel="Return to workout"
           top={resting ? <span className="rest-line on">Resting {mmss(restLeft)}</span> : null}
         />
