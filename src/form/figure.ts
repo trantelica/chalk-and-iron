@@ -31,6 +31,8 @@ export interface Arm {
   front?: Vector3;
   /** The hand lies flat on something instead of gripping. */
   flat?: boolean;
+  /** For an open hand that isn't on something level: which way its fingers point and its back faces. */
+  open?: { fingers: Vector3; back: Vector3 };
   /** Which way the back of a gripping hand faces, when it holds a bar across the body. Left out: thumb forward, palm in. */
   over?: Vector3;
   /** For a grip that is neither: which way the thumb side of the handle points. `over` then says where the back of the hand faces. */
@@ -52,6 +54,8 @@ export interface Pose {
   head: number;
   /** How far the hips, the chest and the head turn to the lifter's left, in degrees. Left out: square to the front. */
   turn?: [hips: number, chest: number, head: number];
+  /** How far the chest twists about its own back, in degrees; + brings the right shoulder back. Left out: not at all. */
+  twist?: number;
   arm: Record<Side, Arm>;
   leg: Record<Side, Leg>;
   /** Where the equipment is, by the name its builder gave it, and any landmark a check needs. */
@@ -117,6 +121,7 @@ export function skeleton(p: Pose): Frames {
   F.P = pitched(p.hip, p.pelvis, turn[0]);
   F.C = pitched(at(F.P, 0, 0.22, -0.01), p.chest, turn[1]);
   F.H = pitched(at(F.C, 0, 0.33, -0.015), p.head, turn[2]);
+  if (p.twist) for (const v of [F.C.x, F.C.z]) v.applyAxisAngle(F.C.y, -rad(p.twist));
   for (const [k, s] of SIDES) {
     const a = p.arm[k];
     const g = p.leg[k];

@@ -1,10 +1,11 @@
 // Faults put into a lesson on purpose for its review (docs/FORM_DEMOS.md
 // Section 4). Never part of the app.
 import type { Vector3 } from 'three';
-import { SIDES, V, at, pitched, type Pose } from '@/form/figure';
+import { SIDES, V, at, pitched, skeleton, type Pose } from '@/form/figure';
 import { momentAt, repSeconds } from '@/form/lift';
 import { lift as pulldown, pulling } from '@/form/lifts/cable-lat-pulldown';
 import { FACE, UP } from '@/form/lifts/plate-loaded-machine-angled-leg-press';
+import { rowing } from '@/form/lifts/cable-seated-row';
 import { smooth, type Lesson } from '@/form/lesson';
 import { leanedBack, roundedBack } from '@/form/lesson-kit';
 
@@ -75,6 +76,21 @@ function bellBy(p: Pose, by: Vector3): Pose {
   return p;
 }
 
+/** The one dumbbell in the right hand moves by this much, and the elbow finds its own way. */
+function rightBy(p: Pose, by: Vector3): Pose {
+  p.arm.R.elbow = undefined;
+  p.arm.R.pole = V(-0.35, 0.4, -1);
+  p.arm.R.hand.add(by);
+  for (const k of ['right', 'right end', 'dumbbell']) p.at![k].add(by);
+  return p;
+}
+/** The shoulder pads move by this much, with the hands. */
+function padsBy(p: Pose, by: Vector3): Pose {
+  p.at!.yoke.add(by);
+  if (!p.at!.free) for (const [k] of SIDES) p.arm[k].hand.add(by);
+  return p;
+}
+
 const FAULTS: Record<string, Record<string, Fault>> = {
   'Barbell Back Squat': {
     // The hips shoot up and the chest is left behind.
@@ -132,6 +148,30 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     // The feet stay far out, so the shins never stand upright.
     'feet-far': { step: 'Your turn', pose: (own, t) => { const p = own(t); for (const [k] of SIDES) { p.leg[k].ankle.z += 0.13; p.leg[k].knee = undefined; } return p; } },
     'floating': floating('If you get stuck', 5.2),
+  },
+  'Cable Seated Row': {
+    // The handle stops well short of the stomach.
+    'too-short': { step: 'Pull', pose: (own, t) => own(1.25 * (1 - Math.exp(-t / 1.25))) },
+    // The trunk leans back with every pull.
+    'leaning': { step: 'Your turn', pose: (own, t) => { const p = own(t); const far = own(0).at!.handle.z; const d = Math.min(1, Math.max(0, (far - p.at!.handle.z) / 0.42)); const q = rowing(d, -2 - 17 * smooth(d)); return { ...q, at: { ...q.at, bar: q.at!.handle.clone(), sat: V(0, 0, 0) } }; } },
+    // Let go with the weights still in the air.
+    'floating': { step: 'Put it back', pose: (own, t) => { const p = own(t); const by = V(0, 0, -0.07 * smooth((t - 1.4) / 1)); p.at!.handle.add(by); return barBy(p, by); } },
+  },
+  'Dumbbell One-Arm Row': {
+    // The dumbbell comes up to the chest instead of the waist.
+    'to-the-chest': { step: 'Pull', pose: (own, t) => { const p = own(t); return rightBy(p, V(-0.02, -0.02, 0.15).multiplyScalar(smooth((p.at!.right.y - own(0).at!.right.y) / 0.25))); } },
+    // The arm never gets straight at the bottom.
+    'not-straight': { step: 'Lower', pose: (own, t) => own(1.75 * (1 - Math.exp(-t / 1.75))) },
+    // The chest turns away from the floor with each pull.
+    'twisting': { step: 'Your turn', pose: (own, t) => { const p = own(t); const was = skeleton(p).UR.o; p.twist = 27 * smooth((p.at!.right.y - own(0).at!.right.y) / 0.3); const by = skeleton(p).UR.o.clone().sub(was); p.arm.R.hand.add(by); p.arm.R.elbow!.add(by); for (const k of ['right', 'right end', 'dumbbell']) p.at![k].add(by); return p; } },
+  },
+  'Pin Machine Standing Calf Raise': {
+    // The heels stop halfway up.
+    'halfway': { step: 'Raise', pose: (own, t) => own(1.2 * (1 - Math.exp(-t / 1.2))) },
+    // The knees bend as the heels come up.
+    'knees-bend': { step: 'Your turn', pose: (own, t) => { const p = own(t); const by = V(0, -0.055 * smooth((p.at!.yoke.y - own(0).at!.yoke.y) / 0.07), 0); p.hip.add(by); return padsBy(p, by); } },
+    // Out from under the pads with the weights still up.
+    'floating': { step: 'Get out', pose: (own, t) => padsBy(own(t), V(0, 0.07 * smooth((t - 1.2) / 1), 0)) },
   },
   'Cable Lat Pulldown': {
     // The bar stops in front of the face.

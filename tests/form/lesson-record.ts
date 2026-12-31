@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Box3, Line3, PerspectiveCamera, Raycaster, Vector3, type Mesh } from 'three';
 import { z } from 'zod';
-import { LEN, SIDES, V, deg, skeleton, type Frames, type Pose } from '@/form/figure';
+import { LEN, SIDES, V, at as placed, deg, plantedAt, skeleton, type Frames, type Pose } from '@/form/figure';
 import { aim, viewAt, zoomFor, type Lesson, type Mark, type Step } from '@/form/lesson';
 import type { Release } from '@/form/lifts';
 import { MAY_MOVE, moved, type Motion } from './fingerprint';
@@ -68,26 +68,26 @@ export function lessonMotion(l: Lesson): Motion {
  * back away, straight out from the chest, before its middle touches nothing.
  * Where it rests on the body it presses a little into the muscle, as in the lift itself.
  */
-function barDepth(rig: Rig, bar: Vector3): number {
+function barDepth(rig: Rig, bar: Vector3, half: number): number {
   const ray = new Raycaster();
   const parts = [rig.skull, ...rig.tubes.filter((t) => !/arm|wrist|biceps|triceps|shoulder/.test(t.part)).map((t) => t.mesh)];
   for (const mesh of parts) { mesh.geometry.computeBoundingSphere(); mesh.updateMatrixWorld(true); }
   const out = Math.sign(bar.clone().sub(rig.F.C.o).dot(rig.F.C.z)) || 1;
   for (let mm = 0; mm < 200; mm += 4) {
     ray.set(bar.clone().addScaledVector(rig.F.C.z, (out * mm) / 1000).setX(-0.5), V(1, 0, 0));
-    if (!ray.intersectObjects(parts, false).some((h) => Math.abs(h.point.x) < 0.4)) return mm;
+    if (!ray.intersectObjects(parts, false).some((h) => Math.abs(h.point.x) < half)) return mm;
   }
   return 200;
 }
 
 /** Whether any of the bar, almost out to its surface, is in the head, trunk or legs. Once the hands are off, something else holds it, so nothing may press into it: 2 mm is let through as a touch. */
-function barTouches(rig: Rig, bar: Vector3): boolean {
+function barTouches(rig: Rig, bar: Vector3, half: number): boolean {
   const ray = new Raycaster();
   const parts = [rig.skull, ...rig.tubes.filter((t) => !/arm|wrist|biceps|triceps|shoulder/.test(t.part)).map((t) => t.mesh)];
   for (const mesh of parts) { mesh.geometry.computeBoundingSphere(); mesh.updateMatrixWorld(true); }
   return Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6).some((a) => {
     ray.set(bar.clone().add(V(0, 0.0125 * Math.cos(a), 0.0125 * Math.sin(a))).setX(-0.5), V(1, 0, 0));
-    return ray.intersectObjects(parts, false).some((h) => Math.abs(h.point.x) < 0.4);
+    return ray.intersectObjects(parts, false).some((h) => Math.abs(h.point.x) < half);
   });
 }
 
@@ -129,6 +129,9 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   'Gripping too close': { least: 0.15, much: (F, p) => F.UL.o.x - F.UR.o.x - (p.arm.L.hand.x - p.arm.R.hand.x) },
   'Elbows spreading wide': { least: 0.12, much: (F) => F.AL.o.x - F.UL.o.x },
   'Swinging your legs': { least: 10, much: (F, p) => deg(Math.atan2(F.P.o.z - p.at!.bar.z, p.at!.bar.y - F.P.o.y)) },
+  'Rocking': { least: 18, much: (F) => Math.abs(lean(F.C)) },
+  'Twisting': { least: 25, much: (F) => Math.abs(deg(Math.asin(F.C.x.y))) },
+  'Using your knees': { least: 30, much: (F) => 170 - deg(F.TL.o.clone().sub(F.SL.o).angleTo(F.FL.o.clone().sub(F.SL.o))) },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
 };
 
@@ -140,7 +143,7 @@ const BOXES = [[393, 411], [375, 241], [320, 168]];
 export function lessonProblems(l: Lesson): string[] {
   const bad = new Set<string>();
   const rig = rigFor(l.lift);
-  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller } = l.rests;
+  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
   if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
@@ -163,8 +166,8 @@ export function lessonProblems(l: Lesson): string[] {
       const p = s.pose(t);
       const F = skeleton(p);
       const bar = p.at!.bar as Vector3 | undefined;
-      const pair = bells === undefined ? [] : ([['L', 'left'], ['R', 'right']] as const).map(([k, name]) => ({ k, middle: p.at![name], end: p.at![`${name} end`] }));
-      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip)) says('nothing says where its weight is');
+      const pair = bells === undefined ? [] : ([['L', 'left'], ['R', 'right']] as const).filter(([, name]) => p.at![name]).map(([k, name]) => ({ k, middle: p.at![name], end: p.at![`${name} end`] }));
+      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip) && !(pads && p.at!.yoke)) says('nothing says where its weight is');
       // A reach the body cannot make comes out as no number at all, which every other check would let through.
       if ([...Object.values(F).map((f) => f.o), ...Object.values(p.at!), p.arm.L.hand, p.arm.R.hand].some((v) => !Number.isFinite(v.x + v.y + v.z))) says('a point is nowhere');
       const wrong = s.badge?.(t) === 'Mistake';
@@ -205,7 +208,7 @@ export function lessonProblems(l: Lesson): string[] {
           for (const far of [-0.055, 0.05, 0.11, 0.17]) { const q = sole.clone().addScaledVector(g.toe, far); if (q.y < -0.002) says('a foot goes through the floor'); if (q.y < step.top - 0.002 && q.z > step.back && q.z < step.front) says('a foot goes through the step'); }
         }
       }
-      if (before && !p.at!.sat && !(step && !p.at!.free) && SIDES.every(([k]) => p.leg[k].ankle.distanceTo(before!.leg[k].ankle) > 0.0005)) says('both feet move at once');
+      if (before && !p.at!.sat && !(step && !p.at!.free) && SIDES.every(([k]) => plantedAt(p.leg[k]).distanceTo(plantedAt(before!.leg[k])) > 0.0005)) says('both feet move at once');
       if (handle) {
         const { grip, way } = p.at!;
         const hang = way.clone().sub(grip).normalize();
@@ -215,6 +218,17 @@ export function lessonProblems(l: Lesson): string[] {
         if (p.at!.free ? Math.abs(grip.y - handle) > 0.001 || hang.y > -0.9999 : SIDES.some(([k]) => p.arm[k].hand.distanceTo(grip) > 0.04)) says('the hands are off the kettlebell before it stands on the floor');
         const ball = grip.clone().addScaledVector(hang, 0.165);
         for (const [k] of SIDES) for (const [a, b] of [[F[`T${k}`].o, F[`S${k}`].o], [F[`S${k}`].o, p.leg[k].ankle]]) if (new Line3(a, b).closestPointToPoint(ball, true, V(0, 0, 0)).distanceTo(ball) < 0.13) says('the kettlebell hits a leg');
+      }
+      if (pads) {
+        const { yoke } = p.at!;
+        const top = placed(F.C, 0, 0.322, 0);
+        const over = yoke.y - pads.y;
+        if (over < -0.001) says('the pads sink below where the weights rest');
+        if (over > 0.001 && yoke.distanceTo(top) > 0.004) says('nothing holds the pads while the weights are up');
+        // Coming in or going out, the shoulders must clear the pads from below.
+        if (Math.abs(yoke.z - top.z) < 0.2 && top.y > yoke.y + 0.004) says('the shoulders go through the pads');
+        if (p.at!.free ? over > 0.001 : SIDES.some(([k, s]) => p.arm[k].hand.distanceTo(yoke.clone().add(pads.grip.clone().setX(s * pads.grip.x))) > 0.006)) says('a hand comes off its handle');
+        for (const [k] of SIDES) for (const far of p.leg[k].toes ? [0.05] : [0.05, 0.11, 0.17]) { const g = p.leg[k]; const q = g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08).addScaledVector(g.toe, far); if (q.y < -0.002) says('a foot goes through the floor'); if (q.z > pads.block.back + 0.008 && q.y < pads.block.top - 0.012) says('a foot goes through the block'); }
       }
       if (sled) {
         const way = sled.held.clone().sub(sled.stop).normalize();
@@ -246,9 +260,9 @@ export function lessonProblems(l: Lesson): string[] {
       before = p;
       if (i % 6) continue;
       rig.place(p, EYE); // the whole body only here: a pointer may sit on a muscle
-      const deep = !bar || rails || CLOSES_IN.includes(s.title) ? 0 : barDepth(rig, bar);
+      const deep = !bar || rails || CLOSES_IN.includes(s.title) ? 0 : barDepth(rig, bar, half);
       if (deep > worst) worst = deep;
-      if (bar && p.at!.free && !rails && barTouches(rig, bar)) says(`the body touches the bar after the hands let go, at ${t.toFixed(1)} s`);
+      if (bar && p.at!.free && !rails && barTouches(rig, bar, half)) says(`the body touches the bar after the hands let go, at ${t.toFixed(1)} s`);
       if (pair.some((x) => bellInside(rig, x.middle, x.end) > 0)) says(`a dumbbell goes into the body at ${t.toFixed(1)} s`);
       // Every pointer must be inside the picture, on every size of phone.
       const spots = (s.marks?.(rig, t) ?? []).flatMap((m) => ('dot' in m || 'arrow' in m ? pointsOf(m) : []));

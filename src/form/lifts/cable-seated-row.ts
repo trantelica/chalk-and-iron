@@ -1,4 +1,4 @@
-import { LEN, V, at, both, chestOf, lerp } from '../figure';
+import { LEN, V, at, both, chestOf, lerp, type Pose } from '../figure';
 import { column } from '../cables';
 import { box, cyl, group, put } from '../gear';
 import type { Lift } from '../lift';
@@ -6,6 +6,25 @@ import type { Lift } from '../lift';
 const HIP = V(0, 0.52, 0);
 const LEAN = -2;
 const FOOT = V(0.12, 0.43, 0.755);
+
+/** The lifter `d` through the pull, leaning this far, `slide` further forward along the seat. */
+export function rowing(d: number, lean = LEAN, slide = 0): Pose {
+  const hip = HIP.clone().setZ(slide);
+  const C = chestOf(hip, lean);
+  const girdle: [number, number, number] = [lerp(0.008, -0.02, d), lerp(-0.005, -0.015, d), lerp(0.045, -0.035, d)];
+  const sh = at(C, 0.185 + girdle[0], 0.245 + girdle[1], -0.012 + girdle[2]);
+  const half = 0.055;
+  const far = V(0, 0.825, 0);
+  far.z = sh.z + Math.sqrt(((LEN.upper + LEN.fore) * 0.998) ** 2 - (sh.x - half) ** 2 - (sh.y - far.y) ** 2);
+  const near = at(C, 0, 0.03, 0.18);
+  const grip = far.clone().lerp(near, d);
+  grip.y += 0.012 * Math.sin(Math.PI * d);
+  return {
+    hip, pelvis: lean, chest: lean, head: 0, at: { handle: grip, stomach: at(C, 0, 0, 0.12) },
+    arm: both((s) => ({ hand: grip.clone().add(V(s * half, 0, 0)), pole: V(s * 0.62, -1, -0.5), girdle, front: V(0, 1, 0), thumb: V(0, 1, 0.1), over: V(s, 0, 0) })),
+    leg: both((s) => ({ ankle: V(s * FOOT.x, FOOT.y, FOOT.z), pole: V(s * 0.25, 1, 0), toe: V(s * 0.1, 0.95, 0.3).normalize(), sole: V(0, 0.3, -0.95).normalize() })),
+  };
+}
 
 export const lift: Lift = {
   name: 'Cable Seated Row',
@@ -30,22 +49,7 @@ export const lift: Lift = {
   lookFor: 'From the side, your back stays upright and almost still. Only your arms and shoulder blades move.',
   mistake: 'Rocking back and forth to move the weight. If you can’t sit still, use less weight. A wide bar held palms down is a common variation, but your elbows go wider, so it isn’t the pull shown here. Start light, and stop if you feel pain.',
 
-  pose(d) {
-    const C = chestOf(HIP, LEAN);
-    const girdle: [number, number, number] = [lerp(0.008, -0.02, d), lerp(-0.005, -0.015, d), lerp(0.045, -0.035, d)];
-    const sh = at(C, 0.185 + girdle[0], 0.245 + girdle[1], -0.012 + girdle[2]);
-    const half = 0.055;
-    const far = V(0, 0.825, 0);
-    far.z = sh.z + Math.sqrt(((LEN.upper + LEN.fore) * 0.998) ** 2 - (sh.x - half) ** 2 - (sh.y - far.y) ** 2);
-    const near = at(C, 0, 0.03, 0.18);
-    const grip = far.clone().lerp(near, d);
-    grip.y += 0.012 * Math.sin(Math.PI * d);
-    return {
-      hip: HIP.clone(), pelvis: LEAN, chest: LEAN, head: 0, at: { handle: grip, stomach: at(C, 0, 0, 0.12) },
-      arm: both((s) => ({ hand: grip.clone().add(V(s * half, 0, 0)), pole: V(s * 0.62, -1, -0.5), girdle, front: V(0, 1, 0), thumb: V(0, 1, 0.1), over: V(s, 0, 0) })),
-      leg: both((s) => ({ ankle: V(s * FOOT.x, FOOT.y, FOOT.z), pole: V(s * 0.25, 1, 0), toe: V(s * 0.1, 0.95, 0.3).normalize(), sole: V(0, 0.3, -0.95).normalize() })),
-    };
-  },
+  pose: (d) => rowing(d),
 
   gear(m) {
     const seat = group(box(0.34, 0.075, 0.5, m.pad, 0, 0.4005, -0.03), box(0.07, 0.36, 0.07, m.frame, 0, 0.18, -0.12), box(0.08, 0.06, 1.55, m.frame, 0, 0.03, 0.5), box(0.46, 0.05, 0.07, m.frame, 0, 0.025, -0.24));

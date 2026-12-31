@@ -55,6 +55,10 @@ export interface Lesson {
     rails?: number;
     /** For a thigh pad on a machine: the middle of its roller when it is snug. A pose that moves it says by how much (`pad`). */
     roller?: { y: number; z: number };
+    /** For a short handle: how far to each side it reaches. */
+    half?: number;
+    /** For shoulder pads on a machine: how high they are with the weights down, where the left grip is from them, and the block the feet stand on. */
+    pads?: { y: number; grip: Vector3; block: { top: number; back: number } };
     /** For a sled on rails: where its foot plate is when the catches hold it, and when the safety stops do. A pose says how far the catches are swung in (`catch`, 0 to 1). */
     sled?: { held: Vector3; stop: Vector3 };
   };
