@@ -1,9 +1,8 @@
-import type { Vector3 } from 'three';
-import { SIDES, V, at, lerp, pitched, type Pose } from '../figure';
-import { barbell, box, cyl, group, nearGlass, put } from '../gear';
+import { V, at, lerp, type Pose } from '../figure';
 import { holding } from '../hinge';
 import { smooth, type Lesson, type Mark } from '../lesson';
-import { along, backLine, bodyOf, moving as move, outer, roundedBack, type Body, type Keys } from '../lesson-kit';
+import { along, backLine, bodyOf, outer, roundedBack, type Body, type Keys } from '../lesson-kit';
+import { RACKED, RACK_X, noRack, racked, thighRack } from '../lesson-rack';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as hinge } from '../lifts/barbell-romanian-deadlift';
 
@@ -11,53 +10,8 @@ const STANCE = { half: 0.115, turnOut: 8, grip: 0.235, headUp: 0.3 };
 const TOP = hinge.pose(0);
 
 // ---- the rack: hooks a little below the bar's place at the top, safety bars a little below its lowest point
-const WALK = 0.32; // how far the lifter steps back
-const OUT = 0.19; // how far in front of the ankles the bar waits while they stand at the rack
-const RACK_X = 0.565;
-/** At the rack: knees bent to reach the bar (0) or standing tall with it (1), then `back` 0 there to 1 with it against the thighs. */
-const atRack = (lifted: number, back = 0) => holding({ ...STANCE, barZ: lerp(OUT, 0.06, back), shin: lerp(16, 5.5, lifted), thigh: lerp(27, 9, lifted), ahead: lerp(lerp(-0.06, -0.12, lifted), -0.125, back) });
-const HOOK = atRack(0).at!.bar.clone().add(V(0, 0, WALK));
 const SAFETY = 0.36;
-const racked = (p: Pose): Pose => { p.at!.rack = V(0, 0, 0); return p; };
-/** The knees as directions, so that nothing jumps when a foot moves. */
-function loose(p: Pose): Pose {
-  const P = pitched(p.hip, p.pelvis);
-  for (const [k, s] of SIDES) { const g = p.leg[k]; g.pole = g.knee!.clone().sub(at(P, s * 0.09, 0, 0).lerp(g.ankle, 0.5)); g.knee = undefined; }
-  return p;
-}
-/** The bar out of the hooks: `lifted` 0 on them to 1 standing tall, then `back` 0 at the rack to 1 after two steps. */
-function walking(lifted: number, back: number): Pose {
-  const p = loose(atRack(lifted, smooth((back - 0.72) / 0.28)));
-  const by = V(0, -0.02 * Math.sin(Math.PI * back), WALK * (1 - back));
-  p.hip.add(by);
-  p.at!.bar.add(by);
-  for (const [k] of SIDES) {
-    p.arm[k].hand.add(by);
-    // One foot, then the other.
-    const u = smooth((back - (k === 'L' ? 0.02 : 0.52)) / 0.46);
-    p.leg[k].ankle.add(V(0, 0.035 * Math.sin(Math.PI * u), WALK * (1 - u)));
-  }
-  return racked(p);
-}
-const takeOut = (t: number) => walking(smooth((t - 1) / 1), smooth((t - 2.4) / 2.2));
-
-// ---- up to the bar and away from it, with empty hands
-function moving(keys: Keys, t: number, bar: Vector3, held: boolean): Pose {
-  const p = move(keys, t, TOP);
-  p.at = { bar: bar.clone() };
-  if (!held) p.at.free = V(0, 0, 0);
-  return racked(p);
-}
-const HOLDING = bodyOf(walking(0, 0));
-const NEAR = HOLDING.feet[0];
-const FAR = NEAR - 0.34;
-const standing = (z: number): Body => { const b = bodyOf(TOP); return { ...b, hip: [b.hip[0], b.hip[1] + z], lean: 1, neck: 0, hand: V(0.32, 0.79, z + 0.03), elbow: V(0.3, 0, -1), front: V(-0.1, 0, 1), back: V(1, 0, 0.2), girdle: V(0, 0, 0), feet: [z, z] }; };
-const BEHIND = standing(FAR);
-const CLOSE = standing(NEAR);
-const REACHING: Body = { ...HOLDING, hip: [HOLDING.hip[0] + 0.02, HOLDING.hip[1]], lean: HOLDING.lean + 2, hand: HOLDING.hand.clone().add(V(0.03, 0.03, -0.05)), back: V(0.4, 0, 1) };
-const ENTER: Keys = [[0.2, BEHIND], [1.1, { ...standing((FAR + NEAR) / 2), hip: [CLOSE.hip[0] - 0.02, CLOSE.hip[1] + (FAR - NEAR) / 2], feet: [NEAR, FAR] }], [2, CLOSE], [2.9, REACHING], [3.5, HOLDING]];
-const DONE = 3.3;
-const putBack = (t: number) => (t < DONE ? walking(1 - smooth((t - 2.3) / 0.8), 1 - smooth(t / 2.2)) : moving(ENTER, 3.5 - (t - DONE), HOOK, t < DONE + 0.1));
+const { hook: HOOK, moving, standing, waiting, takeHold, takeOut, putBack, gear } = thighRack(STANCE, TOP, SAFETY);
 
 // ---- the rep, and a rep that has to end on the safety bars
 const rep01 = (d: number) => racked(hinge.pose(d));
@@ -88,41 +42,26 @@ const down = (t: number) => along([[0.4, 0], [3.4, 1]], t)[0];
 const up = (t: number) => along([[0.3, 1], [2.5, 0]], t)[0];
 const rep = repSeconds(hinge);
 const SIDE: View = { az: 90, el: 3, dist: 3.7, at: [0, 0.8, 0] };
-const RACKED: View = { az: 116, el: 7, dist: 4.1, at: [0, 0.82, 0.1] };
 /** Close on the gap between the bar and the near safety bar at the bottom of the rep. */
 const GAP: View = { az: 58, el: 12, dist: 2.5, at: [0.2, 0.55, 0] };
 const LOWEST = hinge.pose(1).at!.bar;
-const noRack = (p: Pose): Pose => { delete p.at!.rack; return p; };
 
 export const lesson: Lesson = {
   name: hinge.name,
   lift: {
     ...hinge,
-    gear(m) {
-      const bar = barbell(m, []); // empty, as the lesson says to start
-      const [left, right] = ([1, -1] as const).map((s) => group(
-        box(0.06, 1.3, 0.06, m.frame, s * RACK_X, 0.65, HOOK.z + 0.045), box(0.06, 0.04, 1, m.frame, s * RACK_X, 0.02, HOOK.z - 0.42),
-        box(0.05, 0.03, 0.09, m.steel, s * RACK_X, HOOK.y - 0.0295, HOOK.z), box(0.05, 0.055, 0.012, m.steel, s * RACK_X, HOOK.y - 0.005, HOOK.z - 0.04),
-        box(0.045, 0.045, 0.86, m.steel, s * RACK_X, SAFETY - 0.0225, HOOK.z - 0.42), box(0.05, SAFETY - 0.045, 0.05, m.frame, s * RACK_X, (SAFETY - 0.045) / 2, HOOK.z - 0.82),
-      ));
-      const rack = group(left, right, put(cyl(0.025, RACK_X * 2, m.frame, 'x'), 0, 1.27, HOOK.z + 0.045));
-      const see = nearGlass(left, right, 0.35);
-      return {
-        root: group(bar.root, rack), parts: { bar: bar.root, rack },
-        move(p, _F, eye) { bar.root.position.copy(p.at!.bar); rack.visible = !!p.at!.rack; see(eye); },
-      };
-    },
+    gear,
   },
   rests: { hook: HOOK, uprights: 1, safety: SAFETY },
   steps: [
     {
       title: 'Set the rack', text: 'Set both hooks at mid-thigh, and both safety bars just below your lowest point. Start with an empty bar.',
-      seconds: 7, still: 3, view: RACKED, pose: () => moving([[0, BEHIND], [1, BEHIND]], 0, HOOK, false),
+      seconds: 7, still: 3, view: RACKED, pose: waiting,
       marks: () => [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'Hooks', side: -1, dy: -60 }, { dot: V(RACK_X, SAFETY, HOOK.z - 0.45), label: 'Safety bars', side: 1, dy: 50 }],
     },
     {
       title: 'Take hold', text: 'Stand close, feet hip width apart. Grip just outside your legs, palms facing you, thumbs around.',
-      seconds: 5.8, still: 5, view: { ...RACKED, az: 70, el: 9 }, then: { view: { az: 28, el: 20, dist: 1.9, at: [0, 0.66, 0.36] }, from: 2.6 }, pose: (t) => moving(ENTER, t, HOOK, t >= 3.5),
+      seconds: 5.8, still: 5, view: { ...RACKED, az: 70, el: 9 }, then: { view: { az: 28, el: 20, dist: 1.9, at: [0, 0.66, 0.36] }, from: 2.6 }, pose: takeHold,
       marks: (_rig, t) => (t > 3.8 ? [{ dot: V(0.3, HOOK.y + 0.014, HOOK.z), label: 'Outside your legs', side: 1, dy: -60 }, { dot: V(-0.3, HOOK.y + 0.014, HOOK.z) }] : []),
     },
     { title: 'Take it out', text: 'Tighten up. Stand tall to clear both hooks, then take two small steps back.', seconds: 5.2, still: 2.2, view: { ...RACKED, az: 101 }, pose: takeOut },

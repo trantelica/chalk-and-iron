@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Box3, PerspectiveCamera, Raycaster, Vector3, type Mesh } from 'three';
+import { Box3, Line3, PerspectiveCamera, Raycaster, Vector3, type Mesh } from 'three';
 import { z } from 'zod';
 import { LEN, SIDES, V, deg, skeleton, type Frames, type Pose } from '@/form/figure';
 import { aim, viewAt, zoomFor, type Lesson, type Mark, type Step } from '@/form/lesson';
@@ -108,6 +108,10 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   'Knee falling in': { least: 0.05, much: (F, p) => p.leg.L.ankle.x - F.SL.o.x },
   'Arching your back': { least: 20, much: (F) => lean(F.P) - lean(F.C) },
   'Hips curling up': { least: 18, much: (F) => lean(F.C) - lean(F.P) },
+  'Heaving it up': { least: 20, much: (F) => 58 - lean(F.C) },
+  'Kicking or swinging': { least: 30, much: (F) => { const t = F.SL.o.clone().sub(F.TL.o); return deg(Math.atan2(t.z, -t.y)) - 12; } },
+  'Squatting it': { least: 15, much: (F) => 125 - deg(F.TL.o.clone().sub(F.SL.o).angleTo(F.FL.o.clone().sub(F.SL.o))) },
+  'Lifting with your arms': { least: 40, much: (F, p) => 180 - deg(F.UL.o.clone().sub(F.AL.o).angleTo(p.arm.L.hand.clone().sub(F.AL.o))) },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
 };
 
@@ -119,7 +123,7 @@ const BOXES = [[393, 411], [375, 241], [320, 168]];
 export function lessonProblems(l: Lesson): string[] {
   const bad = new Set<string>();
   const rig = rigFor(l.lift);
-  const { hook, uprights = 1, safety, floor, bells, sled } = l.rests;
+  const { hook, uprights = 1, safety, floor, bells, sled, handle, step } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
   if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
@@ -143,7 +147,9 @@ export function lessonProblems(l: Lesson): string[] {
       const F = skeleton(p);
       const bar = p.at!.bar as Vector3 | undefined;
       const pair = bells === undefined ? [] : ([['L', 'left'], ['R', 'right']] as const).map(([k, name]) => ({ k, middle: p.at![name], end: p.at![`${name} end`] }));
-      if (!bar && !pair.length && !(sled && p.at!.plate)) says('nothing says where its weight is');
+      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip)) says('nothing says where its weight is');
+      // A reach the body cannot make comes out as no number at all, which every other check would let through.
+      if ([...Object.values(F).map((f) => f.o), ...Object.values(p.at!), p.arm.L.hand, p.arm.R.hand].some((v) => !Number.isFinite(v.x + v.y + v.z))) says('a point is nowhere');
       const wrong = s.badge?.(t) === 'Mistake';
       const holding = bar && !p.at!.free && p.arm.L.hand.distanceTo(bar.clone().setX(p.arm.L.hand.x)) < 0.2;
       for (const [k] of SIDES) {
@@ -167,7 +173,26 @@ export function lessonProblems(l: Lesson): string[] {
           if (Math.abs(90 - deg(way.angleTo(fore))) > 35) says('a dumbbell lies across the fist at a slant');
         } else if (Math.abs(middle.y - bells!) > 0.001) says('the hands are off a dumbbell before the floor holds it');
       }
-      if (before && !p.at!.sat && SIDES.every(([k]) => p.leg[k].ankle.distanceTo(before!.leg[k].ankle) > 0.0005)) says('both feet move at once');
+      if (step) {
+        const up = SIDES.filter(([k]) => { const a = p.leg[k].ankle; return a.y < 0.081 || (Math.abs(a.y - step.top - 0.08) < 0.001 && a.z > step.back && a.z + 0.05 < step.front && Math.abs(a.x) < step.half); });
+        if (p.at!.free && !up.length) says('the hands are off the bar with no foot on anything');
+        for (const [k] of SIDES) {
+          const g = p.leg[k];
+          const sole = g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08);
+          for (const far of [-0.055, 0.05, 0.11, 0.17]) { const q = sole.clone().addScaledVector(g.toe, far); if (q.y < -0.002) says('a foot goes through the floor'); if (q.y < step.top - 0.002 && q.z > step.back && q.z < step.front) says('a foot goes through the step'); }
+        }
+      }
+      if (before && !p.at!.sat && !(step && !p.at!.free) && SIDES.every(([k]) => p.leg[k].ankle.distanceTo(before!.leg[k].ankle) > 0.0005)) says('both feet move at once');
+      if (handle) {
+        const { grip, way } = p.at!;
+        const hang = way.clone().sub(grip).normalize();
+        // The ball, and the rim of the flat it stands on.
+        const low = Math.min(grip.y + hang.y * 0.165 - 0.088, grip.y + hang.y * handle - 0.055 * Math.sqrt(1 - hang.y ** 2));
+        if (low < -0.002) says('the kettlebell goes through the floor');
+        if (p.at!.free ? Math.abs(grip.y - handle) > 0.001 || hang.y > -0.9999 : SIDES.some(([k]) => p.arm[k].hand.distanceTo(grip) > 0.04)) says('the hands are off the kettlebell before it stands on the floor');
+        const ball = grip.clone().addScaledVector(hang, 0.165);
+        for (const [k] of SIDES) for (const [a, b] of [[F[`T${k}`].o, F[`S${k}`].o], [F[`S${k}`].o, p.leg[k].ankle]]) if (new Line3(a, b).closestPointToPoint(ball, true, V(0, 0, 0)).distanceTo(ball) < 0.13) says('the kettlebell hits a leg');
+      }
       if (sled) {
         const way = sled.held.clone().sub(sled.stop).normalize();
         const over = (from: Vector3) => p.at!.plate.clone().sub(from).dot(way); // how far up the rails it is from there
@@ -194,7 +219,7 @@ export function lessonProblems(l: Lesson): string[] {
         if (past < -0.012 && past > -0.05 && bar.y < hook.y + 0.036) says('the bar goes through the lip of the hooks');
       }
       }
-      track.push([...Object.values(F).map((f) => f.o.clone()), ...(bar ? [bar.clone()] : []), ...pair.flatMap((x) => [x.middle.clone(), x.end.clone()])]);
+      track.push([...Object.values(F).map((f) => f.o.clone()), ...(bar ? [bar.clone()] : []), ...pair.flatMap((x) => [x.middle.clone(), x.end.clone()]), ...(handle ? [p.at!.grip.clone(), p.at!.grip.clone().lerp(p.at!.way, 0.165)] : [])]);
       before = p;
       if (i % 6) continue;
       rig.place(p, EYE); // the whole body only here: a pointer may sit on a muscle
