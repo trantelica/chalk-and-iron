@@ -1,9 +1,33 @@
-import { LEN, V, at, both, chestOf, eased, lerp, rad } from '../figure';
+import { LEN, V, at, both, chestOf, eased, lerp, rad, type Pose } from '../figure';
 import { BAR, carriedBy, pullUpBar } from '../hanging';
 import type { Girdle } from '../stand';
 import type { Lift } from '../lift';
 
-const HALF = 0.29;
+export const HALF = 0.29;
+
+/** The rep. For the lesson: `set` 1 has the shoulder blades already pulled down in the hang, `swing` turns the whole body forward about the bar, in degrees, and `kick` 1 throws the legs up in front. */
+export function pulling(d: number, set = 0, swing = 0, kick = 0): Pose {
+  const e = eased(d);
+  const turn = rad(swing);
+  const lean = lerp(-3, -14, e) - swing;
+  const girdle: Girdle = [lerp(-0.012 * set, -0.012, e), lerp(lerp(0.05, -0.018, set), -0.018, e), lerp(-0.02 * set, -0.02, e)];
+  // The elbows bend at an even pace and carry the body with them; it drifts back so that the bar clears the face.
+  const bent = rad(lerp(173, 46, e));
+  const reach = Math.sqrt(LEN.upper ** 2 + LEN.fore ** 2 - 2 * LEN.upper * LEN.fore * Math.cos(bent));
+  const joint = V(0.185 + girdle[0], 0, lerp(-0.005, -0.16, e));
+  joint.y = BAR - Math.sqrt(reach ** 2 - (HALF - joint.x) ** 2 - joint.z ** 2);
+  joint.set(joint.x, BAR + (joint.y - BAR) * Math.cos(turn) + joint.z * Math.sin(turn), joint.z * Math.cos(turn) - (joint.y - BAR) * Math.sin(turn));
+  const from = carriedBy(V(0, 0, 0), lean, lean, 1, girdle);
+  const hip = V(0, joint.y - from.y, joint.z - from.z);
+  const legs = rad(lerp(5, 9, e) + swing + 42 * kick);
+  const long = 0.832 - 0.13 * Math.max(0, kick);
+  const point = rad(38);
+  return {
+    hip, pelvis: lean, chest: lean, head: lerp(-6, -10, e), at: { 'chin height': at(chestOf(hip, lean), 0, 0.37, 0.06) },
+    arm: both((s) => ({ hand: V(s * HALF, BAR, 0), pole: V(s * 0.42, -1, lerp(0.1, 0.05, e)), girdle, front: V(0, 0.4, 1), over: V(0, 0, -1) })),
+    leg: both((s) => ({ ankle: V(s * 0.075, hip.y - long * Math.cos(legs), hip.z + long * Math.sin(legs)), pole: V(0, 0, 1), toe: V(0, -Math.sin(point), Math.cos(point)), sole: V(0, Math.cos(point), Math.sin(point)) })),
+  };
+}
 
 export const lift: Lift = {
   name: 'Bodyweight Pull-Up',
@@ -27,25 +51,7 @@ export const lift: Lift = {
   lookFor: 'From the side, your body goes up and down as one piece. Your legs don’t swing or kick.',
   mistake: 'Kicking or swinging to get over the bar. If you can’t do a full rep yet, use an assisted pull-up machine or the lat pulldown until you can. Stop if you feel pain in your shoulder or elbow.',
 
-  pose(d) {
-    const e = eased(d);
-    const lean = lerp(-3, -14, e);
-    const girdle: Girdle = [lerp(0, -0.012, e), lerp(0.05, -0.018, e), lerp(0, -0.02, e)];
-    // The elbows bend at an even pace and carry the body with them; it drifts back so that the bar clears the face.
-    const bent = rad(lerp(173, 46, e));
-    const reach = Math.sqrt(LEN.upper ** 2 + LEN.fore ** 2 - 2 * LEN.upper * LEN.fore * Math.cos(bent));
-    const joint = V(0.185 + girdle[0], 0, lerp(-0.005, -0.16, e));
-    joint.y = BAR - Math.sqrt(reach ** 2 - (HALF - joint.x) ** 2 - joint.z ** 2);
-    const from = carriedBy(V(0, 0, 0), lean, lean, 1, girdle);
-    const hip = V(0, joint.y - from.y, joint.z - from.z);
-    const legs = rad(lerp(5, 9, e));
-    const point = rad(38);
-    return {
-      hip, pelvis: lean, chest: lean, head: lerp(-6, -10, e), at: { 'chin height': at(chestOf(hip, lean), 0, 0.37, 0.06) },
-      arm: both((s) => ({ hand: V(s * HALF, BAR, 0), pole: V(s * 0.42, -1, lerp(0.1, 0.05, e)), girdle, front: V(0, 0.4, 1), over: V(0, 0, -1) })),
-      leg: both((s) => ({ ankle: V(s * 0.075, hip.y - 0.832 * Math.cos(legs), hip.z + 0.832 * Math.sin(legs)), pole: V(0, 0, 1), toe: V(0, -Math.sin(point), Math.cos(point)), sole: V(0, Math.cos(point), Math.sin(point)) })),
-    };
-  },
+  pose: (d) => pulling(d),
   gear(m) {
     const g = pullUpBar(m);
     return { root: g.root, parts: { bar: g.bar }, move(_p, _F, eye) { g.see(eye); } };

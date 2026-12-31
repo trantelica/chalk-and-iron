@@ -4,6 +4,7 @@ import type { Vector3 } from 'three';
 import { SIDES, V, at, pitched, type Pose } from '@/form/figure';
 import { FACE, UP } from '@/form/lifts/plate-loaded-machine-angled-leg-press';
 import { smooth, type Lesson } from '@/form/lesson';
+import { leanedBack, roundedBack } from '@/form/lesson-kit';
 
 type Own = (t: number) => Pose;
 type Fault = { step: string; pose(own: Own, t: number, l: Lesson): Pose };
@@ -64,6 +65,14 @@ function pairBy(p: Pose, by: Vector3): Pose {
   return p;
 }
 
+/** The kettlebell moves by this much, with the hands if they hold it. */
+function bellBy(p: Pose, by: Vector3): Pose {
+  p.at!.grip.add(by);
+  p.at!.way.add(by);
+  if (!p.at!.free) for (const [k] of SIDES) p.arm[k].hand.add(by);
+  return p;
+}
+
 const FAULTS: Record<string, Record<string, Fault>> = {
   'Barbell Back Squat': {
     // The hips shoot up and the chest is left behind.
@@ -121,6 +130,29 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     // Put away with a step still to go: the bar never reaches the uprights.
     'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.2) / 0.9))) },
     'floating': floating('If you get stuck', 3.3),
+  },
+  'Barbell Bent-Over Row': {
+    // The bar comes up to the chest instead of the stomach.
+    'to-the-chest': { step: 'Pull', pose: (own, t) => { const p = own(t); const low = own(0).at!.bar.y; return barBy(p, V(0, -0.01, 0.13).multiplyScalar(smooth((p.at!.bar.y - low) / 0.3))); } },
+    // Put away with a step still to go: the bar never reaches the uprights.
+    'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.2) / 0.9))) },
+    'floating': floating('If you get stuck', 3),
+  },
+  'Kettlebell Swing': {
+    // The back rounds as the bell goes between the legs.
+    'round-back': { step: 'Swing it back', pose: (own, t) => roundedBack(own(t), 34 * smooth((t - 0.9) / 1.1)) },
+    // The rep ends leaning back instead of standing tall.
+    'leaning-back': { step: 'Snap your hips', pose: (own, t) => { const p = own(t); const was = p.arm.L.hand.clone(); leanedBack(p, 0.8 * smooth((t - 1.2) / 0.9)); const by = p.arm.L.hand.clone().sub(was); p.at!.grip.add(by); p.at!.way.add(by); return p; } },
+    // Let go with the bell still in the air.
+    'floating': { step: 'Set it down', pose: (own, t) => bellBy(own(t), V(0, 0.06 * smooth((t - 2.6) / 0.8), 0)) },
+  },
+  'Bodyweight Pull-Up': {
+    // The rep ends with the chin still under the bar.
+    'not-over': { step: 'Pull up', pose: (own, t) => own(1.85 * (1 - Math.exp(-t / 1.85))) },
+    // The arms never get long at the bottom.
+    'not-long': { step: 'Lower', pose: (own, t) => own(2.15 * (1 - Math.exp(-t / 2.15))) },
+    // Let go with one foot still off the step.
+    'one-foot': { step: 'Get down', pose: (own, t) => { const p = own(t); p.leg.R.ankle.add(V(0, 0.1, 0.2).multiplyScalar(smooth((t - 2) / 1) * (1 - smooth((t - 5.6) / 0.8)))); return p; } },
   },
   'Dumbbell Shoulder Press': {
     // The rep ends with the arms still bent.
