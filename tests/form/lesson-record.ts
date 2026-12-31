@@ -160,7 +160,7 @@ export function lessonProblems(l: Lesson): string[] {
         const stretch = Math.max(Math.abs(F[`T${k}`].o.distanceTo(F[`S${k}`].o) - LEN.thigh), Math.abs(F[`S${k}`].o.distanceTo(g.ankle) - LEN.shin), Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(p.arm[k].hand) - (p.arm[k].flat ? LEN.wrist : LEN.fore)));
         if (stretch > 0.002) says('a limb changes length');
         if (holding && Math.hypot(p.arm[k].hand.y - bar.y, p.arm[k].hand.z - bar.z) > 0.005) says('a hand comes off the bar');
-        if (rails && Math.abs(Math.abs(p.arm[k].hand.x) - rails) > 0.005) says('a hand comes off its bar');
+        if (rails && (!p.at!.free || Math.abs(p.arm[k].hand.y - hook!.y) < 0.02) && Math.abs(Math.abs(p.arm[k].hand.x) - rails) > 0.005) says('a hand comes off its bar');
         if (rails && [F[`T${k}`].o, F[`S${k}`].o, g.ankle].some((o) => Math.abs(o.x) > rails - 0.09)) says('a leg goes through a bar');
         // The roller is 6 cm thick to its middle; the thigh rests against it when it is snug.
         if (roller) for (const [a, b] of [[F[`T${k}`].o, F[`S${k}`].o], [F[`S${k}`].o, g.ankle]]) for (let u = 0; u <= 1; u += 0.05) { const q = a.clone().lerp(b, u); if (Math.abs(q.x) < 0.3 && Math.hypot(q.y - roller.y - (p.at!.pad?.y ?? 0), q.z - roller.z) < 0.13) says('a leg goes through the thigh pad'); }

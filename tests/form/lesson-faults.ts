@@ -168,9 +168,9 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     // The rep stops well above level.
     'too-shallow': { step: 'Lower', pose: (own, t) => own(2.1 * (1 - Math.exp(-t / 2.1))) },
     // Let go with one foot still off the step.
-    'one-foot': { step: 'Get down', pose: (own, t) => { const p = own(t); p.leg.R.ankle.add(V(0, 0.09, -0.18).multiplyScalar(smooth((t - 2.2) / 0.9) * (1 - smooth((t - 4.9) / 0.7)))); return p; } },
+    'one-foot': { step: 'Get down', pose: (own, t) => { const p = own(t); p.leg.R.ankle.add(V(0, 0.09, -0.18).multiplyScalar(smooth((t - 2.2) / 0.9) * (1 - smooth((t - 4) / 0.6)))); return p; } },
     // The legs swing under the body during the rep.
-    'swinging': { step: 'Your turn', pose: (own, t) => { const p = own(t); const a = -0.5 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.8) / 3.7))) ** 2; for (const [k, s] of SIDES) { const g = p.leg[k]; const hip = at(pitched(p.hip, p.pelvis), s * 0.09, 0, 0); const X = V(1, 0, 0); for (const v of [g.knee, g.ankle]) v?.sub(hip).applyAxisAngle(X, a).add(hip); g.toe = g.toe.clone().applyAxisAngle(X, a); g.sole = g.sole?.clone().applyAxisAngle(X, a); } return p; } },
+    'swinging': { step: 'Your turn', pose: (own, t) => { const p = own(t); const a = -0.5 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.8) / 4.2))) ** 2; for (const [k, s] of SIDES) { const g = p.leg[k]; const hip = at(pitched(p.hip, p.pelvis), s * 0.09, 0, 0); const X = V(1, 0, 0); for (const v of [g.knee, g.ankle]) v?.sub(hip).applyAxisAngle(X, a).add(hip); g.toe = g.toe.clone().applyAxisAngle(X, a); g.sole = g.sole?.clone().applyAxisAngle(X, a); } return p; } },
   },
   'Bodyweight Pull-Up': {
     // The rep ends with the chin still under the bar.

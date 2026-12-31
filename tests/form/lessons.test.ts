@@ -24,7 +24,7 @@ it('fades in when a dumbbell would jump to the next step, not only a bar', async
 });
 
 it('offers a lesson only for its own lift, never a draft, and to friends only when it is open', () => {
-  expect(lessonFor('Cable Lat Pulldown', true)).toBeNull();
+  expect(lessonFor('Cable Face Pull', true)).toBeNull();
   expect(lessonFor('Back Squat', true)).toBeNull();
   for (const slug of Object.keys(LESSONS) as Slug[]) {
     const { release } = LESSONS[slug]!;
