@@ -2,6 +2,7 @@
 // Section 4). Never part of the app.
 import type { Vector3 } from 'three';
 import { SIDES, V, at, pitched, type Pose } from '@/form/figure';
+import { FACE, UP } from '@/form/lifts/plate-loaded-machine-angled-leg-press';
 import { smooth, type Lesson } from '@/form/lesson';
 
 type Own = (t: number) => Pose;
@@ -113,6 +114,29 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'swinging': { step: 'Stand up', pose: (own, t, l) => pairBy(own(t), V(0, 0.035, 0.17).multiplyScalar(Math.sin(Math.PI * rising(own, t, secondsOf(l, 'Stand up'), (p) => p.hip.y)))) },
     // Let go with the dumbbells still in the air.
     'floating': { step: 'If you get stuck', pose: (own, t) => { const p = own(t); const by = V(0, 0.06 * smooth((t - 4.4) / 0.6), 0); pairBy(p, by); return p; } },
+  },
+  'Barbell Romanian Deadlift': {
+    // The bar drifts out in front instead of staying close to the legs.
+    'bar-away': { step: 'Hips back', pose: (own, t) => { const p = own(t); const high = own(0).at!.bar.y; return barBy(p, V(0, 0.02, 0.13).multiplyScalar(smooth((high - p.at!.bar.y) / 0.3))); } },
+    // Put away with a step still to go: the bar never reaches the uprights.
+    'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.2) / 0.9))) },
+    'floating': floating('If you get stuck', 3.3),
+  },
+  'Dumbbell Shoulder Press': {
+    // The rep ends with the arms still bent.
+    'not-straight': { step: 'Press', pose: (own, t) => own(1.5 * (1 - Math.exp(-t / 1.5))) },
+    // The forearms tip outward at the bottom.
+    'wrists-out': { step: 'Lower', pose: (own, t) => { const p = own(t); const high = own(0).at!.left.y; return pairBy(p, V(0.1 * smooth((high - p.at!.left.y) / 0.45), 0, 0)); } },
+    // They end in front of the head instead of over the shoulders.
+    'in-front': { step: 'Your turn', pose: (own, t) => { const p = own(t); const low = own(0).at!.left.y; return pairBy(p, V(0, -0.045, 0.17).multiplyScalar(smooth((p.at!.left.y - low) / 0.48))); } },
+  },
+  'Plate-Loaded Machine Angled Leg Press': {
+    // The heels come off the plate at the bottom.
+    'heels-up': { step: 'Lower', pose: (own, t) => { const p = own(t); const up = smooth((own(0).at!.plate.y - p.at!.plate.y) / 0.2); for (const [k] of SIDES) { const g = p.leg[k]; const toe = g.toe.clone(); g.toe.addScaledVector(FACE, -0.45 * up).normalize(); g.sole!.addScaledVector(toe, 0.45 * up).normalize(); g.ankle.addScaledVector(FACE, 0.05 * up); } return p; } },
+    // The knees fall in toward each other on the way down.
+    'knees-in': { step: 'Your turn', pose: (own, t) => { const p = own(t); const u = smooth((own(0).at!.plate.y - p.at!.plate.y) / 0.2); for (const [k, s] of SIDES) p.leg[k].pole!.add(V(-s * 0.55 * u, 0, 0)); return p; } },
+    // The feet leave a sled that never came down onto the catches.
+    'floating': { step: 'Get out', pose: (own, t) => { const p = own(t); p.at!.plate.addScaledVector(UP, 0.05 * smooth(t / 0.7)); return p; } },
   },
 };
 export const faultsOf = (l: Lesson): string[] => Object.keys(FAULTS[l.name] ?? {});

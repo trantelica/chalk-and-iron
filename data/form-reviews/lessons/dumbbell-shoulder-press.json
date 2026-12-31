@@ -1,0 +1,116 @@
+{
+  "name": "Dumbbell Shoulder Press",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Elbows a little in front of the body, wrists over them, is a start most beginners can hold",
+      "judgment": true
+    },
+    {
+      "claim": "Ear height is a clear place to stop, and stopping higher is fine if it feels better",
+      "judgment": true
+    },
+    {
+      "claim": "Leaning back to finish a rep means the weight is too heavy",
+      "judgment": true
+    },
+    {
+      "claim": "A stalled press goes back to the shoulders and then down. Only someone who cannot control the weights lets go, with head and feet clear; no study of this was found, so the lesson shows the direction and not a drop",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the dumbbells finishing in front of the shoulders. Round 2: a press that ends with the arms still bent.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SP-02",
+        "severity": "Major",
+        "point": "The arms reach out wide with the weights when control is lost",
+        "outcome": "changed",
+        "how": "The weights sink to just outside the elbows, with arrows straight down. The words say never to throw or catch them"
+      },
+      {
+        "id": "SP-03",
+        "severity": "Major",
+        "point": "Being stuck and losing control read as one thing",
+        "outcome": "changed",
+        "how": "A stuck rep ends with putting them down. Letting go is only for when you can’t control them"
+      },
+      {
+        "id": "SP-04",
+        "severity": "Moderate",
+        "point": "Where the feet go is not said",
+        "outcome": "changed",
+        "how": "Hip width apart, in the first step"
+      },
+      {
+        "id": "SP-05",
+        "severity": "Moderate",
+        "point": "No way to tell if the dumbbells are too heavy",
+        "outcome": "changed",
+        "how": "Go lighter if you have to swing them up"
+      },
+      {
+        "id": "SP-06",
+        "severity": "Moderate",
+        "point": "Straight wrists are not said",
+        "outcome": "changed",
+        "how": "Said in the get set step"
+      },
+      {
+        "id": "SP-07",
+        "severity": "Moderate",
+        "point": "The front view hides that the elbows are a little in front",
+        "outcome": "changed",
+        "how": "The step starts from the side and then turns to the front"
+      },
+      {
+        "id": "SP-08",
+        "severity": "Moderate",
+        "point": "The last lowering is faster than the two seconds taught",
+        "outcome": "changed",
+        "how": "Slowed to match"
+      },
+      {
+        "id": "SP-09",
+        "severity": "Minor",
+        "point": "The weights stay overhead for a long time",
+        "outcome": "kept by agreement",
+        "how": "Each step needs that long to be read, and Next moves on at once. The reviewer accepted it"
+      },
+      {
+        "id": "SP-10",
+        "severity": "Minor",
+        "point": "The cue at the top is too brief",
+        "outcome": "changed",
+        "how": "Shows for a second"
+      },
+      {
+        "id": "SP-11",
+        "severity": "Moderate",
+        "point": "The grip is too small to see",
+        "outcome": "changed",
+        "how": "The pickup starts close in on the hand"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. SP-01 and SP-12 were about recordings with a planted fault, not the lesson.",
+    "words": "4468d24cc28da4b97bc7e87925286e85940063c3394d2d3f31202d7ae89ed2d2"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

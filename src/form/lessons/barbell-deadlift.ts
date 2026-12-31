@@ -1,7 +1,7 @@
-import { SIDES, V, at, pitched, type Pose } from '../figure';
+import { SIDES, V, at, type Pose } from '../figure';
 import { barbell, cyl, group, put } from '../gear';
 import { smooth, type Lesson, type Mark } from '../lesson';
-import { along, bodyOf, feetLines, moving as move, outer, type Body, type Keys } from '../lesson-kit';
+import { along, backLine, bodyOf, feetLines, moving as move, outer, roundedBack, type Body, type Keys } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as deadlift, pull } from '../lifts/barbell-deadlift';
 
@@ -32,22 +32,8 @@ const WALK_UP: Keys = [[0.1, standing(-AWAY)], [0.8, { ...standing(-AWAY / 2), h
 const REACH: Keys = [[0.2, TALL], [1.5, HINGE], [3, NEAR_BAR], [3.5, SET]];
 const LEAVE: Keys = [[0.9, SET], [1.4, NEAR_BAR], [2.8, HINGE], [4.1, TALL]];
 
-/** The same place on the bar with the back bent (degrees between the hips and the chest) or the chest sunk. */
-function rounded(d: number, bend: number): Pose {
-  const p = near(d);
-  if (!bend) return p;
-  // The shoulders stay where they were; the hips' part of the back tips back and the chest curls over.
-  const shoulder = (hips: number, chest: number) => at(pitched(at(pitched(p.hip, hips), 0, 0.22, -0.01), chest), 0, 0.233, -0.008);
-  const was = shoulder(p.pelvis, p.chest);
-  p.pelvis -= bend * 0.55;
-  p.chest += bend * 0.45;
-  p.head += bend * 0.5;
-  const now = shoulder(p.pelvis, p.chest);
-  // The curl shortens the back, so the hips come a little nearer: the legs follow on their own.
-  p.hip.add(was.sub(now).setX(0).multiplyScalar(0.85));
-  for (const [k] of SIDES) { const g = p.leg[k]; const hip = at(pitched(near(d).hip, near(d).pelvis), k === 'L' ? 0.09 : -0.09, 0, 0); g.pole = g.knee!.clone().sub(hip.lerp(g.ankle, 0.5)); g.knee = undefined; }
-  return p;
-}
+/** The same place on the bar with the back bent, in degrees between the hips and the chest. */
+const rounded = (d: number, bend: number) => roundedBack(near(d), bend);
 const back = (t: number) => { const [d, bend] = along([[0, 0, 0], [1, 0, 44], [2.4, 0.3, 54], [3.4, 0.3, 54], [4.4, 0, 0], [4.9, 0, 0], [6.2, 0.3, 0], [7.4, 0.3, 0]], t); return { d, bend }; };
 
 /** Loose arms and a soft chest, then pulled tight: the plates do not move. */
@@ -68,8 +54,6 @@ const MID = 0.064; // the middle of the foot as drawn, from heel to toe, forward
 const SIDE: View = { az: 90, el: 3, dist: 3.6, at: [0, 0.82, 0.04] };
 const ANGLE: View = { az: 52, el: 10, dist: 4, at: [0, 0.78, 0.02] };
 const midLine = (top: number): Mark => ({ line: [V(0, top, MID), V(0, 0.004, MID)], dash: true });
-/** Along the back, from the hips to the base of the neck. */
-const spine = (F: { P: Parameters<typeof at>[0]; C: Parameters<typeof at>[0] }): Mark => ({ line: [at(F.P, 0, 0.02, -0.15), at(F.P, 0, 0.13, -0.135), at(F.C, 0, 0.03, -0.135), at(F.C, 0, 0.15, -0.145), at(F.C, 0, 0.27, -0.12)].map((v) => v.setX(0.02)) });
 
 export const lesson: Lesson = {
   name: deadlift.name,
@@ -101,7 +85,7 @@ export const lesson: Lesson = {
     {
       title: 'Get tight', text: 'Arms straight, back flat. Breathe in and tighten your middle. Pull gently until you feel tension, but don’t lift yet.',
       seconds: 6.6, still: 3, view: { ...SIDE, dist: 2.5, at: [0, 0.6, 0.02] }, pose: tightening,
-      marks: (rig, t) => [spine(rig.F), ...(t > 4.1 ? [{ line: [outer(rig.F.TL.o, 0.2), outer(rig.F.SL.o, 0.2)] }, { dot: outer(rig.F.TL.o, 0.2), label: 'Hips above knees', side: 1 as const, dy: -84 }, { dot: outer(rig.F.SL.o, 0.2) }] : t > 2 ? [{ dot: at(rig.F.C, 0, 0.12, -0.145).setX(0.02), label: 'Flat back', side: 1 as const, dy: -54 }, { dot: outer(rig.F.AL.o, 0.26), label: 'Arms straight', side: -1 as const, dy: 10 }] : [])],
+      marks: (rig, t) => [backLine(rig.F), ...(t > 4.1 ? [{ line: [outer(rig.F.TL.o, 0.2), outer(rig.F.SL.o, 0.2)] }, { dot: outer(rig.F.TL.o, 0.2), label: 'Hips above knees', side: 1 as const, dy: -84 }, { dot: outer(rig.F.SL.o, 0.2) }] : t > 2 ? [{ dot: at(rig.F.C, 0, 0.12, -0.145).setX(0.02), label: 'Flat back', side: 1 as const, dy: -54 }, { dot: outer(rig.F.AL.o, 0.26), label: 'Arms straight', side: -1 as const, dy: 10 }] : [])],
     },
     {
       title: 'Push the floor away', text: 'Push with your whole foot. Hips and chest rise together, bar close. Breathe out near the top.',
@@ -111,7 +95,7 @@ export const lesson: Lesson = {
     {
       title: 'Rounding your back', text: 'Keep your back in its natural shape as you lift. If it starts to round, put the bar down and use less weight.',
       seconds: 7.6, still: 6.8, view: { ...SIDE, dist: 2.9, at: [0, 0.68, 0.02] }, pose: (t) => { const { d, bend } = back(t); return rounded(d, bend); },
-      badge: (t) => (t > 0.8 && t < 3.6 ? 'Mistake' : t > 4.5 ? 'Correct' : null), marks: (rig) => [spine(rig.F)],
+      badge: (t) => (t > 0.8 && t < 3.6 ? 'Mistake' : t > 4.5 ? 'Correct' : null), marks: (rig) => [backLine(rig.F)],
     },
     {
       title: 'Stand tall', text: 'Finish with your hips and knees straight. Squeeze your glutes. Don’t lean back or shrug.',

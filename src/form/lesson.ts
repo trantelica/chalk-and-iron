@@ -47,6 +47,8 @@ export interface Lesson {
     floor?: number;
     /** For a pair of dumbbells: the height of their middles when they lie on the floor. */
     bells?: number;
+    /** For a sled on rails: where its foot plate is when the catches hold it, and when the safety stops do. A pose says how far the catches are swung in (`catch`, 0 to 1). */
+    sled?: { held: Vector3; stop: Vector3 };
   };
   steps: Step[];
 }

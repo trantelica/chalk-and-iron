@@ -1,0 +1,127 @@
+{
+  "name": "Plate-Loaded Machine Angled Leg Press",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The hips and lower back stay on the pad; depth stops before the hips or heels lift",
+      "judgment": true
+    },
+    {
+      "claim": "A right angle at the knees is plenty to start",
+      "judgment": true
+    },
+    {
+      "claim": "The knees stop just short of straight and are never snapped",
+      "judgment": true
+    },
+    {
+      "claim": "Which way the levers turn differs between machines, so the person checks before loading any plates",
+      "judgment": true
+    },
+    {
+      "claim": "The safety stops, set just below the lowest point, are the way out of a rep that cannot be finished",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the knees falling inward. Round 2: the heels lifting off the plate.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "LP-01",
+        "severity": "Major",
+        "point": "The safety stops are named but never shown being set",
+        "outcome": "changed",
+        "how": "Both slide into place at the same height, the words say to check that both lock, and the gap is marked at the bottom"
+      },
+      {
+        "id": "LP-02",
+        "severity": "Major",
+        "point": "Which way the levers turn is true of one machine only",
+        "outcome": "changed",
+        "how": "Check which way locks them, because machines differ. The labels say release and lock"
+      },
+      {
+        "id": "LP-03",
+        "severity": "Moderate",
+        "point": "The catches and levers are too small to follow",
+        "outcome": "changed",
+        "how": "Seen from closer, with both catches marked"
+      },
+      {
+        "id": "LP-04",
+        "severity": "Moderate",
+        "point": "Tightening the middle comes after the weight is taken",
+        "outcome": "changed",
+        "how": "It comes as you lie back"
+      },
+      {
+        "id": "LP-05",
+        "severity": "Moderate",
+        "point": "The depth shown is more than a beginner needs",
+        "outcome": "changed",
+        "how": "The words put the limit first and say a right angle is plenty. The drawn depth stays as Nate chose it for the demo, which the reviewer accepted"
+      },
+      {
+        "id": "LP-06",
+        "severity": "Major",
+        "point": "The sled may pass the safety stops in the mistake",
+        "outcome": "kept by agreement",
+        "how": "It does not: it stays 1.5 cm above them throughout, and the lesson checks fail if it ever passes one. The reviewer accepted it"
+      },
+      {
+        "id": "LP-07",
+        "severity": "Moderate",
+        "point": "The corrected bottom is shown too briefly",
+        "outcome": "changed",
+        "how": "Held for two seconds, with a line along the back and hips"
+      },
+      {
+        "id": "LP-08",
+        "severity": "Moderate",
+        "point": "The figure ends seated, not standing clear",
+        "outcome": "changed",
+        "how": "Standing up would put its head into the sled, and the way out differs between machines. The words say to step out to the side. The reviewer accepted it"
+      },
+      {
+        "id": "LP-09",
+        "severity": "Major",
+        "point": "Nothing to do if the person cannot get out",
+        "outcome": "changed",
+        "how": "Call for help, in the stuck step"
+      },
+      {
+        "id": "LP-11",
+        "severity": "Minor",
+        "point": "The lesson ends without a reminder to lock the sled",
+        "outcome": "changed",
+        "how": "The last words are Finished? Lock both catches"
+      },
+      {
+        "id": "LP-12",
+        "severity": "Moderate",
+        "point": "Too much to read in some steps",
+        "outcome": "changed",
+        "how": "Shorter"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. LP-10 and LP-13 were about recordings with a planted fault, not the lesson.",
+    "words": "148eb4d309b32b3b69f5f70b719d3e425fdd0f321344dccc42461adfa7095a49"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

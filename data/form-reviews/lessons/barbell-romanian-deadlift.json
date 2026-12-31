@@ -1,0 +1,120 @@
+{
+  "name": "Barbell Romanian Deadlift",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Hinging with nearly straight knees puts the work on the hamstrings and glutes",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34875981/"
+    },
+    {
+      "claim": "A flat back is the coaching standard, though the evidence on rounding is not settled",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9837526"
+    },
+    {
+      "claim": "Just below the knees is deep enough to start with, and the person stops sooner if the back starts to round",
+      "judgment": true
+    },
+    {
+      "claim": "Hooks at mid-thigh let the bar be taken and put back with a small knee bend and no reaching",
+      "judgment": true
+    },
+    {
+      "claim": "Safety bars just below the lowest point give a way out: when a rep cannot be finished, the knees bend and the bar goes onto them",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the bar drifting away from the legs. Round 2: none, and the reviewer found the two recordings the same.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "RD-03",
+        "severity": "Major",
+        "point": "How high to set the safety bars is not taught",
+        "outcome": "changed",
+        "how": "Just below your lowest point, in the first step"
+      },
+      {
+        "id": "RD-04",
+        "severity": "Major",
+        "point": "The gap between the bar and the safety bars is never shown",
+        "outcome": "changed",
+        "how": "The rack stays in the picture at the bottom, a line marks the gap, and the words say to check it with the empty bar"
+      },
+      {
+        "id": "RD-05",
+        "severity": "Moderate",
+        "point": "The hooks sit 11.6 cm below the standing bar, lower than the reviewer prefers",
+        "outcome": "kept by agreement",
+        "how": "The bar is taken with a small bend and clears both hooks before the first step. The reviewer accepted it"
+      },
+      {
+        "id": "RD-06",
+        "severity": "Moderate",
+        "point": "The correct hinge starts from the squat, not from standing",
+        "outcome": "changed",
+        "how": "The figure stands all the way up first"
+      },
+      {
+        "id": "RD-07",
+        "severity": "Moderate",
+        "point": "The same after the rounded back",
+        "outcome": "changed",
+        "how": "The figure stands all the way up first"
+      },
+      {
+        "id": "RD-08",
+        "severity": "Moderate",
+        "point": "Mistake and Correct leave a stretch with no badge",
+        "outcome": "changed",
+        "how": "Mistake stays until the recovery starts, and Correct shows from standing. Nothing shows on the way up, which the reviewer accepted"
+      },
+      {
+        "id": "RD-09",
+        "severity": "Minor",
+        "point": "Shoulders back is an unneeded cue",
+        "outcome": "changed",
+        "how": "Arms straight"
+      },
+      {
+        "id": "RD-10",
+        "severity": "Moderate",
+        "point": "The knee bend that saves a stuck rep is hard to see",
+        "outcome": "changed",
+        "how": "The knees bend much further, with a line and a label, and the words say this time"
+      },
+      {
+        "id": "RD-11",
+        "severity": "Minor",
+        "point": "The line of words covers the head in the last step",
+        "outcome": "changed",
+        "how": "The view is further back"
+      },
+      {
+        "id": "RD-12",
+        "severity": "Moderate",
+        "point": "Too much to read in the two mistake steps",
+        "outcome": "changed",
+        "how": "Shorter"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. RD-01 and RD-02 were about a recording with a planted fault, not the lesson.",
+    "words": "8629e5944d36281d7797b6ebd540d87f47eeb66a18070785283dc659d00739ab"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
