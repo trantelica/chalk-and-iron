@@ -176,7 +176,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 
 1. Build the Step by step tab with the squat lesson, open to the admin only. Done; Nate opened it to everyone on 29 Dec, without waiting for step 2.
 2. Someone new to squats tries it, and what confuses them is fixed. Done: it works for a new person (Nate, 29 Dec). Only its length had to change.
-3. Make the other three lessons, and cut the squat's to 60 to 90 seconds. Done (30 Dec): squat 89 seconds, bench press 87, deadlift 73, overhead press 76, all passed by the review. The three new ones are open to the admin, for Nate's look (step DJ).
+3. Make the other three lessons, and cut the squat's to 60 to 90 seconds. Done (30 Dec): squat 89 seconds, bench press 87, deadlift 73, overhead press 76, all passed by the review. Step DJ passed and Nate opened the three new ones to everyone the same day.
 4. Nate decides whether to make more.
 
 **What the sample taught**
