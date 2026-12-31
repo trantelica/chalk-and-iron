@@ -7,6 +7,19 @@
 import { expect, test, type Page } from '@playwright/test';
 import { register, profileRow, sql } from './helpers';
 
+// When one fails, print what the screen and the browser said, so the run's log shows why.
+const said = new WeakMap<Page, string[]>();
+test.beforeEach(({ page }) => {
+  const lines: string[] = [];
+  said.set(page, lines);
+  page.on('console', (m) => { if (m.type() === 'error') lines.push(m.text()); });
+  page.on('pageerror', (e) => lines.push(e.message));
+});
+test.afterEach(async ({ page }, info) => {
+  if (info.status === info.expectedStatus) return;
+  console.log(`--- ${info.title}\n${(await page.locator('body').innerText({ timeout: 2000 }).catch(() => 'no screen')).slice(0, 1500)}\n${(said.get(page) ?? []).join('\n').slice(0, 3000)}`);
+});
+
 async function startCurl(page: Page, email: string) {
   await profileRow(email);
   await page.goto('/app/workout');
