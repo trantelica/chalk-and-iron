@@ -1,8 +1,8 @@
 import type { Vector3 } from 'three';
-import { SIDES, V, at, chestOf, type Pose } from '../figure';
+import { SIDES, V, at, type Pose } from '../figure';
 import { barbell, box, cyl, group, nearGlass, put } from '../gear';
 import { smooth, type Lesson, type Mark } from '../lesson';
-import { along, bodyOf, moving as move, outer, type Body, type Keys } from '../lesson-kit';
+import { along, bodyOf, leanedBack, moving as move, outer, type Body, type Keys } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as press } from '../lifts/barbell-overhead-press';
 
@@ -50,25 +50,8 @@ const putBack = (t: number) => (t < DONE ? walking(1 - smooth((t - 2.2) / 0.8), 
 /** A rep that fails: partway, stuck, back to the shoulders, then to the hooks. */
 const failing = (t: number) => (t < 2.6 ? racked(press.pose(along([[0.1, 0], [0.9, 0.36], [1.5, 0.36], [2.5, 0]], t)[0])) : walking(1 - smooth((t - 4.8) / 0.8), 1 - smooth((t - 2.6) / 2.15)));
 
-/** Leaning back this many degrees through the chest, with the hips pushed forward. The bar goes with the shoulders. */
-function leaning(d: number, much: number): Pose {
-  const p = press.pose(d);
-  if (!much) return p;
-  const shoulders = () => at(chestOf(p.hip, p.pelvis, p.chest), 0, 0.245, 0);
-  const was = shoulders();
-  // The hips swing forward over the feet, the legs keeping their length.
-  const foot = p.leg.L.ankle;
-  const [y, z] = [p.hip.y - foot.y, p.hip.z - foot.z];
-  const on = z + 0.055 * much;
-  p.hip.set(0, foot.y + Math.sqrt(y * y + z * z - on * on), foot.z + on);
-  p.pelvis -= 5 * much;
-  p.chest -= 25 * much;
-  p.head -= 12 * much;
-  const by = shoulders().sub(was);
-  p.at!.bar = p.at!.bar.clone().add(by);
-  for (const [k] of SIDES) p.arm[k].hand.add(by);
-  return p;
-}
+/** The rep with the body leaning back by this much. */
+const leaning = (d: number, much: number) => leanedBack(press.pose(d), much);
 const back = (t: number) => { const [d, much] = along([[0, 0.25, 0], [1.3, 0.6, 1], [3, 0.6, 1], [4, 0.25, 0], [6.2, 1, 0], [7.2, 1, 0]], t); return { d, much }; };
 
 /** Where the bar has just cleared the top of the head: one step ends here and the next goes on from it. */

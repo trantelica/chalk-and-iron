@@ -10,7 +10,10 @@ export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promi
   'barbell-deadlift': { release: 'everyone', load: () => import('./barbell-deadlift') },
   'barbell-overhead-press': { release: 'everyone', load: () => import('./barbell-overhead-press') },
   'dumbbell-bench-press': { release: 'everyone', load: () => import('./dumbbell-bench-press') },
+  'dumbbell-shoulder-press': { release: 'draft', load: () => import('./dumbbell-shoulder-press') },
   'dumbbell-bulgarian-split-squat': { release: 'everyone', load: () => import('./dumbbell-bulgarian-split-squat') },
+  'plate-loaded-machine-angled-leg-press': { release: 'draft', load: () => import('./plate-loaded-machine-angled-leg-press') },
+  'barbell-romanian-deadlift': { release: 'draft', load: () => import('./barbell-romanian-deadlift') },
   'barbell-hip-thrust': { release: 'everyone', load: () => import('./barbell-hip-thrust') },
 };
 

@@ -1,10 +1,9 @@
-import { LEN, SIDES, V, at, both, skeleton, chestOf, lerp, rad, toeDir, type Leg, type Pose } from '../figure';
+import { LEN, SIDES, V, at, both, skeleton, lerp, rad, toeDir, type Leg, type Pose } from '../figure';
 import { box, group } from '../gear';
 import { smooth, type Lesson, type Mark } from '../lesson';
-import { BELL_FLOOR, along, bells, outer, withBells } from '../lesson-kit';
+import { BELL_FLOOR, along, bells, hangingArms, outer, reachTo, swung, withBells } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as squat } from '../lifts/dumbbell-bulgarian-split-squat';
-import { shoulderIn } from '../stand';
 
 // ---- the bench behind, the front foot a long step ahead of it
 const BENCH = 0.4;
@@ -35,24 +34,9 @@ function body(o: Stand) {
   const flat = (s: 1 | -1, z: number, up = 0): Leg => ({ ankle: V(s * 0.1, 0.08 + up, z), pole: V(s * 0.05, 0, 1), toe: toeDir(s, 6) });
   return { hip: V(0, ...o.hip), pelvis: o.lean, chest: o.lean, head: o.lean * 0.4, leg: { L: flat(1, o.left ?? FRONT.z, o.air?.[0]), R: o.back !== undefined ? backFoot(o.back) : flat(-1, o.right ?? BESIDE, o.air?.[1]) } };
 }
-const GIRDLE: [number, number, number] = [-0.004, -0.012, 0];
-/** Arms hanging straight down from wherever the shoulders are. */
-function hanging(b: ReturnType<typeof body>, x = 0.275): Pose['arm'] {
-  const C = chestOf(b.hip, b.pelvis);
-  return both((s) => {
-    const sh = shoulderIn(C, s, GIRDLE);
-    return { hand: V(s * x, sh.y - Math.sqrt(0.6165 ** 2 - (x - s * sh.x) ** 2), sh.z), pole: V(s * 0.5, 0, -1), girdle: GIRDLE };
-  });
-}
+const hanging = hangingArms;
 /** How far a dumbbell on the floor is from the shoulder of a body this low. */
-const reachOf = (b: ReturnType<typeof body>) => LEFT_ON_FLOOR.distanceTo(shoulderIn(chestOf(b.hip, b.pelvis), 1, GIRDLE));
-/** From hanging (0) to a place on the floor (1): the arm swings there about the shoulder, so it never has to stretch. */
-function swung(b: ReturnType<typeof body>, s: number, hang: ReturnType<typeof V>, to: ReturnType<typeof V>, w: number, length: number) {
-  const sh = shoulderIn(chestOf(b.hip, b.pelvis), s, GIRDLE);
-  const [from, end] = [hang.clone().sub(sh), to.clone().sub(sh)];
-  const far = lerp(from.length(), length, w);
-  return from.normalize().lerp(end.normalize(), w).normalize().multiplyScalar(far).add(sh);
-}
+const reachOf = (b: ReturnType<typeof body>) => reachTo(b, LEFT_ON_FLOOR);
 /** Nothing in the hands: the dumbbells wait on the floor. */
 function empty(b: ReturnType<typeof body>, arm = hanging(b, 0.3)): Pose {
   const on = (s: number) => LEFT_ON_FLOOR.clone().setX(s * LEFT_ON_FLOOR.x);

@@ -103,9 +103,11 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   'Knees follow toes': { least: 0.05, much: (F, p) => p.leg.L.ankle.x - p.leg.R.ankle.x - (F.SL.o.x - F.SR.o.x) },
   'Rounding your back': { least: 20, much: (F) => lean(F.C) - lean(F.P) },
   'Elbow position': { least: 70, much: (F) => { const a = F.AL.o.clone().sub(F.UL.o); return deg(a.angleTo(F.C.y.clone().negate())); } },
+  'Bending your knees': { least: 35, much: (F) => 165 - deg(F.TL.o.clone().sub(F.SL.o).angleTo(F.FL.o.clone().sub(F.SL.o))) },
   'Going too deep': { least: 0.08, much: (F) => 0.43 - F.AL.o.y },
   'Knee falling in': { least: 0.05, much: (F, p) => p.leg.L.ankle.x - F.SL.o.x },
   'Arching your back': { least: 20, much: (F) => lean(F.P) - lean(F.C) },
+  'Hips curling up': { least: 18, much: (F) => lean(F.C) - lean(F.P) },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
 };
 
@@ -117,7 +119,7 @@ const BOXES = [[393, 411], [375, 241], [320, 168]];
 export function lessonProblems(l: Lesson): string[] {
   const bad = new Set<string>();
   const rig = rigFor(l.lift);
-  const { hook, uprights = 1, safety, floor, bells } = l.rests;
+  const { hook, uprights = 1, safety, floor, bells, sled } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
   if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
@@ -141,7 +143,7 @@ export function lessonProblems(l: Lesson): string[] {
       const F = skeleton(p);
       const bar = p.at!.bar as Vector3 | undefined;
       const pair = bells === undefined ? [] : ([['L', 'left'], ['R', 'right']] as const).map(([k, name]) => ({ k, middle: p.at![name], end: p.at![`${name} end`] }));
-      if (!bar && !pair.length) says('nothing says where its weight is');
+      if (!bar && !pair.length && !(sled && p.at!.plate)) says('nothing says where its weight is');
       const wrong = s.badge?.(t) === 'Mistake';
       const holding = bar && !p.at!.free && p.arm.L.hand.distanceTo(bar.clone().setX(p.arm.L.hand.x)) < 0.2;
       for (const [k] of SIDES) {
@@ -166,6 +168,18 @@ export function lessonProblems(l: Lesson): string[] {
         } else if (Math.abs(middle.y - bells!) > 0.001) says('the hands are off a dumbbell before the floor holds it');
       }
       if (before && !p.at!.sat && SIDES.every(([k]) => p.leg[k].ankle.distanceTo(before!.leg[k].ankle) > 0.0005)) says('both feet move at once');
+      if (sled) {
+        const way = sled.held.clone().sub(sled.stop).normalize();
+        const over = (from: Vector3) => p.at!.plate.clone().sub(from).dot(way); // how far up the rails it is from there
+        const lock = p.at!.catch.x;
+        const held = Math.abs(over(sled.held)) < 0.001 && lock > 0.99;
+        // The sole lies on the plate, 8 cm under the ankle.
+        const on = SIDES.every(([k]) => { const a = p.leg[k].ankle.clone().sub(p.at!.plate); return Math.abs(a.dot(p.leg[k].sole ?? V(0, 1, 0)) - 0.08) < 0.002 && a.length() < 0.25; });
+        if (!on && !held && Math.abs(over(sled.stop)) > 0.001) says('the feet are off the sled before something holds it');
+        if (over(sled.stop) < -0.001) says('the sled goes through the safety stops');
+        if (lock > 0.01 && over(sled.held) < -0.001) says('the sled goes through the catches');
+        if (before && Math.abs(before.at!.catch.x - lock) > 0.001 && over(sled.held) < 0.01) says('the catches move with the sled on them');
+      }
       if (bar) {
       const at = (h?: number) => h !== undefined && Math.abs(bar.y - h) < 0.001;
       const held = (hook && bar.distanceTo(hook) < 0.0015) || at(safety === undefined ? undefined : safety + 0.0145) || at(floor);
