@@ -178,7 +178,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 2. Someone new to squats tries it, and what confuses them is fixed. Done: it works for a new person (Nate, 29 Dec). Only its length had to change.
 3. Make the other three lessons, and cut the squat's to 60 to 90 seconds. Done (30 Dec): squat 89 seconds, bench press 87, deadlift 73, overhead press 76, all passed by the review. Step DJ passed and Nate opened the three new ones to everyone the same day.
 4. Nate decides whether to make more. He did (30 Dec): hip thrust 89 seconds, dumbbell bench press 89, Bulgarian split squat 87. All three passed the review in three rounds. Step DK passed and Nate opened them to everyone on 31 Dec.
-5. Three more, asked for on 31 Dec: Romanian deadlift 86 seconds, dumbbell shoulder press 83, angled leg press 89. Drafted; not yet reviewed.
+5. Three more, asked for on 31 Dec: Romanian deadlift 88 seconds, dumbbell shoulder press 87, angled leg press 90. All three passed the review in two rounds. Open to the admin; step DL is next.
 
 **What the sample taught**
 
@@ -190,6 +190,8 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 - Fade between views that are far apart. Spinning the figure from back to front confuses.
 - Show "Mistake" just before the mistake starts, nothing on the way back, and "Correct" only once the figure is right again. Someone may pause at any moment.
 - Finish every way out: the lifter ends clear of the bar or the bench, not halfway.
+- Where machines differ, say what to check, not which way to turn it.
+- Someone who is stuck and someone losing control need different ways out. Show each one.
 - Anchor every pointer to the body or the equipment. Arrows that float were marked down.
 - Show the awkward parts, not only the lift: getting under the bar, testing the safety bars, and getting out of a rep that fails. The sample only said them, and its second review held the lesson for it.
 - End one step where the next begins. A rep that finishes only so the step can start over teaches the wrong order, and a figure that has to start somewhere else fades in.
