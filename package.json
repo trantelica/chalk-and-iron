@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run tokens && npm run check && vitest run",
     "test:supabase": "vitest run --config vitest.supabase.config.ts",
-    "test:browser": "playwright test tests/browser/summary-unit.spec.ts tests/browser/zz-steel-count.spec.ts",
+    "test:browser": "playwright test",
     "live-check": "node scripts/live-check.mjs",
     "form": "npm run --silent tokens && node scripts/form.mjs"
   },
