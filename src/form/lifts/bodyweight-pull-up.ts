@@ -5,14 +5,14 @@ import type { Lift } from '../lift';
 
 export const HALF = 0.29;
 
-/** The rep. For the lesson: `set` 1 has the shoulder blades already pulled down in the hang, `swing` turns the whole body forward about the bar, in degrees, and `kick` 1 throws the legs up in front. */
-export function pulling(d: number, set = 0, swing = 0, kick = 0): Pose {
+/** The rep. For the lesson: `set` 1 has the shoulder blades already pulled down in the hang, `swing` turns the whole body forward about the bar, in degrees, `kick` 1 throws the legs up in front, and `over` 1 finishes 3 cm higher. */
+export function pulling(d: number, set = 0, swing = 0, kick = 0, over = 0): Pose {
   const e = eased(d);
   const turn = rad(swing);
   const lean = lerp(-3, -14, e) - swing;
   const girdle: Girdle = [lerp(-0.012 * set, -0.012, e), lerp(lerp(0.05, -0.018, set), -0.018, e), lerp(-0.02 * set, -0.02, e)];
   // The elbows bend at an even pace and carry the body with them; it drifts back so that the bar clears the face.
-  const bent = rad(lerp(173, 46, e));
+  const bent = rad(lerp(173, 46 - 3 * over, e));
   const reach = Math.sqrt(LEN.upper ** 2 + LEN.fore ** 2 - 2 * LEN.upper * LEN.fore * Math.cos(bent));
   const joint = V(0.185 + girdle[0], 0, lerp(-0.005, -0.16, e));
   joint.y = BAR - Math.sqrt(reach ** 2 - (HALF - joint.x) ** 2 - joint.z ** 2);

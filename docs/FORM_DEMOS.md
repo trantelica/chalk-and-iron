@@ -179,7 +179,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 3. Make the other three lessons, and cut the squat's to 60 to 90 seconds. Done (30 Dec): squat 89 seconds, bench press 87, deadlift 73, overhead press 76, all passed by the review. Step DJ passed and Nate opened the three new ones to everyone the same day.
 4. Nate decides whether to make more. He did (30 Dec): hip thrust 89 seconds, dumbbell bench press 89, Bulgarian split squat 87. All three passed the review in three rounds. Step DK passed and Nate opened them to everyone on 31 Dec.
 5. Three more, asked for on 31 Dec: Romanian deadlift 88 seconds, dumbbell shoulder press 87, angled leg press 90. All three passed the review in two rounds. Step DL passed and Nate opened them to everyone the same day.
-6. Three more, asked for on 31 Dec: bent-over row 87 seconds, kettlebell swing 88, pull-up 86. Drafts, waiting for their review.
+6. Three more, asked for on 31 Dec: bent-over row 90 seconds, kettlebell swing 90, pull-up 88. All three passed the review in two rounds. Open to the admin until step DM passes and Nate says yes.
 
 **What the sample taught**
 
@@ -193,6 +193,8 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 - Finish every way out: the lifter ends clear of the bar or the bench, not halfway.
 - Where machines differ, say what to check, not which way to turn it.
 - Someone who is stuck and someone losing control need different ways out. Show each one.
+- When the figure stands still only so that it can be looked at, say so ("Paused to show you"). A held swing or pull otherwise looks like part of the rep.
+- Keep "Mistake" up until the wrong movement is over, and let the right one run all the way through. A correct rep that stops at the top and jumps back was marked down in two lessons.
 - Anchor every pointer to the body or the equipment. Arrows that float were marked down.
 - Show the awkward parts, not only the lift: getting under the bar, testing the safety bars, and getting out of a rep that fails. The sample only said them, and its second review held the lesson for it.
 - End one step where the next begins. A rep that finishes only so the step can start over teaches the wrong order, and a figure that has to start somewhere else fades in.
