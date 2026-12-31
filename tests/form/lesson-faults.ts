@@ -52,6 +52,17 @@ function hipsUp(p: Pose, degrees: number): Pose {
 /** Hands off while the bar still hangs in the air: from this second on, the bar stays 5 cm above what should hold it. */
 const floating = (step: string, from: number): Fault => ({ step, pose: (own, t) => barBy(own(t), V(0, 0.05 * smooth((t - from) / 0.9), 0)) });
 
+/** Both dumbbells move by this much, out to each side, with the hands if they hold them. */
+function pairBy(p: Pose, by: Vector3): Pose {
+  for (const [k, s, name] of [['L', 1, 'left'], ['R', -1, 'right']] as const) {
+    const move = by.clone().setX(s * by.x);
+    p.at![name].add(move);
+    p.at![`${name} end`].add(move);
+    if (!p.at!.free) p.arm[k].hand.add(move);
+  }
+  return p;
+}
+
 const FAULTS: Record<string, Record<string, Fault>> = {
   'Barbell Back Squat': {
     // The hips shoot up and the chest is left behind.
@@ -79,6 +90,29 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     // The bar ends in front of the head instead of over the feet.
     'in-front': { step: 'Finish overhead', pose: (own, t) => barBy(own(t), V(0, -0.035, 0.16).multiplyScalar(smooth(t / 1.7))) },
     'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.2) / 0.9))) },
+  },
+  'Barbell Hip Thrust': {
+    // The rep ends with the hips still well below the knees and shoulders.
+    'not-level': { step: 'Check the top', pose: (own, t, l) => { const up = l.steps.find((s) => s.title === 'Lift your hips')!; const all = Array.from({ length: 121 }, (_, i) => up.pose((up.seconds * i) / 120)); const top = own(t).hip.y; return all.reduce((a, b) => (Math.abs(b.hip.y - (top - 0.09)) < Math.abs(a.hip.y - (top - 0.09)) ? b : a)); } },
+    // The feet stay far out, so the shins never stand upright.
+    'feet-far': { step: 'Your turn', pose: (own, t) => { const p = own(t); for (const [k] of SIDES) { p.leg[k].ankle.z += 0.13; p.leg[k].knee = undefined; } return p; } },
+    'floating': floating('If you get stuck', 5.6),
+  },
+  'Dumbbell Bench Press': {
+    // The forearms tip outward at the bottom.
+    'wrists-out': { step: 'Lower', pose: (own, t) => { const p = own(t); const high = own(0).at!.left.y; return pairBy(p, V(0.11 * smooth((high - p.at!.left.y) / 0.36), 0, 0)); } },
+    // The rep ends with the arms still bent.
+    'not-straight': { step: 'Press', pose: (own, t) => own(1.35 * (1 - Math.exp(-t / 1.35))) },
+    // They come down toward the face.
+    'toward-the-face': { step: 'Your turn', pose: (own, t) => { const p = own(t); const high = own(0).at!.left.y; return pairBy(p, V(0, 0, -0.13 * smooth((high - p.at!.left.y) / 0.36))); } },
+  },
+  'Dumbbell Bulgarian Split Squat': {
+    // The heel of the front foot comes up at the bottom.
+    'heel-up': { step: 'Lower', pose: (own, t) => { const p = own(t); const g = p.leg.L; const up = 0.055 * smooth((own(0).hip.y - p.hip.y) / 0.36); g.ankle.add(V(0, up, up * 0.35)); g.toe = g.toe.clone().add(V(0, -up * 6, 0)).normalize(); g.sole = undefined; g.knee = undefined; return p; } },
+    // The dumbbells swing forward instead of hanging straight down.
+    'swinging': { step: 'Stand up', pose: (own, t, l) => pairBy(own(t), V(0, 0.035, 0.17).multiplyScalar(Math.sin(Math.PI * rising(own, t, secondsOf(l, 'Stand up'), (p) => p.hip.y)))) },
+    // Let go with the dumbbells still in the air.
+    'floating': { step: 'If you get stuck', pose: (own, t) => { const p = own(t); const by = V(0, 0.06 * smooth((t - 4.4) / 0.6), 0); pairBy(p, by); return p; } },
   },
 };
 export const faultsOf = (l: Lesson): string[] => Object.keys(FAULTS[l.name] ?? {});

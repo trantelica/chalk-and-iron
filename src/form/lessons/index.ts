@@ -9,6 +9,9 @@ export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promi
   'barbell-bench-press': { release: 'everyone', load: () => import('./barbell-bench-press') },
   'barbell-deadlift': { release: 'everyone', load: () => import('./barbell-deadlift') },
   'barbell-overhead-press': { release: 'everyone', load: () => import('./barbell-overhead-press') },
+  'dumbbell-bench-press': { release: 'draft', load: () => import('./dumbbell-bench-press') },
+  'dumbbell-bulgarian-split-squat': { release: 'draft', load: () => import('./dumbbell-bulgarian-split-squat') },
+  'barbell-hip-thrust': { release: 'draft', load: () => import('./barbell-hip-thrust') },
 };
 
 /** Whether this person gets the Step by step tab on this exercise. */

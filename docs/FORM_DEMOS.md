@@ -15,7 +15,7 @@ The plan, agreed by Nate on 28 December 2026. What is built so far is in `docs/N
 | 3 | Which lifts come first? | The 3 already made, then the other 39 of the 42 core lifts at the top of the starter library | Covers 24 of the 27 movement families early |
 | 4 | Do we commit to all 227 lifts now? | No. Stop after the 42, look at real use, then decide on the other 185 | The work can stop with something complete |
 | 5 | Is there a disclaimer? | Yes: one small, light line on the Show Me screen saying a person may want to consult a trainer | Wording in Section 4 |
-| 6 | Which lifts get a step-by-step lesson, and when? | Back squat, bench press, deadlift and overhead press, after demos open to friends | Section 7, "Guided lessons" |
+| 6 | Which lifts get a step-by-step lesson, and when? | Back squat, bench press, deadlift and overhead press, after demos open to friends. Next (30 Dec): barbell hip thrust, dumbbell bench press and dumbbell Bulgarian split squat | Section 7, "Guided lessons" |
 
 ## 2. What we have to work with
 
@@ -168,7 +168,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 - **Reduce Motion:** the figure stays still and the person steps through.
 - **No database change.**
 
-**Which lifts.** A lift gets a lesson only when getting into it, or safely out of it, is hard to show in one repeating rep. The first four: **Barbell Back Squat, Barbell Bench Press, Barbell Deadlift and Barbell Overhead Press.** Whether more are worth it is decided after those.
+**Which lifts.** A lift gets a lesson only when getting into it, or safely out of it, is hard to show in one repeating rep. The first four: **Barbell Back Squat, Barbell Bench Press, Barbell Deadlift and Barbell Overhead Press.** Nate asked for more on 30 Dec. The next three: **Barbell Hip Thrust** (getting under the bar and out again), **Dumbbell Bench Press** (lying back and sitting up with the dumbbells) and **Dumbbell Bulgarian Split Squat** (finding the distance, and getting the back foot on and off the bench).
 
 **Approval.** A lesson goes through the gates in Section 3 on its own: its own record, review, look by Nate and yes to open it to friends. It never opens to friends before its lift does. The release block (`tests/form/lesson-record.ts`) covers its words, its motion at eight moments in every step, and its pointers. A lesson that isn't approved doesn't hold up the lift's demo.
 
@@ -177,7 +177,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 1. Build the Step by step tab with the squat lesson, open to the admin only. Done; Nate opened it to everyone on 29 Dec, without waiting for step 2.
 2. Someone new to squats tries it, and what confuses them is fixed. Done: it works for a new person (Nate, 29 Dec). Only its length had to change.
 3. Make the other three lessons, and cut the squat's to 60 to 90 seconds. Done (30 Dec): squat 89 seconds, bench press 87, deadlift 73, overhead press 76, all passed by the review. Step DJ passed and Nate opened the three new ones to everyone the same day.
-4. Nate decides whether to make more.
+4. Nate decides whether to make more. He did (30 Dec): the three above are built as drafts nobody can see, and wait for the review.
 
 **What the sample taught**
 
@@ -194,7 +194,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 - Cutting words can cut a safety cue. After any cut, read the old words against the new.
 - Measure the walk too. The sample passed its review by eye with a knee that jumped 2 cm as the walk out began, and a shin that stretched. The lesson's own checks found both.
 
-**Building one.** A lesson is a file in `src/form/lessons/`, made of steps (`src/form/lesson.ts`): words, seconds, a pose for every moment, a view, pointers, and the moment shown when the figure is still. What it takes to walk, lie down, reach and let go is in `src/form/lesson-kit.ts`. The lesson says what may hold its bar (`rests`: hooks, safety bars or the floor), and the checks stop the hands from letting go anywhere else. A shown mistake must be large enough to see. Each lesson has three faults of its own for the reviewer to find. `npm run form -- lesson <slug> <folder>` makes the packet for the reviewer: a still of every step, the whole lesson filmed on the real screen, and a pair of recordings that may hold a planted fault (`tests/form/lesson-faults.ts`). `npm run form -- reviewed <slug> <folder>` then files the lesson that was reviewed. Its record is `data/form-reviews/lessons/<slug>.json`.
+**Building one.** A lesson is a file in `src/form/lessons/`, made of steps (`src/form/lesson.ts`): words, seconds, a pose for every moment, a view, pointers, and the moment shown when the figure is still. What it takes to walk, lie down, reach and let go is in `src/form/lesson-kit.ts`. The lesson says what may hold its bar (`rests`: hooks, safety bars or the floor), and the checks stop the hands from letting go anywhere else. For a pair of dumbbells it gives the height at which they lie on the floor (`rests.bells`), and `withBells` in the kit puts one in each fist; the checks then follow each dumbbell, its angle in the fist and whether it passes through the body. A pose marked `sat` has the lifter's weight on the floor or a bench, so both feet may move at once. A shown mistake must be large enough to see. Each lesson has three faults of its own for the reviewer to find. `npm run form -- lesson <slug> <folder>` makes the packet for the reviewer: a still of every step, the whole lesson filmed on the real screen, and a pair of recordings that may hold a planted fault (`tests/form/lesson-faults.ts`). `npm run form -- reviewed <slug> <folder>` then files the lesson that was reviewed. Its record is `data/form-reviews/lessons/<slug>.json`.
 
 ## 8. The 27 movement families
 

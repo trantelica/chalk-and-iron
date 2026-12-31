@@ -15,7 +15,9 @@ const [command, slug, folder] = process.argv.slice(2);
 const usage = readFileSync(import.meta.filename, 'utf8').split('\n').slice(0, 6).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
 if (!['lab', 'measure', 'packet', 'reviewed', 'lesson'].includes(command) || (command !== 'lab' && !slug) || (['packet', 'reviewed', 'lesson'].includes(command) && !folder)) { console.error(usage); process.exit(1); }
 
-const server = await createServer({ configFile: join(root, 'tests/form/lab/vite.config.ts'), logLevel: 'warn', ...(command === 'lab' ? {} : { server: { port: 5198 } }) });
+// Another port lets two packets be made at the same time.
+const PORT = Number(process.env.FORM_PORT ?? 5198);
+const server = await createServer({ configFile: join(root, 'tests/form/lab/vite.config.ts'), logLevel: 'warn', ...(command === 'lab' ? {} : { server: { port: PORT } }) });
 if (command === 'lab') {
   await server.listen();
   server.printUrls();
@@ -43,7 +45,7 @@ async function run() {
   const browser = await chromium.launch({ executablePath: process.env.FORM_BROWSER || undefined, args: ['--ignore-gpu-blocklist', ...(process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu'] : [])] });
   const blank = async (viewport) => { const p = await browser.newPage({ viewport }); p.on('pageerror', (e) => { throw e; }); return p; };
   const page = await blank({ width: 1500, height: 900 });
-  const open = async (page, query) => { await page.goto(`http://localhost:5198/tests/form/lab/?lift=${slug}&${query}`); await page.waitForSelector('body[data-ready=yes]'); };
+  const open = async (page, query) => { await page.goto(`http://localhost:${PORT}/tests/form/lab/?lift=${slug}&${query}`); await page.waitForSelector('body[data-ready=yes]'); };
   for (const show of ['sheet', 'grips', 'map', 'marks']) { await open(page, `show=${show}`); await page.screenshot({ path: join(folder, `${show}.png`), fullPage: true }); }
   // Frame by frame, so a slow computer cannot make a smooth lift look jerky.
   const film = async (name, query, reps) => {
@@ -90,7 +92,7 @@ async function lessonPacket(print) {
   const browser = await chromium.launch({ executablePath: process.env.FORM_BROWSER || undefined, args: ['--ignore-gpu-blocklist', ...(process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu'] : [])] });
   const FPS = 12;
   const screen = async (options) => { const p = await (await browser.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 1.5, ...options })).newPage(); p.on('pageerror', (e) => { throw e; }); return p; };
-  const url = (step, fault) => `http://localhost:5198/tests/form/lab/screen.html?lift=${slug}&lesson=${step}${fault ? `&fault=${fault}` : ''}`;
+  const url = (step, fault) => `http://localhost:${PORT}/tests/form/lab/screen.html?lift=${slug}&lesson=${step}${fault ? `&fault=${fault}` : ''}`;
   const ready = '.lesson-stage canvas';
   const stills = await screen({ reducedMotion: 'reduce' });
   await stills.goto(url(1));
@@ -146,7 +148,7 @@ async function filmScreen(browser) {
   const FPS = 15;
   const page = await browser.newPage({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 1.5 });
   page.on('pageerror', (e) => { throw e; });
-  const url = `http://localhost:5198/tests/form/lab/screen.html?lift=${slug}`;
+  const url = `http://localhost:${PORT}/tests/form/lab/screen.html?lift=${slug}`;
   await page.goto(url); // once at full speed, so that everything is ready to load
   await page.waitForSelector('.show-word');
   await page.clock.install({ time: 1_000_000 });
