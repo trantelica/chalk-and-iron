@@ -1,7 +1,7 @@
 // The guided lessons' release block, and which exercise gets one.
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Lesson } from '@/form/lesson';
-import { nearest } from '@/form/lesson';
+import { nearest, startsElsewhere } from '@/form/lesson';
 import { LESSONS, lessonFor } from '@/form/lessons';
 import { DEMOS, type Slug } from '@/form/lifts';
 import { faultsOf, spoiled } from './lesson-faults';
@@ -13,6 +13,14 @@ describe.each(Object.keys(LESSONS) as Slug[])('%s', (slug) => {
     expect(lesson.name).toBe(DEMOS[slug].name);
     expect(lessonBlock({ lesson, release: LESSONS[slug]!.release, lift: DEMOS[slug].release, record: loadLessonRecord(slug), motion: loadLessonMotion(slug) })).toEqual([]);
   });
+});
+
+it('fades in when a dumbbell would jump to the next step, not only a bar', async () => {
+  const { steps } = (await LESSONS['dumbbell-bench-press']!.load()).lesson;
+  const step = (title: string) => steps.find((s) => s.title === title)!;
+  const [lying, set] = [step('Lie back'), step('Get set')];
+  expect(startsElsewhere(lying.pose(lying.seconds), set.pose(0))).toBe(false);
+  expect(startsElsewhere(set.pose(0), step('Lower').pose(0))).toBe(true);
 });
 
 it('offers a lesson only for its own lift, never a draft, and to friends only when it is open', () => {

@@ -45,6 +45,8 @@ export interface Lesson {
     safety?: number;
     /** The bar's height with its plates on the floor. */
     floor?: number;
+    /** For a pair of dumbbells: the height of their middles when they lie on the floor. */
+    bells?: number;
   };
   steps: Step[];
 }
@@ -77,3 +79,5 @@ export function shifted(p: Pose, by: Vector3): Pose {
   for (const [k] of SIDES) { p.arm[k].hand.add(by); p.arm[k].elbow?.add(by); p.leg[k].ankle.add(by); p.leg[k].knee?.add(by); }
   return p;
 }
+/** Whether the lifter, or the bar or a dumbbell, has to jump to get from one step to the next. */
+export const startsElsewhere = (was: Pose, will: Pose) => was.hip.distanceTo(will.hip) > 0.05 || ['bar', 'left', 'right'].some((k) => was.at?.[k] && will.at?.[k] && was.at[k].distanceTo(will.at[k]) > 0.05);

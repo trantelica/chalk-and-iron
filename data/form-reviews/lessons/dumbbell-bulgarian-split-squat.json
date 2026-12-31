@@ -1,0 +1,109 @@
+{
+  "name": "Dumbbell Bulgarian Split Squat",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "One unloaded squat is the way to find the distance; cramped means step forward, overstretched means closer",
+      "judgment": true
+    },
+    {
+      "claim": "A front thigh about level with the floor is a target; the right depth is as low as the person can control",
+      "judgment": true
+    },
+    {
+      "claim": "A wobble with weights in the hands is caught by stepping the back foot down",
+      "judgment": true
+    },
+    {
+      "claim": "When a person cannot stand up, the back knee goes to the floor, then the dumbbells, then the back foot comes off the bench",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-30"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the front heel rising. Round 2: the dumbbells swinging forward. Round 3: chance put no fault in either, and the reviewer reported none",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SS-02",
+        "severity": "Major",
+        "point": "Nothing for losing balance with the dumbbells in hand",
+        "outcome": "changed",
+        "how": "The figure sways, steps the back foot down and starts over"
+      },
+      {
+        "id": "SS-03",
+        "severity": "Major",
+        "point": "A stuck rep ends with the back foot still on the bench",
+        "outcome": "changed",
+        "how": "It comes off and the figure ends kneeling, clear of the bench"
+      },
+      {
+        "id": "SS-04",
+        "severity": "Moderate",
+        "point": "Only one way to correct the distance, and it could mean hopping",
+        "outcome": "changed",
+        "how": "Step down first; forward if cramped, closer if overstretched"
+      },
+      {
+        "id": "SS-05",
+        "severity": "Moderate",
+        "point": "How far apart the feet go is shown, not said",
+        "outcome": "changed",
+        "how": "About hip width apart"
+      },
+      {
+        "id": "SS-06",
+        "severity": "Moderate",
+        "point": "The depth sounds required",
+        "outcome": "changed",
+        "how": "Go only as low as you can control"
+      },
+      {
+        "id": "SS-07",
+        "severity": "Moderate",
+        "point": "Mistake and Correct appear after the movement has started",
+        "outcome": "changed",
+        "how": "Mistake comes first. Correct comes once the knee is over the foot again (HT-14 of the hip thrust lesson)"
+      },
+      {
+        "id": "SS-08",
+        "severity": "Moderate",
+        "point": "Start light comes last, and pain is named for two places only",
+        "outcome": "changed",
+        "how": "Light dumbbells in the first step, and stop if you feel pain"
+      },
+      {
+        "id": "SS-09",
+        "severity": "Minor",
+        "point": "The words for the stop at the bottom are gone too soon to read",
+        "outcome": "changed",
+        "how": "The lowering words stay"
+      },
+      {
+        "id": "SS-10",
+        "severity": "Minor",
+        "point": "The near dumbbell hides the back foot",
+        "outcome": "changed",
+        "how": "Seen from further to the side"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every Critical and Major point settled. SS-01 and SS-11 were about recordings with a planted fault, not the lesson.",
+    "words": "d48fc8db2877f5ba2796033b7437d82043160f971f8471cd46a6eb94fd65ff9b"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -1584,7 +1584,7 @@ Report back "DF done", or the message the SQL Editor showed if it was not "Succe
 
 Your own requests do not notify you, so this needs a friend.
 
-1. [ ] Ask a friend to open **Show Me** on any exercise with no demo and tap **Ask for a demo**. **Passes:** your iPhone shows "Demo request:" and the exercise's name, and tapping it opens the Admin page with their card at the top.
+1. [x] (passed, Nate, 30 Dec) Ask a friend to open **Show Me** on any exercise with no demo and tap **Ask for a demo**. **Passes:** your iPhone shows "Demo request:" and the exercise's name, and tapping it opens the Admin page with their card at the top.
 
 Report back "DG passed", or say what you saw.
 
@@ -1629,3 +1629,16 @@ Barbell Bench Press, Barbell Deadlift and Barbell Overhead Press get a **Step by
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
 Report back "DJ passed" and whether to open them to everyone, or say what you saw, on which lift and which step.
+
+## 78. Lessons for the hip thrust, dumbbell bench press and split squat (30 December 2026)
+
+Barbell Hip Thrust, Dumbbell Bench Press and Dumbbell Bulgarian Split Squat get a **Step by step** tab. Only you see it until you say to open it. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+
+### DK. On your iPhone, after the merge
+
+1. [ ] Open the app and start an ad-hoc workout with **Barbell Hip Thrust**, **Dumbbell Bench Press** and **Dumbbell Bulgarian Split Squat**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [ ] Do the same for the other two.
+
+When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
+
+Report back "DK passed" and whether to open them to everyone, or say what you saw, on which lift and which step.

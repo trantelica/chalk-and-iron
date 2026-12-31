@@ -1,0 +1,102 @@
+{
+  "name": "Dumbbell Bench Press",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Elbows kept in from straight out lower some of the loads on the shoulder; how much that prevents injury is not proven",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/38974522/"
+    },
+    {
+      "claim": "Elbows level with the bench is a depth most beginners can reach and can check",
+      "judgment": true
+    },
+    {
+      "claim": "Setting the dumbbells on the thighs before the back leaves the bench is the safest plain way to sit up alone",
+      "judgment": true
+    },
+    {
+      "claim": "Someone losing control keeps the weights away from the face and lets them go to the sides; no study of this was found, so the lesson shows the direction and not a drop",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-30"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the dumbbells coming down toward the face. Round 2: a press that ends with the arms still bent. Round 3: the wrists moving outside the elbows.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "DB-02",
+        "severity": "Major",
+        "point": "The trunk rises before the dumbbells have reached the thighs",
+        "outcome": "changed",
+        "how": "The knees come up and take the weights while the back is flat, and keep them until sitting"
+      },
+      {
+        "id": "DB-03",
+        "severity": "Major",
+        "point": "The same gap after a stuck rep",
+        "outcome": "changed",
+        "how": "The same movement, from the lowered position"
+      },
+      {
+        "id": "DB-04",
+        "severity": "Major",
+        "point": "Nothing for someone losing control, and no clear floor",
+        "outcome": "changed",
+        "how": "Clear the floor and stop before you struggle, in the first step, and a step of its own for losing control. The drop is described and not shown, which the reviewer accepted"
+      },
+      {
+        "id": "DB-05",
+        "severity": "Moderate",
+        "point": "The grip is assumed",
+        "outcome": "changed",
+        "how": "Wrap your thumbs around the handles. No close-up, which the reviewer accepted"
+      },
+      {
+        "id": "DB-06",
+        "severity": "Moderate",
+        "point": "The view hides which way the elbows point",
+        "outcome": "changed",
+        "how": "The second half is seen from above, with a line along each upper arm"
+      },
+      {
+        "id": "DB-07",
+        "severity": "Moderate",
+        "point": "Mistake and Correct appear after the movement has started",
+        "outcome": "changed",
+        "how": "Mistake comes first. Correct comes once the elbows are level again (HT-14 of the hip thrust lesson)"
+      },
+      {
+        "id": "DB-08",
+        "severity": "Minor",
+        "point": "Until your arms are straight could be more exact",
+        "outcome": "changed",
+        "how": "Nearly straight"
+      },
+      {
+        "id": "DB-09",
+        "severity": "Minor",
+        "point": "Lower is wordy",
+        "outcome": "changed",
+        "how": "Shorter"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every Critical and Major point settled. DB-01, DB-10 and DB-11 were about recordings with a planted fault, not the lesson.",
+    "words": "8f82c4ff640b6c59b7d9560a29143a20cc28fc3d74a4f457a26a7a7764d81051"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
