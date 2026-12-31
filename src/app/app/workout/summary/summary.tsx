@@ -98,7 +98,11 @@ function First({ d, unit, scene }: { d: Summary; unit: WeightUnit; scene: SceneI
   // The scene draws the workout as it was when the screen opened; a later answer from the account changes only the lists below.
   const [drawn] = useState(d);
   const unitNow = useRef(unit);
-  useEffect(() => { unitNow.current = unit; kit.current?.setUnit(unit); }, [unit]);
+  useEffect(() => {
+    unitNow.current = unit;
+    // An error thrown here would replace the whole screen with the error page; the plain summary stands in instead.
+    try { kit.current?.setUnit(unit); } catch (why) { console.error(why); setPlain(true); }
+  }, [unit]);
 
   useEffect(() => {
     if (plain || !box.current) return;
