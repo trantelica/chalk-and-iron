@@ -91,7 +91,7 @@ export const lesson: Lesson = {
     },
     {
       title: 'Your turn', text: 'Start with an empty or lighter bar. Always use tested safety bars or a trained spotter. Stop if you feel pain.',
-      seconds: 6.7, still: 2.8, view: { ...ANGLE, az: 60, el: 18, dist: 3.7 }, pose: (t) => rep(along([[0.4, 0], [2.4, 1], [2.8, 1], [4.4, 0]], t % 5.4)[0]),
+      seconds: 6.7, still: 2.8, view: { ...ANGLE, az: 60, el: 18, dist: 3.7 }, pose: (t) => rep(along([[0.4, 0], [2.4, 1], [2.8, 1], [4.4, 0]], t % 6.7)[0]),
     },
   ],
 };

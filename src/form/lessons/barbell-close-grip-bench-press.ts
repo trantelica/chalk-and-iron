@@ -4,13 +4,11 @@ import type { Lesson, Mark } from '../lesson';
 import { along, outer } from '../lesson-kit';
 import type { View } from '../lift';
 import { lift as press } from '../lifts/barbell-close-grip-bench-press';
-import { BAR_R, HOOK, HOOKS, NECK, RACK_X, rackBench } from '../rack-bench';
+import { BAR_R, HOOK, HOOKS, NECK, RACK_X, SAFETY, rackBench } from '../rack-bench';
 
 const HALF = 0.285;
 const TUCK: [number, number, number] = [47, 55, 66];
-/** The top of the safety bars: a little under where the bar touches, and clear of the chest once the back is flat. */
-const SAFETY = 0.692;
-const { CAUGHT, CHEST_LOW, TOP, LIE_DOWN, REACH, DOWN, holding, rep, outOf, moving, failing, testing, putBack, gear } = rackBench(press, HALF, TUCK, SAFETY, true);
+const { CAUGHT, CHEST_LOW, TOP, LIE_DOWN, REACH, DOWN, holding, rep, outOf, moving, failing, testing, putBack, gear } = rackBench(press, HALF, TUCK);
 
 /** The outside of the shoulders, with the arms up. */
 const EDGE = 0.261;

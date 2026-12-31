@@ -80,6 +80,17 @@ function barDepth(rig: Rig, bar: Vector3): number {
   return 200;
 }
 
+/** Whether any of the bar, almost out to its surface, is in the head, trunk or legs. Once the hands are off, something else holds it, so nothing may press into it: 2 mm is let through as a touch. */
+function barTouches(rig: Rig, bar: Vector3): boolean {
+  const ray = new Raycaster();
+  const parts = [rig.skull, ...rig.tubes.filter((t) => !/arm|wrist|biceps|triceps|shoulder/.test(t.part)).map((t) => t.mesh)];
+  for (const mesh of parts) { mesh.geometry.computeBoundingSphere(); mesh.updateMatrixWorld(true); }
+  return Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6).some((a) => {
+    ray.set(bar.clone().add(V(0, 0.0125 * Math.cos(a), 0.0125 * Math.sin(a))).setX(-0.5), V(1, 0, 0));
+    return ray.intersectObjects(parts, false).some((h) => Math.abs(h.point.x) < 0.4);
+  });
+}
+
 /** How far a step's mistake shows, by its title, and the least that can be seen on a phone. A step that shows one must be here. */
 /** How far along a dumbbell's length, or just inside its rim, is in the head, trunk or legs: 0, or the share of the lines through it that hit. */
 function bellInside(rig: Rig, middle: Vector3, end: Vector3): number {
@@ -237,6 +248,7 @@ export function lessonProblems(l: Lesson): string[] {
       rig.place(p, EYE); // the whole body only here: a pointer may sit on a muscle
       const deep = !bar || rails || CLOSES_IN.includes(s.title) ? 0 : barDepth(rig, bar);
       if (deep > worst) worst = deep;
+      if (bar && p.at!.free && !rails && barTouches(rig, bar)) says(`the body touches the bar after the hands let go, at ${t.toFixed(1)} s`);
       if (pair.some((x) => bellInside(rig, x.middle, x.end) > 0)) says(`a dumbbell goes into the body at ${t.toFixed(1)} s`);
       // Every pointer must be inside the picture, on every size of phone.
       const spots = (s.marks?.(rig, t) ?? []).flatMap((m) => ('dot' in m || 'arrow' in m ? pointsOf(m) : []));

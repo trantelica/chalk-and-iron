@@ -30,13 +30,14 @@
     "model": "6.3 Astra Medium",
     "dates": [
       "2026-12-29",
-      "2026-12-30"
+      "2026-12-30",
+      "2026-12-31"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: a failed rep's bar that stops above the safety bars. Round 2: the bar coming down toward the neck. Round 3: chance put no fault in either, and the reviewer reported none",
+      "what": "One of two recordings of the same steps. Round 1: a failed rep's bar that stops above the safety bars. Round 2: the bar coming down toward the neck. Round 3: chance put no fault in either, and the reviewer reported none. Round 4: the bar coming down toward the neck again. Round 5: none, and the reviewer found the two recordings the same",
       "found": true
     },
     "points": [
@@ -45,7 +46,7 @@
         "severity": "Major",
         "point": "The test of the safety bars never mentions the neck",
         "outcome": "changed",
-        "how": "The words name it, the head is in the picture, and the gap over the neck is marked: 8.2 cm, and at least 5.7 cm over the face"
+        "how": "The words name it, the head is in the picture, and the gap over the neck is marked: about 10 cm since round 4, when the safety bars went up"
       },
       {
         "id": "BP-03",
@@ -149,12 +150,12 @@
         "id": "BP-18",
         "severity": "Minor",
         "point": "The recording ends as another rep begins",
-        "outcome": "open",
-        "how": "In the app the last step repeats until the person taps, so it never ends partway. The reviewer passed the lesson with this left as polish"
+        "outcome": "changed",
+        "how": "The last rep ends with straight arms and holds there"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every Critical and Major point settled. BP-01 and BP-12 were about recordings with a planted fault, not the lesson.",
+    "reason": "The final lesson passes, with every point settled. BP-01, BP-12 and BP-19 were about recordings with a planted fault, not the lesson. Rounds 4 and 5 followed faults that we found by measuring: the bar inside the chest on the safety bars, and the head meeting the bar on the way out and while lying down.",
     "words": "3d8cb1b81dd0938c3e28ac917f62ea30cb11c5d9abc8035914d047083061c158"
   },
   "nate": {

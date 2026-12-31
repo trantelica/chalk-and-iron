@@ -27,11 +27,11 @@
     "dates": [
       "2026-12-31"
     ],
-    "rounds": 2,
+    "rounds": 3,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: a press that never finishes. Round 2: a bar that hangs in the air above the safety bars.",
+      "what": "One of two recordings of the same steps. Round 1: a press that never finishes. Round 2: a bar that hangs in the air above the safety bars. Round 3: the same again.",
       "found": true
     },
     "points": [
@@ -114,7 +114,7 @@
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. CG-01 and CG-02 were about a recording with a planted fault, not the lesson.",
+    "reason": "The final lesson passes, with every point settled. CG-01, CG-02 and CG-14 were about recordings with a planted fault, not the lesson. Round 3 followed a fault that we found by measuring: the head brushing the racked bar while lying down.",
     "words": "acf085f9f1ab7514b6e1657ef98f9a765dc455e6d2ce67b986d4f3cf04b5ca68"
   },
   "nate": {
