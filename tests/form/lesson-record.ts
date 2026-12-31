@@ -115,6 +115,9 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   'Squatting it': { least: 15, much: (F) => 125 - deg(F.TL.o.clone().sub(F.SL.o).angleTo(F.FL.o.clone().sub(F.SL.o))) },
   'Lifting with your arms': { least: 40, much: (F, p) => 180 - deg(F.UL.o.clone().sub(F.AL.o).angleTo(p.arm.L.hand.clone().sub(F.AL.o))) },
   'Swinging it down': { least: 18, much: (F) => -14 - lean(F.C) },
+  'Gripping too close': { least: 0.15, much: (F, p) => F.UL.o.x - F.UR.o.x - (p.arm.L.hand.x - p.arm.R.hand.x) },
+  'Elbows spreading wide': { least: 0.12, much: (F) => F.AL.o.x - F.UL.o.x },
+  'Swinging your legs': { least: 10, much: (F, p) => deg(Math.atan2(F.P.o.z - p.at!.bar.z, p.at!.bar.y - F.P.o.y)) },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
 };
 

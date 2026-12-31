@@ -1,0 +1,95 @@
+{
+  "name": "Bodyweight Hanging Knee Raise",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Curling the hips toward the ribs is what makes the abs work; lifting the legs alone is mostly the hip flexors",
+      "judgment": true
+    },
+    {
+      "claim": "Swinging lifts the knees with speed, so the lesson waits for the body to hang still",
+      "judgment": true
+    },
+    {
+      "claim": "Both feet stand on the step before the hands let go",
+      "judgment": true
+    },
+    {
+      "claim": "Someone who cannot do one with control starts with reverse crunches on the floor",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the hands letting go with one foot on the step. Round 2: knees that stop well below hip height.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "HK-02",
+        "severity": "Moderate",
+        "point": "The words say to check the bar, but only the step is tested",
+        "outcome": "changed",
+        "how": "Check that the bar is secure, and a pull down on it with both feet still on the step"
+      },
+      {
+        "id": "HK-03",
+        "severity": "Minor",
+        "point": "The grip is a little wider than shoulder width",
+        "outcome": "changed",
+        "how": "Just wider than your shoulders"
+      },
+      {
+        "id": "HK-04",
+        "severity": "Moderate",
+        "point": "The knees go higher than the words say",
+        "outcome": "changed",
+        "how": "Hip height, or a little higher if you stay still"
+      },
+      {
+        "id": "HK-05",
+        "severity": "Moderate",
+        "point": "The hips curl more than the reviewer would teach a beginner",
+        "outcome": "changed",
+        "how": "Gently curl. The movement stays: it is the lower back rounding, the same as in the one-rep demo"
+      },
+      {
+        "id": "HK-06",
+        "severity": "Moderate",
+        "point": "The correct rep in the swinging step comes down too fast",
+        "outcome": "changed",
+        "how": "It takes two seconds"
+      },
+      {
+        "id": "HK-07",
+        "severity": "Moderate",
+        "point": "Once the grip slips it may be too late for these steps",
+        "outcome": "changed",
+        "how": "Before your grip gives out, and the step is called If your grip gets weak"
+      },
+      {
+        "id": "HK-08",
+        "severity": "Minor",
+        "point": "The last line says to let go, but the figure still holds on",
+        "outcome": "changed",
+        "how": "Finished? Both feet firmly on the step"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. HK-01 was about a recording with a planted fault, not the lesson.",
+    "words": "082d480922307c20fa931e9ed5ffd486d76bc0f00cacd7ead3db5b786eb0bcb9"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

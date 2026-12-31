@@ -1681,3 +1681,16 @@ Dumbbell Incline Press, Bodyweight Dip and Cable Lat Pulldown get a **Step by st
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
 Report back "DN passed" and whether to open them to everyone, or say what you saw, on which lift and which step.
+
+## 82. Lessons for the close-grip bench press, skull crusher and hanging knee raise (31 December 2026)
+
+Barbell Close-Grip Bench Press, Dumbbell Skull Crusher and Bodyweight Hanging Knee Raise get a **Step by step** tab. Only you see it until DO passes and you open them. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+
+### DO. On your iPhone, after the merge
+
+1. [ ] Open the app and start an ad-hoc workout with **Barbell Close-Grip Bench Press**, **Dumbbell Skull Crusher** and **Bodyweight Hanging Knee Raise**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [ ] Do the same for the other two.
+
+When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
+
+Report back "DO passed" and whether to open them to everyone, or say what you saw, on which lift and which step.

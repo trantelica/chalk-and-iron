@@ -20,6 +20,9 @@ export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promi
   'cable-lat-pulldown': { release: 'admin', load: () => import('./cable-lat-pulldown') },
   'kettlebell-swing': { release: 'admin', load: () => import('./kettlebell-swing') },
   'dumbbell-incline-press': { release: 'admin', load: () => import('./dumbbell-incline-press') },
+  'barbell-close-grip-bench-press': { release: 'admin', load: () => import('./barbell-close-grip-bench-press') },
+  'bodyweight-hanging-knee-raise': { release: 'admin', load: () => import('./bodyweight-hanging-knee-raise') },
+  'dumbbell-skull-crusher': { release: 'admin', load: () => import('./dumbbell-skull-crusher') },
   'barbell-hip-thrust': { release: 'everyone', load: () => import('./barbell-hip-thrust') },
 };
 

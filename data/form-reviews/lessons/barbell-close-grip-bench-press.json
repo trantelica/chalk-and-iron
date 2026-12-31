@@ -1,0 +1,123 @@
+{
+  "name": "Barbell Close-Grip Bench Press",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "People have died with a barbell across the neck on a bench, one of them with the safety bars set at bench height, so the lesson tests the safety bars with an empty bar and brings the bar to the chest, never the neck",
+      "source": "https://www.mdpi.com/2673-6756/2/1/1/htm"
+    },
+    {
+      "claim": "A narrower grip makes the triceps work harder than a wide one",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
+    },
+    {
+      "claim": "Hands just outside the shoulders is close enough to work the triceps more, and wide enough to keep the forearms near upright. Research uses a narrower grip, about the width of the shoulder bones",
+      "judgment": true
+    },
+    {
+      "claim": "When a rep fails, lower the bar to the chest, flatten the back until both safety bars hold it, let go and slide out toward the feet with the head down",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: a press that never finishes. Round 2: a bar that hangs in the air above the safety bars.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "CG-03",
+        "severity": "Major",
+        "point": "The hands look wider than a close grip, and the size of the shoulders is not given",
+        "outcome": "changed",
+        "how": "The words and the two guides now say just outside your shoulders. The width stays: narrower grips lean the forearms past the reviewer’s limit, and the one-rep demo uses the same one"
+      },
+      {
+        "id": "CG-04",
+        "severity": "Moderate",
+        "point": "Slightly bent elbows does not match the arms at the hooks",
+        "outcome": "changed",
+        "how": "Hooks you can reach without shrugging"
+      },
+      {
+        "id": "CG-05",
+        "severity": "Major",
+        "point": "Nothing says how high the safety bars go, or what to do when the test fails",
+        "outcome": "changed",
+        "how": "Just below where the bar touches your chest. If not, adjust and retest"
+      },
+      {
+        "id": "CG-06",
+        "severity": "Moderate",
+        "point": "On the safety bars, the bar still overlaps the chest",
+        "outcome": "changed",
+        "how": "It did, by 1 cm. The safety bars are 1.6 cm higher, the bar rests 0.9 cm clear, and a line shows where it touched"
+      },
+      {
+        "id": "CG-07",
+        "severity": "Moderate",
+        "point": "The test comes before lying down and gripping are taught",
+        "outcome": "changed",
+        "how": "The picture says it is a preview"
+      },
+      {
+        "id": "CG-08",
+        "severity": "Minor",
+        "point": "The shoulder blades drawing together are hard to see",
+        "outcome": "changed",
+        "how": "The arrows come at once and stay longer"
+      },
+      {
+        "id": "CG-09",
+        "severity": "Moderate",
+        "point": "Mistake shows while the hands are still, or again, in the right place",
+        "outcome": "changed",
+        "how": "It shows only while they are not"
+      },
+      {
+        "id": "CG-10",
+        "severity": "Moderate",
+        "point": "The forearm leans 16 degrees seen from the side",
+        "outcome": "kept by agreement",
+        "how": "No change: less lean would take the elbows past the reviewer’s limit of 45 degrees"
+      },
+      {
+        "id": "CG-11",
+        "severity": "Minor",
+        "point": "Bottom of the breastbone could mean its very tip",
+        "outcome": "changed",
+        "how": "The lower part of your breastbone"
+      },
+      {
+        "id": "CG-12",
+        "severity": "Moderate",
+        "point": "The view does not show the face clearing the bar",
+        "outcome": "changed",
+        "how": "Seen from the side, and the head stays down until it is out: 6 cm clear at the closest"
+      },
+      {
+        "id": "CG-13",
+        "severity": "Minor",
+        "point": "Hold briefly was never taught",
+        "outcome": "changed",
+        "how": "Touch lightly"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. CG-01 and CG-02 were about a recording with a planted fault, not the lesson.",
+    "words": "acf085f9f1ab7514b6e1657ef98f9a765dc455e6d2ce67b986d4f3cf04b5ca68"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
