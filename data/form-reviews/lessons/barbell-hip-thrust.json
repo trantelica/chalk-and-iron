@@ -1,0 +1,123 @@
+{
+  "name": "Barbell Hip Thrust",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The bench is braced against a rack or wall before anyone leans on it, because the push of the lift slides a loose bench",
+      "judgment": true
+    },
+    {
+      "claim": "Full-size plates hold the bar high enough for most legs to slide under it; where it will not clear, the way out is to call for help",
+      "judgment": true
+    },
+    {
+      "claim": "Shoulders, hips and knees about level with upright shins is the top; going higher only arches the lower back",
+      "judgment": true
+    },
+    {
+      "claim": "When a rep stalls, the hips go down, the legs straighten until the plates are on the floor, and only then does the bar roll away",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-30"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Rounds 1 and 2: a failed rep's bar that stays above the floor. Round 3: a top position with the hips too low.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "HT-02",
+        "severity": "Major",
+        "point": "Both exits end with the feet still past the bar",
+        "outcome": "changed",
+        "how": "The feet slide out from under it, one at a time, in the normal exit and after a stuck rep"
+      },
+      {
+        "id": "HT-03",
+        "severity": "Major",
+        "point": "The bench is said not to slide, but nothing holds it",
+        "outcome": "changed",
+        "how": "It stands against the foot of a rack, and the words say to brace it against a rack or wall"
+      },
+      {
+        "id": "HT-04",
+        "severity": "Major",
+        "point": "Nothing to do if the bar will not clear the legs",
+        "outcome": "changed",
+        "how": "Call for help, in the stuck step"
+      },
+      {
+        "id": "HT-05",
+        "severity": "Moderate",
+        "point": "The bench edge is marked, but not where it meets the back",
+        "outcome": "changed",
+        "how": "Seen from slightly behind, with the shoulder blade marked too"
+      },
+      {
+        "id": "HT-06",
+        "severity": "Moderate",
+        "point": "The head leaves the picture in the mistake",
+        "outcome": "changed",
+        "how": "The camera stands further back"
+      },
+      {
+        "id": "HT-07",
+        "severity": "Moderate",
+        "point": "No words on what to change when knees and heels do not line up",
+        "outcome": "changed",
+        "how": "Knees in line with the toes, and move the feet before the next rep"
+      },
+      {
+        "id": "HT-08",
+        "severity": "Moderate",
+        "point": "What the hands do is not said",
+        "outcome": "changed",
+        "how": "Grip just outside the hips; the hands only steady the bar"
+      },
+      {
+        "id": "HT-09",
+        "severity": "Moderate",
+        "point": "The long hold at the top can be read as the tempo",
+        "outcome": "changed",
+        "how": "The label says a brief pause"
+      },
+      {
+        "id": "HT-12",
+        "severity": "Moderate",
+        "point": "Pain is named for three places only, and practice comes late",
+        "outcome": "changed",
+        "how": "Practice without weight first, start light, stop if you feel pain. The first step asks for light plates"
+      },
+      {
+        "id": "HT-13",
+        "severity": "Minor",
+        "point": "The longest words sit on the busiest movement",
+        "outcome": "changed",
+        "how": "Shorter, in the order it happens"
+      },
+      {
+        "id": "HT-14",
+        "severity": "Moderate",
+        "point": "Correct shows while the back is still arched",
+        "outcome": "changed",
+        "how": "It shows only once the figure is level again, in all three new lessons"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every Critical and Major point settled. HT-01 and HT-15 were about recordings with a planted fault, not the lesson. HT-10 and HT-11 were camera jumps the recorder made, not the lesson.",
+    "words": "092d4368316acd22102fa16538318d838c84a54663b672edb903c4ea0bd0e15f"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

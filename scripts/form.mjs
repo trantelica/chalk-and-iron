@@ -116,6 +116,7 @@ async function lessonPacket(print) {
       await p.goto(url(Math.max(1, a), fault));
       await p.clock.pauseAt(100_000_000);
       while (!(await p.locator(ready).count())) { await p.clock.runFor(20); await new Promise((r) => setTimeout(r, 20)); }
+      await p.clock.runFor(100); // the first picture is drawn, so Next turns away from the step's own view
       if (a > 0) await p.getByRole('button', { name: 'Next', exact: true }).click();
       const seconds = lesson.steps.slice(a, b).reduce((sum, s) => sum + s.seconds + 0.9, a > 0 ? 0 : -0.9);
       for (let n = 0; n < Math.round(seconds * FPS); n++) { await p.clock.runFor(1000 / FPS); await p.screenshot({ path: join(frames, `${String(a).padStart(2, '0')}-${String(n).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 88 }); }

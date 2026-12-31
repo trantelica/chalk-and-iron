@@ -96,7 +96,7 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'not-level': { step: 'Check the top', pose: (own, t, l) => { const up = l.steps.find((s) => s.title === 'Lift your hips')!; const all = Array.from({ length: 121 }, (_, i) => up.pose((up.seconds * i) / 120)); const top = own(t).hip.y; return all.reduce((a, b) => (Math.abs(b.hip.y - (top - 0.09)) < Math.abs(a.hip.y - (top - 0.09)) ? b : a)); } },
     // The feet stay far out, so the shins never stand upright.
     'feet-far': { step: 'Your turn', pose: (own, t) => { const p = own(t); for (const [k] of SIDES) { p.leg[k].ankle.z += 0.13; p.leg[k].knee = undefined; } return p; } },
-    'floating': floating('If you get stuck', 5.6),
+    'floating': floating('If you get stuck', 5.2),
   },
   'Dumbbell Bench Press': {
     // The forearms tip outward at the bottom.
