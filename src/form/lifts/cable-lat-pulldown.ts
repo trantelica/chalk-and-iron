@@ -1,10 +1,32 @@
-import { LEN, V, at, both, chestOf, eased, lerp, toeDir } from '../figure';
+import { LEN, V, at, both, chestOf, eased, lerp, toeDir, type Pose } from '../figure';
 import { box, cyl, group, put, rod } from '../gear';
 import type { Lift } from '../lift';
 
 /** Where the cable leaves the pulley, and how far back the weight stack stands. */
 const PULLEY = V(0, 2.1, -0.03);
 const STACK_Z = 0.98;
+
+/** The body and the bar, from arms long (0) to the bar at the chest (1). `back` leans the trunk back this much further, for a lesson. */
+export function pulling(d: number, back = 0): Pose {
+  const e = eased(d);
+  const hip = V(0, 0.545, 0);
+  const lean = -14 - back;
+  const C = chestOf(hip, lean);
+  const girdle: [number, number, number] = [lerp(0, -0.012, e), lerp(0.05, -0.018, e), lerp(0, -0.022, e)];
+  const shoulder = at(C, 0.185, 0.295, -0.012);
+  const half = 0.31;
+  // Finishes just below the collarbone, a finger's width off the chest.
+  const end = at(C, 0, 0.236, 0.152);
+  const top = V(0, 0, -0.045);
+  top.y = shoulder.y + Math.sqrt(((LEN.upper + LEN.fore) * 0.9992) ** 2 - (half - shoulder.x) ** 2 - (top.z - shoulder.z) ** 2);
+  const bar = top.clone().lerp(end, e);
+  bar.z += 0.045 * Math.sin(Math.PI * e);
+  return {
+    hip, pelvis: lean, chest: lean, head: lerp(-10, -5, e), at: { bar, top, collarbone: at(C, 0, 0.262, 0.06) },
+    arm: both((s) => ({ hand: bar.clone().add(V(s * half, 0, 0)), pole: V(s * 0.5, -1, lerp(0.1, -0.1, e)), girdle, front: V(0, 0.4, 1), over: V(0, 0, -1) })),
+    leg: both((s) => ({ ankle: V(s * 0.15, 0.08, 0.385), pole: V(s * 0.1, 1, 0.8), toe: toeDir(s, 10) })),
+  };
+}
 
 export const lift: Lift = {
   name: 'Cable Lat Pulldown',
@@ -28,26 +50,7 @@ export const lift: Lift = {
   lookFor: 'Your chest stays lifted and your body stays almost still.',
   mistake: 'Leaning far back and swinging the bar down. Set a slight lean before you start and hold it there. If you have to swing, use less weight.',
 
-  pose(d) {
-    const e = eased(d);
-    const hip = V(0, 0.545, 0);
-    const lean = -14;
-    const C = chestOf(hip, lean);
-    const girdle: [number, number, number] = [lerp(0, -0.012, e), lerp(0.05, -0.018, e), lerp(0, -0.022, e)];
-    const shoulder = at(C, 0.185, 0.295, -0.012);
-    const half = 0.31;
-    // Finishes just below the collarbone, a finger's width off the chest.
-    const end = at(C, 0, 0.236, 0.152);
-    const top = V(0, 0, -0.045);
-    top.y = shoulder.y + Math.sqrt(((LEN.upper + LEN.fore) * 0.9992) ** 2 - (half - shoulder.x) ** 2 - (top.z - shoulder.z) ** 2);
-    const bar = top.clone().lerp(end, e);
-    bar.z += 0.045 * Math.sin(Math.PI * e);
-    return {
-      hip, pelvis: lean, chest: lean, head: lerp(-10, -5, e), at: { bar, top, collarbone: at(C, 0, 0.262, 0.06) },
-      arm: both((s) => ({ hand: bar.clone().add(V(s * half, 0, 0)), pole: V(s * 0.5, -1, lerp(0.1, -0.1, e)), girdle, front: V(0, 0.4, 1), over: V(0, 0, -1) })),
-      leg: both((s) => ({ ankle: V(s * 0.15, 0.08, 0.385), pole: V(s * 0.1, 1, 0.8), toe: toeDir(s, 10) })),
-    };
-  },
+  pose: (d) => pulling(d),
 
   gear(m) {
     const z = STACK_Z;

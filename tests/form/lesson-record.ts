@@ -106,12 +106,15 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   'Bending your knees': { least: 35, much: (F) => 165 - deg(F.TL.o.clone().sub(F.SL.o).angleTo(F.FL.o.clone().sub(F.SL.o))) },
   'Going too deep': { least: 0.08, much: (F) => 0.43 - F.AL.o.y },
   'Knee falling in': { least: 0.05, much: (F, p) => p.leg.L.ankle.x - F.SL.o.x },
+  'Lifting your hips': { least: 0.07, much: (F) => F.P.o.y - 0.568 },
   'Arching your back': { least: 20, much: (F) => lean(F.P) - lean(F.C) },
   'Hips curling up': { least: 18, much: (F) => lean(F.C) - lean(F.P) },
   'Heaving it up': { least: 20, much: (F) => 58 - lean(F.C) },
+  'Dropping too deep': { least: 0.07, much: (F) => F.AL.o.y - F.UL.o.y },
   'Kicking or swinging': { least: 30, much: (F) => { const t = F.SL.o.clone().sub(F.TL.o); return deg(Math.atan2(t.z, -t.y)) - 12; } },
   'Squatting it': { least: 15, much: (F) => 125 - deg(F.TL.o.clone().sub(F.SL.o).angleTo(F.FL.o.clone().sub(F.SL.o))) },
   'Lifting with your arms': { least: 40, much: (F, p) => 180 - deg(F.UL.o.clone().sub(F.AL.o).angleTo(p.arm.L.hand.clone().sub(F.AL.o))) },
+  'Swinging it down': { least: 18, much: (F) => -14 - lean(F.C) },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
 };
 
@@ -123,7 +126,7 @@ const BOXES = [[393, 411], [375, 241], [320, 168]];
 export function lessonProblems(l: Lesson): string[] {
   const bad = new Set<string>();
   const rig = rigFor(l.lift);
-  const { hook, uprights = 1, safety, floor, bells, sled, handle, step } = l.rests;
+  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
   if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
@@ -154,9 +157,13 @@ export function lessonProblems(l: Lesson): string[] {
       const holding = bar && !p.at!.free && p.arm.L.hand.distanceTo(bar.clone().setX(p.arm.L.hand.x)) < 0.2;
       for (const [k] of SIDES) {
         const g = p.leg[k];
-        const stretch = Math.max(Math.abs(F[`T${k}`].o.distanceTo(F[`S${k}`].o) - LEN.thigh), Math.abs(F[`S${k}`].o.distanceTo(g.ankle) - LEN.shin), Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(p.arm[k].hand) - LEN.fore));
+        const stretch = Math.max(Math.abs(F[`T${k}`].o.distanceTo(F[`S${k}`].o) - LEN.thigh), Math.abs(F[`S${k}`].o.distanceTo(g.ankle) - LEN.shin), Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(p.arm[k].hand) - (p.arm[k].flat ? LEN.wrist : LEN.fore)));
         if (stretch > 0.002) says('a limb changes length');
         if (holding && Math.hypot(p.arm[k].hand.y - bar.y, p.arm[k].hand.z - bar.z) > 0.005) says('a hand comes off the bar');
+        if (rails && Math.abs(Math.abs(p.arm[k].hand.x) - rails) > 0.005) says('a hand comes off its bar');
+        if (rails && [F[`T${k}`].o, F[`S${k}`].o, g.ankle].some((o) => Math.abs(o.x) > rails - 0.09)) says('a leg goes through a bar');
+        // The roller is 6 cm thick to its middle; the thigh rests against it when it is snug.
+        if (roller) for (const [a, b] of [[F[`T${k}`].o, F[`S${k}`].o], [F[`S${k}`].o, g.ankle]]) for (let u = 0; u <= 1; u += 0.05) { const q = a.clone().lerp(b, u); if (Math.abs(q.x) < 0.3 && Math.hypot(q.y - roller.y - (p.at!.pad?.y ?? 0), q.z - roller.z) < 0.13) says('a leg goes through the thigh pad'); }
         if (g.ankle.y < 0.079) says('a foot sinks into the floor');
         const knee = F[`S${k}`].o;
         const off = Math.abs((knee.x - g.ankle.x) * g.toe.z - (knee.z - g.ankle.z) * g.toe.x);
@@ -223,7 +230,7 @@ export function lessonProblems(l: Lesson): string[] {
       before = p;
       if (i % 6) continue;
       rig.place(p, EYE); // the whole body only here: a pointer may sit on a muscle
-      const deep = !bar || CLOSES_IN.includes(s.title) ? 0 : barDepth(rig, bar);
+      const deep = !bar || rails || CLOSES_IN.includes(s.title) ? 0 : barDepth(rig, bar);
       if (deep > worst) worst = deep;
       if (pair.some((x) => bellInside(rig, x.middle, x.end) > 0)) says(`a dumbbell goes into the body at ${t.toFixed(1)} s`);
       // Every pointer must be inside the picture, on every size of phone.

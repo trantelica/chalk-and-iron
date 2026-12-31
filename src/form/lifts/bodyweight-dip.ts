@@ -1,12 +1,49 @@
-import { LEN, V, both, lerp, rad } from '../figure';
+import type { Vector3 } from 'three';
+import { LEN, V, both, lerp, rad, type Pose } from '../figure';
 import { box, cyl, group, nearGlass, put } from '../gear';
 import { hipUnder } from '../hanging';
 import type { Girdle } from '../stand';
 import type { Lift } from '../lift';
 
 /** The bars: how high, and how far to each side. */
-const TOP = 1.2;
-const HALF = 0.275;
+export const TOP = 1.2;
+export const HALF = 0.275;
+
+/** The legs under these hips, bent behind, at this depth. */
+export const folded = (hip: Vector3, d: number): Pose['leg'] => {
+  const thigh = rad(lerp(12, 2, d));
+  const shin = rad(lerp(-54, -64, d));
+  return both((s) => {
+    const knee = V(s * 0.095, hip.y - Math.cos(thigh) * 0.42, hip.z + Math.sin(thigh) * 0.42);
+    const ankle = knee.clone().add(V(0, -Math.cos(shin), Math.sin(shin)).multiplyScalar(LEN.shin));
+    const b = shin - rad(30);
+    return { ankle, knee, toe: V(0, Math.sin(b), Math.cos(b)), sole: V(0, Math.cos(b), -Math.sin(b)) };
+  });
+};
+/** From arms straight (0) to the upper arms about level (1). `sunk` lets the body hang from the shoulders, for a lesson. */
+export function dipping(d: number, sunk = 0): Pose {
+  const lean = lerp(9, 31, d);
+  const girdle: Girdle = [lerp(0, -0.006, d), lerp(-0.022, 0.012, d) + 0.06 * sunk, lerp(0.01, 0.004, d)];
+  // The forearm stays close to upright over the bar while the upper arm folds back.
+  const fore = rad(lerp(-3, 7, d));
+  const elbowBent = lerp(173, 88, d);
+  const elbow = V(lerp(0.236, 0.3, d), 0, 0);
+  elbow.z = -Math.sin(fore) * LEN.fore;
+  elbow.y = TOP + Math.sqrt(LEN.fore ** 2 - elbow.z ** 2 - (elbow.x - HALF) ** 2);
+  const sx = 0.185 + girdle[0];
+  const dx = sx - elbow.x;
+  const r = Math.sqrt(LEN.upper ** 2 - dx * dx);
+  const up = -fore + rad(180 - elbowBent);
+  const joint = V(sx, elbow.y + r * Math.cos(up), elbow.z + r * Math.sin(up));
+  const a = rad(lean);
+  const bare = V(0, joint.y - Math.cos(a) * girdle[1] + Math.sin(a) * girdle[2], joint.z - Math.sin(a) * girdle[1] - Math.cos(a) * girdle[2]);
+  const hip = hipUnder(bare, lean);
+  return {
+    hip, pelvis: lean, chest: lean, head: lerp(4, 14, d), at: { shoulders: V(0, joint.y, joint.z) },
+    arm: both((s) => ({ hand: V(s * HALF, TOP, 0), elbow: V(s * elbow.x, elbow.y, elbow.z), girdle, front: V(0, 0, 1) })),
+    leg: folded(hip, d),
+  };
+}
 
 export const lift: Lift = {
   name: 'Bodyweight Dip',
@@ -30,36 +67,7 @@ export const lift: Lift = {
   lookFor: 'From the side, your upper arms stop about level with the floor, and your body leans but doesn’t swing.',
   mistake: 'Dropping deeper than you can control, which can strain the front of your shoulders. If you can’t lower and push back up smoothly, use an assisted dip machine or start with push-ups. Stop if you feel pain in your shoulder, elbow or breastbone.',
 
-  pose(d) {
-    const lean = lerp(9, 31, d);
-    const girdle: Girdle = [lerp(0, -0.006, d), lerp(-0.022, 0.012, d), lerp(0.01, 0.004, d)];
-    // The forearm stays close to upright over the bar while the upper arm folds back.
-    const fore = rad(lerp(-3, 7, d));
-    const elbowBent = lerp(173, 88, d);
-    const elbow = V(lerp(0.236, 0.3, d), 0, 0);
-    elbow.z = -Math.sin(fore) * LEN.fore;
-    elbow.y = TOP + Math.sqrt(LEN.fore ** 2 - elbow.z ** 2 - (elbow.x - HALF) ** 2);
-    const sx = 0.185 + girdle[0];
-    const dx = sx - elbow.x;
-    const r = Math.sqrt(LEN.upper ** 2 - dx * dx);
-    const up = -fore + rad(180 - elbowBent);
-    const joint = V(sx, elbow.y + r * Math.cos(up), elbow.z + r * Math.sin(up));
-    const a = rad(lean);
-    const bare = V(0, joint.y - Math.cos(a) * girdle[1] + Math.sin(a) * girdle[2], joint.z - Math.sin(a) * girdle[1] - Math.cos(a) * girdle[2]);
-    const hip = hipUnder(bare, lean);
-    const thigh = rad(lerp(12, 2, d));
-    const shin = rad(lerp(-54, -64, d));
-    return {
-      hip, pelvis: lean, chest: lean, head: lerp(4, 14, d), at: { shoulders: V(0, joint.y, joint.z) },
-      arm: both((s) => ({ hand: V(s * HALF, TOP, 0), elbow: V(s * elbow.x, elbow.y, elbow.z), girdle, front: V(0, 0, 1) })),
-      leg: both((s) => {
-        const knee = V(s * 0.095, hip.y - Math.cos(thigh) * 0.42, hip.z + Math.sin(thigh) * 0.42);
-        const ankle = knee.clone().add(V(0, -Math.cos(shin), Math.sin(shin)).multiplyScalar(LEN.shin));
-        const b = shin - rad(30);
-        return { ankle, knee, toe: V(0, Math.sin(b), Math.cos(b)), sole: V(0, Math.cos(b), -Math.sin(b)) };
-      }),
-    };
-  },
+  pose: (d) => dipping(d),
   gear(m) {
     const [left, right] = ([1, -1] as const).map((s) => group(
       put(cyl(0.0165, 0.62, m.steel, 'z', 16), s * HALF, TOP, 0.02),
