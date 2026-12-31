@@ -1655,3 +1655,16 @@ Barbell Romanian Deadlift, Dumbbell Shoulder Press and Plate-Loaded Machine Angl
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
 Report back "DL passed" and whether to open them to everyone, or say what you saw, on which lift and which step.
+
+## 80. Lessons for the bent-over row, kettlebell swing and pull-up (31 December 2026)
+
+Barbell Bent-Over Row, Kettlebell Swing and Bodyweight Pull-Up get a **Step by step** tab. Only you see it until DM passes and you open them. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+
+### DM. On your iPhone, after the merge
+
+1. [ ] Open the app and start an ad-hoc workout with **Barbell Bent-Over Row**, **Kettlebell Swing** and **Bodyweight Pull-Up**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [ ] Do the same for the other two.
+
+When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
+
+Report back "DM passed" and whether to open them to everyone, or say what you saw, on which lift and which step.

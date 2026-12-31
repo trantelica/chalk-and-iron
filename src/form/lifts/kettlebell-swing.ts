@@ -1,10 +1,33 @@
 import { SphereGeometry } from 'three';
-import { LEN, V, both, lerp, rad } from '../figure';
+import { LEN, V, both, lerp, rad, type Pose } from '../figure';
 import { box, cyl, group, mesh, put, rod } from '../gear';
 import { hipsOver, leanFor, shoulderOver } from '../hinge';
 import type { Lift } from '../lift';
 
-const STANCE = { half: 0.264, turnOut: 26 };
+export const STANCE = { half: 0.264, turnOut: 26 };
+
+/** The rep; `squat` 1 bends the knees instead of the hips, for the lesson's mistake. */
+export function swinging(at: number, squat = 0): Pose {
+  // Slow at both ends. The phases run at an even pace, so that the words can change partway.
+  const d = (1 - Math.cos(Math.PI * at)) / 2;
+  // The hips lead: they are nearly straight before the arms leave the body.
+  const hips = 1 - (1 - Math.min(1, d / 0.9)) ** 2;
+  const fold = 1 - (0.25 * d + 0.75 * hips * hips * (3 - 2 * hips));
+  const { hip, leg } = hipsOver(STANCE, lerp(0.5, lerp(-1, 22, squat), fold), lerp(0, lerp(34, 62, squat), fold));
+  const girdle: [number, number, number] = [-0.03, -0.01, 0.02];
+  const lean = leanFor(hip, lerp(-0.035, lerp(0.175, 0.09, squat), fold), girdle);
+  const sh = shoulderOver(hip, lean, girdle);
+  const a = rad(lerp(-42, -24, squat * (1 - d)) + 124 * d ** 0.8);
+  const half = 0.032;
+  const reach = Math.sqrt(((LEN.upper + LEN.fore) * 0.998) ** 2 - (sh.x - half) ** 2);
+  const way = V(0, -Math.cos(a), Math.sin(a));
+  const grip = V(0, sh.y, sh.z).addScaledVector(way, reach);
+  const back = V(0, Math.sin(a), Math.cos(a));
+  return {
+    hip, pelvis: lean, chest: lean, head: lean * 0.6, leg, at: { grip, way: grip.clone().add(way) },
+    arm: both((s) => ({ hand: grip.clone().add(V(s * half, 0, 0)), pole: V(-s, 0, 0).addScaledVector(back, -1), girdle, front: back, over: back })),
+  };
+}
 
 export const lift: Lift = {
   name: 'Kettlebell Swing',
@@ -32,27 +55,7 @@ export const lift: Lift = {
   lookFor: 'From the side, your hips travel back, your shins stay nearly upright and the handle passes high between your thighs. At the top, you stand tall without leaning back. The bell floats up after your hips drive forward.',
   mistake: 'Lifting the bell with your arms, or squatting it up. Your hips and glutes do the work. This demo is slowed down; a real swing is quicker. Start light, and stop if you feel pain.',
 
-  pose(at) {
-    // Slow at both ends. The phases run at an even pace, so that the words can change partway.
-    const d = (1 - Math.cos(Math.PI * at)) / 2;
-    // The hips lead: they are nearly straight before the arms leave the body.
-    const hips = 1 - (1 - Math.min(1, d / 0.9)) ** 2;
-    const fold = 1 - (0.25 * d + 0.75 * hips * hips * (3 - 2 * hips));
-    const { hip, leg } = hipsOver(STANCE, lerp(0.5, -1, fold), lerp(0, 34, fold));
-    const girdle: [number, number, number] = [-0.03, -0.01, 0.02];
-    const lean = leanFor(hip, lerp(-0.035, 0.175, fold), girdle);
-    const sh = shoulderOver(hip, lean, girdle);
-    const a = rad(-42 + 124 * d ** 0.8);
-    const half = 0.032;
-    const reach = Math.sqrt(((LEN.upper + LEN.fore) * 0.998) ** 2 - (sh.x - half) ** 2);
-    const way = V(0, -Math.cos(a), Math.sin(a));
-    const grip = V(0, sh.y, sh.z).addScaledVector(way, reach);
-    const back = V(0, Math.sin(a), Math.cos(a));
-    return {
-      hip, pelvis: lean, chest: lean, head: lean * 0.6, leg, at: { grip, way: grip.clone().add(way) },
-      arm: both((s) => ({ hand: grip.clone().add(V(s * half, 0, 0)), pole: V(-s, 0, 0).addScaledVector(back, -1), girdle, front: back, over: back })),
-    };
-  },
+  pose: (at) => swinging(at),
   gear(m) {
     const loop = rod([V(-0.052, -0.095, 0), V(-0.07, -0.05, 0), V(-0.055, -0.006, 0), V(0, 0, 0), V(0.055, -0.006, 0), V(0.07, -0.05, 0), V(0.052, -0.095, 0)], 0.0155, m.steel);
     const ball = put(mesh(new SphereGeometry(0.088, 32, 24), m.iron), 0, -0.165, 0);

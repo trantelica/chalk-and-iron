@@ -1,0 +1,148 @@
+{
+  "name": "Barbell Bent-Over Row",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "A flat back is the coaching standard, though the evidence on rounding is not settled",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9837526"
+    },
+    {
+      "claim": "The bent-over row works the whole back hard, and loads the lower back more than other rows",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/19197209/"
+    },
+    {
+      "claim": "The knees bend enough to keep the bar over the middle of the foot, and then stay still",
+      "judgment": true
+    },
+    {
+      "claim": "If the back will not stay still, or stays rounded after bending over less, the weight is too heavy or the set is over",
+      "judgment": true
+    },
+    {
+      "claim": "Safety bars just below where the bar hangs give a way out: the arms hang long, the knees bend and the bar goes onto them. The person tests this with a light bar before the first rep",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the bar pulled to the chest and not the stomach. Round 2: the bar let go of above the safety bars.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "BR-01",
+        "severity": "Major",
+        "point": "The words never say to lock the hooks and safety bars",
+        "outcome": "changed",
+        "how": "Lock both, in the words and the labels, with both sides marked"
+      },
+      {
+        "id": "BR-02",
+        "severity": "Moderate",
+        "point": "The hooks sit 11.7 cm below the standing bar, lower than the reviewer prefers",
+        "outcome": "kept by agreement",
+        "how": "The bar clears both hooks with a small bend, and step 3 gives the test. The reviewer accepted it"
+      },
+      {
+        "id": "BR-03",
+        "severity": "Minor",
+        "point": "The thumbs are hard to make out",
+        "outcome": "changed",
+        "how": "A thumb is marked and named"
+      },
+      {
+        "id": "BR-04",
+        "severity": "Moderate",
+        "point": "Tighten up is vague",
+        "outcome": "changed",
+        "how": "Tighten your middle"
+      },
+      {
+        "id": "BR-05",
+        "severity": "Major",
+        "point": "The knees bend 47 degrees while the words say a little",
+        "outcome": "kept by agreement",
+        "how": "The words no longer say a little. The bend is the one the reviewer accepted for this lift. The reviewer withdrew the limit"
+      },
+      {
+        "id": "BR-06",
+        "severity": "Moderate",
+        "point": "Just below your knees names a place that differs between people",
+        "outcome": "changed",
+        "how": "Arms long"
+      },
+      {
+        "id": "BR-07",
+        "severity": "Major",
+        "point": "The safety bars are never tested before rowing",
+        "outcome": "changed",
+        "how": "The bar goes down onto both, then comes back up to the small gap"
+      },
+      {
+        "id": "BR-08",
+        "severity": "Moderate",
+        "point": "The hold at the top could be read as part of the rep",
+        "outcome": "changed",
+        "how": "Shorter, and the picture says Paused to show you"
+      },
+      {
+        "id": "BR-09",
+        "severity": "Moderate",
+        "point": "The elbows hang at 165 degrees, not straight",
+        "outcome": "kept by agreement",
+        "how": "Long, relaxed arms, as the words say. The reviewer accepted it"
+      },
+      {
+        "id": "BR-10",
+        "severity": "Moderate",
+        "point": "The correct pull stops at the top and jumps back down",
+        "outcome": "changed",
+        "how": "It now lowers all the way"
+      },
+      {
+        "id": "BR-11",
+        "severity": "Minor",
+        "point": "Bend over less is said but not shown",
+        "outcome": "changed",
+        "how": "The figure comes back flat and 14 degrees more upright"
+      },
+      {
+        "id": "BR-12",
+        "severity": "Moderate",
+        "point": "The words are about standing up, the picture about a failed pull",
+        "outcome": "changed",
+        "how": "Both are in the words, and the arms hang long first"
+      },
+      {
+        "id": "BR-13",
+        "severity": "Major",
+        "point": "Only one rep plays at the end",
+        "outcome": "changed",
+        "how": "Two in a row"
+      },
+      {
+        "id": "BR-14",
+        "severity": "Moderate",
+        "point": "An empty full-size bar can be too heavy",
+        "outcome": "changed",
+        "how": "A light bar, or an empty one"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. BR-15, BR-16 and BR-17 were about recordings with a planted fault, not the lesson.",
+    "words": "ee2b36b83f14df8dbd2dcc6066dda59c85d8e66167bac8a2c2fef6f727e35271"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "name": "Bodyweight Pull-Up",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The lats pull the upper arms down to the sides; the biceps bend the elbows and the upper back draws the shoulder blades down",
+      "judgment": true
+    },
+    {
+      "claim": "A slight lean back lets the bar pass in front of the face",
+      "judgment": true
+    },
+    {
+      "claim": "People who cannot do one yet get further with an assisted machine or the lat pulldown than by kicking",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stay on the bar until both feet stand on the step. A slipping grip goes to the step at once; someone stuck lowers slowly first",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: arms that never get long at the bottom. Round 2: none, and the reviewer found the two recordings the same.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PU-01",
+        "severity": "Moderate",
+        "point": "The checks are said but not shown",
+        "outcome": "changed",
+        "how": "One foot tests the step, and the bar is tested with a foot still on the step"
+      },
+      {
+        "id": "PU-02",
+        "severity": "Moderate",
+        "point": "The grip looks wide against the shoulder joints",
+        "outcome": "kept by agreement",
+        "how": "It is 1.35 times the outside of the shoulders. The reviewer accepted it"
+      },
+      {
+        "id": "PU-03",
+        "severity": "Moderate",
+        "point": "The wrapped thumb is hard to make out",
+        "outcome": "changed",
+        "how": "A close view of one hand, with the thumb marked"
+      },
+      {
+        "id": "PU-04",
+        "severity": "Major",
+        "point": "Both feet leave the step with no test first",
+        "outcome": "changed",
+        "how": "One foot, a pause, then the other, and the words say to stay on the step if you cannot hold on"
+      },
+      {
+        "id": "PU-05",
+        "severity": "Moderate",
+        "point": "Shoulders first could be learned as two separate moves",
+        "outcome": "changed",
+        "how": "Then keep going in one smooth pull"
+      },
+      {
+        "id": "PU-06",
+        "severity": "Major",
+        "point": "The chin does not clearly pass the bar",
+        "outcome": "changed",
+        "how": "It finishes 3 cm above the top of the bar, seen at an angle with a level line"
+      },
+      {
+        "id": "PU-07",
+        "severity": "Moderate",
+        "point": "The lowering looks quicker than two seconds",
+        "outcome": "changed",
+        "how": "It runs evenly over 2.7 seconds"
+      },
+      {
+        "id": "PU-09",
+        "severity": "Moderate",
+        "point": "Mistake goes away while the legs are still up",
+        "outcome": "changed",
+        "how": "It stays until the hang is back"
+      },
+      {
+        "id": "PU-10",
+        "severity": "Moderate",
+        "point": "The correct rep stops at the top",
+        "outcome": "changed",
+        "how": "It lowers all the way"
+      },
+      {
+        "id": "PU-11",
+        "severity": "Moderate",
+        "point": "The second foot is hidden when stepping down",
+        "outcome": "changed",
+        "how": "Seen from behind the side"
+      },
+      {
+        "id": "PU-12",
+        "severity": "Major",
+        "point": "Stuck and a slipping grip get the same advice",
+        "outcome": "changed",
+        "how": "A sentence each"
+      },
+      {
+        "id": "PU-13",
+        "severity": "Moderate",
+        "point": "A wait before the feet go back to the step",
+        "outcome": "changed",
+        "how": "Gone"
+      },
+      {
+        "id": "PU-14",
+        "severity": "Minor",
+        "point": "A label shows too briefly to read",
+        "outcome": "changed",
+        "how": "Gone"
+      },
+      {
+        "id": "PU-15",
+        "severity": "Moderate",
+        "point": "The lesson ends hanging",
+        "outcome": "changed",
+        "how": "Both feet end on the step"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. PU-08 was about a recording with a planted fault, not the lesson.",
+    "words": "8f1f6355e4a0486383fb57cb627ff8e6467efd4e2c736851b4530fa15b197912"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

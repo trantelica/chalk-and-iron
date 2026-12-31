@@ -1,0 +1,152 @@
+{
+  "name": "Kettlebell Swing",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "A flat back is the coaching standard, though the evidence on rounding is not settled",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9837526"
+    },
+    {
+      "claim": "The two-handed swing works the glutes and hamstrings hard; the hips drive it",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4637916"
+    },
+    {
+      "claim": "The arms guide the bell and do not lift it",
+      "judgment": true
+    },
+    {
+      "claim": "A hand's length from the toes to the bell lets the person reach it with a flat back",
+      "judgment": true
+    },
+    {
+      "claim": "Slowing the swing down shows the order of the movement; the words say so",
+      "judgment": true
+    },
+    {
+      "claim": "Someone tiring sets the bell down from the back of the swing while they still have control. Nobody grabs for a bell that has slipped free",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the bell let go of above the floor.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "KS-01",
+        "severity": "Moderate",
+        "point": "The sides, other people and animals are left out of clearing the space",
+        "outcome": "changed",
+        "how": "Around you, with people and pets, and arrows to all four sides"
+      },
+      {
+        "id": "KS-02",
+        "severity": "Moderate",
+        "point": "A step ahead is not a clear distance",
+        "outcome": "changed",
+        "how": "A hand's length from the toes, drawn on the floor"
+      },
+      {
+        "id": "KS-03",
+        "severity": "Major",
+        "point": "The first bend shown is the deep one to reach the bell, not the hinge",
+        "outcome": "changed",
+        "how": "One practice hinge with empty hands first"
+      },
+      {
+        "id": "KS-04",
+        "severity": "Minor",
+        "point": "The tip is hard to see",
+        "outcome": "changed",
+        "how": "A curved arrow follows it"
+      },
+      {
+        "id": "KS-05",
+        "severity": "Moderate",
+        "point": "The knees open on the way back and could be copied as straightening them",
+        "outcome": "changed",
+        "how": "Keep your hips back and your knees soft"
+      },
+      {
+        "id": "KS-06",
+        "severity": "Major",
+        "point": "The still moments look like holds",
+        "outcome": "changed",
+        "how": "Shorter, and the picture says Paused to show you. At the top the label is Floats here briefly"
+      },
+      {
+        "id": "KS-07",
+        "severity": "Moderate",
+        "point": "The words never say where to stop, or not to lean back",
+        "outcome": "changed",
+        "how": "Both are in"
+      },
+      {
+        "id": "KS-08",
+        "severity": "Moderate",
+        "point": "Mistake goes away before the squatted swing is over",
+        "outcome": "changed",
+        "how": "It stays until the bell is back at the top"
+      },
+      {
+        "id": "KS-09",
+        "severity": "Moderate",
+        "point": "The same with the arm lift",
+        "outcome": "changed",
+        "how": "It stays until the arms are down"
+      },
+      {
+        "id": "KS-10",
+        "severity": "Minor",
+        "point": "Let your hips throw it can be misread",
+        "outcome": "changed",
+        "how": "Drive it up with your hips"
+      },
+      {
+        "id": "KS-11",
+        "severity": "Major",
+        "point": "The tired step shows one more small swing",
+        "outcome": "changed",
+        "how": "It goes straight to the floor"
+      },
+      {
+        "id": "KS-12",
+        "severity": "Major",
+        "point": "Nothing says what to do if the bell slips free",
+        "outcome": "changed",
+        "how": "Step clear and never grab it, and the figure steps back"
+      },
+      {
+        "id": "KS-13",
+        "severity": "Moderate",
+        "point": "Too many labels change in the last step",
+        "outcome": "changed",
+        "how": "Drive, Float, Fall, Hips back"
+      },
+      {
+        "id": "KS-14",
+        "severity": "Major",
+        "point": "The lesson ends with the bell still behind the thighs",
+        "outcome": "changed",
+        "how": "It is set down and let go"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. KS-15 was about a recording with a planted fault, not the lesson.",
+    "words": "5702fe5dd5727d6e602374d570192cb0cf7745c39e3b0d7cd5e1aeaf0e9c48d5"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
