@@ -178,7 +178,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 2. Someone new to squats tries it, and what confuses them is fixed. Done: it works for a new person (Nate, 29 Dec). Only its length had to change.
 3. Make the other three lessons, and cut the squat's to 60 to 90 seconds. Done (30 Dec): squat 89 seconds, bench press 87, deadlift 73, overhead press 76, all passed by the review. Step DJ passed and Nate opened the three new ones to everyone the same day.
 4. Nate decides whether to make more. He did (30 Dec): hip thrust 89 seconds, dumbbell bench press 89, Bulgarian split squat 87. All three passed the review in three rounds. Step DK passed and Nate opened them to everyone on 31 Dec.
-5. Three more, asked for on 31 Dec: Romanian deadlift 88 seconds, dumbbell shoulder press 87, angled leg press 90. All three passed the review in two rounds. Open to the admin; step DL is next.
+5. Three more, asked for on 31 Dec: Romanian deadlift 88 seconds, dumbbell shoulder press 87, angled leg press 90. All three passed the review in two rounds. Step DL passed and Nate opened them to everyone the same day.
 
 **What the sample taught**
 
