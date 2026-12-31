@@ -222,8 +222,8 @@ export const scene: Scene = async (k) => {
     stamp();
     dirty = true;
   }
-  let words = false;
-  k.words(() => { if (words) stamp(); words = true; });
+  // Before the first frame has measured the plate there is nothing to stamp, and reading an empty picture throws. size() stamps then, in the unit chosen by that time.
+  k.words(() => { if (W) stamp(); });
   if (still) hint.style.opacity = '0';
   k.loop((t, dt) => {
     size();
