@@ -90,6 +90,29 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'short': { step: 'Put it back', pose: (own, t) => barBy(own(t), V(0, 0, 0.08 * smooth((t - 0.8) / 1.4))) },
     'floating': floating('If you get stuck', 2.6),
   },
+  'Barbell Close-Grip Bench Press': {
+    // The bar comes down toward the neck.
+    'toward-the-neck': { step: 'Lower', pose: (own, t) => { const p = own(t); const high = own(0).at!.bar.y; return barBy(p, V(0, 0, -0.12 * smooth((high - p.at!.bar.y) / 0.38))); } },
+    // The rep ends with the arms still bent.
+    'not-straight': { step: 'Press', pose: (own, t) => own(1.35 * (1 - Math.exp(-t / 1.35))) },
+    'floating': floating('If you get stuck', 2.6),
+  },
+  'Dumbbell Skull Crusher': {
+    // The weights come down in toward the face.
+    'over-the-face': { step: 'Lower', pose: (own, t) => { const p = own(t); const high = own(0).at!.left.y; for (const [k] of SIDES) p.arm[k].elbow = undefined; for (const [k, s] of SIDES) p.arm[k].pole = V(s * 0.4, 1, 0.4); return pairBy(p, V(-0.1, 0.09, 0.03).multiplyScalar(smooth((high - p.at!.left.y) / 0.4))); } },
+    // The upper arms swing forward, so it turns into a press.
+    'arms-forward': { step: 'Straighten', pose: (own, t) => { const p = own(t); const u = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.4) / 2.4))) ** 2; for (const [k, s] of SIDES) { p.arm[k].elbow = undefined; p.arm[k].pole = V(s * 0.3, 0.2, 1); } return pairBy(p, V(0, -0.1, 0.2).multiplyScalar(u)); } },
+    // The rep ends with the arms still bent.
+    'not-straight': { step: 'Your turn', pose: (own, t) => { const p = own(t); return p.at!.left.y > own(1.4).at!.left.y && t > 2.9 ? own(2.9 + 0.75 * (1 - Math.exp(-(t - 2.9) / 0.75))) : p; } },
+  },
+  'Bodyweight Hanging Knee Raise': {
+    // The thighs stop well below level.
+    'too-low': { step: 'Raise your knees', pose: (own, t) => own(0.8 + 0.85 * (1 - Math.exp(-Math.max(0, t - 0.8) / 0.85))) },
+    // The body swings forward and back during the lowering.
+    'swinging': { step: 'Lower', pose: (own, t) => { const p = own(t); const X = V(1, 0, 0); const a = -13 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.6) / 3.2))) ** 2; const r = (a * Math.PI) / 180; const about = p.at!.bar; const turn = (v: Vector3) => v.sub(about).applyAxisAngle(X, r).add(about); turn(p.hip); p.pelvis += a; p.chest += a; for (const [k] of SIDES) { const g = p.leg[k]; turn(g.ankle); turn(g.knee!); g.toe.applyAxisAngle(X, r); g.sole!.applyAxisAngle(X, r); } return p; } },
+    // Let go with one foot still off the step.
+    'one-foot': { step: 'Get down', pose: (own, t) => { const p = own(t); p.leg.R.ankle.add(V(0, 0.1, 0.2).multiplyScalar(smooth((t - 2) / 1) * (1 - smooth((t - 5.6) / 0.8)))); return p; } },
+  },
   'Barbell Deadlift': {
     'hips-first': { step: 'Push the floor away', pose: (own, t, l) => hipsUp(own(t), 15 * Math.sin(Math.PI * rising(own, t, secondsOf(l, 'Push the floor away'), (p) => p.at!.bar.y))) },
     // The rep ends before the hips and knees are straight.

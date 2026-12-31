@@ -14,37 +14,37 @@ const ACROSS = { thumb: V(-1, 0, 0), back: V(0, 0, -1) };
 const TOP: Body = { ...bodyOf(press.pose(0)), ...ACROSS };
 const LOW: Body = { ...bodyOf(press.pose(1)), ...ACROSS };
 
-function moving(keys: Keys, t: number, sat = true): Pose {
+export function moving(keys: Keys, t: number, sat = true): Pose {
   const p = move(keys, t, press.pose(0));
   if (sat) p.at = { sat: V(0, 0, 0) };
   return withBells(p);
 }
 // ---- standing, sitting with a dumbbell upright on each thigh, lying with them beside the chest
-const STANDING: Body = { ...TOP, hip: [0.888, 0.335], lean: 2, bend: 0, neck: 0, hand: V(0.3, 0.745, 0.35), elbow: V(0.3, 0, -1), front: V(0, 0, 1), back: V(1, 0, 0), thumb: V(0, 0, 1), girdle: V(0, 0, 0), knee: V(0.3, 0.2, 1) };
+export const STANDING: Body = { ...TOP, hip: [0.888, 0.335], lean: 2, bend: 0, neck: 0, hand: V(0.3, 0.745, 0.35), elbow: V(0.3, 0, -1), front: V(0, 0, 1), back: V(1, 0, 0), thumb: V(0, 0, 1), girdle: V(0, 0, 0), knee: V(0.3, 0.2, 1) };
 const SITTING_DOWN: Body = { ...STANDING, hip: [0.7, 0.13], lean: 34, neck: 12, hand: V(0.33, 0.565, 0.33) };
 const SEATED: Body = { ...STANDING, hip: [0.545, 0], lean: 4, neck: 4, hand: V(0.36, 0.47, 0.06), knee: TOP.knee };
 const ON_THIGHS: Body = { ...SEATED, lean: 0, neck: 4, hand: V(0.235, 0.742, 0.32), elbow: V(0.35, -1, -0.5), thumb: V(0, 1, 0) };
 /** Around the outside of the thigh, on the way up onto it. */
 const SWINGING: Body = { ...SEATED, lean: 6, hand: V(0.4, 0.6, 0.24), elbow: V(0.6, -0.4, -0.8), thumb: V(0, 0.5, 0.86) };
 const ROCKING: Body = { ...ON_THIGHS, hip: [0.556, 0], lean: -40, bend: -4, neck: -24, hand: V(0.245, 0.9, 0.1), elbow: V(0.4, -0.8, 0.5), thumb: V(0, 0.72, -0.7), knee: V(0.12, 1, 0.1), feet: [0.26, 0.26], up: 0.17 };
-const CLOSE: Body = { ...TOP, girdle: V(0, 0, 0), hand: V(0.275, 0.745, -0.2), elbow: V(0.45, -1, 0.5), front: V(-0.3, 1, -0.3), back: V(1, 0, 0), thumb: V(0, 0, -1) };
+export const CLOSE: Body = { ...TOP, girdle: V(0, 0, 0), hand: V(0.275, 0.745, -0.2), elbow: V(0.45, -1, 0.5), front: V(-0.3, 1, -0.3), back: V(1, 0, 0), thumb: V(0, 0, -1) };
 /** Shoulder blades drawn back and down. */
-const SET: Body = { ...CLOSE, girdle: TOP.girdle };
+export const SET: Body = { ...CLOSE, girdle: TOP.girdle };
 const HALF_UP: Body = { ...SET, hand: V(0.25, 0.95, -0.36), elbow: V(0.7, -0.6, 0.6), thumb: V(-0.75, 0, -0.66), back: V(0.66, 0, -0.75) };
 const KNEES_UP: Body = { ...CLOSE, knee: V(0.12, 1, 0.1), feet: [0.16, 0.16], up: 0.42 };
 /** Out past the bench, away from the face. */
 const WIDE: Body = { ...LOW, hand: LOW.hand.clone().add(V(0.1, -0.03, 0)) };
 
-const SIT: Keys = [[0.2, STANDING], [1.2, SITTING_DOWN], [2.2, SEATED], [2.4, SEATED], [3.2, SWINGING], [4, ON_THIGHS]];
-const LIE_BACK: Keys = [[0.6, ON_THIGHS], [2, ROCKING], [3.6, CLOSE]];
+export const SIT: Keys = [[0.2, STANDING], [1.2, SITTING_DOWN], [2.2, SEATED], [2.4, SEATED], [3.2, SWINGING], [4, ON_THIGHS]];
+export const LIE_BACK: Keys = [[0.6, ON_THIGHS], [2, ROCKING], [3.6, CLOSE]];
 /** Down to the sides of the chest, knees up to meet them, then forward to sit. */
-const sitUp = (from: number): Keys => [[from, LOW], [from + 1.1, CLOSE], [from + 2.1, KNEES_UP], [from + 3.2, ROCKING], [from + 4.3, ON_THIGHS]];
+export const sitUp = (from: number, start = LOW): Keys => [[from, start], [from + 1.1, CLOSE], [from + 2.1, KNEES_UP], [from + 3.2, ROCKING], [from + 4.3, ON_THIGHS]];
 
 /** Where a dumbbell stands on its thigh: along it from the hip, out from it and to the side, as when sitting. */
-const thighOf = (p: Pose, k: 'L' | 'R') => { const F = skeleton(p); const o = F[`T${k}`].o; const way = F[`S${k}`].o.clone().sub(o).normalize(); return { o, way, out: way.clone().cross(V(1, 0, 0)).normalize() }; };
-const STANDS = (() => { const p = move([[0, ON_THIGHS], [1, ON_THIGHS]], 0, press.pose(0)); const T = thighOf(p, 'L'); const v = p.arm.L.hand.clone().sub(T.o); return { along: v.dot(T.way), out: v.dot(T.out), side: v.x }; })();
+export const thighOf = (p: Pose, k: 'L' | 'R') => { const F = skeleton(p); const o = F[`T${k}`].o; const way = F[`S${k}`].o.clone().sub(o).normalize(); return { o, way, out: way.clone().cross(V(1, 0, 0)).normalize() }; };
+export const STANDS = (() => { const p = move([[0, ON_THIGHS], [1, ON_THIGHS]], 0, press.pose(0)); const T = thighOf(p, 'L'); const v = p.arm.L.hand.clone().sub(T.o); return { along: v.dot(T.way), out: v.dot(T.out), side: v.x }; })();
 /** The same moment with each dumbbell standing on its thigh, by this much. */
-function carried(p: Pose, much: number): Pose {
+export function carried(p: Pose, much: number): Pose {
   if (much <= 0) return p;
   for (const [k, s] of SIDES) {
     const T = thighOf(p, k);
@@ -73,7 +73,7 @@ const stuck = (t: number) => along([[0.1, 1], [1, 0.62], [1.6, 0.62], [STALLED, 
 const sittingUp = (from: number, t: number) => carried(moving(sitUp(from), t), smooth((t - from - 1.3) / 0.8));
 const onThighs = (t: number): Mark[] => (t > 2 && t < 3 ? [{ dot: thighOf(moving(sitUp(0), t), 'L').o.clone().addScaledVector(thighOf(moving(sitUp(0), t), 'L').way, STANDS.along).setX(0.3), label: 'On your thighs', side: 1, dy: 60 }] : []);
 
-const ANGLE: View = { az: 52, el: 16, dist: 3.9, at: [0, 0.68, -0.08] };
+export const ANGLE: View = { az: 52, el: 16, dist: 3.9, at: [0, 0.68, -0.08] };
 const SIDE: View = { az: 90, el: 7, dist: 3.4, at: [0, 0.68, -0.16] };
 const FEET_END: View = { az: 14, el: 20, dist: 3.1, at: [0, 0.68, -0.25] };
 const once = repSeconds(press);
