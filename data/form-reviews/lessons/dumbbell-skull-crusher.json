@@ -1,0 +1,116 @@
+{
+  "name": "Dumbbell Skull Crusher",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Arms tipped back a little keep the weights beside the head and off the face",
+      "judgment": true
+    },
+    {
+      "claim": "Bending only the elbows, with the upper arms nearly still, keeps the work in the triceps",
+      "judgment": true
+    },
+    {
+      "claim": "Someone who stalls but still has control brings the elbows to the sides and the weights to the chest, then sits up",
+      "judgment": true
+    },
+    {
+      "claim": "There is no safe way to practice dropping the weights, so the lesson asks for light weights, a spotter and an early stop",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the last rep folding back before the arms are straight. Round 2 had no planted fault, and the reviewer said the two recordings match.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SC-02",
+        "severity": "Major",
+        "point": "Losing control is taught as a move to practice",
+        "outcome": "changed",
+        "how": "Stop before you lose control, keep your head clear, never try to catch it. Nothing says to let go"
+      },
+      {
+        "id": "SC-03",
+        "severity": "Moderate",
+        "point": "Nothing suggests help for a lift beside the head",
+        "outcome": "changed",
+        "how": "Ask someone experienced to spot you"
+      },
+      {
+        "id": "SC-04",
+        "severity": "Moderate",
+        "point": "The thumb around the handle cannot be seen",
+        "outcome": "changed",
+        "how": "A close view of one hand, with the thumb marked"
+      },
+      {
+        "id": "SC-05",
+        "severity": "Moderate",
+        "point": "From the side the palms cannot be seen facing each other",
+        "outcome": "changed",
+        "how": "The step starts from in front and above"
+      },
+      {
+        "id": "SC-06",
+        "severity": "Moderate",
+        "point": "On the way down the weights seem to pass through the head",
+        "outcome": "changed",
+        "how": "The view turns toward the head end earlier"
+      },
+      {
+        "id": "SC-07",
+        "severity": "Moderate",
+        "point": "The rescue does not say that it needs control",
+        "outcome": "changed",
+        "how": "Stuck, but still in control?"
+      },
+      {
+        "id": "SC-08",
+        "severity": "Moderate",
+        "point": "Only elbow pain is a reason to stop",
+        "outcome": "changed",
+        "how": "Sooner if you feel pain"
+      },
+      {
+        "id": "SC-09",
+        "severity": "Minor",
+        "point": "The spread elbows are exaggerated",
+        "outcome": "changed",
+        "how": "71 cm apart, down from 82"
+      },
+      {
+        "id": "SC-10",
+        "severity": "Minor",
+        "point": "Nothing says not to snap the arms straight",
+        "outcome": "changed",
+        "how": "Smoothly"
+      },
+      {
+        "id": "SC-11",
+        "severity": "Minor",
+        "point": "The lesson ends lying down",
+        "outcome": "changed",
+        "how": "Finished? To your chest, then sit up"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. SC-01 was about a recording with a planted fault, not the lesson.",
+    "words": "2a4534545a9ed2d9c6da36319f64875be175815510cda030a31bf0e68cb57504"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

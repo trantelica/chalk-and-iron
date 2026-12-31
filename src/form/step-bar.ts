@@ -86,5 +86,5 @@ export function stepAndBar(half: number, hanging0: Pose, hang: Hang) {
   /** The way back: one foot finds the step, then the other, then the legs take the weight. */
   const BACK_ON = 3.1;
   const backOn = (t: number) => hanging(1 - smooth(part(t, 0.3, BACK_ON)), 1 - part(t, 0.2, 1.7), 1 - part(t, 1.6, BACK_ON));
-  return { REACH, LET_GO, BACK_ON, letDown, backOn };
+  return { REACH, LET_GO, BACK_ON, hanging, letDown, backOn };
 }

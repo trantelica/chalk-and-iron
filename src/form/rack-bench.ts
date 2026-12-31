@@ -19,11 +19,11 @@ export const NECK = [0.59, -0.5] as const;
 
 export const HOOKS = SIDES.map(([, s]) => V(s * RACK_X, HOOK.y, HOOK.z));
 
-/** One lift's own way through all of it: how far out each hand is, and how far the elbows point toward the feet with the arms straight, at the chest, and reaching back to the hooks, in degrees from straight out. */
-export function rackBench(press: Lift, half: number, tuck: [top: number, chest: number, hooks?: number]) {
+/** One lift's own way through all of it: how far out each hand is, and how far the elbows point toward the feet with the arms straight, at the chest, and reaching back to the hooks, in degrees from straight out. `safety` is the top of its safety bars; with `low`, the back flattens a little more and the head stays down until it is out from under the bar. */
+export function rackBench(press: Lift, half: number, tuck: [top: number, chest: number, hooks?: number], safety = SAFETY, low = false) {
   const atHooks = tuck[2] ?? tuck[0];
   // Far enough toward the head that the chest clears it on the way out.
-  const CAUGHT = V(0, SAFETY + BAR_R, Math.min(-0.32, press.pose(1).at!.hands.z));
+  const CAUGHT = V(0, safety + BAR_R, Math.min(-0.32, press.pose(1).at!.hands.z));
   const CHEST_LOW = press.pose(1).at!.hands;
   /** Lying with the hands on a bar that is here. `out` is how far the elbows point toward the feet, in degrees from straight out. */
   function holding(bar: Vector3, out: number, b = FLAT, wide = half): Pose {
@@ -58,7 +58,7 @@ export function rackBench(press: Lift, half: number, tuck: [top: number, chest: 
   /** Shoulder blades still loose. */
   const LOOSE: Body = { ...LYING, girdle: LYING.girdle.clone().add(V(0.014, 0.004, 0.034)) };
   const LIE_DOWN: Keys = [[0.3, SEATED], [1.4, HALFWAY], [2.7, LOOSE]];
-  const LEVEL: Body = { ...GRIP, hip: [0.557, 0], lean: -89, bend: -2, neck: -93 };
+  const LEVEL: Body = { ...GRIP, hip: [low ? 0.554 : 0.557, 0], lean: -89, bend: -2, neck: -93 };
   const take = (z: number, out: number) => bodyOf(holding(V(0, CAUGHT.y, z), out));
 
   const REACH: Keys = [[0.4, LOOSE], [1.4, LYING], [1.9, LYING], [3, GRIP]];
@@ -69,10 +69,10 @@ export function rackBench(press: Lift, half: number, tuck: [top: number, chest: 
   const FLATTENED: Body = { ...take(CAUGHT.z, tuck[1]), hip: LEVEL.hip, lean: LEVEL.lean, bend: LEVEL.bend, neck: LEVEL.neck };
   const LET_GO: Body = { ...FLATTENED, hand: V(0.42, 0.56, -0.12), elbow: V(0.8, -0.4, 0.1), front: V(-0.3, 0.8, 0.2), back: V(0.4, 0.8, 0.2), girdle: V(0, 0, 0) };
   const SLIDING: Body = { ...LET_GO, hip: [0.55, 0.3], neck: -88, hand: V(0.36, 0.5, 0.12), feet: [0.66, 0.35] };
-  const CLEAR: Body = { ...SLIDING, hip: [0.5, 0.56], lean: -62, bend: -6, neck: -50, hand: V(0.33, 0.5, 0.42), elbow: V(0.6, 0.2, -1), feet: [0.66, 0.66] };
+  const CLEAR: Body = { ...SLIDING, ...(low ? { hip: [0.45, 0.6], lean: -72, bend: -4, neck: -84 } : { hip: [0.5, 0.56], lean: -62, bend: -6, neck: -50 }), hand: V(0.33, 0.5, 0.42), elbow: V(0.6, 0.2, -1), feet: [0.66, 0.66] };
   const RISING: Body = { ...CLEAR, hip: [0.56, 0.5], lean: 24, bend: 0, neck: 14, hand: V(0.27, 0.62, 0.84), elbow: V(0.6, 0, -1), front: V(0, 0.4, 1) };
-  const UP: Body = { ...RISING, hip: [0.905, 0.655], lean: 1, neck: 0, hand: V(0.32, 0.79, 0.7), front: V(-0.1, 0, 1), back: V(1, 0, 0.2) };
-  const ESCAPE: Keys = [[DOWN + 0.9, FLATTENED], [DOWN + 1.9, FLATTENED], [DOWN + 2.5, LET_GO], [DOWN + 3.7, SLIDING], [DOWN + 4.7, CLEAR], [DOWN + 5.6, RISING], [DOWN + 6.6, UP]];
+  const UP: Body = { ...RISING, hip: [low ? 0.9 : 0.905, 0.655], lean: 1, neck: 0, hand: V(0.32, 0.79, 0.7), front: V(-0.1, 0, 1), back: V(1, 0, 0.2) };
+  const ESCAPE: Keys = [[DOWN + 0.9, FLATTENED], [DOWN + 1.9, FLATTENED], [DOWN + 2.5, LET_GO], [DOWN + (low ? 3.4 : 3.7), SLIDING], [DOWN + (low ? 4.4 : 4.7), CLEAR], [DOWN + 5.6, RISING], [DOWN + 6.6, UP]];
   function failing(t: number): Pose {
     if (t < DOWN) return rep(along([[0.1, 1], [1, STUCK], [1.6, STUCK], [DOWN - 0.1, 1]], t)[0]);
     if (t > DOWN + 0.9) return moving(ESCAPE, t, CAUGHT, t < DOWN + 1.9);
@@ -93,9 +93,9 @@ export function rackBench(press: Lift, half: number, tuck: [top: number, chest: 
   function gear(m: Materials): Gear {
     const bar = barbell(m, []);
     const [left, right] = ([1, -1] as const).map((s) => group(
-      box(0.06, 1.12, 0.06, m.frame, s * RACK_X, 0.56, HOOK.z - 0.05), box(0.06, 0.04, 1.02, m.frame, s * RACK_X, 0.02, HOOK.z + 0.38), box(0.05, SAFETY - 0.045, 0.05, m.frame, s * RACK_X, (SAFETY - 0.045) / 2, -0.03),
+      box(0.06, 1.12, 0.06, m.frame, s * RACK_X, 0.56, HOOK.z - 0.05), box(0.06, 0.04, 1.02, m.frame, s * RACK_X, 0.02, HOOK.z + 0.38), box(0.05, safety - 0.045, 0.05, m.frame, s * RACK_X, (safety - 0.045) / 2, -0.03),
       box(0.05, 0.03, 0.075, m.steel, s * RACK_X, HOOK.y - 0.0295, HOOK.z + 0.012), box(0.05, 0.05, 0.012, m.steel, s * RACK_X, HOOK.y - 0.004, HOOK.z + 0.044),
-      box(0.045, 0.045, 0.72, m.steel, s * RACK_X, SAFETY - 0.0225, HOOK.z + 0.335),
+      box(0.045, 0.045, 0.72, m.steel, s * RACK_X, safety - 0.0225, HOOK.z + 0.335),
     ));
     const pad = flatBench(m);
     const see = nearGlass(left, right, 0.75);

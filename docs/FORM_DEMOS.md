@@ -181,7 +181,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 5. Three more, asked for on 31 Dec: Romanian deadlift 88 seconds, dumbbell shoulder press 87, angled leg press 90. All three passed the review in two rounds. Step DL passed and Nate opened them to everyone the same day.
 6. Three more, asked for on 31 Dec: bent-over row 90 seconds, kettlebell swing 90, pull-up 88. All three passed the review in two rounds. Open to the admin until step DM passes and Nate says yes.
 7. Three more, asked for on 31 Dec: dumbbell incline press 89 seconds, dip 88, cable lat pulldown 88. All three passed the review in two rounds. Open to the admin until step DN passes and Nate says yes.
-8. Three more, asked for on 31 Dec: close-grip bench press 90 seconds, dumbbell skull crusher 88, hanging knee raise 90. Drafted; they wait for the review.
+8. Three more, asked for on 31 Dec: close-grip bench press 90 seconds, dumbbell skull crusher 88, hanging knee raise 90. All three passed the review in two rounds. Open to the admin until step DO passes and Nate says yes.
 
 **What the sample taught**
 
