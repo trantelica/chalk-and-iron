@@ -104,6 +104,11 @@ describe('the faults for the reviewer', () => {
     const l = spoiled(await load(slug), fault);
     expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before something holds it');
   });
+  it('sees a cable handle pushed past its stand', async () => {
+    const l = await load('cable-seated-row');
+    const steps = l.steps.filter((s) => s.title === 'Rocking').map((s) => ({ ...s, pose: (t: number) => { const p = s.pose(t); p.at!.bar.z += 0.03; return p; } }));
+    expect(lessonProblems({ ...l, steps }).join()).toContain('the handle goes past its stand');
+  });
   it('sees shoulder pads left up in the air', async () => {
     const l = spoiled(await load('pin-machine-standing-calf-raise'), 'floating');
     expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === 'Get out') }).join()).toContain('nothing holds the pads while the weights are up');

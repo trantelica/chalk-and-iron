@@ -1694,3 +1694,16 @@ Barbell Close-Grip Bench Press, Dumbbell Skull Crusher and Bodyweight Hanging Kn
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
 Report back "DO passed" and whether to open them to everyone, or say what you saw, on which lift and which step.
+
+## 83. Lessons for the cable seated row, one-arm row and standing calf raise (31 December 2026)
+
+Cable Seated Row, Dumbbell One-Arm Row and Pin Machine Standing Calf Raise get a **Step by step** tab. Only you see it until DP passes and you open them. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+
+### DP. On your iPhone, after the merge
+
+1. [ ] Open the app and start an ad-hoc workout with **Cable Seated Row**, **Dumbbell One-Arm Row** and **Pin Machine Standing Calf Raise**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [ ] Do the same for the other two.
+
+When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
+
+Report back "DP passed" and whether to open them to everyone, or say what you saw, on which lift and which step.

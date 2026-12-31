@@ -1,0 +1,102 @@
+{
+  "name": "Cable Seated Row",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The shoulder blades and the elbows move together in one smooth pull; the lesson shows the shoulder blades alone once, so that they can be seen",
+      "judgment": true
+    },
+    {
+      "claim": "The trunk stays upright and still, with the knees a little bent, in every rep",
+      "judgment": true
+    },
+    {
+      "claim": "The weights rest before the hands let go: the lifter slides forward with long arms until they do",
+      "judgment": true
+    },
+    {
+      "claim": "Someone who can’t finish lets the arms straighten slowly and slides forward, without a jerk",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the trunk leaning back during the last reps. Round 2 had no planted fault, and the reviewer said the two recordings match.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SR-01",
+        "severity": "Major",
+        "point": "The words describe choosing the weight, clipping on the handle and sitting down, but nobody is shown doing it",
+        "outcome": "changed",
+        "how": "Two steps show it: the pin goes in under a light plate, then the figure sits, closes the clip, takes the handle and tugs"
+      },
+      {
+        "id": "SR-02",
+        "severity": "Moderate",
+        "point": "The thumb around the handle is hard to see",
+        "outcome": "changed",
+        "how": "Seen through the lifter’s own eyes, with the fingers closing and the thumbs marked"
+      },
+      {
+        "id": "SR-03",
+        "severity": "Moderate",
+        "point": "Shoulders first could be learned as two separate moves",
+        "outcome": "changed",
+        "how": "The picture says Watch the shoulder blades, then Now the whole pull, and the words say one smooth movement"
+      },
+      {
+        "id": "SR-04",
+        "severity": "Moderate",
+        "point": "The words for the return leave out the shoulder blades",
+        "outcome": "changed",
+        "how": "Let your shoulder blades reach forward"
+      },
+      {
+        "id": "SR-05",
+        "severity": "Moderate",
+        "point": "While rocking forward the handle goes past its stand",
+        "outcome": "changed",
+        "how": "It did, by 6.6 cm. The lean is smaller, the handle stays 1 cm short, and an automatic check now watches for it"
+      },
+      {
+        "id": "SR-06",
+        "severity": "Minor",
+        "point": "After letting go the hands still look like fists",
+        "outcome": "changed",
+        "how": "The fingers open as soon as the weights rest"
+      },
+      {
+        "id": "SR-07",
+        "severity": "Moderate",
+        "point": "Nothing says not to force a rep that is stuck",
+        "outcome": "changed",
+        "how": "Don’t force it"
+      },
+      {
+        "id": "SR-08",
+        "severity": "Moderate",
+        "point": "The last reminder is gone in under a second",
+        "outcome": "changed",
+        "how": "It stays two seconds"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. SR-09 was about a recording with a planted fault, not the lesson.",
+    "words": "69a3f924919d690a26ea320fa86c15603e31baec2d8a708563ed233a50874635"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

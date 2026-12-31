@@ -53,6 +53,7 @@ export class Rig {
       const a = p.arm[k];
       const w = F[`W${k}`];
       const hand = this.hands[k];
+      hand.loosen(a.loose ?? 0);
       if (a.flat && a.open) { const { fingers, back } = a.open; hand.set(w.o.clone().addScaledVector(back, -0.034).addScaledVector(fingers, -0.012), fingers.clone().cross(back).multiplyScalar(s), fingers, back, true); }
       else if (a.flat) hand.set(w.o.clone().add(V(0, -0.034, -0.012)), V(-s, 0, 0), V(0, 0, 1), V(0, 1, 0), true);
       else if (a.thumb) hand.set(gripOf(a), a.thumb, a.knuckles ?? w.y, a.over ?? V(s, 0, 0), false);

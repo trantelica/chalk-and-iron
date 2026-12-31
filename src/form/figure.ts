@@ -39,6 +39,8 @@ export interface Arm {
   thumb?: Vector3;
   /** Which way the knuckles point, when the wrist bends on purpose. Left out: straight on from the forearm. */
   knuckles?: Vector3;
+  /** How far the fingers and thumb have opened, for a hand about to take hold or that has just let go: 0 closed, 1 open. */
+  loose?: number;
 }
 export interface Leg {
   ankle: Vector3; knee?: Vector3; pole?: Vector3; toe: Vector3; sole?: Vector3;

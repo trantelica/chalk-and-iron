@@ -58,6 +58,7 @@ export function lessonMotion(l: Lesson): Motion {
     for (const [name, v] of Object.entries(p.at ?? {})) note(name, v);
     (s.marks?.(rig, t) ?? []).flatMap(pointsOf).forEach((v) => note('pointer', v));
     if (p.brace) note('brace', V(p.brace, 0, 0));
+    if (p.arm.L.loose || p.arm.R.loose) note('fingers', V(p.arm.L.loose ?? 0, p.arm.R.loose ?? 0, 0));
   }));
   rig.dispose();
   return out;
@@ -143,7 +144,7 @@ const BOXES = [[393, 411], [375, 241], [320, 168]];
 export function lessonProblems(l: Lesson): string[] {
   const bad = new Set<string>();
   const rig = rigFor(l.lift);
-  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads } = l.rests;
+  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads, stand } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
   if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
@@ -228,7 +229,7 @@ export function lessonProblems(l: Lesson): string[] {
         // Coming in or going out, the shoulders must clear the pads from below.
         if (Math.abs(yoke.z - top.z) < 0.2 && top.y > yoke.y + 0.004) says('the shoulders go through the pads');
         if (p.at!.free ? over > 0.001 : SIDES.some(([k, s]) => p.arm[k].hand.distanceTo(yoke.clone().add(pads.grip.clone().setX(s * pads.grip.x))) > 0.006)) says('a hand comes off its handle');
-        for (const [k] of SIDES) for (const far of p.leg[k].toes ? [0.05] : [0.05, 0.11, 0.17]) { const g = p.leg[k]; const q = g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08).addScaledVector(g.toe, far); if (q.y < -0.002) says('a foot goes through the floor'); if (q.z > pads.block.back + 0.008 && q.y < pads.block.top - 0.012) says('a foot goes through the block'); }
+        for (const [k] of SIDES) for (const far of p.leg[k].toes ? [0.05] : [0.05, 0.11, 0.17]) { const g = p.leg[k]; const q = g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08).addScaledVector(g.toe, far); if (q.y < -0.002) says('a foot goes through the floor'); if (Math.abs(q.x) < pads.block.half + 0.04 && q.z > pads.block.back + 0.008 && q.y < pads.block.top - 0.012) says('a foot goes through the block'); }
       }
       if (sled) {
         const way = sled.held.clone().sub(sled.stop).normalize();
@@ -246,6 +247,7 @@ export function lessonProblems(l: Lesson): string[] {
       const at = (h?: number) => h !== undefined && Math.abs(bar.y - h) < 0.001;
       const held = (hook && bar.distanceTo(hook) < 0.0015) || at(safety === undefined ? undefined : safety + 0.0145) || at(floor);
       if (p.at!.free && !held) says('the hands are off the bar before something holds it');
+      if (stand && bar.z > hook!.z + 0.001) says('the handle goes past its stand');
       if (floor !== undefined && bar.y < floor - 0.001) says('the plates go through the floor');
       if (p.at!.rack && hook) {
         if (safety !== undefined && Math.abs(bar.z - hook.z) > 0.1 && bar.y - 0.0145 < safety - 0.0005) says('the bar goes below the safety bars');
