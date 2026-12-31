@@ -2,6 +2,8 @@
 // Section 4). Never part of the app.
 import type { Vector3 } from 'three';
 import { SIDES, V, at, pitched, type Pose } from '@/form/figure';
+import { momentAt, repSeconds } from '@/form/lift';
+import { lift as pulldown, pulling } from '@/form/lifts/cable-lat-pulldown';
 import { FACE, UP } from '@/form/lifts/plate-loaded-machine-angled-leg-press';
 import { smooth, type Lesson } from '@/form/lesson';
 import { leanedBack, roundedBack } from '@/form/lesson-kit';
@@ -108,6 +110,22 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'feet-far': { step: 'Your turn', pose: (own, t) => { const p = own(t); for (const [k] of SIDES) { p.leg[k].ankle.z += 0.13; p.leg[k].knee = undefined; } return p; } },
     'floating': floating('If you get stuck', 5.2),
   },
+  'Cable Lat Pulldown': {
+    // The bar stops in front of the face.
+    'too-high': { step: 'Pull down', pose: (own, t) => own(1.5 * (1 - Math.exp(-t / 1.5))) },
+    // The trunk leans back with every pull.
+    'leaning': { step: 'Your turn', pose: (own, t) => { const once = repSeconds(pulldown); const p = own(t); if (t >= once * 2) return p; const q = pulling(momentAt(pulldown, t % once).depth, 17 * smooth(momentAt(pulldown, t % once).depth)); q.at = { ...q.at, top: p.at!.top, sat: p.at!.sat }; return q; } },
+    // Let go with the weights still in the air.
+    'floating': { step: 'Put it back', pose: (own, t) => barBy(own(t), V(0, -0.09 * smooth((t - 1.2) / 1.2), 0)) },
+  },
+  'Dumbbell Incline Press': {
+    // The forearms tip outward at the bottom.
+    'wrists-out': { step: 'Lower', pose: (own, t) => { const p = own(t); const high = own(0).at!.left.y; return pairBy(p, V(0.11 * smooth((high - p.at!.left.y) / 0.3), 0, 0)); } },
+    // The rep ends with the arms still bent.
+    'not-straight': { step: 'Press', pose: (own, t) => own(1.35 * (1 - Math.exp(-t / 1.35))) },
+    // The hips leave the seat on the way up.
+    'hips-up': { step: 'Your turn', pose: (own, t, l) => { const p = own(t); const base = () => at(pitched(p.hip, p.pelvis), 0, 0.22, -0.01); const was = base(); p.pelvis -= 22 * Math.sin(Math.PI * rising(own, t, secondsOf(l, 'Your turn'), (q) => q.at!.left.y)) ** 2; p.hip.add(was.sub(base())); return p; } },
+  },
   'Dumbbell Bench Press': {
     // The forearms tip outward at the bottom.
     'wrists-out': { step: 'Lower', pose: (own, t) => { const p = own(t); const high = own(0).at!.left.y; return pairBy(p, V(0.11 * smooth((high - p.at!.left.y) / 0.36), 0, 0)); } },
@@ -145,6 +163,14 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'leaning-back': { step: 'Snap your hips', pose: (own, t) => { const p = own(t); const was = p.arm.L.hand.clone(); leanedBack(p, 0.8 * smooth((t - 1.2) / 0.9)); const by = p.arm.L.hand.clone().sub(was); p.at!.grip.add(by); p.at!.way.add(by); return p; } },
     // Let go with the bell still in the air.
     'floating': { step: 'Set it down', pose: (own, t) => bellBy(own(t), V(0, 0.06 * smooth((t - 2.6) / 0.8), 0)) },
+  },
+  'Bodyweight Dip': {
+    // The rep stops well above level.
+    'too-shallow': { step: 'Lower', pose: (own, t) => own(2.1 * (1 - Math.exp(-t / 2.1))) },
+    // Let go with one foot still off the step.
+    'one-foot': { step: 'Get down', pose: (own, t) => { const p = own(t); p.leg.R.ankle.add(V(0, 0.09, -0.18).multiplyScalar(smooth((t - 2.2) / 0.9) * (1 - smooth((t - 4) / 0.6)))); return p; } },
+    // The legs swing under the body during the rep.
+    'swinging': { step: 'Your turn', pose: (own, t) => { const p = own(t); const a = -0.5 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.8) / 4.2))) ** 2; for (const [k, s] of SIDES) { const g = p.leg[k]; const hip = at(pitched(p.hip, p.pelvis), s * 0.09, 0, 0); const X = V(1, 0, 0); for (const v of [g.knee, g.ankle]) v?.sub(hip).applyAxisAngle(X, a).add(hip); g.toe = g.toe.clone().applyAxisAngle(X, a); g.sole = g.sole?.clone().applyAxisAngle(X, a); } return p; } },
   },
   'Bodyweight Pull-Up': {
     // The rep ends with the chin still under the bar.

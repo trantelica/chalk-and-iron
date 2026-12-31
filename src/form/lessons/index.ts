@@ -15,8 +15,11 @@ export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promi
   'plate-loaded-machine-angled-leg-press': { release: 'everyone', load: () => import('./plate-loaded-machine-angled-leg-press') },
   'barbell-romanian-deadlift': { release: 'everyone', load: () => import('./barbell-romanian-deadlift') },
   'barbell-bent-over-row': { release: 'admin', load: () => import('./barbell-bent-over-row') },
+  'bodyweight-dip': { release: 'admin', load: () => import('./bodyweight-dip') },
   'bodyweight-pull-up': { release: 'admin', load: () => import('./bodyweight-pull-up') },
+  'cable-lat-pulldown': { release: 'admin', load: () => import('./cable-lat-pulldown') },
   'kettlebell-swing': { release: 'admin', load: () => import('./kettlebell-swing') },
+  'dumbbell-incline-press': { release: 'admin', load: () => import('./dumbbell-incline-press') },
   'barbell-hip-thrust': { release: 'everyone', load: () => import('./barbell-hip-thrust') },
 };
 

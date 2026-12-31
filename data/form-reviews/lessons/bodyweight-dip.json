@@ -1,0 +1,123 @@
+{
+  "name": "Bodyweight Dip",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Leaning forward gives the lower chest more of the work; an upright body gives the triceps more",
+      "judgment": true
+    },
+    {
+      "claim": "Going far below level puts a large strain on the front of the shoulder, so level is the cautious default",
+      "judgment": true
+    },
+    {
+      "claim": "People who cannot hold themselves up, or control the way down, should start with an assisted machine or with push-ups",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stay on the bars until both feet stand on the floor. Someone stuck puts one foot on the step, then the other, and stands up with the legs",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the feet swinging forward toward the step. Round 2: only one foot put on the step when getting down.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "BD-02",
+        "severity": "Major",
+        "point": "The first hold has no practiced way back",
+        "outcome": "changed",
+        "how": "One foot goes back onto the step and off again before the first rep"
+      },
+      {
+        "id": "BD-03",
+        "severity": "Major",
+        "point": "The words let go of the bars before stepping down",
+        "outcome": "changed",
+        "how": "Keep hold while you step down backward, then let go, and the hands leave the bars last"
+      },
+      {
+        "id": "BD-04",
+        "severity": "Moderate",
+        "point": "The bars are never tested, and the grip is hard to see",
+        "outcome": "changed",
+        "how": "Both hands push down on the bars first, and a close view shows one hand"
+      },
+      {
+        "id": "BD-05",
+        "severity": "Moderate",
+        "point": "Push your shoulders down is too strong, and starts before the picture settles",
+        "outcome": "changed",
+        "how": "Press yourself tall, starting later"
+      },
+      {
+        "id": "BD-06",
+        "severity": "Moderate",
+        "point": "Stop sooner comes after the first descent",
+        "outcome": "changed",
+        "how": "It is said while lowering"
+      },
+      {
+        "id": "BD-07",
+        "severity": "Moderate",
+        "point": "Deeper than you can control suggests that deep is fine with control",
+        "outcome": "changed",
+        "how": "Don’t go below level, even if you can"
+      },
+      {
+        "id": "BD-08",
+        "severity": "Moderate",
+        "point": "The two feet are hard to tell apart when stuck",
+        "outcome": "changed",
+        "how": "Seen at an angle, with a pause between them"
+      },
+      {
+        "id": "BD-09",
+        "severity": "Moderate",
+        "point": "The last rep lowers faster than the words say",
+        "outcome": "changed",
+        "how": "2.8 seconds"
+      },
+      {
+        "id": "BD-10",
+        "severity": "Moderate",
+        "point": "The assisted machine is mentioned only at the end",
+        "outcome": "changed",
+        "how": "It is in step 3"
+      },
+      {
+        "id": "BD-11",
+        "severity": "Minor",
+        "point": "The last line lets go of the bars too early",
+        "outcome": "changed",
+        "how": "Step on, step down, let go"
+      },
+      {
+        "id": "BD-12",
+        "severity": "Minor",
+        "point": "Some steps have many words",
+        "outcome": "changed",
+        "how": "Fewer"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. BD-01 and BD-13 were about recordings with a planted fault, not the lesson.",
+    "words": "adc7ac51a7f125b0c47a3385fef5c9cc4b425c33bb5d6c9473fb6dc9fb5c9532"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

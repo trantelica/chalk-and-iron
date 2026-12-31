@@ -1,0 +1,116 @@
+{
+  "name": "Cable Lat Pulldown",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Grip width makes little difference to how hard the lats work, so a medium grip is a fair default",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/24662157/"
+    },
+    {
+      "claim": "Starting the pull with the shoulder blades is a coaching choice, not a safety rule; some teach setting them first",
+      "source": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/"
+    },
+    {
+      "claim": "The bar comes down in front, to the upper chest, never behind the neck",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stay on the bar until the weights rest on the stack",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the bar let go of before the weights were down. Round 2: the trunk leaning back during the last reps.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "LP-02",
+        "severity": "Major",
+        "point": "Nobody is shown how to choose the weight",
+        "outcome": "changed",
+        "how": "A first step: the pin comes out, goes under a light plate and is pushed all the way in"
+      },
+      {
+        "id": "LP-03",
+        "severity": "Moderate",
+        "point": "The pad is said to be locked but not shown",
+        "outcome": "changed",
+        "how": "A knob goes in, with the label Locked"
+      },
+      {
+        "id": "LP-04",
+        "severity": "Moderate",
+        "point": "The grip is hidden by the markers",
+        "outcome": "changed",
+        "how": "A close view of the hands, with the thumb marked"
+      },
+      {
+        "id": "LP-05",
+        "severity": "Minor",
+        "point": "The words skip sliding the knees out to stand",
+        "outcome": "changed",
+        "how": "They start with it"
+      },
+      {
+        "id": "LP-06",
+        "severity": "Moderate",
+        "point": "The far knee cannot be seen going under the pad",
+        "outcome": "changed",
+        "how": "Seen from nearer the front"
+      },
+      {
+        "id": "LP-07",
+        "severity": "Moderate",
+        "point": "Shoulders first could be learned as two separate moves",
+        "outcome": "changed",
+        "how": "Once alone, then straight into a whole pull"
+      },
+      {
+        "id": "LP-08",
+        "severity": "Minor",
+        "point": "The hold at the bottom is long",
+        "outcome": "changed",
+        "how": "1.4 seconds shorter"
+      },
+      {
+        "id": "LP-09",
+        "severity": "Moderate",
+        "point": "The words do not say to free the knees before standing",
+        "outcome": "changed",
+        "how": "Slide your knees out, then stand up with the bar"
+      },
+      {
+        "id": "LP-10",
+        "severity": "Moderate",
+        "point": "The stuck step does not say what to do next",
+        "outcome": "changed",
+        "how": "Rest, and use less weight next time"
+      },
+      {
+        "id": "LP-11",
+        "severity": "Minor",
+        "point": "The last line does not say to keep hold",
+        "outcome": "changed",
+        "how": "Finished? Keep hold and stand up"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. LP-01 and LP-12 were about recordings with a planted fault, not the lesson.",
+    "words": "4114e35da0abd352e607a48bef306029fcde304558c8bdaf953aec0249d8c565"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

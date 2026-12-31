@@ -1,0 +1,123 @@
+{
+  "name": "Dumbbell Incline Press",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "A back raised to about 30 degrees works the upper chest more; past 45 degrees the front of the shoulder takes over",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/33049982/"
+    },
+    {
+      "claim": "Elbows near shoulder level is a depth most beginners can reach and check",
+      "judgment": true
+    },
+    {
+      "claim": "Sitting with a dumbbell on each thigh, and lifting the knees with them, gets the weights to and from the chest without a jerk",
+      "judgment": true
+    },
+    {
+      "claim": "Letting go is a last resort, for weights that can no longer be controlled",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the wrists out past the elbows at the bottom.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "IP-01",
+        "severity": "Major",
+        "point": "The bench is set before the lesson starts, so nobody sees it raised and locked",
+        "outcome": "changed",
+        "how": "The figure raises the back, the pin goes in and both hands press down on it, with the dumbbells on the floor"
+      },
+      {
+        "id": "IP-02",
+        "severity": "Moderate",
+        "point": "The thumb around the handle cannot be seen",
+        "outcome": "changed",
+        "how": "A close view of one hand, with the thumb marked"
+      },
+      {
+        "id": "IP-03",
+        "severity": "Moderate",
+        "point": "Back and down is a strong shoulder instruction",
+        "outcome": "changed",
+        "how": "Draw your shoulders gently back"
+      },
+      {
+        "id": "IP-04",
+        "severity": "Minor",
+        "point": "Press them up is close to the name of a later step",
+        "outcome": "changed",
+        "how": "Get to the start"
+      },
+      {
+        "id": "IP-05",
+        "severity": "Moderate",
+        "point": "The depth is one fixed place for everybody",
+        "outcome": "changed",
+        "how": "Near shoulder level, or sooner if uncomfortable"
+      },
+      {
+        "id": "IP-06",
+        "severity": "Moderate",
+        "point": "Nothing shows what the elbows are halfway between",
+        "outcome": "changed",
+        "how": "Two dashed lines, one straight out and one down the body, with the arm between them"
+      },
+      {
+        "id": "IP-07",
+        "severity": "Minor",
+        "point": "The hold at the bottom could be read as part of the rep",
+        "outcome": "changed",
+        "how": "A little shorter, and the picture says Paused to show you"
+      },
+      {
+        "id": "IP-08",
+        "severity": "Minor",
+        "point": "The wrong and the right rep in step 9 run faster than a normal rep",
+        "outcome": "kept by agreement",
+        "how": "No change. The badge, the ring and the gap over the seat make the difference clear, and the reviewer accepted it"
+      },
+      {
+        "id": "IP-09",
+        "severity": "Major",
+        "point": "The lesson ends sitting, with the weights still on the thighs",
+        "outcome": "changed",
+        "how": "The weights go to the sides, the figure stands, and the words say to set them down carefully"
+      },
+      {
+        "id": "IP-10",
+        "severity": "Moderate",
+        "point": "Nothing says when to stop or when to ask for a spotter",
+        "outcome": "changed",
+        "how": "Both are in the last step"
+      },
+      {
+        "id": "IP-11",
+        "severity": "Major",
+        "point": "Losing control looks like a normal way to finish",
+        "outcome": "changed",
+        "how": "Last resort only, no arrows, the head ringed, clear floor marked, and never throw or catch them"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. IP-12 was about a recording with a planted fault, not the lesson.",
+    "words": "b110e61b74a2073aa403db3669bc872c5588f06364ae4fe02c63af65f5969749"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
