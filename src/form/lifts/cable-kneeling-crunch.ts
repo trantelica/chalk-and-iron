@@ -4,10 +4,29 @@ import { box, group } from '../gear';
 import type { Lift } from '../lift';
 
 /** Knees on a mat, toes tucked under; the hips sit back a little behind the knees and stay there. */
-const KNEE = V(0.115, 0.043, 0);
-const ANKLE = V(0.115, 0.137, -0.4093);
-const SIT = 17;
-const HIP = V(0, KNEE.y + 0.42 * Math.cos(rad(SIT)), -0.42 * Math.sin(rad(SIT)));
+export const KNEE = V(0.115, 0.043, 0);
+export const ANKLE = V(0.115, 0.137, -0.4093);
+export const SIT = 17;
+
+/** On both knees: how far the thighs tip back from upright, and the lean of the hips, the chest and the head. The hands stay beside the head. */
+export function kneeling(pelvis: number, chest: number, head: number, sit = SIT): Pose {
+  const HIP = V(0, KNEE.y + 0.42 * Math.cos(rad(sit)), -0.42 * Math.sin(rad(sit)));
+  const H = pitched(at(chestOf(HIP, pelvis, chest), 0, 0.33, -0.015), head);
+  const arm: Pose['arm'] = both((s) => ({ hand: at(H, s * 0.142, 0.1, 0.07), pole: V(0, 0, 0), front: V(0, 0, 1), over: V(s, 0, 0) }));
+  const C = chestOf(HIP, pelvis, chest);
+  for (const [k, s] of SIDES) {
+    const a = arm[k];
+    const sh = at(C, s * 0.185, 0.245 + 0.02, -0.012 + 0.02);
+    a.girdle = [0, 0.02, 0.02];
+    a.elbow = elbowOf(sh, a.hand, V(s * 0.35, 0, 0).addScaledVector(C.y, -0.6).addScaledVector(C.z, 1));
+    // Palms in with the fists up: the thumbs point back, toward the knots.
+    a.thumb = across(H.y, a.elbow, a.hand).negate();
+  }
+  return {
+    hip: HIP, pelvis, chest, head, arm, at: { 'between the hands': arm.L.hand.clone().lerp(arm.R.hand, 0.5) },
+    leg: both((s) => ({ ankle: V(s * ANKLE.x, ANKLE.y, ANKLE.z), knee: V(s * KNEE.x, KNEE.y, KNEE.z), toe: V(0, -1, 0), sole: V(0, 0, 1), toes: V(0, -0.02, 1) })),
+  };
+}
 
 export const lift: Lift = {
   name: 'Cable Kneeling Crunch',
@@ -32,26 +51,7 @@ export const lift: Lift = {
   lookFor: 'From the side, your hips stay in the same place. Only your back curls and uncurls.',
   mistake: 'Sitting back or bowing from the hips with a straight back. That moves the weight without working your abs much. Use less weight and think ribs to hips. Stop if you feel pain in your back or neck.',
 
-  pose(d) {
-    const pelvis = lerp(20, 31, d);
-    const chest = lerp(24, 86, d);
-    const head = lerp(26, 104, d);
-    const H = pitched(at(chestOf(HIP, pelvis, chest), 0, 0.33, -0.015), head);
-    const arm: Pose['arm'] = both((s) => ({ hand: at(H, s * 0.142, 0.1, 0.07), pole: V(0, 0, 0), front: V(0, 0, 1), over: V(s, 0, 0) }));
-    const C = chestOf(HIP, pelvis, chest);
-    for (const [k, s] of SIDES) {
-      const a = arm[k];
-      const sh = at(C, s * 0.185, 0.245 + 0.02, -0.012 + 0.02);
-      a.girdle = [0, 0.02, 0.02];
-      a.elbow = elbowOf(sh, a.hand, V(s * 0.35, 0, 0).addScaledVector(C.y, -0.6).addScaledVector(C.z, 1));
-      // Palms in with the fists up: the thumbs point back, toward the knots.
-      a.thumb = across(H.y, a.elbow, a.hand).negate();
-    }
-    return {
-      hip: HIP.clone(), pelvis, chest, head, arm, at: { 'between the hands': arm.L.hand.clone().lerp(arm.R.hand, 0.5) },
-      leg: both((s) => ({ ankle: V(s * ANKLE.x, ANKLE.y, ANKLE.z), knee: V(s * KNEE.x, KNEE.y, KNEE.z), toe: V(0, -1, 0), sole: V(0, 0, 1), toes: V(0, -0.02, 1) })),
-    };
-  },
+  pose: (d) => kneeling(lerp(20, 31, d), lerp(24, 86, d), lerp(26, 104, d)),
 
   gear(m) {
     const col = column(m, V(0, 0, 1.12), V(0, 0, -1), 2.02, 2.2);

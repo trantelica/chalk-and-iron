@@ -1,0 +1,95 @@
+{
+  "name": "Pin Machine Seated Calf Raise",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The balls of the feet are on the step and the heels are free, so that the ankle can move both ways",
+      "judgment": true
+    },
+    {
+      "claim": "The pad sits low on the thighs, just above the knees, and is locked and tested before the weight is lifted",
+      "judgment": true
+    },
+    {
+      "claim": "The heels sink only to a mild stretch, without a bounce",
+      "judgment": true
+    },
+    {
+      "claim": "The weights rest, and the pad is raised and locked, before a leg comes out",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the legs coming out with the pad still down. Round 2: a first raise that stops about level. The reviewer found it both times.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SC-02",
+        "severity": "Major",
+        "point": "The words mention a safety stop that is never shown or taught",
+        "outcome": "changed",
+        "how": "Has yours a safety stop? Ask how it works"
+      },
+      {
+        "id": "SC-03",
+        "severity": "Moderate",
+        "point": "It is unclear that the pad is locked and tested",
+        "outcome": "changed",
+        "how": "Two visible tugs up with an arrow while the pad stays still, and the words let it lock, then tug the pad up"
+      },
+      {
+        "id": "SC-04",
+        "severity": "Moderate",
+        "point": "The pad is already raised, and nobody learns how",
+        "outcome": "changed",
+        "how": "Step 2 says what to do with a low pad and marks it Raised, locked. The move itself is shown when getting out, and the reviewer accepted that"
+      },
+      {
+        "id": "SC-05",
+        "severity": "Moderate",
+        "point": "Nothing says what to do if the weight cannot be lowered",
+        "outcome": "changed",
+        "how": "Stay seated and call for help"
+      },
+      {
+        "id": "SC-06",
+        "severity": "Moderate",
+        "point": "It is hard to see which part of the foot is on the step",
+        "outcome": "changed",
+        "how": "Seen from above and in front, with that part of each shoe outlined"
+      },
+      {
+        "id": "SC-07",
+        "severity": "Minor",
+        "point": "The pause at the top is long",
+        "outcome": "changed",
+        "how": "The step is 1.3 seconds shorter"
+      },
+      {
+        "id": "SC-08",
+        "severity": "Minor",
+        "point": "Weights down points at the whole stack",
+        "outcome": "changed",
+        "how": "It points where the plates come to rest"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. SC-01 and SC-09 were about recordings with a planted fault, not the lesson.",
+    "words": "dadf4e67e5b50e47473c85b212a75c95a2d5b792364ae18652f0f019794f2eff"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
