@@ -1671,12 +1671,12 @@ Report back "DM passed" and whether to open them to everyone, or say what you sa
 
 ## 81. Lessons for the incline press, dip and lat pulldown (31 December 2026)
 
-Dumbbell Incline Press, Bodyweight Dip and Cable Lat Pulldown get a **Step by step** tab. Only you see it until DN passes and you open them. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+Dumbbell Incline Press, Bodyweight Dip and Cable Lat Pulldown get a **Step by step** tab. They were yours only until DN passed; then you opened them to everyone. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
 
 ### DN. On your iPhone, after the merge
 
-1. [ ] Open the app and start an ad-hoc workout with **Dumbbell Incline Press**, **Bodyweight Dip** and **Cable Lat Pulldown**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
-2. [ ] Do the same for the other two.
+1. [x] (passed, Nate, 31 Dec) Open the app and start an ad-hoc workout with **Dumbbell Incline Press**, **Bodyweight Dip** and **Cable Lat Pulldown**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [x] (passed, Nate, 31 Dec) Do the same for the other two.
 
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
@@ -1684,12 +1684,12 @@ Report back "DN passed" and whether to open them to everyone, or say what you sa
 
 ## 82. Lessons for the close-grip bench press, skull crusher and hanging knee raise (31 December 2026)
 
-Barbell Close-Grip Bench Press, Dumbbell Skull Crusher and Bodyweight Hanging Knee Raise get a **Step by step** tab. Only you see it until DO passes and you open them. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+Barbell Close-Grip Bench Press, Dumbbell Skull Crusher and Bodyweight Hanging Knee Raise get a **Step by step** tab. They were yours only until DO passed; then you opened them to everyone. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
 
 ### DO. On your iPhone, after the merge
 
-1. [ ] Open the app and start an ad-hoc workout with **Barbell Close-Grip Bench Press**, **Dumbbell Skull Crusher** and **Bodyweight Hanging Knee Raise**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
-2. [ ] Do the same for the other two.
+1. [x] (passed, Nate, 31 Dec) Open the app and start an ad-hoc workout with **Barbell Close-Grip Bench Press**, **Dumbbell Skull Crusher** and **Bodyweight Hanging Knee Raise**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [x] (passed, Nate, 31 Dec) Do the same for the other two.
 
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
@@ -1697,12 +1697,12 @@ Report back "DO passed" and whether to open them to everyone, or say what you sa
 
 ## 83. Lessons for the cable seated row, one-arm row and standing calf raise (31 December 2026)
 
-Cable Seated Row, Dumbbell One-Arm Row and Pin Machine Standing Calf Raise get a **Step by step** tab. Only you see it until DP passes and you open them. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+Cable Seated Row, Dumbbell One-Arm Row and Pin Machine Standing Calf Raise get a **Step by step** tab. They were yours only until DP passed; then you opened them to everyone. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
 
 ### DP. On your iPhone, after the merge
 
-1. [ ] Open the app and start an ad-hoc workout with **Cable Seated Row**, **Dumbbell One-Arm Row** and **Pin Machine Standing Calf Raise**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
-2. [ ] Do the same for the other two.
+1. [x] (passed, Nate, 31 Dec) Open the app and start an ad-hoc workout with **Cable Seated Row**, **Dumbbell One-Arm Row** and **Pin Machine Standing Calf Raise**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [x] (passed, Nate, 31 Dec) Do the same for the other two.
 
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
@@ -1710,12 +1710,12 @@ Report back "DP passed" and whether to open them to everyone, or say what you sa
 
 ## 84. Lessons for the leg extension, seated leg curl and cable fly (31 December 2026)
 
-Pin Machine Leg Extension, Pin Machine Seated Leg Curl and Cable Standing Fly get a **Step by step** tab. Only you see it until DQ passes and you open them. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+Pin Machine Leg Extension, Pin Machine Seated Leg Curl and Cable Standing Fly get a **Step by step** tab. They were yours only until DQ passed; then you opened them to everyone. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
 
 ### DQ. On your iPhone, after the merge
 
-1. [ ] Open the app and start an ad-hoc workout with **Pin Machine Leg Extension**, **Pin Machine Seated Leg Curl** and **Cable Standing Fly**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
-2. [ ] Do the same for the other two.
+1. [x] (passed, Nate, 31 Dec) Open the app and start an ad-hoc workout with **Pin Machine Leg Extension**, **Pin Machine Seated Leg Curl** and **Cable Standing Fly**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [x] (passed, Nate, 31 Dec) Do the same for the other two.
 
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 

@@ -180,8 +180,11 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 4. Nate decides whether to make more. He did (30 Dec): hip thrust 89 seconds, dumbbell bench press 89, Bulgarian split squat 87. All three passed the review in three rounds. Step DK passed and Nate opened them to everyone on 31 Dec.
 5. Three more, asked for on 31 Dec: Romanian deadlift 88 seconds, dumbbell shoulder press 87, angled leg press 90. All three passed the review in two rounds. Step DL passed and Nate opened them to everyone the same day.
 6. Three more, asked for on 31 Dec: bent-over row 90 seconds, kettlebell swing 90, pull-up 88. All three passed the review in two rounds. Step DM passed and Nate opened them to everyone the same day.
-7. Three more, asked for on 31 Dec: dumbbell incline press 89 seconds, dip 88, cable lat pulldown 88. All three passed the review in two rounds. Open to the admin until step DN passes and Nate says yes.
-8. Three more, asked for on 31 Dec: close-grip bench press 90 seconds, dumbbell skull crusher 88, hanging knee raise 90. All three passed the review in two rounds. Open to the admin until step DO passes and Nate says yes.
+7. Three more, asked for on 31 Dec: dumbbell incline press 89 seconds, dip 88, cable lat pulldown 88. All three passed the review in two rounds. Step DN passed and Nate opened them to everyone the same day.
+8. Three more, asked for on 31 Dec: close-grip bench press 90 seconds, dumbbell skull crusher 88, hanging knee raise 90. All three passed the review in two rounds. Step DO passed and Nate opened them to everyone the same day.
+9. Three more, asked for on 31 Dec: cable seated row 90 seconds, dumbbell one-arm row 90, standing calf raise 89. Two passed the review in two rounds and the one-arm row in three. Step DP passed and Nate opened them to everyone the same day.
+10. Three more, asked for on 31 Dec: leg extension 87 seconds, seated leg curl 89, cable fly 85. All three passed the review in three rounds. Step DQ passed and Nate opened them to everyone the same day.
+11. Three more, asked for on 31 Dec: seated calf raise 86 seconds, kneeling crunch 86, overhead triceps extension 85. All three passed the review in two rounds. Open to the admin until step DR passes and Nate says yes.
 
 **What the sample taught**
 
