@@ -9,8 +9,8 @@ import { along, moving, type Body } from './lesson-kit';
 /** How far the pin comes out. */
 const OUT = 0.1;
 const BESIDE = 0.47;
-const CROUCHED: Body = { hip: [0.58, -0.545], lean: 42, bend: 0, neck: 6, hand: V(0.3, 0.42, -0.325), elbow: V(0.6, 0, -1), front: V(0, -0.2, 1), back: V(1, 0, 0), girdle: V(0, 0, 0), knee: V(0, 0, 1), feet: [0, 0] };
-const NOBODY = { leg: both((s) => ({ ankle: V(s, 0, 0), toe: V(0, 0, 1) })) } as unknown as Pose;
+export const CROUCHED: Body = { hip: [0.58, -0.545], lean: 42, bend: 0, neck: 6, hand: V(0.3, 0.42, -0.325), elbow: V(0.6, 0, -1), front: V(0, -0.2, 1), back: V(1, 0, 0), girdle: V(0, 0, 0), knee: V(0, 0, 1), feet: [0, 0] };
+export const NOBODY = { leg: both((s) => ({ ankle: V(s, 0, 0), toe: V(0, 0, 1) })) } as unknown as Pose;
 
 /** The same pose, turned to the lifter's left by this many degrees about the line straight up through the origin. */
 export function faced(p: Pose, degrees: number): Pose {

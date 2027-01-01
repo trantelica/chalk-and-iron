@@ -26,6 +26,9 @@ export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promi
   'barbell-close-grip-bench-press': { release: 'admin', load: () => import('./barbell-close-grip-bench-press') },
   'bodyweight-hanging-knee-raise': { release: 'admin', load: () => import('./bodyweight-hanging-knee-raise') },
   'dumbbell-skull-crusher': { release: 'admin', load: () => import('./dumbbell-skull-crusher') },
+  'pin-machine-seated-leg-curl': { release: 'draft', load: () => import('./pin-machine-seated-leg-curl') },
+  'cable-standing-fly': { release: 'draft', load: () => import('./cable-standing-fly') },
+  'pin-machine-leg-extension': { release: 'draft', load: () => import('./pin-machine-leg-extension') },
   'barbell-hip-thrust': { release: 'everyone', load: () => import('./barbell-hip-thrust') },
 };
 

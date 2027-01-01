@@ -1,7 +1,7 @@
 // Faults put into a lesson on purpose for its review (docs/FORM_DEMOS.md
 // Section 4). Never part of the app.
 import type { Vector3 } from 'three';
-import { SIDES, V, at, pitched, skeleton, type Pose } from '@/form/figure';
+import { LEN, SIDES, V, at, lerp, pitched, skeleton, type Pose } from '@/form/figure';
 import { momentAt, repSeconds } from '@/form/lift';
 import { lift as pulldown, pulling } from '@/form/lifts/cable-lat-pulldown';
 import { FACE, UP } from '@/form/lifts/plate-loaded-machine-angled-leg-press';
@@ -164,6 +164,30 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'not-straight': { step: 'Lower', pose: (own, t) => own(1.75 * (1 - Math.exp(-t / 1.75))) },
     // The chest turns away from the floor with each pull.
     'twisting': { step: 'Your turn', pose: (own, t) => { const p = own(t); const was = skeleton(p).UR.o; p.twist = 27 * smooth((p.at!.right.y - own(0).at!.right.y) / 0.3); const by = skeleton(p).UR.o.clone().sub(was); p.arm.R.hand.add(by); p.arm.R.elbow!.add(by); for (const k of ['right', 'right end', 'dumbbell']) p.at![k].add(by); return p; } },
+  },
+  'Pin Machine Leg Extension': {
+    // The rep stops well short of straight.
+    'halfway': { step: 'Straighten', pose: (own, t) => own(1.55 * (1 - Math.exp(-t / 1.55))) },
+    // The hips come up off the seat with each rep.
+    'hips-up': { step: 'Your turn', pose: (own, t) => { const p = own(t); const u = smooth((p.at!.turn.x * 100 - 5) / 60); const { knee } = p.leg.L; p.hip.y += 0.06 * u; p.hip.z = knee!.z - Math.sqrt(LEN.thigh ** 2 - (p.hip.y - knee!.y) ** 2); p.pelvis -= 11 * u; for (const [k, s] of SIDES) { p.arm[k].elbow = undefined; p.arm[k].pole = V(s * 0.5, 0, -1); } return p; } },
+    // Legs out with the weights still up.
+    'floating': { step: 'Get out', pose: (own, t) => { const p = own(t); p.at!.turn.x = Math.max(p.at!.turn.x, lerp(-0.04, 0.1, smooth(t / 0.3))); return p; } },
+  },
+  'Pin Machine Seated Leg Curl': {
+    // The rep stops well short of square.
+    'halfway': { step: 'Curl', pose: (own, t) => own(1.55 * (1 - Math.exp(-t / 1.55))) },
+    // The back arches with each rep.
+    'arching': { step: 'Your turn', pose: (own, t) => { const p = own(t); const u = smooth((60 - p.at!.turn.x * 100) / 55); p.pelvis += 19 * u; p.chest -= 8 * u; for (const [k, s] of SIDES) { p.arm[k].elbow = undefined; p.arm[k].pole = V(s * 0.5, 0, -1); } return p; } },
+    // The pad comes up with the weights still in the air.
+    'floating': { step: 'Get out', pose: (own, t) => { const p = own(t); p.at!.turn.x = Math.min(p.at!.turn.x, lerp(0.75, 0.56, smooth(t / 0.6))); return p; } },
+  },
+  'Cable Standing Fly': {
+    // The elbows straighten on the way in, like a press.
+    'pressing': { step: 'Bring together', pose: (own, t) => { const p = own(t); const F = skeleton(p); const u = 1 - smooth((t - 0.5) / 1.5); for (const [k, , name] of [['L', 1, 'left'], ['R', -1, 'right']] as const) { const by = F[`U${k}`].o.clone().sub(p.arm[k].hand).multiplyScalar(0.3 * u); for (const v of [p.arm[k].hand, p.at![name], p.at![`${name} end`]]) v.add(by); } return p; } },
+    // The hands go far behind the chest.
+    'too-far': { step: 'Open', pose: (own, t) => { const p = own(t); const F = skeleton(p); const a = 0.5 * smooth((t - 1.2) / 1.6); for (const [k, s, name] of [['L', 1, 'left'], ['R', -1, 'right']] as const) { const sh = F[`U${k}`].o; for (const v of [p.arm[k].hand, p.at![name], p.at![`${name} end`]]) v.sub(sh).applyAxisAngle(V(0, 1, 0), s * a).add(sh); } return p; } },
+    // Let go with the weight still in the air.
+    'floating': { step: 'Put them back', pose: (own, t) => { const p = own(t); const by = V(0.2 * smooth((t - 3.6) / 0.9), 0, 0); p.at!.right.add(by); p.at!['right end'].add(by); p.arm.R.hand.add(by.multiplyScalar(1 - smooth((t - 4.8) / 0.6))); return p; } },
   },
   'Pin Machine Standing Calf Raise': {
     // The heels stop halfway up.

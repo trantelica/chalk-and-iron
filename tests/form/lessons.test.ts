@@ -104,6 +104,14 @@ describe('the faults for the reviewer', () => {
     const l = spoiled(await load(slug), fault);
     expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before something holds it');
   });
+  it.each<[Slug, string, string, string]>([
+    ['pin-machine-leg-extension', 'floating', 'Get out', 'the roller is up with no shin on it'],
+    ['pin-machine-seated-leg-curl', 'floating', 'Get out', 'the thigh pad is open with the weights up'],
+    ['cable-standing-fly', 'floating', 'Put them back', 'off its handle before the weights rest'],
+  ])('%s: the checks see it left before the weights rest (%s)', async (slug, fault, title, says) => {
+    const l = spoiled(await load(slug), fault);
+    expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain(says);
+  });
   it('sees a cable handle pushed past its stand', async () => {
     const l = await load('cable-seated-row');
     const steps = l.steps.filter((s) => s.title === 'Rocking').map((s) => ({ ...s, pose: (t: number) => { const p = s.pose(t); p.at!.bar.z += 0.03; return p; } }));
