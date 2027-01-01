@@ -1,0 +1,123 @@
+{
+  "name": "Cable Standing Fly",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Both sides get the same weight and the same pulley height, near the shoulders",
+      "judgment": true
+    },
+    {
+      "claim": "The elbows keep the same slight bend all through the rep; bending and straightening them turns it into a press",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stop before they go behind the front of the chest, which is the cautious default for the shoulders",
+      "judgment": true
+    },
+    {
+      "claim": "Each handle goes back to its pulley, and the hand opens only when the weights rest",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. All three rounds had the same one: a handle let go with its weights still up. The reviewer found it each time.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "CF-02",
+        "severity": "Major",
+        "point": "The hands hide the lock on the pulley",
+        "outcome": "changed",
+        "how": "The knob is marked, the hand comes off it once it is in, and the other hand tugs"
+      },
+      {
+        "id": "CF-03",
+        "severity": "Major",
+        "point": "The clip and the grip are never seen close up",
+        "outcome": "changed",
+        "how": "A close view shows the closed clip and the thumb around the handle"
+      },
+      {
+        "id": "CF-04",
+        "severity": "Moderate",
+        "point": "Only one side is set, and nothing shows that the other matches",
+        "outcome": "changed",
+        "how": "Both columns are shown, marked Same height and Same weight"
+      },
+      {
+        "id": "CF-05",
+        "severity": "Moderate",
+        "point": "Nothing says how far apart the feet are from side to side",
+        "outcome": "changed",
+        "how": "Feet hip-width apart, with two lines on the floor"
+      },
+      {
+        "id": "CF-06",
+        "severity": "Moderate",
+        "point": "How far back the hands may go is unclear",
+        "outcome": "changed",
+        "how": "Stop before your hands go behind the front of your chest, and the line is marked there"
+      },
+      {
+        "id": "CF-07",
+        "severity": "Moderate",
+        "point": "Bending your elbows as a mistake clashes with a slight bend",
+        "outcome": "changed",
+        "how": "The step is called Changing the bend"
+      },
+      {
+        "id": "CF-08",
+        "severity": "Moderate",
+        "point": "The weights are not in view when the handles are let go",
+        "outcome": "changed",
+        "how": "Both stacks stay in view, each marked Weights down"
+      },
+      {
+        "id": "CF-09",
+        "severity": "Moderate",
+        "point": "Getting stuck ends with the handles still in the hands",
+        "outcome": "changed",
+        "how": "The words say to put both handles back, and the next step shows it"
+      },
+      {
+        "id": "CF-10",
+        "severity": "Minor",
+        "point": "The last step says Open while the figure stands still",
+        "outcome": "changed",
+        "how": "It starts with Ready"
+      },
+      {
+        "id": "CF-11",
+        "severity": "Minor",
+        "point": "The last line leaves out the way back",
+        "outcome": "changed",
+        "how": "Finished? Put both handles back"
+      },
+      {
+        "id": "CF-12",
+        "severity": "Minor",
+        "point": "Weights down appears a moment too early",
+        "outcome": "changed",
+        "how": "It follows the handle itself, and the hand keeps hold for almost a second after it"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. CF-01 was about recordings with a planted fault, not the lesson.",
+    "words": "00dd5a56980f150705ade74cd071aa8246875527248c0d05569aa2fac2cbd0e5"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

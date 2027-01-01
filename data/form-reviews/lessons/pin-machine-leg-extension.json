@@ -1,0 +1,137 @@
+{
+  "name": "Pin Machine Leg Extension",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The knees line up with the machine’s hinge, so that the roller and the shins turn around the same point",
+      "judgment": true
+    },
+    {
+      "claim": "The roller sits low on the shins, above the ankles",
+      "judgment": true
+    },
+    {
+      "claim": "The hips and back stay on the pads; hips coming up are the sign of a weight that is too heavy",
+      "judgment": true
+    },
+    {
+      "claim": "The weights rest before the hands let go and before the legs come out",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1 had none, and the reviewer said the two recordings match. Round 2: the hips coming up in the last reps. Round 3: getting out with the weights still up.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "LE-01",
+        "severity": "Moderate",
+        "point": "Nothing says that the weights must rest before the pin is moved",
+        "outcome": "changed",
+        "how": "With the weights resting, push the pin all the way in"
+      },
+      {
+        "id": "LE-02",
+        "severity": "Moderate",
+        "point": "The knob is hard to find before it is pulled",
+        "outcome": "changed",
+        "how": "It is marked Pull the knob, then Locked"
+      },
+      {
+        "id": "LE-03",
+        "severity": "Moderate",
+        "point": "The step about sitting down starts already seated",
+        "outcome": "changed",
+        "how": "It starts standing beside the seat and shows sitting down and turning"
+      },
+      {
+        "id": "LE-04",
+        "severity": "Moderate",
+        "point": "The knee and the hinge are hard to compare",
+        "outcome": "changed",
+        "how": "Both are marked, and the view goes to the side, where the two spots become one"
+      },
+      {
+        "id": "LE-05",
+        "severity": "Major",
+        "point": "The words say to adjust the roller without showing how",
+        "outcome": "changed",
+        "how": "This roller is fixed. The words say to ask for help if it doesn’t fit"
+      },
+      {
+        "id": "LE-06",
+        "severity": "Moderate",
+        "point": "The distance from roller to ankle is unclear",
+        "outcome": "kept by agreement",
+        "how": "Measured along the shin: 9 cm to the middle of the roller, 4.5 cm to its edge. No change needed"
+      },
+      {
+        "id": "LE-07",
+        "severity": "Moderate",
+        "point": "The hold at the top looks like part of the rep",
+        "outcome": "changed",
+        "how": "It is shorter, and Paused to show you stays until the legs move"
+      },
+      {
+        "id": "LE-08",
+        "severity": "Moderate",
+        "point": "Don’t let the weights touch down sounds like a rule for the end of the set too",
+        "outcome": "changed",
+        "how": "The sentence is gone"
+      },
+      {
+        "id": "LE-09",
+        "severity": "Moderate",
+        "point": "The correct rep in the mistake step comes down too fast",
+        "outcome": "changed",
+        "how": "It takes 2.8 seconds"
+      },
+      {
+        "id": "LE-10",
+        "severity": "Moderate",
+        "point": "The figure never stands up",
+        "outcome": "changed",
+        "how": "It turns, puts both feet down and stands clear of the seat"
+      },
+      {
+        "id": "LE-11",
+        "severity": "Moderate",
+        "point": "Getting stuck is taught after getting out",
+        "outcome": "changed",
+        "how": "It comes before"
+      },
+      {
+        "id": "LE-12",
+        "severity": "Minor",
+        "point": "The pain warning names only the knees and comes late",
+        "outcome": "changed",
+        "how": "Stop if you feel pain, and it is also in the step about getting stuck"
+      },
+      {
+        "id": "LE-14",
+        "severity": "Moderate",
+        "point": "Pain and a failed rep get the same answer, to use less weight",
+        "outcome": "changed",
+        "how": "If it hurts, rest the weights and stop"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. LE-13 and LE-15 were about recordings with a planted fault, not the lesson.",
+    "words": "f19b27820ec97890c21598c8095a5100aa3bd91dfbe2e0b71c873b8db10bd3fb"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -2,7 +2,7 @@
 // runs from it to whatever the hands hold.
 import { Matrix4, type Object3D, type Vector3 } from 'three';
 import { V } from './figure';
-import { box, cyl, glass, group, put, type Materials } from './gear';
+import { box, cyl, glass, group, put, rod, type Materials } from './gear';
 
 /** A thin line drawn between two points that move. */
 export function wire(m: Materials, r = 0.0055) {
@@ -48,6 +48,14 @@ export function column(m: Materials, foot: Vector3, way: Vector3, y: number, hei
       solid(1 - 0.86 * Math.min(1, Math.max(0, (between - 0.72) / 0.14)));
     },
   };
+}
+
+/** A snap clip between a handle and the wire: a loop, and a gate that swings shut. Its length runs along z. */
+export function snapClip(m: Materials) {
+  const loop = rod([[0.012, 0.017], [0.022, 0.017], [0.034, 0.008], [0.034, -0.008], [0.022, -0.017], [-0.022, -0.017], [-0.034, -0.008], [-0.034, 0.008], [-0.022, 0.017]].map(([z, y]) => V(0, y, z)), 0.0042, m.steel, 60, 10);
+  const gate = group(put(cyl(0.0042, 0.036, m.iron, 'z', 10), 0, 0, 0.018));
+  gate.position.set(0, 0.017, -0.022);
+  return { root: group(loop, gate), gate };
 }
 
 /** A D-shaped handle with its grip along x, and the wire's ring at +z. */

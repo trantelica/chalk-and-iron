@@ -23,6 +23,21 @@ it('fades in when a dumbbell would jump to the next step, not only a bar', async
   expect(startsElsewhere(set.pose(0), step('Lower').pose(0))).toBe(true);
 });
 
+it.each(Object.keys(LESSONS) as Slug[])('%s: nobody visibly jumps from one step to the next', async (slug) => {
+  const { steps } = (await LESSONS[slug]!.load()).lesson;
+  for (let i = 1; i < steps.length; i++) {
+    const [was, will] = [steps[i - 1].pose(steps[i - 1].seconds), steps[i].pose(0)];
+    if (startsElsewhere(was, will)) continue;
+    for (const k of ['L', 'R'] as const) expect(was.arm[k].hand.distanceTo(will.arm[k].hand), `${steps[i].title}: a hand`).toBeLessThan(0.05);
+  }
+});
+
+it('fades in when the legs would jump while the lifter stays seated', async () => {
+  const { steps } = (await LESSONS['plate-loaded-machine-angled-leg-press']!.load()).lesson;
+  const i = steps.findIndex((s) => s.title === 'If you get stuck');
+  expect(startsElsewhere(steps[i].pose(steps[i].seconds), steps[i + 1].pose(0))).toBe(true);
+});
+
 it('offers a lesson only for its own lift, never a draft, and to friends only when it is open', () => {
   expect(lessonFor('Cable Face Pull', true)).toBeNull();
   expect(lessonFor('Back Squat', true)).toBeNull();
@@ -103,6 +118,14 @@ describe('the faults for the reviewer', () => {
   ])('%s: the checks see the hands leave the bar too early (%s)', async (slug, fault, title) => {
     const l = spoiled(await load(slug), fault);
     expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before something holds it');
+  });
+  it.each<[Slug, string, string, string]>([
+    ['pin-machine-leg-extension', 'floating', 'Get out', 'the roller is up with no shin on it'],
+    ['pin-machine-seated-leg-curl', 'floating', 'Get out', 'the thigh pad is open with the weights up'],
+    ['cable-standing-fly', 'floating', 'Put them back', 'off its handle before the weights rest'],
+  ])('%s: the checks see it left before the weights rest (%s)', async (slug, fault, title, says) => {
+    const l = spoiled(await load(slug), fault);
+    expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain(says);
   });
   it('sees a cable handle pushed past its stand', async () => {
     const l = await load('cable-seated-row');

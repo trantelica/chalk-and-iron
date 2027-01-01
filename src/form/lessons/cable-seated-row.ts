@@ -1,7 +1,7 @@
 import type { Vector3 } from 'three';
 import { SIDES, V, at, both, lerp, rad, skeleton, type Pose, type Side } from '../figure';
-import { column } from '../cables';
-import { box, cyl, group, put, rod } from '../gear';
+import { column, snapClip } from '../cables';
+import { box, cyl, group, put } from '../gear';
 import { smooth, type Lesson, type Mark } from '../lesson';
 import { along, bodyOf, flow, outer } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
@@ -151,10 +151,7 @@ export const lesson: Lesson = {
       const rest = group(box(0.045, 0.7, 0.04, m.frame, 0, 0.39, REST.z + 0.035), box(0.12, 0.012, 0.075, m.frame, 0, REST.y - 0.0785, REST.z + 0.02));
       const pin = pinned(m, col.frame, -1);
       // The clip between the handle and the cable: a loop with a gate that swings shut.
-      const loop = rod([[0.012, 0.017], [0.022, 0.017], [0.034, 0.008], [0.034, -0.008], [0.022, -0.017], [-0.022, -0.017], [-0.034, -0.008], [-0.034, 0.008], [-0.022, 0.017]].map(([z, y]) => V(0, y, z)), 0.0042, m.steel, 60, 10);
-      const gate = group(put(cyl(0.0042, 0.036, m.iron, 'z', 10), 0, 0, 0.018));
-      gate.position.set(0, 0.017, -0.022);
-      const clip = group(loop, gate);
+      const { root: clip, gate } = snapClip(m);
       const tie = (h: Pose) => h.at!.handle.clone().add(V(0, 0, 0.13));
       const wound = col.pulley.distanceTo(REST.clone().add(V(0, 0, 0.13)));
       return {

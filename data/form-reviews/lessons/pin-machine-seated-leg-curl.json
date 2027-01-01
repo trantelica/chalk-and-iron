@@ -1,0 +1,137 @@
+{
+  "name": "Pin Machine Seated Leg Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The knees line up with the machine’s hinge, so that the roller and the legs turn around the same point",
+      "judgment": true
+    },
+    {
+      "claim": "The roller sits behind the lower legs, just above the ankles, and the thigh pad is snug just above the knees",
+      "judgment": true
+    },
+    {
+      "claim": "The hips and back stay on the pads; an arching back is the sign of a weight that is too heavy",
+      "judgment": true
+    },
+    {
+      "claim": "The weights rest before the thigh pad is unlocked and before the legs come off the roller",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1 had none, and the reviewer said the two recordings match. Round 2: getting out with the weights still up, which the reviewer missed, so that round’s video verdict does not count. Round 3, a new pair: a first curl that stops well short of square, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "LC-01",
+        "severity": "Moderate",
+        "point": "Nothing says that the weights must rest before the pin is moved",
+        "outcome": "changed",
+        "how": "With the weights resting, push the pin all the way in"
+      },
+      {
+        "id": "LC-02",
+        "severity": "Moderate",
+        "point": "Nothing says what to change if the knees don’t line up",
+        "outcome": "changed",
+        "how": "Move the back pad and check again"
+      },
+      {
+        "id": "LC-03",
+        "severity": "Moderate",
+        "point": "The step about sitting down starts already seated",
+        "outcome": "changed",
+        "how": "It starts standing beside the seat and shows sitting down, turning, and one leg at a time"
+      },
+      {
+        "id": "LC-04",
+        "severity": "Moderate",
+        "point": "The knee and the hinge are hard to compare",
+        "outcome": "changed",
+        "how": "Both are marked, and the view goes to the side, where the two spots become one"
+      },
+      {
+        "id": "LC-05",
+        "severity": "Major",
+        "point": "The roller sits too far up the legs",
+        "outcome": "changed",
+        "how": "It is 2.5 cm lower: 8.5 cm above the ankle joint, measured along the shin"
+      },
+      {
+        "id": "LC-06",
+        "severity": "Minor",
+        "point": "The knob is hard to see as it locks",
+        "outcome": "changed",
+        "how": "A ring marks it, then the label Locked"
+      },
+      {
+        "id": "LC-07",
+        "severity": "Moderate",
+        "point": "The hold at the end of the curl looks like part of the rep",
+        "outcome": "changed",
+        "how": "It is shorter, and Paused to show you stays until the legs move"
+      },
+      {
+        "id": "LC-08",
+        "severity": "Moderate",
+        "point": "The correct rep in the mistake step returns too fast",
+        "outcome": "changed",
+        "how": "It takes 2.7 seconds"
+      },
+      {
+        "id": "LC-09",
+        "severity": "Major",
+        "point": "The lesson never shows getting out of the machine",
+        "outcome": "changed",
+        "how": "Pad up, legs off one at a time, turn, feet down, stand up"
+      },
+      {
+        "id": "LC-10",
+        "severity": "Major",
+        "point": "The figure visibly jumps back into the machine between two steps",
+        "outcome": "changed",
+        "how": "The picture now fades whenever the body or a foot has to start somewhere else, in every lesson, and a test checks it"
+      },
+      {
+        "id": "LC-11",
+        "severity": "Moderate",
+        "point": "Getting stuck is taught after getting out",
+        "outcome": "changed",
+        "how": "It comes before"
+      },
+      {
+        "id": "LC-12",
+        "severity": "Minor",
+        "point": "The pain warning names only two places",
+        "outcome": "changed",
+        "how": "Stop if you feel pain"
+      },
+      {
+        "id": "LC-13",
+        "severity": "Moderate",
+        "point": "Nothing says which muscle should work",
+        "outcome": "changed",
+        "how": "The label Back of your thighs"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. LC-14 was about a recording with a planted fault, not the lesson.",
+    "words": "3643db6979aa9a22985062ae6a0a42ac88d6258b260f445feebc01706324274d"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

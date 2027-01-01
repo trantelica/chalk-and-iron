@@ -4,6 +4,7 @@
 // after its review sends it back to review.
 import { PerspectiveCamera, type Vector3 } from 'three';
 import { SIDES, rad, type Pose } from './figure';
+import type { LegMachine } from './leg-machine';
 import type { Lift, View } from './lift';
 import type { Rig } from './rig';
 
@@ -61,6 +62,10 @@ export interface Lesson {
     half?: number;
     /** For shoulder pads on a machine: how high they are with the weights down, where the left grip is from them, and the block the feet stand on. */
     pads?: { y: number; grip: Vector3; block: { top: number; back: number; half: number } };
+    /** For two cable handles: where the left one hangs from its pulley with the weights down; the right one mirrors it. A pose says how far above its place the right pulley is (`raised`). */
+    hang?: Vector3;
+    /** For a leg machine: where the lifter sits, where its roller is from the knee, and the shin's angle with the weights down. A pose says how far the roller has swung (`turn`, in hundreds of degrees). */
+    legs?: LegMachine;
     /** For a sled on rails: where its foot plate is when the catches hold it, and when the safety stops do. A pose says how far the catches are swung in (`catch`, 0 to 1). */
     sled?: { held: Vector3; stop: Vector3 };
   };
@@ -95,5 +100,5 @@ export function shifted(p: Pose, by: Vector3): Pose {
   for (const [k] of SIDES) { p.arm[k].hand.add(by); p.arm[k].elbow?.add(by); p.leg[k].ankle.add(by); p.leg[k].knee?.add(by); }
   return p;
 }
-/** Whether the lifter, or the bar or a dumbbell, has to jump to get from one step to the next. */
-export const startsElsewhere = (was: Pose, will: Pose) => was.hip.distanceTo(will.hip) > 0.05 || ['bar', 'left', 'right'].some((k) => was.at?.[k] && will.at?.[k] && was.at[k].distanceTo(will.at[k]) > 0.05);
+/** Whether the lifter, a foot, or the bar or a dumbbell, has to jump to get from one step to the next. */
+export const startsElsewhere = (was: Pose, will: Pose) => was.hip.distanceTo(will.hip) > 0.05 || SIDES.some(([k]) => was.leg[k].ankle.distanceTo(will.leg[k].ankle) > 0.05) || ['bar', 'left', 'right'].some((k) => was.at?.[k] && will.at?.[k] && was.at[k].distanceTo(will.at[k]) > 0.05);
