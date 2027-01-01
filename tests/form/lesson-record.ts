@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Box3, Line3, PerspectiveCamera, Raycaster, Vector3, type Mesh } from 'three';
 import { z } from 'zod';
-import { LEN, SIDES, V, at as placed, deg, plantedAt, skeleton, type Frames, type Pose } from '@/form/figure';
+import { LEN, SIDES, V, at as placed, deg, plantedAt, rad, skeleton, type Frames, type Pose } from '@/form/figure';
 import { aim, viewAt, zoomFor, type Lesson, type Mark, type Step } from '@/form/lesson';
 import { rollerAt } from '@/form/leg-machine';
 import { RING, handleAt } from '@/form/handle-station';
@@ -143,6 +143,8 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   'Swinging your elbows': { least: 25, much: (F) => { const a = F.AL.o.clone().sub(F.UL.o); return deg(Math.atan2(a.z, -a.y)) - 9; } },
   // How far the hips are below the straight line from the shoulders to the ankles.
   'Hips sagging': { least: 0.06, much: (F, p) => { const [a, b] = [p.leg.L.ankle, F.UL.o]; return a.y + ((F.TL.o.z - a.z) / (b.z - a.z)) * (b.y - a.y) - F.TL.o.y; } },
+  // Past the 40 degrees the lesson sets.
+  'Starting too wide': { least: 12, much: (F) => deg(Math.atan2(F.SL.o.x - F.TL.o.x, F.SL.o.z - F.TL.o.z)) - 40 },
   'Letting it turn you': { least: 20, much: (F) => deg(Math.atan2(-F.C.x.z, F.C.x.x)) },
   // With the hands down by the far hip, how much further the chest should have turned.
   'Using only your arms': { least: 35, much: (F, p) => (p.at!.handle.y < 1 ? deg(Math.atan2(-F.C.x.z, F.C.x.x)) + 48 : 0) },
@@ -157,7 +159,7 @@ const BOXES = [[393, 411], [375, 241], [320, 168]];
 export function lessonProblems(l: Lesson): string[] {
   const bad = new Set<string>();
   const rig = rigFor(l.lift);
-  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads, stand, legs, hang, lap, rope, palms, wide } = l.rests;
+  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads, stand, legs, hang, lap, rope, palms, wide, thighs } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
   if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
@@ -181,7 +183,7 @@ export function lessonProblems(l: Lesson): string[] {
       const F = skeleton(p);
       const bar = p.at!.bar as Vector3 | undefined;
       const pair = bells === undefined ? [] : ([['L', 'left'], ['R', 'right']] as const).filter(([, name]) => p.at![name]).map(([k, name]) => ({ k, middle: p.at![name], end: p.at![`${name} end`] }));
-      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip) && !(pads && p.at!.yoke) && !(legs && p.at!.turn) && !((hang || rope) && p.at!.left) && !(wide && p.at!.handle) && !(lap && p.at!.pad) && palms === undefined) says('nothing says where its weight is');
+      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip) && !(pads && p.at!.yoke) && !(legs && p.at!.turn) && !((hang || rope) && p.at!.left) && !(wide && p.at!.handle) && !(thighs && p.at!.pads) && !(lap && p.at!.pad) && palms === undefined) says('nothing says where its weight is');
       // A reach the body cannot make comes out as no number at all, which every other check would let through.
       if ([...Object.values(F).map((f) => f.o), ...Object.values(p.at!), p.arm.L.hand, p.arm.R.hand].some((v) => !Number.isFinite(v.x + v.y + v.z))) says('a point is nowhere');
       const wrong = s.badge?.(t) === 'Mistake';
@@ -258,6 +260,26 @@ export function lessonProblems(l: Lesson): string[] {
         }
         const ring = ringOf(rope, p.at!.left, p.at!.right, up);
         if (!p.at!.eye && rope.pulley.clone().add(V(0, up, 0)).distanceTo(ring) < rope.wound - 0.002) says('the rope goes slack');
+      }
+      if (thighs) {
+        const open = p.at!.pads.x * 100;
+        const out = p.at!.pads.y > 0;
+        const over = (open - thighs.start) * thighs.side;
+        if (!out && over < -0.01) says('the pads go past where the weights rest');
+        for (const [k, s] of SIDES) {
+          const [hip, knee, ankle] = [F[`T${k}`].o, F[`S${k}`].o, p.leg[k].ankle];
+          if (!out && over > 0.05) {
+            if (Math.abs(deg(Math.atan2(s * (knee.x - hip.x), knee.z - hip.z)) - open) > 0.5) says('the pads are out with no thigh on them');
+            if (p.at!.free || p.arm[k].hand.distanceTo(hip.clone().setX(0).add(thighs.grip.clone().setX(s * thighs.grip.x))) > 0.003) says('a hand comes off its handle with the weights up');
+          }
+          // As seen from the pad's own arm, which turns about the hip.
+          const own = (v: Vector3) => { const q = v.clone().sub(V(s * 0.09, thighs.hip.y, thighs.hip.z)); q.x *= s; return q.applyAxisAngle(V(0, 1, 0), -rad(open)); };
+          const [a, b, c] = [own(hip), own(knee), own(ankle)];
+          for (let u = 0; u <= 1; u += 0.05) for (const q of [a.clone().lerp(b, u), b.clone().lerp(c, u)]) {
+            if (q.z > 0.23 && q.z < 0.43 && Math.abs(q.y) < 0.12 && q.x * thighs.side > 0.03 && q.x * thighs.side < 0.22) says('a leg goes through its pad');
+            if (Math.abs(q.x - 0.118) < 0.05 && Math.abs(q.y + 0.2) < 0.05 && q.z > -0.05 && q.z < 0.44) says('a leg goes through the arm of the machine');
+          }
+        }
       }
       if (wide) {
         const { handle, eye } = p.at!;

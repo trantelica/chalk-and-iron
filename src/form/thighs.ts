@@ -4,8 +4,8 @@ import { box, cyl, group, put, type Gear, type Materials } from './gear';
 import { column } from './cables';
 import { legChair, legSeat, legSitting } from './sit';
 
-const HIP = legSeat(0.5);
-const GRIP = V(0.33, 0.02, -0.02);
+export const HIP = legSeat(0.5);
+export const GRIP = V(0.33, 0.02, -0.02);
 /** How far forward of hanging the shins lean. */
 const SHIN = rad(7);
 
@@ -23,7 +23,9 @@ export const thighsAt = (open: number): Pose => {
 };
 
 /** The machine: a pad against each thigh just above the knee, on arms that turn under the hips. `side` is 1 for pads outside, -1 for pads between. */
-export function thighMachine(m: Materials, side: 1 | -1, start: number, tie: number): Gear {
+export const thighMachine = (m: Materials, side: 1 | -1, start: number, tie: number): Gear => thighParts(m, side, start, tie).gear;
+/** The same with its pieces at hand, for the lesson that sets its width. */
+export function thighParts(m: Materials, side: 1 | -1, start: number, tie: number) {
   const { seat, back, handles, stand } = legChair(m, HIP, GRIP, 0.34);
   const low = -0.2;
   const foot = -LEN.shin * Math.cos(SHIN) - 0.08;
@@ -48,7 +50,7 @@ export function thighMachine(m: Materials, side: 1 | -1, start: number, tie: num
   const col = column(m, V(-0.64, 0, HIP.z - 0.5), V(0, 0, 1), HIP.y + low - 0.05, 1.5);
   const end = (open: number) => { const a = rad(open + tie); return V(-0.09 - Math.sin(a) * 0.14, HIP.y + low - 0.045, HIP.z + Math.cos(a) * 0.14); };
   const rest = col.pulley.distanceTo(end(start));
-  return {
+  const gear: Gear = {
     root: group(seat, back, handles, stand, left, right, col.frame, col.cable),
     parts: { seat, 'back pad': back, handles, frame: stand, 'left pad': left, 'right pad': right, column: col.frame },
     move(p, _F, eye) {
@@ -59,4 +61,5 @@ export function thighMachine(m: Materials, side: 1 | -1, start: number, tie: num
       col.see(eye);
     },
   };
+  return { gear, stand, left, right, crank, col, end, rest };
 }

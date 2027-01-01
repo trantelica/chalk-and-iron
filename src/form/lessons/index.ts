@@ -39,6 +39,9 @@ export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promi
   'cable-face-pull': { release: 'draft', load: () => import('./cable-face-pull') },
   'cable-pallof-press': { release: 'draft', load: () => import('./cable-pallof-press') },
   'cable-woodchop': { release: 'draft', load: () => import('./cable-woodchop') },
+  'pin-machine-hip-abduction': { release: 'draft', load: () => import('./pin-machine-hip-abduction') },
+  'pin-machine-hip-adduction': { release: 'draft', load: () => import('./pin-machine-hip-adduction') },
+  'pin-machine-preacher-curl': { release: 'draft', load: () => import('./pin-machine-preacher-curl') },
 };
 
 /** Whether this person gets the Step by step tab on this exercise. */
