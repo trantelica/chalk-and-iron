@@ -185,7 +185,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 9. Three more, asked for on 31 Dec: cable seated row 90 seconds, dumbbell one-arm row 90, standing calf raise 89. Two passed the review in two rounds and the one-arm row in three. Step DP passed and Nate opened them to everyone the same day.
 10. Three more, asked for on 31 Dec: leg extension 87 seconds, seated leg curl 89, cable fly 85. All three passed the review in three rounds. Step DQ passed and Nate opened them to everyone the same day.
 11. Three more, asked for on 31 Dec: seated calf raise 86 seconds, kneeling crunch 86, overhead triceps extension 85. All three passed the review in two rounds. Step DR passed and Nate opened them to everyone the same day.
-12. Three more, asked for on 1 Jan: cable rope pushdown 82 seconds, barbell curl 80, push-up 79. All three passed the review, the curl in three rounds and the others in two. Step DS is Nate's check.
+12. Three more, asked for on 1 Jan: cable rope pushdown 82 seconds, barbell curl 80, push-up 79. All three passed the review, the curl in three rounds and the others in two. Step DS passed and Nate opened them to everyone the same day.
 
 **What the sample taught**
 
