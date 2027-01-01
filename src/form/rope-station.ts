@@ -19,6 +19,8 @@ export interface RopeStation {
   knots: 1 | -1;
   /** The peg on the side of the column where the rope waits until it is clipped on. */
   peg: Vector3;
+  /** Whether the rope's ring is drawn as an open loop. */
+  open?: boolean;
 }
 /** How far apart the two ends hang, to each side. */
 const APART = 0.035;
@@ -53,7 +55,7 @@ export function hangingRope(r: RopeStation, p: Pose, faces: 1 | -1, off = V(0, 0
 export function ropeStation(m: Materials, r: RopeStation, foot: Vector3, height: number, slides = false): Gear & { column: ReturnType<typeof column> } {
   const way = r.pulley.clone().sub(foot).setY(0);
   const col = column(m, foot, way, r.pulley.y, height);
-  const line = rope(m);
+  const line = rope(m, r.open);
   // A little larger than life, with a bright gate, so that it reads on a phone. It opens toward the lifter.
   const { root: clip, gate } = snapClip(m);
   clip.scale.setScalar(1.3);
@@ -111,6 +113,8 @@ export function takingEnds(r: RopeStation, grip: Pick<Hold, 'pole' | 'thumb'>, u
   const pose = upright(both((s) => arriving([[0, AT_SIDE, 0.5], [0.7, { ...end, hand: end.hand.clone().add(V(0.07, 0, -0.03)) }, 1], [0.86, end, 1], [1, end, 0]], u, s, [0, 0, 0.01 * smooth(u)])));
   return { pose, has: u >= 1 };
 }
+/** Both hands on the rope, going from one place to the next as seen from the hips. */
+export const fromHips = (way: [second: number, hold: Hold][], t: number, hip: Vector3, girdle: [number, number, number]): Pose['arm'] => both((s) => { const a = arriving(way.map(([w, h]) => [w, h, 0]), t, s, girdle); a.hand.add(hip); return a; });
 /** Turns a free end toward the fist that closes on it, so that it doesn't jump. */
 export function easedEnds(r: RopeStation, p: Pose, u: number): Pose {
   if (u <= 0) return p;

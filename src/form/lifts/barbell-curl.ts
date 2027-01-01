@@ -1,6 +1,15 @@
-import { V, both, lerp } from '../figure';
+import type { Vector3 } from 'three';
+import { V, both, lerp, type Frame, type Pose } from '../figure';
 import { CHEST, armBy, carried, curling, shoulderIn, standing, type Girdle } from '../stand';
 import type { Lift } from '../lift';
+
+const GIRDLE: Girdle = [0, -0.008, -0.006];
+/** The arms and the bar at this point of the rep, for a chest here. */
+export function curled(C: Frame, d: number): { arm: Pose['arm']; bar: Vector3 } {
+  const o = { forward: lerp(6.5, 11, d ** 1.5), out: 6, elbow: lerp(161, 36, d), handOut: 2 };
+  const { elbow, hand } = armBy(shoulderIn(C, 1, GIRDLE), 1, o);
+  return { bar: V(0, hand.y, hand.z), arm: both((s) => ({ elbow: V(s * elbow.x, elbow.y, elbow.z), hand: V(s * hand.x, hand.y, hand.z), girdle: GIRDLE, front: V(0, 0, 1), over: curling(o).negate() })) };
+}
 
 export const lift: Lift = {
   name: 'Barbell Curl',
@@ -25,11 +34,8 @@ export const lift: Lift = {
   mistake: 'Leaning back or swinging the bar up. If your body has to help, use less weight. Start light, with a weight you can control, and stop if you feel pain.',
 
   pose(d) {
-    const girdle: Girdle = [0, -0.008, -0.006];
-    const o = { forward: lerp(6.5, 11, d ** 1.5), out: 6, elbow: lerp(161, 36, d), handOut: 2 };
-    const { elbow, hand } = armBy(shoulderIn(CHEST, 1, girdle), 1, o);
-    const bar = V(0, hand.y, hand.z);
-    return standing(both((s) => ({ elbow: V(s * elbow.x, elbow.y, elbow.z), hand: V(s * hand.x, hand.y, hand.z), girdle, front: V(0, 0, 1), over: curling(o).negate() })), { bar });
+    const { arm, bar } = curled(CHEST, d);
+    return standing(arm, { bar });
   },
   gear: (m) => carried(m, [[0.16, 0.035, 0.7], [0.12, 0.03, 0.735]]),
 };

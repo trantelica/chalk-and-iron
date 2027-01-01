@@ -1,12 +1,12 @@
 import type { Vector3 } from 'three';
 import { SIDES, V, at, both, lerp, rad, type Frames, type Leg, type Pose, type Side } from '../figure';
 import { box } from '../gear';
-import { arriving, type Hold } from '../leg-machine';
+import type { Hold } from '../leg-machine';
 import { shifted, smooth, type Lesson, type Mark } from '../lesson';
 import { along, flow, outer } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { KNEE, SIT, kneeling, lift as crunch } from '../lifts/cable-kneeling-crunch';
-import { AHEAD, CLIPPED, STOOD, clipping, easedEnds, hangingRope, hangsAt, holdingRope, ropeStation, takingEnds, type RopeStation } from '../rope-station';
+import { AHEAD, CLIPPED, STOOD, clipping, easedEnds, fromHips, hangingRope, hangsAt, holdingRope, ropeStation, takingEnds, type RopeStation } from '../rope-station';
 import { choosing } from '../weight-pin';
 
 const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
@@ -66,11 +66,10 @@ const FIRST = hangsAt(ROPE, 1).sub(V(0, STOOD.y, NEAR.z));
 /** The hands as seen from the hips: at the hanging ends, then held high in front of the face. */
 const TAKEN: Hold = { ...GRIP, hand: FIRST, over: V(1, 0, 0) };
 const HIGH: Hold = { ...GRIP, hand: V(0.1, 0.6, 0.35), over: V(1, 0, 0) };
-const along2 = (way: [number, Hold][], t: number, hip: Vector3, girdle: [number, number, number]) => both((s) => { const a = arriving(way.map(([w, h]) => [w, h, 0]), t, s, girdle); a.hand.add(hip); return a; });
 function kneelDown(t: number): Pose {
   const [y, z, lean, head] = flow(HIPS, t);
   const hip = V(0, y, z);
-  return held({ hip, pelvis: lean, chest: lean, head, arm: along2([[BEGIN, TAKEN], [1.8, HIGH], [DOWN, HIGH]], t, hip, [0, 0, 0.01]), leg: both((s, k) => foot(k, s, t)) });
+  return held({ hip, pelvis: lean, chest: lean, head, arm: fromHips([[BEGIN, TAKEN], [1.8, HIGH], [DOWN, HIGH]], t, hip, [0, 0, 0.01]), leg: both((s, k) => foot(k, s, t)) });
 }
 // ---- hands to the sides of the head, hips back a little, and a lean forward
 const SET = crunch.pose(0);
@@ -80,7 +79,7 @@ function setUp(u: number): Pose {
   const w = smooth(part(u, 0.45, 1));
   const p = kneeling(lerp(0, 20, w), lerp(0, 24, w), lerp(0, 26, w), lerp(0, SIT, w));
   const g = smooth(u);
-  p.arm = along2([[0, HIGH], [0.5, { ...BESIDE, hand: V(0.142, 0.655, 0.09) }], [1, BESIDE]], u, p.hip, [0, 0.02 * g, lerp(0.01, 0.02, g)]);
+  p.arm = fromHips([[0, HIGH], [0.5, { ...BESIDE, hand: V(0.142, 0.655, 0.09) }], [1, BESIDE]], u, p.hip, [0, 0.02 * g, lerp(0.01, 0.02, g)]);
   return held(p);
 }
 

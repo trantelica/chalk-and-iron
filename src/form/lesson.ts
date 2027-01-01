@@ -71,6 +71,8 @@ export interface Lesson {
     lap?: { pivot: Vector3; reach: number; down: number; grip: Vector3; step: { top: number; back: number; front: number; half: number } };
     /** For a rope on a cable: its pulley, how far below that its ring hangs with the weights down, and how long the rope is from there to each fist. A pose says how far above its place the pulley is (`raised`). */
     rope?: RopeStation;
+    /** For a lift on the floor with nothing held: how high the wrist of a hand lying flat is. A pose may put the hands on something raised (`bench`, its top). */
+    palms?: number;
     /** For a sled on rails: where its foot plate is when the catches hold it, and when the safety stops do. A pose says how far the catches are swung in (`catch`, 0 to 1). */
     sled?: { held: Vector3; stop: Vector3 };
   };

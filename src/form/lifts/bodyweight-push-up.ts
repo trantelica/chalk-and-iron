@@ -3,10 +3,10 @@ import { box, group } from '../gear';
 import type { Lift } from '../lift';
 
 /** The balls of the feet stay here; the ankles roll forward over them as the body goes down. */
-const PLANTED = V(0.09, 0.0215, -0.733);
-const HAND = [0.355, 0.538];
+export const PLANTED = V(0.09, 0.0215, -0.733);
+export const HAND = [0.355, 0.538];
 /** Ankle to hip, legs straight; and on to the shoulders. */
-const LEGS = 0.8397;
+export const LEGS = 0.8397;
 
 export const lift: Lift = {
   name: 'Bodyweight Push-Up',
