@@ -1,13 +1,13 @@
 // A cable column with a rope clipped to it, and what every lifter does there
 // before the rep: closing the clip, tugging, and taking one end in each hand.
 // Poses here have the lifter at the origin facing +z, the pulley ahead of them.
-import type { Object3D, Vector3 } from 'three';
+import { Quaternion, type Mesh, type Object3D, type Vector3 } from 'three';
 import { SIDES, V, both, toeDir, type Pose } from './figure';
 import { column, rope, sliding, snapClip } from './cables';
-import { group, type Gear, type Materials } from './gear';
+import { cyl, group, put, type Gear, type Materials } from './gear';
 import { arriving, type Hold } from './leg-machine';
 import { smooth } from './lesson';
-import { along } from './lesson-kit';
+import { along, flow } from './lesson-kit';
 import { pinned } from './weight-pin';
 
 export interface RopeStation {
@@ -17,14 +17,16 @@ export interface RopeStation {
   wound: number; length: number;
   /** Whether the knots are on the thumb side of the fists (1) or the little-finger side (-1). */
   knots: 1 | -1;
+  /** The peg on the side of the column where the rope waits until it is clipped on. */
+  peg: Vector3;
 }
 /** How far apart the two ends hang, to each side. */
 const APART = 0.035;
 /** How far ahead of the lifter's hips the pulley is while they work on the clip. */
 export const AHEAD = 0.37;
 const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
-/** Where an end hangs when nobody holds it. */
-export const hangsAt = (r: RopeStation, s: number) => r.pulley.clone().add(V(s * APART, -r.wound - Math.sqrt(r.length ** 2 - APART ** 2), 0));
+/** Where an end hangs when nobody holds it: under the clip, or under the rope's ring while that is somewhere else. */
+export const hangsAt = (r: RopeStation, s: number, ring = r.pulley.clone().add(V(0, -r.wound, 0))) => ring.clone().add(V(s * APART, -Math.sqrt(r.length ** 2 - APART ** 2), 0));
 /** The ring, for two ends here. */
 export function ringOf(r: RopeStation, left: Vector3, right: Vector3, up = 0): Vector3 {
   const mid = left.clone().lerp(right, 0.5);
@@ -40,10 +42,10 @@ export function holdingRope(r: RopeStation, p: Pose): Pose {
   }
   return p;
 }
-/** The same pose with the rope hanging from its pulley. `faces` is 1 when the lifter faces +z. */
+/** The same pose with the rope hanging from its clip, or from wherever its ring is (`at.eye`). `faces` is 1 when the lifter faces +z. */
 export function hangingRope(r: RopeStation, p: Pose, faces: 1 | -1, off = V(0, 0, 0)): Pose {
   p.at = { ...p.at, free: V(0, 0, 0) };
-  for (const [name, s] of [['left', 1], ['right', -1]] as const) { p.at[name] = hangsAt(r, s * faces).add(off); p.at[`${name} end`] = p.at[name].clone().add(V(0, -0.1, 0)); }
+  for (const [name, s] of [['left', 1], ['right', -1]] as const) { p.at[name] = hangsAt(r, s * faces, p.at.eye).add(off); p.at[`${name} end`] = p.at[name].clone().add(V(0, -0.1, 0)); }
   return p;
 }
 
@@ -52,7 +54,13 @@ export function ropeStation(m: Materials, r: RopeStation, foot: Vector3, height:
   const way = r.pulley.clone().sub(foot).setY(0);
   const col = column(m, foot, way, r.pulley.y, height);
   const line = rope(m);
+  // A little larger than life, with a bright gate, so that it reads on a phone. It opens toward the lifter.
   const { root: clip, gate } = snapClip(m);
+  clip.scale.setScalar(1.3);
+  (gate.children[0] as Mesh).material = m.line;
+  const turn = new Quaternion().setFromAxisAngle(V(0, 0, 1), way.z > 0 ? Math.PI : 0);
+  const side = Math.sign(r.peg.x - foot.x);
+  col.frame.add(put(cyl(0.008, 0.1, m.steel, 'x'), (r.peg.x - foot.x - side * 0.01) * Math.sign(way.z), r.peg.y, 0));
   const pin = pinned(m, col.frame, 1);
   const slide = slides ? sliding(m, col.frame, r.pulley.y, 1) : undefined;
   return {
@@ -62,11 +70,11 @@ export function ropeStation(m: Materials, r: RopeStation, foot: Vector3, height:
       col.pulley.y = r.pulley.y + up;
       slide?.(up, p.at!.knob?.x ?? 0);
       const ends = (['left', 'right'] as const).map((n) => ({ hand: p.at![n], way: p.at![`${n} end`].clone().sub(p.at![n]).normalize() }));
-      const ring = ringOf(r, p.at!.left, p.at!.right, up);
-      line.lay(ring, ends);
+      const ring = p.at!.eye ? r.pulley.clone().add(V(0, up - r.wound, 0)) : ringOf(r, p.at!.left, p.at!.right, up);
+      line.lay(p.at!.eye ?? ring, ends);
       const pull = col.pulley.clone().sub(ring).normalize();
       clip.position.copy(ring).addScaledVector(pull, 0.03);
-      clip.quaternion.setFromUnitVectors(V(0, 0, 1), pull);
+      clip.quaternion.setFromUnitVectors(V(0, 0, 1), pull).multiply(turn);
       gate.rotation.x = 0.75 * (1 - smooth(p.at!.clip?.x ?? 1));
       pin(p.at!.pin);
       const tie = ring.clone().addScaledVector(pull, 0.06);
@@ -82,19 +90,20 @@ export const STOOD = V(0, 0.908, 0);
 const AT_SIDE: Hold = { hand: V(0.29, 0.79, 0.06), pole: V(0.4, 0, -1), thumb: V(0, 0, 1), over: V(1, 0, 0) };
 const upright = (arm: Pose['arm'], head = 0): Pose => ({ hip: STOOD.clone(), pelvis: 0, chest: 0, head, arm, leg: both((s) => ({ ankle: V(s * 0.115, 0.08, -0.01), pole: V(0, 0, 1), toe: toeDir(s, 8) })), at: {} });
 const inFront = (v: Vector3) => v.setZ(AHEAD);
-/** The right hand swings the gate shut, takes the rope under its ring, tugs it and lets go. */
-export const CLIPPED = 2.1;
-export function clipping(r: RopeStation, t: number, faces: 1 | -1, lean = 0): { pose: Pose; clip: number } {
-  const ring = inFront(V(0, r.pulley.y - r.wound, 0));
-  const [tug] = along([[3.2, 0], [3.7, 1], [4.2, 0]], t);
-  const AT_CLIP: Hold = { hand: ring.clone().add(V(0.045, 0.02, -0.02)), pole: V(0.7, -1, -0.3), thumb: V(-0.3, 1, 0.1), over: V(1, 0.2, 0) };
-  const ON_ROPE: Hold = { hand: ring.clone().add(V(0.01, -0.1 - 0.03 * tug, 0)), pole: V(0.6, -1, -0.3), thumb: V(0, 1, 0.1), over: V(1, 0, 0) };
+/** The right hand brings the rope's ring up, in through the gate and down onto the clip; the gate snaps shut; then a tug, and the hand lets go. */
+export const CLIPPED = 1.75;
+export function clipping(r: RopeStation, t: number, lean = 0): { pose: Pose; clip: number } {
+  const seat = inFront(V(0, r.pulley.y - r.wound, 0));
+  const [back, up] = flow([[0.1, [-0.12, -0.42]], [1.1, [-0.055, 0.014]], [1.5, [0, 0.014]], [CLIPPED, [0, 0]]], t);
+  const [tug] = along([[2.7, 0], [3.1, 1], [3.5, 0]], t);
+  const eye = seat.clone().add(V(0, up, back));
+  const ON_ROPE: Hold = { hand: eye.clone().add(V(0.01, -0.1 - 0.03 * tug, 0)), pole: V(1, -0.5, -0.2), thumb: V(0, 1, -0.4).normalize(), over: V(1, 0, 0) };
   const pose = upright({
     L: arriving([[0, AT_SIDE, 0.5], [1, AT_SIDE, 0.5]], 0, 1, [0, 0, 0]),
-    R: arriving([[0.3, AT_SIDE, 0.5], [1.4, AT_CLIP, 0.5], [2.2, AT_CLIP, 0.2], [2.5, { ...ON_ROPE, hand: ON_ROPE.hand.clone().add(V(0.07, 0.01, -0.03)) }, 1], [3, ON_ROPE, 0], [4.3, ON_ROPE, 0], [4.55, { ...ON_ROPE, hand: ON_ROPE.hand.clone().add(V(0.07, -0.02, -0.04)) }, 1], [5.5, AT_SIDE, 0.5]], t, -1, [0, r.pulley.y > 1.8 ? 0.035 * smooth(part(t, 0.3, 1.4)) * (1 - smooth(part(t, 4.5, 5.5))) : 0, 0]),
+    R: arriving([[3.6, ON_ROPE, 0], [3.85, { ...ON_ROPE, hand: ON_ROPE.hand.clone().add(V(0.07, -0.02, -0.04)) }, 1], [4.7, AT_SIDE, 0.5]], t, -1, [0, r.pulley.y > 1.8 ? 0.035 * smooth(part(t, 0.1, 1.1)) * (1 - smooth(part(t, 3.8, 4.7))) : 0, 0]),
   }, lean);
-  pose.at = { tug: V(0, -0.03 * tug, 0) };
-  return { pose, clip: part(t, 1.6, CLIPPED) };
+  pose.at = t < CLIPPED ? { eye } : { tug: V(0, -0.03 * tug, 0) };
+  return { pose, clip: 1 - part(t, 1.05, 1.3) * (1 - part(t, 1.55, CLIPPED)) };
 }
 /** From the sides (0) to an end in each fist (1). */
 export function takingEnds(r: RopeStation, grip: Pick<Hold, 'pole' | 'thumb'>, u: number): { pose: Pose; has: boolean } {

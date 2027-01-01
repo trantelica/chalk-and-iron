@@ -223,7 +223,7 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     // The arms never get straight.
     'not-straight': { step: 'Extend', pose: (own, t) => own(1.3 * (1 - Math.exp(-t / 1.3))) },
     // The elbows drop forward with every rep.
-    'elbows-drop': { step: 'Your turn', pose: (own, t) => { const p = own(t); const d = Math.min(1, Math.max(0, (p.arm.L.hand.z + 0.072) / 0.45)); return holdingRope(OVERHEAD_ROPE, { ...extending(momentAt(overhead, t % repSeconds(overhead)).depth, 0, 30 * smooth(d)), at: { sat: V(0, 0, 0) } }); } },
+    'elbows-drop': { step: 'Your turn', pose: (own, t) => { const p = own(t); const d = Math.min(1, Math.max(0, (p.arm.L.hand.z + 0.072) / 0.45)); return holdingRope(OVERHEAD_ROPE, { ...extending(t < 2 * repSeconds(overhead) ? momentAt(overhead, t % repSeconds(overhead)).depth : 0, 0, 30 * smooth(d)), at: { sat: V(0, 0, 0) } }); } },
     // Let go with the weights still in the air.
     'floating': { step: 'Put it back', pose: (own, t, l) => lowRope(own, t, secondsOf(l, 'Put it back'), 1.6) },
   },

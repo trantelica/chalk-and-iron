@@ -6,12 +6,12 @@ import { shifted, smooth, type Lesson, type Mark } from '../lesson';
 import { along, flow, outer } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { KNEE, SIT, kneeling, lift as crunch } from '../lifts/cable-kneeling-crunch';
-import { AHEAD, STOOD, clipping, easedEnds, hangingRope, hangsAt, holdingRope, ropeStation, takingEnds, type RopeStation } from '../rope-station';
+import { AHEAD, CLIPPED, STOOD, clipping, easedEnds, hangingRope, hangsAt, holdingRope, ropeStation, takingEnds, type RopeStation } from '../rope-station';
 import { choosing } from '../weight-pin';
 
 const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 const COLUMN = V(0, 0, 1.12);
-const ROPE: RopeStation = { pulley: V(0, 2.02, 0.99), wound: 0.16, length: 0.38, knots: 1 };
+const ROPE: RopeStation = { pulley: V(0, 2.02, 0.99), wound: 0.16, length: 0.38, knots: 1, peg: V(-0.27, 1.45, COLUMN.z) };
 /** Where the lifter stands to reach the rope. */
 const NEAR = V(0, 0, ROPE.pulley.z - AHEAD);
 const held = (p: Pose): Pose => { const q = holdingRope(ROPE, p); q.at!.sat = V(0, 0, 0); return q; };
@@ -22,13 +22,13 @@ const rep = (d: number) => held(crunch.pose(d));
 
 // ---- first the pin, crouched in front of the stack
 const PIN = V(0, 0.52, COLUMN.z - 0.055);
-const picking = (t: number): Pose => { const p = choosing(t, PIN, 1); return hung(p); };
+const picking = (t: number): Pose => { const p = choosing(t, PIN, 1); p.at!.eye = ROPE.peg.clone(); return hung(p); };
 // ---- then the rope: the clip, and an end in each hand
 const GRIP: Pick<Hold, 'pole' | 'thumb'> = { pole: V(0.45, -1, -0.1), thumb: V(0, -0.35, -1).normalize() };
 function clipOn(t: number): Pose {
-  const { pose, clip } = clipping(ROPE, t, 1, -6);
-  const tug = pose.at!.tug.clone();
-  const p = hung(shifted(pose, NEAR), tug);
+  const { pose, clip } = clipping(ROPE, t, -6);
+  const tug = pose.at!.tug ?? V(0, 0, 0);
+  const p = hung(shifted({ ...pose, at: pose.at!.eye ? { eye: pose.at!.eye } : {} }, NEAR), tug);
   p.at = { ...p.at, clip: V(clip, 0, 0), tug };
   return p;
 }
@@ -104,7 +104,7 @@ const PAUSED = 'Paused to show you';
 const ANGLE: View = { ...crunch.view };
 const SIDE: View = { az: 90, el: 6, dist: 3.5, at: [0, 0.72, 0.15] };
 const WIDE: View = { az: 66, el: 11, dist: 5.2, at: [0, 1, 0.35] };
-const UP_CLOSE: View = { az: 112, el: 4, dist: 2, at: [0, 1.72, 0.86] };
+const UP_CLOSE: View = { az: 112, el: 4, dist: 1.5, at: [0, 1.8, 0.9] };
 /** Along the front of the body, from the hips to the ribs. */
 const front = (F: Frames): Vector3[] => [at(F.P, 0, 0.02, 0.13), at(F.P, 0, 0.14, 0.13), at(F.C, 0, 0.06, 0.135), at(F.C, 0, 0.16, 0.13)].map((v) => outer(v, 0.16));
 const thigh = (F: Frames): Mark[] => [{ line: [outer(F.SL.o, 0.24), outer(F.P.o, 0.24)] }, { line: [V(0.24, 0.02, SET.hip.z), V(0.24, 0.62, SET.hip.z)], dash: true }];
@@ -129,8 +129,8 @@ export const lesson: Lesson = {
     },
     {
       title: 'Clip on the rope', text: 'Use a high pulley. Clip on the rope, check the clip is closed, then tug.',
-      seconds: 6.2, still: 2.3, view: UP_CLOSE, then: { view: WIDE, from: 4.4 }, pose: clipOn,
-      marks: (_rig, t) => (t < 1.4 ? [{ dot: ROPE.pulley.clone(), label: 'High pulley', side: 1, dy: -40 }] : t > 2.1 && t < 3.2 ? [{ dot: V(0, ROPE.pulley.y - ROPE.wound + 0.03, ROPE.pulley.z), label: 'Clip closed', side: 1, dy: -50 }] : []),
+      seconds: 6.2, still: 2.2, view: UP_CLOSE, then: { view: WIDE, from: 4.4 }, pose: clipOn,
+      marks: (_rig, t) => (t < 1.1 ? [{ dot: ROPE.pulley.clone(), label: 'High pulley', side: 1, dy: -40 }] : t > CLIPPED && t < 2.9 ? [{ dot: V(0, ROPE.pulley.y - ROPE.wound + 0.03, ROPE.pulley.z), label: 'Clip closed', side: 1, dy: -50 }] : []),
     },
     {
       title: 'Take the rope', text: 'Hold one end in each hand, palms facing each other. Thumbs around, next to the knots.',
@@ -164,13 +164,13 @@ export const lesson: Lesson = {
       marks: (rig) => thigh(rig.F),
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Let the rope lift your chest slowly until your back is long. Go lighter next time.',
+      title: 'If you get stuck', text: 'Can’t finish? Keep hold and slowly uncurl. Use less weight next time.',
       seconds: 6, still: 1.9, view: ANGLE, pose: stuck, badge: (t) => (t > 1.1 && t < 2.4 ? 'Stuck' : null),
     },
     {
       title: 'Put it back', text: 'Keep hold. One foot forward, stand up and step to the machine. Let go only when the weights rest.',
       seconds: STANDS + 2.1, still: 3, view: WIDE, pose: putBack,
-      marks: (_rig, t) => (t > STANDS && t < STANDS + 1.4 ? [{ dot: V(0.15, 0.6, COLUMN.z), label: 'Weights down', side: 1, dy: 60 }] : []),
+      marks: (_rig, t) => (t > STANDS && t < STANDS + 1.4 ? [{ dot: V(0.14, 0.495, COLUMN.z - 0.055), label: 'Weights down', side: 1, dy: 60 }] : []),
     },
     {
       title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain in your back or neck.',

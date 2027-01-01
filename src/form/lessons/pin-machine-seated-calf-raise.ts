@@ -89,12 +89,12 @@ const placing = (t: number) => sitting(along([[2.8, 0], [4.4, REST]], t)[0], onT
 const letGo = (from: Hold, to: Hold, u: number, s: 1 | -1) => arriving([[0, from, 0], [0.2, { ...from, hand: from.hand.clone().add(V(0.05, 0.05, -0.05)) }, 1], [1, to, 1]], u, s, [0, 0, lerp(0.02, 0.015, u)]);
 /** Knob out, pad down onto the thighs, knob in, and a pull to check. */
 function setting(t: number): Pose {
-  const [out, up, tug] = along([[1.5, 0, 1, 0], [1.9, 1, 1, 0], [2.2, 1, 1, 0], [3.5, 1, 0, 0], [3.7, 1, 0, 0], [4.1, 0, 0, 0], [4.5, 0, 0, 0], [5, 0, 0, 1], [5.5, 0, 0, 0]], t);
+  const [out, up, tug] = along([[1.5, 0, 1, 0], [1.9, 1, 1, 0], [2.2, 1, 1, 0], [3.5, 1, 0, 0], [3.7, 1, 0, 0], [4.1, 0, 0, 0], [4.8, 0, 0, 0], [5.2, 0, 0, 1], [5.6, 0, 0, 0.2], [6, 0, 0, 1], [6.5, 0, 0, 0]], t);
   const u = part(t, 0.2, 1.3);
   const reach = (to: Hold, s: 1 | -1) => arriving([[0, THIGH, 1], [0.8, { ...to, hand: to.hand.clone().add(V(0.05, 0.05, -0.05)) }, 1], [1, to, 0]], u, s, [0, 0, 0.02]);
   // The knob is let go once it is home, so that it can be seen.
   const gone = part(t, 4.1, 4.9);
-  return sitting(REST, { L: reach(topGrip(PAD_UP * up), 1), R: gone > 0 ? letGo(atKnob(0), THIGH, gone, -1) : reach(atKnob(out), -1) }, PAD_UP * up, KNOB_OUT * out, LEAN - 3 * tug);
+  return sitting(REST, { L: reach(topGrip(PAD_UP * up), 1), R: gone > 0 ? letGo(atKnob(0), THIGH, gone, -1) : reach(atKnob(out), -1) }, PAD_UP * up, KNOB_OUT * out, LEAN - 7 * tug);
 }
 /** From the post, and the knob or the thigh, (0) to the handles (1). */
 function toHandles(u: number, right: Hold): Pose {
@@ -132,6 +132,10 @@ const heels = (F: Frames, by: number): Mark[] => SIDES.map(([k, s]) => { const f
 const trunk = (F: Frames): Mark => ({ line: [outer(F.P.o, 0.22), outer(at(F.C, 0, 0.27, 0), 0.22)] });
 const EDGE: Mark = { line: [V(-0.25, STEP, 0.203), V(0.25, STEP, 0.203)], dash: true };
 const STACK = V(0.15, 0.6, 1.1);
+/** Where the lifted plates come down on the rest. */
+const GAP = V(0.14, 0.495, 1.045);
+/** Around the part of the shoe that the step holds up. */
+const underfoot = (F: Frames): Mark[] => SIDES.map(([k]) => ({ line: [[-0.05, 0.095], [0.05, 0.095], [0.045, 0.17], [-0.045, 0.17], [-0.05, 0.095]].map(([x, z]) => at(F[`F${k}`], x, -0.01, z)) }));
 
 export const lesson: Lesson = {
   name: raise.name,
@@ -165,23 +169,23 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 3.1 ? [{ dot: PIN.clone().add(V(0.02, 0, 0.03)), label: 'All the way in', side: 1, dy: -60 }] : []),
     },
     {
-      title: 'Sit down', text: 'Start with the pad raised. Sit, then swing your legs in under it, one at a time.',
+      title: 'Sit down', text: 'Pad low? Pull the knob and lift it. Sit, then swing your legs in, one at a time.',
       seconds: 6, still: 3.4, view: { az: 52, el: 16, dist: 4.1, at: [0.08, 0.72, 0.1] }, pose: entering,
-      marks: (_rig, t) => (t < 1.9 ? [{ dot: padAt(DOWN).add(V(0.1, PAD_UP, 0)), label: 'Pad raised', side: -1, dy: -60 }] : []),
+      marks: (_rig, t) => (t < 1.9 ? [{ dot: padAt(DOWN).add(V(0.1, PAD_UP, 0)), label: 'Raised, locked', side: -1, dy: -60 }] : []),
     },
     {
       title: 'Place your feet', text: 'Balls of your feet on the step, hip-width apart, toes forward. Now let your heels sink.',
-      seconds: 5.6, still: 2, view: { ...CLOSE, az: 112, el: 16 }, pose: placing,
-      marks: (rig, t) => (t > 0.5 && t < 2.8 ? [EDGE, { dot: at(rig.F.FL, 0.045, -0.05, 0.1), label: 'Ball on the step', side: -1, dy: -56 }, { dot: at(rig.F.FL, 0.03, -0.04, -0.06), label: 'Heel free', side: 1, dy: 40 }] : t < 4.4 ? heels(rig.F, -0.09) : []),
+      seconds: 5.6, still: 2, view: { ...CLOSE, az: 62, el: 30 }, pose: placing,
+      marks: (rig, t) => (t > 0.5 && t < 2.8 ? [EDGE, ...underfoot(rig.F), { dot: at(rig.F.FL, 0.045, -0.02, 0.12), label: 'Ball on the step', side: -1, dy: 60 }, { dot: at(rig.F.FL, 0.03, -0.04, -0.06), label: 'Heel free', side: 1, dy: 40 }] : t < 4.4 ? heels(rig.F, -0.09) : []),
     },
     {
-      title: 'Set the pad', text: 'Pull the knob. Lower the pad until it’s snug, just above your knees. Let it lock, then pull to check.',
+      title: 'Set the pad', text: 'Hold the pad and pull the knob. Lower it snugly above your knees. Let it lock, then tug the pad up.',
       seconds: 6.8, still: 4.4, view: PADS, pose: setting,
-      marks: (rig, t) => (t > 1.3 && t < 2.1 ? [{ dot: onArm(KNOB, DOWN), label: 'Pull the knob', side: -1, dy: -60 }] : t > 2.2 && t < 3.5 ? [{ arrow: [onArm(V(-0.16, 0.16, -REACH), DOWN), onArm(V(-0.16, 0.04, -REACH), DOWN)] }] : t > 4.5 ? [{ dot: onArm(KNOB, DOWN), label: 'Locked', side: -1, dy: -60 }, { dot: at(rig.F.TR, 0.05, 0.37, 0.05), label: 'Above your knees', side: 1, dy: 60 }] : []),
+      marks: (rig, t) => (t > 1.3 && t < 2.1 ? [{ dot: onArm(KNOB, DOWN), label: 'Pull the knob', side: -1, dy: -60 }] : t > 2.2 && t < 3.5 ? [{ arrow: [onArm(V(-0.16, 0.16, -REACH), DOWN), onArm(V(-0.16, 0.04, -REACH), DOWN)] }] : t > 4.5 ? [...(t > 4.9 && t < 6.5 ? [{ arrow: [onArm(GRIP, DOWN).add(V(0, 0.05, 0)), onArm(GRIP, DOWN).add(V(0, 0.17, 0))] as [Vector3, Vector3] }] : []), { dot: onArm(KNOB, DOWN), label: 'Locked', side: -1, dy: -60 }, { dot: at(rig.F.TR, 0.05, 0.37, 0.05), label: 'Above your knees', side: 1, dy: 60 }] : []),
     },
     {
-      title: 'Lift the weight', text: 'Hold the handles. Raise your heels to lift the weight. Swing the safety stop away, if there is one.',
-      seconds: 6.2, still: 4, view: ANGLE, pose: taking,
+      title: 'Lift the weight', text: 'Hold the handles, then raise your heels to lift the weight. Has yours a safety stop? Ask how it works.',
+      seconds: 6.4, still: 4, view: ANGLE, pose: taking,
       marks: (rig, t) => (t > 2.1 && t < 3.6 ? [...heels(rig.F, 0.1), { arrow: [STACK.clone(), STACK.clone().add(V(0, 0.12, 0))] }] : []),
     },
     {
@@ -190,9 +194,9 @@ export const lesson: Lesson = {
       marks: (rig, t) => [EDGE, ...(t > 0.2 && t < 2.5 ? heels(rig.F, -0.09) : t > 2.9 ? [{ dot: at(rig.F.SL, 0.05, 0.25, -0.06), label: 'Mild stretch', side: 1 as const, dy: -40 }] : [])],
     },
     {
-      title: 'Raise', text: 'Breathe out. Push through the balls of your feet and lift your heels high. Let your calves do it, not your arms.',
-      seconds: 7.2, still: 3.8, view: CLOSE, then: { view: SIDE, from: 4.6 }, pose: raising, caption: (t) => (t > 2.2 ? PAUSED : ''),
-      marks: (rig, t) => [EDGE, ...(t > 0.3 && t < 2 ? heels(rig.F, 0.11) : t > 2.6 && t < 4.6 ? [{ dot: at(rig.F.SL, 0.05, 0.2, -0.065), label: 'Calves', side: 1 as const, dy: -40 }] : [])],
+      title: 'Raise', text: 'Breathe out. Push through the balls of your feet and lift your heels high. Don’t pull with your arms.',
+      seconds: 5.9, still: 3.2, view: CLOSE, then: { view: SIDE, from: 3.8 }, pose: raising, caption: (t) => (t > 2.2 ? PAUSED : ''),
+      marks: (rig, t) => [EDGE, ...(t > 0.3 && t < 2 ? heels(rig.F, 0.11) : t > 2.3 && t < 3.8 ? [{ dot: at(rig.F.SL, 0.05, 0.2, -0.065), label: 'Calves', side: 1 as const, dy: -40 }] : [])],
     },
     {
       title: 'Rocking back', text: 'Don’t pull on the handles or rock back. Sit tall and still. If you can’t, use less weight.',
@@ -201,9 +205,9 @@ export const lesson: Lesson = {
       marks: (rig) => [trunk(rig.F)],
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Lower your heels slowly until the weights rest. Use less weight next time.',
-      seconds: 5.4, still: 1.8, view: ANGLE, pose: stuck, badge: (t) => (t > 1 && t < 2.3 ? 'Stuck' : null),
-      marks: (_rig, t) => (t > 3.9 ? [{ dot: STACK.clone(), label: 'Weights down', side: 1, dy: -50 }] : []),
+      title: 'If you get stuck', text: 'Can’t finish? Slowly lower your heels until the weights rest. If you can’t, stay seated and call for help.',
+      seconds: 5.9, still: 1.8, view: ANGLE, pose: stuck, badge: (t) => (t > 1 && t < 2.3 ? 'Stuck' : null),
+      marks: (_rig, t) => (t > 3.9 ? [{ dot: GAP.clone(), label: 'Weights down', side: 1, dy: -50 }] : []),
     },
     {
       title: 'Get out', text: 'With the weights resting, pull the knob and raise the pad. Let it lock. Then bring your legs out and stand up.',

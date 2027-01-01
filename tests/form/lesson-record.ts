@@ -240,7 +240,8 @@ export function lessonProblems(l: Lesson): string[] {
       if (rope) {
         const up = p.at!.raised?.y ?? 0;
         const off = (p.at!.tug ?? V(0, 0, 0)).clone().add(V(0, up, 0));
-        const home = (name: string) => Math.min(...[1, -1].map((s) => p.at![name].distanceTo(hangsAt(rope, s).add(off)))) < 0.001;
+        const home = (name: string) => Math.min(...[1, -1].map((s) => p.at![name].distanceTo(hangsAt(rope, s, p.at!.eye).add(p.at!.eye ? V(0, 0, 0) : off)))) < 0.001;
+        if (p.at!.eye && p.at!.eye.distanceTo(rope.peg) > 0.001 && p.at!.eye.distanceTo(p.arm.R.hand) > 0.102) says('nobody holds the rope before it is clipped on');
         for (const [k, name] of [['L', 'left'], ['R', 'right']] as const) {
           if (!home(name) && p.arm[k].hand.distanceTo(p.at![name]) > 0.003) says('a hand is off the rope before the weights rest');
           if (!home(name) && up > 0.001) says('the pulley moves with the weight up');
@@ -249,7 +250,7 @@ export function lessonProblems(l: Lesson): string[] {
           for (const far of g.toes ? [] : [-0.055, 0.05, 0.11, 0.17]) if (g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08).addScaledVector(g.toe, far).y < -0.002) says('a foot goes through the floor');
         }
         const ring = ringOf(rope, p.at!.left, p.at!.right, up);
-        if (rope.pulley.clone().add(V(0, up, 0)).distanceTo(ring) < rope.wound - 0.002) says('the rope goes slack');
+        if (!p.at!.eye && rope.pulley.clone().add(V(0, up, 0)).distanceTo(ring) < rope.wound - 0.002) says('the rope goes slack');
       }
       if (lap) {
         const turn = Math.asin((p.at!.pad.y - lap.pivot.y) / lap.reach);
