@@ -184,7 +184,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 8. Three more, asked for on 31 Dec: close-grip bench press 90 seconds, dumbbell skull crusher 88, hanging knee raise 90. All three passed the review in two rounds. Step DO passed and Nate opened them to everyone the same day.
 9. Three more, asked for on 31 Dec: cable seated row 90 seconds, dumbbell one-arm row 90, standing calf raise 89. Two passed the review in two rounds and the one-arm row in three. Step DP passed and Nate opened them to everyone the same day.
 10. Three more, asked for on 31 Dec: leg extension 87 seconds, seated leg curl 89, cable fly 85. All three passed the review in three rounds. Step DQ passed and Nate opened them to everyone the same day.
-11. Three more, asked for on 31 Dec: seated calf raise 86 seconds, kneeling crunch 86, overhead triceps extension 85. All three passed the review in two rounds. Open to the admin until step DR passes and Nate says yes.
+11. Three more, asked for on 31 Dec: seated calf raise 86 seconds, kneeling crunch 86, overhead triceps extension 85. All three passed the review in two rounds. Step DR passed and Nate opened them to everyone the same day.
 
 **What the sample taught**
 
