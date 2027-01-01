@@ -1,7 +1,7 @@
 import type { Vector3 } from 'three';
 import { SIDES, V, at, both, lerp, rad, type Frames, type Leg, type Pose } from '../figure';
 import { box, cyl, group, put, type Gear, type Materials } from '../gear';
-import { arriving, legMachine, lifterOn, pinOf, rollerAt, type Hold, type LegMachine } from '../leg-machine';
+import { SIDEWAYS, arriving, legMachine, lifterOn, lineUp, pinOf, rollerAt, sittingDown, turnedOnSeat, type Hold, type LegMachine } from '../leg-machine';
 import { smooth, type Lesson, type Mark } from '../lesson';
 import { along, flow, outer } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
@@ -13,7 +13,7 @@ const HIP = legSeat(0.6);
 /** The shin's angle with the weights down, and at each end of a rep: the weights never touch down between reps. */
 const REST = 82;
 const [LONG, BENT] = [75, -6];
-const MACHINE: LegMachine = { hip: HIP, grip: V(0.29, 0, 0.1), down: 0.31, front: -0.091, tie: 150, rest: REST };
+const MACHINE: LegMachine = { hip: HIP, grip: V(0.29, 0, 0.1), down: 0.335, front: -0.091, tie: 150, rest: REST };
 const me = lifterOn(MACHINE);
 
 // ---- the thigh pad: it swings on a pin at the right, straight up (1) or down across the thighs (0), and a knob locks it
@@ -60,7 +60,15 @@ function seated(l: number, r: number, lean = -12, hands = 1): Pose {
   return p;
 }
 const { THIGH, OVER, BESIDE, ON } = me.holds;
-const entering = (t: number) => seated(smooth(part(t, 0.5, 3)), smooth(part(t, 3.3, 5.8)), -12, 1);
+/** Down onto the seat from its front left corner, round to the front, then the legs. */
+const SAT = 2.8;
+const ROUND = 4;
+const IN = 9;
+function entering(t: number): Pose {
+  if (t < SAT) return sittingDown(part(t, 0.4, SAT), HIP, seated(0, 0, -2, 0));
+  if (t < ROUND + 1) return turnedOnSeat(seated(smooth(part(t, ROUND + 0.5, 6.7)), 0, lerp(-2, -12, smooth(part(t, SAT + 0.4, ROUND + 0.5))), part(t, SAT + 0.6, ROUND + 1)), HIP, SIDEWAYS * (1 - smooth(part(t, SAT, ROUND))));
+  return seated(smooth(part(t, ROUND + 0.5, 6.7)), smooth(part(t, 6.8, IN)), -12, 1);
+}
 /** The left hand brings the pad down, the right pushes the knob in, and both go to the handles. */
 const DOWN = 2.75;
 const LOCKED = 3.6;
@@ -82,17 +90,17 @@ function closing(t: number): Pose {
 }
 const IN_PLACE = () => me.sitting(both((s) => levelLeg(HIP, s, REST)));
 const rep = (d: number) => me.at(lerp(LONG, BENT, d));
-/** The weights down first, then the knob out and the pad up. */
-const SET = 1.5;
-const OPENED = SET + CLOSED;
-const OUT = OPENED + 4;
+/** A look at the weights at rest, then the knob out and the pad up, and out the way the lifter came in. */
+const LOOK = 0.7;
+const OPENED = LOOK + 4.75;
+const QUICKER = 1.47;
 function leaving(t: number): Pose {
-  if (t < SET) return me.at(along([[0.3, LONG], [SET - 0.2, REST]], t)[0]);
-  return t < OPENED ? closing(OPENED - t) : seated(1 - smooth(part(t, OPENED + 2, OUT)), 1 - smooth(part(t, OPENED, OPENED + 2)), -12, 1);
+  if (t < LOOK) return closing(CLOSED);
+  return t < OPENED ? closing(CLOSED * (1 - part(t, LOOK, OPENED))) : entering(IN - QUICKER * (t - OPENED));
 }
 /** The back arches and the hips slide forward with the pull; then a clean rep. */
 function arching(t: number): Pose {
-  const [d, much] = along([[0.3, 0, 0], [1.5, 1, 1], [1.9, 1, 1], [3, 0, 0], [3.6, 0, 0], [5.1, 1, 0], [5.4, 1, 0], [7.6, 0, 0]], t);
+  const [d, much] = along([[0.3, 0, 0], [1.5, 1, 1], [1.9, 1, 1], [2.9, 0, 0], [3.2, 0, 0], [4.6, 1, 0], [4.9, 1, 0], [7.6, 0, 0]], t);
   const p = rep(d);
   if (much) { p.pelvis += 20 * much; p.chest -= 8 * much; p.head += 4 * much; for (const [k, s] of SIDES) { p.arm[k].elbow = undefined; p.arm[k].pole = V(s * 0.5, 0, -1); } }
   return p;
@@ -105,10 +113,10 @@ const turn = (t: number) => (t < once * 2 ? rep(momentAt(curl, t % once).depth) 
 const PAUSED = 'Paused to show you';
 const ANGLE: View = { ...curl.view };
 const SIDE: View = { az: 90, el: 6, dist: 3.9, at: [0, 0.74, 0.1] };
-const LEGS: View = { az: 84, el: 4, dist: 2.5, at: [0, 0.62, 0.32] };
 const KNEE = V(0, HIP.y, HIP.z + 0.42);
 const path = (F: Frames, by: number): Mark[] => SIDES.map(([k]) => { const f = F[`F${k}`]; const from = at(f, 0, 0, 0.03); return { arrow: [from, from.clone().addScaledVector(f.z, by)] }; });
-const across = (v: Vector3): Mark => ({ line: [v.clone().setX(0.24), v.clone().setX(-0.3)], dash: true });
+/** Wide enough for the lifter standing beside the machine. */
+const IN_VIEW: View = { az: 28, el: 10, dist: 5, at: [0.1, 0.9, 0.05] };
 
 export const lesson: Lesson = {
   name: curl.name,
@@ -116,56 +124,56 @@ export const lesson: Lesson = {
   rests: { legs: MACHINE },
   steps: [
     {
-      title: 'Choose a light weight', text: 'Start light. Push the pin all the way in, under a light plate.',
+      title: 'Choose a light weight', text: 'Start light. With the weights resting, push the pin all the way in.',
       seconds: 5, still: 4.6, view: { az: 205, el: 15, dist: 2.3, at: [-0.5, 0.6, -0.85] }, pose: me.picking,
       marks: (_rig, t) => (t > 3.1 ? [{ dot: pinOf(HIP).add(V(0.02, 0, -0.03)), label: 'All the way in', side: 1, dy: -60 }] : []),
     },
     {
       title: 'Set the back pad', text: 'Move the back pad so your knees will line up with the machine’s hinge. Make sure it locks.',
       seconds: 5.8, still: 4.2, view: { az: 140, el: 22, dist: 2.9, at: [0.25, 0.68, -0.4] }, pose: me.setting,
-      marks: (_rig, t) => (t > 3.5 ? [{ dot: me.locked.clone(), label: 'Locked', side: 1, dy: 50 }] : t > 1.2 && t < 3 ? [{ arrow: [V(0.2, 1.34, HIP.z - 0.36), V(0.2, 1.34, HIP.z - 0.2)] }] : []),
+      marks: (_rig, t) => (t > 3.5 ? [{ dot: me.locked.clone(), label: 'Locked', side: 1, dy: 50 }] : t < 1.1 ? [{ dot: me.locked.clone().add(V(0, 0, -0.09)), label: 'Pull the knob', side: 1, dy: 50 }] : t > 1.2 && t < 3 ? [{ arrow: [V(0.2, 1.34, HIP.z - 0.36), V(0.2, 1.34, HIP.z - 0.2)] }] : []),
     },
     {
-      title: 'Get in', text: 'Sit down with the thigh pad up out of the way. Lift one leg at a time over the roller.',
-      seconds: 6.4, still: 2.2, view: { ...ANGLE, az: 64 }, pose: entering,
+      title: 'Get in', text: 'Swing the thigh pad up if it’s down. Sit down, turn to the front and lift one leg at a time over the roller.',
+      seconds: IN + 0.2, still: 5.9, view: IN_VIEW, then: { view: { ...ANGLE, az: 64 }, from: 3.2 }, pose: entering,
     },
     {
-      title: 'Check your legs', text: 'Your knees line up with the hinge. The roller sits behind your lower calves. If not, adjust the machine.',
-      seconds: 6.2, still: 2, view: { az: 318, el: 16, dist: 2.7, at: [-0.05, 0.62, 0.2] }, then: { view: LEGS, from: 3 }, pose: () => seated(1, 1, -12, 1),
-      marks: (_rig, t) => (t < 3.2 ? [across(KNEE), { dot: KNEE.clone().setX(-0.3), label: 'Hinge', side: -1, dy: 56 }] : t > 4 ? [{ dot: rollerAt(MACHINE, REST).setX(0.2), label: 'Behind your calves', side: 1, dy: 60 }] : []),
+      title: 'Check your legs', text: 'Line up your knees with the hinge. If they don’t match, move the back pad and check again.',
+      seconds: 6.2, still: 1.6, view: { az: 322, el: 16, dist: 2.7, at: [-0.05, 0.62, 0.2] }, then: { view: { az: 273, el: 2, dist: 2.7, at: [0, 0.68, 0.28] }, from: 1.9 }, pose: () => seated(1, 1, -12, 1),
+      marks: (_rig, t) => (t < 4 ? lineUp(KNEE) : [{ dot: rollerAt(MACHINE, REST).setX(-0.22), label: 'Just above your ankles', side: -1, dy: 60 }]),
     },
     {
       title: 'Lower the thigh pad', text: 'Bring it down until it’s snug just above your knees. Lock it, then sit back and hold the handles.',
       seconds: 6, still: 4, view: { az: 30, el: 20, dist: 3, at: [0, 0.86, 0] }, pose: closing,
-      marks: (_rig, t) => (t > LOCKED - 0.1 && t < CLOSED ? [{ dot: HINGE.clone().add(V(KNOB.x, 0, 0.06)), label: 'Locked', side: 1, dy: -70 }] : []),
+      marks: (_rig, t) => (t > 2.9 && t < LOCKED - 0.1 ? [{ ring: HINGE.clone().add(V(KNOB.x, 0, 0.06)), r: 0.05 }] : t >= LOCKED - 0.1 && t < CLOSED ? [{ dot: HINGE.clone().add(V(KNOB.x, 0, 0.06)), label: 'Locked', side: 1, dy: -70 }] : []),
     },
     {
       title: 'Curl', text: 'Breathe out. Pull the roller down and back until your knees are bent about square. Hold briefly.',
-      seconds: 6.4, still: 4.6, view: SIDE, pose: (t) => me.at(along([[0.3, REST], [0.9, LONG], [2.5, BENT]], t)[0]), caption: (t) => (t > 3 ? PAUSED : ''),
-      marks: (rig, t) => (t > 0.5 && t < 2.3 ? path(rig.F, -0.2) : t > 3 ? [{ line: [outer(rig.F.TL.o, 0.2), outer(rig.F.SL.o, 0.2), outer(rig.F.FL.o, 0.2)] }] : []),
+      seconds: 5.6, still: 4.6, view: SIDE, pose: (t) => me.at(along([[0.3, REST], [0.9, LONG], [2.5, BENT]], t)[0]), caption: (t) => (t > 2.5 ? PAUSED : ''),
+      marks: (rig, t) => (t > 0.5 && t < 2.3 ? path(rig.F, -0.2) : t > 2.7 ? [{ line: [outer(rig.F.TL.o, 0.2), outer(rig.F.SL.o, 0.2), outer(rig.F.FL.o, 0.2)] }, { dot: outer(rig.F.TL.o.clone().lerp(rig.F.SL.o, 0.55).add(V(0, -0.05, 0)), 0.16), label: 'Back of your thighs', side: -1, dy: 64 }] : []),
     },
     {
-      title: 'Return', text: 'Breathe in. Take two to three seconds, until your legs are almost straight. Don’t let the weight pull them up.',
-      seconds: 6.6, still: 4, view: SIDE, pose: (t) => rep(along([[0.4, 1], [2.9, 0]], t)[0]),
+      title: 'Return', text: 'Breathe in. Let your legs rise for two to three seconds, until they’re almost straight.',
+      seconds: 5, still: 4, view: SIDE, pose: (t) => rep(along([[0.4, 1], [2.9, 0]], t)[0]), caption: (t) => (t < 0.45 ? PAUSED : ''),
       marks: (rig, t) => (t > 0.5 && t < 2.6 ? path(rig.F, 0.2) : t > 3.1 ? [{ dot: outer(rig.F.SL.o, 0.18), label: 'Almost straight', side: -1, dy: 56 }] : []),
     },
     {
       title: 'Arching your back', text: 'Don’t arch your back to pull harder. Keep your hips and back on the pads. If you can’t, use less weight.',
       seconds: 7.8, still: 1.7, view: SIDE, pose: arching,
-      badge: (t) => (t > 0.5 && t < 3.1 ? 'Mistake' : t > 3.5 ? 'Correct' : null),
+      badge: (t) => (t > 0.5 && t < 3 ? 'Mistake' : t > 3.2 ? 'Correct' : null),
       marks: (rig, t) => [{ line: [outer(rig.F.P.o, 0.24), outer(rig.F.C.o, 0.24), outer(at(rig.F.C, 0, 0.27, 0), 0.24)] }, { ring: outer(rig.F.C.o, 0.24), r: 0.09, bad: t < 3.1 }],
     },
     {
-      title: 'Get out', text: 'Let the weights rest first. Then unlock the pad, lift it, and take your legs off one at a time.',
-      seconds: OUT, still: 1.4, view: { ...ANGLE, az: -38, dist: 4.1 }, then: { view: { ...ANGLE, az: 30 }, from: 1.8 }, pose: leaving,
-      marks: (_rig, t) => (t > 0.9 && t < 2.1 ? [{ dot: V(-0.64, 0.64, HIP.z - 0.44), label: 'Weights down first', side: 1, dy: 96 }] : []),
+      title: 'If you get stuck', text: 'Can’t finish? Let your legs rise slowly, then go lighter. If it hurts, rest the weights and stop.',
+      seconds: 5.6, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1.1 && t < 2.3 ? 'Stuck' : null),
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Let your legs rise slowly until the weights rest. Use less weight next time.',
-      seconds: 5.8, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1.1 && t < 2.3 ? 'Stuck' : null),
+      title: 'Get out', text: 'Check that the weights rest. Unlock the pad and lift it. Take your legs off one at a time, turn and stand up.',
+      seconds: OPENED + IN / QUICKER, still: 0.6, view: { ...ANGLE, az: -38, dist: 4.1 }, then: { view: IN_VIEW, from: 1.2 }, pose: leaving,
+      marks: (_rig, t) => (t < 1.3 ? [{ dot: V(-0.64, 0.64, HIP.z - 0.44), label: 'Weights down first', side: 1, dy: 96 }] : []),
     },
     {
-      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain behind your knees or in your thighs.',
+      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain.',
       seconds: once * 2 + 2, still: 1.8, view: ANGLE, pose: turn,
       caption: (t) => { if (t >= once * 2) return 'Finished? Let the weights rest'; const p = curl.phases[momentAt(curl, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

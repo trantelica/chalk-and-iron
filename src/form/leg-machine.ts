@@ -4,7 +4,7 @@
 import type { Vector3 } from 'three';
 import { V, both, lerp, rad, toeDir, type Arm, type Leg, type Pose, type Side } from './figure';
 import { box, cyl, group, put, type Gear, type Materials } from './gear';
-import { shifted } from './lesson';
+import { shifted, type Mark } from './lesson';
 import { along, flow, moving } from './lesson-kit';
 import { legArm, legChair, legSitting, levelLeg } from './sit';
 import { CROUCHED, NOBODY, choosing, faced, pinned } from './weight-pin';
@@ -106,6 +106,38 @@ export function lifterOn(g: LegMachine) {
   };
   return { at, sitting, arms, resting, picking, setting, locked, holds: { ON, BESIDE, OVER, THIGH } };
 }
+/** How far round to the left the lifter sits down, in front of the left handle and clear of the roller. */
+export const SIDEWAYS = 34;
+/** From standing at the front left corner of the seat (0) to sitting on it turned to the left (1). `sits` is that sitting pose. */
+export function sittingDown(u: number, hip: Vector3, sits: Pose): Pose {
+  const end = turnedOnSeat(sits, hip, SIDEWAYS);
+  if (u >= 1) return end;
+  const [x, y, z, lean, hands] = flow([[0, [0.41, 0.9, 0.25, 2, 0]], [0.3, [0.33, 0.83, 0.2, 18, 0.35]], [0.62, [0.14, hip.y + 0.03, 0.03, 16, 0.8]], [1, [hip.x, hip.y, hip.z, sits.chest, 1]]], u);
+  const own: Pose = { ...sits, hip: hip.clone(), pelvis: lean, chest: lean, head: -lean / 3, leg: both((s) => levelLeg(hip, s, 0)), at: undefined };
+  const side = V(0.3, -0.1, 0.03);
+  own.arm = both((s) => {
+    const thigh: Hold = { hand: V(0.1, 0.1, 0.2), pole: V(0.7, 0.1, -1), thumb: V(-1, 0.1, 0.35), over: V(0, 1, 0.1) };
+    const a = arriving([[0, { hand: side, pole: V(0.4, 0, -1), thumb: V(0, 0, 1), over: V(1, 0, 0) }, 0.5], [1, thigh, 1]], hands, s);
+    a.hand.add(hip);
+    return a;
+  });
+  const p = turnedOnSeat(own, hip, SIDEWAYS);
+  shifted(p, V(x, y, z).sub(hip));
+  const [ahead, left] = [V(Math.sin(rad(SIDEWAYS)), 0, Math.cos(rad(SIDEWAYS))), V(Math.cos(rad(SIDEWAYS)), 0, -Math.sin(rad(SIDEWAYS)))];
+  p.leg = both((s, k) => {
+    const from = V(0.41, 0.08, 0.25).addScaledVector(left, 0.1 * s);
+    const to = end.leg[k];
+    // Each foot leaves the floor once the seat holds the lifter; the right one comes in past the free end of the roller.
+    const lifts = s > 0 ? 0.6 : 0.66;
+    const mid = from.clone().lerp(to.ankle, 0.5).add(s > 0 ? V(0, 0.02, 0) : V(0.09, -0.02, -0.05));
+    const n = flow([[lifts, [...from.toArray(), ...ahead.toArray(), 0, 1, 0]], [(1 + lifts) / 2, [...mid.toArray(), ...ahead.clone().lerp(to.toe, 0.5).toArray(), ...V(0, 1, 0).lerp(to.sole!, 0.5).toArray()]], [1, [...to.ankle.toArray(), ...to.toe.toArray(), ...to.sole!.toArray()]]], u);
+    return { ankle: V(n[0], n[1], n[2]), toe: V(n[3], n[4], n[5]).normalize(), sole: V(n[6], n[7], n[8]).normalize(), pole: ahead.clone().add(V(0, 0.4, 0)) };
+  });
+  p.at = sits.at;
+  return p;
+}
+/** The machine's hinge, the outside of the knee beside it, and the line both knees and the hinge should be on. Seen from the side the two spots become one. */
+export const lineUp = (knee: Vector3): Mark[] => [{ line: [knee.clone().setX(0.24), knee.clone().setX(-0.3)], dash: true }, { dot: knee.clone().setX(-0.3), label: 'Hinge', side: -1, dy: 84 }, { dot: knee.clone().setX(-0.17), label: 'Knee', side: 1, dy: -70 }];
 /** Turned to the left about the seat by this many degrees. */
 export function turnedOnSeat(p: Pose, hip: Vector3, degrees: number): Pose {
   if (!degrees) return p;

@@ -187,7 +187,7 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     // The hands go far behind the chest.
     'too-far': { step: 'Open', pose: (own, t) => { const p = own(t); const F = skeleton(p); const a = 0.5 * smooth((t - 1.2) / 1.6); for (const [k, s, name] of [['L', 1, 'left'], ['R', -1, 'right']] as const) { const sh = F[`U${k}`].o; for (const v of [p.arm[k].hand, p.at![name], p.at![`${name} end`]]) v.sub(sh).applyAxisAngle(V(0, 1, 0), s * a).add(sh); } return p; } },
     // Let go with the weight still in the air.
-    'floating': { step: 'Put them back', pose: (own, t) => { const p = own(t); const by = V(0.2 * smooth((t - 3.6) / 0.9), 0, 0); p.at!.right.add(by); p.at!['right end'].add(by); p.arm.R.hand.add(by.multiplyScalar(1 - smooth((t - 4.8) / 0.6))); return p; } },
+    'floating': { step: 'Put them back', pose: (own, t) => { const p = own(t); const by = V(0.2 * smooth((t - 1.2) / 0.9), 0, 0); p.at!.right.add(by); p.at!['right end'].add(by); p.arm.R.hand.add(by.multiplyScalar(1 - smooth((t - 2.9) / 0.6))); return p; } },
   },
   'Pin Machine Standing Calf Raise': {
     // The heels stop halfway up.

@@ -1,6 +1,6 @@
 import type { Vector3 } from 'three';
 import { SIDES, V, at, both, lerp, rad, skeleton, toeDir, type Arm, type Leg, type Pose } from '../figure';
-import { aim, column, handle } from '../cables';
+import { aim, column, handle, snapClip } from '../cables';
 import { box, cyl, group, nearGlass, put } from '../gear';
 import { arriving, type Hold } from '../leg-machine';
 import { shifted, smooth, type Lesson, type Mark } from '../lesson';
@@ -13,11 +13,11 @@ const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t
 /** The columns, the same as in the demo, and where a handle hangs from its pulley with the weights down. */
 const COLUMN = V(1.32, 0, -0.32);
 const PULLEY = V(1.19, 1.36, COLUMN.z);
-const HANG = V(1.17, 1.205, COLUMN.z);
-/** How far above its place the pulley starts, and how far its knob comes out. */
+const HANG = V(1.17, 1.165, COLUMN.z);
+/** How far above its place the right pulley starts; the left one is already set. And and how far its knob comes out. */
 const RAISED = 0.26;
 const KNOB_OUT = 0.035;
-const KNOB = 0.1;
+const KNOB = 0.13;
 
 /** Where the handles are: in each hand, or hanging from the pulley. */
 function held(p: Pose, left: boolean, right: boolean): Pose {
@@ -129,14 +129,16 @@ function picking(t: number): Pose {
 }
 /** Knob out, pulley down to shoulder height, knob in, and a tug. */
 function setting(t: number): Pose {
-  const [out, up, tug] = along([[0.5, 0, 1, 0], [1, 1, 1, 0], [1.4, 1, 1, 0], [2.9, 1, 0, 0], [3.2, 1, 0, 0], [3.6, 0, 0, 0], [4, 0, 0, 0], [4.5, 0, 0, 1], [5, 0, 0, 0]], t);
+  const [out, up, tug] = along([[0.5, 0, 1, 0], [1, 1, 1, 0], [1.4, 1, 1, 0], [2.9, 1, 0, 0], [3.2, 1, 0, 0], [3.6, 0, 0, 0], [4.2, 0, 0, 0], [4.6, 0, 0, 1], [5.1, 0, 0, 0]], t);
+  // The knob is let go once it is home, so that it can be seen, and the other hand tugs.
+  const gone = smooth(part(t, 3.7, 4.2));
   const stands = V(-0.72, 0, COLUMN.z + 0.02);
   const own = (x: number, y: number, z: number) => { const w = V(x, y, z).sub(stands); return V(w.z, w.y, -w.x); };
   const y = PULLEY.y + RAISED * up;
   const p: Pose = {
-    hip: V(0, 0.908, -0.01), pelvis: 2 * tug, chest: 2 * tug, head: -4 - 8 * up,
+    hip: V(0, 0.908, -0.01), pelvis: -5 * tug, chest: -5 * tug, head: -4 - 8 * up,
     arm: {
-      L: { hand: own(-1.245, y, COLUMN.z + KNOB + KNOB_OUT * out), pole: V(0.6, -1, -0.2), front: V(0, 0, 1), thumb: V(0, 1, 0), over: V(1, 0, 0), girdle: [0, 0.01, 0.02] },
+      L: { loose: gone, hand: own(-1.245 + 0.13 * gone, y - 0.03 * gone, COLUMN.z + KNOB + KNOB_OUT * out + 0.03 * gone), pole: V(0.6, -1, -0.2), front: V(0, 0, 1), thumb: V(0, 1, 0), over: V(1, 0, 0), girdle: [0, 0.01, 0.02] },
       R: { hand: own(-1.245, y, COLUMN.z - 0.065), pole: V(-0.6, -1, -0.2), front: V(0, 0, 1), thumb: V(0, 1, 0), over: V(-1, 0, 0), girdle: [0, 0.01, 0.02], loose: 0.5 },
     },
     leg: both((s) => ({ ankle: V(s * 0.115, 0.08, -0.01), pole: V(0, 0, 1), toe: toeDir(s, 12) })),
@@ -144,16 +146,24 @@ function setting(t: number): Pose {
   shifted(faced(p, -90), stands);
   p.at = { raised: V(0, RAISED * up, 0), knob: V(KNOB_OUT * out, 0, 0), rack: V(0, 0, 0) };
   held(p, false, false);
-  for (const name of ['left', 'left end', 'right', 'right end']) p.at[name].y += RAISED * up;
+  for (const name of ['right', 'right end']) p.at[name].y += RAISED * up;
   return p;
 }
 
 // ---- what each step plays
 const forward = (t: number) => atChest(stepping(part(t, 0.4, 2)));
-/** In to the chest from wherever the arms are, then a step back. */
-const IN = 1.3;
-const STEPPED = 2.9;
-const leaving = (t: number) => (t < IN ? pressing(1 - smooth(part(t, 0.2, IN))) : t < STEPPED ? atChest(stepping(1 - part(t, IN, STEPPED))) : taking(BOTH - (t - STEPPED)));
+/** Both handles at the chest for a moment, then back to their pulleys. */
+const LOOK = 0.4;
+/** How long each hand keeps hold of its handle once the weights rest. */
+const SETTLE = 0.6;
+const PUT = { R: LOOK + BOTH - TAKEN.R - 0.07, L: LOOK + BOTH - TAKEN.L - 0.07 + SETTLE };
+const settled = (t: number, from: number) => Math.min(SETTLE, Math.max(0, t - from));
+const leaving = (t: number) => taking(BOTH - Math.max(0, t - settled(t, PUT.R) - settled(t, PUT.L) - LOOK));
+/** Which side's weights have just come to rest, with the hand still at the handle: 1 is the left. */
+const resting = (t: number) => { const p = leaving(t); return SIDES.find(([k, s]) => p.at![s > 0 ? 'left' : 'right'].distanceTo(HANG.clone().setX(s * HANG.x)) < 0.001 && p.arm[k].hand.distanceTo(HANG.clone().setX(s * HANG.x)) < 0.3)?.[1] ?? 0; };
+/** Taking them, with a stop to look at the first hand on its handle. */
+const [TAKEN_AT, LOOKED] = [1.6, 2.8];
+const collecting = (t: number) => taking(t < TAKEN_AT ? t : Math.max(TAKEN_AT, t - LOOKED + TAKEN_AT));
 /** Bending the elbows on the way out turns it into a press; then a clean rep. */
 function bending(t: number): Pose {
   const [d, e] = along([[0.1, 1, 158], [1.5, 0, 84], [1.8, 0, 84], [2.8, 1, 158], [3.3, 1, 158], [5.3, 0, 158], [5.6, 0, 158], [7, 1, 158]], t);
@@ -175,7 +185,7 @@ const once = repSeconds(fly);
 /** Said while the figure stands still only so that it can be looked at. */
 const PAUSED = 'Paused to show you';
 const ANGLE: View = { ...fly.view };
-const FRONT: View = { az: 14, el: 10, dist: 5.4, at: [0, 0.98, -0.1] };
+const FRONT: View = { az: 8, el: 9, dist: 6, at: [0, 0.98, -0.1] };
 const OVERHEAD: View = { az: 4, el: 52, dist: 4, at: [0, 1.1, 0.1] };
 type F = ReturnType<typeof skeleton>;
 /** An arrow at each hand along its arc: inward, or outward when `by` is below zero. */
@@ -189,6 +199,7 @@ export const lesson: Lesson = {
     gear(m) {
       const cols = SIDES.map(([, s]) => column(m, V(s * COLUMN.x, 0, COLUMN.z), V(-s, 0, 0), PULLEY.y));
       const grips = SIDES.map(() => handle(m));
+      const clips = SIDES.map(() => snapClip(m).root);
       const pins = cols.map((c) => pinned(m, c.frame, 1));
       // Each pulley slides on a post down the front of its column, and a sprung knob holds it.
       const slides = cols.map((c, i) => {
@@ -200,21 +211,23 @@ export const lesson: Lesson = {
         return { ride, knob };
       });
       const see = nearGlass(cols[0].frame, cols[1].frame);
-      const wound = 0.032;
+      const wound = PULLEY.distanceTo(HANG) - 0.125;
       return {
-        root: group(...cols.flatMap((c) => [c.frame, c.cable]), ...grips),
+        root: group(...cols.flatMap((c) => [c.frame, c.cable]), ...grips, ...clips),
         parts: { 'left column': cols[0].frame, 'right column': cols[1].frame, 'left handle': grips[0], 'right handle': grips[1], 'left cable': cols[0].cable, 'right cable': cols[1].cable },
         move(p, _F, eye) {
           see(p.at!.pin || p.at!.knob ? V(0, 0, 1) : eye);
           SIDES.forEach(([, s], i) => {
             const name = i ? 'right' : 'left';
             const c = cols[i];
-            const up = p.at!.raised?.y ?? 0;
+            const up = i ? p.at!.raised?.y ?? 0 : 0;
             slides[i].ride.position.y = up;
             slides[i].knob.position.x = s * (i ? p.at!.knob?.x ?? 0 : 0);
             c.pulley.y = PULLEY.y + up;
             pins[i](i ? p.at!.pin : undefined);
             const tie = aim(grips[i], p.at![name], p.at![`${name} end`].clone().sub(p.at![name]), c.pulley);
+            clips[i].quaternion.copy(grips[i].quaternion);
+            clips[i].position.copy(tie).lerp(grips[i].position, 0.06);
             // The wire runs twice over a pulley inside, so the weights rise half as far as the handle goes.
             c.run(tie, (c.pulley.distanceTo(tie) + wound) / 2);
           });
@@ -225,23 +238,27 @@ export const lesson: Lesson = {
   rests: { hang: HANG },
   steps: [
     {
-      title: 'Choose a light weight', text: 'Use the same light weight on both sides. Push each pin all the way in.',
+      title: 'Choose a light weight', text: 'Choose the same light weight on both sides. Push each pin all the way in.',
       seconds: 5.4, still: 4.6, view: { az: 128, el: 15, dist: 2.4, at: [-1.2, 0.66, -0.1] }, pose: picking,
       marks: (_rig, t) => (t > 3.1 ? [{ dot: PIN.clone().add(V(0.03, 0, 0)), label: 'All the way in', side: 1, dy: -60 }] : []),
     },
     {
-      title: 'Set the pulleys', text: 'Set both pulleys at shoulder height. Make sure each one locks.',
-      seconds: 5.8, still: 4.2, view: { az: 24, el: 8, dist: 3, at: [-0.92, 1.25, -0.3] }, pose: setting,
-      marks: (rig, t) => (t > 3.4 ? [{ line: [V(-0.5, rig.F.UL.o.y, COLUMN.z + 0.2), V(-1.2, rig.F.UL.o.y, COLUMN.z + 0.2)], dash: true }, { dot: V(-1.245, PULLEY.y, COLUMN.z + KNOB), label: 'Locked', side: 1, dy: 70 }] : t > 1.2 && t < 2.9 ? [{ arrow: [V(-1.19, 1.78, COLUMN.z + 0.1), V(-1.19, 1.62, COLUMN.z + 0.1)] }] : []),
+      title: 'Set the pulleys', text: 'Pull the knob and slide each pulley to shoulder height. Let it lock, then tug to check. Do both sides the same.',
+      seconds: 7.2, still: 4.3, view: { az: 32, el: 10, dist: 2, at: [-1.05, 1.42, -0.25] }, then: { view: FRONT, from: 5 }, pose: setting,
+      marks: (rig, t) => (t < 1 ? [{ dot: V(-1.245, PULLEY.y + RAISED, COLUMN.z + KNOB), label: 'Pull the knob', side: 1, dy: -50 }]
+        : t > 1.2 && t < 2.9 ? [{ arrow: [V(-1.19, 1.78, COLUMN.z + 0.1), V(-1.19, 1.62, COLUMN.z + 0.1)] }]
+          : t > 4 && t < 5.2 ? [{ line: [V(-0.5, rig.F.UL.o.y, COLUMN.z + 0.2), V(-1.2, rig.F.UL.o.y, COLUMN.z + 0.2)], dash: true }, { dot: V(-1.245, PULLEY.y, COLUMN.z + KNOB), label: 'Locked', side: 1, dy: 70 }]
+            : t > 5.9 ? [{ line: [V(-PULLEY.x, PULLEY.y, COLUMN.z), PULLEY.clone()], dash: true, label: 'Same height', up: 12 }, { dot: PIN.clone(), label: 'Same weight', side: 1, dy: 50 }, { dot: PIN.clone().setX(-PIN.x) }] : []),
     },
     {
-      title: 'Take the handles', text: 'Bring one handle in to your chest. Keep hold of it, step across and take the other one.',
-      seconds: 6.6, still: 4.4, view: FRONT, pose: taking,
+      title: 'Take the handles', text: 'Check the clip and wrap your thumb around. Bring one handle to your chest, then step across for the other.',
+      seconds: BOTH + LOOKED - TAKEN_AT + 0.3, still: 2.4, view: { az: -8, el: 8, dist: 1.5, at: [1.08, 1.22, -0.3] }, then: { view: FRONT, from: 2.7 }, pose: collecting,
+      marks: (rig, t) => (t > 1.6 && t < 2.8 ? [{ dot: HANG.clone().lerp(PULLEY, 0.6), label: 'Clip closed', side: 1, dy: -60 }, { dot: rig.hands.L.root.position.clone(), label: 'Thumb around', side: -1, dy: 80 }] : []),
     },
     {
-      title: 'Step forward', text: 'From the middle, take one step forward. Bend your knees a little, lean slightly forward and tighten your middle.',
-      seconds: 6, still: 4, view: { ...ANGLE, az: 50 }, pose: (t) => ({ ...forward(t), brace: smooth((t - 2.4) / 1) }),
-      marks: (rig, t) => (t > 2.4 ? [{ dot: at(rig.F.SL, 0, 0, 0.05), label: 'Knees soft', side: 1, dy: 40 }] : []),
+      title: 'Step forward', text: 'Take one step forward, feet hip-width apart. Bend your knees a little, lean slightly forward and tighten your middle.',
+      seconds: 6, still: 4, view: { ...ANGLE, az: 30, el: 20 }, pose: (t) => ({ ...forward(t), brace: smooth((t - 2.4) / 1) }),
+      marks: (rig, t) => (t > 2.2 ? [...SIDES.map(([k]): Mark => ({ line: [V(rig.F[`F${k}`].o.x, 0.01, BACK - 0.1), V(rig.F[`F${k}`].o.x, 0.01, 0.5)], dash: true })), { dot: V(SPREAD.L, 0.01, 0.5), label: 'Hip-width', side: 1, dy: -40 }, { dot: at(rig.F.SL, 0, 0, 0.05), label: 'Knees soft', side: 1, dy: -40 }] : []),
     },
     {
       title: 'Get set', text: 'Press the handles out in front, palms facing each other. Keep your elbows slightly bent.',
@@ -249,33 +266,34 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 2.2 ? [...elbowLines(rig.F).slice(0, 1), { dot: rig.F.AL.o.clone(), label: 'Slight bend', side: 1, dy: 56 }] : []),
     },
     {
-      title: 'Open', text: 'Breathe in. Open your arms in a wide arc for two seconds. Stop when your hands are level with the front of your chest.',
-      seconds: 7.8, still: 4.4, view: ANGLE, then: { view: OVERHEAD, from: 2.8 }, pose: (t) => rep(along([[0.4, 1], [2.6, 0]], t)[0]), caption: (t) => (t > 3.2 ? PAUSED : ''),
-      marks: (rig, t) => (t > 0.5 && t < 2.4 ? sweep(rig.F, -0.16) : t > 3.8 ? [{ line: [rig.F.WL.o.clone(), rig.F.WR.o.clone()], dash: true }, { dot: rig.F.WL.o.clone(), label: 'No further back', side: -1, dy: 66 }] : []),
+      title: 'Open', text: 'Breathe in. Open your arms slowly for two seconds. Stop before your hands go behind the front of your chest.',
+      seconds: 6.8, still: 4.4, view: ANGLE, then: { view: OVERHEAD, from: 2.8 }, pose: (t) => rep(along([[0.4, 1], [2.6, 0]], t)[0]), caption: (t) => (t > 3.2 ? PAUSED : ''),
+      marks: (rig, t) => (t > 0.5 && t < 2.4 ? sweep(rig.F, -0.16) : t > 3.8 ? [{ line: [rig.F.WL.o.clone(), rig.F.WR.o.clone()], dash: true }, { dot: rig.F.WL.o.clone().lerp(rig.F.WR.o, 0.5), label: 'Front of your chest', side: -1, dy: 80 }] : []),
     },
     {
-      title: 'Bring together', text: 'Breathe out. Sweep your hands together, as if hugging a tree. Keep the same bend in your elbows.',
-      seconds: 6.4, still: 1.2, view: OVERHEAD, then: { view: ANGLE, from: 2.6 }, pose: (t) => rep(along([[0.5, 0], [2.1, 1]], t)[0]),
+      title: 'Bring together', text: 'Breathe out. Sweep your hands together, as if hugging a tree. Keep the same slight bend.',
+      seconds: 5.4, still: 1.2, view: OVERHEAD, then: { view: ANGLE, from: 2.6 }, pose: (t) => rep(along([[0.5, 0], [2.1, 1]], t)[0]),
       marks: (rig, t) => [...(t < 2.6 ? elbowLines(rig.F) : []), ...(t > 0.6 && t < 2 ? sweep(rig.F, 0.16) : [])],
     },
     {
-      title: 'Bending your elbows', text: 'Don’t bend and straighten your elbows. That turns it into a press. If the bend changes, use less weight.',
+      title: 'Changing the bend', text: 'Keep the same slight bend all the way. If you have to bend and straighten your elbows, use less weight.',
       seconds: 7.6, still: 1.6, view: { ...OVERHEAD, el: 62 }, pose: bending,
       badge: (t) => (t > 0.5 && t < 3 ? 'Mistake' : t > 3.3 ? 'Correct' : null),
       marks: (rig, t) => [...elbowLines(rig.F), ...SIDES.map(([k]): Mark => ({ ring: rig.F[`A${k}`].o.clone(), r: 0.06, bad: t < 3 }))],
     },
     {
-      title: 'Put them back', text: 'Bring your hands to your chest and step back. Walk one handle to its pulley, then the other. Don’t let them snap back.',
-      seconds: STEPPED + BOTH, still: 1.8, view: FRONT, pose: leaving,
+      title: 'If you get stuck', text: 'Can’t finish? Bend your elbows, bring your hands to your chest and step back. Then put both handles back.',
+      seconds: 6, still: 1.7, view: { ...ANGLE, dist: 4.5 }, pose: stuck, badge: (t) => (t > 1 && t < 2.2 ? 'Stuck' : null),
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Bend your elbows, bring your hands to your chest and step back. Go lighter next time.',
-      seconds: 5.8, still: 1.7, view: { ...ANGLE, dist: 4.5 }, pose: stuck, badge: (t) => (t > 1 && t < 2.2 ? 'Stuck' : null),
+      title: 'Put them back', text: 'Finish every set this way. Walk each handle to its pulley, and let go only when the weights rest.',
+      seconds: LOOK + BOTH + SETTLE * 2 + 0.2, still: 2.4, view: FRONT, pose: leaving,
+      marks: (_rig, t) => { const s = resting(t); return s ? [{ dot: V(s * (COLUMN.x - 0.055), 0.6, COLUMN.z), label: 'Weights down', side: s > 0 ? -1 : 1, dy: 60 }] : []; },
     },
     {
       title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain in your shoulders or chest.',
       seconds: once * 2 + 2, still: 1.2, view: ANGLE, pose: (t) => (t < once * 2 ? rep(momentAt(fly, t % once).depth) : folding(0, smooth(part(t - once * 2, 0.1, 1.4)))),
-      caption: (t) => { if (t >= once * 2) return 'Finished? Hands to your chest'; const p = fly.phases[momentAt(fly, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
+      caption: (t) => { if (t >= once * 2) return 'Finished? Put both handles back'; if (t < fly.phases[0].seconds) return 'Ready'; const p = fly.phases[momentAt(fly, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],
 };

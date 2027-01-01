@@ -133,7 +133,7 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   'Swinging your legs': { least: 10, much: (F, p) => deg(Math.atan2(F.P.o.z - p.at!.bar.z, p.at!.bar.y - F.P.o.y)) },
   'Rocking': { least: 18, much: (F) => Math.abs(lean(F.C)) },
   'Twisting': { least: 25, much: (F) => Math.abs(deg(Math.asin(F.C.x.y))) },
-  'Bending your elbows': { least: 40, much: (F, p) => 158 - deg(F.UL.o.clone().sub(F.AL.o).angleTo(p.arm.L.hand.clone().sub(F.AL.o))) },
+  'Changing the bend': { least: 40, much: (F, p) => 158 - deg(F.UL.o.clone().sub(F.AL.o).angleTo(p.arm.L.hand.clone().sub(F.AL.o))) },
   'Hips coming up': { least: 0.06, much: (F) => F.P.o.y - 0.658 },
   'Using your knees': { least: 30, much: (F) => 170 - deg(F.TL.o.clone().sub(F.SL.o).angleTo(F.FL.o.clone().sub(F.SL.o))) },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
@@ -235,9 +235,9 @@ export function lessonProblems(l: Lesson): string[] {
         for (const [k] of SIDES) for (const far of p.leg[k].toes ? [0.05] : [0.05, 0.11, 0.17]) { const g = p.leg[k]; const q = g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08).addScaledVector(g.toe, far); if (q.y < -0.002) says('a foot goes through the floor'); if (Math.abs(q.x) < pads.block.half + 0.04 && q.z > pads.block.back + 0.008 && q.y < pads.block.top - 0.012) says('a foot goes through the block'); }
       }
       if (hang) for (const [k, s, name] of [['L', 1, 'left'], ['R', -1, 'right']] as const) {
-        const home = p.at![name].distanceTo(hang.clone().setX(s * hang.x).add(p.at!.raised ?? V(0, 0, 0))) < 0.001;
+        const home = p.at![name].distanceTo(hang.clone().setX(s * hang.x).add(name === 'right' && p.at!.raised ? p.at!.raised : V(0, 0, 0))) < 0.001;
         if (!home && p.arm[k].hand.distanceTo(p.at![name]) > 0.003) says('a hand is off its handle before the weights rest');
-        if (!home && (p.at!.raised?.y ?? 0) > 0.001) says('a pulley moves with its weight up');
+        if (name === 'right' && !home && (p.at!.raised?.y ?? 0) > 0.001) says('a pulley moves with its weight up');
       }
       if (legs) {
         const swing = p.at!.turn.x * 100;
@@ -248,8 +248,10 @@ export function lessonProblems(l: Lesson): string[] {
           const [knee, ankle] = [F[`S${k}`].o, p.leg[k].ankle];
           // How near the middle of the roller comes to the middle of the shin, which it is `front` of when it touches.
           const gap = new Line3(knee, ankle).closestPointToPoint(roller.clone().setX(knee.x), true, V(0, 0, 0)).setX(0).distanceTo(roller);
-          const beside = Math.min(Math.abs(knee.x), Math.abs(ankle.x)) < 0.27;
-          if (beside && gap < Math.abs(legs.front) - 0.004) says('a shin goes through the roller');
+          // Past the ends of the roller there is nothing to hit: it reaches 22 cm to the right and 20 to the left.
+          let near = Infinity;
+          for (let x = -0.22; x <= 0.2; x += 0.03) near = Math.min(near, new Line3(knee, ankle).closestPointToPoint(roller.clone().setX(x), true, V(0, 0, 0)).distanceTo(roller.clone().setX(x)));
+          if (near < Math.abs(legs.front) - 0.004) says('a shin goes through the roller');
           if (up > 0.01 && gap > Math.abs(legs.front) + 0.006) says('the roller is up with no shin on it');
           if (up > 0.01 && p.arm[k].hand.distanceTo(legs.hip.clone().add(legs.grip).setX(s * legs.grip.x)) > 0.003) says('a hand comes off its handle while the weights are up');
         }
