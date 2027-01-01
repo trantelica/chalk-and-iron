@@ -114,7 +114,7 @@ describe('the faults for the reviewer', () => {
   it.each<[Slug, string, string]>([
     ['barbell-back-squat', 'short', 'Put it back'], ['barbell-back-squat', 'floating', 'If you get stuck'],
     ['barbell-bench-press', 'short', 'Put it back'], ['barbell-bench-press', 'floating', 'If you get stuck'],
-    ['barbell-deadlift', 'floating', 'If it’s too heavy'], ['cable-seated-row', 'floating', 'Put it back'], ['barbell-overhead-press', 'short', 'Put it back'],
+    ['barbell-deadlift', 'floating', 'If it’s too heavy'], ['cable-seated-row', 'floating', 'Put it back'], ['barbell-overhead-press', 'short', 'Put it back'], ['barbell-curl', 'short', 'Put it back'],
   ])('%s: the checks see the hands leave the bar too early (%s)', async (slug, fault, title) => {
     const l = spoiled(await load(slug), fault);
     expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before something holds it');
@@ -124,11 +124,19 @@ describe('the faults for the reviewer', () => {
     ['pin-machine-seated-leg-curl', 'floating', 'Get out', 'the thigh pad is open with the weights up'],
     ['cable-standing-fly', 'floating', 'Put them back', 'off its handle before the weights rest'],
     ['cable-kneeling-crunch', 'floating', 'Put it back', 'off the rope before the weights rest'],
+    ['cable-rope-pushdown', 'floating', 'Put it back', 'off the rope before the weights rest'],
     ['cable-overhead-triceps-extension', 'floating', 'Put it back', 'off the rope before the weights rest'],
     ['pin-machine-seated-calf-raise', 'pad-down', 'Get out', 'a leg goes through the thigh pad'],
   ])('%s: the checks see it left before the weights rest (%s)', async (slug, fault, title, says) => {
     const l = spoiled(await load(slug), fault);
     expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain(says);
+  });
+  it('sees a push-up whose hand lifts or slides, and a knee through the floor', async () => {
+    const l = await load('bodyweight-push-up');
+    const only = (title: string, pose: (p: ReturnType<Lesson['steps'][number]['pose']>, t: number) => void): string => lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title).map((s) => ({ ...s, pose: (t: number) => { const p = s.pose(t); p.arm.L.hand = p.arm.L.hand.clone(); pose(p, t); return p; } })) }).join();
+    expect(only('Your turn', (p) => { p.arm.L.hand.y += 0.02; })).toContain('a hand is off the floor with a knee up');
+    expect(only('Your turn', (p, t) => { p.arm.L.hand.z -= 0.04 * t; })).toContain('a hand slides along the floor');
+    expect(only('Hands and knees', (p) => { p.hip.y -= 0.02; })).toContain('a knee goes through the floor');
   });
   it('sees a cable handle pushed past its stand', async () => {
     const l = await load('cable-seated-row');

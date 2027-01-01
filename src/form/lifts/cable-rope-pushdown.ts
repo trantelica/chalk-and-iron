@@ -4,9 +4,24 @@ import { group } from '../gear';
 import { armBy, curling, shoulderIn, type Girdle } from '../stand';
 import type { Lift } from '../lift';
 
-const HIP = V(0, 0.9, -0.06);
-const LEAN = 9;
-const GIRDLE: Girdle = [0, -0.014, 0];
+export const HIP = V(0, 0.9, -0.06);
+export const LEAN = 9;
+export const GIRDLE: Girdle = [0, -0.014, 0];
+
+/** The rep, with the elbows swung forward and the body leaning further over by this many degrees: none of either when it is right. */
+export function pushing(d: number, swing = 0, over = 0): Pose {
+  const lean = LEAN + over;
+  const C = chestOf(HIP, lean);
+  const o = { forward: lerp(9, 5, d) + swing, out: 4, elbow: lerp(76, 174, d), handOut: lerp(-9, 6, d * d) };
+  const arm: Pose['arm'] = both((s) => {
+    const a = armBy(shoulderIn(C, s, GIRDLE), s, o);
+    return { ...a, girdle: GIRDLE, front: V(0, 0, 1), thumb: across(curling(o).add(V(-s * 0.15 * d, 0, 0)), a.elbow, a.hand), over: V(s, 0, 0) };
+  });
+  return {
+    hip: HIP.clone(), pelvis: lean, chest: lean, head: 4, arm, at: { 'between the hands': arm.L.hand.clone().lerp(arm.R.hand, 0.5) },
+    leg: both((s) => ({ ankle: V(s * 0.13, 0.08, -0.03), pole: V(s * 0.14, 0, 1), toe: toeDir(s, 12) })),
+  };
+}
 
 export const lift: Lift = {
   name: 'Cable Rope Pushdown',
@@ -31,18 +46,7 @@ export const lift: Lift = {
   lookFor: 'From the side, your upper arms stay nearly still beside your body while your elbows bend and straighten.',
   mistake: 'Swinging your elbows forward or back, or leaning on the rope to push it down. Use less weight and keep your upper arms beside your body. Stop if you feel pain in your elbow.',
 
-  pose(d) {
-    const C = chestOf(HIP, LEAN);
-    const o = { forward: lerp(9, 5, d), out: 4, elbow: lerp(76, 174, d), handOut: lerp(-9, 6, d * d) };
-    const arm: Pose['arm'] = both((s) => {
-      const a = armBy(shoulderIn(C, s, GIRDLE), s, o);
-      return { ...a, girdle: GIRDLE, front: V(0, 0, 1), thumb: across(curling(o).add(V(-s * 0.15 * d, 0, 0)), a.elbow, a.hand), over: V(s, 0, 0) };
-    });
-    return {
-      hip: HIP.clone(), pelvis: LEAN, chest: LEAN, head: 4, arm, at: { 'between the hands': arm.L.hand.clone().lerp(arm.R.hand, 0.5) },
-      leg: both((s) => ({ ankle: V(s * 0.13, 0.08, -0.03), pole: V(s * 0.14, 0, 1), toe: toeDir(s, 12) })),
-    };
-  },
+  pose: (d) => pushing(d),
   gear(m) {
     const col = column(m, V(0, 0, 0.88), V(0, 0, -1), 2.02, 2.2);
     const r = rope(m);

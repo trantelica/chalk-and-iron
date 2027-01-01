@@ -111,6 +111,8 @@ export function takingEnds(r: RopeStation, grip: Pick<Hold, 'pole' | 'thumb'>, u
   const pose = upright(both((s) => arriving([[0, AT_SIDE, 0.5], [0.7, { ...end, hand: end.hand.clone().add(V(0.07, 0, -0.03)) }, 1], [0.86, end, 1], [1, end, 0]], u, s, [0, 0, 0.01 * smooth(u)])));
   return { pose, has: u >= 1 };
 }
+/** Both hands on the rope, going from one place to the next as seen from the hips. */
+export const fromHips = (way: [second: number, hold: Hold][], t: number, hip: Vector3, girdle: [number, number, number]): Pose['arm'] => both((s) => { const a = arriving(way.map(([w, h]) => [w, h, 0]), t, s, girdle); a.hand.add(hip); return a; });
 /** Turns a free end toward the fist that closes on it, so that it doesn't jump. */
 export function easedEnds(r: RopeStation, p: Pose, u: number): Pose {
   if (u <= 0) return p;

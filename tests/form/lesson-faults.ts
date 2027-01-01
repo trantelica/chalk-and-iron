@@ -3,18 +3,25 @@
 import type { Vector3 } from 'three';
 import { LEN, SIDES, V, at, lerp, pitched, skeleton, type Pose } from '@/form/figure';
 import { momentAt, repSeconds } from '@/form/lift';
+import { lift as curl } from '@/form/lifts/barbell-curl';
+import { lift as pushUp } from '@/form/lifts/bodyweight-push-up';
+import { lift as pushdown, pushing } from '@/form/lifts/cable-rope-pushdown';
 import { lift as pulldown, pulling } from '@/form/lifts/cable-lat-pulldown';
 import { FACE, UP } from '@/form/lifts/plate-loaded-machine-angled-leg-press';
 import { rowing } from '@/form/lifts/cable-seated-row';
 import { SIT, kneeling } from '@/form/lifts/cable-kneeling-crunch';
 import { extending, lift as overhead } from '@/form/lifts/cable-overhead-triceps-extension';
 import { holdingRope } from '@/form/rope-station';
+import { sagging } from '@/form/lessons/bodyweight-push-up';
+import { lesson as pushdownLesson } from '@/form/lessons/cable-rope-pushdown';
 import { lesson as kneelingLesson } from '@/form/lessons/cable-kneeling-crunch';
 import { lesson as overheadLesson } from '@/form/lessons/cable-overhead-triceps-extension';
 import { smooth, type Lesson } from '@/form/lesson';
 import { leanedBack, roundedBack } from '@/form/lesson-kit';
 
-const [KNEELING_ROPE, OVERHEAD_ROPE] = [kneelingLesson.rests.rope!, overheadLesson.rests.rope!];
+const [KNEELING_ROPE, OVERHEAD_ROPE, PUSHDOWN_ROPE] = [kneelingLesson.rests.rope!, overheadLesson.rests.rope!, pushdownLesson.rests.rope!];
+/** How deep a step that plays two whole reps is at this moment. */
+const deepIn = (l: Parameters<typeof momentAt>[0], t: number) => (t < 2 * repSeconds(l) ? momentAt(l, t % repSeconds(l)).depth : 0);
 type Own = (t: number) => Pose;
 type Fault = { step: string; pose(own: Own, t: number, l: Lesson): Pose };
 
@@ -226,6 +233,30 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'elbows-drop': { step: 'Your turn', pose: (own, t) => { const p = own(t); const d = Math.min(1, Math.max(0, (p.arm.L.hand.z + 0.072) / 0.45)); return holdingRope(OVERHEAD_ROPE, { ...extending(t < 2 * repSeconds(overhead) ? momentAt(overhead, t % repSeconds(overhead)).depth : 0, 0, 30 * smooth(d)), at: { sat: V(0, 0, 0) } }); } },
     // Let go with the weights still in the air.
     'floating': { step: 'Put it back', pose: (own, t, l) => lowRope(own, t, secondsOf(l, 'Put it back'), 1.6) },
+  },
+  'Cable Rope Pushdown': {
+    // The arms never get straight.
+    'not-straight': { step: 'Push down', pose: (own, t) => own(1.4 * (1 - Math.exp(-t / 1.4))) },
+    // The elbows come forward with the rope between reps.
+    'elbows-drift': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(pushdown, t); return holdingRope(PUSHDOWN_ROPE, pushing(d, 32 * smooth(t / 0.8) * (1 - smooth(d)))); } },
+    // Let go with the weights still in the air.
+    'floating': { step: 'Put it back', pose: (own, t, l) => lowRope(own, t, secondsOf(l, 'Put it back'), 1.6) },
+  },
+  'Barbell Curl': {
+    // The bar stops halfway down.
+    'not-low': { step: 'Lower', pose: (own, t) => own(1.6 * (1 - Math.exp(-t / 1.6))) },
+    // The elbows swing forward with every rep.
+    'elbows-forward': { step: 'Your turn', pose: (own, t) => { const p = own(t); const F = skeleton(p); const a = -0.6 * smooth(deepIn(curl, t)); for (const [k] of SIDES) { const sh = F[`U${k}`].o; for (const v of [p.arm[k].elbow!, p.arm[k].hand]) v.sub(sh).applyAxisAngle(V(1, 0, 0), a).add(sh); p.arm[k].over?.applyAxisAngle(V(1, 0, 0), a); } p.at!.bar = p.arm.L.hand.clone().setX(0); return p; } },
+    // Put away with a step still to go: the bar never reaches the uprights.
+    'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.8) / 0.9))) },
+  },
+  'Bodyweight Push-Up': {
+    // The rep stops well above level.
+    'too-shallow': { step: 'Lower', pose: (own, t) => own(1.5 * (1 - Math.exp(-t / 1.5))) },
+    // The elbows point straight out to the sides.
+    'elbows-out': { step: 'Push up', pose: (own, t) => { const p = own(t); for (const [k, s] of SIDES) p.arm[k].pole = V(s, 0.35, 0.1); return p; } },
+    // The hips rise out of the line.
+    'hips-high': { step: 'Your turn', pose: (_own, t) => ({ ...sagging(deepIn(pushUp, t), -0.9 * smooth(t / 1)) }) },
   },
   'Pin Machine Standing Calf Raise': {
     // The heels stop halfway up.
