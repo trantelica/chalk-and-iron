@@ -1,0 +1,95 @@
+{
+  "name": "Cable Overhead Triceps Extension",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The pulley is set near head height, so that the rope can be taken facing the machine and turned under without a struggle",
+      "judgment": true
+    },
+    {
+      "claim": "The upper arms stay up beside the head and only the elbows move",
+      "judgment": true
+    },
+    {
+      "claim": "One foot ahead and a small lean hold the body against the pull; arching the back is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The turn is made with small steps, with the cable kept off the neck, and the hands open only when the weights rest",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Both rounds: the elbows swinging forward in the last reps. The reviewer found it both times.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "OT-01",
+        "severity": "Major",
+        "point": "The rope is already on the clip, so nobody sees how it gets there",
+        "outcome": "changed",
+        "how": "It waits on a peg, goes in through the gate, the gate closes, and a tug tests it"
+      },
+      {
+        "id": "OT-02",
+        "severity": "Major",
+        "point": "The clip cannot be seen to be closed",
+        "outcome": "changed",
+        "how": "A larger clip with a bright gate, seen closer, with the label beside the gate and not on it"
+      },
+      {
+        "id": "OT-03",
+        "severity": "Moderate",
+        "point": "The feet come together and seem to cross in the turn",
+        "outcome": "changed",
+        "how": "A wider path, in which no foot passes the other"
+      },
+      {
+        "id": "OT-04",
+        "severity": "Moderate",
+        "point": "The rope goes over the head too fast",
+        "outcome": "changed",
+        "how": "About three quarters of a second slower each way"
+      },
+      {
+        "id": "OT-05",
+        "severity": "Minor",
+        "point": "The words about getting set are unclear",
+        "outcome": "changed",
+        "how": "Step forward until the cable is tight. Put one foot ahead and lean a little"
+      },
+      {
+        "id": "OT-06",
+        "severity": "Moderate",
+        "point": "After a failed rep the weight is held for a long time",
+        "outcome": "changed",
+        "how": "The step is shorter and says to step back to the machine, which comes next"
+      },
+      {
+        "id": "OT-09",
+        "severity": "Minor",
+        "point": "The last line does not say that the weights rest first",
+        "outcome": "changed",
+        "how": "Finished? Weights down, then let go"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. OT-07 and OT-08 were about a recording with a planted fault, not the lesson.",
+    "words": "c75f2d78ba7a7b68e55ae250b0ad9af493622bca6279d75a00ca83d9086483f8"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

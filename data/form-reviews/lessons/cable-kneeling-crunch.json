@@ -1,0 +1,74 @@
+{
+  "name": "Cable Kneeling Crunch",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The spine curls and the ribs come toward the hips; the hips stay where they are, so that the abs do the work and not the hips",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stay beside the head, and the arms do not pull",
+      "judgment": true
+    },
+    {
+      "claim": "Sitting back onto the heels is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The hands open only when the weights rest",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the rope let go with its weights still up. Round 2: a first crunch that hardly curls. The reviewer found it both times.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "KC-02",
+        "severity": "Major",
+        "point": "The rope is already on the clip, so nobody sees how it gets there",
+        "outcome": "changed",
+        "how": "It waits on a peg, goes in through the gate, the gate closes, and a tug tests it"
+      },
+      {
+        "id": "KC-03",
+        "severity": "Moderate",
+        "point": "Let the rope lift you, when stuck, clashes with the slow return taught before",
+        "outcome": "changed",
+        "how": "Keep hold and slowly uncurl"
+      },
+      {
+        "id": "KC-04",
+        "severity": "Moderate",
+        "point": "It is hard to see that the clip is closed",
+        "outcome": "changed",
+        "how": "A larger clip with a bright gate, seen closer, in the clear for about a second before the tug"
+      },
+      {
+        "id": "KC-05",
+        "severity": "Minor",
+        "point": "The hand looks separated from the forearm in the close view",
+        "outcome": "changed",
+        "how": "The hand holds the rope in line with the forearm"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. KC-01 and KC-06 were about recordings with a planted fault, not the lesson.",
+    "words": "ec0b42366c8a770d9feaf75987b2710214525344990aa18b14390bd3936522c7"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
