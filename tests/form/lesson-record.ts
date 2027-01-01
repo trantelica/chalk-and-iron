@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { LEN, SIDES, V, at as placed, deg, plantedAt, skeleton, type Frames, type Pose } from '@/form/figure';
 import { aim, viewAt, zoomFor, type Lesson, type Mark, type Step } from '@/form/lesson';
 import { rollerAt } from '@/form/leg-machine';
+import { hangsAt, ringOf } from '@/form/rope-station';
 import type { Release } from '@/form/lifts';
 import { MAY_MOVE, moved, type Motion } from './fingerprint';
 import type { Rig } from '@/form/rig';
@@ -136,6 +137,8 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   'Changing the bend': { least: 40, much: (F, p) => 158 - deg(F.UL.o.clone().sub(F.AL.o).angleTo(p.arm.L.hand.clone().sub(F.AL.o))) },
   'Hips coming up': { least: 0.06, much: (F) => F.P.o.y - 0.658 },
   'Using your knees': { least: 30, much: (F) => 170 - deg(F.TL.o.clone().sub(F.SL.o).angleTo(F.FL.o.clone().sub(F.SL.o))) },
+  'Sitting back': { least: 0.12, much: (F) => -0.123 - F.P.o.z },
+  'Rocking back': { least: 14, much: (F) => 6 - lean(F.C) },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
 };
 
@@ -147,7 +150,7 @@ const BOXES = [[393, 411], [375, 241], [320, 168]];
 export function lessonProblems(l: Lesson): string[] {
   const bad = new Set<string>();
   const rig = rigFor(l.lift);
-  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads, stand, legs, hang } = l.rests;
+  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads, stand, legs, hang, lap, rope } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
   if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
@@ -171,7 +174,7 @@ export function lessonProblems(l: Lesson): string[] {
       const F = skeleton(p);
       const bar = p.at!.bar as Vector3 | undefined;
       const pair = bells === undefined ? [] : ([['L', 'left'], ['R', 'right']] as const).filter(([, name]) => p.at![name]).map(([k, name]) => ({ k, middle: p.at![name], end: p.at![`${name} end`] }));
-      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip) && !(pads && p.at!.yoke) && !(legs && p.at!.turn) && !(hang && p.at!.left)) says('nothing says where its weight is');
+      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip) && !(pads && p.at!.yoke) && !(legs && p.at!.turn) && !((hang || rope) && p.at!.left) && !(lap && p.at!.pad)) says('nothing says where its weight is');
       // A reach the body cannot make comes out as no number at all, which every other check would let through.
       if ([...Object.values(F).map((f) => f.o), ...Object.values(p.at!), p.arm.L.hand, p.arm.R.hand].some((v) => !Number.isFinite(v.x + v.y + v.z))) says('a point is nowhere');
       const wrong = s.badge?.(t) === 'Mistake';
@@ -234,6 +237,40 @@ export function lessonProblems(l: Lesson): string[] {
         if (p.at!.free ? over > 0.001 : SIDES.some(([k, s]) => p.arm[k].hand.distanceTo(yoke.clone().add(pads.grip.clone().setX(s * pads.grip.x))) > 0.006)) says('a hand comes off its handle');
         for (const [k] of SIDES) for (const far of p.leg[k].toes ? [0.05] : [0.05, 0.11, 0.17]) { const g = p.leg[k]; const q = g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08).addScaledVector(g.toe, far); if (q.y < -0.002) says('a foot goes through the floor'); if (Math.abs(q.x) < pads.block.half + 0.04 && q.z > pads.block.back + 0.008 && q.y < pads.block.top - 0.012) says('a foot goes through the block'); }
       }
+      if (rope) {
+        const up = p.at!.raised?.y ?? 0;
+        const off = (p.at!.tug ?? V(0, 0, 0)).clone().add(V(0, up, 0));
+        const home = (name: string) => Math.min(...[1, -1].map((s) => p.at![name].distanceTo(hangsAt(rope, s).add(off)))) < 0.001;
+        for (const [k, name] of [['L', 'left'], ['R', 'right']] as const) {
+          if (!home(name) && p.arm[k].hand.distanceTo(p.at![name]) > 0.003) says('a hand is off the rope before the weights rest');
+          if (!home(name) && up > 0.001) says('the pulley moves with the weight up');
+          if (F[`S${k}`].o.y < 0.04) says('a knee goes through the floor');
+          const g = p.leg[k];
+          for (const far of g.toes ? [] : [-0.055, 0.05, 0.11, 0.17]) if (g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08).addScaledVector(g.toe, far).y < -0.002) says('a foot goes through the floor');
+        }
+        const ring = ringOf(rope, p.at!.left, p.at!.right, up);
+        if (rope.pulley.clone().add(V(0, up, 0)).distanceTo(ring) < rope.wound - 0.002) says('the rope goes slack');
+      }
+      if (lap) {
+        const turn = Math.asin((p.at!.pad.y - lap.pivot.y) / lap.reach);
+        const over = turn - lap.down;
+        const raised = p.at!.up?.y ?? 0;
+        const middle = p.at!.pad.clone().add(V(0, raised, 0));
+        if (over < -0.0005) says('the pad sinks below where the weights rest');
+        if (over > 0.002 && raised > 0.001) says('the pad is unlocked with the weights up');
+        for (const [k, s] of SIDES) {
+          const [hip, knee, ankle] = [F[`T${k}`].o, F[`S${k}`].o, p.leg[k].ankle];
+          // The pad is 7 cm thick and 13 deep, and a thigh is about 7 cm from its middle to its skin.
+          const gap = new Line3(hip, knee).closestPointToPoint(middle.clone().setX(knee.x), true, V(0, 0, 0)).setX(0).distanceTo(middle);
+          if (over > 0.002 && gap > 0.115) says('the pad is up with no thigh under it');
+          for (let u = 0; u <= 1; u += 0.05) for (const q of [hip.clone().lerp(knee, u), knee.clone().lerp(ankle, u)]) if (Math.abs(q.x) < 0.26 && Math.abs(q.z - middle.z) < 0.09 && Math.abs(q.y - middle.y) < 0.074) says('a leg goes through the thigh pad');
+          const handle = lap.pivot.clone().add(V(s * lap.grip.x, Math.sin(turn) * lap.grip.z + lap.grip.y, -Math.cos(turn) * lap.grip.z));
+          if (!p.at!.free && p.arm[k].hand.distanceTo(handle) > 0.003) says('a hand comes off its handle');
+          if (p.at!.free && over > 0.002) says('the hands are free with the weights up');
+          const g = p.leg[k];
+          for (const far of g.toes ? [0.05] : [-0.055, 0.05, 0.11, 0.17]) { const q = g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08).addScaledVector(g.toe, far); if (q.y < -0.002) says('a foot goes through the floor'); if (Math.abs(q.x) < lap.step.half + 0.04 && q.z > lap.step.back + 0.008 && q.z < lap.step.front && q.y < lap.step.top - 0.012) says('a foot goes through the step'); }
+        }
+      }
       if (hang) for (const [k, s, name] of [['L', 1, 'left'], ['R', -1, 'right']] as const) {
         const home = p.at![name].distanceTo(hang.clone().setX(s * hang.x).add(name === 'right' && p.at!.raised ? p.at!.raised : V(0, 0, 0))) < 0.001;
         if (!home && p.arm[k].hand.distanceTo(p.at![name]) > 0.003) says('a hand is off its handle before the weights rest');
@@ -292,6 +329,14 @@ export function lessonProblems(l: Lesson): string[] {
       const deep = !bar || rails || CLOSES_IN.includes(s.title) ? 0 : barDepth(rig, bar, half);
       if (deep > worst) worst = deep;
       if (bar && p.at!.free && !rails && barTouches(rig, bar, half)) says(`the body touches the bar after the hands let go, at ${t.toFixed(1)} s`);
+      if (rope && !p.at!.free) {
+        // The wire, and each strand from a little past the fist, must pass clear of the head and the trunk.
+        const ring = ringOf(rope, p.at!.left, p.at!.right);
+        const ray = new Raycaster();
+        const parts = [rig.skull, ...rig.tubes.filter((x) => !/arm|wrist|biceps|triceps|shoulder/.test(x.part)).map((x) => x.mesh)];
+        for (const mesh of parts) { mesh.geometry.computeBoundingSphere(); mesh.updateMatrixWorld(true); }
+        for (const [from, to] of [[rope.pulley, ring], [ring, p.at!.left], [ring, p.at!.right]]) { const way = to.clone().sub(from); ray.far = way.length() - 0.05; ray.set(from, way.normalize()); if (ray.intersectObjects(parts, false).length) says(`the rope goes through the body at ${t.toFixed(1)} s`); }
+      }
       if (pair.some((x) => bellInside(rig, x.middle, x.end) > 0)) says(`a dumbbell goes into the body at ${t.toFixed(1)} s`);
       // Every pointer must be inside the picture, on every size of phone.
       const spots = (s.marks?.(rig, t) ?? []).flatMap((m) => ('dot' in m || 'arrow' in m ? pointsOf(m) : []));

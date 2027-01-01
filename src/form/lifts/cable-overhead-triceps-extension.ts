@@ -1,12 +1,33 @@
-import { SIDES, V, across, both, chestOf, lerp, toeDir, type Pose } from '../figure';
+import { SIDES, V, across, both, chestOf, lerp, toeDir, type Frame, type Pose } from '../figure';
 import { column, rope } from '../cables';
 import { group } from '../gear';
 import { armBy, curling, shoulderIn, type Girdle } from '../stand';
 import type { Lift } from '../lift';
 
-const HIP = V(0, 0.875, -0.02);
-const LEAN = 16;
-const GIRDLE: Girdle = [-0.004, 0.03, 0.01];
+export const HIP = V(0, 0.875, -0.02);
+export const LEAN = 16;
+export const GIRDLE: Girdle = [-0.004, 0.03, 0.01];
+
+/** The arms at this point of the rep, for a chest here. `drop` is how many degrees the elbows have sunk forward. */
+export function overhead(C: Frame, d: number, drop = 0): Pose['arm'] {
+  const o = { forward: lerp(152, 149, d) - drop, out: 3, elbow: lerp(62, 171, d), handOut: lerp(-7, -6, d) };
+  return both((s) => {
+    const a = armBy(shoulderIn(C, s, GIRDLE), s, o);
+    return { ...a, girdle: GIRDLE, front: V(0, 1, 1), thumb: across(curling(o), a.elbow, a.hand), over: V(s, 0, 0) };
+  });
+}
+/** The rep, with the back arched by this many degrees and the elbows dropped: none of either when it is right. */
+export function extending(d: number, arch = 0, drop = 0): Pose {
+  const [pelvis, chest] = [LEAN + arch * 0.4, LEAN - arch * 0.6];
+  const arm = overhead(chestOf(HIP, pelvis, chest), d, drop);
+  return {
+    hip: HIP.clone(), pelvis, chest, head: 8 - arch * 0.5, arm, at: { 'between the hands': arm.L.hand.clone().lerp(arm.R.hand, 0.5) },
+    leg: {
+      L: { ankle: V(0.12, 0.08, 0.2), pole: V(0.12, 0, 1), toe: toeDir(1, 8) },
+      R: { ankle: V(-0.12, 0.125, -0.3), pole: V(-0.12, 0, 1), toe: V(-0.13, -0.42, 0.9).normalize(), sole: V(0, 0.9, 0.42).normalize(), toes: toeDir(-1, 8) },
+    },
+  };
+}
 
 export const lift: Lift = {
   name: 'Cable Overhead Triceps Extension',
@@ -31,21 +52,7 @@ export const lift: Lift = {
   lookFor: 'From the side, your upper arms stay nearly still beside your ears while your elbows bend and straighten. Your lower back keeps the same shape.',
   mistake: 'Arching your lower back or letting your elbows drop forward to finish the rep. Use less weight. Start light, and stop if you feel pain in your elbow or shoulder.',
 
-  pose(d) {
-    const C = chestOf(HIP, LEAN);
-    const o = { forward: lerp(152, 149, d), out: 3, elbow: lerp(62, 171, d), handOut: lerp(-7, -6, d) };
-    const arm: Pose['arm'] = both((s) => {
-      const a = armBy(shoulderIn(C, s, GIRDLE), s, o);
-      return { ...a, girdle: GIRDLE, front: V(0, 1, 1), thumb: across(curling(o), a.elbow, a.hand), over: V(s, 0, 0) };
-    });
-    return {
-      hip: HIP.clone(), pelvis: LEAN, chest: LEAN, head: 8, arm, at: { 'between the hands': arm.L.hand.clone().lerp(arm.R.hand, 0.5) },
-      leg: {
-        L: { ankle: V(0.12, 0.08, 0.2), pole: V(0.12, 0, 1), toe: toeDir(1, 8) },
-        R: { ankle: V(-0.12, 0.125, -0.3), pole: V(-0.12, 0, 1), toe: V(-0.13, -0.42, 0.9).normalize(), sole: V(0, 0.9, 0.42).normalize(), toes: toeDir(-1, 8) },
-      },
-    };
-  },
+  pose: (d) => extending(d),
   gear(m) {
     const col = column(m, V(0, 0, -1.25), V(0, 0, 1), 1.62, 2.1);
     const r = rope(m);

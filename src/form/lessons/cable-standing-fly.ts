@@ -1,7 +1,7 @@
 import type { Vector3 } from 'three';
 import { SIDES, V, at, both, lerp, rad, skeleton, toeDir, type Arm, type Leg, type Pose } from '../figure';
-import { aim, column, handle, snapClip } from '../cables';
-import { box, cyl, group, nearGlass, put } from '../gear';
+import { aim, column, handle, sliding, snapClip } from '../cables';
+import { group, nearGlass } from '../gear';
 import { arriving, type Hold } from '../leg-machine';
 import { shifted, smooth, type Lesson, type Mark } from '../lesson';
 import { along } from '../lesson-kit';
@@ -202,14 +202,7 @@ export const lesson: Lesson = {
       const clips = SIDES.map(() => snapClip(m).root);
       const pins = cols.map((c) => pinned(m, c.frame, 1));
       // Each pulley slides on a post down the front of its column, and a sprung knob holds it.
-      const slides = cols.map((c, i) => {
-        const s = SIDES[i][1];
-        const [wheel, block] = [0.13, 0.075].map((z) => c.frame.children.find((o) => Math.abs(o.position.z - z) < 1e-6)!);
-        const knob = group(put(cyl(0.007, 0.08, m.steel, 'x'), s * 0.04, 0, 0), put(cyl(0.018, 0.03, m.steel, 'x'), s * KNOB, 0, 0));
-        const ride = group(wheel, block, put(knob, 0, PULLEY.y, 0.075));
-        c.frame.add(ride, box(0.04, 2.05, 0.03, m.steel, 0, 1.03, 0.065 - 0.03));
-        return { ride, knob };
-      });
+      const slides = cols.map((c, i) => sliding(m, c.frame, PULLEY.y, SIDES[i][1], KNOB));
       const see = nearGlass(cols[0].frame, cols[1].frame);
       const wound = PULLEY.distanceTo(HANG) - 0.125;
       return {
@@ -217,12 +210,11 @@ export const lesson: Lesson = {
         parts: { 'left column': cols[0].frame, 'right column': cols[1].frame, 'left handle': grips[0], 'right handle': grips[1], 'left cable': cols[0].cable, 'right cable': cols[1].cable },
         move(p, _F, eye) {
           see(p.at!.pin || p.at!.knob ? V(0, 0, 1) : eye);
-          SIDES.forEach(([, s], i) => {
+          SIDES.forEach((_side, i) => {
             const name = i ? 'right' : 'left';
             const c = cols[i];
             const up = i ? p.at!.raised?.y ?? 0 : 0;
-            slides[i].ride.position.y = up;
-            slides[i].knob.position.x = s * (i ? p.at!.knob?.x ?? 0 : 0);
+            slides[i](up, i ? p.at!.knob?.x ?? 0 : 0);
             c.pulley.y = PULLEY.y + up;
             pins[i](i ? p.at!.pin : undefined);
             const tie = aim(grips[i], p.at![name], p.at![`${name} end`].clone().sub(p.at![name]), c.pulley);

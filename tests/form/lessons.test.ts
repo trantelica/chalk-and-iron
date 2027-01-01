@@ -123,6 +123,9 @@ describe('the faults for the reviewer', () => {
     ['pin-machine-leg-extension', 'floating', 'Get out', 'the roller is up with no shin on it'],
     ['pin-machine-seated-leg-curl', 'floating', 'Get out', 'the thigh pad is open with the weights up'],
     ['cable-standing-fly', 'floating', 'Put them back', 'off its handle before the weights rest'],
+    ['cable-kneeling-crunch', 'floating', 'Put it back', 'off the rope before the weights rest'],
+    ['cable-overhead-triceps-extension', 'floating', 'Put it back', 'off the rope before the weights rest'],
+    ['pin-machine-seated-calf-raise', 'pad-down', 'Get out', 'a leg goes through the thigh pad'],
   ])('%s: the checks see it left before the weights rest (%s)', async (slug, fault, title, says) => {
     const l = spoiled(await load(slug), fault);
     expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain(says);

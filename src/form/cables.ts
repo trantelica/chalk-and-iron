@@ -50,6 +50,15 @@ export function column(m: Materials, foot: Vector3, way: Vector3, y: number, hei
   };
 }
 
+/** Lets a column's pulley slide on a post down its front, held by a sprung knob on the side `s`. Call it with how far up the pulley is from its place, and how far the knob is out. */
+export function sliding(m: Materials, frame: Object3D, y: number, s: number, knobAt = 0.13): (up: number, out: number) => void {
+  const [wheel, block] = [0.13, 0.075].map((z) => frame.children.find((o) => Math.abs(o.position.z - z) < 1e-6)!);
+  const knob = group(put(cyl(0.007, 0.08, m.steel, 'x'), s * 0.04, 0, 0), put(cyl(0.018, 0.03, m.steel, 'x'), s * knobAt, 0, 0));
+  const ride = group(wheel, block, put(knob, 0, y, 0.075));
+  frame.add(ride, box(0.04, 2.05, 0.03, m.steel, 0, 1.03, 0.065 - 0.03));
+  return (up, out) => { ride.position.y = up; knob.position.x = s * out; };
+}
+
 /** A snap clip between a handle and the wire: a loop, and a gate that swings shut. Its length runs along z. */
 export function snapClip(m: Materials) {
   const loop = rod([[0.012, 0.017], [0.022, 0.017], [0.034, 0.008], [0.034, -0.008], [0.022, -0.017], [-0.022, -0.017], [-0.034, -0.008], [-0.034, 0.008], [-0.022, 0.017]].map(([z, y]) => V(0, y, z)), 0.0042, m.steel, 60, 10);
