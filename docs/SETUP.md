@@ -1723,12 +1723,12 @@ Report back "DQ passed" and whether to open them to everyone, or say what you sa
 
 ## 85. Lessons for the seated calf raise, kneeling crunch and overhead triceps extension (31 December 2026)
 
-Pin Machine Seated Calf Raise, Cable Kneeling Crunch and Cable Overhead Triceps Extension get a **Step by step** tab. Only you see it until DR passes and you open them. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+Pin Machine Seated Calf Raise, Cable Kneeling Crunch and Cable Overhead Triceps Extension get a **Step by step** tab. They were yours only until DR passed; then you opened them to everyone. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
 
 ### DR. On your iPhone, after the merge
 
-1. [ ] Open the app and start an ad-hoc workout with **Pin Machine Seated Calf Raise**, **Cable Kneeling Crunch** and **Cable Overhead Triceps Extension**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
-2. [ ] Do the same for the other two.
+1. [x] (passed, Nate, 31 Dec) Open the app and start an ad-hoc workout with **Pin Machine Seated Calf Raise**, **Cable Kneeling Crunch** and **Cable Overhead Triceps Extension**. On the first one tap **Start exercise**, then **Show Me**, then **Step by step**, and let it run to the end, about a minute and a half. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [x] (passed, Nate, 31 Dec) Do the same for the other two.
 
 When you are done, pull down **Workout**, tap **Finish workout**, and delete the empty workout in the planner's History if you do not want it there.
 
