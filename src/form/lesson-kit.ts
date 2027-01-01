@@ -23,8 +23,8 @@ export function bodyOf(p: Pose): Body {
 export type Keys = [second: number, body: Body][];
 const flat = (b: Body) => [...b.hip, b.lean, b.bend, b.neck, ...[b.hand, b.elbow, b.front, b.back, b.girdle, b.knee].flatMap((v) => v.toArray()), ...b.feet, b.up ?? 0, ...(b.thumb ?? V(0, 0, 0)).toArray()];
 /** Through every body in turn without stopping, and never past one: a slope is kept only where the number goes on the same way. */
-function through(keys: Keys, t: number): number[] {
-  const all = keys.map(([when, b]) => ({ when, n: flat(b) }));
+export function flow(keys: [second: number, values: number[]][], t: number): number[] {
+  const all = keys.map(([when, n]) => ({ when, n }));
   const x = Math.min(all.at(-1)!.when, Math.max(all[0].when, t));
   let i = 1;
   while (i < all.length - 1 && x > all[i].when) i++;
@@ -35,6 +35,7 @@ function through(keys: Keys, t: number): number[] {
   const slope = (j: number, c: number) => { if (j < 1 || j > all.length - 2) return 0; const [r, s] = [rate(j, c), rate(j + 1, c)]; return r * s > 0 ? (2 * r * s) / (r + s) : 0; };
   return a.n.map((from, c) => from * (1 + 2 * u) * (1 - u) ** 2 + b.n[c] * u * u * (3 - 2 * u) + w * (slope(i - 1, c) * u * (1 - u) ** 2 - slope(i, c) * u * u * (1 - u)));
 }
+const through = (keys: Keys, t: number) => flow(keys.map(([when, b]) => [when, flat(b)]), t);
 /** The body at this second, with feet as wide apart and turned out as in `stance`. A foot lifts as it goes from its first place to its last. */
 export function moving(keys: Keys, t: number, stance: Pose): Pose {
   const n = through(keys, t);

@@ -103,19 +103,22 @@ export class Hand {
   /** The recipe asked for a thumb, knuckles and back of the hand that only the other arm's hand has. */
   wrong = false;
   readonly thumb = new Group();
+  private readonly fingers = new Group();
+  /** The same fingers and thumb a quarter, half, three quarters and all the way open. Made only for a hand that opens. */
+  private opened?: Group[];
   private readonly spread = new Group();
 
   /** `side` is 1 for the left hand and -1 for the right. It is fixed here: a hand can never be drawn as the other one. */
-  constructor(mat: Material, private readonly side: 1 | -1) {
+  constructor(private readonly mat: Material, private readonly side: 1 | -1) {
     const tube = (pts: number[][], r: number) => rod(pts.map(([x, y, z]) => V(x, y, z)), r, mat, 20, 10);
     const blob = (x: number, y: number, z: number, sx: number, sy = sx, sz = sx) => { const m = mesh(new SphereGeometry(1, 20, 16), mat, x, y, z); m.scale.set(sx, sy, sz); return m; };
     this.grip.add(blob(0, -0.026, 0.021, 0.043, 0.046, 0.017), blob(0, -0.056, 0.008, 0.029, 0.026, 0.022));
     [1, 1.05, 1, 0.9].forEach((k, i) => {
       const x = 0.031 - i * 0.0205;
-      this.grip.add(tube([[x, 0, 0.028], [x, 0.022 * k, 0.021], [x, 0.03 * k, 0], [x, 0.02 * k, -0.022], [x, -0.002, -0.027]], 0.0098), blob(x, -0.002, -0.027, 0.0098), blob(x, 0.012, 0.026, 0.0108));
+      this.fingers.add(tube([[x, 0, 0.028], [x, 0.022 * k, 0.021], [x, 0.03 * k, 0], [x, 0.02 * k, -0.022], [x, -0.002, -0.027]], 0.0098), blob(x, -0.002, -0.027, 0.0098), blob(x, 0.012, 0.026, 0.0108));
     });
     this.thumb.add(tube([[0.026, -0.05, 0.008], [0.05, -0.034, -0.006], [0.05, -0.012, -0.026], [0.03, 0.002, -0.038]], 0.0115), blob(0.03, 0.002, -0.038, 0.0115));
-    this.grip.add(this.thumb);
+    this.grip.add(this.fingers, this.thumb);
     this.flat.add(blob(0, 0.035, -0.006, 0.042, 0.052, 0.015), blob(0, 0.006, 0.012, 0.035, 0.034, 0.034), blob(0, 0.004, 0.036, 0.031, 0.031, 0.03));
     [0.135, 0.147, 0.14, 0.12].forEach((L, i) => {
       const x = 0.034 - i * 0.022;
@@ -125,6 +128,31 @@ export class Hand {
     this.flat.add(this.spread);
     this.thumb.scale.x = this.spread.scale.x = side;
     this.root.add(this.grip, this.flat);
+  }
+  /** Opens the fingers and thumb of a gripping hand this far, 0 to 1. */
+  loosen(much: number): void {
+    const n = Math.round(4 * Math.min(1, Math.max(0, much)));
+    this.fingers.visible = this.thumb.visible = !n;
+    if (n && !this.opened) {
+      const tube = (shut: number[][], wide: number[][], u: number, r: number) => {
+        const pts = shut.map((p, i) => V(p[0], p[1], p[2]).lerp(V(wide[i][0], wide[i][1], wide[i][2]), u));
+        const tip = mesh(new SphereGeometry(r, 12, 10), this.mat);
+        tip.position.copy(pts.at(-1)!);
+        return [rod(pts, r, this.mat, 16, 10), tip];
+      };
+      this.opened = [0.25, 0.5, 0.75, 1].map((u) => {
+        const hand = group();
+        [1, 1.05, 1, 0.9].forEach((k, i) => {
+          const x = 0.031 - i * 0.0205;
+          hand.add(...tube([[x, 0, 0.028], [x, 0.022 * k, 0.021], [x, 0.03 * k, 0], [x, 0.02 * k, -0.022], [x, -0.002, -0.027]], [[x, 0, 0.028], [x, 0.025 * k, 0.027], [x * 1.05, 0.048 * k, 0.02], [x * 1.1, 0.068 * k, 0.008], [x * 1.15, 0.082 * k, -0.007]], u, 0.0098));
+        });
+        const thumb = group(...tube([[0.026, -0.05, 0.008], [0.05, -0.034, -0.006], [0.05, -0.012, -0.026], [0.03, 0.002, -0.038]], [[0.026, -0.05, 0.008], [0.053, -0.036, -0.004], [0.068, -0.014, -0.018], [0.076, 0.01, -0.03]], u, 0.0115));
+        thumb.scale.x = this.side;
+        return hand.add(thumb);
+      });
+      this.grip.add(...this.opened);
+    }
+    this.opened?.forEach((g, i) => { g.visible = i === n - 1; });
   }
   set(o: Vector3, thumbWay: Vector3, knuckles: Vector3, back: Vector3, open: boolean): void {
     this.grip.visible = !open;

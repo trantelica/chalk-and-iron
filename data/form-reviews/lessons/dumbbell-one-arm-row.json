@@ -1,0 +1,102 @@
+{
+  "name": "Dumbbell One-Arm Row",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The dumbbell goes toward the waist, with the elbow about level with the back at the top",
+      "judgment": true
+    },
+    {
+      "claim": "The chest keeps facing the floor; twisting it is the sign of a weight that is too heavy",
+      "judgment": true
+    },
+    {
+      "claim": "The dumbbell is picked up and set down with bent legs and a flat back, one hand on the bench",
+      "judgment": true
+    },
+    {
+      "claim": "Someone who can’t finish lets the arm straighten slowly and gets down the usual way",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2026-12-31"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the chest twisting in the last reps. Round 2: a pull that stops at the chest, short of the waist. Round 3: an arm that never gets straight at the bottom.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "OR-02",
+        "severity": "Moderate",
+        "point": "Straighten your legs says more than the figure does",
+        "outcome": "changed",
+        "how": "The step is called Lift the dumbbell"
+      },
+      {
+        "id": "OR-03",
+        "severity": "Moderate",
+        "point": "The palm and the wrist are never taught",
+        "outcome": "changed",
+        "how": "Palm facing in, wrist straight"
+      },
+      {
+        "id": "OR-04",
+        "severity": "Moderate",
+        "point": "Nothing says where the supporting hand goes",
+        "outcome": "changed",
+        "how": "Seen from in front, with a line from the shoulder and the label Hand under shoulder"
+      },
+      {
+        "id": "OR-05",
+        "severity": "Moderate",
+        "point": "The long hold at the top could be read as part of the rep",
+        "outcome": "changed",
+        "how": "The picture says Paused to show you as soon as the pull ends"
+      },
+      {
+        "id": "OR-06",
+        "severity": "Moderate",
+        "point": "The correct rep in the twisting step comes down too fast",
+        "outcome": "changed",
+        "how": "It takes 2.2 seconds"
+      },
+      {
+        "id": "OR-07",
+        "severity": "Moderate",
+        "point": "The words say the knee comes off first, but the foot moves first",
+        "outcome": "changed",
+        "how": "The words now follow the movement"
+      },
+      {
+        "id": "OR-08",
+        "severity": "Minor",
+        "point": "The hand is never seen letting go",
+        "outcome": "changed",
+        "how": "The fingers open once the dumbbell is on the floor, in both steps where it is set down"
+      },
+      {
+        "id": "OR-09",
+        "severity": "Minor",
+        "point": "The pain warning names only the back and shoulder, and nothing says to set the dumbbell down before switching sides",
+        "outcome": "changed",
+        "how": "Both are in the last step"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. OR-01 and OR-10 were about recordings with a planted fault, not the lesson.",
+    "words": "8ccf0425cdb816301cf17eba9d144378fa200dbf00a4d44473a3fc81793eb9d2"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -99,9 +99,18 @@ describe('the faults for the reviewer', () => {
   it.each<[Slug, string, string]>([
     ['barbell-back-squat', 'short', 'Put it back'], ['barbell-back-squat', 'floating', 'If you get stuck'],
     ['barbell-bench-press', 'short', 'Put it back'], ['barbell-bench-press', 'floating', 'If you get stuck'],
-    ['barbell-deadlift', 'floating', 'If it’s too heavy'], ['barbell-overhead-press', 'short', 'Put it back'],
+    ['barbell-deadlift', 'floating', 'If it’s too heavy'], ['cable-seated-row', 'floating', 'Put it back'], ['barbell-overhead-press', 'short', 'Put it back'],
   ])('%s: the checks see the hands leave the bar too early (%s)', async (slug, fault, title) => {
     const l = spoiled(await load(slug), fault);
     expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before something holds it');
+  });
+  it('sees a cable handle pushed past its stand', async () => {
+    const l = await load('cable-seated-row');
+    const steps = l.steps.filter((s) => s.title === 'Rocking').map((s) => ({ ...s, pose: (t: number) => { const p = s.pose(t); p.at!.bar.z += 0.03; return p; } }));
+    expect(lessonProblems({ ...l, steps }).join()).toContain('the handle goes past its stand');
+  });
+  it('sees shoulder pads left up in the air', async () => {
+    const l = spoiled(await load('pin-machine-standing-calf-raise'), 'floating');
+    expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === 'Get out') }).join()).toContain('nothing holds the pads while the weights are up');
   });
 });

@@ -5,8 +5,8 @@ import { box, cyl, group, put } from '../gear';
 import { shoulderIn, type Girdle } from '../stand';
 import type { Lift } from '../lift';
 
-const STEP = 0.16;
-const BALL_Z = 0.03;
+export const STEP = 0.16;
+export const BALL_Z = 0.03;
 const GIRDLE: Girdle = [0, 0.004, 0.01];
 /** The handles lean back toward the lifter, so they run straight across the fists with the wrists nearly straight. */
 const GRIP = V(0, Math.cos(rad(25)), -Math.sin(rad(25)));
