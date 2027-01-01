@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { LEN, SIDES, V, at as placed, deg, plantedAt, skeleton, type Frames, type Pose } from '@/form/figure';
 import { aim, viewAt, zoomFor, type Lesson, type Mark, type Step } from '@/form/lesson';
 import { rollerAt } from '@/form/leg-machine';
+import { RING, handleAt } from '@/form/handle-station';
 import { hangsAt, ringOf } from '@/form/rope-station';
 import type { Release } from '@/form/lifts';
 import { MAY_MOVE, moved, type Motion } from './fingerprint';
@@ -142,6 +143,9 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   'Swinging your elbows': { least: 25, much: (F) => { const a = F.AL.o.clone().sub(F.UL.o); return deg(Math.atan2(a.z, -a.y)) - 9; } },
   // How far the hips are below the straight line from the shoulders to the ankles.
   'Hips sagging': { least: 0.06, much: (F, p) => { const [a, b] = [p.leg.L.ankle, F.UL.o]; return a.y + ((F.TL.o.z - a.z) / (b.z - a.z)) * (b.y - a.y) - F.TL.o.y; } },
+  'Letting it turn you': { least: 20, much: (F) => deg(Math.atan2(-F.C.x.z, F.C.x.x)) },
+  // With the hands down by the far hip, how much further the chest should have turned.
+  'Using only your arms': { least: 35, much: (F, p) => (p.at!.handle.y < 1 ? deg(Math.atan2(-F.C.x.z, F.C.x.x)) + 48 : 0) },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
 };
 
@@ -153,7 +157,7 @@ const BOXES = [[393, 411], [375, 241], [320, 168]];
 export function lessonProblems(l: Lesson): string[] {
   const bad = new Set<string>();
   const rig = rigFor(l.lift);
-  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads, stand, legs, hang, lap, rope, palms } = l.rests;
+  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads, stand, legs, hang, lap, rope, palms, wide } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
   if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
@@ -177,7 +181,7 @@ export function lessonProblems(l: Lesson): string[] {
       const F = skeleton(p);
       const bar = p.at!.bar as Vector3 | undefined;
       const pair = bells === undefined ? [] : ([['L', 'left'], ['R', 'right']] as const).filter(([, name]) => p.at![name]).map(([k, name]) => ({ k, middle: p.at![name], end: p.at![`${name} end`] }));
-      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip) && !(pads && p.at!.yoke) && !(legs && p.at!.turn) && !((hang || rope) && p.at!.left) && !(lap && p.at!.pad) && palms === undefined) says('nothing says where its weight is');
+      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip) && !(pads && p.at!.yoke) && !(legs && p.at!.turn) && !((hang || rope) && p.at!.left) && !(wide && p.at!.handle) && !(lap && p.at!.pad) && palms === undefined) says('nothing says where its weight is');
       // A reach the body cannot make comes out as no number at all, which every other check would let through.
       if ([...Object.values(F).map((f) => f.o), ...Object.values(p.at!), p.arm.L.hand, p.arm.R.hand].some((v) => !Number.isFinite(v.x + v.y + v.z))) says('a point is nowhere');
       const wrong = s.badge?.(t) === 'Mistake';
@@ -254,6 +258,18 @@ export function lessonProblems(l: Lesson): string[] {
         }
         const ring = ringOf(rope, p.at!.left, p.at!.right, up);
         if (!p.at!.eye && rope.pulley.clone().add(V(0, up, 0)).distanceTo(ring) < rope.wound - 0.002) says('the rope goes slack');
+      }
+      if (wide) {
+        const { handle, eye } = p.at!;
+        const up = p.at!.raised?.y ?? 0;
+        const off = (p.at!.tug ?? V(0, 0, 0)).clone().add(V(0, up, 0));
+        const home = handle.distanceTo(eye ? handleAt(wide, eye) : handleAt(wide).add(off)) < 0.001;
+        if (eye && eye.distanceTo(wide.peg) > 0.001 && p.arm.R.hand.distanceTo(handle) > 0.003) says('nobody holds the handle before it is clipped on');
+        const on = SIDES.filter(([k]) => p.arm[k].hand.distanceTo(handle) < 0.048);
+        if (!home && !on.length) says('the hands are off the handle before the weights rest');
+        if (!home && !p.at!.one && on.length < 2) says('a hand comes off the handle');
+        if (!home && up > 0.001) says('the pulley moves with the weight up');
+        if (!eye && wide.pulley.clone().add(V(0, up, 0)).distanceTo(handle) - RING < wide.wound - 0.002) says('the cable goes slack');
       }
       if (palms !== undefined) {
         const down = (q: Pose, k: 'L' | 'R') => !!q.arm[k].flat && Math.abs(q.arm[k].hand.y - palms - (q.at!.bench?.y ?? 0)) < 0.001;
@@ -336,7 +352,7 @@ export function lessonProblems(l: Lesson): string[] {
         if (past < -0.012 && past > -0.05 && bar.y < hook.y + 0.036) says('the bar goes through the lip of the hooks');
       }
       }
-      track.push([...Object.values(F).map((f) => f.o.clone()), ...(bar ? [bar.clone()] : []), ...pair.flatMap((x) => [x.middle.clone(), x.end.clone()]), ...(handle ? [p.at!.grip.clone(), p.at!.grip.clone().lerp(p.at!.way, 0.165)] : [])]);
+      track.push([...Object.values(F).map((f) => f.o.clone()), ...(bar ? [bar.clone()] : []), ...pair.flatMap((x) => [x.middle.clone(), x.end.clone()]), ...(wide ? [p.at!.handle.clone()] : []), ...(handle ? [p.at!.grip.clone(), p.at!.grip.clone().lerp(p.at!.way, 0.165)] : [])]);
       before = p;
       if (i % 6) continue;
       rig.place(p, EYE); // the whole body only here: a pointer may sit on a muscle

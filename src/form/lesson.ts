@@ -7,6 +7,7 @@ import { SIDES, rad, type Pose } from './figure';
 import type { LegMachine } from './leg-machine';
 import type { Lift, View } from './lift';
 import type { Rig } from './rig';
+import type { HandleStation } from './handle-station';
 import type { RopeStation } from './rope-station';
 
 /** Something drawn over the figure. Every point is a place on the body or the equipment, so nothing floats. */
@@ -71,6 +72,8 @@ export interface Lesson {
     lap?: { pivot: Vector3; reach: number; down: number; grip: Vector3; step: { top: number; back: number; front: number; half: number } };
     /** For a rope on a cable: its pulley, how far below that its ring hangs with the weights down, and how long the rope is from there to each fist. A pose says how far above its place the pulley is (`raised`). */
     rope?: RopeStation;
+    /** For one wide handle on a cable, held in both hands: its pulley, and how far below that the handle's ring hangs with the weights down. */
+    wide?: HandleStation;
     /** For a lift on the floor with nothing held: how high the wrist of a hand lying flat is. A pose may put the hands on something raised (`bench`, its top). */
     palms?: number;
     /** For a sled on rails: where its foot plate is when the catches hold it, and when the safety stops do. A pose says how far the catches are swung in (`catch`, 0 to 1). */

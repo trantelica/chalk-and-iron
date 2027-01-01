@@ -36,6 +36,9 @@ export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promi
   'barbell-curl': { release: 'everyone', load: () => import('./barbell-curl') },
   'bodyweight-push-up': { release: 'everyone', load: () => import('./bodyweight-push-up') },
   'barbell-hip-thrust': { release: 'everyone', load: () => import('./barbell-hip-thrust') },
+  'cable-face-pull': { release: 'draft', load: () => import('./cable-face-pull') },
+  'cable-pallof-press': { release: 'draft', load: () => import('./cable-pallof-press') },
+  'cable-woodchop': { release: 'draft', load: () => import('./cable-woodchop') },
 };
 
 /** Whether this person gets the Step by step tab on this exercise. */
