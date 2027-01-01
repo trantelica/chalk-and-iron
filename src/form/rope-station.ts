@@ -19,6 +19,8 @@ export interface RopeStation {
   knots: 1 | -1;
   /** The peg on the side of the column where the rope waits until it is clipped on. */
   peg: Vector3;
+  /** Whether the rope's ring is drawn as an open loop. */
+  open?: boolean;
 }
 /** How far apart the two ends hang, to each side. */
 const APART = 0.035;
@@ -53,7 +55,7 @@ export function hangingRope(r: RopeStation, p: Pose, faces: 1 | -1, off = V(0, 0
 export function ropeStation(m: Materials, r: RopeStation, foot: Vector3, height: number, slides = false): Gear & { column: ReturnType<typeof column> } {
   const way = r.pulley.clone().sub(foot).setY(0);
   const col = column(m, foot, way, r.pulley.y, height);
-  const line = rope(m);
+  const line = rope(m, r.open);
   // A little larger than life, with a bright gate, so that it reads on a phone. It opens toward the lifter.
   const { root: clip, gate } = snapClip(m);
   clip.scale.setScalar(1.3);

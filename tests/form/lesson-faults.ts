@@ -252,11 +252,11 @@ const FAULTS: Record<string, Record<string, Fault>> = {
   },
   'Bodyweight Push-Up': {
     // The rep stops well above level.
-    'too-shallow': { step: 'Lower', pose: (own, t) => own(1.5 * (1 - Math.exp(-t / 1.5))) },
+    'too-shallow': { step: 'Your turn', pose: (own, t) => (t < 2 * repSeconds(pushUp) ? sagging(0.45 * deepIn(pushUp, t), 0) : own(t)) },
     // The elbows point straight out to the sides.
     'elbows-out': { step: 'Push up', pose: (own, t) => { const p = own(t); for (const [k, s] of SIDES) p.arm[k].pole = V(s, 0.35, 0.1); return p; } },
     // The hips rise out of the line.
-    'hips-high': { step: 'Your turn', pose: (_own, t) => ({ ...sagging(deepIn(pushUp, t), -0.9 * smooth(t / 1)) }) },
+    'hips-high': { step: 'Your turn', pose: (own, t) => (t < 2 * repSeconds(pushUp) ? sagging(deepIn(pushUp, t), -0.9 * smooth(t / 1) * (1 - smooth((t - 2 * repSeconds(pushUp) + 0.9) / 0.9))) : own(t)) },
   },
   'Pin Machine Standing Calf Raise': {
     // The heels stop halfway up.

@@ -88,17 +88,20 @@ export function aim(h: Object3D, hand: Vector3, grip: Vector3, pulley: Vector3):
   return hand.clone().addScaledVector(z, 0.125);
 }
 
-/** A rope with a knot at each end, held in two hands. `lay` runs it from the wire's ring through each hand, `way` being the thumb side. */
-export function rope(m: Materials) {
+/** A rope with a knot at each end, held in two hands. `lay` runs it from the wire's ring through each hand, `way` being the thumb side. An `open` ring is a real loop, for where the clip is seen going through it. */
+export function rope(m: Materials, open = false) {
   const strands = [0, 1].map(() => wire(m, 0.0125));
   const ends = [0, 1].map(() => group(cyl(0.0135, 0.11, m.line, 'y', 14), put(cyl(0.021, 0.035, m.iron, 'y', 18), 0, 0.068, 0)));
-  const ring = cyl(0.016, 0.03, m.steel, 'x', 14);
+  const loop = V(0, open ? -0.0165 : 0, 0);
+  const below = V(0, open ? -0.042 : 0, 0);
+  const ring = open ? rod(Array.from({ length: 25 }, (_, i) => V(Math.cos((i * Math.PI) / 12) * 0.021, Math.sin((i * Math.PI) / 12) * 0.021, 0)), 0.005, m.steel, 48, 10) : cyl(0.016, 0.03, m.steel, 'x', 14);
+  if (open) ring.rotation.y = -0.6;
   return {
     root: group(...strands.map((s) => s.line), ...ends, ring),
     lay(from: Vector3, hands: { hand: Vector3; way: Vector3 }[]) {
-      ring.position.copy(from);
+      ring.position.copy(from).add(loop);
       hands.forEach(({ hand, way }, i) => {
-        strands[i].stretch(from, hand.clone().addScaledVector(way, -0.05));
+        strands[i].stretch(from.clone().add(below), hand.clone().addScaledVector(way, -0.05));
         ends[i].position.copy(hand);
         ends[i].quaternion.setFromUnitVectors(V(0, 1, 0), way.clone().normalize());
       });

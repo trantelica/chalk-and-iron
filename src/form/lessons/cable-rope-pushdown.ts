@@ -11,7 +11,7 @@ import { choosing } from '../weight-pin';
 
 const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 const COLUMN = V(0, 0, 0.88);
-const ROPE: RopeStation = { pulley: V(0, 2.02, 0.75), wound: 0.16, length: 0.4, knots: -1, peg: V(-0.27, 1.45, COLUMN.z) };
+const ROPE: RopeStation = { pulley: V(0, 2.02, 0.75), wound: 0.16, length: 0.4, knots: -1, peg: V(-0.27, 1.45, COLUMN.z), open: true };
 /** Where the lifter stands to reach the rope. */
 const NEAR = V(0, 0, ROPE.pulley.z - AHEAD);
 const held = (p: Pose): Pose => holdingRope(ROPE, p);
@@ -83,7 +83,7 @@ const PAUSED = 'Paused to show you';
 const ANGLE: View = { ...press.view };
 const SIDE: View = { az: 90, el: 6, dist: 4.3, at: [0, 1.1, 0.25] };
 const WIDE: View = { az: 66, el: 11, dist: 5, at: [0, 1.04, 0.25] };
-const ARMS: View = { az: 78, el: 8, dist: 2.7, at: [0, 1.08, 0.12] };
+const ARMS: View = { az: 56, el: 8, dist: 2.9, at: [0, 1.08, 0.12] };
 const upper = (F: Frames): Mark => ({ line: [outer(F.UL.o, F.UL.o.x + 0.05), outer(F.AL.o, F.AL.o.x + 0.05)] });
 const trunk = (F: Frames): Mark => ({ line: [at(F.P, 0.19, 0, 0), at(F.C, 0.19, 0, 0), at(F.C, 0.19, 0.27, 0)] });
 
@@ -94,17 +94,17 @@ export const lesson: Lesson = {
   steps: [
     {
       title: 'Choose a light weight', text: 'Start light. With the weights resting, push the pin all the way in.',
-      seconds: 5.2, still: 4.6, view: { az: -118, el: 14, dist: 2.3, at: [0.05, 0.62, PIN.z - 0.12] }, pose: picking,
-      marks: (_rig, t) => (t > 3.1 ? [{ dot: PIN.clone().add(V(0.02, 0, -0.03)), label: 'All the way in', side: -1, dy: -60 }] : []),
+      seconds: 5.2, still: 4.6, view: { az: -118, el: 10, dist: 3.9, at: [0.05, 0.9, PIN.z - 0.12] }, then: { view: { az: -118, el: 14, dist: 2.3, at: [0.05, 0.62, PIN.z - 0.12] }, from: 1 }, pose: picking,
+      marks: (_rig, t) => (t < 1.1 ? [{ dot: ROPE.peg.clone(), label: 'Rope on its peg', side: 1, dy: -50 }] : t > 3.1 ? [{ dot: PIN.clone().add(V(0.02, 0, -0.03)), label: 'All the way in', side: -1, dy: -60 }] : []),
     },
     {
-      title: 'Clip on the rope', text: 'Set the pulley above your head. Clip on the rope, check the clip is closed, then tug.',
-      seconds: 6.2, still: 2.2, view: { az: 112, el: 4, dist: 1.5, at: [0, 1.8, 0.66] }, then: { view: WIDE, from: 4.4 }, pose: clipOn,
+      title: 'Clip on the rope', text: 'Use a high pulley. Check the cable and rope for damage. Clip the rope on, check it’s closed, then tug gently.',
+      seconds: 6.6, still: 2.2, view: { az: 112, el: 4, dist: 1.5, at: [0, 1.8, 0.66] }, then: { view: WIDE, from: 4.4 }, pose: clipOn,
       marks: (_rig, t) => (t < 1.1 ? [{ dot: ROPE.pulley.clone(), label: 'High pulley', side: 1, dy: -40 }] : t > CLIPPED && t < 2.9 ? [{ dot: V(0, ROPE.pulley.y - ROPE.wound + 0.03, ROPE.pulley.z), label: 'Clip closed', side: 1, dy: -50 }] : []),
     },
     {
       title: 'Take the rope', text: 'Hold one end in each hand, just above the knots. Palms face each other, thumbs around.',
-      seconds: 5.4, still: 3.6, view: WIDE, then: { view: { az: 128, el: 12, dist: 1.7, at: [0, 1.48, 0.64] }, from: 1.2 }, pose: (t) => take(part(t, 0.3, 2)),
+      seconds: 5.4, still: 3.6, view: WIDE, then: { view: { az: 150, el: 16, dist: 1.7, at: [0.02, 1.48, 0.64] }, from: 1.2 }, pose: (t) => take(part(t, 0.3, 2)),
       marks: (rig, t) => (t > 2.6 ? [{ dot: rig.hands.L.root.position.clone(), label: 'Above the knots', side: -1, dy: 90 }] : []),
     },
     {
@@ -125,7 +125,7 @@ export const lesson: Lesson = {
     {
       title: 'Return', text: 'Breathe in. Take two seconds. Stop with your hands a little above your elbows, before your elbows drift forward.',
       seconds: 6, still: 3.8, view: ARMS, pose: rise,
-      marks: (rig, t) => [upper(rig.F), ...(t > 2.8 ? [{ line: [outer(rig.F.AL.o, 0.26), outer(rig.F.AL.o, 0.26).setZ(0.36)], dash: true }, { dot: rig.hands.L.root.position.clone(), label: 'Just above', side: 1, dy: -50 }] as Mark[] : [])],
+      marks: (rig, t) => [upper(rig.F), ...(t > 2.8 ? [{ line: [outer(rig.F.AL.o, 0.26), outer(rig.F.AL.o, 0.26).setZ(0.36)], dash: true }, { dot: rig.hands.L.root.position.clone(), label: 'Just above', side: -1, dy: 90 }] as Mark[] : [])],
     },
     {
       title: 'Swinging your elbows', text: 'Don’t swing your elbows or lean on the rope. Keep your upper arms by your sides. If you can’t, use less weight.',
@@ -134,16 +134,16 @@ export const lesson: Lesson = {
       marks: (rig) => [trunk(rig.F), upper(rig.F)],
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Let your hands come up slowly, then step to the machine. Use less weight next time.',
+      title: 'If you get stuck', text: 'Can’t finish? Keep hold and let your hands rise slowly. Use less weight next time.',
       seconds: 5.6, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1 && t < 2.3 ? 'Stuck' : null),
     },
     {
-      title: 'Put it back', text: 'Let your hands rise, then step to the machine. Let go only when the weights rest.',
+      title: 'Put it back', text: 'Keep hold and step to the machine. Let the weights come to rest before you let go.',
       seconds: STANDS + 2.3, still: 2.4, view: WIDE, pose: putBack,
       marks: (_rig, t) => (t > STANDS && t < STANDS + 1.5 ? [{ dot: V(0.14, 0.495, COLUMN.z - 0.055), label: 'Weights down', side: 1, dy: 60 }] : []),
     },
     {
-      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain in your elbows.',
+      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain.',
       seconds: once * 2 + 1.6, still: 1.6, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(press, t % once).depth : 0),
       caption: (t) => { if (t >= once * 2) return 'Finished? Weights down, then let go'; const p = press.phases[momentAt(press, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
