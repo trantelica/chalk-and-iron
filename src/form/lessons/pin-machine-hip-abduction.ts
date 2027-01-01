@@ -10,7 +10,7 @@ import { HIP } from '../thighs';
 const [START, FAR, ENTRY] = [8, 36, 22];
 const MACHINE = station(1, START, ENTRY, 192);
 const me = lifterOn(MACHINE);
-const rep = (d: number, lean?: number) => me.rep(lerp(START, FAR, d), lean);
+export const rep = (d: number, lean?: number) => me.rep(lerp(START, FAR, d), lean);
 
 const going = (t: number) => rep(along([[0.5, 0], [2, 1]], t)[0]);
 const returning = (t: number) => rep(along([[0.4, 1], [2.9, 0]], t)[0]);

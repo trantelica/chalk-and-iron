@@ -108,12 +108,12 @@ export const lesson: Lesson = {
     {
       title: 'Choose a light weight', text: 'Start light. With the weights resting, push the pin all the way in.',
       seconds: 5, still: 4.4, view: { az: -118, el: 10, dist: 3.9, at: [0.05, 0.9, PIN.z - 0.12] }, then: { view: { az: -118, el: 14, dist: 2.3, at: [0.05, 0.62, PIN.z - 0.12] }, from: 1 }, pose: picking,
-      marks: (_rig, t) => (t < 1.1 ? [{ dot: ROPE.peg.clone(), label: 'Rope on its peg', side: 1, dy: -50 }] : t > 3.1 ? [{ dot: PIN.clone().add(V(0.02, 0, -0.03)), label: 'All the way in', side: -1, dy: -60 }] : []),
+      marks: (_rig, t) => (t < 1.1 ? [{ dot: ROPE.peg.clone(), label: 'Rope on its peg', side: 1, dy: -50 }] : t > 3.1 ? [{ dot: PIN.clone().add(V(0.02, 0, -0.03)), label: 'All the way in', side: 1, dy: -100 }] : []),
     },
     {
       title: 'Set the pulley', text: 'Pull the knob and slide the pulley to forehead height. Let it lock, then tug to check.',
       seconds: 5.6, still: 4.3, view: AT_PULLEY, pose: setting,
-      marks: (rig, t) => (t < 1 ? [{ dot: KNOB_AT.clone().add(TOP), label: 'Pull the knob', side: -1, dy: -60 }]
+      marks: (rig, t) => (t < 1 ? [{ dot: KNOB_AT.clone().add(TOP), label: 'Pull the knob', side: 1, dy: -50 }]
         : t > 1.2 && t < 2.8 ? [{ arrow: [KNOB_AT.clone().add(V(-0.05, 0.25, -0.1)), KNOB_AT.clone().add(V(-0.05, 0.1, -0.1))] }]
           : t > LOCKED ? [{ dot: KNOB_AT.clone(), label: 'Locked', side: 1, dy: -50 }, { line: [FOREHEAD(rig.F), ROPE.pulley.clone()], dash: true }] : []),
     },
@@ -125,7 +125,7 @@ export const lesson: Lesson = {
     {
       title: 'Take the rope', text: 'Hold one end in each hand. Palms face each other, with your thumbs next to the knots.',
       seconds: 5.2, still: 3.6, view: WIDE, then: { view: { az: 84, el: 12, dist: 1.5, at: [0, 1.12, ROPE.pulley.z - 0.1] }, from: 0.9 }, pose: (t) => take(part(t, 0.3, 2)),
-      marks: (rig, t) => (t > 2.6 ? [{ dot: rig.hands.L.root.position.clone().add(V(0, 0.067, -0.02)), label: 'Thumb by the knot', side: 1, dy: -70 }] : []),
+      marks: (rig, t) => (t > 2.6 ? [{ dot: rig.hands.L.root.position.clone().add(V(0, 0.067, -0.02)), label: 'Thumb by the knot', side: -1, dy: 90 }] : []),
     },
     {
       title: 'Step back', text: 'Walk back until your arms are long and the weights lift. Stand tall, feet hip width apart, knees soft.',
@@ -135,7 +135,7 @@ export const lesson: Lesson = {
     {
       title: 'Pull', text: 'Breathe out. Pull toward your forehead and spread the ends apart. Your elbows go out to the sides.',
       seconds: 6, still: 3.8, view: ANGLE, then: { view: BEHIND, from: 2.2 }, pose: pulling, caption: (t) => (t > 2.2 ? PAUSED : ''),
-      marks: (rig, t) => (t > 0.5 && t < 2 ? SIDES.map(([k, s]): Mark => ({ arrow: [rig.F[`A${k}`].o.clone(), rig.F[`A${k}`].o.clone().add(V(s * 0.16, 0.02, -0.08))] })) : t > 3.1 ? [{ dot: at(rig.F.UL, 0.02, 0.05, -0.05), label: 'Back of shoulder', side: -1, dy: 80 }] : []),
+      marks: (rig, t) => (t > 0.5 && t < 2 ? SIDES.map(([k, s]): Mark => ({ arrow: [rig.F[`A${k}`].o.clone(), rig.F[`A${k}`].o.clone().add(V(s * 0.16, 0.02, -0.08))] })) : t > 3.1 ? [{ dot: at(rig.F.UL, 0.02, 0.05, -0.05), label: 'Back shoulder', side: -1, dy: 90 }] : []),
     },
     {
       title: 'Check the finish', text: 'Hands beside your forehead and higher than your elbows. Elbows near shoulder height, wrists straight.',

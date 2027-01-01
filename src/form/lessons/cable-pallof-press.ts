@@ -21,7 +21,7 @@ function held(p: Pose, one = false): Pose {
   return p;
 }
 /** The demo's rep. `turn` lets the cable swing the chest and the hands toward the machine. */
-function rep(d: number, turn = 0): Pose {
+export function rep(d: number, turn = 0): Pose {
   const p = press.pose(d);
   for (const [k, s] of SIDES) { p.arm[k].pole = V(s * 0.8, lerp(-0.25, -1, d), -0.35); p.arm[k].elbow = undefined; }
   if (turn) {
@@ -112,24 +112,24 @@ export const lesson: Lesson = {
     {
       title: 'Choose a light weight', text: 'Start light. With the weights resting, push the pin all the way in.',
       seconds: 5, still: 4.4, view: { az: -28, el: 14, dist: 2.5, at: [1.1, 0.66, 0.3] }, pose: (t) => picking(STATION, t, TOP),
-      marks: (_rig, t) => (t > 3.1 ? [{ dot: pinAt(STATION).add(V(-0.03, 0, 0.02)), label: 'All the way in', side: -1, dy: -60 }] : []),
+      marks: (_rig, t) => (t > 3.1 ? [{ dot: pinAt(STATION).add(V(-0.03, 0, 0.02)), label: 'All the way in', side: 1, dy: -100 }] : []),
     },
     {
       title: 'Set the pulley', text: 'Pull the knob and slide the pulley to chest height. Let it lock, then tug to check.',
       seconds: 5.5, still: 4.3, view: AT_PULLEY, pose: (t) => setting(STATION, t),
-      marks: (rig, t) => (t < 1 ? [{ dot: KNOB_AT.clone().add(TOP), label: 'Pull the knob', side: -1, dy: -60 }]
+      marks: (rig, t) => (t < 1 ? [{ dot: KNOB_AT.clone().add(TOP), label: 'Pull the knob', side: 1, dy: -70 }]
         : t > 1.2 && t < 2.8 ? [{ arrow: [KNOB_AT.clone().add(V(-0.05, 0.25, 0.08)), KNOB_AT.clone().add(V(-0.05, 0.1, 0.08))] }]
           : t > LOCKED ? [{ dot: KNOB_AT.clone(), label: 'Locked', side: 1, dy: 60 }, { line: [at(rig.F.C, -0.1, 0.1, 0.1), STATION.pulley.clone()], dash: true }] : []),
     },
     {
       title: 'Clip on a handle', text: 'Check the cable and handle for damage. Clip the handle on, check it’s closed, then tug gently.',
       seconds: 5.4, still: 2.2, view: { az: -14, el: 5, dist: 1.6, at: [1.07, 1.06, 0.36] }, pose: (t) => clipOn(STATION, t),
-      marks: (_rig, t) => (t > CLIPPED && t < 2.9 ? [{ dot: V(STATION.pulley.x, STATION.pulley.y - STATION.wound + 0.03, STATION.pulley.z), label: 'Clip closed', side: -1, dy: -60 }] : []),
+      marks: (_rig, t) => (t > CLIPPED && t < 2.9 ? [{ dot: V(STATION.pulley.x, STATION.pulley.y - STATION.wound + 0.03, STATION.pulley.z), label: 'Clip closed', side: 1, dy: 110 }] : []),
     },
     {
       title: 'Take the handle', text: 'Stand sideways to the machine. Hold the handle at the middle of your chest, one hand above the other.',
       seconds: 6.2, still: 5, view: ROOM, then: { view: { az: 325, el: 12, dist: 2.3, at: [0.88, 1.16, 0.2] }, from: 1 }, pose: taking,
-      marks: (_rig, t) => (t > 4 ? [{ dot: taking(t).at!.handle.clone(), label: 'Middle of your chest', side: -1, dy: 120 }] : []),
+      marks: (_rig, t) => (t > 4 ? [{ dot: taking(t).at!.handle.clone(), label: 'Mid-chest', side: 1, dy: -110 }] : []),
     },
     {
       title: 'Step away', text: 'Keep hold and step sideways until the weights lift. Feet a little wider than your hips, knees soft.',

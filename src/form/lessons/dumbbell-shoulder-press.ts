@@ -1,5 +1,6 @@
 import type { Vector3 } from 'three';
 import { V, at, both, lerp, type Frames, type Pose } from '../figure';
+import { LEFT_ON_FLOOR, fromFloor, onFloor } from '../floor-bells';
 import { smooth, type Lesson, type Mark } from '../lesson';
 import { BELL_FLOOR, along, bells, bodyOf, hangingArms, leanedBack, moving as move, reachTo, swung, withBells, type Body, type Keys } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
@@ -8,26 +9,7 @@ import { lift as press } from '../lifts/dumbbell-shoulder-press';
 const rep = (d: number): Pose => withBells(press.pose(d));
 const READY = press.pose(0);
 
-// ---- the dumbbells on the floor, one just outside each foot
-const LEFT_ON_FLOOR = V(0.28, BELL_FLOOR, 0.05);
-const onFloor = (s: number) => LEFT_ON_FLOOR.clone().setX(s * LEFT_ON_FLOOR.x);
-/** Standing (0) down to the dumbbells (1), arms still to come. */
-function bent(u: number): Omit<Pose, 'arm'> {
-  const lean = lerp(READY.pelvis, 59, u);
-  const { leg } = press.pose(0);
-  return { hip: V(0, lerp(READY.hip.y, 0.4, u), lerp(READY.hip.z, -0.25, u)), pelvis: lean, chest: lean, head: lean * 0.45, leg };
-}
-/** Bend down, take hold, stand up; the hands close at 1.9 seconds. */
-function pickUp(t: number): Pose {
-  const u = along([[0.2, 0], [1.6, 1], [2.2, 1], [3.8, 0]], t)[0];
-  const b = bent(u);
-  const held = t >= 1.9;
-  const hang = hangingArms(b);
-  const w = smooth((u - 0.35) / 0.65);
-  const arm = both((s, k) => ({ ...hang[k], hand: swung(b, s, hang[k].hand, onFloor(s), w, reachTo(bent(1), LEFT_ON_FLOOR)) }));
-  if (held) return withBells({ ...b, arm });
-  return { ...b, arm, at: { free: V(0, 0, 0), left: onFloor(1), 'left end': onFloor(1).add(V(0, 0, 0.1)), right: onFloor(-1), 'right end': onFloor(-1).add(V(0, 0, 0.1)) } };
-}
+const { bent, pickUp } = fromFloor(READY);
 
 // ---- from hanging to the shoulders, one arm and then the other
 const HANGING: Body = { ...bodyOf(READY), hand: hangingArms(bent(0)).L.hand, elbow: V(0.5, 0, -1), front: V(0, 0, 1), back: V(1, 0, 0), thumb: V(0, 0, 1), girdle: V(-0.004, -0.012, 0) };

@@ -118,12 +118,12 @@ export const lesson: Lesson = {
     {
       title: 'Choose a light weight', text: 'Start light. With the weights resting, push the pin all the way in.',
       seconds: 5, still: 4.4, view: { az: -28, el: 14, dist: 2.5, at: [1.15, 0.66, 0.9] }, pose: (t) => picking(STATION, t),
-      marks: (_rig, t) => (t > 3.1 ? [{ dot: pinAt(STATION).add(V(-0.03, 0, 0.02)), label: 'All the way in', side: -1, dy: -60 }] : []),
+      marks: (_rig, t) => (t > 3.1 ? [{ dot: pinAt(STATION).add(V(-0.03, 0, 0.02)), label: 'All the way in', side: 1, dy: -100 }] : []),
     },
     {
       title: 'Clip on a handle', text: 'Use a high pulley. Check the cable and handle for damage. Clip it on, check it’s closed, then tug gently.',
       seconds: 6.5, still: 2.2, view: { az: -14, el: 2, dist: 1.6, at: [1.12, 1.82, 0.95] }, then: { view: { ...ROOM, az: ROOM.az - 360 }, from: 4.4 }, pose: (t) => clipOn(STATION, t, -6),
-      marks: (_rig, t) => (t < 1.1 ? [{ dot: STATION.pulley.clone(), label: 'High pulley', side: -1, dy: -40 }] : t > CLIPPED && t < 2.9 ? [{ dot: V(STATION.pulley.x, STATION.pulley.y - STATION.wound + 0.03, STATION.pulley.z), label: 'Clip closed', side: -1, dy: -60 }] : []),
+      marks: (_rig, t) => (t < 1.1 ? [{ dot: STATION.pulley.clone(), label: 'High pulley', side: -1, dy: -40 }] : t > CLIPPED && t < 2.9 ? [{ dot: V(STATION.pulley.x, STATION.pulley.y - STATION.wound + 0.03, STATION.pulley.z), label: 'Clip closed', side: -1, dy: -20 }] : []),
     },
     {
       title: 'Take the handle', text: 'Face the handle and reach up. Hold it with both hands, one next to the other, thumbs around.',
@@ -168,7 +168,7 @@ export const lesson: Lesson = {
     {
       title: 'Put it back', text: 'Step to the machine and let the weights rest before you let go. Then turn around and do the other side.',
       seconds: STANDS + 3.1, still: STANDS + 0.3, view: ROOM, pose: putBack,
-      marks: (_rig, t) => (t > STANDS && t < STANDS + 1.4 ? [{ dot: V(pinAt(STATION).x, 0.5, 1.04), label: 'Weights down', side: -1, dy: -60 }] : []),
+      marks: (_rig, t) => (t > STANDS && t < STANDS + 1.4 ? [{ dot: V(pinAt(STATION).x, 0.5, 1.04), label: 'Weights down', side: -1, dy: 120 }] : []),
     },
     {
       title: 'Your turn', text: 'Two slow, even reps each side. Stop if you feel pain, above all in your back.',

@@ -101,6 +101,10 @@ const lowering = (t: number) => rep(along([[0.4, 1], [3, 0]], t)[0]);
 function leaning(t: number): Pose {
   const [d] = along([[0.2, 0], [1.5, 0.85], [2.5, 0.85], [3.7, 0], [3.9, 0], [5.3, 1], [5.7, 1], [8, 0]], t);
   const [back] = along([[0.6, 0], [1.8, 1], [2.1, 1], [3.1, 0]], t);
+  return leant(d, back);
+}
+/** A moment of the rep with the body leaning back by this much, 0 to 1, and the upper arms coming off the pad with it. */
+export function leant(d: number, back: number): Pose {
   const p = rep(d);
   if (!back) return p;
   const on = skeleton(p);

@@ -1,6 +1,21 @@
-import { V, both, lerp } from '../figure';
+import type { Vector3 } from 'three';
+import { LEN, V, both, lerp, rad, type Pose } from '../figure';
 import { CHEST, armBy, carried, curling, shoulderIn, standing, type Girdle } from '../stand';
 import type { Lift } from '../lift';
+
+const GIRDLE: Girdle = [0, -0.008, -0.006];
+/** The arms and the bar at this point of the rep, the knuckles dropped this many degrees below the line of the forearms. */
+export function curled(d: number, drop?: number): { arm: Pose['arm']; bar: Vector3 } {
+  const o = { forward: lerp(6.5, 11, d ** 1.5), out: 6, elbow: lerp(161, 40, d), handOut: 3 };
+  const { elbow, hand } = armBy(shoulderIn(CHEST, 1, GIRDLE), 1, o);
+  if (drop === undefined) return { bar: V(0, hand.y, hand.z), arm: both((s) => ({ elbow: V(s * elbow.x, elbow.y, elbow.z), hand: V(s * hand.x, hand.y, hand.z), girdle: GIRDLE, front: V(0, 0, 1), over: curling(o) })) };
+  const wrist = elbow.clone().lerp(hand, LEN.wrist / LEN.fore);
+  const knuckles = hand.clone().sub(elbow).normalize().applyAxisAngle(V(1, 0, 0), rad(drop));
+  const grip = wrist.clone().addScaledVector(knuckles, LEN.fore - LEN.wrist);
+  const over = curling(o).applyAxisAngle(V(1, 0, 0), rad(drop));
+  const to = (v: Vector3, s: number) => v.clone().setX(s * v.x);
+  return { bar: V(0, grip.y, grip.z), arm: both((s) => ({ elbow: to(elbow, s), hand: to(wrist, s), knuckles: to(knuckles, s), thumb: V(-s, 0, 0), girdle: GIRDLE, front: V(0, 0, 1), over: over.clone() })) };
+}
 
 export const lift: Lift = {
   name: 'Barbell Reverse Curl',
@@ -26,11 +41,8 @@ export const lift: Lift = {
   mistake: 'Using too much weight and letting your wrists bend. Most people need a lighter bar than for a palms-up curl. Keep your knuckles in line with your forearms. Use less weight if your body swings, and stop if you feel pain.',
 
   pose(d) {
-    const girdle: Girdle = [0, -0.008, -0.006];
-    const o = { forward: lerp(6.5, 11, d ** 1.5), out: 6, elbow: lerp(161, 40, d), handOut: 3 };
-    const { elbow, hand } = armBy(shoulderIn(CHEST, 1, girdle), 1, o);
-    const bar = V(0, hand.y, hand.z);
-    return standing(both((s) => ({ elbow: V(s * elbow.x, elbow.y, elbow.z), hand: V(s * hand.x, hand.y, hand.z), girdle, front: V(0, 0, 1), over: curling(o) })), { bar });
+    const { arm, bar } = curled(d);
+    return standing(arm, { bar });
   },
   gear: (m) => carried(m, [[0.16, 0.035, 0.7], [0.12, 0.03, 0.735]]),
 };

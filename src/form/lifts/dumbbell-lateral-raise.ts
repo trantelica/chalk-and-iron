@@ -1,8 +1,21 @@
-import { LEN, V, across, both, lerp, rad } from '../figure';
+import { LEN, V, across, both, lerp, rad, type Frame, type Pose } from '../figure';
 import { CHEST, pair, shoulderIn, standing, type Girdle } from '../stand';
 import type { Lift } from '../lift';
 
 const FRONT = 18;
+
+/** The arms at this point of the rep, for a chest here. */
+export function raised(C: Frame, d: number): Pose['arm'] {
+  const girdle: Girdle = [lerp(0, -0.012, d), lerp(-0.012, 0.012, d), 0];
+  return both((s) => {
+    const sh = shoulderIn(C, s, girdle);
+    const way = (up: number, front: number) => V(s * Math.sin(rad(up)) * Math.cos(rad(front)), -Math.cos(rad(up)), Math.sin(rad(up)) * Math.sin(rad(front)));
+    const up = lerp(16, 86, d);
+    const elbow = sh.clone().addScaledVector(way(up, lerp(4, FRONT, d)), LEN.upper);
+    const hand = elbow.clone().addScaledVector(way(lerp(9, 85, d), 0).addScaledVector(V(0, 0, 1), lerp(0.2, 0.52, d)).normalize(), LEN.fore);
+    return { elbow, hand, girdle, front: V(0, 0, 1), thumb: across(V(0, 0, 1), elbow, hand), over: V(s * Math.cos(rad(up)), Math.sin(rad(up)), 0) };
+  });
+}
 
 export const lift: Lift = {
   name: 'Dumbbell Lateral Raise',
@@ -27,15 +40,7 @@ export const lift: Lift = {
   mistake: 'Swinging your body or shrugging to lift the weights. If you can’t stand still, use less weight. Light dumbbells are normal for this lift. Stop if you feel pain.',
 
   pose(d) {
-    const girdle: Girdle = [lerp(0, -0.012, d), lerp(-0.012, 0.012, d), 0];
-    return standing(both((s) => {
-      const sh = shoulderIn(CHEST, s, girdle);
-      const way = (up: number, front: number) => V(s * Math.sin(rad(up)) * Math.cos(rad(front)), -Math.cos(rad(up)), Math.sin(rad(up)) * Math.sin(rad(front)));
-      const up = lerp(16, 86, d);
-      const elbow = sh.clone().addScaledVector(way(up, lerp(4, FRONT, d)), LEN.upper);
-      const hand = elbow.clone().addScaledVector(way(lerp(9, 85, d), 0).addScaledVector(V(0, 0, 1), lerp(0.2, 0.52, d)).normalize(), LEN.fore);
-      return { elbow, hand, girdle, front: V(0, 0, 1), thumb: across(V(0, 0, 1), elbow, hand), over: V(s * Math.cos(rad(up)), Math.sin(rad(up)), 0) };
-    }));
+    return standing(raised(CHEST, d));
   },
   gear: (m) => pair(m, (p, k) => p.arm[k].thumb!.clone()),
 };

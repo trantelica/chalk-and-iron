@@ -1,11 +1,12 @@
-import { INCLINE, inclineBench, lyingGirdle, shoulderAt } from '../bench';
-import { SIDES, V, across, at, chestOf, lerp, pitched, rad, skeleton, type Frames, type Pose } from '../figure';
-import { cyl, group, put } from '../gear';
+import { INCLINE, lyingGirdle, shoulderAt } from '../bench';
+import { SIDES, V, across, at, chestOf, pitched, skeleton, type Frames, type Pose } from '../figure';
 import { smooth, type Lesson, type Mark } from '../lesson';
-import { BELL_FLOOR, along, bells, bodyOf, moving as move, outer, withBells, type Body, type Keys } from '../lesson-kit';
+import { BELL_FLOOR, along, bodyOf, moving as move, outer, withBells, type Body, type Keys } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as press } from '../lifts/dumbbell-incline-press';
+import { FOOT, ON_THIGHS, SEATED, SITTING_DOWN, STANDING, SWINGING, tiltBench } from '../tilt-bench';
 
+const RISE = 30;
 /** The rep itself, from arms straight (0) to the elbows just below the shoulders (1). */
 const rep = (d: number): Pose => withBells({ ...press.pose(d), at: { sat: V(0, 0, 0) } });
 /** Across the body, as in the rep: the thumbs point at each other. */
@@ -18,36 +19,9 @@ function moving(keys: Keys, t: number, sat = true): Pose {
   if (sat) p.at = { sat: V(0, 0, 0) };
   return withBells(p);
 }
-// ---- behind the bench first: the back comes up, its pin goes in, and both hands press down on it
-const RISE = 30;
-const FROM_FLAT = 8;
-const BACK_FOOT = V(0, 0.424, -0.082);
-/** A place on the raised back: this far along it from its foot, this far out from its face. */
-const onBack = (rise: number, u: number, out = 0) => at(pitched(BACK_FOOT, rise - 90), 0, u, out);
-const BEHIND = -1.2;
-const LAID = { left: V(0.42, BELL_FLOOR, 0.3), right: V(-0.42, BELL_FLOOR, 0.3) };
-function settingUp(t: number): Pose {
-  const [u, out, leaning] = along([[0.4, 0, 1, 0], [2.6, 1, 1, 0], [3.3, 1, 0, 0], [4, 1, 0, 0], [4.7, 1, 0, 1], [5.2, 1, 0, 1], [6, 1, 0, 0]], t);
-  const rise = lerp(FROM_FLAT, RISE, u);
-  const grip = onBack(rise, 0.8, 0.03);
-  const p = move([[0, BENT], [1, LIFTED], [2, LEANT]], u + leaning, press.pose(0));
-  for (const [k, s] of SIDES) p.arm[k].hand = grip.clone().setX(s * 0.13);
-  p.at = { free: V(0, 0, 0), tilt: V(0, rise / 100, 0), pin: V(out * 0.05, 0, 0), left: LAID.left.clone(), right: LAID.right.clone(), 'left end': LAID.left.clone().add(V(0, 0, 0.1)), 'right end': LAID.right.clone().add(V(0, 0, 0.1)) };
-  return p;
-}
+const { settingUp, pinAt: LOCK, gear } = tiltBench(RISE);
 
 // ---- standing in front of the seat, sitting with a dumbbell upright on each thigh, lying back with them beside the chest
-const FOOT = INCLINE.ankle.z;
-const STANDING: Body = { ...TOP, hip: [0.888, FOOT - 0.015], lean: 2, bend: 0, neck: 0, hand: V(0.3, 0.745, FOOT), elbow: V(0.3, 0, -1), front: V(0, 0, 1), back: V(1, 0, 0), thumb: V(0, 0, 1), girdle: V(0, 0, 0), knee: V(0.3, 0.2, 1) };
-/** Bent over the lowered back, up with it, and leaning on it. */
-const BENT: Body = { ...STANDING, hip: [0.8, BEHIND - 0.12], lean: 50, neck: -14, elbow: V(0.6, 0.2, -1), front: V(0, -0.5, 1), back: V(1, 0, 0), thumb: undefined, feet: [BEHIND, BEHIND] };
-const LIFTED: Body = { ...BENT, hip: [0.86, BEHIND - 0.07], lean: 30, neck: 4 };
-const LEANT: Body = { ...LIFTED, hip: [0.85, BEHIND - 0.02], lean: 38, neck: 0 };
-const SITTING_DOWN: Body = { ...STANDING, hip: [0.7, 0.23], lean: 34, neck: 12, hand: V(0.33, 0.565, 0.43) };
-const SEATED: Body = { ...STANDING, hip: [0.553, 0.1], lean: 4, neck: 4, hand: V(0.36, 0.47, 0.16), knee: TOP.knee };
-const ON_THIGHS: Body = { ...SEATED, lean: 0, neck: 4, hand: V(0.235, 0.742, 0.42), elbow: V(0.35, -1, -0.5), thumb: V(0, 1, 0) };
-/** Around the outside of the thigh, on the way up onto it. */
-const SWINGING: Body = { ...SEATED, lean: 6, hand: V(0.4, 0.6, 0.34), elbow: V(0.6, -0.4, -0.8), thumb: V(0, 0.5, 0.86) };
 const ROCKING: Body = { ...ON_THIGHS, hip: [0.56, 0.06], lean: -26, bend: -8, neck: -20, hand: V(0.245, 0.93, 0.2), elbow: V(0.4, -0.8, 0.5), thumb: V(0, 0.8, -0.6), knee: V(0.12, 1, 0.1), feet: [FOOT - 0.09, FOOT - 0.09], up: 0.17 };
 /** Beside the chest: this far out, down the body and in front of it, from the shoulder. */
 const chest = chestOf(INCLINE.hip, INCLINE.pelvis, INCLINE.chest);
@@ -113,39 +87,9 @@ const halfway = (F: Frames): Mark[] => { const o = F.UL.o; return [{ line: [o.cl
 const pad = (u: number) => V(0.145, 0.44, -0.082).addScaledVector(pitched(V(0, 0, 0), -60).y, u);
 /** One hand around its handle, on the thigh. */
 const GRIP: View = { az: -38, el: 18, dist: 1.5, at: [0.2, 0.72, 0.42] };
-/** The back's locking pin, beside its hinge. */
-const LOCK = V(0.075, 0.35, -0.1);
-
-/** The strut behind the back, from the frame up to it: as in the bench itself. */
-const STRUT_FOOT = V(0, 0.22, -0.62);
-const strutFor = (rise: number) => onBack(rise, 0.6, -0.09).sub(STRUT_FOOT);
-
 export const lesson: Lesson = {
   name: press.name,
-  lift: {
-    ...press,
-    gear(m) {
-      const bench = inclineBench(m, RISE);
-      const pair = bells(m);
-      const [back, , , , strut] = bench.children;
-      const long = strutFor(RISE).length();
-      const pin = group(put(cyl(0.008, 0.07, m.steel, 'x'), 0, 0, 0), put(cyl(0.02, 0.03, m.steel, 'x'), 0.045, 0, 0));
-      bench.add(pin);
-      return {
-        root: group(bench, pair.root), parts: { bench, ...pair.parts },
-        move(p, f, eye) {
-          pair.move(p, f, eye);
-          const rise = (p.at!.tilt?.y ?? RISE / 100) * 100;
-          back.rotation.x = rad(rise - 90);
-          const run = strutFor(rise);
-          strut.position.copy(STRUT_FOOT).addScaledVector(run, 0.5);
-          strut.scale.y = run.length() / long;
-          strut.quaternion.setFromUnitVectors(V(0, 1, 0), run.normalize());
-          pin.position.copy(LOCK).add(p.at!.pin ?? V(0, 0, 0));
-        },
-      };
-    },
-  },
+  lift: { ...press, gear },
   rests: { bells: BELL_FLOOR },
   steps: [
     {

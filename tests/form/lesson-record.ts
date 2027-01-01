@@ -6,10 +6,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Box3, Line3, PerspectiveCamera, Raycaster, Vector3, type Mesh } from 'three';
 import { z } from 'zod';
-import { LEN, SIDES, V, at as placed, deg, plantedAt, rad, skeleton, type Frames, type Pose } from '@/form/figure';
+import { LEN, SIDES, V, at as placed, deg, gripOf, plantedAt, rad, skeleton, type Frames, type Pose } from '@/form/figure';
 import { aim, viewAt, zoomFor, type Lesson, type Mark, type Step } from '@/form/lesson';
 import { rollerAt } from '@/form/leg-machine';
 import { RING, handleAt } from '@/form/handle-station';
+import { BELL_FLOOR } from '@/form/lesson-kit';
 import { hangsAt, ringOf } from '@/form/rope-station';
 import type { Release } from '@/form/lifts';
 import { MAY_MOVE, moved, type Motion } from './fingerprint';
@@ -148,6 +149,12 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   'Letting it turn you': { least: 20, much: (F) => deg(Math.atan2(-F.C.x.z, F.C.x.x)) },
   // With the hands down by the far hip, how much further the chest should have turned.
   'Using only your arms': { least: 35, much: (F, p) => (p.at!.handle.y < 1 ? deg(Math.atan2(-F.C.x.z, F.C.x.x)) + 48 : 0) },
+  'Bending your wrists': { least: 25, much: (F, p) => deg(p.arm.L.hand.clone().sub(F.AL.o).angleTo(p.arm.L.knuckles ?? p.arm.L.hand.clone().sub(F.AL.o))) },
+  // How far the wrists are above where they lie past the knees.
+  'Lifting your forearms': { least: 0.06, much: (_F, p) => (p.arm.L.knuckles ? p.arm.L.hand.y - 0.576 : 0) },
+  // How far the thumb side of the handle has turned out to the side.
+  'Turning your palms up': { least: 50, much: (_F, p) => deg(Math.asin(Math.min(1, (p.arm.L.thumb?.x ?? 0) / (p.arm.L.thumb?.length() || 1)))) },
+  'Swinging your body': { least: 14, much: (F) => -lean(F.C) },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
 };
 
@@ -188,11 +195,12 @@ export function lessonProblems(l: Lesson): string[] {
       if ([...Object.values(F).map((f) => f.o), ...Object.values(p.at!), p.arm.L.hand, p.arm.R.hand].some((v) => !Number.isFinite(v.x + v.y + v.z))) says('a point is nowhere');
       const wrong = s.badge?.(t) === 'Mistake';
       const holding = bar && !p.at!.free && p.arm.L.hand.distanceTo(bar.clone().setX(p.arm.L.hand.x)) < 0.2;
+      const fist = { L: gripOf(p.arm.L), R: gripOf(p.arm.R) };
       for (const [k] of SIDES) {
         const g = p.leg[k];
-        const stretch = Math.max(Math.abs(F[`T${k}`].o.distanceTo(F[`S${k}`].o) - LEN.thigh), Math.abs(F[`S${k}`].o.distanceTo(g.ankle) - LEN.shin), Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(p.arm[k].hand) - (p.arm[k].flat ? LEN.wrist : LEN.fore)));
+        const stretch = Math.max(Math.abs(F[`T${k}`].o.distanceTo(F[`S${k}`].o) - LEN.thigh), Math.abs(F[`S${k}`].o.distanceTo(g.ankle) - LEN.shin), Math.abs(F[`U${k}`].o.distanceTo(F[`A${k}`].o) - LEN.upper), Math.abs(F[`A${k}`].o.distanceTo(p.arm[k].hand) - (p.arm[k].flat || p.arm[k].knuckles ? LEN.wrist : LEN.fore)));
         if (stretch > 0.002) says('a limb changes length');
-        if (holding && Math.hypot(p.arm[k].hand.y - bar.y, p.arm[k].hand.z - bar.z) > 0.005) says('a hand comes off the bar');
+        if (holding && Math.hypot(fist[k].y - bar.y, fist[k].z - bar.z) > 0.005) says('a hand comes off the bar');
         // Only someone with both feet on the floor may let go of the dip bars.
         const down = p.at!.free && SIDES.every(([j]) => p.leg[j].ankle.y < 0.1);
         if (rails && !down && (Math.abs(Math.abs(p.arm[k].hand.x) - rails) > 0.005 || Math.abs(p.arm[k].hand.y - hook!.y) > 0.02)) says('a hand comes off its bar');
@@ -207,11 +215,12 @@ export function lessonProblems(l: Lesson): string[] {
       if (wrong) shown = Math.max(shown, MISTAKES[s.title]?.much(F, p) ?? 0);
       for (const { k, middle, end } of pair) {
         const way = end.clone().sub(middle).normalize();
-        const low = middle.y - Math.abs(way.y) * 0.132 - Math.sqrt(1 - way.y ** 2) * 0.0572;
+        const size = bells! / BELL_FLOOR;
+        const low = middle.y - size * (Math.abs(way.y) * 0.132 + Math.sqrt(1 - way.y ** 2) * 0.0572);
         if (low < -0.002) says('a dumbbell goes through the floor');
         if (!p.at!.free) {
-          if (p.arm[k].hand.distanceTo(middle) > 0.003) says('a hand comes off its dumbbell');
-          const fore = p.arm[k].hand.clone().sub(F[`A${k}`].o).normalize();
+          if (fist[k].distanceTo(middle) > 0.003) says('a hand comes off its dumbbell');
+          const fore = p.arm[k].knuckles ?? p.arm[k].hand.clone().sub(F[`A${k}`].o).normalize();
           if (Math.abs(90 - deg(way.angleTo(fore))) > 35) says('a dumbbell lies across the fist at a slant');
         } else if (Math.abs(middle.y - bells!) > 0.001) says('the hands are off a dumbbell before the floor holds it');
       }

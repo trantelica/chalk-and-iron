@@ -42,6 +42,11 @@ export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promi
   'pin-machine-hip-abduction': { release: 'draft', load: () => import('./pin-machine-hip-abduction') },
   'pin-machine-hip-adduction': { release: 'draft', load: () => import('./pin-machine-hip-adduction') },
   'pin-machine-preacher-curl': { release: 'draft', load: () => import('./pin-machine-preacher-curl') },
+  'barbell-reverse-curl': { release: 'draft', load: () => import('./barbell-reverse-curl') },
+  'dumbbell-hammer-curl': { release: 'draft', load: () => import('./dumbbell-hammer-curl') },
+  'dumbbell-lateral-raise': { release: 'draft', load: () => import('./dumbbell-lateral-raise') },
+  'dumbbell-incline-curl': { release: 'draft', load: () => import('./dumbbell-incline-curl') },
+  'dumbbell-wrist-curl': { release: 'draft', load: () => import('./dumbbell-wrist-curl') },
 };
 
 /** Whether this person gets the Step by step tab on this exercise. */
