@@ -1,0 +1,123 @@
+{
+  "name": "Barbell Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The upper arms stay by the sides; a few degrees of movement forward at the top is normal",
+      "judgment": true
+    },
+    {
+      "claim": "Leaning back or swinging the hips to lift the bar is the common mistake, and means the weight is too heavy",
+      "judgment": true
+    },
+    {
+      "claim": "Starting from a rack at mid-thigh spares a beginner lifting the bar from the floor",
+      "judgment": true
+    },
+    {
+      "claim": "The hands open only when the bar lies on both hooks",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Rounds 1 and 2: none, and the reviewer found the two recordings the same. Round 3, a new pair: the bar stopping halfway down, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "BC-01",
+        "severity": "Major",
+        "point": "The lightest bar may be too short for the rack",
+        "outcome": "changed",
+        "how": "Use a light bar that fits across both hooks"
+      },
+      {
+        "id": "BC-02",
+        "severity": "Moderate",
+        "point": "It is hard to see how high mid-thigh is",
+        "outcome": "changed",
+        "how": "A dashed line from the hook to a dot on the thigh"
+      },
+      {
+        "id": "BC-03",
+        "severity": "Moderate",
+        "point": "The far hook is hard to see when the bar comes off",
+        "outcome": "changed",
+        "how": "Seen from behind, with both hooks marked before the first step back"
+      },
+      {
+        "id": "BC-04",
+        "severity": "Minor",
+        "point": "Keeping the body still is said only after the first curl",
+        "outcome": "changed",
+        "how": "It is in the step before"
+      },
+      {
+        "id": "BC-05",
+        "severity": "Minor",
+        "point": "The words allow no movement of the elbows, but the picture shows a little",
+        "outcome": "changed",
+        "how": "Stop before your elbows start lifting forward"
+      },
+      {
+        "id": "BC-06",
+        "severity": "Moderate",
+        "point": "The hold at the top is long",
+        "outcome": "changed",
+        "how": "1.3 seconds shorter"
+      },
+      {
+        "id": "BC-07",
+        "severity": "Minor",
+        "point": "The view turns while the bar comes down",
+        "outcome": "changed",
+        "how": "It turns during the pause before"
+      },
+      {
+        "id": "BC-08",
+        "severity": "Moderate",
+        "point": "Nothing says what to do if the rack cannot be reached",
+        "outcome": "changed",
+        "how": "Bend your hips and knees to set it on the floor"
+      },
+      {
+        "id": "BC-09",
+        "severity": "Moderate",
+        "point": "It is hard to see that the hands let go only after the bar rests",
+        "outcome": "changed",
+        "how": "The fingers open around the resting bar for half a second before the hands leave it"
+      },
+      {
+        "id": "BC-10",
+        "severity": "Moderate",
+        "point": "The warning about pain comes after the first reps",
+        "outcome": "changed",
+        "how": "It is in step 2"
+      },
+      {
+        "id": "BC-11",
+        "severity": "Minor",
+        "point": "The last line is shown too briefly",
+        "outcome": "changed",
+        "how": "One second longer"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. BC-12 was about a recording with a planted fault, not the lesson.",
+    "words": "4287cb6f8615d7d8dbe4d134988a7efd7fb786c2a511a3692abb9d36ce0817b4"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "name": "Cable Rope Pushdown",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The upper arms stay by the sides and only the elbows move; swinging the elbows forward is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The hands come back to a little above the elbows, and stop before the elbows drift forward",
+      "judgment": true
+    },
+    {
+      "claim": "The rope ends move apart near the bottom, as far as is comfortable",
+      "judgment": true
+    },
+    {
+      "claim": "The hands open only when the weights rest",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the rope let go with its weights still up. Round 2: the elbows swinging forward in the last reps. The reviewer found it both times.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "RP-02",
+        "severity": "Moderate",
+        "point": "The rope seems to be on the machine before it is clipped on",
+        "outcome": "changed",
+        "how": "The lesson starts wide, with the label Rope on its peg, then moves in to the pin"
+      },
+      {
+        "id": "RP-03",
+        "severity": "Moderate",
+        "point": "The words say to set a pulley that is fixed",
+        "outcome": "changed",
+        "how": "Use a high pulley"
+      },
+      {
+        "id": "RP-04",
+        "severity": "Moderate",
+        "point": "The eye of the rope looks solid, so the clip cannot go through it",
+        "outcome": "changed",
+        "how": "An open ring, turned toward the viewer, and the clip goes through it"
+      },
+      {
+        "id": "RP-05",
+        "severity": "Moderate",
+        "point": "Nobody is told to look for damage",
+        "outcome": "changed",
+        "how": "Check the cable and rope for damage"
+      },
+      {
+        "id": "RP-06",
+        "severity": "Minor",
+        "point": "The hands overlap in the picture when they take the rope",
+        "outcome": "changed",
+        "how": "Seen from further around, so both hands and both knots show"
+      },
+      {
+        "id": "RP-07",
+        "severity": "Moderate",
+        "point": "The rope ends moving apart are hard to see",
+        "outcome": "changed",
+        "how": "Seen 22 degrees more from the front"
+      },
+      {
+        "id": "RP-08",
+        "severity": "Minor",
+        "point": "The label Just above lies over the body",
+        "outcome": "changed",
+        "how": "It sits in the empty space beside it"
+      },
+      {
+        "id": "RP-09",
+        "severity": "Minor",
+        "point": "The stuck step says to walk in while the figure stands still",
+        "outcome": "changed",
+        "how": "That is said in the next step, where the figure walks"
+      },
+      {
+        "id": "RP-10",
+        "severity": "Minor",
+        "point": "After the last rep the figure does not put the weights down",
+        "outcome": "kept by agreement",
+        "how": "No change. The step before shows it, and the last line says weights down, then let go. The reviewer accepted it"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. RP-01 and RP-11 were about recordings with a planted fault, not the lesson.",
+    "words": "e508ede055ecaef4c79db43c3b33671b20a8bc53d005a57923835f334c2a5bf0"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

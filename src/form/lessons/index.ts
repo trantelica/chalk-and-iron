@@ -32,9 +32,9 @@ export const LESSONS: Partial<Record<Slug, { release: Release; load: () => Promi
   'pin-machine-seated-leg-curl': { release: 'everyone', load: () => import('./pin-machine-seated-leg-curl') },
   'cable-standing-fly': { release: 'everyone', load: () => import('./cable-standing-fly') },
   'pin-machine-leg-extension': { release: 'everyone', load: () => import('./pin-machine-leg-extension') },
-  'cable-rope-pushdown': { release: 'draft', load: () => import('./cable-rope-pushdown') },
-  'barbell-curl': { release: 'draft', load: () => import('./barbell-curl') },
-  'bodyweight-push-up': { release: 'draft', load: () => import('./bodyweight-push-up') },
+  'cable-rope-pushdown': { release: 'admin', load: () => import('./cable-rope-pushdown') },
+  'barbell-curl': { release: 'admin', load: () => import('./barbell-curl') },
+  'bodyweight-push-up': { release: 'admin', load: () => import('./bodyweight-push-up') },
   'barbell-hip-thrust': { release: 'everyone', load: () => import('./barbell-hip-thrust') },
 };
 

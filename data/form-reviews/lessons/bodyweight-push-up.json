@@ -1,0 +1,95 @@
+{
+  "name": "Bodyweight Push-Up",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Hands a little outside the shoulders keep the forearms near upright at the bottom; narrower hands on the same body made them lean more",
+      "judgment": true
+    },
+    {
+      "claim": "Head, hips and heels stay in one line; hips that sag are the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "Upper arms about level with the floor is a depth most beginners can reach and check",
+      "judgment": true
+    },
+    {
+      "claim": "Raising the hands on a sturdy bench makes it easier without changing the movement",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the elbows turning out while pushing up, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PU-01",
+        "severity": "Major",
+        "point": "The hands look too wide",
+        "outcome": "kept by agreement",
+        "how": "No change. They are 1.27 times as far apart as the shoulders are wide, and narrower hands made the forearms lean more. The reviewer withdrew it"
+      },
+      {
+        "id": "PU-02",
+        "severity": "Moderate",
+        "point": "Nobody is shown how to get onto the hands",
+        "outcome": "changed",
+        "how": "The lesson starts kneeling tall, and both hands come down flat"
+      },
+      {
+        "id": "PU-03",
+        "severity": "Moderate",
+        "point": "It is hard to judge the depth",
+        "outcome": "changed",
+        "how": "A dashed level line beside the upper arm. The chest stops 12 cm above the mat, which the reviewer accepted"
+      },
+      {
+        "id": "PU-04",
+        "severity": "Moderate",
+        "point": "There is no answer for someone who cannot push up from the knees either",
+        "outcome": "changed",
+        "how": "Lower your chest to the mat and rest"
+      },
+      {
+        "id": "PU-05",
+        "severity": "Moderate",
+        "point": "The lesson ends without a way out",
+        "outcome": "changed",
+        "how": "The knees come down, then the hips go back"
+      },
+      {
+        "id": "PU-06",
+        "severity": "Minor",
+        "point": "The view from above comes after the elbows have bent",
+        "outcome": "changed",
+        "how": "The whole way down is seen from above and behind"
+      },
+      {
+        "id": "PU-07",
+        "severity": "Minor",
+        "point": "The warning about pain comes late, and leaves out the elbows",
+        "outcome": "changed",
+        "how": "It is in step 1, with wrists, elbows and shoulders"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. PU-08 was about a recording with a planted fault, not the lesson.",
+    "words": "2873dbad550d9fe99d50dc25df4fc5cbc1c39c4e848e87db0e1ea652144f484c"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
