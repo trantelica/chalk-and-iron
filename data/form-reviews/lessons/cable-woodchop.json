@@ -1,0 +1,102 @@
+{
+  "name": "Cable Woodchop",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The hips and chest turn with the hands; pulling with bent arms is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The feet stay wide and the knees over the toes while the body turns",
+      "judgment": true
+    },
+    {
+      "claim": "Both sides are trained, so the lesson shows turning around for the other side with the weights resting",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stay on until the weights rest; only then does anything let go",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the arms bending through the last reps, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "WC-01",
+        "severity": "Major",
+        "point": "The handle goes through the solid side of the clip",
+        "outcome": "changed",
+        "how": "The clip is turned around: its gate opens toward the lifter and the handle goes in through it"
+      },
+      {
+        "id": "WC-02",
+        "severity": "Moderate",
+        "point": "The tug on the clip is too small to see",
+        "outcome": "changed",
+        "how": "Almost twice as far"
+      },
+      {
+        "id": "WC-03",
+        "severity": "Moderate",
+        "point": "The elbows open a little during the rep",
+        "outcome": "kept by agreement",
+        "how": "No change. It matches the one-rep demo and happens gradually. The reviewer accepted it"
+      },
+      {
+        "id": "WC-04",
+        "severity": "Moderate",
+        "point": "The chest turns much further than the hips",
+        "outcome": "kept by agreement",
+        "how": "No change. It matches the one-rep demo, and the two are never more than 28 degrees apart. The reviewer accepted it"
+      },
+      {
+        "id": "WC-05",
+        "severity": "Minor",
+        "point": "The words say to face front while the chest is turned",
+        "outcome": "changed",
+        "how": "Start with your chest turned toward your hands"
+      },
+      {
+        "id": "WC-06",
+        "severity": "Moderate",
+        "point": "The wrong movement starts before the badge",
+        "outcome": "changed",
+        "how": "The Mistake badge shows from the first frame of the step, before the wrong movement starts"
+      },
+      {
+        "id": "WC-07",
+        "severity": "Major",
+        "point": "Nobody is shown how to change sides",
+        "outcome": "changed",
+        "how": "The figure lets go, walks past the handle, turns, and does the last two reps on the other side"
+      },
+      {
+        "id": "WC-08",
+        "severity": "Minor",
+        "point": "The lesson ends with the weights still up",
+        "outcome": "changed",
+        "how": "The figure starts to step in, and the words say to put the weights down, then let go"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. WC-09 was about a recording with a planted fault, not the lesson.",
+    "words": "bcd6e2cb557cd19b915a4b359293f38b00447940623a5a1743ccb178061e187d"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

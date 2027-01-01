@@ -21,8 +21,8 @@ const [SET, FORWARD] = [-14, 30];
 const knob = (u: number) => { const a = rad(lerp(SET, FORWARD, u)); return TURNS.clone().add(V(0, Math.cos(a) * LONG, Math.sin(a) * LONG)); };
 /** The pin's place, on the back of the stack. */
 export const PIN = V(-0.64, 0.52, HIP.z - 0.555);
-/** Where the lever locks. */
-export const LOCK = TURNS.clone().add(V(0.03, 0.02, 0));
+/** Where the lever locks: a bolt that drops in beside it. */
+export const LOCK = TURNS.clone().add(V(0.055, 0.075, 0));
 
 export function thighGear(m: Materials, r: ThighStation): Gear {
   const { gear, stand, left, right, crank, col, end, rest } = thighParts(m, r.side, r.start, r.tie);
@@ -33,6 +33,9 @@ export function thighGear(m: Materials, r: ThighStation): Gear {
   const lever = group(put(cyl(0.011, LONG, m.steel, 'y'), 0, LONG / 2, 0), put(cyl(0.019, 0.13, m.iron, 'y'), 0, LONG, 0), put(cyl(0.035, 0.03, m.iron, 'x'), 0, 0, 0));
   lever.position.copy(TURNS);
   stand.add(box(0.46, 0.03, 0.04, m.frame, 0.23, TURNS.y - 0.02, TURNS.z), box(0.03, 0.09, 0.05, m.frame, TURNS.x + 0.03, TURNS.y, TURNS.z));
+  const sleeve = put(box(0.03, 0.05, 0.04, m.frame, 0, 0, 0), LOCK.x, TURNS.y + 0.02, TURNS.z);
+  const bolt = group(put(cyl(0.009, 0.1, m.line, 'y'), 0, -0.03, 0), put(cyl(0.017, 0.02, m.line, 'y'), 0, 0.025, 0));
+  stand.add(sleeve, bolt);
   const pin = pinned(m, col.frame, -1);
   gear.root.add(turns, lever);
   return {
@@ -45,6 +48,7 @@ export function thighGear(m: Materials, r: ThighStation): Gear {
       turns.rotation.y = -rad(weights);
       col.run(end(weights), rest);
       lever.rotation.x = rad(lerp(SET, FORWARD, p.at!.lever?.x ?? 0));
+      bolt.position.copy(LOCK).y += 0.05 * (p.at!.lever?.y ?? 0);
       pin(p.at!.pin);
       col.see(p.at!.pin ? V(0, 0, 1) : eye);
     },
@@ -63,7 +67,7 @@ export function lifterOn(r: ThighStation) {
   const onLever = (u: number): Hold => ({ hand: knob(u), pole: V(0.6, -0.6, -0.6), thumb: V(0, 1, 0.1), over: V(1, 0, 0) });
   const nearLever = (u: number): Hold => ({ ...onLever(u), hand: knob(u).add(V(0.045, 0.03, -0.01)) });
   const GIRDLE: Arm['girdle'] = [0, -0.012, -0.01];
-  const pads = (open: number, out = false, lever = 0) => ({ pads: V(open / 100, out ? 1 : 0, 0), lever: V(lever, 0, 0), sat: V(0, 0, 0) });
+  const pads = (open: number, out = false, lever = 0, unlocked = 0) => ({ pads: V(open / 100, out ? 1 : 0, 0), lever: V(lever, unlocked, 0), sat: V(0, 0, 0) });
   /** In the rep: thighs and pads this wide, hands on the handles. `lean` rocks the body forward. */
   function rep(open: number, lean = -12): Pose {
     const p: Pose = { ...thighsAt(open), at: pads(open) };
@@ -80,7 +84,9 @@ export function lifterOn(r: ThighStation) {
   /** Between the rests for pads outside the thighs; a foot on each side of the machine for pads between them. */
   const STANDS = r.side > 0 ? V(0.1, 0.08, 0.2) : V(0.43, 0.08, 0.24);
   const SAT = 2.3;
-  const IN = 5.2;
+  /** With the pads between the thighs the lifter first steps back astride the machine, one foot at a time. */
+  const ASTRIDE = r.side > 0 ? 0 : 1.5;
+  const IN = 5.2 + ASTRIDE;
   const LIFTS: Record<Side, [from: number, to: number]> = { L: [2.5, 3.7], R: [3.7, 4.9] };
   function legIn(s: 1 | -1, k: Side, t: number): Leg {
     const end = thighsAt(r.entry).leg[k];
@@ -97,6 +103,26 @@ export function lifterOn(r: ThighStation) {
     return { ankle: V(n[0], n[1], n[2]), toe: V(n[3], n[4], n[5]).normalize(), pole: V(n[6], n[7], n[8]) };
   }
   function entering(t: number): Pose {
+    return t < ASTRIDE ? stepping(t) : sittingDown(t - ASTRIDE);
+  }
+  /** From in front of the machine, back to it, each foot goes round the outside of its rest. */
+  function stepping(t: number): Pose {
+    const p = sittingDown(0);
+    const [y, z, lean] = flow([[0, [0.9, 0.72, 2]], [0.75, [0.775, 0.47, 8]], [ASTRIDE, [p.hip.y, p.hip.z, p.pelvis]]], t);
+    const by = V(0, y, z).sub(p.hip);
+    p.hip.add(by);
+    p.pelvis = p.chest = lean;
+    for (const k of ['L', 'R'] as const) p.arm[k].hand.add(by);
+    p.leg = both((s, k): Leg => {
+      const [from, to] = k === 'L' ? [0.1, 0.75] : [0.75, 1.4];
+      const way = (out: number) => toeDir(s, out);
+      const n = flow([[from, [s * 0.115, 0.08, 0.7, ...way(8).toArray()]], [(from + to) / 2, [s * 0.34, 0.16, 0.5, ...way(24).toArray()]], [to, [s * STANDS.x, STANDS.y, STANDS.z, ...way(40).toArray()]]], t);
+      const toe = V(n[3], n[4], n[5]).normalize();
+      return { ankle: V(n[0], n[1], n[2]), toe, pole: V(toe.x, 0.35, toe.z) };
+    });
+    return p;
+  }
+  function sittingDown(t: number): Pose {
     const tall = r.side > 0 ? 0.9 : 0.835;
     const [y, z, lean, neck] = flow([[0.2, [tall, STANDS.z + 0.02, 1, 0]], [1.1, [0.76, -0.02, 32, -12]], [SAT, [HIP.y, HIP.z, 4, -2]], [3.6, [HIP.y, HIP.z, -12, -2]]], t);
     const arm = both((s) => {
@@ -114,6 +140,7 @@ export function lifterOn(r: ThighStation) {
     const [u] = along([[1.2, 1], [3, 0]], t);
     const open = lerp(r.start, r.entry, u);
     const p = sitting(thighsAt(open).leg, seated.arm, open, u);
+    p.at!.lever.y = along([[1, 0], [1.2, 1], [3, 1], [3.2, 0]], t)[0];
     if (t >= DONE) return p;
     p.arm = {
       L: t < 1 ? arriving([[0.1, THIGH, 1], [0.7, nearLever(1), 1], [0.85, onLever(1), 1], [1, onLever(1), 0]], t, 1, GIRDLE)
@@ -129,12 +156,16 @@ export function lifterOn(r: ThighStation) {
     const ABOVE: Hold = { ...BESIDE, hand: BESIDE.hand.clone().add(V(0.03, 0.06, 0)) };
     const p = sitting(thighsAt(open).leg, { ...seated.arm }, open, u);
     p.at!.pads.y = 1;
+    p.at!.lever.y = along([[1.15, 0], [1.3, 1], [2.5, 1], [2.65, 0]], t)[0];
     if (t > 0.05 && t < 4) p.arm.L = arriving([[0, ON, 0], [0.2, ON, 1], [0.5, ABOVE, 1], [0.95, nearLever(u), 1], [1.1, onLever(u), 1], [1.3, onLever(u), 0], [2.6, onLever(u), 0], [2.8, onLever(u), 1], [3, nearLever(u), 1], [3.45, ABOVE, 1], [3.8, ON, 1], [4, ON, 0]], t, 1, GIRDLE);
     return p;
   }
   /** The weights rest; the lever; then up and out. */
   const OUT = 1.2;
-  const leaving = (t: number): Pose => (t < OUT ? setting(DONE) : t < OUT + DONE - 0.1 ? setting(DONE - (t - OUT)) : entering(IN - (t - OUT - DONE + 0.1)));
+  /** Out is a little brisker where there is more of it. */
+  const QUICK = r.side > 0 ? 1 : 1.2;
+  const LEAVES = OUT + (DONE - 0.1 + IN) / QUICK;
+  const leaving = (t: number): Pose => { const u = (t - OUT) * QUICK; return u < 0 ? setting(DONE) : u < DONE - 0.1 ? setting(DONE - u) : entering(Math.max(0, IN - (u - DONE + 0.1))); };
   const crouched = (t: number): Pose => { const p = choosing(t, PIN, 1); p.at = { ...p.at, ...pads(r.entry, true, 1), free: V(0, 0, 0) }; return p; };
-  return { rep, entering, setting, adjusting, leaving, crouched, IN, DONE, OUT };
+  return { rep, entering, setting, adjusting, leaving, crouched, IN, LEAVES };
 }

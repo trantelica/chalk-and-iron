@@ -1,0 +1,102 @@
+{
+  "name": "Pin Machine Preacher Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The elbows line up with the hinge, and the seat height is what brings them there",
+      "judgment": true
+    },
+    {
+      "claim": "Leaning back and lifting the arms off the pad is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The arms stop a little short of straight at the bottom",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stay on until the weights rest; only then does anything let go",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the curl stopping halfway up, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PC-01",
+        "severity": "Moderate",
+        "point": "The words do not say where a light weight is",
+        "outcome": "changed",
+        "how": "Start near the top of the stack"
+      },
+      {
+        "id": "PC-02",
+        "severity": "Moderate",
+        "point": "The words do not say which way to move the seat",
+        "outcome": "changed",
+        "how": "If too low, raise the seat. If too high, lower it"
+      },
+      {
+        "id": "PC-03",
+        "severity": "Minor",
+        "point": "The hands swing too high on the way to the handles",
+        "outcome": "changed",
+        "how": "9 cm lower"
+      },
+      {
+        "id": "PC-04",
+        "severity": "Moderate",
+        "point": "The holds at the top are long",
+        "outcome": "changed",
+        "how": "A little shorter, and the picture says Paused to show you until the step ends"
+      },
+      {
+        "id": "PC-05",
+        "severity": "Minor",
+        "point": "The wrong movement starts before the badge",
+        "outcome": "changed",
+        "how": "The Mistake badge shows from the first frame of the step, before the wrong movement starts"
+      },
+      {
+        "id": "PC-06",
+        "severity": "Moderate",
+        "point": "The weights cannot be seen coming to rest after getting stuck",
+        "outcome": "changed",
+        "how": "The view turns to the side of the stack, with the label Weights down"
+      },
+      {
+        "id": "PC-07",
+        "severity": "Minor",
+        "point": "The hands swing too high when they leave the handles",
+        "outcome": "changed",
+        "how": "They take the same lower way back"
+      },
+      {
+        "id": "PC-08",
+        "severity": "Minor",
+        "point": "The warning about sharp pain comes after the first rep",
+        "outcome": "changed",
+        "how": "It is in the step before"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. PC-09 was about a recording with a planted fault, not the lesson.",
+    "words": "47d3c4ea19a195955a34431cd337c334e62dddc2b9131c447820cb766ff3bfcf"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

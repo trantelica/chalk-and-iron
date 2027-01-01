@@ -124,7 +124,7 @@ export const lesson: Lesson = {
     },
     {
       title: 'Take the rope', text: 'Hold one end in each hand. Palms face each other, with your thumbs next to the knots.',
-      seconds: 5.2, still: 3.6, view: WIDE, then: { view: { az: 84, el: 12, dist: 1.5, at: [0, 1.12, ROPE.pulley.z - 0.1] }, from: 0.9 }, pose: (t) => take(part(t, 0.3, 2)),
+      seconds: 5.2, still: 3.6, view: WIDE, then: { view: { az: 52, el: 46, dist: 1.5, at: [0, 1.1, ROPE.pulley.z - 0.12] }, from: 0.9 }, pose: (t) => take(part(t, 0.3, 2)),
       marks: (rig, t) => (t > 2.6 ? [{ dot: rig.hands.L.root.position.clone().add(V(0, 0.067, -0.02)), label: 'Thumb by the knot', side: -1, dy: 90 }] : []),
     },
     {
@@ -134,12 +134,12 @@ export const lesson: Lesson = {
     },
     {
       title: 'Pull', text: 'Breathe out. Pull toward your forehead and spread the ends apart. Your elbows go out to the sides.',
-      seconds: 6, still: 3.8, view: ANGLE, then: { view: BEHIND, from: 2.2 }, pose: pulling, caption: (t) => (t > 2.2 ? PAUSED : ''),
+      seconds: 5.6, still: 3.8, view: ANGLE, then: { view: BEHIND, from: 2.2 }, pose: pulling, caption: (t) => (t > 2.2 ? PAUSED : ''),
       marks: (rig, t) => (t > 0.5 && t < 2 ? SIDES.map(([k, s]): Mark => ({ arrow: [rig.F[`A${k}`].o.clone(), rig.F[`A${k}`].o.clone().add(V(s * 0.16, 0.02, -0.08))] })) : t > 3.1 ? [{ dot: at(rig.F.UL, 0.02, 0.05, -0.05), label: 'Back shoulder', side: -1, dy: 90 }] : []),
     },
     {
       title: 'Check the finish', text: 'Hands beside your forehead and higher than your elbows. Elbows near shoulder height, wrists straight.',
-      seconds: 5.6, still: 3, view: BEHIND, then: { view: { ...BEHIND, az: 180, dist: 3.6 }, from: 0.1 }, pose: () => rep(1), caption: () => PAUSED,
+      seconds: 5, still: 3, view: BEHIND, then: { view: { ...BEHIND, az: 180, dist: 3.6 }, from: 0.1 }, pose: () => rep(1), caption: () => PAUSED,
       marks: (rig, t) => (t > 1 ? SIDES.flatMap(([k]): Mark[] => [{ line: [rig.F[`U${k}`].o.clone(), rig.F[`A${k}`].o.clone(), rig.F[`W${k}`].o.clone()] }, { dot: rig.F[`W${k}`].o.clone(), ...(k === 'R' ? { label: 'Hand higher', side: 1 as const, dy: -50 } : {}) }, { dot: rig.F[`A${k}`].o.clone(), ...(k === 'R' ? { label: 'Elbow out', side: 1 as const, dy: 60 } : {}) }]) : []),
     },
     {
@@ -150,7 +150,7 @@ export const lesson: Lesson = {
     {
       title: 'Leaning back', text: 'Don’t lean back or pull to your chest. Stand tall and pull to your forehead. If you can’t, use less weight.',
       seconds: 8, still: 1.8, view: SIDE, pose: leaning,
-      badge: (t) => (t > 0.5 && t < 3.1 ? 'Mistake' : t > 3.6 ? 'Correct' : null),
+      badge: (t) => (t < 3.3 ? 'Mistake' : t > 3.6 ? 'Correct' : null),
       marks: (rig) => [trunk(rig.F)],
     },
     {
@@ -159,13 +159,13 @@ export const lesson: Lesson = {
     },
     {
       title: 'Put it back', text: 'Keep hold and walk to the machine. Let the weights come to rest before you let go.',
-      seconds: STANDS + 2.2, still: STANDS + 0.4, view: WIDE, pose: putBack,
+      seconds: STANDS + 2.2, still: STANDS + 0.4, view: WIDE, then: { view: { az: 122, el: 9, dist: 4.4, at: [0, 0.98, 0.85] }, from: 1.4 }, pose: putBack,
       marks: (_rig, t) => (t > STANDS && t < STANDS + 1.5 ? [{ dot: V(0.14, 0.495, COLUMN.z - 0.055), label: 'Weights down', side: 1, dy: 60 }] : []),
     },
     {
       title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain.',
       seconds: once * 2 + 1.6, still: 1.6, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(pull, t % once).depth : 0),
-      caption: (t) => { if (t >= once * 2) return 'Finished? Weights down, then let go'; const p = pull.phases[momentAt(pull, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
+      caption: (t) => { if (t >= once * 2) return 'Walk in. Weights down. Then let go.'; const p = pull.phases[momentAt(pull, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],
 };

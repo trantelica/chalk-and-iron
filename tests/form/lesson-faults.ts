@@ -17,7 +17,6 @@ import { lesson as pushdownLesson } from '@/form/lessons/cable-rope-pushdown';
 import { lesson as kneelingLesson } from '@/form/lessons/cable-kneeling-crunch';
 import { lesson as overheadLesson } from '@/form/lessons/cable-overhead-triceps-extension';
 import { lift as facePull } from '@/form/lifts/cable-face-pull';
-import { lift as pallof } from '@/form/lifts/cable-pallof-press';
 import { lift as chop } from '@/form/lifts/cable-woodchop';
 import { lift as abduction } from '@/form/lifts/pin-machine-hip-abduction';
 import { lift as adduction } from '@/form/lifts/pin-machine-hip-adduction';
@@ -27,7 +26,8 @@ import { lift as incline } from '@/form/lifts/dumbbell-incline-curl';
 import { lift as lateral } from '@/form/lifts/dumbbell-lateral-raise';
 import { lift as wrist } from '@/form/lifts/dumbbell-wrist-curl';
 import { lift as reverse } from '@/form/lifts/barbell-reverse-curl';
-import { rep as pallofRep } from '@/form/lessons/cable-pallof-press';
+import { otherSide } from '@/form/handle-station';
+import { lesson as pallofLesson, practice, rep as pallofRep } from '@/form/lessons/cable-pallof-press';
 import { rep as apart } from '@/form/lessons/pin-machine-hip-abduction';
 import { rep as together } from '@/form/lessons/pin-machine-hip-adduction';
 import { leant } from '@/form/lessons/pin-machine-preacher-curl';
@@ -302,7 +302,7 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     // The arms stop halfway out.
     'short': short('Press out', 1.3),
     // The cable turns the chest and the hands toward the machine with every rep.
-    'pulled-across': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(pallof, t); return pallofRep(d, 22 * smooth(d)); } },
+    'pulled-across': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(practice, t); return otherSide(pallofLesson.rests.wide!, pallofRep(d, 22 * smooth(d))); } },
     // Let go with the weights still in the air.
     'floating': lowHandle('Put it back', 0.09, stillOf('Put it back')),
   },

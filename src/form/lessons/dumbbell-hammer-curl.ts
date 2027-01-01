@@ -74,9 +74,9 @@ export const lesson: Lesson = {
       marks: (rig, t) => [upper(rig.F), ...(t > 0.5 && t < 2 ? [{ arrow: [rig.F.WL.o.clone(), rig.F.WL.o.clone().add(tangent(rig.F).multiplyScalar(0.19))] } as Mark] : t > 3 ? [{ dot: at(rig.F.UL, 0.02, 0.16, 0.05), label: 'Biceps', side: -1, dy: 70 } as Mark] : [])],
     },
     {
-      title: 'Check your grip', text: 'Palms face each other the whole way, like holding two hammers. Keep your wrists straight and your thumbs on top.',
+      title: 'Check your grip', text: 'Palms face each other the whole way, like holding two hammers. Keep your wrists straight and the thumb side leading.',
       seconds: 6.6, still: 4, view: FRONT, pose: () => rep(0.62), caption: () => PAUSED,
-      marks: (_rig, t) => (t > 0.5 ? [...handles(rep(0.62)), ...SIDES.slice(0, 1).map(([k]): Mark => ({ dot: rep(0.62).arm[k].hand.clone().addScaledVector(rep(0.62).arm[k].thumb!, 0.05), label: 'Thumb on top', side: 1, dy: -70 }))] : []),
+      marks: (_rig, t) => (t > 0.5 ? [...handles(rep(0.62)), ...SIDES.slice(0, 1).map(([k]): Mark => ({ dot: rep(0.62).arm[k].hand.clone().addScaledVector(rep(0.62).arm[k].thumb!, 0.05), label: 'Thumb side up', side: 1, dy: -70 }))] : []),
     },
     {
       title: 'Lower', text: 'Breathe in. Take two seconds to lower them, until your arms are almost straight. Don’t let them drop.',
@@ -86,7 +86,7 @@ export const lesson: Lesson = {
     {
       title: 'Turning your palms up', text: 'Don’t turn your palms up as you curl. Keep them facing each other. If your body swings, use less weight.',
       seconds: 9, still: 2.4, view: FRONT, pose: turning,
-      badge: (t) => (t > 1 && t < 3.6 ? 'Mistake' : t > 4.5 ? 'Correct' : null),
+      badge: (t) => (t < 4.3 ? 'Mistake' : t > 4.5 ? 'Correct' : null),
       marks: (rig, t) => (rig.F.WL.o.y > 1 ? handles(turning(t)) : []),
     },
     {
@@ -99,7 +99,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > PUT + 1.9 && t < PUT + 3.4 ? [{ dot: LEFT_ON_FLOOR.clone().add(V(0, 0.05, 0)), label: 'Down first', side: 1, dy: -44 }] : []),
     },
     {
-      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain.',
+      title: 'Your turn', text: 'Pick them up again for two slow, even reps. Stop if you feel pain.',
       seconds: once * 2 + 2, still: 1.8, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(curl, t % once).depth : 0),
       caption: (t) => { if (t >= once * 2) return 'Finished? Put them down with your legs'; const p = curl.phases[momentAt(curl, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

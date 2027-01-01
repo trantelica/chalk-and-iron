@@ -59,7 +59,7 @@ export function clipStation(m: Materials, r: Pick<RopeStation, 'pulley' | 'wound
   const { root: clip, gate } = snapClip(m);
   clip.scale.setScalar(1.3);
   (gate.children[0] as Mesh).material = m.line;
-  const turn = new Quaternion().setFromAxisAngle(V(0, 0, 1), way.z > 0 ? Math.PI : way.x ? (Math.sign(way.x) * Math.PI) / 2 : 0);
+  const turn = new Quaternion().setFromAxisAngle(V(0, 0, 1), way.z > 0 ? Math.PI : way.x ? (-Math.sign(way.x) * Math.PI) / 2 : 0);
   // Out of the column's side, whichever way the column faces.
   const aside = V(way.z, 0, -way.x).normalize();
   const side = r.peg.clone().sub(foot).dot(aside);
@@ -106,17 +106,17 @@ const upright = (arm: Pose['arm'], head = 0): Pose => ({ hip: STOOD.clone(), pel
 const inFront = (v: Vector3) => v.setZ(AHEAD);
 /** The right hand, which holds it `grip.hand` from its ring, brings the ring up, in through the gate and down onto the clip; the gate snaps shut; then a tug, and the hand lets go. */
 export const CLIPPED = 1.75;
-export function clipping(r: Pick<RopeStation, 'pulley' | 'wound'>, t: number, lean = 0, grip: Omit<Hold, 'pole'> = { hand: V(0.01, -0.1, 0), thumb: V(0, 1, -0.4).normalize(), over: V(1, 0, 0) }): { pose: Pose; clip: number } {
+export function clipping(r: Pick<RopeStation, 'pulley' | 'wound'>, t: number, lean = 0, grip: Omit<Hold, 'pole'> = { hand: V(0.01, -0.1, 0), thumb: V(0, 1, -0.4).normalize(), over: V(1, 0, 0) }, tugs = 0.03): { pose: Pose; clip: number } {
   const seat = inFront(V(0, r.pulley.y - r.wound, 0));
   const [back, up] = flow([[0.1, [-0.12, Math.max(-0.42, 1 - seat.y)]], [1.1, [-0.055, 0.014]], [1.5, [0, 0.014]], [CLIPPED, [0, 0]]], t);
   const [tug] = along([[2.7, 0], [3.1, 1], [3.5, 0]], t);
   const eye = seat.clone().add(V(0, up, back));
-  const ON_ROPE: Hold = { ...grip, hand: eye.clone().add(grip.hand).add(V(0, -0.03 * tug, 0)), pole: V(1, -0.5, -0.2) };
+  const ON_ROPE: Hold = { ...grip, hand: eye.clone().add(grip.hand).add(V(0, -tugs * tug, 0)), pole: V(1, -0.5, -0.2) };
   const pose = upright({
     L: arriving([[0, AT_SIDE, 0.5], [1, AT_SIDE, 0.5]], 0, 1, [0, 0, 0]),
     R: arriving([[3.6, ON_ROPE, 0], [3.85, { ...ON_ROPE, hand: ON_ROPE.hand.clone().add(V(0.07, -0.02, -0.04)) }, 1], [4.7, AT_SIDE, 0.5]], t, -1, [0, r.pulley.y > 1.8 ? 0.035 * smooth(part(t, 0.1, 1.1)) * (1 - smooth(part(t, 3.8, 4.7))) : 0, 0]),
   }, lean);
-  pose.at = t < CLIPPED ? { eye } : { tug: V(0, -0.03 * tug, 0) };
+  pose.at = t < CLIPPED ? { eye } : { tug: V(0, -tugs * tug, 0) };
   return { pose, clip: 1 - part(t, 1.05, 1.3) * (1 - part(t, 1.55, CLIPPED)) };
 }
 /** From the sides (0) to an end in each fist (1). */

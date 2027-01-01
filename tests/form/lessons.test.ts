@@ -1,10 +1,12 @@
 // The guided lessons' release block, and which exercise gets one.
 import { beforeAll, describe, expect, it } from 'vitest';
+import { SIDES, gripOf } from '@/form/figure';
 import type { Lesson } from '@/form/lesson';
 import { nearest, startsElsewhere } from '@/form/lesson';
 import { LESSONS, lessonFor } from '@/form/lessons';
 import { DEMOS, type Slug } from '@/form/lifts';
 import { faultsOf, spoiled } from './lesson-faults';
+import { rigFor } from './measure';
 import { lessonBlock, lessonMotion, lessonProblems, lessonWords, loadLessonMotion, loadLessonRecord, type LessonRecord } from './lesson-record';
 
 describe.each(Object.keys(LESSONS) as Slug[])('%s', (slug) => {
@@ -28,7 +30,7 @@ it.each(Object.keys(LESSONS) as Slug[])('%s: nobody visibly jumps from one step 
   for (let i = 1; i < steps.length; i++) {
     const [was, will] = [steps[i - 1].pose(steps[i - 1].seconds), steps[i].pose(0)];
     if (startsElsewhere(was, will)) continue;
-    for (const k of ['L', 'R'] as const) expect(was.arm[k].hand.distanceTo(will.arm[k].hand), `${steps[i].title}: a hand`).toBeLessThan(0.05);
+    for (const k of ['L', 'R'] as const) expect(gripOf(was.arm[k]).distanceTo(gripOf(will.arm[k])), `${steps[i].title}: a hand`).toBeLessThan(0.05);
   }
 });
 
@@ -39,7 +41,7 @@ it('fades in when the legs would jump while the lifter stays seated', async () =
 });
 
 it('offers a lesson only for its own lift, never a draft, and to friends only when it is open', () => {
-  expect(lessonFor('Cable Face Pull', true)).toBeNull();
+  expect(lessonFor('Barbell Front Squat', true)).toBeNull();
   expect(lessonFor('Back Squat', true)).toBeNull();
   for (const slug of Object.keys(LESSONS) as Slug[]) {
     const { release } = LESSONS[slug]!;
@@ -100,6 +102,18 @@ describe('the block itself, on a copy of the squat lesson', () => {
     expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.at!.bar.y -= 0.1; return p; } })).join()).toMatch(/below the safety bars/);
     expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.at!.bar.z += 0.1; return p; } })).join()).toMatch(/into the body/);
     expect(lessonProblems(only({ pose: (t) => { const p = turn.pose(t); p.arm.L.hand.y += 0.03; return p; } })).join()).toMatch(/hand comes off/);
+  });
+});
+
+describe('the drawing', () => {
+  it.each(Object.keys(LESSONS) as Slug[])('of %s has every closed hand around what it holds, also when the wrist bends', async (slug) => {
+    const { lift, steps } = (await LESSONS[slug]!.load()).lesson;
+    const rig = rigFor(lift);
+    for (const s of steps) for (let t = 0; t <= s.seconds; t += 0.5) {
+      const p = s.pose(t);
+      rig.place(p);
+      for (const [k] of SIDES) if (!p.arm[k].flat) expect(rig.hands[k].root.position.distanceTo(gripOf(p.arm[k])), `${s.title}, ${t} s, ${k}`).toBeLessThan(0.001);
+    }
   });
 });
 

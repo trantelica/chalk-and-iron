@@ -1,0 +1,81 @@
+{
+  "name": "Barbell Reverse Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The wrists stay straight; letting them bend is the common mistake, and means the bar is too heavy",
+      "judgment": true
+    },
+    {
+      "claim": "The elbows stay by the sides",
+      "judgment": true
+    },
+    {
+      "claim": "Starting from a rack at mid-thigh spares a beginner lifting the bar from the floor",
+      "judgment": true
+    },
+    {
+      "claim": "The hands open only when the bar lies on both hooks",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the figure stopping short of the rack, so the bar hung in front of the hooks. The reviewer found it. Round 2: none, and the reviewer found the two recordings the same.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "RC-03",
+        "severity": "Moderate",
+        "point": "Nothing says to check the hooks",
+        "outcome": "changed",
+        "how": "The label says Both hooks locked"
+      },
+      {
+        "id": "RC-04",
+        "severity": "Moderate",
+        "point": "Nothing says how heavy the bar should be",
+        "outcome": "changed",
+        "how": "Start with a light bar you can lower slowly"
+      },
+      {
+        "id": "RC-05",
+        "severity": "Minor",
+        "point": "The label names a muscle where the beginner needs an instruction",
+        "outcome": "changed",
+        "how": "Elbows stay down, pointing at the elbow"
+      },
+      {
+        "id": "RC-06",
+        "severity": "Minor",
+        "point": "The words offer the floor as the first choice when stuck",
+        "outcome": "changed",
+        "how": "Put it back, and use the floor only if the rack cannot be reached"
+      },
+      {
+        "id": "RC-07",
+        "severity": "Minor",
+        "point": "The fingers are hard to see closing and opening",
+        "outcome": "kept by agreement",
+        "how": "No change. They close and open over half a second while the bar lies on both hooks. The reviewer looked closer and accepted it"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. RC-01 and RC-02 were about a recording with a planted fault, not the lesson.",
+    "words": "8bb13e62c6ba24e97fd5e2f02c36c8406ccaf794f3219ad4a4f4d87812916e3d"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

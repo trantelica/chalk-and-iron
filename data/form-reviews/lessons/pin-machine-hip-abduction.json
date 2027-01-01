@@ -1,0 +1,70 @@
+{
+  "name": "Pin Machine Hip Abduction",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The body stays against the back pad; rocking forward to open the legs is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The width that is comfortable, without leaning, is far enough",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stay on until the weights rest; only then does anything let go",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the legs stopping before they are fully apart, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "AB-01",
+        "severity": "Moderate",
+        "point": "The start is as narrow as the machine goes, and the lock cannot be seen",
+        "outcome": "changed",
+        "how": "As close as comfortable, and a small bolt lifts and drops back in"
+      },
+      {
+        "id": "AB-02",
+        "severity": "Moderate",
+        "point": "The words could be read as opening as far as possible",
+        "outcome": "changed",
+        "how": "Stop at a comfortable width before you lean"
+      },
+      {
+        "id": "AB-03",
+        "severity": "Moderate",
+        "point": "The wrong movement starts before the badge",
+        "outcome": "changed",
+        "how": "The Mistake badge shows from the first frame of the step, before the wrong movement starts"
+      },
+      {
+        "id": "AB-04",
+        "severity": "Minor",
+        "point": "The warning about pain names only some places",
+        "outcome": "changed",
+        "how": "Stop if you feel pain"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. AB-05 was about a recording with a planted fault, not the lesson.",
+    "words": "79cfa2d33b1c5d689c5cf5b5949a8c6b66597b1e52446ca2805c539b31a0c9cc"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

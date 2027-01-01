@@ -83,7 +83,7 @@ const ON: Hold = { hand: HELD.hand.clone(), pole: along60.clone(), ...PALM_UP };
 const onFore = (far: number, up: number, x = 0) => HELD.elbow!.clone().addScaledVector(FORE, far).addScaledVector(LIFT, up).add(V(x, 0, 0));
 const UNDER: Hold = { ...ON, hand: onFore(0.312, -0.045) };
 const INSIDE: Hold = { ...ON, hand: onFore(0.2, 0.1) };
-const ABOVE: Hold = { hand: V(0.2, 1.2, 0.22), pole: V(0.7, -0.6, -0.3), thumb: V(0.3, 1, 0), over: V(0.9, 0, 0.3) };
+const ABOVE: Hold = { hand: V(0.2, 1.11, 0.24), pole: V(0.7, -0.6, -0.3), thumb: V(0.3, 1, 0), over: V(0.9, 0, 0.3) };
 const TAKEN = 3.2;
 function taking(t: number): Pose {
   if (t >= TAKEN) return rep(DOWN);
@@ -149,8 +149,8 @@ export const lesson: Lesson = {
   rests: { hook: BAR, half: 0.24 },
   steps: [
     {
-      title: 'Choose a light weight', text: 'Start light. With the weights resting, push the pin all the way in.',
-      seconds: 5.2, still: 4.6, view: { az: 205, el: 15, dist: 2.3, at: [-0.46, 0.6, -0.95] }, pose: picking,
+      title: 'Choose a light weight', text: 'Start near the top of the stack. Weights resting, push the pin all the way in.',
+      seconds: 5.8, still: 4.6, view: { az: 205, el: 15, dist: 2.3, at: [-0.46, 0.6, -0.95] }, pose: picking,
       marks: (_rig, t) => (t > 3.1 ? [{ dot: PIN.clone().add(V(0.02, 0, -0.03)), label: 'All the way in', side: 1, dy: -60 }] : []),
     },
     {
@@ -169,34 +169,35 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 3.4 ? [{ dot: rig.F.WL.o.clone(), label: 'Palms up', side: 1, dy: 60 }] : []),
     },
     {
-      title: 'Check your elbows', text: 'Line your elbows up with the machine’s hinge. If they don’t match, let go and reset the seat.',
-      seconds: 5.8, still: 2, view: { az: 48, el: 18, dist: 2.3, at: [0, 0.9, 0.3] }, then: { view: { az: 90, el: 3, dist: 2.1, at: [0, 0.9, 0.3] }, from: 2.6 }, pose: () => rep(DOWN),
+      title: 'Check your elbows', text: 'Match your elbows to the hinge. If too low, let go and raise the seat. If too high, lower it.',
+      seconds: 6.7, still: 2, view: { az: 48, el: 18, dist: 2.3, at: [0, 0.9, 0.3] }, then: { view: { az: 90, el: 3, dist: 2.1, at: [0, 0.9, 0.3] }, from: 2.6 }, pose: () => rep(DOWN),
       marks: () => [{ line: [HINGE.clone(), V(-0.3, ELBOW.y, ELBOW.z)], dash: true }, { dot: HINGE.clone(), label: 'Hinge', side: 1, dy: 60 }, { dot: V(ELBOW.x + 0.05, ELBOW.y, ELBOW.z), label: 'Elbow', side: -1, dy: -70 }],
     },
     {
-      title: 'Get set', text: 'Chest close to the pad, wrists straight. Tighten your middle and keep your feet planted.',
-      seconds: 5, still: 3, view: SIDE, pose: (t) => ({ ...rep(DOWN), brace: smooth((t - 0.6) / 1) }),
+      title: 'Get set', text: 'Chest close to the pad, wrists straight. Tighten your middle. Stop for sharp elbow or arm pain.',
+      seconds: 5.2, still: 3, view: SIDE, pose: (t) => ({ ...rep(DOWN), brace: smooth((t - 0.6) / 1) }),
       marks: (rig, t) => (t > 0.6 ? [{ line: [rig.F.AL.o.clone().setX(0.3), rig.F.WL.o.clone().setX(0.3)] }, { dot: rig.F.WL.o.clone().setX(0.3), label: 'Straight wrist', side: 1, dy: -110 }] : []),
     },
     {
       title: 'Curl', text: 'Breathe out. Bend your elbows to bring the handles up. Stop when your forearms are close to upright.',
-      seconds: 5.8, still: 3.8, view: SIDE, pose: curling, caption: (t) => (t > 2.5 ? PAUSED : ''),
+      seconds: 5.6, still: 3.8, view: SIDE, pose: curling, caption: (t) => (t > 2.5 ? PAUSED : ''),
       marks: (rig, t) => { const o = outer(rig.F.WL.o, 0.3); return t > 0.9 && t < 2.1 ? [upper(rig.F), { arrow: [o, outer(curling(t + 0.35).arm.L.hand, 0.3)] }] : t > 3 ? [upper(rig.F), { dot: at(rig.F.UL, 0.03, 0.17, 0.05), label: 'Biceps', side: -1, dy: -70 }] : []; },
     },
     {
       title: 'Lower', text: 'Breathe in. Take two to three seconds. Stop just before your arms are straight, still on the pad.',
-      seconds: 6.2, still: 4.2, view: SIDE, pose: lowering,
+      seconds: 5.8, still: 4.2, view: SIDE, pose: lowering,
       marks: (rig, t) => [upper(rig.F), ...(t > 3.2 ? [{ dot: outer(rig.F.AL.o, 0.3), label: 'Almost straight', side: -1, dy: -110 } as Mark] : [])],
     },
     {
       title: 'Leaning back', text: 'Don’t lean back or lift your arms off the pad. Stay close to it. If you can’t, use less weight.',
       seconds: 8.2, still: 1.9, view: SIDE, pose: leaning,
-      badge: (t) => (t > 0.6 && t < 3.3 ? 'Mistake' : t > 3.8 ? 'Correct' : null),
+      badge: (t) => (t < 3.5 ? 'Mistake' : t > 3.8 ? 'Correct' : null),
       marks: (rig) => [upper(rig.F), { line: [outer(rig.F.P.o, 0.3), outer(at(rig.F.C, 0, 0.27, 0), 0.3)] }],
     },
     {
       title: 'If you get stuck', text: 'Can’t finish? Lower the handles slowly until the weights rest. Use less weight next time.',
-      seconds: 5.2, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1.1 && t < 2.3 ? 'Stuck' : null),
+      seconds: 5.2, still: 1.7, view: ANGLE, then: { view: { ...ANGLE, az: -36, dist: 4.2, at: [-0.2, 0.84, -0.1] }, from: 2 }, pose: stuck, badge: (t) => (t > 1.1 && t < 2.3 ? 'Stuck' : null),
+      marks: (_rig, t) => (t > 3.5 ? [{ dot: V(-0.6, 0.64, -0.74), label: 'Weights down', side: 1, dy: 96 }] : []),
     },
     {
       title: 'Get out', text: 'Check that the weights rest. Then let go, slide your arms off the pad, turn to the side and stand up.',
@@ -205,7 +206,7 @@ export const lesson: Lesson = {
     },
     {
       title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain in your elbows or arms.',
-      seconds: once * 2 + 1.8, still: 2.2, view: ANGLE, pose: turn,
+      seconds: once * 2 + 1.4, still: 2.2, view: ANGLE, pose: turn,
       caption: (t) => { if (t >= once * 2) return 'Finished? Let the weights rest'; const p = curl.phases[momentAt(curl, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],

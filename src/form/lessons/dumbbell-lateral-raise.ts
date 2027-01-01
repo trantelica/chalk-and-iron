@@ -65,12 +65,12 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 1.7 ? [...arms(rig.F), { dot: rig.F.AL.o.clone(), label: 'Slight bend', side: 1, dy: -50 }] : []),
     },
     {
-      title: 'Raise', text: 'Breathe out. Raise both arms out to your sides. Let your elbows and hands rise together.',
+      title: 'Raise', text: 'Breathe out. Raise both arms out and slightly forward. Let your elbows and hands rise together.',
       seconds: 5.2, still: 1.3, view: FRONT, pose: up, caption: (t) => (t > 2.3 ? PAUSED : ''),
       marks: (rig, t) => (t > 0.6 && t < 1.9 ? arrows(up(t), up(t + 0.3)) : t > 2.9 ? [{ dot: at(rig.F.UL, 0.05, 0.08, 0), label: 'Side shoulder', side: 1, dy: -90 }] : []),
     },
     {
-      title: 'Check the top', text: 'Stop at about shoulder height, or sooner if it’s more comfortable. Keep your arms slightly in front of you.',
+      title: 'Check the top', text: 'Stop at shoulder height, or sooner, arms slightly in front. Wrists straight, thumbs level or slightly up.',
       seconds: 6.8, still: 2, view: FRONT, then: { view: ABOVE, from: 2.9 }, pose: () => rep(1), caption: () => PAUSED,
       marks: (rig, t) => (t < 3 ? [{ line: [V(-0.72, rig.F.UL.o.y, 0.14), V(0.72, rig.F.UL.o.y, 0.14)], dash: true }, { dot: rig.F.AL.o.clone(), label: 'Shoulder height', side: -1, dy: 70 }] : t > 3.8 ? [...arms(rig.F), { line: [V(-0.74, rig.F.UL.o.y, rig.F.UL.o.z), V(0.74, rig.F.UL.o.y, rig.F.UL.o.z)], dash: true }, { dot: rig.F.WL.o.clone(), label: 'Slightly in front', side: -1, dy: 80 }] : []),
     },
@@ -80,9 +80,9 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 0.5 && t < 2.4 ? arrows(down(t), down(t + 0.3)) : []),
     },
     {
-      title: 'Swinging your body', text: 'Don’t lean back or swing to lift them. Keep your body still and your shoulders low. If you can’t, go lighter.',
+      title: 'Swinging your body', text: 'Don’t lean back, swing or shrug to lift them. Keep your body still. If you can’t, go lighter.',
       seconds: 8.7, still: 2, view: SIDE, pose: swinging,
-      badge: (t) => (t > 0.6 && t < 3.6 ? 'Mistake' : t > 4.3 ? 'Correct' : null),
+      badge: (t) => (t < 3.9 ? 'Mistake' : t > 4.3 ? 'Correct' : null),
       marks: (rig) => [trunk(rig.F), { line: [V(0.19, 0.91, START.hip.z), V(0.19, 1.5, START.hip.z)], dash: true }],
     },
     {
@@ -95,7 +95,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > PUT + 1.9 && t < PUT + 3.4 ? [{ dot: LEFT_ON_FLOOR.clone().add(V(0, 0.05, 0)), label: 'Down first', side: 1, dy: -44 }] : []),
     },
     {
-      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain in your shoulders or neck.',
+      title: 'Your turn', text: 'Pick them up again for two slow, even reps. Stop if you feel pain in your shoulders or neck.',
       seconds: once * 2 + 2, still: 1.8, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(raise, t % once).depth : 0),
       caption: (t) => { if (t >= once * 2) return 'Finished? Put them down with your legs'; const p = raise.phases[momentAt(raise, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

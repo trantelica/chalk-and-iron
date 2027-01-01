@@ -1,5 +1,5 @@
 import { SIDES, V, at, both, lerp, rad, type Arm, type Frames, type Pose, type Side } from '../figure';
-import { clipOn, handleAt, handleStation, hangingHandle, picking, pinAt, setting, walked, type FootMoves, type HandleStation } from '../handle-station';
+import { clipOn, goingRound, handleAt, otherSide, otherView, handleStation, hangingHandle, picking, pinAt, setting, walked, type FootMoves, type HandleStation } from '../handle-station';
 import { arriving, type Hold } from '../leg-machine';
 import { smooth, type Lesson, type Mark } from '../lesson';
 import { along } from '../lesson-kit';
@@ -82,17 +82,29 @@ function stepping(t: number): Pose {
 const pressing = (t: number) => rep(along([[0.5, 0], [2.1, 1]], t)[0]);
 const returning = (t: number) => rep(along([[0.4, 1], [2.5, 0]], t)[0]);
 function turning(t: number): Pose {
-  const [d, turn] = along([[0.2, 0, 0], [1.6, 1, 0], [2.3, 1, 30], [2.9, 1, 30], [4.1, 0, 0], [4.4, 0, 0], [5.8, 1, 0], [6.4, 1, 0], [8, 0, 0]], t);
+  const [d, turn] = along([[0.2, 0, 0], [1.6, 1, 0], [2.3, 1, 30], [2.9, 1, 30], [4.1, 0, 0], [4.4, 0, 0], [5.8, 1, 0], [6.4, 1, 0], [8.4, 0, 0]], t);
   return rep(d, turn);
 }
-const stuck = (t: number) => rep(along([[0.2, 0], [1.2, 0.5], [2, 0.45], [3.6, 0]], t)[0]);
+const stuck = (t: number) => rep(along([[0.2, 0], [1.2, 0.55], [2.1, 0.36], [3.9, 0]], t)[0]);
 const LOOK = 0.4;
 const STANDS = LOOK + AWAY;
-const putBack = (t: number) => (t < STANDS ? stepping(AWAY - Math.max(0, t - LOOK)) : taking(BOTH + 0.1 - (t - STANDS) * 1.15));
+/** Empty-handed, round the handle to its other side, turning to face the other way. */
+const ROUND: FootMoves = {
+  R: [[0.1, 0.65, 0.64, 0.47, 80], [1.2, 1.75, NEAR_X + 0.115, 2 * STATION.pulley.z - NEAR_Z + 0.03, 168]],
+  L: [[0.65, 1.2, 0.64, 0.24, 100], [1.75, 2.3, NEAR_X - 0.115, 2 * STATION.pulley.z - NEAR_Z + 0.03, 192]],
+};
+const LEFT_GO = STANDS + (BOTH + 0.1) / 1.15;
+function putBack(t: number): Pose {
+  if (t < STANDS) return stepping(AWAY - Math.max(0, t - LOOK));
+  if (t < LEFT_GO) return taking(BOTH + 0.1 - (t - STANDS) * 1.15);
+  return goingRound(STATION, FROM, ROUND, [[0.1, 0], [1.2, 90], [2.3, 180]], t - LEFT_GO, { pelvis: SET.pelvis, chest: SET.chest }, {}, GIRDLE as [number, number, number]);
+}
 /** When the weights rest again, with the left hand still on the handle. */
 const RESTS = STANDS + (BOTH + 0.1 - HAS) / 1.15;
 
-const once = repSeconds(press);
+/** The practice reps hold for longer than the demo's and come back in two seconds. */
+export const practice = { ...press, phases: press.phases.map((p, i) => ({ ...p, seconds: [0.5, 1.5, 1.6, 2][i] })) };
+const once = repSeconds(practice);
 /** Said while the figure stands still only so that it can be looked at. */
 const PAUSED = 'Paused to show you';
 const ANGLE: View = { ...press.view };
@@ -119,7 +131,7 @@ export const lesson: Lesson = {
       seconds: 5.5, still: 4.3, view: AT_PULLEY, pose: (t) => setting(STATION, t),
       marks: (rig, t) => (t < 1 ? [{ dot: KNOB_AT.clone().add(TOP), label: 'Pull the knob', side: 1, dy: -70 }]
         : t > 1.2 && t < 2.8 ? [{ arrow: [KNOB_AT.clone().add(V(-0.05, 0.25, 0.08)), KNOB_AT.clone().add(V(-0.05, 0.1, 0.08))] }]
-          : t > LOCKED ? [{ dot: KNOB_AT.clone(), label: 'Locked', side: 1, dy: 60 }, { line: [at(rig.F.C, -0.1, 0.1, 0.1), STATION.pulley.clone()], dash: true }] : []),
+          : t > LOCKED ? [{ dot: KNOB_AT.clone(), label: 'Locked', side: 1, dy: 60 }, { arrow: [KNOB_AT.clone().add(V(-0.05, 0.02, 0.08)), KNOB_AT.clone().add(V(-0.05, 0.17, 0.08))] }, { line: [at(rig.F.C, -0.1, 0.1, 0.1), STATION.pulley.clone()], dash: true }] : []),
     },
     {
       title: 'Clip on a handle', text: 'Check the cable and handle for damage. Clip the handle on, check it’s closed, then tug gently.',
@@ -128,33 +140,33 @@ export const lesson: Lesson = {
     },
     {
       title: 'Take the handle', text: 'Stand sideways to the machine. Hold the handle at the middle of your chest, one hand above the other.',
-      seconds: 6.2, still: 5, view: ROOM, then: { view: { az: 325, el: 12, dist: 2.3, at: [0.88, 1.16, 0.2] }, from: 1 }, pose: taking,
+      seconds: 6, still: 5, view: ROOM, then: { view: { az: 325, el: 12, dist: 2.3, at: [0.88, 1.16, 0.2] }, from: 1 }, pose: taking,
       marks: (_rig, t) => (t > 4 ? [{ dot: taking(t).at!.handle.clone(), label: 'Mid-chest', side: 1, dy: -110 }] : []),
     },
     {
-      title: 'Step away', text: 'Keep hold and step sideways until the weights lift. Feet a little wider than your hips, knees soft.',
-      seconds: 6, still: 5, view: ROOM, pose: stepping,
+      title: 'Step away', text: 'Keep hold and take small steps sideways. Feet a little wider than your hips, knees soft.',
+      seconds: 5.4, still: 5, view: ROOM, pose: stepping,
       marks: (_rig, t) => (t > 3.5 ? SIDES.map(([k, s]): Mark => ({ dot: V(s * 0.17, 0.04, 0.06), ...(k === 'L' ? { label: 'Wider than hips', side: 1, dy: 30 } : {}) })) : []),
     },
     {
       title: 'Get set', text: 'Face straight ahead, hips and shoulders level. Tighten your middle and squeeze your glutes.',
-      seconds: 5.2, still: 3, view: FRONT, pose: (t) => ({ ...rep(0), brace: smooth((t - 0.8) / 1) }),
+      seconds: 5, still: 3, view: FRONT, pose: (t) => ({ ...rep(0), brace: smooth((t - 0.8) / 1) }),
       marks: (rig, t) => (t > 0.5 ? level(rig.F) : []),
     },
     {
       title: 'Press out', text: 'Breathe out. Press straight out until your arms are nearly straight. Don’t let the cable turn you.',
-      seconds: 6, still: 4, view: ANGLE, pose: pressing, caption: (t) => (t > 2.3 ? PAUSED : ''),
+      seconds: 5.2, still: 4, view: ANGLE, pose: pressing, caption: (t) => (t > 2.3 ? PAUSED : ''),
       marks: (rig, t) => { const h = pressing(t).at!.handle; return t > 0.5 && t < 2 ? [{ arrow: [h.clone(), h.clone().add(V(0, 0, 0.2))] }] : t > 2.9 ? [{ line: [at(rig.F.C, 0, 0.1, 0.12), h.clone()], dash: true }, { dot: h.clone(), label: 'Straight ahead', side: 1, dy: 60 }] : []; },
     },
     {
       title: 'Return', text: 'Breathe in. Take two seconds to bring the handle back to your chest. Stay facing ahead.',
-      seconds: 5.2, still: 3.4, view: ANGLE, pose: returning,
+      seconds: 5, still: 3.4, view: ANGLE, pose: returning,
       marks: (_rig, t) => { const h = returning(t).at!.handle; return t > 0.5 && t < 2.3 ? [{ arrow: [h.clone(), h.clone().add(V(0, 0, -0.17))] }] : []; },
     },
     {
       title: 'Letting it turn you', text: 'Don’t let the cable turn your chest or pull your hands across. If it does, use less weight.',
-      seconds: 8.2, still: 2.6, view: { az: 335, el: 34, dist: 3.9, at: [0.15, 1.02, 0.15] }, pose: turning,
-      badge: (t) => (t > 1.7 && t < 3.9 ? 'Mistake' : t > 4.2 ? 'Correct' : null),
+      seconds: 8.6, still: 2.6, view: { az: 335, el: 34, dist: 3.9, at: [0.15, 1.02, 0.15] }, pose: turning,
+      badge: (t) => (t > 1.2 && t < 4 ? 'Mistake' : t > 4.2 ? 'Correct' : null),
       marks: (rig, t) => (t > 1.4 && t < 3.4 || t > 5.6 && t < 6.8 ? [ahead(rig.F)] : []),
     },
     {
@@ -162,14 +174,14 @@ export const lesson: Lesson = {
       seconds: 5.2, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1 && t < 2.3 ? 'Stuck' : null),
     },
     {
-      title: 'Put it back', text: 'Step to the machine and let the weights rest before you let go. Then turn around and do the other side.',
-      seconds: 7.3, still: RESTS, view: ROOM, pose: putBack,
+      title: 'Put it back', text: 'Step to the machine and let the weights rest before you let go. Then turn around for the other side.',
+      seconds: LEFT_GO + 2.5, still: RESTS, view: ROOM, pose: putBack,
       marks: (_rig, t) => (t > RESTS - 0.1 && t < RESTS + 1.2 ? [{ dot: V(pinAt(STATION).x, 0.5, 0.45), label: 'Weights down', side: -1, dy: 100 }] : []),
     },
     {
       title: 'Your turn', text: 'Two slow, even reps each side. Stop if you feel pain.',
-      seconds: once * 2 + 1.6, still: 2.4, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(press, t % once).depth : 0),
-      caption: (t) => { if (t >= once * 2) return 'Finished? Weights down, then the other side'; const p = press.phases[momentAt(press, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
+      seconds: once * 2 + 0.8, still: 2.4, view: otherView(STATION, ANGLE), pose: (t) => otherSide(STATION, rep(t < once * 2 ? momentAt(practice, t % once).depth : 0)),
+      caption: (t) => { if (t >= once * 2) return 'Finished? Weights down, then let go'; const p = practice.phases[momentAt(practice, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],
 };

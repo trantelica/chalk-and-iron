@@ -2,10 +2,13 @@
 // side-on, and what they do there before the rep: the pin, the pulley's height,
 // the clip. The column stands on the lifter's left and faces them.
 import type { Vector3 } from 'three';
-import { V, both, lerp, toeDir, type Pose, type Side } from './figure';
+import { SIDES, V, both, lerp, rad, toeDir, type Pose, type Side } from './figure';
 import { aim, wideHandle } from './cables';
 import type { Gear, Materials } from './gear';
+import { arriving, type Hold } from './leg-machine';
 import { shifted, smooth } from './lesson';
+import { along } from './lesson-kit';
+import type { View } from './lift';
 import { AHEAD, clipStation, clipping, settingPulley } from './rope-station';
 import { choosing, faced } from './weight-pin';
 
@@ -59,8 +62,8 @@ export function setting(r: HandleStation, t: number): Pose {
   return hangingHandle(r, p);
 }
 /** The handle goes onto the clip, then a tug. */
-export function clipOn(r: HandleStation, t: number, lean = 0): Pose {
-  const { pose, clip } = clipping(r, t, lean, { hand: V(0, -RING, 0), thumb: V(-1, 0, 0), over: V(0, 1, -0.5).normalize() });
+export function clipOn(r: HandleStation, t: number, lean = 0, tugs = 0.03): Pose {
+  const { pose, clip } = clipping(r, t, lean, { hand: V(0, -RING, 0), thumb: V(-1, 0, 0), over: V(0, 1, -0.5).normalize() }, tugs);
   const { eye, tug = V(0, 0, 0) } = pose.at!;
   pose.at = eye ? { eye } : {};
   const p = there(r, pose);
@@ -84,4 +87,35 @@ export function walked(from: Record<Side, [x: number, z: number, out: number]>, 
   const [l, r] = [leg.L.ankle, leg.R.ankle];
   const half = Math.hypot(l.x - r.x, l.z - r.z) / 2;
   return { hip: V((l.x + r.x) / 2, 0.08 + Math.sqrt(0.798 ** 2 - Math.max(0, half - 0.1) ** 2), (l.z + r.z) / 2 + 0.018), leg, at: { rack: V(0, 0, 0) } };
+}
+
+// ---- the other side: the same work facing the other way, as in a mirror that stands at the pulley
+/** The same pose with the machine on the lifter's other side. */
+export function otherSide(r: HandleStation, p: Pose): Pose {
+  const place = (v?: Vector3) => v?.setZ(2 * r.pulley.z - v.z);
+  const way = (v?: Vector3) => v?.setZ(-v.z);
+  place(p.hip);
+  for (const name of ['handle', 'handle top']) place(p.at?.[name]);
+  for (const [k] of SIDES) {
+    const [a, g] = [p.arm[k], p.leg[k]];
+    [a.hand, a.elbow, g.ankle, g.knee].forEach(place);
+    [a.pole, a.front, a.over, a.thumb, a.knuckles, g.pole, g.toe, g.sole, g.toes].forEach(way);
+  }
+  const [a, b, c] = p.turn ?? [0, 0, 0];
+  return { ...p, turn: [180 - a, 180 - b, 180 - c], arm: { L: p.arm.R, R: p.arm.L }, leg: { L: p.leg.R, R: p.leg.L } };
+}
+/** The same view of it. */
+export const otherView = (r: HandleStation, v: View): View => ({ ...v, az: 180 - v.az, at: [v.at[0], v.at[1], 2 * r.pulley.z - v.at[2]] });
+const AT_SIDE: Hold = { hand: V(0.29, -0.12, 0.06), pole: V(0.4, 0, -1), thumb: V(0, 0, 1), over: V(1, 0, 0) };
+/** Empty-handed, walking round the hanging handle to its other side. `turns` says which way the body faces when, `as` how it stands and `side` how the arms hang. */
+export function goingRound(r: HandleStation, from: Record<Side, [x: number, z: number, out: number]>, moves: FootMoves, turns: [second: number, facing: number][], t: number, as: Partial<Pose> = {}, side: Partial<Hold> = {}, girdle: [number, number, number] = [0, 0, 0]): Pose {
+  const b = walked(from, moves, t);
+  const yaw = along(turns, t)[0];
+  const arm = both((s) => {
+    const a = arriving([[0, { ...AT_SIDE, ...side }, 0.5], [1, AT_SIDE, 0.5]], 0, s, girdle);
+    for (const v of [a.hand, a.pole, a.front, a.over, a.thumb]) v?.applyAxisAngle(V(0, 1, 0), rad(yaw));
+    a.hand.add(b.hip);
+    return a;
+  });
+  return hangingHandle(r, { ...b, pelvis: 0, chest: 0, head: 0, ...as, turn: [yaw, yaw, yaw], arm });
 }

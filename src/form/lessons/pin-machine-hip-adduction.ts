@@ -46,13 +46,13 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 3.1 ? [{ dot: PIN.clone().add(V(0.02, 0, -0.03)), label: 'All the way in', side: 1, dy: -60 }] : []),
     },
     {
-      title: 'Sit down', text: 'Step over the closed pads, one foot each side, and sit back. Put each foot on its rest.',
-      seconds: me.IN + 1.1, still: me.IN + 0.4, view: ROOM, then: { view: { ...FRONT, az: 24, dist: 3.7 }, from: 2.3 }, pose: me.entering,
+      title: 'Sit down', text: 'Close the pads with the lever if needed. Step over them, one foot each side, and sit back. Put your feet on the rests.',
+      seconds: me.IN + 1.1, still: me.IN + 0.4, view: ROOM, then: { view: { ...FRONT, az: 24, dist: 3.7 }, from: 3.8 }, pose: me.entering,
       marks: (rig, t) => (t > me.IN - 0.2 ? SIDES.map(([k]): Mark => ({ dot: at(rig.F[`F${k}`], 0, -0.06, 0.06), ...(k === 'L' ? { label: 'Feet on the rests', side: 1, dy: 30 } : {}) })) : []),
     },
     {
-      title: 'Open the pads', text: 'Use the lever to open the pads. Stop at a mild stretch, or sooner. Make sure it locks.',
-      seconds: 6.2, still: 4, view: LEVER, pose: me.setting,
+      title: 'Open the pads', text: 'Open the pads slowly with the lever. Stop at a mild stretch or sooner, never pain. Make sure the lever locks.',
+      seconds: 6.7, still: 4, view: LEVER, pose: me.setting,
       marks: (rig, t) => (t > 1.2 && t < 2.8 ? knees(rig.F, 0.14) : t > 3.1 ? [{ dot: LOCK.clone(), label: 'Locked', side: -1, dy: 60 }] : []),
     },
     {
@@ -78,16 +78,16 @@ export const lesson: Lesson = {
     {
       title: 'Starting too wide', text: 'Don’t start past a mild stretch. It can strain your inner thighs. With the weights resting, use the lever to bring the pads in.',
       seconds: 9.4, still: 0.9, view: { ...FRONT, az: 20, el: 34, dist: 3.9 }, pose: wide,
-      badge: (t) => (t > 0.1 && t < LOOKS + 1.3 ? 'Mistake' : t > LOOKS + 2.6 ? 'Correct' : null),
-      marks: (rig, t) => (t > 0.2 && t < LOOKS + 1.1 ? SIDES.map(([k]): Mark => ({ ring: at(rig.F[`T${k}`], -0.05, 0.2, 0.05), r: 0.09, bad: true })) : t > LOOKS + 1.3 && t < LOOKS + 2.5 ? knees(rig.F, -0.14) : []),
+      badge: (t) => (t < LOOKS + 2.3 ? 'Mistake' : t > LOOKS + 2.6 ? 'Correct' : null),
+      marks: (rig, t) => (t < LOOKS + 1.1 ? SIDES.map(([k]): Mark => ({ ring: at(rig.F[`T${k}`], -0.05, 0.2, 0.05), r: 0.09, bad: true })) : t > LOOKS + 1.3 && t < LOOKS + 2.5 ? knees(rig.F, -0.14) : []),
     },
     {
       title: 'If you get stuck', text: 'Can’t finish? Let the pads move apart slowly until the weights rest. Use less weight next time.',
-      seconds: 5.2, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1 && t < 2.3 ? 'Stuck' : null),
+      seconds: 5.2, still: 1.7, view: ANGLE, then: { view: { ...ANGLE, az: -38, dist: 4 }, from: 2.1 }, pose: stuck, badge: (t) => (t > 1 && t < 2.3 ? 'Stuck' : null),
     },
     {
       title: 'Get out', text: 'Let the weights rest first. Use the lever to bring the pads together, take your feet off the rests and stand up.',
-      seconds: me.OUT + me.DONE + me.IN + 0.2, still: 0.9, view: { ...ANGLE, az: -38, dist: 4 }, then: { view: ROOM, from: 1.3 }, pose: me.leaving,
+      seconds: me.LEAVES + 0.2, still: 0.9, view: { ...ANGLE, az: -38, dist: 4 }, then: { view: ROOM, from: 1.3 }, pose: me.leaving,
       marks: (_rig, t) => (t < 1.5 ? [{ dot: V(-0.64, 0.64, HIP.z - 0.44), label: 'Weights down first', side: 1, dy: 96 }] : []),
     },
     {

@@ -66,9 +66,9 @@ export const lesson: Lesson = {
   rests: { hook: HOOK, uprights: 1 },
   steps: [
     {
-      title: 'Set the rack', text: 'Set both hooks level at mid-thigh and lock them. Use a lighter bar than for a palms-up curl.',
+      title: 'Set the rack', text: 'Set both hooks level at mid-thigh and lock them. Start with a light bar you can lower slowly.',
       seconds: 6.6, still: 3, view: RACKED, pose: waiting,
-      marks: () => [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'Both hooks', side: -1, dy: -70 }, { dot: V(-RACK_X, HOOK.y, HOOK.z) }, { line: [V(RACK_X, HOOK.y, HOOK.z - 0.06), THIGH], dash: true }, { dot: THIGH, label: 'Mid-thigh', side: 1, dy: 60 }],
+      marks: () => [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'Both hooks locked', side: -1, dy: -70 }, { dot: V(-RACK_X, HOOK.y, HOOK.z) }, { line: [V(RACK_X, HOOK.y, HOOK.z - 0.06), THIGH], dash: true }, { dot: THIGH, label: 'Mid-thigh', side: 1, dy: 60 }],
     },
     {
       title: 'Take hold', text: 'Stand close, feet hip width apart. Grip about shoulder width, palms down, thumbs around. Stop if your wrists or elbows hurt.',
@@ -87,7 +87,7 @@ export const lesson: Lesson = {
     {
       title: 'Curl', text: 'Breathe out. Curl the bar up, backs of your hands leading. Stop before your elbows lift forward.',
       seconds: 5.6, still: 3.8, view: ANGLE, then: { view: ARMS, from: 2 }, pose: up, caption: (t) => (t > 2.3 ? PAUSED : ''),
-      marks: (rig, t) => [upper(rig.F), ...(t > 0.5 && t < 2 ? [{ arrow: [rig.F.WL.o.clone(), rig.F.WL.o.clone().add(tangent(rig.F).multiplyScalar(0.17))] } as Mark] : t > 2.9 ? [{ dot: at(rig.F.AL, 0.03, 0.08, 0.03), label: 'Forearm', side: -1, dy: 70 } as Mark] : [])],
+      marks: (rig, t) => [upper(rig.F), ...(t > 0.5 && t < 2 ? [{ arrow: [rig.F.WL.o.clone(), rig.F.WL.o.clone().add(tangent(rig.F).multiplyScalar(0.17))] } as Mark] : t > 2.9 ? [{ dot: outer(rig.F.AL.o, rig.F.AL.o.x + 0.06), label: 'Elbows stay down', side: -1, dy: 90 } as Mark] : [])],
     },
     {
       title: 'Lower', text: 'Breathe in. Take two seconds to lower the bar, until your arms are almost straight. Don’t let it drop.',
@@ -97,11 +97,11 @@ export const lesson: Lesson = {
     {
       title: 'Bending your wrists', text: 'Don’t let your wrists bend. Keep your knuckles in line with your forearms. If you can’t, use less weight.',
       seconds: 8.5, still: 2.2, view: SIDE, pose: bending,
-      badge: (t) => (t > 0.9 && t < 3.3 ? 'Mistake' : t > 4.1 ? 'Correct' : null),
+      badge: (t) => (t < 3.8 ? 'Mistake' : t > 4.1 ? 'Correct' : null),
       marks: (rig, t) => wrist(rig.F, bending(t)),
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Lower the bar slowly. Put it back, or bend your hips and knees to set it on the floor.',
+      title: 'If you get stuck', text: 'Can’t finish? Lower the bar slowly and put it back. If you can’t reach the rack, set it on the floor.',
       seconds: 6.8, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1 && t < 2.4 ? 'Stuck' : null),
     },
     {

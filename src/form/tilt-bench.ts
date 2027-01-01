@@ -1,5 +1,6 @@
 // The bench whose back goes up and locks with a pin, as the lessons show it
 // being set, and the way onto its seat with two dumbbells.
+import type { Vector3 } from 'three';
 import { inclineBench } from './bench';
 import { SIDES, V, at, both, lerp, pitched, rad, toeDir, type Pose } from './figure';
 import { cyl, group, put, type Gear, type Materials } from './gear';
@@ -20,7 +21,8 @@ const FROM_FLAT = 8;
 export const BACK_FOOT = V(0, 0.424, -0.082);
 /** A place on the raised back: this far along it from its foot, this far out from its face. */
 export const onBack = (rise: number, u: number, out = 0) => at(pitched(BACK_FOOT, rise - 90), 0, u, out);
-const LAID = { left: V(0.42, BELL_FLOOR, 0.3), right: V(-0.42, BELL_FLOOR, 0.3) };
+/** Where the left dumbbell waits. */
+const LAID = V(0.42, BELL_FLOOR, 0.3);
 /** The strut behind the back, from the frame up to it: as in the bench itself. */
 const STRUT_FOOT = V(0, 0.22, -0.62);
 const strutFor = (rise: number) => onBack(rise, 0.6, -0.09).sub(STRUT_FOOT);
@@ -34,6 +36,7 @@ export function tiltBench(
   rise: number,
   lifted: Partial<Body> = { hip: [0.86, BEHIND - 0.07], lean: 30, neck: 4 },
   leant: Partial<Body> = { hip: [0.85, BEHIND - 0.02], lean: 38, neck: 0 },
+  laid: Vector3 = LAID,
 ) {
   const LIFTED: Body = { ...BENT, ...lifted };
   const LEANT: Body = { ...LIFTED, ...leant };
@@ -44,7 +47,7 @@ export function tiltBench(
     const grip = onBack(now, 0.8, 0.03);
     const p = moving([[0, BENT], [1, LIFTED], [2, LEANT]], u + leaning, WIDE_APART);
     for (const [k, s] of SIDES) p.arm[k].hand = grip.clone().setX(s * 0.13);
-    p.at = { free: V(0, 0, 0), tilt: V(0, now / 100, 0), pin: V(out * 0.05, 0, 0), left: LAID.left.clone(), right: LAID.right.clone(), 'left end': LAID.left.clone().add(V(0, 0, 0.1)), 'right end': LAID.right.clone().add(V(0, 0, 0.1)) };
+    p.at = { free: V(0, 0, 0), tilt: V(0, now / 100, 0), pin: V(out * 0.05, 0, 0), left: laid.clone(), right: laid.clone().setX(-laid.x), 'left end': laid.clone().add(V(0, 0, 0.1)), 'right end': laid.clone().setX(-laid.x).add(V(0, 0, 0.1)) };
     return p;
   }
   /** The back's locking pin, beside its hinge. */

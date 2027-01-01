@@ -1,0 +1,98 @@
+{
+  "name": "Dumbbell Wrist Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The forearms rest on the thighs the whole time; lifting them to help is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "Only as far up as feels comfortable, and only a little below the wrists",
+      "judgment": true
+    },
+    {
+      "claim": "Light dumbbells: the movement is small and the wrists tire quickly",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the forearms lifting in the last reps, which was found. Round 2: none, and the reviewer found the two recordings the same. Round 3: the hands not lowered below the wrists in the lowering step, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "WR-01",
+        "severity": "Major",
+        "point": "The lesson starts with the dumbbells in the hands",
+        "outcome": "changed",
+        "how": "A new first step picks them up from the floor"
+      },
+      {
+        "id": "WR-02",
+        "severity": "Major",
+        "point": "The lesson never puts the dumbbells down",
+        "outcome": "changed",
+        "how": "The figure stands, steps clear and sets both on the floor, then opens its hands"
+      },
+      {
+        "id": "WR-04",
+        "severity": "Moderate",
+        "point": "The lesson ends with the wrists bent back, after the finish was already shown",
+        "outcome": "changed",
+        "how": "The wrists straighten after the last rep. The practice stays last, as in the other lessons"
+      },
+      {
+        "id": "WR-05",
+        "severity": "Moderate",
+        "point": "Getting stuck is too small to see",
+        "outcome": "changed",
+        "how": "Seen close from the side, and it slips twice as far"
+      },
+      {
+        "id": "WR-06",
+        "severity": "Moderate",
+        "point": "The thumbs around the handles cannot be seen",
+        "outcome": "changed",
+        "how": "Step 1 starts close, and the hand closes around the handle while it lies on the floor"
+      },
+      {
+        "id": "WR-07",
+        "severity": "Minor",
+        "point": "The wrists bend further than a beginner needs",
+        "outcome": "changed",
+        "how": "Only as far as feels comfortable"
+      },
+      {
+        "id": "WR-08",
+        "severity": "Minor",
+        "point": "The first lowering has no speed",
+        "outcome": "changed",
+        "how": "Slowly lower your hands, and it takes longer"
+      },
+      {
+        "id": "WR-09",
+        "severity": "Major",
+        "point": "The handle is outside the closed hand during the pickup and the put-down",
+        "outcome": "changed",
+        "how": "The hand was drawn 7 cm too high while the arms hung. It is now drawn around the handle"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. WR-03 and WR-10 were about recordings with a planted fault, not the lesson.",
+    "words": "be41cefb9bc4acb67ac7c8d45628a2c9229acb09e2cc3b2fb8a1864adc70a8ea"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

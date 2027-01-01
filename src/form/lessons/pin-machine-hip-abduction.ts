@@ -52,7 +52,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > me.IN - 0.2 ? SIDES.map(([k]): Mark => ({ dot: at(rig.F[`F${k}`], 0, -0.06, 0.06), ...(k === 'L' ? { label: 'Feet on the rests', side: 1, dy: 30 } : {}) })) : []),
     },
     {
-      title: 'Set the width', text: 'Use the lever to bring the pads in until your knees are close together. Make sure it locks.',
+      title: 'Set the width', text: 'Use the lever to bring the pads in as close as comfortable. Make sure it locks.',
       seconds: 6.2, still: 4, view: LEVER, pose: me.setting,
       marks: (rig, t) => (t > 1.2 && t < 2.8 ? knees(rig.F, -0.13) : t > 3.1 ? [{ dot: LOCK.clone(), label: 'Locked', side: -1, dy: 60 }] : []),
     },
@@ -67,7 +67,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 0.6 ? [trunk(rig.F), { dot: outer(at(rig.F.C, 0, 0.12, 0), 0.24), label: 'Back on the pad', side: -1, dy: -40 }] : []),
     },
     {
-      title: 'Press out', text: 'Breathe out. Press your knees apart smoothly. Stop when you can’t go wider without leaning, and hold briefly.',
+      title: 'Press out', text: 'Breathe out. Press your knees apart smoothly. Stop at a comfortable width before you lean, and hold briefly.',
       seconds: 6, still: 3.6, view: FRONT, pose: going, caption: (t) => (t > 2.2 ? PAUSED : ''),
       marks: (rig, t) => (t > 0.4 && t < 1.9 ? knees(rig.F, 0.16) : t > 2.8 ? [{ dot: at(rig.F.P, 0.15, 0.03, -0.02), label: 'Side of your hip', side: 1, dy: -80 }] : []),
     },
@@ -79,7 +79,7 @@ export const lesson: Lesson = {
     {
       title: 'Rocking', text: 'Don’t rock your body or throw your knees apart. Keep your back on the pad. If you can’t, use less weight.',
       seconds: 8.2, still: 1.7, view: { ...SIDE, az: 66, el: 12 }, pose: rocking,
-      badge: (t) => (t > 0.5 && t < 3 ? 'Mistake' : t > 3.5 ? 'Correct' : null),
+      badge: (t) => (t < 3.2 ? 'Mistake' : t > 3.5 ? 'Correct' : null),
       marks: (rig) => [trunk(rig.F)],
     },
     {
@@ -88,11 +88,11 @@ export const lesson: Lesson = {
     },
     {
       title: 'Get out', text: 'Let the weights rest first. Use the lever to open the pads, take your feet off the rests and stand up.',
-      seconds: me.OUT + me.DONE + me.IN + 0.2, still: 0.9, view: { ...ANGLE, az: -38, dist: 4 }, then: { view: ROOM, from: 1.3 }, pose: me.leaving,
+      seconds: me.LEAVES + 0.3, still: 0.9, view: { ...ANGLE, az: -38, dist: 4 }, then: { view: ROOM, from: 1.3 }, pose: me.leaving,
       marks: (_rig, t) => (t < 1.5 ? [{ dot: V(-0.64, 0.64, HIP.z - 0.44), label: 'Weights down first', side: 1, dy: 96 }] : []),
     },
     {
-      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain in your hip or back.',
+      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain.',
       seconds: once * 2 + 1.8, still: 2.3, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(abduction, t % once).depth : 0),
       caption: (t) => { if (t >= once * 2) return 'Finished? Let the weights rest'; const p = abduction.phases[momentAt(abduction, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

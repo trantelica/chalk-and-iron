@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import { SIDES, V, at, both, lerp, pitched, rad, type Arm, type Frames, type Pose, type Side } from '../figure';
-import { clipOn, handleAt, handleStation, hangingHandle, picking, pinAt, walked, type FootMoves, type HandleStation } from '../handle-station';
+import { clipOn, goingRound, handleAt, otherSide, otherView, handleStation, hangingHandle, picking, pinAt, walked, type FootMoves, type HandleStation } from '../handle-station';
 import { smooth, type Lesson, type Mark } from '../lesson';
 import { along, flow } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
@@ -97,7 +97,18 @@ function armsOnly(t: number): Pose {
 const stuck = (t: number) => rep(along([[0.2, 0], [1.2, 0.45], [2, 0.4], [3.8, 0]], t)[0]);
 const LOOK = 0.4;
 const STANDS = LOOK + AWAY - 0.2;
-const putBack = (t: number) => (t < STANDS ? stepping(AWAY - Math.max(0, t - LOOK)) : taking(2.9 - Math.max(0, t - STANDS - 0.5)));
+const LEFT_GO = STANDS + 0.4 + 2.6 / 1.1;
+/** Empty-handed, past the handle to its other side. */
+const [MX, MZ] = [NEAR.x, 2 * STATION.pulley.z - NEAR.z];
+const ROUND: FootMoves = {
+  R: [[0.1, 0.5, 0.82, 1.1, 84], [1, 1.4, MX + left50.x * 0.115, MZ - left50.z * 0.115, 180 - FACES - 8]],
+  L: [[0.55, 0.95, 0.8, 0.9, 92], [1.45, 1.9, MX - left50.x * 0.115, MZ + left50.z * 0.115, 180 - FACES + 8]],
+};
+function putBack(t: number): Pose {
+  if (t < STANDS) return stepping(AWAY - Math.max(0, t - LOOK));
+  if (t < LEFT_GO) return taking(2.9 - Math.max(0, t - STANDS - 0.4) * 1.1);
+  return goingRound(STATION, FROM, ROUND, [[0.1, FACES], [1.9, 180 - FACES]], t - LEFT_GO, { head: -12 }, { hand: V(0.3, -0.12, 0.05) });
+}
 
 const once = repSeconds(chop);
 /** Said while the figure stands still only so that it can be looked at. */
@@ -122,7 +133,7 @@ export const lesson: Lesson = {
     },
     {
       title: 'Clip on a handle', text: 'Use a high pulley. Check the cable and handle for damage. Clip it on, check it’s closed, then tug gently.',
-      seconds: 6.5, still: 2.2, view: { az: -14, el: 2, dist: 1.6, at: [1.12, 1.82, 0.95] }, then: { view: { ...ROOM, az: ROOM.az - 360 }, from: 4.4 }, pose: (t) => clipOn(STATION, t, -6),
+      seconds: 6.5, still: 2.2, view: { az: -14, el: 2, dist: 1.6, at: [1.12, 1.82, 0.95] }, then: { view: { ...ROOM, az: ROOM.az - 360 }, from: 4.4 }, pose: (t) => clipOn(STATION, t, -6, 0.055),
       marks: (_rig, t) => (t < 1.1 ? [{ dot: STATION.pulley.clone(), label: 'High pulley', side: -1, dy: -40 }] : t > CLIPPED && t < 2.9 ? [{ dot: V(STATION.pulley.x, STATION.pulley.y - STATION.wound + 0.03, STATION.pulley.z), label: 'Clip closed', side: -1, dy: -20 }] : []),
     },
     {
@@ -136,13 +147,13 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 4.4 ? SIDES.map(([k, s]): Mark => ({ dot: V(s * 0.25, 0.04, 0.06), ...(k === 'L' ? { label: 'Wider than shoulders', side: 1, dy: 34 } : {}) })) : []),
     },
     {
-      title: 'Get set', text: 'Turn your chest toward your hands. Keep your arms long and your knees soft, and tighten your middle.',
-      seconds: 5.6, still: 3, view: FRONT, pose: (t) => ({ ...rep(0), brace: smooth((t - 0.8) / 1) }),
+      title: 'Get set', text: 'Start with your chest turned toward your hands. Arms long, knees soft, middle tight.',
+      seconds: 5, still: 3, view: FRONT, pose: (t) => ({ ...rep(0), brace: smooth((t - 0.8) / 1) }),
       marks: (rig, t) => (t > 0.5 ? [{ line: [rig.F.UL.o.clone(), rig.F.AL.o.clone(), rig.F.WL.o.clone()] }, { dot: rig.F.AL.o.clone(), label: 'Arms long', side: 1, dy: 60 }] : []),
     },
     {
       title: 'Chop down', text: 'Breathe out. Turn your hips and chest together as you bring the handle down across your body.',
-      seconds: 6, still: 1.3, view: ANGLE, pose: chopping, caption: (t) => (t > 2.3 ? PAUSED : ''),
+      seconds: 5.2, still: 1.3, view: ANGLE, pose: chopping, caption: (t) => (t > 2.3 ? PAUSED : ''),
       marks: (rig, t) => (t > 0.4 && t < 1.8 ? [way(t, chopping)] : t > 2.8 ? [{ dot: at(rig.F.P, -0.13, 0.12, 0.06), label: 'Waist', side: -1, dy: 50 }] : []),
     },
     {
@@ -158,7 +169,7 @@ export const lesson: Lesson = {
     {
       title: 'Using only your arms', text: 'Don’t pull with your arms while your chest stays still. Turn your hips and chest with your hands.',
       seconds: 8.3, still: 2.1, view: ABOVE, pose: armsOnly,
-      badge: (t) => (t > 0.9 && t < 3.7 ? 'Mistake' : t > 4.1 ? 'Correct' : null),
+      badge: (t) => (t < 3.8 ? 'Mistake' : t > 4.1 ? 'Correct' : null),
       marks: (rig, t) => (t > 1.4 && t < 3 || t > 5.4 && t < 6.8 ? facing(rig.F) : []),
     },
     {
@@ -166,14 +177,14 @@ export const lesson: Lesson = {
       seconds: 5.2, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1 && t < 2.3 ? 'Stuck' : null),
     },
     {
-      title: 'Put it back', text: 'Step to the machine and let the weights rest before you let go. Then turn around and do the other side.',
-      seconds: STANDS + 3.1, still: STANDS + 0.3, view: ROOM, pose: putBack,
+      title: 'Put it back', text: 'Step to the machine and let the weights rest before you let go. Then turn around for the other side.',
+      seconds: LEFT_GO + 2, still: STANDS + 0.3, view: ROOM, pose: putBack,
       marks: (_rig, t) => (t > STANDS && t < STANDS + 1.4 ? [{ dot: V(pinAt(STATION).x, 0.5, 1.04), label: 'Weights down', side: -1, dy: 120 }] : []),
     },
     {
       title: 'Your turn', text: 'Two slow, even reps each side. Stop if you feel pain, above all in your back.',
-      seconds: once * 2 + 1.6, still: 2.3, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(chop, t % once).depth : 0),
-      caption: (t) => { if (t >= once * 2) return 'Finished? Weights down, then the other side'; const p = chop.phases[momentAt(chop, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
+      seconds: once * 2 + 1.5, still: 2.3, view: otherView(STATION, ANGLE), pose: (t) => otherSide(STATION, t < once * 2 ? rep(momentAt(chop, t % once).depth) : stepping(AWAY - (t - once * 2))),
+      caption: (t) => { if (t >= once * 2) return 'Finished? Step in, weights down, then let go'; const p = chop.phases[momentAt(chop, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],
 };
