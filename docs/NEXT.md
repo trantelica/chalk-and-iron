@@ -4,7 +4,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Now
 
-**Ten less common lifts, each with a demo and a Step by step lesson** ([#PRNUM](https://github.com/trantelica/chalk-and-iron/pull/PRNUM), Opus 5.6; no database change): built and passed by the review, open to the admin only. After the merge, step DU in `docs/SETUP.md` Section 88 is Nate's look, and then his yes to open them to everyone.
+**Ten less common lifts, each with a demo and a Step by step lesson** ([#209](https://github.com/trantelica/chalk-and-iron/pull/209), Opus 5.6; no database change): built and passed by the review, open to the admin only. After the merge, step DU in `docs/SETUP.md` Section 88 is Nate's look, and then his yes to open them to everyone.
 
 - **Released (Nate, 27 Dec 2026).** Nate and invited friends use the live app for real: https://chalkandiron.vercel.app, built from `main`. Changes must keep existing data working (`AGENTS.md`, "Building rules").
 - **Phases 1 to 6 are accepted**, which is every phase in `docs/SPEC.md` Section 7. The fix order from the 17 Dec review, items 1 to 12, is accepted too (22 Dec).
@@ -13,7 +13,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **Ten less common lifts:** yes or no to merging #PRNUM, then step DU.
+- **Ten less common lifts:** yes or no to merging #209, then step DU.
 - **The Dead Bug request:** the name on its card (**Admin**, then **Demo requests**). If it says exactly "Bodyweight Dead Bug", the card goes away by itself when that demo opens to everyone. If it says anything else, such as "Dead Bug", that exercise needs a second name for the same lift (`docs/FORM_DEMOS.md` Section 5; not built).
 - **What comes next,** after those. Nothing is scheduled. The choices:
   - **More form demos** (stage 5 of the plan): 175 lifts have none, counting the ten above as done. The plan is to pick by what people ask for and really use.
