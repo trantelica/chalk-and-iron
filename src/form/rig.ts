@@ -61,7 +61,7 @@ export class Rig {
         const knuckles = a.knuckles ?? w.y;
         hand.set(w.o, V(Math.sign(knuckles.clone().cross(a.over).x * s) || -s, 0, 0), knuckles, a.over, false);
       }
-      else hand.set(w.o, V(0, 0, 1), w.y, V(s, 0, 0), false); // neutral: thumb forward, palm toward the body
+      else hand.set(gripOf(a), V(0, 0, 1), a.knuckles ?? w.y, V(s, 0, 0), false); // neutral: thumb forward, palm toward the body
     }
     if (eye) this.gear?.move(p, F, eye);
   }

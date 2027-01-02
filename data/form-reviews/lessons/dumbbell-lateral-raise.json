@@ -1,0 +1,70 @@
+{
+  "name": "Dumbbell Lateral Raise",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The arms go up out to the sides and slightly forward, to shoulder height or sooner",
+      "judgment": true
+    },
+    {
+      "claim": "Leaning back, swinging or shrugging to lift is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The elbows keep the same slight bend all the way",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the body leaning back in the last reps. The reviewer found it. Round 2: none, and the reviewer found the two recordings the same.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "LR-02",
+        "severity": "Moderate",
+        "point": "Nothing says how to hold the wrists at the top",
+        "outcome": "changed",
+        "how": "Wrists straight, thumbs level or slightly up"
+      },
+      {
+        "id": "LR-03",
+        "severity": "Moderate",
+        "point": "The words could be read as pulling the shoulders down all the time",
+        "outcome": "changed",
+        "how": "Don’t shrug to lift them"
+      },
+      {
+        "id": "LR-04",
+        "severity": "Minor",
+        "point": "Slightly forward comes only after the first raise",
+        "outcome": "changed",
+        "how": "It is in the words of the raise"
+      },
+      {
+        "id": "LR-05",
+        "severity": "Minor",
+        "point": "The dumbbells are back in the hands for the last step",
+        "outcome": "changed",
+        "how": "Pick them up again"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. LR-01 was about a recording with a planted fault, not the lesson.",
+    "words": "f3cc49517b2468051a074167fee85297d508afca57ab5622abb201c6df8bfdb8"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -2,7 +2,7 @@
 // one place to the next without a stop or a jump, and the small clocks and
 // pointers every lesson needs.
 import type { Vector3 } from 'three';
-import { SIDES, V, at, both, chestOf, lerp, pitched, skeleton, type Frames, type Pose } from './figure';
+import { SIDES, V, at, both, chestOf, gripOf, lerp, pitched, skeleton, type Frames, type Pose } from './figure';
 import { dumbbell, group, type Gear, type Materials } from './gear';
 import { smooth, type Mark } from './lesson';
 import { shoulderIn, type Girdle } from './stand';
@@ -138,14 +138,14 @@ export function withBells(p: Pose): Pose {
   p.at = { ...p.at };
   for (const [k, s, name] of [['L', 1, 'left'], ['R', -1, 'right']] as const) {
     const a = p.arm[k];
-    p.at[name] = a.hand.clone();
-    p.at[`${name} end`] = a.hand.clone().addScaledVector(a.thumb ?? (a.over ? V(-s, 0, 0) : V(0, 0, 1)), 0.1);
+    p.at[name] = gripOf(a).clone();
+    p.at[`${name} end`] = gripOf(a).clone().addScaledVector(a.thumb ?? (a.over ? V(-s, 0, 0) : V(0, 0, 1)), 0.1);
   }
   return p;
 }
 /** Two dumbbells, wherever the pose says they are. */
-export function bells(m: Materials): Gear {
-  const [left, right] = [dumbbell(m), dumbbell(m)];
+export function bells(m: Materials, size = 1): Gear {
+  const [left, right] = [dumbbell(m, size), dumbbell(m, size)];
   return {
     root: group(left, right), parts: { 'left dumbbell': left, 'right dumbbell': right },
     move(p) { for (const [o, name] of [[left, 'left'], [right, 'right']] as const) { o.position.copy(p.at![name]); o.quaternion.setFromUnitVectors(V(0, 0, 1), p.at![`${name} end`].clone().sub(p.at![name]).normalize()); } },

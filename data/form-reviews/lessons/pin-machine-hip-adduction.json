@@ -1,0 +1,91 @@
+{
+  "name": "Pin Machine Hip Adduction",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Starting too wide is the common mistake; the start should be a comfortable stretch",
+      "judgment": true
+    },
+    {
+      "claim": "The pads come in with the lever before getting in and before getting out",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stay on until the weights rest; only then does anything let go",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the squeeze stopping before the legs are together, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "AD-01",
+        "severity": "Major",
+        "point": "Nobody is shown how to get into the machine",
+        "outcome": "changed",
+        "how": "The figure steps back over it one foot at a time, then sits"
+      },
+      {
+        "id": "AD-02",
+        "severity": "Moderate",
+        "point": "The words do not say what to do when the pads are open",
+        "outcome": "changed",
+        "how": "Close the pads with the lever if needed"
+      },
+      {
+        "id": "AD-03",
+        "severity": "Moderate",
+        "point": "The lock cannot be seen",
+        "outcome": "changed",
+        "how": "A small bolt lifts as the lever moves and drops back in"
+      },
+      {
+        "id": "AD-04",
+        "severity": "Moderate",
+        "point": "The wrong movement starts before the badge",
+        "outcome": "changed",
+        "how": "The Mistake badge shows from the first frame of the step, before the wrong movement starts"
+      },
+      {
+        "id": "AD-05",
+        "severity": "Moderate",
+        "point": "The weights cannot be seen coming down after getting stuck",
+        "outcome": "changed",
+        "how": "The view turns to the side of the stack"
+      },
+      {
+        "id": "AD-06",
+        "severity": "Moderate",
+        "point": "The lesson ends with the figure still over the machine",
+        "outcome": "changed",
+        "how": "It steps forward until both feet are clear"
+      },
+      {
+        "id": "AD-07",
+        "severity": "Minor",
+        "point": "The warning about pain comes late",
+        "outcome": "changed",
+        "how": "It is in the step that sets the width, and again at the end"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. AD-08 was about a recording with a planted fault, not the lesson.",
+    "words": "7cd55a551ed344bbd0828b8e738b0fbc78d1c7c9832f7c201c145c3c7547ad1f"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

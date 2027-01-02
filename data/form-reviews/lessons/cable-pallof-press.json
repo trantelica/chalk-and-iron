@@ -1,0 +1,95 @@
+{
+  "name": "Cable Pallof Press",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The press goes straight ahead while the hips and chest stay facing front; the cable tries to turn them",
+      "judgment": true
+    },
+    {
+      "claim": "A beginner who turns should use less weight, not try harder",
+      "judgment": true
+    },
+    {
+      "claim": "Both sides are trained, so the lesson shows turning around for the other side with the weights resting",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stay on until the weights rest; only then does anything let go",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the hands pulled across toward the machine in the last reps. Round 2: the press stopping halfway. The reviewer found both.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PP-02",
+        "severity": "Major",
+        "point": "Nobody is shown how to change sides",
+        "outcome": "changed",
+        "how": "The figure puts the weights down, lets go, turns around, and does the last two reps on the other side"
+      },
+      {
+        "id": "PP-03",
+        "severity": "Moderate",
+        "point": "The words say to step until the weights lift, but they are already up",
+        "outcome": "changed",
+        "how": "Keep hold and take small steps sideways"
+      },
+      {
+        "id": "PP-04",
+        "severity": "Moderate",
+        "point": "The plates hardly move during the press",
+        "outcome": "kept by agreement",
+        "how": "No change. The cable pays out only 0.2 cm when the hands press straight ahead. The reviewer withdrew it"
+      },
+      {
+        "id": "PP-05",
+        "severity": "Moderate",
+        "point": "The hold in the last reps is too short",
+        "outcome": "changed",
+        "how": "1.6 seconds, twice as long as before"
+      },
+      {
+        "id": "PP-06",
+        "severity": "Moderate",
+        "point": "The check that the pulley is locked is hard to see",
+        "outcome": "changed",
+        "how": "An upward arrow shows the tug. The hand leaves the knob a little early, which the reviewer called minor"
+      },
+      {
+        "id": "PP-07",
+        "severity": "Moderate",
+        "point": "Getting stuck is hard to tell from a normal rep",
+        "outcome": "changed",
+        "how": "The arms slip back four times as far before they come in"
+      },
+      {
+        "id": "PP-08",
+        "severity": "Minor",
+        "point": "The returns run at different speeds",
+        "outcome": "changed",
+        "how": "About two seconds every time"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. PP-01 and PP-09 were about recordings with a planted fault, not the lesson. One part of PP-06 stayed open as a minor point that the reviewer said should not hold the lesson.",
+    "words": "b52d603ec196c2b91491c9f80a6c977db2760a1dbe3600c6bf7e1ba272ac449d"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

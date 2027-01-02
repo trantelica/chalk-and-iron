@@ -4,9 +4,9 @@ import { group } from '../gear';
 import { armBy, curling, pair } from '../stand';
 import type { Lift } from '../lift';
 
-const RISE = 55;
+export const RISE = 55;
 /** Leaning back into the pad a little more than for a press, so the upper back and head rest on it. */
-const BODY = { ...inclined(RISE), pelvis: RISE - 83, chest: RISE - 106, head: RISE - 92 };
+export const BODY = { ...inclined(RISE), pelvis: RISE - 83, chest: RISE - 106, head: RISE - 92 };
 
 export const lift: Lift = {
   name: 'Dumbbell Incline Curl',

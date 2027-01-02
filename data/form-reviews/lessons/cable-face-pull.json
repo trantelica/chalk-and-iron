@@ -1,0 +1,84 @@
+{
+  "name": "Cable Face Pull",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The rope comes toward the forehead with the hands higher than the elbows; pulled lower it becomes a row",
+      "judgment": true
+    },
+    {
+      "claim": "Leaning back to move the weight is the common mistake, and means the weight is too heavy",
+      "judgment": true
+    },
+    {
+      "claim": "The hands stay on until the weights rest; only then does anything let go",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: the rope pulled low, toward the chest, in the last reps. The reviewer found it. Round 2: none, and the reviewer found the two recordings the same.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "FP-02",
+        "severity": "Moderate",
+        "point": "The elbows bend more at the finish than the reviewer first preferred",
+        "outcome": "kept by agreement",
+        "how": "No change. It matches the one-rep demo, and the hands end beside the forehead, above the elbows. The reviewer accepted it"
+      },
+      {
+        "id": "FP-03",
+        "severity": "Moderate",
+        "point": "The hands and thumbs on the rope are hard to see",
+        "outcome": "changed",
+        "how": "Seen from the front and above, so both hands and both rope ends show"
+      },
+      {
+        "id": "FP-04",
+        "severity": "Moderate",
+        "point": "The weights cannot be seen coming to rest before the hands let go",
+        "outcome": "changed",
+        "how": "Seen from behind at the side, with the plates in view until the hands let go"
+      },
+      {
+        "id": "FP-05",
+        "severity": "Minor",
+        "point": "The knees bend a little more than the reviewer first preferred",
+        "outcome": "kept by agreement",
+        "how": "No change. It matches the one-rep demo and does not change during the rep. The reviewer accepted it"
+      },
+      {
+        "id": "FP-06",
+        "severity": "Minor",
+        "point": "The holds at the finish are long",
+        "outcome": "changed",
+        "how": "One second shorter in all"
+      },
+      {
+        "id": "FP-07",
+        "severity": "Minor",
+        "point": "The last line does not say how to finish",
+        "outcome": "changed",
+        "how": "Walk in. Weights down. Then let go."
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. FP-01 was about a recording with a planted fault, not the lesson.",
+    "words": "06e0b2ce9b5fe7b8a63d84875df7f72ae7c2e7a22b11360de63ffcb4b233257c"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

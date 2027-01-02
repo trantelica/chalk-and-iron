@@ -1,4 +1,4 @@
-import { V, both, lerp, rad } from '../figure';
+import { V, both, lerp, rad, type Pose } from '../figure';
 import { flatBench } from '../bench';
 import { group } from '../gear';
 import { feetFlat } from '../sit';
@@ -7,8 +7,27 @@ import type { Lift } from '../lift';
 
 const HIP = V(0, 0.527, -0.2);
 const LEAN = 34;
+/** From the knuckles below the wrists (0) to above them (1), in degrees from level. */
+const [DOWN, UP] = [-34, 43];
 const GIRDLE: Girdle = [-0.02, -0.012, 0.03];
 
+/** The curl at this point of the rep, the wrists this far up off the thighs. */
+export function wristCurl(d: number, up = 0): Pose {
+  const leg = feetFlat(0.17, 0.235, 10);
+  return {
+    hip: HIP.clone(), pelvis: LEAN, chest: LEAN, head: 18, leg,
+    arm: both((s) => {
+      // Along the top of the thigh, the wrist just past the knee.
+      const wrist = V(s * 0.165, 0.576 + up, 0.264 - up * 0.2);
+      const a = rad(lerp(DOWN, UP, d));
+      const out = V(0, Math.sin(a), Math.cos(a));
+      return { hand: wrist, pole: V(s * 0.6, -0.5, -1), girdle: GIRDLE, front: V(0, 1, 0), knuckles: out, thumb: V(s, 0, 0), over: V(0, -Math.cos(a), Math.sin(a)) };
+    }),
+  };
+}
+
+/** How big the dumbbells are beside the usual ones. */
+export const SMALL = 0.72;
 export const lift: Lift = {
   name: 'Dumbbell Wrist Curl',
   title: 'Dumbbell wrist curl',
@@ -32,23 +51,11 @@ export const lift: Lift = {
   lookFor: 'From the side, your forearms stay supported on your thighs, or on the bench. Your elbows stay still. Only your hands move.',
   mistake: 'Using too much weight, so your forearms lift or the weights drop at the bottom. Go light: this is a small movement. Stop if you feel pain in your wrist.',
 
-  pose(d) {
-    const leg = feetFlat(0.17, 0.235, 10);
-    return {
-      hip: HIP.clone(), pelvis: LEAN, chest: LEAN, head: 18, leg,
-      arm: both((s) => {
-        // Along the top of the thigh, the wrist just past the knee.
-        const wrist = V(s * 0.165, 0.576, 0.264);
-        const a = rad(lerp(-34, 43, d));
-        const out = V(0, Math.sin(a), Math.cos(a));
-        return { hand: wrist, pole: V(s * 0.6, -0.5, -1), girdle: GIRDLE, front: V(0, 1, 0), knuckles: out, thumb: V(s, 0, 0), over: V(0, -Math.cos(a), Math.sin(a)) };
-      }),
-    };
-  },
+  pose: (d) => wristCurl(d),
   gear(m) {
     const bench = flatBench(m);
     bench.position.z = -0.1;
-    const bells = pair(m, () => V(1, 0, 0), 0.72);
+    const bells = pair(m, () => V(1, 0, 0), SMALL);
     return { root: group(bench, bells.root), parts: { bench, ...bells.parts }, move: bells.move };
   },
 };

@@ -16,6 +16,26 @@ import { sagging } from '@/form/lessons/bodyweight-push-up';
 import { lesson as pushdownLesson } from '@/form/lessons/cable-rope-pushdown';
 import { lesson as kneelingLesson } from '@/form/lessons/cable-kneeling-crunch';
 import { lesson as overheadLesson } from '@/form/lessons/cable-overhead-triceps-extension';
+import { lift as facePull } from '@/form/lifts/cable-face-pull';
+import { lift as chop } from '@/form/lifts/cable-woodchop';
+import { lift as abduction } from '@/form/lifts/pin-machine-hip-abduction';
+import { lift as adduction } from '@/form/lifts/pin-machine-hip-adduction';
+import { lift as preacher } from '@/form/lifts/pin-machine-preacher-curl';
+import { lift as hammer } from '@/form/lifts/dumbbell-hammer-curl';
+import { lift as incline } from '@/form/lifts/dumbbell-incline-curl';
+import { lift as lateral } from '@/form/lifts/dumbbell-lateral-raise';
+import { lift as wrist } from '@/form/lifts/dumbbell-wrist-curl';
+import { lift as reverse } from '@/form/lifts/barbell-reverse-curl';
+import { otherSide } from '@/form/handle-station';
+import { lesson as pallofLesson, practice, rep as pallofRep } from '@/form/lessons/cable-pallof-press';
+import { rep as apart } from '@/form/lessons/pin-machine-hip-abduction';
+import { rep as together } from '@/form/lessons/pin-machine-hip-adduction';
+import { leant } from '@/form/lessons/pin-machine-preacher-curl';
+import { turned } from '@/form/lessons/dumbbell-hammer-curl';
+import { swung } from '@/form/lessons/dumbbell-incline-curl';
+import { thrown } from '@/form/lessons/dumbbell-lateral-raise';
+import { rep as wristRep } from '@/form/lessons/dumbbell-wrist-curl';
+import { bent } from '@/form/lessons/barbell-reverse-curl';
 import { smooth, type Lesson } from '@/form/lesson';
 import { leanedBack, roundedBack } from '@/form/lesson-kit';
 
@@ -67,6 +87,26 @@ function hipsUp(p: Pose, degrees: number): Pose {
   p.hip.add(was.sub(shoulder()));
   return p;
 }
+/** A rep that runs out of effort: it slows from the start and stops after this many seconds' worth. */
+const short = (step: string, worth: number): Fault => ({ step, pose: (own, t) => own(worth * (1 - Math.exp(-t / worth))) });
+/** The handle of a cable, and the hands on it, move by this much. */
+function handleBy(p: Pose, by: Vector3): Pose {
+  for (const [k] of SIDES) if (p.arm[k].hand.distanceTo(p.at!.handle) < 0.06) p.arm[k].hand.add(by);
+  for (const k of ['handle', 'handle top', 'one']) p.at![k]?.add(by);
+  return p;
+}
+/** The handle stays this far below where it should be when the hands open at `rests`. */
+const lowHandle = (step: string, much: number, rests: (l: Lesson) => number): Fault => ({ step, pose: (own, t, l) => {
+  const p = own(t);
+  const from = rests(l);
+  const by = much * smooth((t - from + 1.1) / 1);
+  for (const k of ['handle', 'handle top', 'one']) if (p.at![k]) p.at![k].y -= by;
+  const near = 1 - smooth((t - from - 0.2) / 0.8);
+  for (const [k] of SIDES) if (p.arm[k].hand.distanceTo(p.at!.handle) < 0.35) p.arm[k].hand.y -= by * near;
+  return p;
+} });
+const stillOf = (title: string) => (l: Lesson) => l.steps.find((s) => s.title === title)!.still;
+
 /** Hands off while the bar still hangs in the air: from this second on, the bar stays 5 cm above what should hold it. */
 const floating = (step: string, from: number): Fault => ({ step, pose: (own, t) => barBy(own(t), V(0, 0.05 * smooth((t - from) / 0.9), 0)) });
 
@@ -249,6 +289,94 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'elbows-forward': { step: 'Your turn', pose: (own, t) => { const p = own(t); const F = skeleton(p); const a = -0.6 * smooth(deepIn(curl, t)); for (const [k] of SIDES) { const sh = F[`U${k}`].o; for (const v of [p.arm[k].elbow!, p.arm[k].hand]) v.sub(sh).applyAxisAngle(V(1, 0, 0), a).add(sh); p.arm[k].over?.applyAxisAngle(V(1, 0, 0), a); } p.at!.bar = p.arm.L.hand.clone().setX(0); return p; } },
     // Put away with a step still to go: the bar never reaches the uprights.
     'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.8) / 0.9))) },
+  },
+  'Cable Face Pull': {
+    // The hands end level with the chest instead of the face.
+    'too-low': { step: 'Your turn', pose: (own, t) => { const p = own(t); const by = V(0, -0.2 * smooth(deepIn(facePull, t)), 0); for (const [k] of SIDES) p.arm[k].hand.add(by); for (const k of ['left', 'left end', 'right', 'right end']) p.at![k].add(by); return p; } },
+    // The arms never reach long again.
+    'not-back': short('Return', 1.5),
+    // Let go with the weights still in the air.
+    'floating': { step: 'Put it back', pose: (own, t, l) => lowRope(own, t, secondsOf(l, 'Put it back'), 1.6) },
+  },
+  'Cable Pallof Press': {
+    // The arms stop halfway out.
+    'short': short('Press out', 1.3),
+    // The cable turns the chest and the hands toward the machine with every rep.
+    'pulled-across': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(practice, t); return otherSide(pallofLesson.rests.wide!, pallofRep(d, 22 * smooth(d))); } },
+    // Let go with the weights still in the air.
+    'floating': lowHandle('Put it back', 0.09, stillOf('Put it back')),
+  },
+  'Cable Woodchop': {
+    // The chop stops halfway down.
+    'short': short('Chop down', 1.3),
+    // The elbows fold in the middle of every rep.
+    'elbows-bent': { step: 'Your turn', pose: (own, t) => { const p = own(t); const F = skeleton(p); return handleBy(p, at(F.C, 0, 0.16, 0.1).sub(p.at!.handle).setLength(0.2 * Math.sin(Math.PI * deepIn(chop, t)))); } },
+    // Let go with the weights still in the air.
+    'floating': lowHandle('Put it back', 0.12, (l) => stillOf('Put it back')(l) + 0.3),
+  },
+  'Pin Machine Hip Abduction': {
+    // The knees stop well short of wide.
+    'short': short('Press out', 1.2),
+    // The knees drop back together in less than a second.
+    'dropped': { step: 'Return', pose: (own, t) => own(t < 0.4 ? t : 0.4 + (t - 0.4) * 3.2) },
+    // The trunk rocks forward off the pad with every rep.
+    'rocking': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(abduction, t); return apart(d, lerp(-12, 8, smooth(d))); } },
+  },
+  'Pin Machine Hip Adduction': {
+    // The knees stop well short of together.
+    'short': short('Squeeze in', 1.2),
+    // The pads fly apart in less than a second.
+    'dropped': { step: 'Return', pose: (own, t) => own(t < 0.4 ? t : 0.4 + (t - 0.4) * 3.2) },
+    // The trunk rocks forward off the pad with every rep.
+    'rocking': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(adduction, t); return together(d, lerp(-12, 8, smooth(d))); } },
+  },
+  'Pin Machine Preacher Curl': {
+    // The handles stop well short of the top.
+    'short': short('Curl', 1.35),
+    // They stop halfway down.
+    'not-low': short('Lower', 1.6),
+    // The body leans back and the upper arms leave the pad with every rep.
+    'arms-lift': { step: 'Your turn', pose: (own, t) => (t < 2 * repSeconds(preacher) ? leant(deepIn(preacher, t), 0.55 * smooth((deepIn(preacher, t) - 0.35) / 0.65)) : own(t)) },
+  },
+  'Dumbbell Hammer Curl': {
+    // The dumbbells stop well short of the top.
+    'short': short('Curl', 1.2),
+    // They stop halfway down.
+    'not-low': short('Lower', 1.35),
+    // The palms turn up with every rep.
+    'palms-up': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(hammer, t); return turned(d, 75 * smooth(d)); } },
+  },
+  'Dumbbell Incline Curl': {
+    // The dumbbells stop well short of the top.
+    'short': short('Curl', 1.2),
+    // They stop halfway down.
+    'not-low': short('Lower', 1.45),
+    // The elbows swing forward with every rep.
+    'elbows-forward': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(incline, t); return swung(d, 0.75 * smooth(d)); } },
+  },
+  'Dumbbell Lateral Raise': {
+    // The arms stop well below the shoulders.
+    'too-low': short('Raise', 1.2),
+    // They stop halfway down.
+    'not-low': short('Lower', 1.5),
+    // The body leans back with every rep.
+    'leaning': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(lateral, t); return thrown(d, 0.75 * smooth(d)); } },
+  },
+  'Dumbbell Wrist Curl': {
+    // The knuckles stop level with the wrists.
+    'short': short('Curl', 1.15),
+    // The hands stop well above the bottom.
+    'not-low': short('Lower', 1.35),
+    // The forearms come up off the thighs with every rep.
+    'forearms-up': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(wrist, t); return wristRep(d, 0.1 * smooth(d)); } },
+  },
+  'Barbell Reverse Curl': {
+    // The bar stops halfway down.
+    'not-low': short('Lower', 1.35),
+    // The wrists bend with every rep.
+    'wrists-bent': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(reverse, t); return bent(d, 45 * smooth(d * 1.6)); } },
+    // Put away with a step still to go: the bar never reaches the uprights.
+    'short-walk': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.8) / 0.9))) },
   },
   'Bodyweight Push-Up': {
     // The rep stops well above level.

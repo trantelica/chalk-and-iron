@@ -1,0 +1,63 @@
+{
+  "name": "Dumbbell Hammer Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The palms face each other all the way; turning them up makes it another exercise",
+      "judgment": true
+    },
+    {
+      "claim": "The elbows stay by the sides and the body stays still",
+      "judgment": true
+    },
+    {
+      "claim": "The dumbbells are picked up and put down with bent hips and knees and a flat back",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the palms turning up in the last reps, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "HC-01",
+        "severity": "Moderate",
+        "point": "The wrong movement starts before the badge",
+        "outcome": "changed",
+        "how": "The Mistake badge shows from the first frame of the step, before the wrong movement starts"
+      },
+      {
+        "id": "HC-02",
+        "severity": "Minor",
+        "point": "Thumbs up is true only halfway",
+        "outcome": "changed",
+        "how": "Palms face each other the whole way, thumb side leading"
+      },
+      {
+        "id": "HC-03",
+        "severity": "Minor",
+        "point": "The dumbbells are back in the hands for the last step",
+        "outcome": "changed",
+        "how": "Pick them up again"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. HC-04 was about a recording with a planted fault, not the lesson.",
+    "words": "54764c50f2468fa43740f92a14e39c532c0214da2105bd4aec5842fec8229b36"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

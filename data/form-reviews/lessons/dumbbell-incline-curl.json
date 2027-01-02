@@ -1,0 +1,91 @@
+{
+  "name": "Dumbbell Incline Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The upper arms hang straight down and stay there; swinging the elbows forward is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The arms stop a little short of straight at the bottom, and a set ends if the shoulders hurt",
+      "judgment": true
+    },
+    {
+      "claim": "Sitting up with a dumbbell on each thigh gets the weights off the bench without a twist",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps. Rounds 1 and 2: the curl stopping halfway up. The reviewer found it both times.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "IC-01",
+        "severity": "Major",
+        "point": "The lesson starts with the dumbbells in the hands",
+        "outcome": "changed",
+        "how": "A new step picks them up from the floor"
+      },
+      {
+        "id": "IC-02",
+        "severity": "Major",
+        "point": "The lesson never puts the dumbbells down",
+        "outcome": "changed",
+        "how": "The figure stands, steps clear and sets both on the floor"
+      },
+      {
+        "id": "IC-04",
+        "severity": "Moderate",
+        "point": "The lock on the back of the bench is hard to see",
+        "outcome": "changed",
+        "how": "The labels Pin goes in and Locked, and an arrow for the push that tests it"
+      },
+      {
+        "id": "IC-05",
+        "severity": "Moderate",
+        "point": "Someone who is stuck is asked to lift the weights once more",
+        "outcome": "changed",
+        "how": "The words also allow setting them on the floor. The reviewer would rather have them ask for help; we kept the floor for people who train alone"
+      },
+      {
+        "id": "IC-06",
+        "severity": "Moderate",
+        "point": "Stop early for sore shoulders can be read in two ways",
+        "outcome": "changed",
+        "how": "End the set if your shoulders hurt"
+      },
+      {
+        "id": "IC-07",
+        "severity": "Minor",
+        "point": "The hands turning forward is hard to see",
+        "outcome": "changed",
+        "how": "Seen more from the front"
+      },
+      {
+        "id": "IC-08",
+        "severity": "Minor",
+        "point": "The last line leaves out standing up and putting them down",
+        "outcome": "changed",
+        "how": "To your thighs, sit up, stand, set them down"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "The final lesson passes, with every point settled. IC-03 was about a recording with a planted fault, not the lesson. One part of IC-05 stayed open as a minor point that the reviewer said should not hold the lesson.",
+    "words": "98ba51da82719e4d247003b14b1ec20c951ff6c742fc8befb0810770654b35ba"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

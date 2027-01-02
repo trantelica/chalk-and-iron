@@ -7,7 +7,9 @@ import { SIDES, rad, type Pose } from './figure';
 import type { LegMachine } from './leg-machine';
 import type { Lift, View } from './lift';
 import type { Rig } from './rig';
+import type { HandleStation } from './handle-station';
 import type { RopeStation } from './rope-station';
+import type { ThighStation } from './thigh-station';
 
 /** Something drawn over the figure. Every point is a place on the body or the equipment, so nothing floats. */
 export type Mark =
@@ -67,10 +69,14 @@ export interface Lesson {
     hang?: Vector3;
     /** For a leg machine: where the lifter sits, where its roller is from the knee, and the shin's angle with the weights down. A pose says how far the roller has swung (`turn`, in hundreds of degrees). */
     legs?: LegMachine;
+    /** For the two machines that swing the thighs: which side of them the pads are on, and how wide the pads are with the weights down. A pose says how wide they are now (`pads`, in hundreds of degrees) and whether the lever is out (y). */
+    thighs?: ThighStation;
     /** For a pad across the thighs on an arm that turns: where it turns, how long it is, how far it is turned with the weights down (radians), where the left handle is from there, and the step under the feet. A pose says how far up its post the pad is (`up`). */
     lap?: { pivot: Vector3; reach: number; down: number; grip: Vector3; step: { top: number; back: number; front: number; half: number } };
     /** For a rope on a cable: its pulley, how far below that its ring hangs with the weights down, and how long the rope is from there to each fist. A pose says how far above its place the pulley is (`raised`). */
     rope?: RopeStation;
+    /** For one wide handle on a cable, held in both hands: its pulley, and how far below that the handle's ring hangs with the weights down. */
+    wide?: HandleStation;
     /** For a lift on the floor with nothing held: how high the wrist of a hand lying flat is. A pose may put the hands on something raised (`bench`, its top). */
     palms?: number;
     /** For a sled on rails: where its foot plate is when the catches hold it, and when the safety stops do. A pose says how far the catches are swung in (`catch`, 0 to 1). */
