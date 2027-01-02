@@ -1753,7 +1753,7 @@ Cable Face Pull, Cable Pallof Press, Cable Woodchop, Pin Machine Hip Abduction, 
 
 ### DT. On your iPhone, after the merge
 
-Use the exercise library, so there is no workout to start or clean up. Each lesson takes about a minute and a half.
+Use the exercise library, so there is no workout to start or clean up. Each lesson takes about a minute, once the shorter lessons ([#206](https://github.com/trantelica/chalk-and-iron/pull/206)) are merged.
 
 1. [ ] Open https://chalkandiron.vercel.app/planner/library/exercises on your iPhone (in the app: **Planner** on Home, then **Library**, then **Exercises**). Type `face pull` in **Search exercises**. On **Cable Face Pull** tap **Details**, then **Show Me**, then **Step by step**, and let it run to the end. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
 2. [ ] The same for the other two on the cable: **Cable Pallof Press** and **Cable Woodchop**. Both turn around and finish on the other side.

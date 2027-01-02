@@ -182,17 +182,12 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 0.6 && t < 2.6 ? [{ arrow: [joint(rig.F.TL.o), joint(rig.F.TL.o).add(V(0, -0.14, 0))] }] : []),
     },
     {
-      title: 'Get out', text: 'Sit down and straighten one leg at a time. When both plates touch down, roll the bar away. Slide your feet out.',
-      seconds: 9.1, still: 4.4, view: { ...ANGLE, az: 60 }, pose: (t) => (t < 1.5 ? height(along([[0.2, 0], [1.4, -1]], t)[0]) : leaving(t - 1.5, 1)),
-      marks: (_rig, t) => (t > 4 && t < 5 ? [{ dot: V(0.71, 0.03, OVER.z), label: 'Plates on the floor', side: -1, dy: 40 }] : []),
-    },
-    {
-      title: 'If you get stuck', text: 'Lower your hips and straighten your legs. Once the plates touch down, roll the bar away. If it won’t clear, call for help.',
+      title: 'Done or stuck', text: 'Lower your hips and straighten your legs. Once the plates touch down, roll the bar away. If it won’t clear, call for help.',
       seconds: 11, still: 1.4, view: { ...ANGLE, az: 66 }, pose: (t) => (t < STALLED ? height(stuck(t)) : leaving(t - STALLED, 1)),
       badge: (t) => (t > 0.8 && t < 1.9 ? 'Stuck' : null),
     },
     {
-      title: 'Your turn', text: 'Practice without weight first, then start light. Stop if you feel pain.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain.',
       seconds: rep + 0.4, still: 1.9, view: { ...ANGLE, az: 60 }, pose: (t) => thrust.pose(t < rep ? momentAt(thrust, t).depth : 0),
       caption: (t) => { const p = thrust.phases[t < rep ? momentAt(thrust, t).phase : 0]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

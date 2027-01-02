@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: a press that never finishes. Round 2: a bar that hangs in the air above the safety bars. Round 3: the same again.",
+      "what": "One of two recordings of the same steps. Round 1: a press that never finishes. Round 2: a bar that hangs in the air above the safety bars. Round 3: the same again. Round 4, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 5 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -114,8 +115,8 @@
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. CG-01, CG-02 and CG-14 were about recordings with a planted fault, not the lesson. Round 3 followed a fault that we found by measuring: the head brushing the racked bar while lying down.",
-    "words": "acf085f9f1ab7514b6e1657ef98f9a765dc455e6d2ce67b986d4f3cf04b5ca68"
+    "reason": "The final lesson passes, with every point settled. CG-01, CG-02 and CG-14 were about recordings with a planted fault, not the lesson. Round 3 followed a fault that we found by measuring: the head brushing the racked bar while lying down. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and round 5 at one new line.",
+    "words": "d36d7b86e2e52d6495d7ab9ee5ae82e9f7703434b6be0c27c5c07a1bf033cb4f"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

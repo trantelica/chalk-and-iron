@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the dumbbells finishing in front of the shoulders. Round 2: a press that ends with the arms still bent.",
+      "what": "One of two recordings of the same steps. Round 1: the dumbbells finishing in front of the shoulders. Round 2: a press that ends with the arms still bent. Round 3, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 4: none, and the reviewer found the two recordings the same.",
       "found": true
     },
     "points": [
@@ -104,11 +105,32 @@
         "point": "The grip is too small to see",
         "outcome": "changed",
         "how": "The pickup starts close in on the hand"
+      },
+      {
+        "id": "SP-13",
+        "severity": "Moderate",
+        "point": "The elbows jump from tucked to the pressing position",
+        "outcome": "changed",
+        "how": "They open at the start of the press"
+      },
+      {
+        "id": "SP-14",
+        "severity": "Moderate",
+        "point": "Nothing says what to do with a rep that cannot be finished",
+        "outcome": "changed",
+        "how": "It is in the step about leaning back"
+      },
+      {
+        "id": "SP-15",
+        "severity": "Minor",
+        "point": "One recording fades twice between two steps",
+        "outcome": "withdrawn",
+        "how": "No change. It was the recorder, not the lesson, and did not come back"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. SP-01 and SP-12 were about recordings with a planted fault, not the lesson.",
-    "words": "4468d24cc28da4b97bc7e87925286e85940063c3394d2d3f31202d7ae89ed2d2"
+    "reason": "The final lesson passes, with every point settled. SP-01 and SP-12 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "d27161c0f80946e6cee78c443a9c426921b349e825ff2408cdbaa7de75d6f172"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

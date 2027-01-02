@@ -2,7 +2,7 @@ import { V, at, both, lerp, type Pose } from '../figure';
 import { hang, holding, shoulderOver, type Hold } from '../hinge';
 import { smooth, type Lesson, type Mark } from '../lesson';
 import { along, backLine, bodyOf, once, outer, roundedBack, type Body, type Keys } from '../lesson-kit';
-import { RACKED, RACK_X, noRack, racked, thighRack } from '../lesson-rack';
+import { RACKED, RACK_X, racked, thighRack } from '../lesson-rack';
 import { momentAt, repSeconds, type View } from '../lift';
 import { HOLD, lift as row, rowing } from '../lifts/barbell-bent-over-row';
 
@@ -74,7 +74,7 @@ export const lesson: Lesson = {
   rests: { hook: HOOK, uprights: 1, safety: SAFETY },
   steps: [
     {
-      title: 'Set the rack', text: 'Lock both hooks at mid-thigh and both safety bars just below where the bar hangs. Start with a light bar.',
+      title: 'Set the rack', text: 'Lock both hooks at mid-thigh. Lock both safety bars just below where the bar hangs.',
       seconds: 7.2, still: 3, view: RACKED, pose: waiting,
       marks: () => [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'Lock both hooks', side: -1, dy: -60 }, { dot: V(-RACK_X, HOOK.y, HOOK.z) }, { dot: V(RACK_X, SAFETY, HOOK.z - 0.45), label: 'Lock both safety bars', side: 1, dy: 50 }, { dot: V(-RACK_X, SAFETY, HOOK.z - 0.45) }],
     },
@@ -110,13 +110,8 @@ export const lesson: Lesson = {
       badge: (t) => (t < 2.6 ? 'Mistake' : t > 4 ? 'Correct' : null), marks: (rig) => [backLine(rig.F)],
     },
     {
-      title: 'Stand up first', text: 'After your last rep, let your arms hang long. Push your hips forward and stand tall.',
-      seconds: 5, still: 1.8, view: TALL_SIDE, pose: (t) => noRack(folding(along([[0.7, LESS], [3, 0]], t)[0])),
-      marks: (rig, t) => (t > 0.6 && t < 2.7 ? [{ arrow: [outer(rig.F.TL.o, 0.2), outer(rig.F.TL.o, 0.2).add(V(0, 0, 0.19))] }] : []),
-    },
-    {
-      title: 'Put it back', text: 'Walk in until the bar touches both uprights. Bend your knees to lower it. Check both hooks, then let go.',
-      seconds: 6.6, still: 3.2, view: { ...RACKED, az: 101 }, then: { view: { ...RACKED, az: 128, el: 10 }, from: 1.7 }, pose: putBack,
+      title: 'Put it back', text: 'Stand tall first. Walk in until the bar touches both uprights. Bend your knees to lower it, then check both hooks.',
+      seconds: 7.6, still: 3.2, view: { ...RACKED, az: 101 }, then: { view: { ...RACKED, az: 128, el: 10 }, from: 1.7 }, pose: putBack,
       marks: (_rig, t) => (t > 3 && t < 4.4 ? [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'On both hooks', side: -1, dy: -60 }, { dot: V(-RACK_X, HOOK.y, HOOK.z) }] : []),
     },
     {
@@ -126,7 +121,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 2.3 && t < 3.6 ? [{ line: [rig.F.TL.o, rig.F.SL.o, rig.F.FL.o].map((o) => outer(o, 0.2)) }, { dot: outer(rig.F.SL.o, 0.2), label: 'Bend your knees', side: 1, dy: -40 }] : t > 3.6 && t < 5.5 ? [{ dot: V(RACK_X, SAFETY, CAUGHT.z), label: 'On the safety bars', side: 1, dy: 44 }, { dot: V(-RACK_X, SAFETY, CAUGHT.z) }] : []),
     },
     {
-      title: 'Your turn', text: 'Start with a light or empty bar and go slowly. Stop if you feel pain.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain.',
       seconds: rep * 2 + 0.7, still: 2, view: row.view, pose: (t) => rowing(once((x) => momentAt(row, x).depth, rep * 2)(t)),
       caption: (t) => { if (t >= rep * 2) return 'Finished? Stand tall, then put it back'; const p = row.phases[momentAt(row, t).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the last rep folding back before the arms are straight. Round 2 had no planted fault, and the reviewer said the two recordings match.",
+      "what": "One of two recordings of the same steps. Round 1: the last rep folding back before the arms are straight. Round 2 had no planted fault, and the reviewer said the two recordings match. Round 3, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 4: none, and the reviewer found the two recordings the same.",
       "found": true
     },
     "points": [
@@ -104,11 +105,25 @@
         "point": "The lesson ends lying down",
         "outcome": "changed",
         "how": "Finished? To your chest, then sit up"
+      },
+      {
+        "id": "SC-13",
+        "severity": "Major",
+        "point": "Nothing shows what to do when stuck but still in control",
+        "outcome": "changed",
+        "how": "One step shows a stalled rep, the weights going to the chest and the way up to sitting"
+      },
+      {
+        "id": "SC-14",
+        "severity": "Moderate",
+        "point": "Thumbs around the handles is missing",
+        "outcome": "changed",
+        "how": "It is in step 1"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. SC-01 was about a recording with a planted fault, not the lesson.",
-    "words": "2a4534545a9ed2d9c6da36319f64875be175815510cda030a31bf0e68cb57504"
+    "reason": "The final lesson passes, with every point settled. SC-01 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "8a4b63010ffc93b74ed29d2e6fe69802d0af0cc47b71ef7681c6369a7f6a178f"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

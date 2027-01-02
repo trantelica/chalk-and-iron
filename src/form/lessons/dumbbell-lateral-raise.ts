@@ -1,17 +1,11 @@
 import { SIDES, V, at, chestOf, type Frames, type Pose } from '../figure';
-import { LEFT_ON_FLOOR, fromFloor, onFloor } from '../floor-bells';
-import { smooth, type Lesson, type Mark } from '../lesson';
-import { BELL_FLOOR, along, bells, bodyOf, hangingArms, leanedBack, moving, withBells, type Body } from '../lesson-kit';
+import { type Lesson, type Mark } from '../lesson';
+import { BELL_FLOOR, along, bells, leanedBack, withBells } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as raise, raised } from '../lifts/dumbbell-lateral-raise';
 
 const START = raise.pose(0);
-const { bent, pickUp } = fromFloor(START);
 const rep = (d: number): Pose => withBells(raise.pose(d));
-/** From hanging at the sides (0) to the start of the rep (1). */
-const HANGING: Body = { ...bodyOf(START), hand: hangingArms(bent(0)).L.hand, elbow: V(0.5, 0, -1), front: V(0, 0, 1), back: V(1, 0, 0), thumb: V(0, 0, 1), girdle: V(-0.004, -0.012, 0) };
-const READY: Body = { ...bodyOf(START), thumb: START.arm.L.thumb!.clone() };
-const settling = (t: number): Pose => (t >= 1.5 ? rep(0) : withBells(moving([[0.3, HANGING], [1.5, READY]], t, START)));
 
 // ---- what each step plays
 const up = (t: number) => rep(along([[0.5, 0], [2.1, 1]], t)[0]);
@@ -28,9 +22,6 @@ export function thrown(d: number, much: number): Pose {
   p.arm = raised(chestOf(p.hip, p.pelvis, p.chest), d);
   return withBells(p);
 }
-const stuck = (t: number) => rep(along([[0.2, 0], [1.3, 0.55], [2, 0.48], [4, 0]], t)[0]);
-const PUT = 1.1;
-const putDown = (t: number) => (t < PUT ? settling(1.5 - (t / PUT) * 1.2) : pickUp(Math.max(0, 3.8 - (t - PUT))));
 
 const once = repSeconds(raise);
 /** Said while the figure stands still only so that it can be looked at. */
@@ -51,22 +42,8 @@ export const lesson: Lesson = {
   rests: { bells: BELL_FLOOR },
   steps: [
     {
-      title: 'Set up', text: 'Clear the space on both sides. Stand with your feet hip width apart, a very light dumbbell outside each foot.',
-      seconds: 7.2, still: 3, view: { ...ANGLE, az: 42 }, pose: () => pickUp(0),
-      marks: () => [{ dot: LEFT_ON_FLOOR.clone().add(V(0, 0.05, 0)), label: 'Outside your foot', side: 1, dy: -44 }, { dot: onFloor(-1).add(V(0, 0.05, 0)) }],
-    },
-    {
-      title: 'Pick them up', text: 'Bend your hips and knees, back flat. Wrap your thumbs around the handles. Stand up with your legs.',
-      seconds: 6.4, still: 2.4, view: { az: 62, el: 14, dist: 2.1, at: [0.12, 0.36, 0.03] }, then: { view: { ...ANGLE, az: 62, dist: 4, at: [0, 0.86, 0] }, from: 2.8 }, pose: (t) => pickUp(t < 2.4 ? t - 0.4 : Math.max(2, t - 0.9)),
-    },
-    {
-      title: 'Get set', text: 'Palms face your legs. Bend your elbows slightly and keep that bend. Relax your neck and tighten your middle.',
-      seconds: 6.4, still: 4, view: FRONT, pose: (t) => ({ ...settling(t), brace: smooth((t - 1.6) / 1.2) }),
-      marks: (rig, t) => (t > 1.7 ? [...arms(rig.F), { dot: rig.F.AL.o.clone(), label: 'Slight bend', side: 1, dy: -50 }] : []),
-    },
-    {
-      title: 'Raise', text: 'Breathe out. Raise both arms out and slightly forward. Let your elbows and hands rise together.',
-      seconds: 5.2, still: 1.3, view: FRONT, pose: up, caption: (t) => (t > 2.3 ? PAUSED : ''),
+      title: 'Raise', text: 'Bend your elbows slightly and keep that bend. Breathe out. Raise both arms out and slightly forward.',
+      seconds: 6.2, still: 1.3, view: FRONT, pose: up, caption: (t) => (t > 2.3 ? PAUSED : ''),
       marks: (rig, t) => (t > 0.6 && t < 1.9 ? arrows(up(t), up(t + 0.3)) : t > 2.9 ? [{ dot: at(rig.F.UL, 0.05, 0.08, 0), label: 'Side shoulder', side: 1, dy: -90 }] : []),
     },
     {
@@ -86,16 +63,7 @@ export const lesson: Lesson = {
       marks: (rig) => [trunk(rig.F), { line: [V(0.19, 0.91, START.hip.z), V(0.19, 1.5, START.hip.z)], dash: true }],
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Don’t shrug or swing. Lower both slowly to your sides, then put them down.',
-      seconds: 5.8, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1 && t < 2.4 ? 'Stuck' : null),
-    },
-    {
-      title: 'Put them down', text: 'Bend your hips and knees, back flat. Set both on the floor outside your feet, then let go.',
-      seconds: 6.4, still: 3.4, view: { ...ANGLE, az: 62, at: [0, 0.86, 0] }, pose: putDown,
-      marks: (_rig, t) => (t > PUT + 1.9 && t < PUT + 3.4 ? [{ dot: LEFT_ON_FLOOR.clone().add(V(0, 0.05, 0)), label: 'Down first', side: 1, dy: -44 }] : []),
-    },
-    {
-      title: 'Your turn', text: 'Pick them up again for two slow, even reps. Stop if you feel pain in your shoulders or neck.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain in your shoulders or neck.',
       seconds: once * 2 + 2, still: 1.8, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(raise, t % once).depth : 0),
       caption: (t) => { if (t >= once * 2) return 'Finished? Put them down with your legs'; const p = raise.phases[momentAt(raise, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

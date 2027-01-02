@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the hands letting go with one foot on the step. Round 2: knees that stop well below hip height.",
+      "what": "One of two recordings of the same steps. Round 1: the hands letting go with one foot on the step. Round 2: knees that stop well below hip height. Round 3, after the lesson was shortened: knees that stop well below hip height, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -83,11 +84,18 @@
         "point": "The last line says to let go, but the figure still holds on",
         "outcome": "changed",
         "how": "Finished? Both feet firmly on the step"
+      },
+      {
+        "id": "HK-11",
+        "severity": "Moderate",
+        "point": "How to grip the bar is missing",
+        "outcome": "changed",
+        "how": "Palms away, thumbs around, shoulders down"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. HK-01 was about a recording with a planted fault, not the lesson.",
-    "words": "082d480922307c20fa931e9ed5ffd486d76bc0f00cacd7ead3db5b786eb0bcb9"
+    "reason": "The final lesson passes, with every point settled. HK-01 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "9923a34e463f1ede49acaee39e2f75b9d7cf9caa762ec5461efcf0475088c784"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

@@ -68,8 +68,8 @@ export const lesson: Lesson = {
   rests: { floor: FLOOR.y },
   steps: [
     {
-      title: 'Set the bar', text: 'Use matching full-size light plates, held on with collars. Clear the floor around you.',
-      seconds: 5.6, still: 3, view: { ...ANGLE, az: 38, dist: 4.1, at: [0, 0.82, -0.05] }, pose: () => moving([[0, standing(-AWAY)], [1, standing(-AWAY)]], 0),
+      title: 'Set the bar', text: 'Use light, full-size plates, so the bar starts at the right height. Hold them on with collars.',
+      seconds: 6.1, still: 3, view: { ...ANGLE, az: 38, dist: 4.1, at: [0, 0.82, -0.05] }, pose: () => moving([[0, standing(-AWAY)], [1, standing(-AWAY)]], 0),
       marks: () => [{ dot: V(-0.7, FLOOR.y + 0.12, FLOOR.z), label: 'Full-size plates', side: -1, dy: -90 }, { dot: V(0.752, FLOOR.y + 0.03, FLOOR.z), label: 'Collar', side: 1, dy: -70 }, { line: [V(0.45, 0.004, FLOOR.z), V(0.45, FLOOR.y - 0.015, FLOOR.z)], end: true }],
     },
     {
@@ -114,7 +114,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 3.4 && t < 5.6 ? [{ dot: V(0.735, 0.03, FLOOR.z), label: 'Plates on the floor', side: -1, dy: 26 }] : []),
     },
     {
-      title: 'Your turn', text: 'Start light. Get tight again before every rep. Stop if you feel pain.',
+      title: 'Your turn', text: 'Get tight again before every rep. Stop if you feel pain.',
       seconds: rep + 0.7, still: 1.9, view: ANGLE, pose: (t) => near(t < rep ? momentAt(deadlift, t).depth : 0),
       caption: (t) => { if (t >= rep) return 'Set it down: reset before the next rep'; const p = deadlift.phases[momentAt(deadlift, t).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

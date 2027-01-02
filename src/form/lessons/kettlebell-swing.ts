@@ -113,13 +113,8 @@ export const lesson: Lesson = {
   rests: { handle: STANDS },
   steps: [
     {
-      title: 'Clear your space', text: 'Clear the floor around you. Keep people and pets away. Start with a light bell.',
-      seconds: 5.5, still: 3, view: { ...ANGLE, az: 62, el: 10, dist: 4.4, at: [0, 0.8, 0.2] }, pose: () => moving([[0, STANDING], [1, STANDING]], 0),
-      marks: () => [...[1, -1].map((s): Mark => ({ line: [V(s * 0.45, 0.004, 0), V(s * 0.95, 0.004, 0)], end: true })), { line: [V(0, 0.004, 0.62), V(0, 0.004, 1.15)], end: true }, { line: [V(0, 0.004, -0.2), V(0, 0.004, -0.75)], end: true }, { dot: V(0.05, 0.12, BELL.z), label: 'Light bell', side: -1, dy: -56 }],
-    },
-    {
-      title: 'Stand behind it', text: 'Feet a little wider than your shoulders, toes out. Put the bell a hand’s length from your toes.',
-      seconds: 5.7, still: 4, view: { ...ANGLE, az: 40 }, then: { view: { az: 62, el: 34, dist: 2.2, at: [0, 0.12, 0.2] }, from: 0.6 }, pose: () => moving([[0, STANDING], [1, STANDING]], 0),
+      title: 'Stand behind it', text: 'Clear the floor around you. Feet a little wider than your shoulders, toes out. Put the bell a hand’s length from your toes.',
+      seconds: 8.3, still: 4, view: { ...ANGLE, az: 40 }, then: { view: { az: 62, el: 34, dist: 2.2, at: [0, 0.12, 0.2] }, from: 0.6 }, pose: () => moving([[0, STANDING], [1, STANDING]], 0),
       marks: (_rig, t) => (t > 1.6 ? [...feetLines(TOP), { line: [V(0, 0.004, TOES), V(0, 0.004, BELL.z - 0.09)], dash: true }, { dot: V(0, 0.004, TOES) }, { dot: V(0, 0.004, BELL.z - 0.09), label: 'A hand’s length', side: 1, dy: 64 }] : []),
     },
     {
@@ -170,7 +165,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 1.9 && t < 3.6 ? [{ dot: BELL.clone().setX(0.05), label: 'Down, not up again', side: 1, dy: -50 }] : t > 5 ? [{ line: [V(0.42, 0.004, 0.1), V(0.42, 0.004, -0.5)], end: true, label: 'Step clear', up: 16 }] : []),
     },
     {
-      title: 'Your turn', text: 'This is slowed down, so yours will be quicker. Start with a few reps. Stop if you feel pain.',
+      title: 'Your turn', text: 'This is slowed down, so yours will be quicker. Stop if you feel pain.',
       seconds: rep * 2 + STOOD + 2, still: 1.2, view: ANGLE, pose: (t) => (t < rep * 2 ? swinging(momentAt(swing, t).depth) : setDown(t - rep * 2, QUICK)),
       caption: (t) => (t >= rep * 2 ? 'Finished? Set it down' : PARTS[momentAt(swing, t).phase]),
     },

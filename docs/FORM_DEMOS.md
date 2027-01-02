@@ -162,7 +162,8 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 - **Two tabs, only for a lift that has a lesson.** **Quick look** is the Show Me screen as it is, and it opens first. **Step by step** is the lesson. A lift with no lesson shows no tabs and looks as it does now.
 - **Quick look is the short reminder.** No separate short lesson is made.
 - **No scrolling in the lesson,** with the return button, the rest countdown and the tabs showing. On a mock-up at 393 x 759 the figure had about 400 px of height; at 375 x 553, 220 px; at 320 x 480, 125 px.
-- **60 to 90 seconds, start to finish** (Nate, 29 Dec, after the first one ran 118). A step takes at least 5 seconds, and has two or three sentences and at most 2.8 words for every second they are on screen. The lesson's checks hold it to both.
+- **At most 90 seconds, with no least** (Nate, 29 Dec and 1 Jan; the first one ran 118, and a least of 60 invited filler). A step takes at least 5 seconds, and has two or three sentences and at most 2.8 words for every second they are on screen. The lesson's checks hold it to these.
+- **Every step earns its place** (Nate, 1 Jan). No number of steps to reach. Keep what a person could get wrong: where a pulley, pad, seat, hook, safety bar or bench angle goes, a grip or stance special to the lift, where to stop, the common mistake, and a real way out from under a weight. Leave out the obvious: choosing a light weight, sitting down, getting set, picking up and putting down, and getting out when it is only getting in backward. A detail worth keeping from such a step goes into the step beside it. **Your turn** stays: it is the one place the whole rep plays at its real pace, with the breathing.
 - **It works around a rest.** Going back to the workout and opening Show Me again returns to the same step. The phone remembers this for that workout only.
 - **Offline:** the lesson (about 8 KB) loads when Show Me opens for that lift, so it then works with no signal.
 - **Reduce Motion:** the figure stays still and the person steps through.
@@ -187,6 +188,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 11. Three more, asked for on 31 Dec: seated calf raise 86 seconds, kneeling crunch 86, overhead triceps extension 85. All three passed the review in two rounds. Step DR passed and Nate opened them to everyone the same day.
 12. Three more, asked for on 1 Jan: cable rope pushdown 82 seconds, barbell curl 80, push-up 79. All three passed the review, the curl in three rounds and the others in two. Step DS passed and Nate opened them to everyone the same day.
 13. All the rest, asked for on 1 Jan: face pull 83 seconds, Pallof press 88, woodchop 89, hip abduction 87, hip adduction 89, preacher curl 90, reverse curl 80, hammer curl 79, incline curl 89, lateral raise 79, wrist curl 77. All eleven passed the review, the wrist curl in three rounds and the others in two. Step DT is Nate's check.
+14. Shorten all 42 (Nate, 1 Jan): 481 steps became 345, and the lessons run 40 to 89 seconds. The lengths above are from before this. The first cut, to 336 steps, went to the review again; twelve lessons were held, because a cut had taken a way out, a safety line or a movement the next step needed. Nine steps' worth came back, and all 42 passed.
 
 **What the sample taught**
 
@@ -207,6 +209,7 @@ Agreed by Nate, 28 December 2026. The plan came from a sample made outside the a
 - End one step where the next begins. A rep that finishes only so the step can start over teaches the wrong order, and a figure that has to start somewhere else fades in.
 - Never tell someone to adjust their hands, feet or rack while they hold the bar.
 - Cutting words can cut a safety cue. After any cut, read the old words against the new.
+- What the review put back after the big cut (1 Jan) shows where the line is. Keep: taking a bar out of a rack and putting it back, getting a weight into the hands when the lifter is already in position, a last grip test before the feet leave the box, how to get a pad or a rope off safely, and one step for being done and being stuck together. A short line is enough for: clear floor, closed clip, pin all the way in, thumbs around, and what to do with a rep that cannot be finished.
 - Measure the walk too. The sample passed its review by eye with a knee that jumped 2 cm as the walk out began, and a shin that stretched. The lesson's own checks found both.
 - Once the hands are off a bar, nothing of the body may press into it. The bench press lesson passed three rounds with the bar 0.9 cm inside the chest on the safety bars, and the head brushing it on the way out and on the way down. The checks now stop this in every barbell lesson.
 

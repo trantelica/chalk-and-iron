@@ -2,7 +2,7 @@ import { V, at, lerp, type Pose } from '../figure';
 import { holding } from '../hinge';
 import { smooth, type Lesson, type Mark } from '../lesson';
 import { along, backLine, bodyOf, outer, roundedBack, type Body, type Keys } from '../lesson-kit';
-import { RACKED, RACK_X, noRack, racked, thighRack } from '../lesson-rack';
+import { RACKED, RACK_X, racked, thighRack } from '../lesson-rack';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as hinge } from '../lifts/barbell-romanian-deadlift';
 
@@ -55,7 +55,7 @@ export const lesson: Lesson = {
   rests: { hook: HOOK, uprights: 1, safety: SAFETY },
   steps: [
     {
-      title: 'Set the rack', text: 'Set both hooks at mid-thigh, and both safety bars just below your lowest point. Start with an empty bar.',
+      title: 'Set the rack', text: 'Set both hooks at mid-thigh. Set both safety bars just below your lowest point.',
       seconds: 7, still: 3, view: RACKED, pose: waiting,
       marks: () => [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'Hooks', side: -1, dy: -60 }, { dot: V(RACK_X, SAFETY, HOOK.z - 0.45), label: 'Safety bars', side: 1, dy: 50 }],
     },
@@ -65,11 +65,6 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 3.8 ? [{ dot: V(0.3, HOOK.y + 0.014, HOOK.z), label: 'Outside your legs', side: 1, dy: -60 }, { dot: V(-0.3, HOOK.y + 0.014, HOOK.z) }] : []),
     },
     { title: 'Take it out', text: 'Tighten up. Stand tall to clear both hooks, then take two small steps back.', seconds: 5.2, still: 2.2, view: { ...RACKED, az: 101 }, pose: takeOut },
-    {
-      title: 'Stand tall', text: 'Bar against your thighs, arms straight, knees a little bent. Breathe in and tighten your middle.',
-      seconds: 5.4, still: 4, view: { ...SIDE, az: 62, el: 6 }, pose: (t) => ({ ...noRack(hinge.pose(0)), brace: smooth((t - 1.2) / 1.4) }),
-      marks: (rig, t) => (t > 0.8 ? [{ dot: V(0.08, TOP.at!.bar.y + 0.012, TOP.at!.bar.z), label: 'On your thighs', side: 1, dy: -40 }, { dot: outer(rig.F.SL.o, 0.16), label: 'Soft knees', side: 1, dy: 44 }] : []),
-    },
     {
       title: 'Hips back', text: 'Push your hips straight back, as if closing a door with them. Keep the bar close to your legs.',
       seconds: 6.4, still: 2.2, view: SIDE, pose: (t) => hinge.pose(down(t)),
@@ -108,7 +103,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 2.3 && t < 3.7 ? [{ line: [rig.F.TL.o, rig.F.SL.o, rig.F.FL.o].map((o) => outer(o, 0.2)) }, { dot: outer(rig.F.SL.o, 0.2), label: 'Bend your knees', side: 1, dy: -40 }] : t > 3.7 && t < 5.6 ? [{ dot: V(RACK_X, SAFETY, CAUGHT.z), label: 'On the safety bars', side: 1, dy: 44 }, { dot: V(-RACK_X, SAFETY, CAUGHT.z) }] : []),
     },
     {
-      title: 'Your turn', text: 'Start with an empty bar and go slowly. Stop if you feel pain.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain.',
       seconds: rep + 0.7, still: 2.4, view: { ...hinge.view, dist: hinge.view.dist * 1.08, at: [hinge.view.at[0], hinge.view.at[1] + 0.12, hinge.view.at[2]] }, pose: (t) => hinge.pose(t < rep ? momentAt(hinge, t).depth : 0),
       caption: (t) => { const p = hinge.phases[t < rep ? momentAt(hinge, t).phase : 0]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

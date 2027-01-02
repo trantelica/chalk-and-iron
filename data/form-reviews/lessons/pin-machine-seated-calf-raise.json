@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the legs coming out with the pad still down. Round 2: a first raise that stops about level. The reviewer found it both times.",
+      "what": "One of two recordings of the same steps. Round 1: the legs coming out with the pad still down. Round 2: a first raise that stops about level. The reviewer found it both times. Round 3, after the lesson was shortened: the body rocking in the last reps, which was found. Round 4: none, and the reviewer found the two recordings the same.",
       "found": true
     },
     "points": [
@@ -83,11 +84,18 @@
         "point": "Weights down points at the whole stack",
         "outcome": "changed",
         "how": "It points where the plates come to rest"
+      },
+      {
+        "id": "SC-10",
+        "severity": "Major",
+        "point": "Nobody is shown how to get the pad off the legs",
+        "outcome": "changed",
+        "how": "One step is back, for being done, stuck or trapped"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. SC-01 and SC-09 were about recordings with a planted fault, not the lesson.",
-    "words": "dadf4e67e5b50e47473c85b212a75c95a2d5b792364ae18652f0f019794f2eff"
+    "reason": "The final lesson passes, with every point settled. SC-01 and SC-09 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "09cb338c4961d16c077e728c223871f82bbb1e29f176662c2132c61c27c9e9ae"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

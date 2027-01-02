@@ -23,11 +23,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the forearms lifting in the last reps, which was found. Round 2: none, and the reviewer found the two recordings the same. Round 3: the hands not lowered below the wrists in the lowering step, which was found.",
+      "what": "One of two recordings of the same steps. Round 1: the forearms lifting in the last reps, which was found. Round 2: none, and the reviewer found the two recordings the same. Round 3: the hands not lowered below the wrists in the lowering step, which was found. Round 4, after the lesson was shortened: the hands not lowered below the wrists, which was found.",
       "found": true
     },
     "points": [
@@ -89,8 +89,8 @@
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. WR-03 and WR-10 were about recordings with a planted fault, not the lesson.",
-    "words": "be41cefb9bc4acb67ac7c8d45628a2c9229acb09e2cc3b2fb8a1864adc70a8ea"
+    "reason": "The final lesson passes, with every point settled. WR-03 and WR-10 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and raised no points about it.",
+    "words": "b3e08e330241f232ff55e3b892ae6cfd37bf477b5c927b2e41c9a5e3d1314d97"
   },
   "nate": {
     "openToEveryone": null

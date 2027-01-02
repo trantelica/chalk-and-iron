@@ -33,13 +33,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the bell let go of above the floor.",
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the bell let go of above the floor. Round 3, after the lesson was shortened: leaning back at the top, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -140,11 +141,18 @@
         "point": "The lesson ends with the bell still behind the thighs",
         "outcome": "changed",
         "how": "It is set down and let go"
+      },
+      {
+        "id": "KS-17",
+        "severity": "Moderate",
+        "point": "Clearing the floor went with a cut step",
+        "outcome": "changed",
+        "how": "It is the first line of step 1"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. KS-15 was about a recording with a planted fault, not the lesson.",
-    "words": "5702fe5dd5727d6e602374d570192cb0cf7745c39e3b0d7cd5e1aeaf0e9c48d5"
+    "reason": "The final lesson passes, with every point settled. KS-15 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "66d4cf281d96a388dce483a5fb900be30a677d29f8496939920428365d7fb77c"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

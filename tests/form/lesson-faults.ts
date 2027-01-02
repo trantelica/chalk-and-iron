@@ -7,7 +7,7 @@ import { lift as curl } from '@/form/lifts/barbell-curl';
 import { lift as pushUp } from '@/form/lifts/bodyweight-push-up';
 import { lift as pushdown, pushing } from '@/form/lifts/cable-rope-pushdown';
 import { lift as pulldown, pulling } from '@/form/lifts/cable-lat-pulldown';
-import { FACE, UP } from '@/form/lifts/plate-loaded-machine-angled-leg-press';
+import { FACE } from '@/form/lifts/plate-loaded-machine-angled-leg-press';
 import { rowing } from '@/form/lifts/cable-seated-row';
 import { SIT, kneeling } from '@/form/lifts/cable-kneeling-crunch';
 import { extending, lift as overhead } from '@/form/lifts/cable-overhead-triceps-extension';
@@ -110,14 +110,6 @@ const stillOf = (title: string) => (l: Lesson) => l.steps.find((s) => s.title ==
 /** Hands off while the bar still hangs in the air: from this second on, the bar stays 5 cm above what should hold it. */
 const floating = (step: string, from: number): Fault => ({ step, pose: (own, t) => barBy(own(t), V(0, 0.05 * smooth((t - from) / 0.9), 0)) });
 
-/** Both ends of a rope stay 12 cm below where they should be when the hands open, `left` seconds before the step is over. */
-function lowRope(own: Own, t: number, seconds: number, left: number): Pose {
-  const p = own(t);
-  const by = 0.12 * smooth((t - seconds + left + 1.9) / 1);
-  for (const name of ['left', 'left end', 'right', 'right end']) p.at![name].y -= by;
-  for (const [k] of SIDES) p.arm[k].hand.y -= by * (1 - smooth((t - seconds + left - 0.1) / 0.8));
-  return p;
-}
 /** Both dumbbells move by this much, out to each side, with the hands if they hold them. */
 function pairBy(p: Pose, by: Vector3): Pose {
   for (const [k, s, name] of [['L', 1, 'left'], ['R', -1, 'right']] as const) {
@@ -187,8 +179,6 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'too-low': { step: 'Raise your knees', pose: (own, t) => own(0.8 + 0.85 * (1 - Math.exp(-Math.max(0, t - 0.8) / 0.85))) },
     // The body swings forward and back during the lowering.
     'swinging': { step: 'Lower', pose: (own, t) => { const p = own(t); const X = V(1, 0, 0); const a = -13 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.6) / 3.2))) ** 2; const r = (a * Math.PI) / 180; const about = p.at!.bar; const turn = (v: Vector3) => v.sub(about).applyAxisAngle(X, r).add(about); turn(p.hip); p.pelvis += a; p.chest += a; for (const [k] of SIDES) { const g = p.leg[k]; turn(g.ankle); turn(g.knee!); g.toe.applyAxisAngle(X, r); g.sole!.applyAxisAngle(X, r); } return p; } },
-    // Let go with one foot still off the step.
-    'one-foot': { step: 'Get down', pose: (own, t) => { const p = own(t); p.leg.R.ankle.add(V(0, 0.1, 0.2).multiplyScalar(smooth((t - 2) / 1) * (1 - smooth((t - 5.6) / 0.8)))); return p; } },
   },
   'Barbell Deadlift': {
     'hips-first': { step: 'Push the floor away', pose: (own, t, l) => hipsUp(own(t), 15 * Math.sin(Math.PI * rising(own, t, secondsOf(l, 'Push the floor away'), (p) => p.at!.bar.y))) },
@@ -208,7 +198,7 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'not-level': { step: 'Check the top', pose: (own, t, l) => { const up = l.steps.find((s) => s.title === 'Lift your hips')!; const all = Array.from({ length: 121 }, (_, i) => up.pose((up.seconds * i) / 120)); const top = own(t).hip.y; return all.reduce((a, b) => (Math.abs(b.hip.y - (top - 0.09)) < Math.abs(a.hip.y - (top - 0.09)) ? b : a)); } },
     // The feet stay far out, so the shins never stand upright.
     'feet-far': { step: 'Your turn', pose: (own, t) => { const p = own(t); for (const [k] of SIDES) { p.leg[k].ankle.z += 0.13; p.leg[k].knee = undefined; } return p; } },
-    'floating': floating('If you get stuck', 5.2),
+    'floating': floating('Done or stuck', 5.2),
   },
   'Cable Seated Row': {
     // The handle stops well short of the stomach.
@@ -231,72 +221,54 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'halfway': { step: 'Straighten', pose: (own, t) => own(1.55 * (1 - Math.exp(-t / 1.55))) },
     // The hips come up off the seat with each rep.
     'hips-up': { step: 'Your turn', pose: (own, t) => { const p = own(t); const u = smooth((p.at!.turn.x * 100 - 5) / 60); const { knee } = p.leg.L; p.hip.y += 0.06 * u; p.hip.z = knee!.z - Math.sqrt(LEN.thigh ** 2 - (p.hip.y - knee!.y) ** 2); p.pelvis -= 11 * u; for (const [k, s] of SIDES) { p.arm[k].elbow = undefined; p.arm[k].pole = V(s * 0.5, 0, -1); } return p; } },
-    // Legs out with the weights still up.
-    'floating': { step: 'Get out', pose: (own, t) => { const p = own(t); p.at!.turn.x = Math.max(p.at!.turn.x, lerp(-0.04, 0.1, smooth(t / 0.3))); return p; } },
   },
   'Pin Machine Seated Leg Curl': {
     // The rep stops well short of square.
     'halfway': { step: 'Curl', pose: (own, t) => own(1.55 * (1 - Math.exp(-t / 1.55))) },
     // The back arches with each rep.
     'arching': { step: 'Your turn', pose: (own, t) => { const p = own(t); const u = smooth((60 - p.at!.turn.x * 100) / 55); p.pelvis += 19 * u; p.chest -= 8 * u; for (const [k, s] of SIDES) { p.arm[k].elbow = undefined; p.arm[k].pole = V(s * 0.5, 0, -1); } return p; } },
-    // The pad comes up with the weights still in the air.
-    'floating': { step: 'Get out', pose: (own, t) => { const p = own(t); p.at!.turn.x = Math.min(p.at!.turn.x, lerp(0.75, 0.56, smooth(t / 0.6))); return p; } },
   },
   'Cable Standing Fly': {
     // The elbows straighten on the way in, like a press.
     'pressing': { step: 'Bring together', pose: (own, t) => { const p = own(t); const F = skeleton(p); const u = 1 - smooth((t - 0.5) / 1.5); for (const [k, , name] of [['L', 1, 'left'], ['R', -1, 'right']] as const) { const by = F[`U${k}`].o.clone().sub(p.arm[k].hand).multiplyScalar(0.3 * u); for (const v of [p.arm[k].hand, p.at![name], p.at![`${name} end`]]) v.add(by); } return p; } },
     // The hands go far behind the chest.
     'too-far': { step: 'Open', pose: (own, t) => { const p = own(t); const F = skeleton(p); const a = 0.5 * smooth((t - 1.2) / 1.6); for (const [k, s, name] of [['L', 1, 'left'], ['R', -1, 'right']] as const) { const sh = F[`U${k}`].o; for (const v of [p.arm[k].hand, p.at![name], p.at![`${name} end`]]) v.sub(sh).applyAxisAngle(V(0, 1, 0), s * a).add(sh); } return p; } },
-    // Let go with the weight still in the air.
-    'floating': { step: 'Put them back', pose: (own, t) => { const p = own(t); const by = V(0.2 * smooth((t - 1.2) / 0.9), 0, 0); p.at!.right.add(by); p.at!['right end'].add(by); p.arm.R.hand.add(by.multiplyScalar(1 - smooth((t - 2.9) / 0.6))); return p; } },
   },
   'Pin Machine Seated Calf Raise': {
     // The heels stop halfway up.
     'too-low': { step: 'Raise', pose: (own, t) => own(1.28 * (1 - Math.exp(-t / 1.28))) },
     // The trunk rocks back with every rep.
     'rocking': { step: 'Your turn', pose: (own, t) => { const p = own(t); const low = own(0).at!.pad.y; const u = smooth((p.at!.pad.y - low) / 0.05); p.pelvis -= 17 * u; p.chest -= 17 * u; for (const [k] of SIDES) { const a = p.arm[k]; a.pole = V(k === 'L' ? 0.6 : -0.6, -1, -0.2); a.elbow = undefined; } return p; } },
-    // The legs come out from under a pad that never went up.
-    'pad-down': { step: 'Get out', pose: (own, t) => { const p = own(t); p.at!.up?.multiplyScalar(0.25); p.arm.L.hand.y -= 0.09 * smooth((t - 1.5) / 1) * (1 - smooth((t - 2.9) / 0.5)); return p; } },
   },
   'Cable Kneeling Crunch': {
     // The back hardly rounds: the curl stops a third of the way down.
     'too-short': { step: 'Curl down', pose: (own, t) => own(1.15 * (1 - Math.exp(-t / 1.15))) },
     // The hips go back to the heels with every rep.
     'sitting-back': { step: 'Your turn', pose: (own, t) => { const p = own(t); const d = Math.min(1, Math.max(0, (p.pelvis - 20) / 11)); return holdingRope(KNEELING_ROPE, { ...kneeling(p.pelvis, p.chest - 14 * d, p.head - 14 * d, SIT + 28 * smooth(d)), at: { sat: V(0, 0, 0) } }); } },
-    // Let go with the weights still in the air.
-    'floating': { step: 'Put it back', pose: (own, t, l) => lowRope(own, t, secondsOf(l, 'Put it back'), 1.5) },
   },
   'Cable Overhead Triceps Extension': {
     // The arms never get straight.
     'not-straight': { step: 'Extend', pose: (own, t) => own(1.3 * (1 - Math.exp(-t / 1.3))) },
     // The elbows drop forward with every rep.
     'elbows-drop': { step: 'Your turn', pose: (own, t) => { const p = own(t); const d = Math.min(1, Math.max(0, (p.arm.L.hand.z + 0.072) / 0.45)); return holdingRope(OVERHEAD_ROPE, { ...extending(t < 2 * repSeconds(overhead) ? momentAt(overhead, t % repSeconds(overhead)).depth : 0, 0, 30 * smooth(d)), at: { sat: V(0, 0, 0) } }); } },
-    // Let go with the weights still in the air.
-    'floating': { step: 'Put it back', pose: (own, t, l) => lowRope(own, t, secondsOf(l, 'Put it back'), 1.6) },
   },
   'Cable Rope Pushdown': {
     // The arms never get straight.
     'not-straight': { step: 'Push down', pose: (own, t) => own(1.4 * (1 - Math.exp(-t / 1.4))) },
     // The elbows come forward with the rope between reps.
     'elbows-drift': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(pushdown, t); return holdingRope(PUSHDOWN_ROPE, pushing(d, 32 * smooth(t / 0.8) * (1 - smooth(d)))); } },
-    // Let go with the weights still in the air.
-    'floating': { step: 'Put it back', pose: (own, t, l) => lowRope(own, t, secondsOf(l, 'Put it back'), 1.6) },
   },
   'Barbell Curl': {
     // The bar stops halfway down.
     'not-low': { step: 'Lower', pose: (own, t) => own(1.6 * (1 - Math.exp(-t / 1.6))) },
     // The elbows swing forward with every rep.
     'elbows-forward': { step: 'Your turn', pose: (own, t) => { const p = own(t); const F = skeleton(p); const a = -0.6 * smooth(deepIn(curl, t)); for (const [k] of SIDES) { const sh = F[`U${k}`].o; for (const v of [p.arm[k].elbow!, p.arm[k].hand]) v.sub(sh).applyAxisAngle(V(1, 0, 0), a).add(sh); p.arm[k].over?.applyAxisAngle(V(1, 0, 0), a); } p.at!.bar = p.arm.L.hand.clone().setX(0); return p; } },
-    // Put away with a step still to go: the bar never reaches the uprights.
-    'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.8) / 0.9))) },
   },
   'Cable Face Pull': {
     // The hands end level with the chest instead of the face.
     'too-low': { step: 'Your turn', pose: (own, t) => { const p = own(t); const by = V(0, -0.2 * smooth(deepIn(facePull, t)), 0); for (const [k] of SIDES) p.arm[k].hand.add(by); for (const k of ['left', 'left end', 'right', 'right end']) p.at![k].add(by); return p; } },
     // The arms never reach long again.
     'not-back': short('Return', 1.5),
-    // Let go with the weights still in the air.
-    'floating': { step: 'Put it back', pose: (own, t, l) => lowRope(own, t, secondsOf(l, 'Put it back'), 1.6) },
   },
   'Cable Pallof Press': {
     // The arms stop halfway out.
@@ -304,7 +276,7 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     // The cable turns the chest and the hands toward the machine with every rep.
     'pulled-across': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(practice, t); return otherSide(pallofLesson.rests.wide!, pallofRep(d, 22 * smooth(d))); } },
     // Let go with the weights still in the air.
-    'floating': lowHandle('Put it back', 0.09, stillOf('Put it back')),
+    'floating': lowHandle('Switch sides', 0.09, stillOf('Switch sides')),
   },
   'Cable Woodchop': {
     // The chop stops halfway down.
@@ -312,7 +284,7 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     // The elbows fold in the middle of every rep.
     'elbows-bent': { step: 'Your turn', pose: (own, t) => { const p = own(t); const F = skeleton(p); return handleBy(p, at(F.C, 0, 0.16, 0.1).sub(p.at!.handle).setLength(0.2 * Math.sin(Math.PI * deepIn(chop, t)))); } },
     // Let go with the weights still in the air.
-    'floating': lowHandle('Put it back', 0.12, (l) => stillOf('Put it back')(l) + 0.3),
+    'floating': lowHandle('Switch sides', 0.12, (l) => stillOf('Switch sides')(l) + 0.3),
   },
   'Pin Machine Hip Abduction': {
     // The knees stop well short of wide.
@@ -375,8 +347,6 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'not-low': short('Lower', 1.35),
     // The wrists bend with every rep.
     'wrists-bent': { step: 'Your turn', pose: (_own, t) => { const d = deepIn(reverse, t); return bent(d, 45 * smooth(d * 1.6)); } },
-    // Put away with a step still to go: the bar never reaches the uprights.
-    'short-walk': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.8) / 0.9))) },
   },
   'Bodyweight Push-Up': {
     // The rep stops well above level.
@@ -451,8 +421,6 @@ const FAULTS: Record<string, Record<string, Fault>> = {
   'Bodyweight Dip': {
     // The rep stops well above level.
     'too-shallow': { step: 'Lower', pose: (own, t) => own(2.1 * (1 - Math.exp(-t / 2.1))) },
-    // Let go with one foot still off the step.
-    'one-foot': { step: 'Get down', pose: (own, t) => { const p = own(t); p.leg.R.ankle.add(V(0, 0.09, -0.18).multiplyScalar(smooth((t - 2.2) / 0.9) * (1 - smooth((t - 4) / 0.6)))); return p; } },
     // The legs swing under the body during the rep.
     'swinging': { step: 'Your turn', pose: (own, t) => { const p = own(t); const a = -0.5 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.8) / 4.2))) ** 2; for (const [k, s] of SIDES) { const g = p.leg[k]; const hip = at(pitched(p.hip, p.pelvis), s * 0.09, 0, 0); const X = V(1, 0, 0); for (const v of [g.knee, g.ankle]) v?.sub(hip).applyAxisAngle(X, a).add(hip); g.toe = g.toe.clone().applyAxisAngle(X, a); g.sole = g.sole?.clone().applyAxisAngle(X, a); } return p; } },
   },
@@ -461,8 +429,6 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'not-over': { step: 'Pull up', pose: (own, t) => own(1.85 * (1 - Math.exp(-t / 1.85))) },
     // The arms never get long at the bottom.
     'not-long': { step: 'Lower', pose: (own, t) => own(2.15 * (1 - Math.exp(-t / 2.15))) },
-    // Let go with one foot still off the step.
-    'one-foot': { step: 'Get down', pose: (own, t) => { const p = own(t); p.leg.R.ankle.add(V(0, 0.1, 0.2).multiplyScalar(smooth((t - 2) / 1) * (1 - smooth((t - 5.6) / 0.8)))); return p; } },
   },
   'Dumbbell Shoulder Press': {
     // The rep ends with the arms still bent.
@@ -477,13 +443,11 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'heels-up': { step: 'Lower', pose: (own, t) => { const p = own(t); const up = smooth((own(0).at!.plate.y - p.at!.plate.y) / 0.2); for (const [k] of SIDES) { const g = p.leg[k]; const toe = g.toe.clone(); g.toe.addScaledVector(FACE, -0.45 * up).normalize(); g.sole!.addScaledVector(toe, 0.45 * up).normalize(); g.ankle.addScaledVector(FACE, 0.05 * up); } return p; } },
     // The knees fall in toward each other on the way down.
     'knees-in': { step: 'Your turn', pose: (own, t) => { const p = own(t); const u = smooth((own(0).at!.plate.y - p.at!.plate.y) / 0.2); for (const [k, s] of SIDES) p.leg[k].pole!.add(V(-s * 0.55 * u, 0, 0)); return p; } },
-    // The feet leave a sled that never came down onto the catches.
-    'floating': { step: 'Get out', pose: (own, t) => { const p = own(t); p.at!.plate.addScaledVector(UP, 0.05 * smooth(t / 0.7)); return p; } },
   },
 };
 export const faultsOf = (l: Lesson): string[] => Object.keys(FAULTS[l.name] ?? {});
 /** The steps to film twice: every one a fault can be in, and the one before. */
-export const filmed = (l: Lesson): [number, number] => { const i = Object.values(FAULTS[l.name]).map((f) => l.steps.findIndex((s) => s.title === f.step)); return [Math.min(...i) - 1, Math.max(...i) + 1]; };
+export const filmed = (l: Lesson): [number, number] => { const i = Object.values(FAULTS[l.name]).map((f) => l.steps.findIndex((s) => s.title === f.step)); return [Math.max(0, Math.min(...i) - 1), Math.max(...i) + 1]; };
 export function spoiled(l: Lesson, fault: string): Lesson {
   const f = FAULTS[l.name]?.[fault];
   if (!f || !l.steps.some((s) => s.title === f.step)) throw new Error(`${l.name} has no fault called ${fault}`);

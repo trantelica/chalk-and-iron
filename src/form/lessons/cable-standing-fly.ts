@@ -7,7 +7,7 @@ import { shifted, smooth, type Lesson, type Mark } from '../lesson';
 import { along } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as fly } from '../lifts/cable-standing-fly';
-import { choosing, faced, pinned } from '../weight-pin';
+import { faced, pinned } from '../weight-pin';
 
 const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 /** The columns, the same as in the demo, and where a handle hangs from its pulley with the weights down. */
@@ -109,24 +109,9 @@ function rep(d: number, elbow = 158): Pose {
   }
   return held(p, true, true);
 }
-/** From the chest (0) to long arms in front with the hands together (1). */
-function pressing(u: number): Pose {
-  const end = rep(1);
-  if (u >= 1) return end;
-  const g = end.arm.L.girdle!;
-  const to: Hold = { hand: end.arm.L.hand, pole: end.arm.L.pole!, thumb: end.arm.L.thumb!, over: end.arm.L.over! };
-  return held(stood(AHEAD, both((s) => arriving([[0, CHEST(AHEAD, s), 0], [1, to, 0]], u, s, [lerp(0, g[0], u), lerp(-0.005, g[1], u), lerp(0, g[2], u)]))), true, true);
-}
 
 // ---- first the pin of the right-hand stack, then its pulley
 const PIN = V(-COLUMN.x + 0.055, 0.52, COLUMN.z);
-function picking(t: number): Pose {
-  const p = choosing(t, V(0, PIN.y, 0), 1);
-  const off = p.at!.pin.clone();
-  shifted(faced(p, -90), V(PIN.x, 0, PIN.z));
-  p.at = { pin: off, rack: V(0, 0, 0) };
-  return held(p, false, false);
-}
 /** Knob out, pulley down to shoulder height, knob in, and a tug. */
 function setting(t: number): Pose {
   const [out, up, tug] = along([[0.5, 0, 1, 0], [1, 1, 1, 0], [1.4, 1, 1, 0], [2.9, 1, 0, 0], [3.2, 1, 0, 0], [3.6, 0, 0, 0], [4.2, 0, 0, 0], [4.6, 0, 0, 1], [5.1, 0, 0, 0]], t);
@@ -178,9 +163,6 @@ function folding(d: number, u: number): Pose {
   const start: Hold = { hand: a.hand, pole: a.pole!, thumb: a.thumb!, over: a.over! };
   return held(stood(AHEAD, both((s) => arriving([[0, start, 0], [1, CHEST(AHEAD, s), 0]], u, s, [lerp(g[0], 0, u), lerp(g[1], -0.005, u), lerp(g[2], 0, u)]))), true, true);
 }
-const CAUGHT = 3.2;
-/** Halfway and no further; then in to the chest, and a step back. */
-const stuck = (t: number) => (t < 1.9 ? rep(along([[0.1, 0], [1.1, 0.5], [1.9, 0.42]], t)[0]) : t < CAUGHT ? folding(0.42, smooth(part(t, 1.9, CAUGHT))) : atChest(stepping(1 - part(t, CAUGHT + 0.1, CAUGHT + 1.9))));
 const once = repSeconds(fly);
 /** Said while the figure stands still only so that it can be looked at. */
 const PAUSED = 'Paused to show you';
@@ -230,13 +212,8 @@ export const lesson: Lesson = {
   rests: { hang: HANG },
   steps: [
     {
-      title: 'Choose a light weight', text: 'Choose the same light weight on both sides. Push each pin all the way in.',
-      seconds: 5.4, still: 4.6, view: { az: 128, el: 15, dist: 2.4, at: [-1.2, 0.66, -0.1] }, pose: picking,
-      marks: (_rig, t) => (t > 3.1 ? [{ dot: PIN.clone().add(V(0.03, 0, 0)), label: 'All the way in', side: 1, dy: -60 }] : []),
-    },
-    {
-      title: 'Set the pulleys', text: 'Pull the knob and slide each pulley to shoulder height. Let it lock, then tug to check. Do both sides the same.',
-      seconds: 7.2, still: 4.3, view: { az: 32, el: 10, dist: 2, at: [-1.05, 1.42, -0.25] }, then: { view: FRONT, from: 5 }, pose: setting,
+      title: 'Set the pulleys', text: 'Slide each pulley to shoulder height, let it lock and tug to check. Push the pin all the way into each weight stack.',
+      seconds: 8.3, still: 4.3, view: { az: 32, el: 10, dist: 2, at: [-1.05, 1.42, -0.25] }, then: { view: FRONT, from: 5 }, pose: setting,
       marks: (rig, t) => (t < 1 ? [{ dot: V(-1.245, PULLEY.y + RAISED, COLUMN.z + KNOB), label: 'Pull the knob', side: 1, dy: -50 }]
         : t > 1.2 && t < 2.9 ? [{ arrow: [V(-1.19, 1.78, COLUMN.z + 0.1), V(-1.19, 1.62, COLUMN.z + 0.1)] }]
           : t > 4 && t < 5.2 ? [{ line: [V(-0.5, rig.F.UL.o.y, COLUMN.z + 0.2), V(-1.2, rig.F.UL.o.y, COLUMN.z + 0.2)], dash: true }, { dot: V(-1.245, PULLEY.y, COLUMN.z + KNOB), label: 'Locked', side: 1, dy: 70 }]
@@ -253,12 +230,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 2.2 ? [...SIDES.map(([k]): Mark => ({ line: [V(rig.F[`F${k}`].o.x, 0.01, BACK - 0.1), V(rig.F[`F${k}`].o.x, 0.01, 0.5)], dash: true })), { dot: V(SPREAD.L, 0.01, 0.5), label: 'Hip-width', side: 1, dy: -40 }, { dot: at(rig.F.SL, 0, 0, 0.05), label: 'Knees soft', side: 1, dy: -40 }] : []),
     },
     {
-      title: 'Get set', text: 'Press the handles out in front, palms facing each other. Keep your elbows slightly bent.',
-      seconds: 5.2, still: 3.6, view: { ...ANGLE, dist: 4 , at: [0, 1.1, 0.1] }, pose: (t) => pressing(smooth(part(t, 0.3, 1.9))),
-      marks: (rig, t) => (t > 2.2 ? [...elbowLines(rig.F).slice(0, 1), { dot: rig.F.AL.o.clone(), label: 'Slight bend', side: 1, dy: 56 }] : []),
-    },
-    {
-      title: 'Open', text: 'Breathe in. Open your arms slowly for two seconds. Stop before your hands go behind the front of your chest.',
+      title: 'Open', text: 'Hands out in front, elbows slightly bent. Breathe in and open slowly. Stop before your hands go behind your chest.',
       seconds: 6.8, still: 4.4, view: ANGLE, then: { view: OVERHEAD, from: 2.8 }, pose: (t) => rep(along([[0.4, 1], [2.6, 0]], t)[0]), caption: (t) => (t > 3.2 ? PAUSED : ''),
       marks: (rig, t) => (t > 0.5 && t < 2.4 ? sweep(rig.F, -0.16) : t > 3.8 ? [{ line: [rig.F.WL.o.clone(), rig.F.WR.o.clone()], dash: true }, { dot: rig.F.WL.o.clone().lerp(rig.F.WR.o, 0.5), label: 'Front of your chest', side: -1, dy: 80 }] : []),
     },
@@ -274,16 +246,12 @@ export const lesson: Lesson = {
       marks: (rig, t) => [...elbowLines(rig.F), ...SIDES.map(([k]): Mark => ({ ring: rig.F[`A${k}`].o.clone(), r: 0.06, bad: t < 3 }))],
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Bend your elbows, bring your hands to your chest and step back. Then put both handles back.',
-      seconds: 6, still: 1.7, view: { ...ANGLE, dist: 4.5 }, pose: stuck, badge: (t) => (t > 1 && t < 2.2 ? 'Stuck' : null),
-    },
-    {
-      title: 'Put them back', text: 'Finish every set this way. Walk each handle to its pulley, and let go only when the weights rest.',
+      title: 'Put them back', text: 'Done or stuck? Bend your elbows and step back. Walk each handle to its pulley, and let go only when the weights rest.',
       seconds: LOOK + BOTH + SETTLE * 2 + 0.2, still: 2.4, view: FRONT, pose: leaving,
       marks: (_rig, t) => { const s = resting(t); return s ? [{ dot: V(s * (COLUMN.x - 0.055), 0.6, COLUMN.z), label: 'Weights down', side: s > 0 ? -1 : 1, dy: 60 }] : []; },
     },
     {
-      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain in your shoulders or chest.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain in your shoulders or chest.',
       seconds: once * 2 + 2, still: 1.2, view: ANGLE, pose: (t) => (t < once * 2 ? rep(momentAt(fly, t % once).depth) : folding(0, smooth(part(t - once * 2, 0.1, 1.4)))),
       caption: (t) => { if (t >= once * 2) return 'Finished? Put both handles back'; if (t < fly.phases[0].seconds) return 'Ready'; const p = fly.phases[momentAt(fly, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

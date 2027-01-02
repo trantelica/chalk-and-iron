@@ -20,9 +20,9 @@ describe.each(Object.keys(LESSONS) as Slug[])('%s', (slug) => {
 it('fades in when a dumbbell would jump to the next step, not only a bar', async () => {
   const { steps } = (await LESSONS['dumbbell-bench-press']!.load()).lesson;
   const step = (title: string) => steps.find((s) => s.title === title)!;
-  const [lying, set] = [step('Lie back'), step('Get set')];
-  expect(startsElsewhere(lying.pose(lying.seconds), set.pose(0))).toBe(false);
-  expect(startsElsewhere(set.pose(0), step('Lower').pose(0))).toBe(true);
+  const [up, lower] = [step('Press them up'), step('Lower')];
+  expect(startsElsewhere(up.pose(up.seconds), lower.pose(0))).toBe(false);
+  expect(startsElsewhere(step('Lie back').pose(0), lower.pose(0))).toBe(true);
 });
 
 it.each(Object.keys(LESSONS) as Slug[])('%s: nobody visibly jumps from one step to the next', async (slug) => {
@@ -119,38 +119,43 @@ describe('the drawing', () => {
 
 describe('the faults for the reviewer', () => {
   const load = async (slug: Slug) => (await LESSONS[slug]!.load()).lesson;
-  it.each(Object.keys(LESSONS) as Slug[])('three for %s, and each one moves the drawing', async (slug) => {
+  it.each(Object.keys(LESSONS) as Slug[])('two or three for %s, and each one moves the drawing', async (slug) => {
     const lesson = await load(slug);
     const was = JSON.stringify(lessonMotion(lesson));
-    expect(faultsOf(lesson)).toHaveLength(3);
+    // A lesson with no step for getting out has two: there was no other place for its third.
+    expect([2, 3]).toContain(faultsOf(lesson).length);
     for (const fault of faultsOf(lesson)) expect(JSON.stringify(lessonMotion(spoiled(lesson, fault)))).not.toBe(was);
   });
   it.each<[Slug, string, string]>([
     ['barbell-back-squat', 'short', 'Put it back'], ['barbell-back-squat', 'floating', 'If you get stuck'],
     ['barbell-bench-press', 'short', 'Put it back'], ['barbell-bench-press', 'floating', 'If you get stuck'],
-    ['barbell-deadlift', 'floating', 'If it’s too heavy'], ['cable-seated-row', 'floating', 'Put it back'], ['barbell-overhead-press', 'short', 'Put it back'], ['barbell-curl', 'short', 'Put it back'],
+    ['barbell-deadlift', 'floating', 'If it’s too heavy'], ['cable-seated-row', 'floating', 'Put it back'], ['barbell-overhead-press', 'short', 'Put it back'],
   ])('%s: the checks see the hands leave the bar too early (%s)', async (slug, fault, title) => {
     const l = spoiled(await load(slug), fault);
     expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before something holds it');
   });
-  it.each<[Slug, string, string, string]>([
-    ['pin-machine-leg-extension', 'floating', 'Get out', 'the roller is up with no shin on it'],
-    ['pin-machine-seated-leg-curl', 'floating', 'Get out', 'the thigh pad is open with the weights up'],
-    ['cable-standing-fly', 'floating', 'Put them back', 'off its handle before the weights rest'],
-    ['cable-kneeling-crunch', 'floating', 'Put it back', 'off the rope before the weights rest'],
-    ['cable-rope-pushdown', 'floating', 'Put it back', 'off the rope before the weights rest'],
-    ['cable-overhead-triceps-extension', 'floating', 'Put it back', 'off the rope before the weights rest'],
-    ['pin-machine-seated-calf-raise', 'pad-down', 'Get out', 'a leg goes through the thigh pad'],
-  ])('%s: the checks see it left before the weights rest (%s)', async (slug, fault, title, says) => {
-    const l = spoiled(await load(slug), fault);
-    expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain(says);
+  type Spoil = (p: ReturnType<Lesson['steps'][number]['pose']>) => void;
+  const handOff: Spoil = (p) => { p.arm.L.hand = p.arm.L.hand.clone().setY(p.arm.L.hand.y + 0.02); };
+  it.each<[Slug, string, string, Spoil]>([
+    ['pin-machine-leg-extension', 'Straighten', 'the roller is up with no shin on it', (p) => { for (const k of ['L', 'R'] as const) p.leg[k].ankle = p.leg[k].ankle.clone().setY(p.leg[k].ankle.y - 0.12); }],
+    ['pin-machine-seated-leg-curl', 'Curl', 'the thigh pad is open with the weights up', (p) => { p.at!.gate = p.hip.clone().set(1, 0, 0); }],
+    ['cable-standing-fly', 'Open', 'off its handle before the weights rest', handOff],
+    ['cable-kneeling-crunch', 'Curl down', 'off the rope before the weights rest', handOff],
+    ['cable-rope-pushdown', 'Push down', 'off the rope before the weights rest', handOff],
+    ['cable-overhead-triceps-extension', 'Extend', 'off the rope before the weights rest', handOff],
+    ['pin-machine-seated-calf-raise', 'Raise', 'a leg goes through the thigh pad', (p) => { for (const k of ['L', 'R'] as const) p.leg[k].ankle = p.leg[k].ankle.clone().setY(p.leg[k].ankle.y + 0.1); }],
+  ])('%s: the checks see a %s where %s', async (slug, title, says, spoil) => {
+    const l = await load(slug);
+    const steps = l.steps.filter((s) => s.title === title).map((s) => ({ ...s, pose: (t: number) => { const p = s.pose(t); spoil(p); return p; } }));
+    expect(steps).toHaveLength(1);
+    expect(lessonProblems({ ...l, steps }).join()).toContain(says);
   });
   it('sees a push-up whose hand lifts or slides, and a knee through the floor', async () => {
     const l = await load('bodyweight-push-up');
     const only = (title: string, pose: (p: ReturnType<Lesson['steps'][number]['pose']>, t: number) => void): string => lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title).map((s) => ({ ...s, pose: (t: number) => { const p = s.pose(t); p.arm.L.hand = p.arm.L.hand.clone(); pose(p, t); return p; } })) }).join();
     expect(only('Your turn', (p) => { p.arm.L.hand.y += 0.02; })).toContain('a hand is off the floor with a knee up');
     expect(only('Your turn', (p, t) => { p.arm.L.hand.z -= 0.04 * t; })).toContain('a hand slides along the floor');
-    expect(only('Hands and knees', (p) => { p.hip.y -= 0.02; })).toContain('a knee goes through the floor');
+    expect(only('Your turn', (p) => { p.hip.y -= 0.3; })).toContain('a knee goes through the floor');
   });
   it('sees a cable handle pushed past its stand', async () => {
     const l = await load('cable-seated-row');

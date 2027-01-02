@@ -27,11 +27,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the elbows turning out while pushing up, which was found.",
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the elbows turning out while pushing up, which was found. Round 3, after the lesson was shortened: reps that stop too high, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -83,11 +83,18 @@
         "point": "The warning about pain comes late, and leaves out the elbows",
         "outcome": "changed",
         "how": "It is in step 1, with wrists, elbows and shoulders"
+      },
+      {
+        "id": "PU-10",
+        "severity": "Minor",
+        "point": "Nothing says what to do when the body sags and cannot be held",
+        "outcome": "changed",
+        "how": "Put your knees down and stop"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. PU-08 was about a recording with a planted fault, not the lesson.",
-    "words": "2873dbad550d9fe99d50dc25df4fc5cbc1c39c4e848e87db0e1ea652144f484c"
+    "reason": "The final lesson passes, with every point settled. PU-08 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "f4bf529e0757656dac6619ce0643c7474630eb2f23b42bd79da294621272ed72"
   },
   "nate": {
     "openToEveryone": "2027-01-01"

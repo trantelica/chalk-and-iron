@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. All three rounds had the same one: a handle let go with its weights still up. The reviewer found it each time.",
+      "what": "One of two recordings of the same steps. All three rounds had the same one: a handle let go with its weights still up. The reviewer found it each time. Round 4, after the lesson was shortened: the arms opening too far, which was found. Round 5: none, and the reviewer found the two recordings the same.",
       "found": true
     },
     "points": [
@@ -111,11 +112,25 @@
         "point": "Weights down appears a moment too early",
         "outcome": "changed",
         "how": "It follows the handle itself, and the hand keeps hold for almost a second after it"
+      },
+      {
+        "id": "CF-15",
+        "severity": "Major",
+        "point": "Nobody is shown how to put both handles back",
+        "outcome": "changed",
+        "how": "One step is back: hands to the chest, then one handle at a time to its pulley"
+      },
+      {
+        "id": "CF-16",
+        "severity": "Moderate",
+        "point": "Nothing says to push the weight pins all the way in",
+        "outcome": "changed",
+        "how": "It is in step 1"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. CF-01 was about recordings with a planted fault, not the lesson.",
-    "words": "00dd5a56980f150705ade74cd071aa8246875527248c0d05569aa2fac2cbd0e5"
+    "reason": "The final lesson passes, with every point settled. CF-01 was about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and round 5 at the answers to its points.",
+    "words": "7dc8711e8d5cdbf23ace8c829018eb824aaf5016a083bb362c87e26233b488a8"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

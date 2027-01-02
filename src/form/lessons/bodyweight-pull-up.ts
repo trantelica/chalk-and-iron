@@ -12,7 +12,7 @@ const pulling = (d: number, set = 0, swing = 0, kick = 0) => asRep(d, set, swing
 /** With the bar in its place. */
 const hung = (p: Pose): Pose => ({ ...p, at: { ...p.at, bar: HOLDS.clone() } });
 
-const { REACH, LET_GO, letDown, backOn } = stepAndBar(HALF, pulling(0), { long: 0.832, apart: 0.075, legs: 5, point: 38 });
+const { REACH, letDown, backOn } = stepAndBar(HALF, pulling(0), { long: 0.832, apart: 0.075, legs: 5, point: 38 });
 
 const setting = (t: number) => hung(pulling(0, along([[0.8, 0], [1.8, 1], [2.8, 1], [3.7, 0], [4.2, 0], [5.2, 1]], t)[0]));
 const kicking = (t: number) => {
@@ -43,15 +43,14 @@ export const lesson: Lesson = {
       seconds: 7.2, still: 3, view: { ...WHOLE, az: 128 }, pose: (t) => climb(along([[1.2, 0], [3.2, 1.75], [4.4, 1.75], [6.6, 0]], t)[0]),
       marks: () => [{ dot: V(0.5, BAR, 0), label: 'Fixed bar', side: -1, dy: 34 }, { dot: V(WIDE, TOP, -0.2), label: 'Steady step', side: -1, dy: 40 }],
     },
-    { title: 'Step up', text: 'Step up one foot at a time. Stand tall under the bar.', seconds: 5.2, still: 4.4, view: { ...WHOLE, az: 128 }, pose: climb },
     {
       title: 'Take hold', text: 'Grip a little wider than your shoulders, palms facing away from you. Wrap your thumbs around the bar.',
       seconds: 6.9, still: 6.6, view: HIGH, then: { view: { az: 118, el: -8, dist: 1.2, at: [-HALF, BAR - 0.02, 0] }, from: 4.7 }, pose: (t) => moving(REACH, t, (s) => onStep(s), t >= 3),
       marks: (_rig, t) => (t > 3.2 && t < 4.8 ? [{ dot: V(-HALF - 0.06, BAR, 0) }, { dot: V(HALF + 0.06, BAR, 0), label: 'Wider than shoulders', side: 1, dy: -34 }] : t > 5.7 ? [{ dot: V(-HALF + 0.045, BAR - 0.02, 0.01), label: 'Thumb around', side: -1, dy: 60 }] : []),
     },
     {
-      title: 'Hang', text: 'Tighten your middle. Lift one foot to test your hold, then the other. If you can’t hold on, stay on the step.',
-      seconds: 7.4, still: 6, view: SIDE, pose: (t) => ({ ...letDown(t), brace: smooth(t / 0.8) }),
+      title: 'Hang', text: 'Lift one foot to test your hold, then the other. If you can’t hold on, keep your feet on the step.',
+      seconds: 6.6, still: 6, view: SIDE, pose: (t) => ({ ...letDown(t), brace: smooth(t / 0.8) }),
       marks: (rig, t) => (t > 1.9 && t < 3.3 ? [{ dot: V(WIDE, TOP, UPON), label: 'One foot still on', side: 1, dy: 30 }] : t > 5 ? [{ dot: outer(rig.F.AL.o, rig.F.AL.o.x + 0.04), label: 'Arms nearly straight', side: 1, dy: 0 }] : []),
     },
     {
@@ -73,11 +72,6 @@ export const lesson: Lesson = {
       title: 'Kicking or swinging', text: 'Don’t kick or swing to get over the bar. Keep your legs still and let your back and arms do the work.',
       seconds: 7.7, still: 5.6, view: SIDE, pose: kicking,
       badge: (t) => (t > 0.5 && t < 3.5 ? 'Mistake' : t > 3.7 ? 'Correct' : null), marks: (rig) => [legLine(rig.F)],
-    },
-    {
-      title: 'Get down', text: 'Put one foot back on the step, then the other. Let go only when you stand firmly. Then step down.',
-      seconds: 9.4, still: 4, view: { ...SIDE, az: 116, dist: 5.7, at: [0, 1.2, -0.3] }, pose: (t) => (t < 3.4 ? backOn(t) : t < 5.6 ? moving(LET_GO, t - 3.4, (s) => onStep(s), t < 3.6) : climb(9.4 - t)),
-      marks: (rig, t) => (t > 3 && t < 5.4 ? [{ dot: rig.F.FL.o.clone().setX(0.16), label: 'Both feet first', side: 1, dy: 20 }] : []),
     },
     {
       title: 'If you get stuck', text: 'If you get stuck, lower yourself slowly. If your grip slips, get your feet on the step at once. Hold on until you stand.',

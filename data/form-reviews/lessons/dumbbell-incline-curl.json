@@ -23,11 +23,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Rounds 1 and 2: the curl stopping halfway up. The reviewer found it both times.",
+      "what": "One of two recordings of the same steps. Rounds 1 and 2: the curl stopping halfway up. The reviewer found it both times. Round 3, after the lesson was shortened: the curl stopping halfway up, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -79,11 +79,25 @@
         "point": "The last line leaves out standing up and putting them down",
         "outcome": "changed",
         "how": "To your thighs, sit up, stand, set them down"
+      },
+      {
+        "id": "IC-10",
+        "severity": "Moderate",
+        "point": "It is not clear where the movement starts from",
+        "outcome": "changed",
+        "how": "Lie back with the weights on your thighs, in step 2"
+      },
+      {
+        "id": "IC-11",
+        "severity": "Moderate",
+        "point": "Nothing says what to do with a curl that cannot be finished",
+        "outcome": "changed",
+        "how": "Lower slowly and use less weight"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. IC-03 was about a recording with a planted fault, not the lesson. One part of IC-05 stayed open as a minor point that the reviewer said should not hold the lesson.",
-    "words": "98ba51da82719e4d247003b14b1ec20c951ff6c742fc8befb0810770654b35ba"
+    "reason": "The final lesson passes, with every point settled. IC-03 was about a recording with a planted fault, not the lesson. One part of IC-05 stayed open as a minor point that the reviewer said should not hold the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "aca504272f3533d98a72a139e9c0cc542223162a235e26132a767bfb53e60b15"
   },
   "nate": {
     "openToEveryone": null

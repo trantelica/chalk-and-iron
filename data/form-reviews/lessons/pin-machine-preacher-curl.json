@@ -27,11 +27,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the curl stopping halfway up, which was found.",
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the curl stopping halfway up, which was found. Round 3, after the lesson was shortened: the arms lifting off the pad, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -90,11 +90,18 @@
         "point": "The warning about sharp pain comes after the first rep",
         "outcome": "changed",
         "how": "It is in the step before"
+      },
+      {
+        "id": "PC-11",
+        "severity": "Moderate",
+        "point": "The end does not cover being stuck",
+        "outcome": "changed",
+        "how": "The last line covers both and stays up longer"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. PC-09 was about a recording with a planted fault, not the lesson.",
-    "words": "47d3c4ea19a195955a34431cd337c334e62dddc2b9131c447820cb766ff3bfcf"
+    "reason": "The final lesson passes, with every point settled. PC-09 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "c8238cdcf45ce2ff3d0987d82bf18eb4858a4bc0fab05c884e602847cf116c98"
   },
   "nate": {
     "openToEveryone": null

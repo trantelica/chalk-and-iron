@@ -23,11 +23,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the squeeze stopping before the legs are together, which was found.",
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the squeeze stopping before the legs are together, which was found. Round 3, after the lesson was shortened: the weights dropping back, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -79,11 +79,18 @@
         "point": "The warning about pain comes late",
         "outcome": "changed",
         "how": "It is in the step that sets the width, and again at the end"
+      },
+      {
+        "id": "AD-10",
+        "severity": "Moderate",
+        "point": "The end does not say how to get out",
+        "outcome": "changed",
+        "how": "Weights down, then close the pads with the lever"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. AD-08 was about a recording with a planted fault, not the lesson.",
-    "words": "7cd55a551ed344bbd0828b8e738b0fbc78d1c7c9832f7c201c145c3c7547ad1f"
+    "reason": "The final lesson passes, with every point settled. AD-08 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "64279216749b0709b33af06f65c9dadcd28deffc299d0f97380fb1a792c5a5db"
   },
   "nate": {
     "openToEveryone": null

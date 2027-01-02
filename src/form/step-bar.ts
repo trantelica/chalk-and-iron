@@ -22,7 +22,6 @@ const X = 0.11;
 // ---- the feet: each goes its own way, so a lesson can say which one moves
 type Foot = { ankle: Vector3; toe: Vector3; sole: Vector3 };
 const flat = (s: number, y: number, z: number): Foot => ({ ankle: V(s * X, y, z), toe: V(s * 0.12, 0, 1).normalize(), sole: V(0, 1, 0) });
-const onFloor = (s: number) => flat(s, 0.08, GROUND);
 export const onStep = (s: number) => flat(s, TOP + 0.08, UPON);
 export const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 /** From the floor (0) up over the back edge onto the step (1). */

@@ -5,9 +5,8 @@ import { smooth, type Lesson, type Mark } from '../lesson';
 import { BELL_FLOOR, along, bells, bodyOf, outer, withBells, type Body, type Keys } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as crusher } from '../lifts/dumbbell-skull-crusher';
-import { CLOSE, LIE_BACK, SET, SIT, STANDING, STANDS, carried, moving, sitUp, thighOf } from './dumbbell-bench-press';
+import { CLOSE, LIE_BACK, SET, STANDS, carried, moving, sitUp, thighOf } from './dumbbell-bench-press';
 
-const BENCH_TOP = 0.43;
 /** The rep itself, from arms straight (0) to the weights beside the head (1). */
 const rep = (d: number): Pose => withBells({ ...crusher.pose(d), at: { sat: V(0, 0, 0) } });
 const bodyAt = (d: number): Body => { const p = crusher.pose(d); return { ...bodyOf(p), thumb: p.arm.L.thumb!.clone() }; };
@@ -68,22 +67,12 @@ export const lesson: Lesson = {
   rests: { bells: BELL_FLOOR },
   steps: [
     {
-      title: 'Set up', text: 'Use a steady, flat bench. Clear the floor on both sides. Start light, and ask someone experienced to spot you.',
-      seconds: 7.2, still: 2, view: { ...ANGLE, dist: 4.3, at: [0, 0.8, -0.05] }, pose: () => moving([[0, STANDING], [1, STANDING]], 0, false),
-      marks: () => [{ dot: V(0.3, 0.745, 0.48), label: 'Light dumbbells', side: -1, dy: 90 }, { dot: V(0.145, BENCH_TOP, -0.55), label: 'Doesn’t wobble', side: 1, dy: -60 }],
-    },
-    {
-      title: 'Sit down', text: 'Sit at the end with one dumbbell on each thigh, near your knees. Wrap your thumbs around the handles.',
-      seconds: 6.8, still: 6.6, view: { ...ANGLE, dist: 4.1, at: [0, 0.74, 0] }, then: { view: { az: 62, el: 14, dist: 1.15, at: [0.235, 0.72, 0.32] }, from: 4.6 }, pose: (t) => moving(SIT, t, t > 2.2),
-      marks: (rig, t) => (t > 3.4 && t < 4.7 ? [{ dot: V(0.235, 0.61, 0.36), label: 'On your thighs', side: 1, dy: 66 }] : t > 5.6 ? [{ dot: rig.hands.L.root.position.clone().add(V(0.02, 0.02, 0.03)), label: 'Thumb around', side: 1, dy: -60 }] : []),
-    },
-    {
-      title: 'Lie back', text: 'Keep the dumbbells close to you. Lie back and lift your knees to help bring them with you.',
-      seconds: 5.8, still: 2, view: { ...SIDE, az: 78, el: 10, dist: 3.7, at: [0, 0.7, -0.05] }, pose: (t) => carried(moving(LIE_BACK, t), 1 - smooth((t - 1.5) / 1.1)),
+      title: 'Lie back', text: 'Clear both sides. Hold a dumbbell on each thigh, thumbs around. Lie back and lift your knees to bring them with you.',
+      seconds: 7.9, still: 2, view: { ...SIDE, az: 78, el: 10, dist: 3.7, at: [0, 0.7, -0.05] }, pose: (t) => carried(moving(LIE_BACK, t), 1 - smooth((t - 1.5) / 1.1)),
       marks: (rig, t) => (t > 0.9 && t < 2.3 ? [{ arrow: [outer(rig.F.SL.o, 0.3), outer(rig.F.SL.o, 0.3).add(V(0, 0.16, -0.03))] }] : []),
     },
     {
-      title: 'Press them up', text: 'Head, upper back and hips down, feet flat. Palms face each other. Press up, then tip your arms back a little.',
+      title: 'Press them up', text: 'Palms face each other. Press up, then tip your arms back a little, so your triceps stay working.',
       seconds: 7, still: 6, view: { az: 28, el: 24, dist: 3, at: [0, 0.74, -0.25] }, then: { view: SIDE, from: 2.4 }, pose: (t) => moving(UP, t),
       marks: (rig, t) => (t > 4 ? [{ line: [outer(rig.F.UL.o, 0.22), outer(rig.F.UL.o, 0.22).add(V(0, 0.6, 0))], dash: true }, { line: [outer(rig.F.UL.o, 0.22), outer(rig.F.WL.o, 0.22)], label: 'Tipped back a little', up: 34 }] : []),
     },
@@ -109,12 +98,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => [{ ring: outer(rig.F.AL.o, 0.24), r: 0.07 }, ...(t > 0.3 && t < 1.8 ? [{ arrow: [outer(rep(push(t)).arm.L.hand, 0.26), outer(rep(Math.max(0, push(t) - 0.45)).arm.L.hand, 0.26)] } as Mark] : [])],
     },
     {
-      title: 'Sit up safely', text: 'Bring the weights to your chest. Lift your knees to meet them, then rock forward with the weights on your thighs.',
-      seconds: 6.6, still: 2.4, view: { ...SIDE, az: 74, el: 10, dist: 3.7, at: [0, 0.7, -0.05] }, pose: (t) => sittingUp(0.3, TOP, t),
-      marks: (_rig, t) => onThighs(0.3, TOP, t - 0.3),
-    },
-    {
-      title: 'If you get stuck', text: 'Stuck, but still in control? Bring your elbows to your sides and the weights to your chest. Then sit up.',
+      title: 'Done or stuck', text: 'Bring your elbows to your sides and the weights to your chest. Lift your knees to meet them, then rock forward to sit up.',
       seconds: 7.9, still: 3.4, view: { ...SIDE, az: 74, el: 12, dist: 3.6, at: [0, 0.72, -0.12] }, pose: (t) => (t < 1.8 ? stuck(t) : t < GOT ? moving(RESCUE, t) : sittingUp(GOT - 1.1, CLOSE, t)),
       badge: (t) => (t > 0.7 && t < 1.9 ? 'Stuck' : null),
       marks: (rig, t) => (t > 1.9 && t < 3.3 ? [{ arrow: [outer(rig.F.AL.o, 0.32), outer(rig.F.AL.o, 0.32).add(V(0, -0.12, 0.12))] }] : onThighs(GOT - 1.1, CLOSE, t - GOT + 1.1)),
@@ -125,7 +109,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 1.2 ? [{ ring: at(rig.F.H, 0, 0.1, 0.02), r: 0.15, bad: true }, ...([1, -1] as const).flatMap((s): Mark[] => [{ dot: V(s * 0.6, 0.02, WIDE.hand.z), ...(s > 0 ? { label: 'Clear floor', side: -1 as const, dy: 30 } : {}) }])] : []),
     },
     {
-      title: 'Your turn', text: 'Start light. Stop with a rep or two left, or sooner if you feel pain.',
+      title: 'Your turn', text: 'Stop with a rep or two left, or sooner if you feel pain. Have someone spot you if you can.',
       seconds: once + 2.4, still: 2, view: ANGLE, pose: (t) => (t < once ? rep(momentAt(crusher, t).depth) : moving([[once + 0.2, TOP], [once + 1.6, CLOSE]], t)),
       caption: (t) => { if (t >= once) return 'Finished? To your chest, then sit up'; const p = crusher.phases[momentAt(crusher, t).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

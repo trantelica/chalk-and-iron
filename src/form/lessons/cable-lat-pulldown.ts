@@ -1,7 +1,7 @@
 import { Group, type Vector3 } from 'three';
 import { LEN, SIDES, V, at, both, lerp, skeleton, toeDir, type Pose, type Side } from '../figure';
 import { box, cyl, group, put } from '../gear';
-import { shifted, smooth, type Lesson, type Mark } from '../lesson';
+import { smooth, type Lesson, type Mark } from '../lesson';
 import { along, bodyOf, moving as move, outer, type Body, type Keys } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as pulldown, pulling } from '../lifts/cable-lat-pulldown';
@@ -23,7 +23,6 @@ const rep = (d: number, back = 0): Pose => { const p = pulling(d, back); p.at = 
 const foot = (s: number, u: number) => ({ ankle: V(s * lerp(0.31, 0.15, smooth((u - 0.45) / 0.55)), 0.08 + 0.035 * Math.sin(Math.PI * u), lerp(0.07, 0.385, smooth(u))), pole: V(s * lerp(0.4, 0.1, smooth(u)), smooth(u), lerp(1, 0.8, u)), toe: toeDir(s, lerp(20, 10, u)) });
 const LONG = { ...bodyOf(pulling(0)), feet: [0, 0] as [number, number] };
 const HOLDING: Body = { ...LONG, hip: [0.845, 0.03], lean: 0, neck: -14, hand: REST.clone().setX(HALF), elbow: V(0.5, -1, 0.1), girdle: V(0, 0.03, 0) };
-const CROUCHED: Body = { ...HOLDING, hip: [0.58, 0.38], lean: 42, neck: 6, hand: V(0.3, 0.42, 0.6), elbow: V(0.6, 0, -1), front: V(0, -0.2, 1), back: V(1, 0, 0), girdle: V(0, 0, 0) };
 const DOWN: Body = { ...HOLDING, neck: 0, hand: V(0.35, 0.79, 0.1), elbow: V(0.4, 0, -1), front: V(-0.1, 0, 1), back: V(1, 0, 0.1), girdle: V(0, 0, 0) };
 const RAISING: Body = { ...DOWN, neck: -6, hand: V(0.38, 1.36, 0.36), elbow: V(0.7, -1, -0.2), front: V(0, 0.3, 1), back: V(0.6, 0.6, -0.6) };
 const NEARLY: Body = { ...HOLDING, hand: V(HALF, REST.y - 0.06, 0.02) };
@@ -57,19 +56,6 @@ function sitting(t: number): Pose {
 // ---- choosing the weight first, crouched beside the stack: pin out, up to a light plate, all the way in
 /** The plate the pin is under for the whole lesson, the face of the stack, and how far out the pin comes. */
 const PIN = V(0, 0.52, 0.925);
-const PIN_OUT = 0.1;
-const BESIDE = 0.47;
-function choosing(t: number): Pose {
-  const [out, low] = along([[0.4, 0, 1], [1, 1, 1], [1.9, 1, 0], [2.2, 1, 0], [3.1, 0, 0]], t);
-  const pin = V(0, -0.1 * low, -PIN_OUT * out);
-  const away = V(0.07, -0.02, -0.12).multiplyScalar(smooth(part(t, 3.4, 4.3)));
-  const p = move([[0, CROUCHED], [1, CROUCHED]], 0, STANCE);
-  p.leg = both((s) => ({ ankle: V(s * 0.12, 0.08, 0.5), pole: V(s * 0.2, 0.2, 1), toe: toeDir(s, 12) }));
-  shifted(p, V(BESIDE, 0, 0));
-  Object.assign(p.arm.R, { hand: PIN.clone().add(pin).add(V(0, 0, -0.075)).add(away), pole: V(-0.2, -0.6, -1), front: V(-0.2, 0, 1), over: V(0, 1, 0), girdle: [0, 0, 0.02] });
-  p.at = { bar: REST.clone(), top: REST.clone(), sat: V(0, 0, 0), free: V(0, 0, 0), pin };
-  return p;
-}
 
 // ---- then the pad, both hands on top of it
 function setting(t: number): Pose {
@@ -97,8 +83,6 @@ const swinging = (t: number) => { const [d, back] = along([[0.4, 0, 0], [1.6, 1,
 /** Up again with the bar: it touches down on its stack, then the hands let go. */
 const letGo = (t: number) => { const p = moving(REACH, 3.5 - t, { L: 0, R: 0 }, t < 0.02); return p; };
 const putBack = (t: number) => (t < SAT ? sitting(SAT - t) : letGo(t - SAT - 0.5));
-const LOW = 3.4;
-const stuck = (t: number) => (t < LOW ? rep(along([[0.2, 0], [1.2, 0.55], [1.9, 0.5], [LOW - 0.2, 0], [LOW, 0]], t)[0]) : sitting(SAT - (t - LOW)));
 
 const once = repSeconds(pulldown);
 /** Said while the figure stands still only so that it can be looked at. */
@@ -139,32 +123,17 @@ export const lesson: Lesson = {
   rests: { hook: REST, roller: { y: 0.668, z: 0.29 } },
   steps: [
     {
-      title: 'Choose a light weight', text: 'Leave the weights resting. Push the pin all the way in, under a light plate.',
-      seconds: 5.6, still: 5, view: { az: 247, el: 14, dist: 1.9, at: [0.05, 0.58, 0.82] }, pose: choosing,
-      marks: (_rig, t) => (t > 3.1 ? [{ dot: PIN.clone().add(V(-0.02, 0, -0.03)), label: 'All the way in', side: 1, dy: -60 }] : []),
-    },
-    {
       title: 'Set the pad', text: 'Sit with your feet flat. Lower the pad until it is snug on your thighs, then lock it.',
-      seconds: 5.8, still: 5, view: FRONT, then: { view: { ...FRONT, dist: 3.4, at: [0, 0.8, 0.25] }, from: 1.6 }, pose: setting,
+      seconds: 6.5, still: 5, view: FRONT, then: { view: { ...FRONT, dist: 3.4, at: [0, 0.8, 0.25] }, from: 1.6 }, pose: setting,
       marks: (_rig, t) => (t > 3.4 ? [{ dot: V(0.12, 0.668, 0.47), label: 'Locked', side: -1, dy: -60 }, { dot: V(0.25, 0.64, 0.29), label: 'Snug on thighs', side: 1, dy: 80 }] : []),
     },
     {
-      title: 'Take the bar', text: 'Slide your knees out and stand up. Hold the bar a little wider than your shoulders, palms facing away, thumbs around.',
-      seconds: 6.8, still: 4.2, view: { ...ANGLE, az: 160, dist: 5.4, at: [0, 1.15, 0.1] }, then: { view: GRIP, from: 4.8 }, pose: reaching,
+      title: 'Take the bar', text: 'Stand up to take the bar, palms away, a little wider than your shoulders. Keep hold and sit with your knees under the pad.',
+      seconds: 7.8, still: 4.2, view: { ...ANGLE, az: 160, dist: 5.4, at: [0, 1.15, 0.1] }, then: { view: GRIP, from: 4.8 }, pose: reaching,
       marks: (_rig, t) => (t > 5.8 ? [{ dot: V(HALF - 0.03, REST.y - 0.01, REST.z + 0.02), label: 'Thumb around', side: 1, dy: 70 }] : t > 3.4 && t < 4.8 ? [{ dot: V(-HALF - 0.05, REST.y, REST.z) }, { dot: V(HALF + 0.05, REST.y, REST.z), label: 'Wider than shoulders', side: 1, dy: -34 }] : []),
     },
     {
-      title: 'Sit down with it', text: 'Hold on and sit at the back of the seat. Slide your knees under the pad, one at a time.',
-      seconds: 6.3, still: 5, view: { ...FRONT, az: 40, el: 14, dist: 4.4, at: [0, 1, 0.15] }, pose: (t) => sitting(t - 0.4),
-      marks: (rig, t) => (t > 4 ? [{ dot: outer(rig.F.SL.o, 0.2), label: 'Knees under the pad', side: 1, dy: 50 }] : []),
-    },
-    {
-      title: 'Get set', text: 'Feet flat, arms long. Lift your chest, lean back slightly and tighten your middle.',
-      seconds: 5, still: 3, view: SIDE, pose: (t) => ({ ...rep(0), brace: smooth((t - 0.6) / 1) }),
-      marks: (rig, t) => (t > 0.6 ? [trunk(rig.F), { dot: outer(at(rig.F.C, 0, 0.14, 0), 0.24), label: 'Lean back slightly', side: -1, dy: -64 }, { dot: rig.F.FL.o.clone().add(V(0.03, -0.05, 0.06)), label: 'Feet flat', side: 1, dy: 26 }] : []),
-    },
-    {
-      title: 'Shoulders first', text: 'Start every pull by drawing your shoulder blades down. Then keep going in one smooth pull.',
+      title: 'Shoulders first', text: 'Lean back slightly, chest up. Start every pull by drawing your shoulder blades down.',
       seconds: 5.4, still: 1.6, view: { az: 165, el: 6, dist: 3.4, at: [0, 1.3, 0] }, pose: shoulders,
       marks: (rig, t) => (t > 0.3 && t < 1.9 ? backs(rig.F, -0.11) : t > TOGETHER && t < 4.6 ? [...backs(rig.F, -0.11), ...elbows(rig.F, V(0, -0.15, 0))] : []),
     },
@@ -190,11 +159,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 2.9 && t < 4.6 ? [{ dot: V(0.15, 0.37, 0.98), label: 'Weights down first', side: 1, dy: 40 }] : []),
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Let the bar rise slowly, then stand up with it. Rest, and use less weight next time.',
-      seconds: 7.1, still: 1.8, view: { ...SIDE, az: 74 }, pose: stuck, badge: (t) => (t > 1 && t < 2.3 ? 'Stuck' : null),
-    },
-    {
-      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain in your shoulders, elbows or neck.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain in your shoulders, elbows or neck.',
       seconds: once * 2 + 0.6, still: 2, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(pulldown, t % once).depth : 0),
       caption: (t) => { if (t >= once * 2) return 'Finished? Keep hold and stand up'; const p = pulldown.phases[momentAt(pulldown, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

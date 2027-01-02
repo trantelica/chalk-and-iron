@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 3,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the trunk leaning back during the last reps. Round 2 had no planted fault, and the reviewer said the two recordings match.",
+      "what": "One of two recordings of the same steps. Round 1: the trunk leaning back during the last reps. Round 2 had no planted fault, and the reviewer said the two recordings match. Round 3, after the lesson was shortened: the handle stopping short of the stomach, which was found.",
       "found": true
     },
     "points": [
@@ -93,8 +94,8 @@
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. SR-09 was about a recording with a planted fault, not the lesson.",
-    "words": "69a3f924919d690a26ea320fa86c15603e31baec2d8a708563ed233a50874635"
+    "reason": "The final lesson passes, with every point settled. SR-09 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and raised no points about it.",
+    "words": "42eac7af2de2a766efe222e6321f38e786894e42af8fed18007f887f2bd807ad"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

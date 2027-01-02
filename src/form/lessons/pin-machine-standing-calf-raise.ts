@@ -2,11 +2,11 @@ import type { Vector3 } from 'three';
 import { SIDES, V, at, both, chestOf, lerp, rad, toeDir, type Frames, type Leg, type Pose } from '../figure';
 import { overBall } from '../calves';
 import { box, cyl, group, put } from '../gear';
-import { shifted, smooth, type Lesson, type Mark } from '../lesson';
+import { shifted, type Lesson, type Mark } from '../lesson';
 import { along, flow, outer } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { BALL_Z, STEP, lift as raise } from '../lifts/pin-machine-standing-calf-raise';
-import { choosing, faced, pinned } from '../weight-pin';
+import { faced, pinned } from '../weight-pin';
 
 const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 const BOTTOM = raise.pose(0);
@@ -60,8 +60,6 @@ const CROUCH = RESTS + 0.035;
 const CROUCHED = carrying(0, CROUCH);
 
 // ---- first the pin, crouched behind the stack, clear of the cable
-const PIN = V(0, 0.52, 0.775);
-const picking = (t: number): Pose => { const p = choosing(t, PIN, -1); p.at = { ...p.at, yoke: LOOSE.clone(), sat: V(0, 0, 0), free: V(0, 0, 0), pads: V(0, PADS_UP, 0) }; return p; };
 // ---- then the pads, standing at the side: pull the lock out, bring them down, let it snap in, lean on them
 /** How far above their place the pads start, and how far the lock comes out. */
 const PADS_UP = 0.08;
@@ -99,14 +97,12 @@ function entering(t: number): Pose {
 const standing = (t: number) => { const [sink] = along([[1.4, CROUCH], [3.6, 0]], t); return carrying(0, sink); };
 const lowering = (t: number) => carrying(along([[0.4, 0], [2.9, DEEP]], t)[0]);
 const raising = (t: number) => carrying(along([[0.5, DEEP], [2.1, HIGH]], t)[0]);
-const down = (t: number) => carrying(along([[0.4, HIGH], [3, DEEP]], t)[0]);
 /** Bending the knees and pushing with them, once; then a clean rep. */
 const KNEES = 0.085;
 const cheating = (t: number) => { const [heel, sink] = along([[0.2, DEEP, 0], [1.1, DEEP, KNEES], [1.5, DEEP, KNEES], [2.3, 16, 0], [2.6, 16, 0], [3.5, DEEP, 0], [3.8, DEEP, 0], [5.2, HIGH, 0], [5.6, HIGH, 0], [7.9, DEEP, 0]], t); return carrying(heel, sink); };
 /** Heels level, knees bent until the weights rest, then off the block one foot at a time. */
 const SET = 2.6;
 const leaving = (t: number) => { if (t < SET) { const [heel, sink] = along([[0.2, DEEP, 0], [0.9, 0, 0], [SET - 0.2, 0, CROUCH]], t); return carrying(heel, sink); } return entering(ENTERED - (t - SET)); };
-const stuck = (t: number) => { const [heel, sink] = along([[0.2, DEEP, 0], [1.2, 12, 0], [2.1, 10, 0], [3.2, DEEP, 0], [3.6, DEEP, 0], [4.2, 0, 0], [5.6, 0, CROUCH]], t); return carrying(heel, sink); };
 
 const once = repSeconds(raise);
 /** One rep, then the weights down. */
@@ -153,23 +149,13 @@ export const lesson: Lesson = {
   rests: { pads: { y: REST.y, grip: GRIP, block: { top: STEP, back: BALL_Z + 0.003 - BACK, half: 0.31 } } },
   steps: [
     {
-      title: 'Choose a light weight', text: 'Start light. Push the pin all the way in, under a light plate.',
-      seconds: 5.2, still: 4.6, view: { az: 67, el: 14, dist: 2.3, at: [-0.05, 0.62, PIN.z + 0.12] }, pose: picking,
-      marks: (_rig, t) => (t > 3.1 ? [{ dot: PIN.clone().add(V(0.02, 0, 0.03)), label: 'All the way in', side: 1, dy: -60 }] : []),
-    },
-    {
-      title: 'Set the pads', text: 'Set the pads so that you bend your knees to get under them. Lock them, then push down to check.',
-      seconds: 6.4, still: 4, view: { az: 163, el: 17, dist: 2.7, at: [0.12, 1.45, 0.3] }, pose: setting,
+      title: 'Set the pads', text: 'Weight pin all the way in. Set the pads so you bend your knees to get under. Lock them, then push down to check.',
+      seconds: 8.6, still: 4, view: { az: 163, el: 17, dist: 2.7, at: [0.12, 1.45, 0.3] }, pose: setting,
       marks: (_rig, t) => (t > 3.5 ? [{ dot: LOOSE.clone().add(LOCK), label: 'Locked', side: 1, dy: -70 }] : t > 1.2 && t < 2.9 ? [{ arrow: [LOOSE.clone().add(V(0.15, 0.3, 0.05)), LOOSE.clone().add(V(0.15, 0.16, 0.05))] }] : []),
     },
     {
-      title: 'Get under', text: 'Hold the handles. Step onto the block one foot at a time, knees bent, until your shoulders are under the pads.',
-      seconds: 7, still: 4.9, view: ANGLE, pose: (t) => entering(t - 0.4),
-    },
-    {
-      title: 'Place your feet', text: 'Balls of your feet on the block, heels free. Feet hip width apart, toes forward.',
-      seconds: 5.2, still: 3, view: { ...CLOSE, el: 16 }, pose: () => carrying(0, CROUCH),
-      marks: (rig, t) => (t > 0.6 ? [EDGE, { dot: at(rig.F.FL, 0.045, -0.05, 0.1), label: 'Ball on the block', side: -1, dy: -56 }, { dot: at(rig.F.FL, 0.03, -0.04, -0.06), label: 'Heel free', side: 1, dy: 40 }] : []),
+      title: 'Get under', text: 'Hold the handles. Balls of your feet on the block, heels free. Bend your knees to get your shoulders under the pads.',
+      seconds: 7.6, still: 4.9, view: ANGLE, pose: (t) => entering(t - 0.4),
     },
     {
       title: 'Stand up', text: 'Pads on your shoulders, clear of your neck. Stand tall to lift the weight. Keep your knees almost straight and still.',
@@ -187,27 +173,18 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t < 2.4 ? [EDGE, ...(t > 0.3 && t < 2 ? heels(rig.F, 0.11) : [])] : t > 3.4 ? SIDES.map(([k]): Mark => ({ line: [at(rig.F[`S${k}`], 0, 0.12, -0.06), at(rig.F[`F${k}`], 0, 0, -0.06), at(rig.F[`F${k}`], 0, -0.05, 0.1)] })) : []),
     },
     {
-      title: 'Lower again', text: 'Breathe in and lower slowly. Don’t drop or bounce at the bottom.',
-      seconds: 5, still: 2, view: SIDE, pose: down,
-      marks: (rig, t) => (t > 0.3 && t < 2.8 ? heels(rig.F, -0.13) : []),
-    },
-    {
       title: 'Using your knees', text: 'Don’t bend your knees and push with your legs. Keep them almost straight and still. If you can’t, use less weight.',
       seconds: 8.1, still: 1.3, view: SIDE, pose: cheating,
       badge: (t) => (t > 0.3 && t < 3.2 ? 'Mistake' : t > 3.6 ? 'Correct' : null),
       marks: (rig, t) => [{ line: [outer(rig.F.P.o, 0.26), outer(rig.F.SL.o, 0.26), outer(rig.F.FL.o, 0.26)] }, { ring: outer(rig.F.SL.o, 0.26), r: 0.07, bad: t < 3.2 }],
     },
     {
-      title: 'Get out', text: 'Bend your knees until the weights rest. Step down backward, one foot at a time. Let go last.',
+      title: 'Get out', text: 'Done or stuck? Bend your knees until the weights rest. Step down backward, one foot at a time, and let go last.',
       seconds: 7.8, still: 2.4, view: ANGLE, pose: leaving,
       marks: (_rig, t) => (t > 1.8 && t < 3.6 ? [{ dot: V(-0.15, 0.37, 0.72), label: 'Weights down first', side: 1, dy: 44 }] : []),
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Lower your heels, then bend your knees until the weights rest. Use less weight next time.',
-      seconds: 6.4, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1 && t < 2.4 ? 'Stuck' : null),
-    },
-    {
-      title: 'Your turn', text: 'Slow, even reps, no bouncing. Stop if you feel pain in your heel or the back of your ankle.',
+      title: 'Your turn', text: 'Follow along at this pace, with no bouncing. Stop if you feel pain in your heel or the back of your ankle.',
       seconds: once + 2.7, still: 1.5, view: ANGLE, pose: turn,
       caption: (t) => { if (t >= once) return 'Finished? Bend your knees'; const p = raise.phases[momentAt(raise, t).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

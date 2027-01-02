@@ -1,6 +1,6 @@
-import { LEN, SIDES, V, at, both, skeleton, lerp, rad, toeDir, type Leg, type Pose } from '../figure';
+import { V, both, skeleton, lerp, rad, toeDir, type Leg, type Pose } from '../figure';
 import { box, group } from '../gear';
-import { smooth, type Lesson, type Mark } from '../lesson';
+import { smooth, type Lesson } from '../lesson';
 import { BELL_FLOOR, along, bells, hangingArms, outer, reachTo, swung, withBells } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as squat } from '../lifts/dumbbell-bulgarian-split-squat';
@@ -56,15 +56,6 @@ function stepOut(t: number): Pose {
 }
 /** The back foot up (1) or down (0), standing on the front one. */
 const up = (u: number) => body({ hip: [lerp(STAND.y, STOOD.hip.y, u), lerp(STAND.z, STOOD.hip.z, u)], lean: lerp(3, STOOD.pelvis, u) + 5 * Math.sin(Math.PI * u), back: u });
-/** Up on the bench, a sway to the side, the back foot down to catch it, then up again and steady. */
-function wobble(t: number): Pose {
-  const b = up(along([[0.2, 0], [2.2, 1], [3, 1], [4.4, 0], [5, 0], [6.8, 1]], t)[0]);
-  const p = loaded(b);
-  const by = V(-0.05 * along([[2.1, 0], [2.7, -0.7], [3.4, 1], [4.4, 0]], t)[0], 0, 0);
-  p.hip.add(by);
-  for (const [k] of SIDES) p.arm[k].hand.add(by);
-  return { ...withBells(p), brace: smooth((t - 6.2) / 0.8) };
-}
 /** The way down to the floor and back up, both feet down. */
 const bent = (u: number) => body({ hip: [lerp(STAND.y, 0.415, u), lerp(STAND.z, -0.2, u)], lean: lerp(3, 65, u), right: BESIDE });
 /** Bend down, take hold, stand up. `hold` is when the hands close. */
@@ -80,7 +71,6 @@ function reaching(b: ReturnType<typeof body>, u: number, x = 0.275): Pose['arm']
   const w = smooth((u - 0.4) / 0.6);
   return both((s, k) => ({ ...hang[k], hand: swung(b, s, hang[k].hand, LEFT_ON_FLOOR.clone().setX(s * LEFT_ON_FLOOR.x), w, reachOf(bent(1))) }));
 }
-const putDown = (t: number): Pose => { const p = pickUp(Math.max(0, 3.9 - t)); return p; };
 
 /** The front knee falls in toward the other leg, or stays over the toes. */
 function kneeIn(d: number, much: number): Pose {
@@ -144,8 +134,8 @@ export const lesson: Lesson = {
   rests: { bells: BELL_FLOOR },
   steps: [
     {
-      title: 'Set up', text: 'Use a steady bench, knee height or lower. Put two light dumbbells one long step ahead.',
-      seconds: 5.8, still: 3, view: ANGLE, pose: () => stepOut(0),
+      title: 'Set up', text: 'Use a steady bench, knee height or lower. Put two dumbbells one long step ahead, where you’ll stand.',
+      seconds: 6.6, still: 3, view: ANGLE, pose: () => stepOut(0),
       marks: () => [{ dot: V(0.45, BENCH, -0.6), label: 'Can’t slide', side: 1, dy: -60 }, { dot: LEFT_ON_FLOOR.clone().add(V(0, 0.05, 0.1)), label: 'Dumbbells wait here', side: -1, dy: 50 }],
     },
     {
@@ -164,13 +154,8 @@ export const lesson: Lesson = {
       marks: () => [{ dot: V(0.12, 0.05, FRONT.z - 0.07), label: 'Heel down', side: 1, dy: 50 }],
     },
     {
-      title: 'Pick them up', text: 'Bring your back foot down first. Bend your hips and knees, take both dumbbells and stand up.',
-      seconds: 7, still: 5, view: { ...ANGLE, az: 64 }, pose: (t) => (t < 2.2 ? empty(up(1 - along([[0.1, 0], [2.1, 1]], t)[0])) : pickUp(t - 2.2)),
-    },
-    {
-      title: 'Get set', text: 'Back foot up again. Stand tall, middle tight. If you wobble, step your back foot down and start over.',
-      seconds: 7.2, still: 2.4, view: { ...ANGLE, az: 72 }, pose: wobble,
-      marks: (_rig, t) => (t > 3.9 && t < 5.3 ? [{ dot: V(-0.1, 0.02, BESIDE), label: 'Step down', side: -1, dy: 40 }] : []),
+      title: 'Pick them up', text: 'Bring your back foot down first. Bend down, take both dumbbells and stand up. Then put your back foot up again.',
+      seconds: 7.4, still: 4.9, view: { ...ANGLE, az: 64 }, pose: (t) => (t < 1.7 ? empty(up(1 - along([[0.1, 0], [1.6, 1]], t)[0])) : t < 5.4 ? pickUp(t - 1.7) : loaded(up(along([[5.5, 0], [7, 1]], t)[0]))),
     },
     {
       title: 'Lower', text: 'Breathe in and lower slowly. Lean forward a little. Go only as low as you can control.',
@@ -189,17 +174,13 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 0.3 && t < 2.2 ? [{ arrow: [outer(rig.F.TL.o, 0.2), outer(rig.F.TL.o, 0.2).add(V(0, 0.16, 0.03))] }, { arrow: [V(0.2, 0.1, FRONT.z + 0.04), V(0.2, 0.012, FRONT.z + 0.04)] }] : []),
     },
     {
-      title: 'Step out', text: 'Stand steady first. Bring your back foot to the floor, then set the dumbbells down.',
-      seconds: 7, still: 3, view: { ...ANGLE, az: 64 }, pose: (t) => (t < 2.6 ? loaded(up(1 - along([[0.4, 0], [2.5, 1]], t)[0])) : putDown(t - 2.6)),
-    },
-    {
       title: 'If you get stuck', text: 'Lower your back knee to the floor. Set both dumbbells down. Bring your back foot off the bench, then get up.',
       seconds: 8.6, still: 4.9, view: { ...ANGLE, az: 66, dist: 3.9, at: [0, 0.6, -0.12] }, pose: giveUp,
       badge: (t) => (t > 0.7 && t < 1.8 ? 'Stuck' : null),
       marks: (rig, t) => (t > 3.6 && t < 5.2 ? [{ dot: rig.F.SR.o.clone().add(V(0.02, -0.03, 0.02)), label: 'Knee down', side: 1, dy: 44 }] : []),
     },
     {
-      title: 'Your turn', text: 'Finish your reps, then switch legs. Stop if you feel pain.',
+      title: 'Your turn', text: 'Done? Put your back foot down, then the weights, and switch legs. Stop if you feel pain.',
       seconds: once + 1.3, still: 2, view: ANGLE, pose: (t) => rep(t < once ? momentAt(squat, t).depth : 0),
       // The short stop at the bottom is part of the way down: its own words would be gone before they are read.
       caption: (t) => { const i = t < once ? momentAt(squat, t).phase : 0; const p = squat.phases[squat.phases[i].caption === 'Hold' ? i - 1 : i]; return `${p.caption}: ${p.cue.toLowerCase()}`; },

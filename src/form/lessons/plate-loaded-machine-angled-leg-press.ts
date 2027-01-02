@@ -86,8 +86,6 @@ function putBack(t: number): Pose {
   const [hands, lock, d] = along([[0.3, 0, 0, 0], [1.1, 1, 0, 0], [2.3, 1, 1, 0], [2.6, 1, 1, 0], [4.1, 1, 1, HUNG], [5, 0, 1, HUNG]], t);
   return on({ d, lock, hands });
 }
-/** Feet down, then up off the pad. */
-const getOut = (t: number): Pose => (t < 3.6 ? stepping(3.4 - t + 0.2, HUNG) : seated(along([[3.7, LEAN], [5.2, UPRIGHT]], t)[0]));
 /** Partway up, stuck, down onto the stops, feet off the bottom of the plate. */
 const failing = (t: number): Pose => (t < 3.2 ? on({ d: along([[0.1, 1], [1, 0.72], [1.7, 0.72], [3.1, CAUGHT]], t)[0], lock: 0 }) : stepping(3.4 - (t - 3.8), CAUGHT));
 
@@ -153,12 +151,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => { const at0 = settingStops(t).at!.stops; return onBoth((s) => onRail(s, LOW + (s > 0 ? at0.x : at0.y), 0.1), t > 3 ? 'Same height, locked' : 'Safety stops', 56); },
     },
     {
-      title: 'Lie back', text: 'Rest your head, back and hips on the pads. Hold the handles. Tighten your middle.',
-      seconds: 5, still: 4, view: SIDE, pose: (t) => ({ ...seated(along([[0.5, UPRIGHT], [2.4, LEAN]], t)[0]), brace: smooth((t - 3) / 1) }),
-      marks: (rig, t) => (t > 2.4 ? [seatLine(rig.F)] : []),
-    },
-    {
-      title: 'Feet on the plate', text: 'Put one foot up, then the other. Place them flat near the middle, shoulder width apart.',
+      title: 'Feet on the plate', text: 'Rest back and tighten your middle. Place both feet flat near the center, shoulder width apart.',
       seconds: 5.4, still: 4.6, view: { ...SIDE, az: 112, el: 14 }, then: { view: { az: 168, el: 34, dist: 3, at: [0, 0.86, 0.1] }, from: 3 }, pose: (t) => stepping(t - 0.3, HUNG),
     },
     {
@@ -186,13 +179,9 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 0.3 && t < 2.2 ? [{ arrow: [V(0.2, 0, 0), UP.clone().multiplyScalar(0.18).setX(0.2)].map((v) => v.add(plateAt(up(t)))) as [Vector3, Vector3] }] : t > 2.3 ? [legLine(rig.F)] : []),
     },
     {
-      title: 'Lock it', text: 'After your last rep, lock both catches. Lower the sled slowly onto them. Check that both sides hold.',
-      seconds: 6.6, still: 4.6, view: WORKING, pose: putBack,
+      title: 'Lock it', text: 'After your last rep, lock both catches. Lower the sled slowly onto them. Take your feet off only when both hold.',
+      seconds: 7.6, still: 4.6, view: WORKING, pose: putBack,
       marks: (_rig, t) => (t > 1.2 ? [onCatch(putBack(t).at!.catch.x, t > 4 ? 'Both holding' : 'Lock both'), ...(t > 4 ? [{ dot: pin(-1, 1) }] : [])] : []),
-    },
-    {
-      title: 'Get out', text: 'Only then take your feet off, one at a time. Sit up, then step out to the side.',
-      seconds: 5.8, still: 2, view: { ...SIDE, az: 112, el: 14 }, pose: getOut,
     },
     {
       title: 'If you get stuck', text: 'Lower slowly onto both safety stops. Once they hold, take your feet off. If you can’t get out, call for help.',
@@ -201,7 +190,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 2.9 && t < 5 ? onBoth((s) => onRail(s, LOW + 0.03, 0.1), 'On the stops', 56) : []),
     },
     {
-      title: 'Your turn', text: 'Start light and go slowly. Stop if you feel pain in your knees or back.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain in your knees or back.',
       seconds: once + 1.4, still: 1.8, view: press.view, pose: (t) => on({ d: t < once ? momentAt(press, t).depth : 0, lock: 0 }),
       caption: (t) => { if (t >= once) return 'Finished? Lock both catches'; const i = momentAt(press, t).phase; const p = press.phases[press.phases[i].caption === 'Hold' ? i - 1 : i]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

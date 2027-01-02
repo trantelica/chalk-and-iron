@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-30"
+      "2026-12-30",
+      "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the front heel rising. Round 2: the dumbbells swinging forward. Round 3: chance put no fault in either, and the reviewer reported none",
+      "what": "One of two recordings of the same steps. Round 1: the front heel rising. Round 2: the dumbbells swinging forward. Round 3: chance put no fault in either, and the reviewer reported none. Round 4, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 5: the front heel lifting, which was found.",
       "found": true
     },
     "points": [
@@ -97,11 +98,25 @@
         "point": "The near dumbbell hides the back foot",
         "outcome": "changed",
         "how": "Seen from further to the side"
+      },
+      {
+        "id": "SS-12",
+        "severity": "Major",
+        "point": "The dumbbells appear in the hands while one foot is on the bench",
+        "outcome": "changed",
+        "how": "A short step is back: back foot down, pick both up, back foot up again"
+      },
+      {
+        "id": "SS-13",
+        "severity": "Moderate",
+        "point": "The normal way to finish is missing",
+        "outcome": "changed",
+        "how": "It is in the last line"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every Critical and Major point settled. SS-01 and SS-11 were about recordings with a planted fault, not the lesson.",
-    "words": "d48fc8db2877f5ba2796033b7437d82043160f971f8471cd46a6eb94fd65ff9b"
+    "reason": "The final lesson passes, with every Critical and Major point settled. SS-01 and SS-11 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and round 5 at the answers to its points.",
+    "words": "5ca94169c021f6c0f7d2673ee19643fea3d90e445b04499f043f2dd1595a6684"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

@@ -22,13 +22,14 @@
     "model": "6.3 Astra Medium",
     "dates": [
       "2026-12-29",
-      "2026-12-30"
+      "2026-12-30",
+      "2027-01-01"
     ],
-    "rounds": 4,
+    "rounds": 6,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the bar let go short of the rack. Round 2: the knees dip to start the press. Rounds 3 and 4: the finish in front of the shoulders",
+      "what": "One of two recordings of the same steps. Round 1: the bar let go short of the rack. Round 2: the knees dip to start the press. Rounds 3 and 4: the finish in front of the shoulders. Round 5, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 6 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -129,11 +130,25 @@
         "point": "Press has four sentences, against the two or three agreed",
         "outcome": "changed",
         "how": "Three, with every cue kept, and the checks now count them"
+      },
+      {
+        "id": "OP-19",
+        "severity": "Major",
+        "point": "Nothing says what to do when a press stalls",
+        "outcome": "changed",
+        "how": "The lowering step says to do the same, then rack it"
+      },
+      {
+        "id": "OP-20",
+        "severity": "Minor",
+        "point": "Where the feet go is missing",
+        "outcome": "changed",
+        "how": "Hip width apart, in the step that takes the bar out"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every Critical and Major point settled. OP-01, OP-12, OP-16 and OP-18 were about recordings with a planted fault, not the lesson.",
-    "words": "735aa2f94174b111cd26ff65010b6dc1f8e0694c291188d3341d8e366cf1ce8f"
+    "reason": "The final lesson passes, with every Critical and Major point settled. OP-01, OP-12, OP-16 and OP-18 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 5 looked at the shorter lesson and round 6 at the answers to its points.",
+    "words": "273d3c5342711a5c8ed53454d0584708c3ae5ac563cc5ceb18ee95fda28816b6"
   },
   "nate": {
     "openToEveryone": "2026-12-30"

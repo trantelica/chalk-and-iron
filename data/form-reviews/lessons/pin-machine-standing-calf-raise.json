@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: stepping out with the weights still up. Round 2: heels that stop halfway up.",
+      "what": "One of two recordings of the same steps. Round 1: stepping out with the weights still up. Round 2: heels that stop halfway up. Round 3, after the lesson was shortened: heels that stop halfway up, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -97,11 +98,25 @@
         "point": "The last line fills the width of the picture",
         "outcome": "changed",
         "how": "Finished? Bend your knees"
+      },
+      {
+        "id": "CR-12",
+        "severity": "Moderate",
+        "point": "Nothing says to push the weight pin all the way in",
+        "outcome": "changed",
+        "how": "It is the first line of step 1"
+      },
+      {
+        "id": "CR-13",
+        "severity": "Minor",
+        "point": "The way out covers being done but not being stuck",
+        "outcome": "changed",
+        "how": "It covers both"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. CR-01 and CR-11 were about recordings with a planted fault, not the lesson.",
-    "words": "20107a1c3adad5d8b97a350a59a171f28f035728b1216de03997c4efe7558a28"
+    "reason": "The final lesson passes, with every point settled. CR-01 and CR-11 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "798e238da7a48f27ad1ccfe2140c4ca7c2a7e42a5c072483950b082b7ea56c10"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

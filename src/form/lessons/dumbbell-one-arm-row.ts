@@ -1,7 +1,7 @@
 import { Matrix4, Quaternion, type Vector3 } from 'three';
-import { LEN, V, at, lerp, pitched, rad, skeleton, toeDir, type Frames, type Leg, type Pose } from '../figure';
+import { LEN, V, at, pitched, rad, skeleton, toeDir, type Frames, type Leg, type Pose } from '../figure';
 import { smooth, type Lesson, type Mark } from '../lesson';
-import { BELL_FLOOR, along, flow, outer } from '../lesson-kit';
+import { BELL_FLOOR, along, flow } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as row } from '../lifts/dumbbell-one-arm-row';
 
@@ -18,7 +18,6 @@ const HANG = row.pose(0);
 const ON_FLOOR = V(-0.52, BELL_FLOOR, 0.08);
 interface Key { hip: Vector3; lean: number; head: number; left: Vector3; leftPole: Vector3; /** The left hand hangs (0) or lies flat (1). */ flat: number; right: Vector3; rightPole: Vector3; girdle: Vector3 }
 const PLANTED = HANG.arm.L.hand;
-const STOOD: Key = { hip: V(-0.255, 0.911, -0.1), lean: -1, head: 0, left: V(0.01, 0.84, -0.06), leftPole: V(0.4, 0, -1), flat: 0, right: V(-0.545, 0.775, -0.06), rightPole: V(-0.4, 0, -1), girdle: V(0, 0, 0) };
 const LOW: Key = { hip: V(-0.25, 0.462, -0.37), lean: 67, head: 40, left: PLANTED, leftPole: V(0.2, 0.2, -1), flat: 1, right: ON_FLOOR, rightPole: V(-0.5, 0, -1), girdle: V(0, 0, 0) };
 const BENT: Key = { hip: V(-0.18, 0.853, -0.09), lean: 77, head: 66, left: PLANTED, leftPole: V(0.35, 0, -1), flat: 1, right: V(-0.385, 0.375, 0.36), rightPole: V(-0.3, 0, -1), girdle: V(0.006, 0.01, 0.015) };
 const KNELT: Key = { hip: HANG.hip, lean: HANG.pelvis, head: HANG.head, left: PLANTED, leftPole: HANG.arm.L.pole!, flat: 1, right: HANG.arm.R.hand, rightPole: V(-0.3, 0, -1), girdle: V(...HANG.arm.R.girdle!) };
@@ -42,19 +41,6 @@ function lifter(keys: [number, Key][], t: number, leg: (hip: Vector3) => Pose['l
   return p;
 }
 const both = (): Pose['leg'] => ({ L: planted(1, LEFT_FOOT), R: planted(-1, RIGHT_FOOT) });
-const TAKES = 3.3;
-/** Down with one hand on the bench; the other closes on the dumbbell at 3.3 seconds. */
-function reaching(t: number): Pose {
-  const p = lifter([[0.3, STOOD], [2.9, LOW]], t, both, t >= TAKES);
-  // The arm swings down about its shoulder, so it never has to stretch.
-  const [from, to, now] = [STOOD, LOW, null].map((k) => skeleton(k ? lifter([[0, k], [1, k]], 0, both, true) : p).UR.o);
-  const [a, b] = [STOOD.right.clone().sub(from), LOW.right.clone().sub(to)];
-  const w = smooth(part(t, 0.3, 2.9));
-  // It opens on the way down, closes round the handle, and is loose again once it lets go.
-  p.arm.R.loose = t >= TAKES ? 0 : along([[0.3, 0.5], [1.2, 0.5], [2.2, 1], [2.95, 1], [TAKES, 0]], t)[0];
-  if (w < 1) p.arm.R.hand = a.clone().normalize().lerp(b.clone().normalize(), w).normalize().multiplyScalar(lerp(a.length(), b.length(), w)).add(now);
-  return p;
-}
 const lifting = (t: number) => lifter([[0.4, LOW], [2.7, BENT]], t, both, true);
 
 // ---- the near knee: up in front, over the edge of the bench, then down onto it
@@ -95,26 +81,14 @@ function twisted(d: number, twist: number): Pose {
   return withBell(p);
 }
 const heaving = (t: number) => { const [d, twist] = along([[0.2, 0, 0], [1.4, 0.85, 38], [2, 0.85, 38], [3.3, 0, 0], [3.6, 0, 0], [4.9, 1, 0], [5.3, 1, 0], [7.5, 0, 0]], t); return twisted(d, twist); };
-const OFF = 3.2;
-const SET_DOWN = 5.1;
-/** Knee off, then down to the floor with the free hand still on the bench. */
-const leaving = (t: number) => (t < OFF ? mounting(MOUNTED - t * ((MOUNTED - 0.3) / OFF)) : t < SET_DOWN ? lifting(2.7 - (t - OFF) * 1.22) : reaching(TAKES + 0.15 - (t - SET_DOWN) * 1.3));
-const LOWERED = 2.5;
-/** Stops once the open hand is clear of the dumbbell on the floor. */
-const CLEAR = 6.1;
-const stuck = (t: number) => (t < LOWERED ? rep(along([[0, 0], [0.9, 0.55], [1.5, 0.5], [LOWERED - 0.1, 0], [LOWERED, 0]], t)[0]) : leaving(Math.min(CLEAR, (t - LOWERED) * 1.3)));
 
 const once = repSeconds(row);
 /** Said while the figure stands still only so that it can be looked at. */
 const PAUSED = 'Paused to show you';
 const ANGLE: View = { az: 232, el: 18, dist: 3.9, at: [-0.08, 0.72, 0.1] };
-/** From in front and to the side, where the hand on the bench and the dumbbell both show. */
-const BEFORE: View = { az: 318, el: 16, dist: 4.2, at: [-0.12, 0.78, 0.05] };
 const CLOSER: View = { ...row.view };
 const SIDE: View = { az: 270, el: 8, dist: 3.4, at: [0, 0.72, 0.14] };
 const FRONT: View = { az: 336, el: 12, dist: 3.5, at: [-0.02, 0.68, 0.2] };
-/** Along the back, from the hips to the base of the neck, on the side that is seen. */
-const back = (F: Frames): Mark => ({ line: [at(F.P, 0, 0.0, -0.15), at(F.C, 0, 0.03, -0.14), at(F.C, 0, 0.26, -0.13)] });
 const across = (F: Frames): Mark => ({ line: [at(F.C, 0.24, 0.2, -0.13), at(F.C, -0.24, 0.2, -0.13)] });
 
 export const lesson: Lesson = {
@@ -126,29 +100,9 @@ export const lesson: Lesson = {
   rests: { bells: BELL_FLOOR },
   steps: [
     {
-      title: 'Set up', text: 'Use a steady, flat bench. Stand beside it with a light dumbbell on the floor, outside your far foot.',
-      seconds: 6.9, still: 3, view: BEFORE, pose: () => reaching(0),
-      marks: (_rig, t) => (t > 0.6 ? [{ dot: ON_FLOOR.clone().add(V(0, 0.05, 0)), label: 'Outside your far foot', side: 1, dy: 34 }] : []),
-    },
-    {
-      title: 'Pick it up', text: 'Bend your hips and knees, back flat. Put your near hand on the bench. Take the dumbbell in the other, thumb around.',
-      seconds: 7.2, still: 4.4, view: BEFORE, then: { view: { ...BEFORE, dist: 3.1, at: [-0.12, 0.48, 0.1] }, from: 1.6 }, pose: (t) => reaching(t - 0.4),
-      marks: (_rig, t) => (t > 3.8 ? [{ dot: PLANTED.clone().add(V(0, 0.03, 0.03)), label: 'Near hand', side: -1, dy: -64 }] : []),
-    },
-    {
-      title: 'Lift the dumbbell', text: 'Push through your feet and lift with your legs. Stay bent over, back flat, palm facing in.',
-      seconds: 5.2, still: 3.4, view: { ...BEFORE, az: 285, dist: 3.5, at: [-0.1, 0.6, 0.1] }, pose: lifting,
-      marks: (rig, t) => (t > 0.3 && t < 2.6 ? [{ arrow: [outer(rig.F.P.o, rig.F.P.o.x - 0.2), outer(rig.F.P.o, rig.F.P.o.x - 0.2).add(V(0, 0.17, 0))] }] : t > 2.9 ? [back(rig.F)] : []),
-    },
-    {
-      title: 'Knee on the bench', text: 'Bring your near knee onto the bench, under your hip. Set your other foot flat, out to the side.',
-      seconds: 6.4, still: 5.6, view: { ...ANGLE, az: 206, el: 24 }, pose: mounting,
+      title: 'Knee on the bench', text: 'Near knee and hand on the bench, hand under your shoulder. Other foot flat, out to the side. Keep your back flat.',
+      seconds: 8.3, still: 5.6, view: { ...ANGLE, az: 206, el: 24 }, pose: mounting,
       marks: (rig, t) => (t > 4.8 ? [{ dot: rig.F.SL.o.clone().add(V(0, 0.03, -0.03)), label: 'Under your hip', side: 1, dy: -50 }, { dot: rig.F.FR.o.clone(), label: 'Foot flat', side: -1, dy: 30 }] : []),
-    },
-    {
-      title: 'Get set', text: 'Back flat and close to level, middle tight. Let the dumbbell hang under your shoulder, palm facing in, wrist straight.',
-      seconds: 6.3, still: 5, view: SIDE, then: { view: { ...BEFORE, az: 322, el: 12, dist: 3.5, at: [-0.02, 0.68, 0.2] }, from: 2.7 }, pose: (t) => ({ ...rep(0), brace: smooth((t - 0.6) / 1) }),
-      marks: (rig, t) => (t > 0.6 ? [{ line: [rig.F.UR.o.clone(), rig.F.WR.o.clone()], dash: true }, ...(t < 2.9 ? [back(rig.F)] : t > 3.6 ? [{ line: [rig.F.UL.o.clone(), rig.F.WL.o.clone()], dash: true }, { dot: PLANTED.clone().add(V(0, 0.03, 0.03)), label: 'Hand under shoulder', side: -1 as const, dy: 74 }] : [])] : []),
     },
     {
       title: 'Pull', text: 'Breathe out. Drive your elbow up and back, close to your ribs. Keep your back still.',
@@ -172,15 +126,7 @@ export const lesson: Lesson = {
       marks: (rig) => [across(rig.F)],
     },
     {
-      title: 'Get down', text: 'Arm long, back flat. Bring your foot in, then take your knee off the bench. Bend your legs to set the dumbbell down.',
-      seconds: 7.8, still: 3.4, view: { ...ANGLE, az: 222 }, pose: leaving,
-    },
-    {
-      title: 'If you get stuck', text: 'Can’t finish? Let your arm straighten slowly. Get down the same way, and use a lighter dumbbell next time.',
-      seconds: 7.2, still: 1.2, view: ANGLE, then: { view: { ...ANGLE, dist: 2.7, at: [-0.28, 0.45, 0.02] }, from: 5 }, pose: stuck, badge: (t) => (t > 0.7 && t < 1.8 ? 'Stuck' : null),
-    },
-    {
-      title: 'Your turn', text: 'Use slow, even reps. Set the dumbbell down before you switch sides. Stop if you feel pain.',
+      title: 'Your turn', text: 'Set the dumbbell down before you switch sides. Stop if you feel pain.',
       seconds: once * 2 + 0.8, still: 1.6, view: CLOSER, pose: (t) => rep(t < once * 2 ? momentAt(row, t % once).depth : 0),
       caption: (t) => { if (t >= once * 2) return 'Set it down, then switch sides'; const p = row.phases[momentAt(row, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

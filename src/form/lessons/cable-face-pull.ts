@@ -5,8 +5,7 @@ import { shifted, smooth, type Lesson, type Mark } from '../lesson';
 import { along, flow, leanedBack } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as pull } from '../lifts/cable-face-pull';
-import { AHEAD, CLIPPED, KNOB, LOCKED, STOOD, clipping, easedEnds, fromHips, hangingRope, hangsAt, holdingRope, ropeStation, settingPulley, takingEnds, type RopeStation } from '../rope-station';
-import { choosing } from '../weight-pin';
+import { AHEAD, KNOB, LOCKED, STOOD, easedEnds, fromHips, hangingRope, hangsAt, holdingRope, ropeStation, settingPulley, takingEnds, type RopeStation } from '../rope-station';
 
 const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 const COLUMN = V(0, 0, 1.45);
@@ -23,11 +22,9 @@ function rep(d: number, much = 0): Pose {
 }
 
 // ---- first the pin, crouched in front of the stack; then the pulley, the clip, and an end in each hand
-const PIN = V(0, 0.52, COLUMN.z - 0.055);
 /** The rope still on its peg. */
 const waiting = (p: Pose) => { p.at!.eye = ROPE.peg.clone(); return hung(p); };
 const TOP = settingPulley(ROPE, 0).at!.raised;
-const picking = (t: number): Pose => { const p = choosing(t, PIN, 1); p.at!.raised = TOP.clone(); return waiting(p); };
 function setting(t: number): Pose {
   const own = settingPulley(ROPE, t);
   const { raised, knob } = own.at!;
@@ -37,13 +34,6 @@ function setting(t: number): Pose {
   return waiting(p);
 }
 const GRIP: Pick<Hold, 'pole' | 'thumb'> = { pole: V(0.6, -1, -0.1), thumb: V(0, 1, -0.3).normalize() };
-function clipOn(t: number): Pose {
-  const { pose, clip } = clipping(ROPE, t);
-  const tug = pose.at!.tug ?? V(0, 0, 0);
-  const p = hung(shifted({ ...pose, at: pose.at!.eye ? { eye: pose.at!.eye } : {} }, NEAR), tug);
-  p.at = { ...p.at, clip: V(clip, 0, 0), tug };
-  return p;
-}
 function take(u: number): Pose {
   const { pose, has } = takingEnds(ROPE, GRIP, u);
   shifted(pose, NEAR);
@@ -83,10 +73,6 @@ function leaning(t: number): Pose {
   const [d, much] = along([[0.2, 0, 0], [1.5, 1, 1], [2, 1, 1], [3.3, 0, 0], [3.8, 0, 0], [5.3, 1, 0], [5.8, 1, 0], [7.8, 0, 0]], t);
   return rep(d, much);
 }
-const stuck = (t: number) => rep(along([[0.2, 0], [1.2, 0.5], [2, 0.45], [4, 0]], t)[0]);
-const LOOK = 0.6;
-const STANDS = LOOK + BACK - 0.2;
-const putBack = (t: number) => (t < STANDS ? stepBack(BACK - Math.max(0, t - LOOK)) : take(1 - part(t, STANDS + 0.6, STANDS + 1.9)));
 
 const once = repSeconds(pull);
 /** Said while the figure stands still only so that it can be looked at. */
@@ -106,29 +92,19 @@ export const lesson: Lesson = {
   rests: { rope: ROPE },
   steps: [
     {
-      title: 'Choose a light weight', text: 'Start light. With the weights resting, push the pin all the way in.',
-      seconds: 5, still: 4.4, view: { az: -118, el: 10, dist: 3.9, at: [0.05, 0.9, PIN.z - 0.12] }, then: { view: { az: -118, el: 14, dist: 2.3, at: [0.05, 0.62, PIN.z - 0.12] }, from: 1 }, pose: picking,
-      marks: (_rig, t) => (t < 1.1 ? [{ dot: ROPE.peg.clone(), label: 'Rope on its peg', side: 1, dy: -50 }] : t > 3.1 ? [{ dot: PIN.clone().add(V(0.02, 0, -0.03)), label: 'All the way in', side: 1, dy: -100 }] : []),
-    },
-    {
       title: 'Set the pulley', text: 'Pull the knob and slide the pulley to forehead height. Let it lock, then tug to check.',
-      seconds: 5.6, still: 4.3, view: AT_PULLEY, pose: setting,
+      seconds: 6.2, still: 4.3, view: AT_PULLEY, pose: setting,
       marks: (rig, t) => (t < 1 ? [{ dot: KNOB_AT.clone().add(TOP), label: 'Pull the knob', side: 1, dy: -50 }]
         : t > 1.2 && t < 2.8 ? [{ arrow: [KNOB_AT.clone().add(V(-0.05, 0.25, -0.1)), KNOB_AT.clone().add(V(-0.05, 0.1, -0.1))] }]
           : t > LOCKED ? [{ dot: KNOB_AT.clone(), label: 'Locked', side: 1, dy: -50 }, { line: [FOREHEAD(rig.F), ROPE.pulley.clone()], dash: true }] : []),
     },
     {
-      title: 'Clip on the rope', text: 'Check the cable and rope for damage. Clip the rope on, check it’s closed, then tug gently.',
-      seconds: 5.4, still: 2.2, view: { az: 112, el: 4, dist: 1.5, at: [0, 1.38, ROPE.pulley.z - 0.09] }, pose: clipOn,
-      marks: (_rig, t) => (t > CLIPPED && t < 2.9 ? [{ dot: V(0, ROPE.pulley.y - ROPE.wound + 0.03, ROPE.pulley.z), label: 'Clip closed', side: 1, dy: -50 }] : []),
-    },
-    {
-      title: 'Take the rope', text: 'Hold one end in each hand. Palms face each other, with your thumbs next to the knots.',
-      seconds: 5.2, still: 3.6, view: WIDE, then: { view: { az: 52, el: 46, dist: 1.5, at: [0, 1.1, ROPE.pulley.z - 0.12] }, from: 0.9 }, pose: (t) => take(part(t, 0.3, 2)),
+      title: 'Take the rope', text: 'Clip the rope on and check the clip is closed. Hold an end in each hand, palms facing each other, thumbs by the knots.',
+      seconds: 7.7, still: 3.6, view: WIDE, then: { view: { az: 52, el: 46, dist: 1.5, at: [0, 1.1, ROPE.pulley.z - 0.12] }, from: 0.9 }, pose: (t) => take(part(t, 0.3, 2)),
       marks: (rig, t) => (t > 2.6 ? [{ dot: rig.hands.L.root.position.clone().add(V(0, 0.067, -0.02)), label: 'Thumb by the knot', side: -1, dy: 90 }] : []),
     },
     {
-      title: 'Step back', text: 'Walk back until your arms are long and the weights lift. Stand tall, feet hip width apart, knees soft.',
+      title: 'Step back', text: 'Walk back until your arms are long and the weights lift. This is where every rep starts and ends.',
       seconds: 6.4, still: 5, view: WIDE, then: { view: SIDE, from: 2.4 }, pose: (t) => ({ ...stepBack(t), brace: smooth((t - 4) / 1) }),
       marks: (rig, t) => (t > 3.8 ? [trunk(rig.F), { dot: rig.F.AL.o.clone().setX(rig.F.AL.o.x + 0.04), label: 'Arms long', side: -1, dy: -50 }] : []),
     },
@@ -154,16 +130,7 @@ export const lesson: Lesson = {
       marks: (rig) => [trunk(rig.F)],
     },
     {
-      title: 'If you get stuck', text: 'Can’t finish? Keep hold and let your arms straighten slowly. Use less weight next time.',
-      seconds: 5.2, still: 1.7, view: ANGLE, pose: stuck, badge: (t) => (t > 1 && t < 2.3 ? 'Stuck' : null),
-    },
-    {
-      title: 'Put it back', text: 'Keep hold and walk to the machine. Let the weights come to rest before you let go.',
-      seconds: STANDS + 2.2, still: STANDS + 0.4, view: WIDE, then: { view: { az: 122, el: 9, dist: 4.4, at: [0, 0.98, 0.85] }, from: 1.4 }, pose: putBack,
-      marks: (_rig, t) => (t > STANDS && t < STANDS + 1.5 ? [{ dot: V(0.14, 0.495, COLUMN.z - 0.055), label: 'Weights down', side: 1, dy: 60 }] : []),
-    },
-    {
-      title: 'Your turn', text: 'Two slow, even reps. Stop if you feel pain.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain.',
       seconds: once * 2 + 1.6, still: 1.6, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(pull, t % once).depth : 0),
       caption: (t) => { if (t >= once * 2) return 'Walk in. Weights down. Then let go.'; const p = pull.phases[momentAt(pull, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

@@ -23,11 +23,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the rope pulled low, toward the chest, in the last reps. The reviewer found it. Round 2: none, and the reviewer found the two recordings the same.",
+      "what": "One of two recordings of the same steps. Round 1: the rope pulled low, toward the chest, in the last reps. The reviewer found it. Round 2: none, and the reviewer found the two recordings the same. Round 3, after the lesson was shortened: the rope pulled low in the last reps, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -72,11 +72,18 @@
         "point": "The last line does not say how to finish",
         "outcome": "changed",
         "how": "Walk in. Weights down. Then let go."
+      },
+      {
+        "id": "FP-09",
+        "severity": "Moderate",
+        "point": "Nobody is told to check the clip before taking hold",
+        "outcome": "changed",
+        "how": "Step 2 says to check that it is closed"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. FP-01 was about a recording with a planted fault, not the lesson.",
-    "words": "06e0b2ce9b5fe7b8a63d84875df7f72ae7c2e7a22b11360de63ffcb4b233257c"
+    "reason": "The final lesson passes, with every point settled. FP-01 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "4777318c15445b3016f8c2e60b023ffb193e1c09c40d7c53b761e71b7d190726"
   },
   "nate": {
     "openToEveryone": null

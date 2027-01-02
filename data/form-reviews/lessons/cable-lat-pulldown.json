@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the bar let go of before the weights were down. Round 2: the trunk leaning back during the last reps.",
+      "what": "One of two recordings of the same steps. Round 1: the bar let go of before the weights were down. Round 2: the trunk leaning back during the last reps. Round 3, after the lesson was shortened: the bar let go of before the weights were down, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -104,11 +105,18 @@
         "point": "The last line does not say to keep hold",
         "outcome": "changed",
         "how": "Finished? Keep hold and stand up"
+      },
+      {
+        "id": "LP-14",
+        "severity": "Minor",
+        "point": "Sitting back down does not make sense when nobody sat before",
+        "outcome": "changed",
+        "how": "Sit with your knees under the pad"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. LP-01 and LP-12 were about recordings with a planted fault, not the lesson.",
-    "words": "4114e35da0abd352e607a48bef306029fcde304558c8bdaf953aec0249d8c565"
+    "reason": "The final lesson passes, with every point settled. LP-01 and LP-12 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "ed6359441309db2fbf1f932f16f80be06ac382fd0d6ce9f42c6119a5cc5ec86d"
   },
   "nate": {
     "openToEveryone": "2026-12-31"
