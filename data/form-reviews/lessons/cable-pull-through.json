@@ -1,0 +1,40 @@
+{
+  "name": "Cable Pull-Through",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The pulley is low, the clip closed, and the rope is taken by reaching back between the legs",
+      "judgment": true
+    },
+    {
+      "claim": "The hips go back and forward while the knees keep a small bend; squatting is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The arms only hold the rope",
+      "judgment": true
+    },
+    {
+      "claim": "The rope is kept until the weights rest",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": null,
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

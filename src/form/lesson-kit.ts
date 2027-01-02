@@ -108,6 +108,21 @@ export function leanedBack(p: Pose, much: number): Pose {
   for (const [k] of SIDES) p.arm[k].hand.add(by);
   return p;
 }
+/** On the way to this pose from `far` meters ahead of it (behind, if below zero), one foot and then the other. What the hands hold goes along. */
+export function strode(p: Pose, far: number, u: number, sink = 0.04, first: 'L' | 'R' = 'L'): Pose {
+  const P = pitched(p.hip, p.pelvis);
+  for (const [k, s] of SIDES) { const g = p.leg[k]; if (g.knee) { g.pole = g.knee.clone().sub(at(P, s * 0.09, 0, 0).lerp(g.ankle, 0.5)); g.knee = undefined; } }
+  const by = V(0, -sink * Math.sin(Math.PI * u) ** 2, far * (1 - u));
+  p.hip.add(by);
+  for (const v of Object.values(p.at ?? {})) v.add(by);
+  for (const [k] of SIDES) {
+    p.arm[k].hand.add(by);
+    p.arm[k].elbow?.add(by);
+    const w = smooth((u - (k === first ? 0.02 : 0.52)) / 0.46);
+    p.leg[k].ankle.add(V(0, 0.03 * Math.sin(Math.PI * w), far * (1 - w)));
+  }
+  return p;
+}
 /** Along the back, from the hips to the base of the neck. */
 export const backLine = (F: Pick<Frames, 'P' | 'C'>): Mark => ({ line: [at(F.P, 0, 0.02, -0.15), at(F.P, 0, 0.13, -0.135), at(F.C, 0, 0.03, -0.135), at(F.C, 0, 0.15, -0.145), at(F.C, 0, 0.27, -0.12)].map((v) => v.setX(0.02)) });
 

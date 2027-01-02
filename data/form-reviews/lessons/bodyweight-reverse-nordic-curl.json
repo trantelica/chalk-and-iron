@@ -1,0 +1,40 @@
+{
+  "name": "Bodyweight Reverse Nordic Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The body leans back from the knees only, and a third of the way is plenty to begin with",
+      "judgment": true
+    },
+    {
+      "claim": "Folding at the hips and arching the back are the two mistakes",
+      "judgment": true
+    },
+    {
+      "claim": "Holding a fixed post ahead makes it easier",
+      "judgment": true
+    },
+    {
+      "claim": "The way out is to sit back onto the heels and put the hands on the floor ahead",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": null,
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

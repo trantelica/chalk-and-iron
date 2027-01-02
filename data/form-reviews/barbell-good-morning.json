@@ -1,0 +1,136 @@
+{
+  "name": "Barbell Good Morning",
+  "family": "Hinge",
+  "brief": {
+    "setup": "The bar on the muscle across the top of the back, hands 74 cm apart, feet 30 cm apart, toes turned out 10 degrees, knees soft.",
+    "range": "From standing tall to the body leaning about 55 degrees, with the knees 9 degrees more bent than at the start.",
+    "tempo": "Ready 0.8 s, lower 2.6 s, hold 0.4 s, stand up 1.7 s.",
+    "claims": [
+      {
+        "claim": "Keeping the back's shape under load matters more than the exact depth of the hinge",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/34875981/"
+      },
+      {
+        "claim": "The hamstrings and lower back do most of the work; the glutes help",
+        "judgment": true
+      },
+      {
+        "claim": "Rounding the back to get lower is the mistake to warn about first",
+        "judgment": true
+      },
+      {
+        "claim": "The bar over the middle of the feet keeps the lifter balanced",
+        "judgment": true
+      },
+      {
+        "claim": "Inside a rack with safety bars, much lighter than a squat: a rep that fails cannot be dropped forward safely",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "lean",
+        "at": 0,
+        "min": 0,
+        "max": 13,
+        "why": "Stands tall"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": 45,
+        "max": 75,
+        "why": "A deep bow, short of level"
+      },
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 163,
+        "max": 172,
+        "why": "Knees soft"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 150,
+        "max": 165,
+        "why": "The knees hardly bend further"
+      },
+      {
+        "number": "bar.z",
+        "min": 3.5,
+        "max": 7.5,
+        "why": "The bar stays over the middle of the feet"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back keeps its shape"
+      },
+      {
+        "number": "kneeOffToesR",
+        "max": 4,
+        "why": "Knees point the way the toes do"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bar",
+        "b": "traps",
+        "upTo": 2,
+        "why": "The bar rests here"
+      },
+      {
+        "a": "bar",
+        "b": "mid back",
+        "upTo": 2,
+        "why": "The bar rests here"
+      },
+      {
+        "a": "bar",
+        "b": "neck",
+        "upTo": 1.5,
+        "why": "The bar rests against the base of the neck, not on it"
+      },
+      {
+        "a": "bar",
+        "b": "chest",
+        "upTo": 1.5,
+        "why": "The top of the back, under the muscle the bar rests on"
+      },
+      {
+        "a": "bar",
+        "b": "side shoulder",
+        "upTo": 3,
+        "why": "The bar presses into the back of the shoulder muscle"
+      },
+      {
+        "a": "bar",
+        "b": "front shoulder",
+        "upTo": 1,
+        "why": "The top edge of the shoulder muscle meets the bar"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": "",
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

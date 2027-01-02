@@ -1,0 +1,72 @@
+{
+  "name": "Cable Bayesian Curl",
+  "family": "Curl",
+  "brief": {
+    "setup": "Facing away from a low pulley, handle in the right hand, left foot ahead, body leaning 5 degrees, the upper arm about 20 degrees behind the body.",
+    "range": "The elbow goes from 12 degrees short of straight to 124 degrees of bend.",
+    "tempo": "Ready 0.6 s, curl 1.5 s, hold 0.4 s, lower 2.4 s.",
+    "claims": [
+      {
+        "claim": "The pulley behind the body keeps the arm behind it, so the biceps works from a longer start than in a standing curl",
+        "judgment": true
+      },
+      {
+        "claim": "The elbow swinging forward is the mistake to warn about first: it is how people finish a curl that is too heavy",
+        "judgment": true
+      },
+      {
+        "claim": "Stepping back until the weights rest before letting go, because the cable pulls backward",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 160,
+        "max": 176,
+        "why": "Almost straight, never locked"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 45,
+        "max": 70,
+        "why": "The top of the curl"
+      },
+      {
+        "number": "lean",
+        "min": 0,
+        "max": 10,
+        "why": "The body stays still"
+      },
+      {
+        "number": "upperArmR",
+        "min": 14,
+        "max": 30,
+        "why": "The upper arm stays behind the body"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": "",
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Dumbbell Zottman Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Palms up on the way up, palms down on the way down, turned only at the two ends",
+      "judgment": true
+    },
+    {
+      "claim": "Lowering palms down is harder, so the dumbbells are lighter than for a curl",
+      "judgment": true
+    },
+    {
+      "claim": "The wrists stay straight and the elbows by the sides",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": null,
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

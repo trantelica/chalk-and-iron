@@ -1,0 +1,40 @@
+{
+  "name": "Bodyweight Nordic Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The bar that holds the ankles is tested with a hard pull before the first rep",
+      "judgment": true
+    },
+    {
+      "claim": "Knees, hips and shoulders stay in one line; folding at the hips is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "A raised landing makes the first reps possible",
+      "judgment": true
+    },
+    {
+      "claim": "Anyone who cannot push back up bends the hips and walks the hands back to kneeling before freeing the feet",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": null,
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

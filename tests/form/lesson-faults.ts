@@ -24,6 +24,9 @@ import { lift as preacher } from '@/form/lifts/pin-machine-preacher-curl';
 import { lift as hammer } from '@/form/lifts/dumbbell-hammer-curl';
 import { lift as incline } from '@/form/lifts/dumbbell-incline-curl';
 import { lift as lateral } from '@/form/lifts/dumbbell-lateral-raise';
+import { lift as hingeOne } from '@/form/lifts/dumbbell-single-leg-romanian-deadlift';
+import { lift as bayesianLift } from '@/form/lifts/cable-bayesian-curl';
+import { lift as sealLift } from '@/form/lifts/barbell-seal-row';
 import { lift as wrist } from '@/form/lifts/dumbbell-wrist-curl';
 import { lift as reverse } from '@/form/lifts/barbell-reverse-curl';
 import { otherSide } from '@/form/handle-station';
@@ -36,8 +39,21 @@ import { swung } from '@/form/lessons/dumbbell-incline-curl';
 import { thrown } from '@/form/lessons/dumbbell-lateral-raise';
 import { rep as wristRep } from '@/form/lessons/dumbbell-wrist-curl';
 import { bent } from '@/form/lessons/barbell-reverse-curl';
+import { leant as nordic } from '@/form/lessons/bodyweight-nordic-curl';
+import { leant as reverseNordic } from '@/form/lessons/bodyweight-reverse-nordic-curl';
+import { posed as sissyBy } from '@/form/lessons/bodyweight-sissy-squat';
+import { out as bugOut } from '@/form/lessons/bodyweight-dead-bug';
+import { rounded } from '@/form/lessons/barbell-good-morning';
+import { tipped as tippedOne } from '@/form/lessons/dumbbell-single-leg-romanian-deadlift';
+import { posed as pullThrough } from '@/form/lessons/cable-pull-through';
+import { held as zottman } from '@/form/lessons/dumbbell-zottman-curl';
+import { pulled as sealRow } from '@/form/lessons/barbell-seal-row';
+import { HOME, OUT, lying, toward } from '@/form/lifts/bodyweight-dead-bug';
+import { bayesian } from '@/form/lifts/cable-bayesian-curl';
+import { through } from '@/form/lifts/cable-pull-through';
+import { PALMS_DOWN, PALMS_UP } from '@/form/lifts/dumbbell-zottman-curl';
 import { smooth, type Lesson } from '@/form/lesson';
-import { leanedBack, roundedBack } from '@/form/lesson-kit';
+import { along, leanedBack, roundedBack } from '@/form/lesson-kit';
 
 const [KNEELING_ROPE, OVERHEAD_ROPE, PUSHDOWN_ROPE] = [kneelingLesson.rests.rope!, overheadLesson.rests.rope!, pushdownLesson.rests.rope!];
 /** How deep a step that plays two whole reps is at this moment. */
@@ -65,6 +81,10 @@ function rising(own: Own, t: number, seconds: number, height: (p: Pose) => numbe
   const [now, next] = [height(own(t)), height(own(t + 0.02))];
   return next > now ? (now - low) / (high - low) : 0;
 }
+/** The step slows down and stops this many seconds into its own movement, and never gets there. */
+const stalled = (at: number): Fault['pose'] => (own, t) => own(at * (1 - Math.exp(-t / at)));
+/** How deep one rep is at this moment of a step that plays it once. */
+const deepRep = (l: Parameters<typeof momentAt>[0], t: number) => (t < repSeconds(l) ? momentAt(l, t).depth : 0);
 const secondsOf = (l: Lesson, title: string) => l.steps.find((s) => s.title === title)!.seconds;
 
 /** The chest tips further forward, with the bar and the hands. */
@@ -443,6 +463,74 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'heels-up': { step: 'Lower', pose: (own, t) => { const p = own(t); const up = smooth((own(0).at!.plate.y - p.at!.plate.y) / 0.2); for (const [k] of SIDES) { const g = p.leg[k]; const toe = g.toe.clone(); g.toe.addScaledVector(FACE, -0.45 * up).normalize(); g.sole!.addScaledVector(toe, 0.45 * up).normalize(); g.ankle.addScaledVector(FACE, 0.05 * up); } return p; } },
     // The knees fall in toward each other on the way down.
     'knees-in': { step: 'Your turn', pose: (own, t) => { const p = own(t); const u = smooth((own(0).at!.plate.y - p.at!.plate.y) / 0.2); for (const [k, s] of SIDES) p.leg[k].pole!.add(V(-s * 0.55 * u, 0, 0)); return p; } },
+  },
+  'Bodyweight Nordic Curl': {
+    // The hips fold on the way down.
+    'hips-fold': { step: 'Lower', pose: (_own, t) => { const [lean, fold] = along([[0.4, 0, 0], [5, 40, 46]], t); return nordic(lean, fold); } },
+    // The hands never reach the floor.
+    'no-hands': { step: 'Catch yourself', pose: (own, t) => { const p = own(t); for (const [k] of SIDES) p.arm[k].hand.y += 0.1 * smooth((t - 0.9) / 0.9); return p; } },
+    'short': { step: 'Push back up', pose: stalled(1.5) },
+  },
+  'Bodyweight Reverse Nordic Curl': {
+    // The back arches instead of the body leaning in one piece.
+    'arched': { step: 'Lean back', pose: (_own, t) => { const [u] = along([[0.5, 0], [3.5, 1]], t); return reverseNordic(24 * u, 0, 34 * u); } },
+    // The hips drop back toward the heels.
+    'hips-fold': { step: 'Lean back', pose: (_own, t) => { const [u] = along([[0.5, 0], [3.5, 1]], t); return reverseNordic(38 * u, 46 * u); } },
+    'short': { step: 'Come up', pose: stalled(1.3) },
+  },
+  'Bodyweight Sissy Squat': {
+    // The hips go back and the chest comes forward.
+    'hips-back': { step: 'Lower', pose: (_own, t) => sissyBy(along([[0.5, 0, 3, 3, -3], [3.1, 24, 38, 36, 20]], t)) },
+    'too-shallow': { step: 'Lower', pose: stalled(1.5) },
+    'short': { step: 'Stand up', pose: stalled(1.15) },
+  },
+  'Bodyweight Dead Bug': {
+    // The lower back comes up off the mat as the limbs go out.
+    'back-up': { step: 'Reach', pose: (_own, t) => { const [u] = along([[0.4, 0], [2.8, 1]], t); return bugOut(u, u); } },
+    // The arm and the leg of the same side go out together.
+    'same-side': { step: 'Reach', pose: (_own, t) => { const [u] = along([[0.4, 0], [2.8, 1]], t); const p = lying({ L: toward(HOME, OUT, u), R: HOME }); p.at = { ...p.at, sat: V(0, 0, 0) }; return p; } },
+  },
+  'Barbell Good Morning': {
+    // The back rounds on the way down.
+    'round-back': { step: 'Hips back', pose: (own, t) => rounded(own(t), 32 * smooth((t - 0.8) / 2.2)) },
+    // Put away with a step still to go: the bar never reaches the uprights.
+    'short': { step: 'Put it back', pose: (own, t) => allBy(own(t), V(0, 0, -0.12 * smooth((t - 1.2) / 0.9))) },
+    'floating': floating('If you get stuck', 3.3),
+  },
+  'Dumbbell Single-Leg Romanian Deadlift': {
+    // The dumbbells swing out in front of the leg.
+    'bells-away': { step: 'Hips back', pose: (own, t) => pairBy(own(t), V(0, 0.07, 0.22).multiplyScalar(along([[0.5, 0], [3.4, 1]], t)[0])) },
+    // The free hip turns up and open.
+    'hip-open': { step: 'Your turn', pose: (_own, t) => { const d = deepRep(hingeOne, t); return tippedOne(d, 38 * d); } },
+    'short': { step: 'Stand up', pose: stalled(1.3) },
+  },
+  'Cable Pull-Through': {
+    // The knees bend and the hips drop instead of going back.
+    'squatting': { step: 'Hips back', pose: (_own, t) => { const s = through(0); return pullThrough(along([[0.4, s.shin, s.thigh, s.lean, s.arms], [3, 26, 52, 30, 12]], t)); } },
+    // The arms heave the rope up in front.
+    'arms-pull': { step: 'Hips forward', pose: (_own, t) => { const [a, b] = [through(1), through(0)]; return pullThrough(along([[0.4, a.shin, a.thigh, a.lean, a.arms], [2.1, b.shin, b.thigh, b.lean, -62]], t)); } },
+    'short': { step: 'Hips forward', pose: stalled(1.15) },
+  },
+  'Cable Bayesian Curl': {
+    // The elbow comes forward with the hand.
+    'elbow-forward': { step: 'Curl', pose: (_own, t) => { const [d] = along([[0.4, 0], [2, 1]], t); return bayesian(d, 42 * d); } },
+    // The arm never gets long.
+    'short': { step: 'Lower', pose: stalled(1.5) },
+    // The body tips forward to help.
+    'leaning': { step: 'Your turn', pose: (_own, t) => { const d = deepRep(bayesianLift, t); return bayesian(d, 0, 20 * d); } },
+  },
+  'Dumbbell Zottman Curl': {
+    // Lowered with the thumbs up: the turn was only half made.
+    'half-turn': { step: 'Turn at the top', pose: (_own, t) => { const [palms] = along([[0.9, PALMS_UP], [2.5, 0]], t); return zottman(1, palms); } },
+    // The palms turn back up while the dumbbells come down.
+    'turns-early': { step: 'Lower, palms down', pose: (_own, t) => { const [up, palms] = along([[0.4, 1, PALMS_DOWN], [3.2, 0, PALMS_UP]], t); return zottman(up, palms); } },
+    'short': { step: 'Curl, palms up', pose: stalled(1.3) },
+  },
+  'Barbell Seal Row': {
+    // The chest leaves the pad.
+    'chest-up': { step: 'Pull', pose: (_own, t) => { const [d, by] = along([[0.4, 0, 0], [1.2, 0.5, 4], [1.9, 1, 22]], t); return sealRow(d, by); } },
+    'too-low': { step: 'Your turn', pose: (_own, t) => sealRow(0.5 * deepRep(sealLift, t)) },
+    'floating': floating('Done or stuck', 1.4),
   },
 };
 export const faultsOf = (l: Lesson): string[] => Object.keys(FAULTS[l.name] ?? {});

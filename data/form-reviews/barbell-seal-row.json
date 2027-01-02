@@ -1,0 +1,107 @@
+{
+  "name": "Barbell Seal Row",
+  "family": "Row",
+  "brief": {
+    "setup": "Face down on a flat bench 79 cm high, head past its end, hands 66 cm apart, palms facing the feet. The bar hangs just above two low stands.",
+    "range": "From straight arms to the bar just under the bench.",
+    "tempo": "Ready 0.6 s, pull 1.3 s, hold 0.4 s, lower 2.3 s.",
+    "claims": [
+      {
+        "claim": "The bench holds the trunk, so only the arms and shoulder blades move",
+        "judgment": true
+      },
+      {
+        "claim": "The middle of the back and the lats do most of the work; the rear shoulders and biceps help",
+        "judgment": true
+      },
+      {
+        "claim": "The chest lifting off the bench is the mistake to warn about first: it is how the pull gets help from the lower back",
+        "judgment": true
+      },
+      {
+        "claim": "Stands the lifter can reach are what make it safe to start, to stop and to get out of a stuck rep",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 165,
+        "max": 180,
+        "why": "Arms straight"
+      },
+      {
+        "number": "lean",
+        "min": 88,
+        "max": 89,
+        "why": "The chest stays down"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back does not move"
+      },
+      {
+        "number": "gripWidth",
+        "min": 65,
+        "max": 67,
+        "why": "A little wider than the shoulders"
+      },
+      {
+        "number": "bar.y",
+        "at": 1,
+        "min": 57,
+        "max": 72,
+        "why": "The bar stops just under the bench"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "bench",
+        "b": "chest",
+        "upTo": 2.5,
+        "why": "Lying on the bench"
+      },
+      {
+        "a": "bench",
+        "b": "abs",
+        "upTo": 1.5,
+        "why": "Lying on the bench"
+      },
+      {
+        "a": "bench",
+        "b": "hips",
+        "upTo": 2,
+        "why": "Lying on the bench"
+      },
+      {
+        "a": "bench",
+        "b": "quads",
+        "upTo": 1.5,
+        "why": "Lying on the bench"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": "",
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -4,6 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
+import { skeleton, type FrameName } from '@/form/figure';
 import type { Lift } from '@/form/lift';
 import type { Release } from '@/form/lifts';
 import { MAY_MOVE, motionOf, moved, wordsOf, type Motion } from './fingerprint';
@@ -119,10 +120,15 @@ export function recipeProblems(l: Lift): string[] {
   const bad: string[] = [];
   l.phases.forEach((p, i) => {
     const next = l.phases[(i + 1) % l.phases.length];
-    if (p.to !== next.from) bad.push(`phase ${i + 1} ends at ${p.to} but the next starts at ${next.from}`);
+    // On a lift that goes round, its far end is its start: checked below.
+    if (p.to !== next.from && !(l.round && p.to === 1 && next.from === 0)) bad.push(`phase ${i + 1} ends at ${p.to} but the next starts at ${next.from}`);
     if (p.seconds <= 0 || p.seconds > 10) bad.push(`phase ${i + 1} lasts ${p.seconds} s`);
     if (!l.steps[p.step]) bad.push(`phase ${i + 1} points at a step that is not there`);
   });
+  if (l.round) {
+    const [a, b] = [skeleton(l.pose(0)), skeleton(l.pose(1))];
+    if (Object.keys(a).some((k) => a[k as FrameName].o.distanceTo(b[k as FrameName].o) > 0.001)) bad.push('it goes round, but its far end is not its start');
+  }
   if (l.steps.length !== 3) bad.push(`${l.steps.length} steps; every lift has three`);
   if (l.views.length < 3) bad.push('fewer than three views');
   if (!l.views.some(([, az]) => az === l.view.az)) bad.push('the opening view is not one of the views');

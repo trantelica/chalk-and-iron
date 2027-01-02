@@ -1,0 +1,40 @@
+{
+  "name": "Dumbbell Single-Leg Romanian Deadlift",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Three points of the standing foot stay down and the eyes stay on one spot",
+      "judgment": true
+    },
+    {
+      "claim": "Body and free leg tip together, hips facing the floor; the free hip turning open is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "Resting the back toes on the floor is an easier version",
+      "judgment": true
+    },
+    {
+      "claim": "The free foot goes down at the first wobble",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": null,
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "Bodyweight Reverse Nordic Curl",
+  "family": "Nordic curl",
+  "brief": {
+    "setup": "Kneeling on a 4 cm pad, knees 22 cm apart, tops of the feet down. Arms straight ahead, palms down.",
+    "range": "From kneeling tall to leaning 32 degrees back from the knees, in one line from knees to shoulders.",
+    "tempo": "Ready 0.7 s, lean back 3 s, hold 0.4 s, come up 1.7 s.",
+    "claims": [
+      {
+        "claim": "The body leans back from the knees only, hips straight, and the quads control it",
+        "judgment": true
+      },
+      {
+        "claim": "About a third of the way is enough to show a beginner; going further strains the front of the thigh and the knee",
+        "judgment": true
+      },
+      {
+        "claim": "Sitting back and arching the back are the two mistakes: both take the work off the quads",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 80,
+        "max": 95,
+        "why": "The thighs start about upright over the shins"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 50,
+        "max": 70,
+        "why": "A lean a beginner can control: 110 to 130 degrees of knee bend"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": -35,
+        "max": -25,
+        "why": "About a third of the way back"
+      },
+      {
+        "number": "hipR",
+        "min": 172,
+        "max": 180,
+        "why": "Hips straight, all through the rep"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back does not arch"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "pad",
+        "b": "shin",
+        "upTo": 2,
+        "why": "The knees and shins press into the pad"
+      }
+    ],
+    "exceptions": [
+      {
+        "check": "toes pointed",
+        "limit": 72,
+        "why": "Kneeling with the tops of the feet flat points the toes fully"
+      }
+    ]
+  },
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": "",
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

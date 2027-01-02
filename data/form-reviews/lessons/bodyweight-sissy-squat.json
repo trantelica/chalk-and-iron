@@ -1,0 +1,40 @@
+{
+  "name": "Bodyweight Sissy Squat",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The support is tested before it is trusted, and held until both feet are flat",
+      "judgment": true
+    },
+    {
+      "claim": "The knees go forward over the toes, the heels rise, and thighs and body lean back as one",
+      "judgment": true
+    },
+    {
+      "claim": "Sitting the hips back turns it into an ordinary squat",
+      "judgment": true
+    },
+    {
+      "claim": "The way out is to bend the hips, put the heels down and pull up with the hand",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": null,
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

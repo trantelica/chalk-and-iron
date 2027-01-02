@@ -1,7 +1,7 @@
 // Standing still, or sitting up, while the arms work: what the curls, raises
 // and presses share.
 import { LEN, V, at, both, chestOf, gripOf, rad, toeDir, type Arm, type Frame, type Leg, type Pose, type Side } from './figure';
-import type { Vector3 } from 'three';
+import { Matrix4, type Vector3 } from 'three';
 import { barbell, dumbbell, group, type Gear, type Materials } from './gear';
 
 export type Girdle = [out: number, up: number, front: number];
@@ -41,8 +41,8 @@ export function carried(m: Materials, plates?: Parameters<typeof barbell>[1]): G
   return { root: group(bar.root), parts: { bar: bar.root }, move(p, _F, eye) { bar.root.position.copy(p.at!.bar); bar.see(eye); } };
 }
 
-/** A dumbbell in each hand. `way` gives the direction of the handle for the left (1) and right (-1) hand. */
-export function pair(m: Materials, way: (p: Pose, side: Side, s: number) => Vector3, size = 1): Gear {
+/** A dumbbell in each hand. `way` gives the direction of the handle for the left (1) and right (-1) hand. `firm`: it turns as the back of the hand does, for a lift that turns the hands over. */
+export function pair(m: Materials, way: (p: Pose, side: Side, s: number) => Vector3, size = 1, firm = false): Gear {
   const [left, right] = [dumbbell(m, size), dumbbell(m, size)];
   const z = V(0, 0, 1);
   return {
@@ -50,7 +50,10 @@ export function pair(m: Materials, way: (p: Pose, side: Side, s: number) => Vect
     move(p) {
       ([['L', 1, left], ['R', -1, right]] as const).forEach(([k, s, db]) => {
         db.position.copy(gripOf(p.arm[k]));
-        db.quaternion.setFromUnitVectors(z, way(p, k, s).normalize());
+        const to = way(p, k, s).normalize();
+        if (!firm) { db.quaternion.setFromUnitVectors(z, to); return; }
+        const back = p.arm[k].over!.clone().addScaledVector(to, -p.arm[k].over!.dot(to)).normalize();
+        db.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(back.clone().cross(to), back, to));
       });
     },
   };

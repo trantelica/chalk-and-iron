@@ -1,0 +1,40 @@
+{
+  "name": "Barbell Seal Row",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The bench is high, flat and cannot tip, and low stands hold the bar within reach",
+      "judgment": true
+    },
+    {
+      "claim": "The bar stops just before it touches the bench",
+      "judgment": true
+    },
+    {
+      "claim": "Lifting the chest off the bench is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The bar goes back onto both stands before the hands let go and the lifter slides off",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": null,
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

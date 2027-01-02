@@ -1,0 +1,100 @@
+{
+  "name": "Cable Pull-Through",
+  "family": "Hinge",
+  "brief": {
+    "setup": "Facing away from a low pulley, the rope between the legs, palms facing each other. Feet 49 cm apart, toes turned out 18 degrees, knees soft.",
+    "range": "From standing tall to the body leaning 58 degrees, the hands just behind the knees between the thighs.",
+    "tempo": "Ready 0.7 s, lower 2.3 s, hold 0.4 s, hips forward 1.4 s.",
+    "claims": [
+      {
+        "claim": "The hips travel back toward the machine and forward again; the arms only hold the rope",
+        "judgment": true
+      },
+      {
+        "claim": "The glutes do most of the work; the hamstrings and lower back help",
+        "judgment": true
+      },
+      {
+        "claim": "Squatting it, or pulling with the arms, are the mistakes to warn about first",
+        "judgment": true
+      },
+      {
+        "claim": "Walking back until the weights rest before letting go, because the cable pulls backward",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "lean",
+        "at": 0,
+        "min": -2,
+        "max": 8,
+        "why": "Stands tall, not leaning back"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": 45,
+        "max": 70,
+        "why": "A full hinge"
+      },
+      {
+        "number": "kneeR",
+        "min": 145,
+        "max": 172,
+        "why": "The knees keep nearly the same small bend"
+      },
+      {
+        "number": "elbowR",
+        "min": 155,
+        "max": 180,
+        "why": "Arms long, all through the rep"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back keeps its shape"
+      },
+      {
+        "number": "kneeOffToesR",
+        "max": 5,
+        "why": "Knees point the way the toes do"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "forearm",
+        "b": "thigh",
+        "upTo": 2.4,
+        "why": "The forearms press lightly on the inner thighs as the hands pass between them: flesh gives"
+      },
+      {
+        "a": "rope",
+        "b": "adductors",
+        "upTo": 1,
+        "why": "The rope brushes the inner thighs"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": "",
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -1,8 +1,8 @@
-import { Quaternion, type Vector3 } from 'three';
-import { SIDES, STAND, V, at, both, pitched, type Pose } from '../figure';
-import { barbell, box, cyl, group, nearGlass, put } from '../gear';
-import { shifted, smooth, type Lesson, type Mark } from '../lesson';
-import { along, bodyOf, feetLines, loop, moving as move, once, outer, type Body, type Keys } from '../lesson-kit';
+import { Quaternion } from 'three';
+import { RACK_X, backRack, racked } from '../back-rack';
+import { SIDES, V, at, pitched, type Pose } from '../figure';
+import { smooth, type Lesson, type Mark } from '../lesson';
+import { along, bodyOf, feetLines, loop, once, outer, type Body, type Keys } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as squat } from '../lifts/barbell-back-squat';
 
@@ -22,73 +22,11 @@ function cave(p: Pose, much: number): Pose {
 }
 
 // ---- the rack: hooks a little below the standing bar, safety bars a little below its lowest point
-const WALK = 0.34; // how far the lifter steps back
 const DIP = 0.2; // how deep they stand under the bar while it is still on the hooks
-const HOOK = squat.pose(DIP).at!.bar.y;
 const LOWEST = squat.pose(1).at!.bar.y;
 const SAFETY = LOWEST - 0.08;
-const RACK_Z = squat.pose(0).at!.bar.z + WALK;
-const RACK_X = 0.565;
-/** A pose that names the rack is a pose with the rack in the picture. */
-const racked = (p: Pose): Pose => { p.at!.rack = V(0, 0, 0); return p; };
-
-/** Standing beside the racked bar, arms down: the bar's height against the shoulders. */
-function beside(): Pose {
-  const free: Pose = {
-    ...STAND, hip: STAND.hip.clone(),
-    arm: both((_s, k) => ({ ...STAND.arm[k], hand: STAND.arm[k].hand.clone() })), leg: both((_s, k) => ({ ...STAND.leg[k], ankle: STAND.leg[k].ankle.clone() })),
-  };
-  const p = shifted(free, V(0, 0, RACK_Z - 0.36));
-  p.at = { bar: V(0, HOOK, RACK_Z) };
-  return racked(p);
-}
-/** Under the bar: `lifted` 0 on the hooks to 1 standing tall, then `back` 0 at the rack to 1 after two steps. */
-function walking(lifted: number, back: number): Pose {
-  const p = squat.pose(DIP * (1 - lifted));
-  const z = WALK * (1 - back);
-  const by = V(0, -0.034 * Math.sin(Math.PI * back), z);
-  // Which way each knee bends off the line from hip to ankle: kept while stepping, so no knee jumps as the walk begins or ends.
-  const P = pitched(p.hip, p.pelvis);
-  for (const [k, s] of SIDES) p.leg[k].pole = p.leg[k].knee!.clone().sub(at(P, s * 0.09, 0, 0).lerp(p.leg[k].ankle, 0.5));
-  p.hip.add(by);
-  p.at!.bar.add(by);
-  for (const [k] of SIDES) {
-    p.arm[k].hand.add(by);
-    // One foot, then the other.
-    const u = smooth((back - (k === 'L' ? 0.02 : 0.52)) / 0.46);
-    const g = p.leg[k];
-    g.knee = undefined;
-    g.ankle = g.ankle.clone().add(V(0, 0.035 * Math.sin(Math.PI * u), WALK * (1 - u)));
-  }
-  return racked(p);
-}
-/** On the hooks, up, two steps back, wait. */
-const takeOut = (t: number) => walking(smooth((t - 1.2) / 1), smooth((t - 2.8) / 2.2));
-
-// ---- getting under the bar, and out from under it: the bar rests on the rack while the body moves
-function moving(keys: Keys, t: number, bar: Vector3, held: boolean): Pose {
-  const p = move(keys, t, squat.pose(0));
-  p.at = { bar: bar.clone() };
-  if (!held) p.at.free = V(0, 0, 0);
-  return racked(p);
-}
-const RACKED_BAR = V(0, HOOK, RACK_Z);
-const UNDER = bodyOf(walking(0, 0));
-const [NEAR, FAR] = [UNDER.feet[0], UNDER.feet[0] - 0.36];
-/** Standing at this place with empty hands. */
-const standing = (z: number): Body => { const b = bodyOf(squat.pose(0)); return { ...b, hip: [b.hip[0], b.hip[1] + z], hand: V(0.32, 0.8, z + 0.03), elbow: V(0.3, 0, -1), front: V(-0.1, 0, 1), back: V(0.2, 0, 1), girdle: V(0, 0, 0), feet: [z, z] }; };
-const reach = { hand: V(0.37, HOOK, RACK_Z), front: V(0, 1, 0.4), girdle: V(0, 0, 0.02) };
-const BEHIND = standing(FAR);
-const GRIP: Body = { ...BEHIND, ...reach, elbow: V(0.5, -1, 0), back: V(0, 1, -0.1) };
-const DUCK: Body = { ...GRIP, hip: [0.69, FAR - 0.2], lean: 48, neck: 40, elbow: V(0.4, -1, -0.1), back: V(0, 1, -0.4), knee: V(0.12, 0.05, 0.3) };
-const PASSING: Body = { ...DUCK, hip: [0.72, FAR + 0.1], elbow: V(0.2, -1, -0.3), back: V(0, 0.7, -0.8), feet: [NEAR, FAR] };
-const LOW: Body = { ...UNDER, hip: [UNDER.hip[0] - 0.12, UNDER.hip[1] - 0.03], lean: UNDER.lean + 8, feet: [NEAR, NEAR] };
-/** From behind the racked bar to standing under it. */
-const ENTER: Keys = [[0.3, BEHIND], [1.3, GRIP], [2.4, DUCK], [3.3, PASSING], [4.2, LOW], [4.9, UNDER]];
-const getUnder = (t: number) => moving(ENTER, t, RACKED_BAR, t >= 1.3);
-/** Forward to the uprights and down onto the hooks, a pause to check them, then back out the way they came in. */
-const DONE = 3.4;
-const putBack = (t: number) => (t < DONE ? walking(1 - smooth((t - 2.3) / 0.8), 1 - smooth(t / 2.25)) : moving(ENTER, 4.9 - (t - DONE), RACKED_BAR, t < DONE + 3.6));
+const { hook: RACKED_BAR, beside, moving, standing, getUnder, takeOut, putBack, gear } = backRack(() => squat.pose(0), (lifted) => squat.pose(DIP * (1 - lifted)), SAFETY);
+const [HOOK, RACK_Z] = [RACKED_BAR.y, RACKED_BAR.z];
 /** A rep that fails: up, stuck, down onto the safety bars, hands off, out to the front. */
 const SAVED = (() => { let [a, b] = [1, 1.6]; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (squat.pose(m).at!.bar.y - 0.0145 > SAFETY) a = m; else b = m; } return a; })();
 const STUCK = 0.66;
@@ -136,20 +74,7 @@ export const lesson: Lesson = {
   name: squat.name,
   lift: {
     ...squat,
-    gear(m) {
-      const bar = barbell(m, []); // empty, as the lesson says to start
-      const [left, right] = ([1, -1] as const).map((s) => group(
-        box(0.06, 1.56, 0.06, m.frame, s * RACK_X, 0.78, RACK_Z + 0.045), box(0.06, 0.04, 1.33, m.frame, s * RACK_X, 0.02, RACK_Z - 0.26), box(0.05, SAFETY, 0.05, m.frame, s * RACK_X, SAFETY / 2, RACK_Z - 0.9),
-        box(0.05, 0.03, 0.09, m.steel, s * RACK_X, HOOK - 0.0295, RACK_Z), box(0.05, 0.055, 0.012, m.steel, s * RACK_X, HOOK - 0.005, RACK_Z - 0.04),
-        box(0.045, 0.045, 0.98, m.steel, s * RACK_X, SAFETY - 0.0225, RACK_Z - 0.42),
-      ));
-      const rack = group(left, right, put(cyl(0.025, RACK_X * 2, m.frame, 'x'), 0, 0.025, RACK_Z + 0.38));
-      const see = nearGlass(left, right, 0.35);
-      return {
-        root: group(bar.root, rack), parts: { bar: bar.root, rack },
-        move(p, _F, eye) { bar.root.position.copy(p.at!.bar); rack.visible = !!p.at!.rack; see(eye); },
-      };
-    },
+    gear,
   },
   rests: { hook: V(0, HOOK, RACK_Z), uprights: 1, safety: SAFETY },
   steps: [

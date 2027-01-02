@@ -79,6 +79,12 @@ export interface Lesson {
     wide?: HandleStation;
     /** For a lift on the floor with nothing held: how high the wrist of a hand lying flat is. A pose may put the hands on something raised (`bench`, its top). */
     palms?: number;
+    /** For a lift on the back or the knees with nothing held: a free hand may stand on the floor, or on something raised (`bench`, its top), and one that does cannot slide. `anchor`: a fixed bar holds the shins, so the ankles never move. */
+    ground?: { anchor?: true };
+    /** For a fixed upright handle: where the left hand holds it, and the right one too if it says so. They let go only with both feet flat on the floor, or on the knees. */
+    post?: Vector3;
+    /** For a cable that pulls from behind and stays in the hands the whole lesson: its pulley, how far that is from `handle` with the weights down, how far each hand is from `handle`, and whether only the right one holds it. */
+    behind?: { pulley: Vector3; wound: number; apart: number; right?: true };
     /** For a sled on rails: where its foot plate is when the catches hold it, and when the safety stops do. A pose says how far the catches are swung in (`catch`, 0 to 1). */
     sled?: { held: Vector3; stop: Vector3 };
   };

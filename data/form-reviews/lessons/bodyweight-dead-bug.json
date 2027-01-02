@@ -1,0 +1,40 @@
+{
+  "name": "Bodyweight Dead Bug",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The knees come up one at a time, and the feet go down one at a time",
+      "judgment": true
+    },
+    {
+      "claim": "The lower back rests on the mat; the reach stops before it lifts",
+      "judgment": true
+    },
+    {
+      "claim": "The opposite arm and leg move while the others stay still",
+      "judgment": true
+    },
+    {
+      "claim": "A bent-knee heel tap is an easier version",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": null,
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

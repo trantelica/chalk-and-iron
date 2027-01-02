@@ -1,0 +1,117 @@
+{
+  "name": "Bodyweight Dead Bug",
+  "family": "Trunk",
+  "brief": {
+    "setup": "On the back on a mat, arms straight up, hips and knees at right angles, shins level.",
+    "range": "One arm goes back 74 degrees past the head while the opposite leg straightens to 7 degrees short of straight, hand and heel just off the floor. Then the other side.",
+    "tempo": "Ready 0.7 s; each side: reach 2.3 s, hold 0.4 s, return 1.7 s.",
+    "claims": [
+      {
+        "claim": "The opposite arm and leg move together while the lower back stays on the mat",
+        "judgment": true
+      },
+      {
+        "claim": "The front of the middle and the deep muscles around it hold the back still; the front of the hip and the shoulder move the limbs",
+        "judgment": true
+      },
+      {
+        "claim": "The lower back lifting off the mat is the mistake to warn about first: a beginner can feel it, and it says how far to reach",
+        "judgment": true
+      },
+      {
+        "claim": "A bent-knee heel tap is the easier version",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "hipR",
+        "at": 0,
+        "min": 80,
+        "max": 100,
+        "why": "Knee over the hip"
+      },
+      {
+        "number": "kneeL",
+        "at": 0,
+        "min": 80,
+        "max": 100,
+        "why": "Shins level"
+      },
+      {
+        "number": "kneeR",
+        "at": 0.25,
+        "min": 165,
+        "max": 180,
+        "why": "The reaching leg straightens"
+      },
+      {
+        "number": "kneeL",
+        "at": 0.25,
+        "min": 80,
+        "max": 100,
+        "why": "The other leg waits"
+      },
+      {
+        "number": "kneeL",
+        "at": 0.75,
+        "min": 165,
+        "max": 180,
+        "why": "The reaching leg straightens"
+      },
+      {
+        "number": "kneeR",
+        "at": 0.75,
+        "min": 80,
+        "max": 100,
+        "why": "The other leg waits"
+      },
+      {
+        "number": "lean",
+        "min": -94,
+        "max": -90,
+        "why": "The trunk does not move"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "mat",
+        "b": "glutes",
+        "upTo": 1,
+        "why": "Lying on the mat"
+      },
+      {
+        "a": "mat",
+        "b": "mid back",
+        "upTo": 1,
+        "why": "Lying on the mat"
+      }
+    ],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 90,
+        "why": "The legs are what moves: both feet are in the air"
+      }
+    ]
+  },
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": "",
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

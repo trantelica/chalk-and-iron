@@ -1,0 +1,118 @@
+{
+  "name": "Bodyweight Nordic Curl",
+  "family": "Nordic curl",
+  "brief": {
+    "setup": "Kneeling on a 6 cm pad, knees 23 cm apart, toes tucked under on the floor. A fixed padded bar holds the lower legs just above the heels. Hands open in front of the chest, landing 58 cm apart.",
+    "range": "From kneeling tall to 79 degrees forward from the knees, the chest about a hand's width from the floor. The hands land at about 66 degrees.",
+    "tempo": "Ready 0.8 s, lower 4 s, hold 0.4 s, push up 1.9 s.",
+    "claims": [
+      {
+        "claim": "Lowered as slowly as possible from tall kneeling with the lower legs held, hips straight, hands catching at the end",
+        "judgment": true
+      },
+      {
+        "claim": "The hamstrings do most of the work; the buttocks and lower back hold the line, and the chest and triceps only help at the floor",
+        "judgment": true
+      },
+      {
+        "claim": "Folding at the hips is the mistake to warn about first: a beginner can feel it, and it makes the lift easier without them noticing",
+        "judgment": true
+      },
+      {
+        "claim": "The hands push as much as needed on the way up, because few people can come up without them",
+        "judgment": true
+      },
+      {
+        "claim": "Two or three reps to start, because the lowering makes an untrained person very sore",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 78,
+        "max": 100,
+        "why": "The thighs start about upright over the shins"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 150,
+        "max": 172,
+        "why": "The knees open nearly all the way"
+      },
+      {
+        "number": "hipR",
+        "min": 170,
+        "max": 180,
+        "why": "Hips straight, all through the rep"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back keeps its shape"
+      },
+      {
+        "number": "elbowR",
+        "at": 1,
+        "min": 45,
+        "max": 110,
+        "why": "The elbows have bent to let the chest down softly"
+      }
+    ],
+    "contacts": [
+      {
+        "a": "ankle bar",
+        "b": "calves",
+        "upTo": 1.5,
+        "why": "The padded bar holds the lower legs down"
+      },
+      {
+        "a": "ankle bar",
+        "b": "shin",
+        "upTo": 1.5,
+        "why": "The padded bar holds the lower legs down"
+      },
+      {
+        "a": "pad",
+        "b": "shin",
+        "upTo": 2,
+        "why": "The knees and shins press into the pad"
+      },
+      {
+        "a": "pad",
+        "b": "quads",
+        "upTo": 1,
+        "why": "The front of the knees presses into the pad"
+      },
+      {
+        "a": "pad",
+        "b": "thigh",
+        "upTo": 2,
+        "why": "The knees press into the pad"
+      }
+    ],
+    "exceptions": []
+  },
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": "",
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

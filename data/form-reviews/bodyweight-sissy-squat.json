@@ -1,0 +1,86 @@
+{
+  "name": "Bodyweight Sissy Squat",
+  "family": "Squat",
+  "brief": {
+    "setup": "Feet 22 cm apart, toes forward, one hand on the upright handle of a fixed post at about 1 m.",
+    "range": "From standing tall to 71 degrees of knee bend: shins 44 degrees forward, thighs and body 27 degrees back, heels up 37 degrees.",
+    "tempo": "Ready 0.7 s, lower 2.6 s, hold 0.4 s, stand up 1.6 s.",
+    "claims": [
+      {
+        "claim": "The knees travel forward and the thighs, hips and trunk lean back as one; the heels rise",
+        "judgment": true
+      },
+      {
+        "claim": "The quads do most of the work; the middle, buttocks and calves hold the line and the balance",
+        "judgment": true
+      },
+      {
+        "claim": "Held with one hand, because balance fails before the quads do, and the hand is the way out of a stuck rep",
+        "judgment": true
+      },
+      {
+        "claim": "About 70 degrees of knee bend shows the lift without asking a beginner for full depth",
+        "judgment": true
+      },
+      {
+        "claim": "Sitting the hips back is the mistake to warn about first: it makes an ordinary squat",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 170,
+        "max": 180,
+        "why": "Stands tall"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 105,
+        "max": 135,
+        "why": "45 to 75 degrees of bend"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": -30,
+        "max": -10,
+        "why": "The body leans back with the thighs"
+      },
+      {
+        "number": "hipR",
+        "min": 172,
+        "max": 180,
+        "why": "Hips straight, all through the rep"
+      },
+      {
+        "number": "kneeOffToesR",
+        "max": 3,
+        "why": "Knees point the way the toes do"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": null,
+    "dates": [],
+    "rounds": 0,
+    "blindStandard": false,
+    "video": false,
+    "planted": [],
+    "points": [],
+    "verdict": null,
+    "reason": "",
+    "words": null
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

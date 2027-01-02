@@ -45,6 +45,8 @@ export interface Lift {
   phases: Phase[];
   /** True when the drawing must slow the pose at both ends of a phase; false when the pose already does. */
   ease: boolean;
+  /** The rep goes round instead of there and back: its far end is its start again, as when each side takes a turn. */
+  round?: true;
   steps: [title: string, text: string][];
   lookFor: string;
   mistake: string;
