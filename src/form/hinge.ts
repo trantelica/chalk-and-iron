@@ -7,7 +7,7 @@ import type { Vector3 } from 'three';
 /** The ankles stand here, and the middle of the foot is this far in front of them. */
 export const MID_FOOT = 0.055;
 
-export interface Stance { half: number; turnOut: number }
+export interface Stance { half: number; turnOut: number; /** How far inside the ankles the knees stay, in meters, for a wide stance whose shins pass upright partway. */ inside?: number }
 
 /**
  * The hips for a given forward lean of the shins and thighs, in degrees from
@@ -21,7 +21,7 @@ export function hipsOver(o: Stance, shin: number, thigh: number): { hip: Vector3
     const dir = toe.clone().multiplyScalar(Math.sin(rad(shin)));
     // With the legs straight they run from hip to ankle; as they bend, the knees go the way of the toes.
     const inward = Math.max(0, 1 - Math.abs(shin) / 14) * (o.half - 0.09) * 0.5;
-    const across = (dir.x * LEN.shin - s * inward) / LEN.shin;
+    const across = o.inside === undefined ? (dir.x * LEN.shin - s * inward) / LEN.shin : (-s * o.inside) / LEN.shin;
     const knee = ankle.clone().add(V(across, Math.sqrt(1 - across * across - dir.z * dir.z), dir.z).multiplyScalar(LEN.shin));
     const dx = knee.x - s * 0.09;
     const L = Math.sqrt(LEN.thigh ** 2 - dx * dx);

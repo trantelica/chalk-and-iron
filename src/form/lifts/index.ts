@@ -54,6 +54,16 @@ const all = {
   'pin-machine-hip-abduction': { name: 'Pin Machine Hip Abduction', release: 'everyone', load: () => import('./pin-machine-hip-abduction') },
   'pin-machine-standing-calf-raise': { name: 'Pin Machine Standing Calf Raise', release: 'everyone', load: () => import('./pin-machine-standing-calf-raise') },
   'pin-machine-seated-calf-raise': { name: 'Pin Machine Seated Calf Raise', release: 'everyone', load: () => import('./pin-machine-seated-calf-raise') },
+  'bodyweight-nordic-curl': { name: 'Bodyweight Nordic Curl', release: 'admin', load: () => import('./bodyweight-nordic-curl') },
+  'bodyweight-reverse-nordic-curl': { name: 'Bodyweight Reverse Nordic Curl', release: 'admin', load: () => import('./bodyweight-reverse-nordic-curl') },
+  'bodyweight-sissy-squat': { name: 'Bodyweight Sissy Squat', release: 'admin', load: () => import('./bodyweight-sissy-squat') },
+  'bodyweight-dead-bug': { name: 'Bodyweight Dead Bug', release: 'admin', load: () => import('./bodyweight-dead-bug') },
+  'barbell-good-morning': { name: 'Barbell Good Morning', release: 'admin', load: () => import('./barbell-good-morning') },
+  'dumbbell-single-leg-romanian-deadlift': { name: 'Dumbbell Single-Leg Romanian Deadlift', release: 'admin', load: () => import('./dumbbell-single-leg-romanian-deadlift') },
+  'cable-pull-through': { name: 'Cable Pull-Through', release: 'admin', load: () => import('./cable-pull-through') },
+  'cable-bayesian-curl': { name: 'Cable Bayesian Curl', release: 'admin', load: () => import('./cable-bayesian-curl') },
+  'dumbbell-zottman-curl': { name: 'Dumbbell Zottman Curl', release: 'admin', load: () => import('./dumbbell-zottman-curl') },
+  'barbell-seal-row': { name: 'Barbell Seal Row', release: 'admin', load: () => import('./barbell-seal-row') },
 } satisfies Record<string, Demo>;
 export type Slug = keyof typeof all;
 export const DEMOS: Record<Slug, Demo> = all;

@@ -1,0 +1,60 @@
+{
+  "name": "Barbell Good Morning",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "It is done inside a rack with the safety bars just below the lowest point of the bar",
+      "judgment": true
+    },
+    {
+      "claim": "The bar lies on muscle across the upper back, never on the neck",
+      "judgment": true
+    },
+    {
+      "claim": "The hips go back with the same small knee bend; rounding the back is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "Someone stuck bends the knees until both safety bars hold the bar, then leaves to the front",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: the back rounding in the hinge. Round 2: the bar floating above the safety bars as the lifter gets out. Both were found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "ML-02",
+        "severity": "Moderate",
+        "point": "It never says to test the safety bars with an empty bar",
+        "outcome": "changed",
+        "how": "Step 6 says so"
+      },
+      {
+        "id": "ML-03",
+        "severity": "Moderate",
+        "point": "No easier version for someone who cannot yet control an empty bar",
+        "outcome": "changed",
+        "how": "Start with a broomstick"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "43feca38eb071c963ff14500dbaeaa836c72f7ce544564ae7e93cdfbd4d63bbf"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

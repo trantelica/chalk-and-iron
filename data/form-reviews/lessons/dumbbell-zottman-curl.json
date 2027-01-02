@@ -1,0 +1,56 @@
+{
+  "name": "Dumbbell Zottman Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Palms up on the way up, palms down on the way down, turned only at the two ends",
+      "judgment": true
+    },
+    {
+      "claim": "Lowering palms down is harder, so the dumbbells are lighter than for a curl",
+      "judgment": true
+    },
+    {
+      "claim": "The wrists stay straight and the elbows by the sides",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: the curl stopping short, which was found. Round 2: none, and the reviewer found the two recordings the same.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "ZL-02",
+        "severity": "Moderate",
+        "point": "The lesson starts with the dumbbells in the hands, and choosing lighter ones comes last",
+        "outcome": "changed",
+        "how": "A new first step says to use lighter ones and picks them up"
+      },
+      {
+        "id": "ZL-03",
+        "severity": "Major",
+        "point": "No way out of a stalled rep, and the dumbbells are never put down",
+        "outcome": "changed",
+        "how": "A new step turns the thumbs up, lowers them and sets them on the floor"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "5bbb240063302d189acec6e8927b601b1797d42b264a6d9808740c0fdc758199"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

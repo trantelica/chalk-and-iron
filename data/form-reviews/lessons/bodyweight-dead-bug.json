@@ -1,0 +1,60 @@
+{
+  "name": "Bodyweight Dead Bug",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The knees come up one at a time, and the feet go down one at a time",
+      "judgment": true
+    },
+    {
+      "claim": "The lower back rests on the mat; the reach stops before it lifts",
+      "judgment": true
+    },
+    {
+      "claim": "The opposite arm and leg move while the others stay still",
+      "judgment": true
+    },
+    {
+      "claim": "A bent-knee heel tap is an easier version",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: none, and the reviewer found the two recordings the same. Round 2: the arm and leg of the same side reaching, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "DL-01",
+        "severity": "Minor",
+        "point": "The reaching foot partly leaves the picture",
+        "outcome": "changed",
+        "how": "The angled view is wider in every step that uses it"
+      },
+      {
+        "id": "DL-02",
+        "severity": "Minor",
+        "point": "The words say to lower the feet, and the figure keeps them up",
+        "outcome": "changed",
+        "how": "The feet come down one at a time at the end"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "6b83e292e558f416c34c6e160d3780ca14c4db25cbf3b82336c19690bd68a244"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

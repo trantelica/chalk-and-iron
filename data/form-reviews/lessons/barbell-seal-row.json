@@ -1,0 +1,53 @@
+{
+  "name": "Barbell Seal Row",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The bench is high, flat and cannot tip, and low stands hold the bar within reach",
+      "judgment": true
+    },
+    {
+      "claim": "The bar stops just before it touches the bench",
+      "judgment": true
+    },
+    {
+      "claim": "Lifting the chest off the bench is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The bar goes back onto both stands before the hands let go and the lifter slides off",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: the chest lifting off the pad in the pull. Round 2: the same fault in the other recording. Both were found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "RW-02",
+        "severity": "Moderate",
+        "point": "Which way the palms face is not said",
+        "outcome": "changed",
+        "how": "Palms facing your feet"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "cdf7adf7b8385dd539888b95ff3f50ca945b394f6ffa2398f0ad81b8aa2a76fb"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

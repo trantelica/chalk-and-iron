@@ -130,6 +130,7 @@ describe('the faults for the reviewer', () => {
     ['barbell-back-squat', 'short', 'Put it back'], ['barbell-back-squat', 'floating', 'If you get stuck'],
     ['barbell-bench-press', 'short', 'Put it back'], ['barbell-bench-press', 'floating', 'If you get stuck'],
     ['barbell-deadlift', 'floating', 'If it’s too heavy'], ['cable-seated-row', 'floating', 'Put it back'], ['barbell-overhead-press', 'short', 'Put it back'],
+    ['barbell-good-morning', 'floating', 'If you get stuck'], ['barbell-good-morning', 'short', 'Put it back'], ['barbell-seal-row', 'floating', 'Done or stuck'],
   ])('%s: the checks see the hands leave the bar too early (%s)', async (slug, fault, title) => {
     const l = spoiled(await load(slug), fault);
     expect(lessonProblems({ ...l, steps: l.steps.filter((s) => s.title === title) }).join()).toContain('before something holds it');
@@ -140,6 +141,12 @@ describe('the faults for the reviewer', () => {
     ['pin-machine-leg-extension', 'Straighten', 'the roller is up with no shin on it', (p) => { for (const k of ['L', 'R'] as const) p.leg[k].ankle = p.leg[k].ankle.clone().setY(p.leg[k].ankle.y - 0.12); }],
     ['pin-machine-seated-leg-curl', 'Curl', 'the thigh pad is open with the weights up', (p) => { p.at!.gate = p.hip.clone().set(1, 0, 0); }],
     ['cable-standing-fly', 'Open', 'off its handle before the weights rest', handOff],
+    ['bodyweight-nordic-curl', 'Catch yourself', 'a hand slides along the floor', (p) => { if (p.arm.L.hand.y < 0.0576) p.arm.L.hand = p.arm.L.hand.clone().setZ(p.arm.L.hand.z + 0.01 * Math.random()); }],
+    ['bodyweight-nordic-curl', 'Lower', 'an ankle slides under the bar that holds it', (p) => { p.leg.L.ankle = p.leg.L.ankle.clone().setZ(p.leg.L.ankle.z + 0.02 * Math.random()); }],
+    ['bodyweight-reverse-nordic-curl', 'Make it easier', 'a hand comes off the support', (p) => { p.arm.L.hand = p.arm.L.hand.clone().setY(p.arm.L.hand.y + 0.1); }],
+    ['bodyweight-sissy-squat', 'Lower', 'a hand comes off the support', (p) => { p.at!.free = p.hip.clone(); }],
+    ['cable-pull-through', 'Hips back', 'a hand comes off the cable', handOff],
+    ['cable-bayesian-curl', 'Done or stuck', 'the cable goes slack', (p) => { p.at!.handle = p.at!.handle.clone().setZ(p.at!.handle.z - 0.05); }],
     ['cable-kneeling-crunch', 'Curl down', 'off the rope before the weights rest', handOff],
     ['cable-rope-pushdown', 'Push down', 'off the rope before the weights rest', handOff],
     ['cable-overhead-triceps-extension', 'Extend', 'off the rope before the weights rest', handOff],

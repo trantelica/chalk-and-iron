@@ -1,7 +1,8 @@
 // The form lab: draws a lift outside the app, for building it and for the
 // pictures and recordings its review needs (docs/FORM_DEMOS.md Section 4).
 // Start it with `npm run form -- lab`, then open
-//   /tests/form/lab/?lift=<slug>&show=sheet | grips | map | marks | play
+//   /tests/form/lab/?lift=<slug>&show=sheet | grips | map | marks | play | lesson
+// show=lesson draws its guided lesson: every step at five moments, pointers included, or only steps=2,5.
 // show=marks names the shoulders, the elbows and the pose's own landmarks at the
 // far end, from the side and from above. show=play takes view=<name>, words=1, and
 // fault=stall | short | rush with rep=<0 to 3> and phase=<n>, which spoils one rep
@@ -10,6 +11,8 @@ import { Box3, Raycaster, Vector3, type Mesh, type Object3D } from 'three';
 import { SIDES } from '@/form/figure';
 import { momentAt, repSeconds, viewOf, type Lift } from '@/form/lift';
 import { DEMOS, type Slug } from '@/form/lifts';
+import { LESSONS } from '@/form/lessons';
+import { viewAt } from '@/form/lesson';
 import type { Rig } from '@/form/rig';
 import { Stage, formColors } from '@/form/stage';
 import { placeAt, rigFor } from '../measure';
@@ -72,7 +75,44 @@ function words(lift: Lift) {
   add(out, 'p', `Common mistake: ${lift.mistake}`);
 }
 
+async function lessonSheet() {
+  const { lesson } = await LESSONS[slug]!.load();
+  const stage = new Stage(document.createElement('canvas'), formColors());
+  stage.load(lesson.lift);
+  add(out, 'h1', `${lesson.name}, step by step`);
+  const grid = add(out, 'div');
+  grid.className = 'grid';
+  const [w, h, n] = [280, 290, Number(q.get('n') ?? 5)];
+  grid.style.gridTemplateColumns = `repeat(${n}, ${w}px)`;
+  stage.size(w, h, 1);
+  const only = q.get('steps')?.split(',').map(Number);
+  lesson.steps.forEach((s, i) => {
+    if (only && !only.includes(i + 1)) return;
+    for (let j = 0; j < n; j++) {
+      const t = (s.seconds * j) / (n - 1);
+      stage.view = viewAt(s, t);
+      stage.show(s.pose(t), 1);
+      shot(stage, grid, w, h, `${i + 1}. ${j ? '' : s.title} ${t.toFixed(1)} s ${s.badge?.(t) ?? ''}`);
+      const pen = (grid.lastElementChild!.firstElementChild as HTMLCanvasElement).getContext('2d')!;
+      const ink = getComputedStyle(document.documentElement);
+      pen.strokeStyle = pen.fillStyle = ink.getPropertyValue('--form-line');
+      pen.font = `12px ${ink.getPropertyValue('--body-font')}`;
+      const on = (v: Vector3): [number, number] => { const p = v.clone().project(stage.cam); return [((p.x + 1) / 2) * w, ((1 - p.y) / 2) * h]; };
+      const path = (pts: Vector3[]) => { pen.beginPath(); pts.forEach((v) => pen.lineTo(...on(v))); pen.stroke(); };
+      for (const m of s.marks?.(stage.rig, t) ?? []) {
+        const at = 'dot' in m ? m.dot : 'line' in m ? m.line[0] : 'ring' in m ? m.ring : m.arrow[1];
+        if ('line' in m) path(m.line);
+        else if ('arrow' in m) path(m.arrow);
+        if (!('line' in m)) { pen.beginPath(); pen.arc(...on(at), 'ring' in m ? 12 : 4, 0, 7); if ('ring' in m) pen.stroke(); else pen.fill(); }
+        if ('label' in m && m.label) { const [x, y] = on(at); pen.fillText(m.label, x + 8, y + ('dy' in m ? (m.dy ?? 0) / 2 : -8)); }
+      }
+    }
+  });
+  document.body.dataset.ready = 'yes';
+}
+
 async function main() {
+  if (show === 'lesson') return lessonSheet();
   const { lift } = await DEMOS[slug].load();
   const canvas = document.createElement('canvas');
   const stage = new Stage(canvas, formColors());
@@ -173,7 +213,14 @@ async function main() {
       const p = lift.phases[phase];
       let d = depth;
       if (fault && Math.floor(t / all) === badRep) {
-        if (fault === 'short') d = depth * 0.72;
+        if (fault === 'short' && lift.round) {
+          // Each phase that leaves or reaches the spoiled end does so short of it.
+          const end = lift.phases[badPhase].to % 1 ? badPhase : lift.phases.findIndex((x) => x.from !== x.to && x.to % 1);
+          const { from, to } = lift.phases[end];
+          const near = (x: number) => (x === to ? from + (to - from) * 0.6 : x);
+          const u = p.from === p.to ? 0 : (depth - p.from) / (p.to - p.from);
+          d = near(p.from) + (near(p.to) - near(p.from)) * u;
+        } else if (fault === 'short') d = depth * 0.72;
         else if (phase === badPhase) {
           const u = 1 - (depth - p.to) / (p.from - p.to);
           // Goes halfway, sinks back a third, then finishes; or gets there in half the time.

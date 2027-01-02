@@ -58,6 +58,8 @@ export interface Pose {
   turn?: [hips: number, chest: number, head: number];
   /** How far the chest twists about its own back, in degrees; + brings the right shoulder back. Left out: not at all. */
   twist?: number;
+  /** How far the hips and the chest roll about the back's own length, in degrees; + brings the right side up when bowed. Left out: not at all. */
+  roll?: number;
   arm: Record<Side, Arm>;
   leg: Record<Side, Leg>;
   /** Where the equipment is, by the name its builder gave it, and any landmark a check needs. */
@@ -121,7 +123,9 @@ export function skeleton(p: Pose): Frames {
   const F = {} as Frames;
   const turn = p.turn ?? [0, 0, 0];
   F.P = pitched(p.hip, p.pelvis, turn[0]);
+  if (p.roll) for (const v of [F.P.x, F.P.z]) v.applyAxisAngle(F.P.y, -rad(p.roll));
   F.C = pitched(at(F.P, 0, 0.22, -0.01), p.chest, turn[1]);
+  if (p.roll) for (const v of [F.C.x, F.C.z]) v.applyAxisAngle(F.C.y, -rad(p.roll * 0.6));
   F.H = pitched(at(F.C, 0, 0.33, -0.015), p.head, turn[2]);
   if (p.twist) for (const v of [F.C.x, F.C.z]) v.applyAxisAngle(F.C.y, -rad(p.twist));
   for (const [k, s] of SIDES) {

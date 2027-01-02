@@ -1,0 +1,53 @@
+{
+  "name": "Bodyweight Reverse Nordic Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The body leans back from the knees only, and a third of the way is plenty to begin with",
+      "judgment": true
+    },
+    {
+      "claim": "Folding at the hips and arching the back are the two mistakes",
+      "judgment": true
+    },
+    {
+      "claim": "Holding a fixed post ahead makes it easier",
+      "judgment": true
+    },
+    {
+      "claim": "The way out is to sit back onto the heels and put the hands on the floor ahead",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: the back arching in the lean. Round 2: the body not coming all the way up. Both were found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "RL-02",
+        "severity": "Moderate",
+        "point": "Nothing tells a beginner where to stop leaning",
+        "outcome": "changed",
+        "how": "Stop before your hips bend, back arches or knees hurt"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "d700205c3fb93d80cc77381af6de401c844a24c23656f0003aa045d93ae72661"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Cable Bayesian Curl",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "Facing away from a low pulley, the upper arm stays a little behind the body",
+      "judgment": true
+    },
+    {
+      "claim": "The elbow swinging forward is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The handle is kept until the weights rest",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: none, and the reviewer found the two recordings the same. Round 2: the curl stopping short, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "BL-01",
+        "severity": "Moderate",
+        "point": "It says the arm is weaker here, which is not true of everyone, and the easier version could say more",
+        "outcome": "changed",
+        "how": "The claim is gone and the easier version is said in full"
+      },
+      {
+        "id": "BL-02",
+        "severity": "Minor",
+        "point": "A straight wrist is shown and never said",
+        "outcome": "changed",
+        "how": "Step 4 says it"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "36993547a02a21ae074f3565e5eb8dd69a1c2316911b1244e92b5280233fb0e3"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

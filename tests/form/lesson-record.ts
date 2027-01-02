@@ -155,6 +155,14 @@ const MISTAKES: Record<string, { least: number; much(F: Frames, p: Pose): number
   // How far the thumb side of the handle has turned out to the side.
   'Turning your palms up': { least: 50, much: (_F, p) => deg(Math.asin(Math.min(1, (p.arm.L.thumb?.x ?? 0) / (p.arm.L.thumb?.length() || 1)))) },
   'Swinging your body': { least: 14, much: (F) => -lean(F.C) },
+  'Folding at the hips': { least: 30, much: (F) => 180 - deg(F.SL.o.clone().sub(F.TL.o).angleTo(F.UL.o.clone().sub(F.TL.o))) },
+  'Sitting your hips back': { least: 35, much: (F) => 180 - deg(F.SL.o.clone().sub(F.TL.o).angleTo(F.UL.o.clone().sub(F.TL.o))) },
+  // How far in front of its place, a little behind the body, the right upper arm has swung.
+  'Elbow swinging forward': { least: 25, much: (F) => { const a = F.AR.o.clone().sub(F.UR.o); return deg(Math.atan2(a.z, -a.y)) + 18; } },
+  // With the elbows half bent, how far the palms have turned from facing up.
+  'Turning on the way': { least: 50, much: (F, p) => { const bend = deg(F.UL.o.clone().sub(F.AL.o).angleTo(p.arm.L.hand.clone().sub(F.AL.o))); return bend > 80 && bend < 130 ? 80 - deg(Math.asin(Math.min(1, Math.max(-1, p.arm.L.thumb!.x / p.arm.L.thumb!.length())))) : 0; } },
+  'Opening your hip': { least: 25, much: (F) => Math.abs(deg(Math.asin(F.P.x.y))) },
+  'Lifting your chest': { least: 15, much: (F) => 88.5 - lean(F.C) },
   'Leaning back': { least: 14, much: (F) => -lean(F.C) },
 };
 
@@ -166,7 +174,7 @@ const BOXES = [[393, 411], [375, 241], [320, 168]];
 export function lessonProblems(l: Lesson): string[] {
   const bad = new Set<string>();
   const rig = rigFor(l.lift);
-  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads, stand, legs, hang, lap, rope, palms, wide, thighs } = l.rests;
+  const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads, stand, legs, hang, lap, rope, palms, wide, thighs, ground, post, behind } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
   if (total > 90) bad.add(`it runs ${Math.round(total)} seconds; 90 is the most (Nate, 29 Dec 2026), and no least: filler is worse than short (1 Jan 2027)`);
@@ -190,7 +198,7 @@ export function lessonProblems(l: Lesson): string[] {
       const F = skeleton(p);
       const bar = p.at!.bar as Vector3 | undefined;
       const pair = bells === undefined ? [] : ([['L', 'left'], ['R', 'right']] as const).filter(([, name]) => p.at![name]).map(([k, name]) => ({ k, middle: p.at![name], end: p.at![`${name} end`] }));
-      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip) && !(pads && p.at!.yoke) && !(legs && p.at!.turn) && !((hang || rope) && p.at!.left) && !(wide && p.at!.handle) && !(thighs && p.at!.pads) && !(lap && p.at!.pad) && palms === undefined) says('nothing says where its weight is');
+      if (!bar && !pair.length && !(sled && p.at!.plate) && !(handle && p.at!.grip) && !(pads && p.at!.yoke) && !(legs && p.at!.turn) && !((hang || rope) && p.at!.left) && !(wide && p.at!.handle) && !(thighs && p.at!.pads) && !(lap && p.at!.pad) && !(behind && p.at!.handle) && palms === undefined && !ground && !post) says('nothing says where its weight is');
       // A reach the body cannot make comes out as no number at all, which every other check would let through.
       if ([...Object.values(F).map((f) => f.o), ...Object.values(p.at!), p.arm.L.hand, p.arm.R.hand].some((v) => !Number.isFinite(v.x + v.y + v.z))) says('a point is nowhere');
       const wrong = s.badge?.(t) === 'Mistake';
@@ -311,6 +319,28 @@ export function lessonProblems(l: Lesson): string[] {
           if (F[`S${k}`].o.y < 0.04) says('a knee goes through the floor');
           if (plantedAt(p.leg[k]).y < 0.02) says('a foot goes through the floor');
         }
+      }
+      if (ground) {
+        // A hand lying on something: its palm is 5.75 cm under the wrist.
+        const on = (q: Pose, k: 'L' | 'R') => !!q.arm[k].flat && Math.abs(q.arm[k].hand.y - 0.0575 - (q.at!.bench?.y ?? 0)) < 0.0002;
+        for (const [k] of SIDES) {
+          if (p.arm[k].hand.y < 0.0565) says('a hand goes through the floor');
+          if (before && on(p, k) && on(before, k) && p.arm[k].hand.distanceTo(before.arm[k].hand) > 0.0005) says('a hand slides along the floor');
+          if (F[`S${k}`].o.y < 0.04) says('a knee goes through the floor');
+          const g = p.leg[k];
+          for (const far of g.toes ? [] : [-0.055, 0.05, 0.11, 0.17]) if (g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08).addScaledVector(g.toe, far).y < -0.012) says('a foot goes through the floor');
+          // The feet come out only with both hands on the floor.
+          if (ground.anchor && !(p.at!.free && on(p, 'L') && on(p, 'R')) && [before, n ? l.steps[0].pose(0) : null].some((q) => q && g.ankle.distanceTo(q.leg[k].ankle) > 0.001)) says('an ankle slides under the bar that holds it');
+        }
+      }
+      if (post) {
+        const low = SIDES.every(([k]) => p.leg[k].ankle.y < 0.081 || F[`S${k}`].o.y < 0.16);
+        if (p.at!.free ? !low : p.arm.L.hand.distanceTo(post) > 0.065 || (before && !before.at!.free && p.arm.L.hand.distanceTo(before.arm.L.hand) > 0.0005)) says('a hand comes off the support');
+      }
+      if (behind) {
+        const out = p.at!.handle.distanceTo(behind.pulley);
+        if (out < behind.wound - 0.002) says('the cable goes slack');
+        for (const [k] of SIDES) if (!(behind.right && k === 'L') && Math.abs(p.arm[k].hand.distanceTo(p.at!.handle) - behind.apart) > 0.003) says('a hand comes off the cable');
       }
       if (lap) {
         const turn = Math.asin((p.at!.pad.y - lap.pivot.y) / lap.reach);

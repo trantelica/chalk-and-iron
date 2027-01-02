@@ -10,7 +10,7 @@ export const MAY_MOVE = 5;
 
 /** Everything a person reads, and what the timing and the colors say. */
 export function wordsOf(l: Lift): string {
-  const said = [l.name, l.title, l.main, l.help, l.steady ?? [], l.oneSide ?? '', l.views, l.phases.map((p) => [p.caption, p.cue, p.seconds, p.from, p.to, p.step]), l.ease, l.steps, l.lookFor, l.mistake, ...(l.oneLeg ? [l.oneLeg] : []), ...(l.sideHip ? ['sideHip'] : []), ...(l.note ? [l.note] : []), ...(l.mapNote ? [l.mapNote] : [])];
+  const said = [l.name, l.title, l.main, l.help, l.steady ?? [], l.oneSide ?? '', l.views, l.phases.map((p) => [p.caption, p.cue, p.seconds, p.from, p.to, p.step]), l.ease, l.steps, l.lookFor, l.mistake, ...(l.oneLeg ? [l.oneLeg] : []), ...(l.sideHip ? ['sideHip'] : []), ...(l.round ? ['round'] : []), ...(l.note ? [l.note] : []), ...(l.mapNote ? [l.mapNote] : [])];
   return createHash('sha256').update(JSON.stringify(said)).digest('hex');
 }
 

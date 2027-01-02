@@ -1,0 +1,92 @@
+{
+  "name": "Dumbbell Zottman Curl",
+  "family": "Curl",
+  "brief": {
+    "setup": "Standing, a light dumbbell in each hand in front of the thighs, palms forward.",
+    "range": "Curl from 16 degrees short of straight to 128 degrees of bend, palms up; turn the hands over; lower palms down; turn them back.",
+    "tempo": "Ready 0.5 s, curl 1.4 s, turn 1 s, lower 2.7 s, turn 1 s.",
+    "claims": [
+      {
+        "claim": "Palms up on the way up works the biceps; palms down on the way down works the forearms harder",
+        "judgment": true
+      },
+      {
+        "claim": "The turn belongs at the top and the bottom, not on the way: a beginner can see that",
+        "judgment": true
+      },
+      {
+        "claim": "Lighter than an ordinary curl, because lowering palms down is the weaker half",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "elbowR",
+        "at": 0,
+        "min": 150,
+        "max": 175,
+        "why": "Arms almost straight"
+      },
+      {
+        "number": "elbowR",
+        "at": 0.5,
+        "min": 40,
+        "max": 65,
+        "why": "The top of the curl"
+      },
+      {
+        "number": "upperArmR",
+        "min": 8,
+        "max": 20,
+        "why": "The upper arms hardly move"
+      },
+      {
+        "number": "lean",
+        "min": -3,
+        "max": 3,
+        "why": "The body stays still"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 2 sinks back partway. Round 2: recording B, rep 1 stops short of the far end. Round 3: recording A, rep 1 goes up in half the time and then waits. All were found",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "ZC-02",
+        "severity": "Moderate",
+        "point": "A preference: open the arms 6 to 10 degrees more at the bottom",
+        "outcome": "changed",
+        "how": "164 degrees instead of 158"
+      },
+      {
+        "id": "ZC-04",
+        "severity": "Minor",
+        "point": "At the bottom the dumbbells are 3 mm inside the thigh muscle",
+        "outcome": "changed",
+        "how": "They hang a little further out and clear it"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "216573494c64151787f204276ac28dafd413907cd3f1ce91852a63d3109d640e"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

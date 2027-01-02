@@ -1,0 +1,91 @@
+{
+  "name": "Bodyweight Sissy Squat",
+  "family": "Squat",
+  "brief": {
+    "setup": "Feet 22 cm apart, toes forward, one hand on the upright handle of a fixed post at about 1 m.",
+    "range": "From standing tall to 71 degrees of knee bend: shins 44 degrees forward, thighs and body 27 degrees back, heels up 37 degrees.",
+    "tempo": "Ready 0.7 s, lower 2.6 s, hold 0.4 s, stand up 1.6 s.",
+    "claims": [
+      {
+        "claim": "The knees travel forward and the thighs, hips and trunk lean back as one; the heels rise",
+        "judgment": true
+      },
+      {
+        "claim": "The quads do most of the work; the middle, buttocks and calves hold the line and the balance",
+        "judgment": true
+      },
+      {
+        "claim": "Held with one hand, because balance fails before the quads do, and the hand is the way out of a stuck rep",
+        "judgment": true
+      },
+      {
+        "claim": "About 70 degrees of knee bend shows the lift without asking a beginner for full depth",
+        "judgment": true
+      },
+      {
+        "claim": "Sitting the hips back is the mistake to warn about first: it makes an ordinary squat",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "kneeR",
+        "at": 0,
+        "min": 170,
+        "max": 180,
+        "why": "Stands tall"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 105,
+        "max": 135,
+        "why": "45 to 75 degrees of bend"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": -30,
+        "max": -10,
+        "why": "The body leans back with the thighs"
+      },
+      {
+        "number": "hipR",
+        "min": 172,
+        "max": 180,
+        "why": "Hips straight, all through the rep"
+      },
+      {
+        "number": "kneeOffToesR",
+        "max": 3,
+        "why": "Knees point the way the toes do"
+      }
+    ],
+    "contacts": [],
+    "exceptions": []
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 1,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 3 stops short of the far end. It was found",
+      "found": true
+    },
+    "points": [],
+    "verdict": "pass",
+    "reason": "Passed in round 1 with preferences only. It judged against the standard it wrote before seeing the lift.",
+    "words": "9869b9b8ed5bd2a7605069f641455431d02d2ba9661c7ae35dc25836b1218bf4"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

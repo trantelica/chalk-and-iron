@@ -1,0 +1,110 @@
+{
+  "name": "Dumbbell Single-Leg Romanian Deadlift",
+  "family": "Hinge",
+  "brief": {
+    "setup": "On the left leg, knee soft, the right foot just off the floor. A dumbbell in each hand, palms facing in.",
+    "range": "From standing tall to the body leaning 70 degrees, the free leg in line with it behind.",
+    "tempo": "Ready 0.8 s, lower 2.5 s, hold 0.5 s, stand up 1.8 s.",
+    "claims": [
+      {
+        "claim": "The body and the free leg tip together over the standing hip, the hips facing the floor",
+        "judgment": true
+      },
+      {
+        "claim": "The standing hamstrings and glutes do most of the work; the inner thigh, calf and lower back steady it",
+        "judgment": true
+      },
+      {
+        "claim": "The free hip turning open is the mistake to warn about first, because it grows with every rep",
+        "judgment": true
+      },
+      {
+        "claim": "Trying it with no weight first, and the back toes resting on the floor as the easier version",
+        "judgment": true
+      },
+      {
+        "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so \"breathe out\" is a cautious default",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+      }
+    ],
+    "targets": [
+      {
+        "number": "lean",
+        "at": 0,
+        "min": 0,
+        "max": 10,
+        "why": "Stands tall"
+      },
+      {
+        "number": "lean",
+        "at": 1,
+        "min": 55,
+        "max": 75,
+        "why": "The body comes close to level"
+      },
+      {
+        "number": "kneeL",
+        "at": 0,
+        "min": 155,
+        "max": 170,
+        "why": "A small bend in the standing knee"
+      },
+      {
+        "number": "kneeL",
+        "at": 1,
+        "min": 150,
+        "max": 168,
+        "why": "It hardly bends further"
+      },
+      {
+        "number": "spineBend",
+        "min": -0.5,
+        "max": 0.5,
+        "why": "The back keeps its shape"
+      },
+      {
+        "number": "kneeR",
+        "at": 1,
+        "min": 165,
+        "max": 180,
+        "why": "The free leg is long at the far end"
+      }
+    ],
+    "contacts": [],
+    "exceptions": [
+      {
+        "check": "feet planted",
+        "limit": 110,
+        "why": "The free leg swings up behind; the standing foot does not move"
+      }
+    ]
+  },
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: none, and the reviewer found the two recordings the same. Round 2: recording A, rep 1 sinks back partway on the way down, which was found",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SR-01",
+        "severity": "Minor",
+        "point": "Nothing measures the standing foot sliding or the hips turning",
+        "outcome": "withdrawn",
+        "how": "In a correct rep the foot is fixed in place and the hips are fixed level and square: 0 cm and 0 degrees"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "6f6afc1dbc60f8074fda9e5a1e3040d2d7cb52db50b469be44ee6b29523fe31f"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}

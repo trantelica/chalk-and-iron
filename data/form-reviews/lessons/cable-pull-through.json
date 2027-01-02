@@ -1,0 +1,67 @@
+{
+  "name": "Cable Pull-Through",
+  "claims": [
+    {
+      "claim": "Novice lifters show a larger rise in blood pressure when they hold their breath under load; the harm to healthy people is unconfirmed, so the lesson never says to hold it",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/23222073/"
+    },
+    {
+      "claim": "The pulley is low, the clip closed, and the rope is taken by reaching back between the legs",
+      "judgment": true
+    },
+    {
+      "claim": "The hips go back and forward while the knees keep a small bend; squatting is the common mistake",
+      "judgment": true
+    },
+    {
+      "claim": "The arms only hold the rope",
+      "judgment": true
+    },
+    {
+      "claim": "The rope is kept until the weights rest",
+      "judgment": true
+    }
+  ],
+  "review": {
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: squatting where it should hinge, which was found. Round 2: the arms lifting the rope at the end, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "PT-02",
+        "severity": "Moderate",
+        "point": "Nothing tells a beginner where to stop",
+        "outcome": "changed",
+        "how": "Stop before your back rounds"
+      },
+      {
+        "id": "PT-03",
+        "severity": "Moderate",
+        "point": "No easier version",
+        "outcome": "changed",
+        "how": "Practice with no rope, hips back to tap a wall"
+      },
+      {
+        "id": "PT-04",
+        "severity": "Minor",
+        "point": "Don’t bend your knees could be read as lock them",
+        "outcome": "changed",
+        "how": "Don’t squat down, and keep the same small bend"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "9fb939d25bc4620d19b3ae19e0f1a40e28f5dd7c98f5d9b756ab1f9ef557bf1b"
+  },
+  "nate": {
+    "openToEveryone": null
+  }
+}
