@@ -18,7 +18,7 @@ export function bowing(shin: number, thigh: number): Pose {
     arm: both((s) => ({ hand: bar.clone().add(V(s * 0.37, 0, 0)), pole: at(P, 0, -1, -0.35).sub(hip), girdle: [-0.005, 0, -0.012], front: at(P, 0, 1, 0.4).sub(hip), over: at(P, 0, 0.3, -1).sub(hip) })),
   };
 }
-export const hinging = (d: number) => bowing(lerp(10, -10, d), lerp(2, 31, d));
+export const hinging = (d: number) => bowing(lerp(12, -10, d), lerp(-3, 31, d));
 
 export const lift: Lift = {
   name: 'Barbell Good Morning',

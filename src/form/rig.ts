@@ -8,7 +8,7 @@ import type { Lift } from './lift';
 
 const turnOf = (f: Frame) => new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(f.x, f.y, f.z));
 /** On a one-sided lift these light only on the working side; the rest hold the body on both. */
-const ONE_SIDED: Muscle[] = ['lats', 'mid back', 'rear shoulder', 'biceps'];
+const ONE_SIDED: Muscle[] = ['lats', 'mid back', 'rear shoulder', 'biceps', 'forearms'];
 const LEG: Muscle[] = ['quads', 'glutes', 'adductors', 'hamstrings', 'calves', 'shins'];
 
 export class Rig {

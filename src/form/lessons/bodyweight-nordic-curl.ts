@@ -4,6 +4,7 @@ import { box, group } from '../gear';
 import { smooth, type Lesson, type Mark } from '../lesson';
 import { along, outer } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
+import { TUCKED } from '../kneel';
 import { ANCHOR, LANDING, LOW, PALM, curling, lift as curl } from '../lifts/bodyweight-nordic-curl';
 
 const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
@@ -21,28 +22,41 @@ function raised(lean: number): Pose {
   return p;
 }
 
-// ---- the way out: down, then the hips bend and the hands walk back
-const WALK: [second: number, lean: number, fold: number][] = [[0.3, LOW, 0], [1.5, 54, 30], [2.5, 32, 56], [3.5, 12, 76], [4.1, 8, 79], [5.6, 0, 0]];
-/** Where each hand is and when it moves: from this second to that, to this far ahead. */
-const HANDS: Record<Side, [number, number, number][]> = { R: [[1.3, 1.9, 0.66], [2.6, 3.2, 0.44]], L: [[1.9, 2.5, 0.66], [3.2, 3.8, 0.44]] };
-const LEAVE = 4;
-function walkingBack(t: number): Pose {
+// ---- the way out: down, then the hips bend and the hands walk back to all fours, and each foot comes out from under the bar
+const WALK: [second: number, lean: number, fold: number][] = [[0.3, LOW, 0], [1.5, 54, 30], [3.2, 8, 79]];
+/** When each hand moves, and how far ahead it comes down. */
+const HANDS: Record<Side, [from: number, to: number]> = { R: [1.3, 1.9], L: [1.9, 2.5] };
+const NEAR = 0.66;
+/** When each foot comes out, and where that knee and ankle end: on the floor ahead of the pad. */
+const SLIDE: Record<Side, [from: number, to: number]> = { L: [3.8, 5.3], R: [5.5, 7] };
+const ANKLE = V(0.115, 0.082, -0.143);
+/** The hips this far ahead of the knees on the pad, and as high as the thighs then hold them. */
+const over = (z: number) => V(0, TUCKED.knee.y + Math.sqrt(0.42 ** 2 - z ** 2), z);
+function gettingOut(t: number): Pose {
   const [lean, fold] = along(WALK, t);
   const p = leant(lean, fold);
-  const u = smooth(part(t, LEAVE, 5));
+  const first = smooth(part(t, SLIDE.L[0] - 0.3, SLIDE.L[1]));
+  const last = smooth(part(t, SLIDE.R[0], SLIDE.R[1]));
+  if (first > 0) p.hip = over(lerp(p.hip.z, 0.226, first)).lerp(V(0, 0.4655, 0.266), last);
   for (const [k, s] of SIDES) {
-    let z = LANDING.z;
-    let up = 0;
-    for (const [a, b, to] of HANDS[k]) { const w = part(t, a, b); if (w > 0) { z = lerp(z, to, smooth(w)); up = 0.035 * Math.sin(Math.PI * w) ** 2; } }
+    const w = part(t, ...HANDS[k]);
     const a = p.arm[k];
-    // Once they leave the floor the hands go to where this body carries them, not to a place in the air.
-    const own = { hand: a.hand.clone(), ...a.open! };
-    const [fingers, back] = [V(0, 0, 1).lerp(own.fingers, u).normalize(), V(0, 1, 0).lerp(own.back, u)];
-    a.hand = V(s * LANDING.x, PALM + up, z).lerp(own.hand, u);
-    // The elbows stay out to the sides on the way, so the arms never pass through straight.
-    a.pole!.lerp(V(s, 0.1, -0.5), smooth(part(t, 2.4, 3.4)) * (1 - smooth(part(t, 5.2, 6.6))));
-    a.open = { fingers, back: back.addScaledVector(fingers, -back.dot(fingers)).normalize() };
+    a.hand = V(s * LANDING.x, PALM + 0.035 * Math.sin(Math.PI * w) ** 2, lerp(LANDING.z, NEAR, smooth(w)));
+    // The elbows stay out to the sides, so the arms never pass through straight.
+    a.pole!.lerp(V(s, 0.1, -0.5), smooth(part(t, 2, 3)));
+    a.open = { fingers: V(0, 0, 1), back: V(0, 1, 0) };
+    const u = smooth(part(t, ...SLIDE[k]));
+    if (u === 0) continue;
+    // The foot points, then the whole leg slides ahead under the bar.
+    const turn = (Math.PI / 180) * lerp(90, 32, smooth(part(u, 0, 0.3)));
+    const toe = V(0, -Math.sin(turn), -Math.cos(turn));
+    const from = p.leg[k];
+    p.leg[k] = {
+      ankle: V(s * ANKLE.x, lerp(from.ankle.y, ANKLE.y, smooth(part(u, 0.3, 0.9))) + 0.02 * Math.sin(Math.PI * u) ** 2, lerp(from.ankle.z, ANKLE.z, u)), pole: from.knee!.clone().sub(p.hip.clone().setX(s * 0.09).lerp(from.ankle, 0.5)).lerp(V(0, -0.2, 0.2), u), toe, sole: V(0, -Math.cos(turn), Math.sin(turn)),
+      toes: from.toes!.clone().lerp(toe, smooth(part(u, 0, 0.12))).normalize(),
+    };
   }
+  if (t > SLIDE.L[0]) p.at!.free = V(0, 0, 0);
   return p;
 }
 
@@ -73,8 +87,8 @@ export const lesson: Lesson = {
   rests: { ground: { anchor: true } },
   steps: [
     {
-      title: 'Hold your ankles down', text: 'Kneel on a pad, toes tucked under. Hook your lower legs under a padded bar. Pull up against it hard: it must not move.',
-      seconds: 9, still: 4, view: ANGLE, then: { view: { az: 62, el: 12, dist: 2, at: [0, 0.24, -0.2] }, from: 1.4 }, pose: (t) => ({ ...leant(0), brace: 0.5 * smooth(part(t, 3, 4)) }),
+      title: 'Hold your ankles down', text: 'Kneel on a pad with clear floor ahead. Hook your legs under a padded bar just above your heels. Pull up hard: it must not move.',
+      seconds: 9.4, still: 4, view: ANGLE, then: { view: { az: 62, el: 12, dist: 2, at: [0, 0.24, -0.2] }, from: 1.4 }, pose: (t) => ({ ...leant(0), brace: 0.5 * smooth(part(t, 3, 4)) }),
       marks: (rig, t) => (t > 2.2 ? [{ dot: V(0.22, ANCHOR.y, ANCHOR.z), label: 'Can’t move', side: 1, dy: -50 }, ...(t > 3.2 ? [{ arrow: [outer(rig.F.FL.o, 0.16), outer(rig.F.FL.o, 0.16).add(V(0, 0.13, 0))] as [Vector3, Vector3] }] : [])] : []),
     },
     {
@@ -83,8 +97,8 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 1 ? line(rig.F) : []),
     },
     {
-      title: 'Start easier', text: 'First time? Lower onto a sturdy bench that can’t slide. Let your hands catch you, then push back up.',
-      seconds: 7.2, still: 3.9, view: { ...ANGLE, az: 64, dist: 4.2 }, pose: easier,
+      title: 'Start easier', text: 'First time? Put a sturdy bench that can’t slide where both palms land flat on it. Catch yourself, then push back up.',
+      seconds: 7.8, still: 3.9, view: { ...ANGLE, az: 64, dist: 4.2 }, pose: easier,
       marks: (_rig, t) => (t < 2.8 ? [{ dot: V(0.44, BENCH.y, BENCH_Z + 0.06), label: 'Can’t slide', side: 1, dy: 56 }] : []),
     },
     {
@@ -109,9 +123,9 @@ export const lesson: Lesson = {
       marks: (rig) => line(rig.F),
     },
     {
-      title: 'Done or stuck', text: 'Can’t push up? Bend your hips and walk your hands back until you’re kneeling. Then slide your feet out from the bar.',
-      seconds: 7.8, still: 2.5, view: { ...ANGLE, az: 70 }, pose: walkingBack,
-      marks: (rig, t) => (t > 1.2 && t < 4 ? [{ dot: rig.hands.L.root.position.clone(), label: 'Walk them back', side: 1, dy: 50 }] : []),
+      title: 'Done or stuck', text: 'Can’t push up? Bend your hips and walk your hands back to all fours. Then slide out one foot at a time from under the bar.',
+      seconds: 8.6, still: 2.8, view: { ...ANGLE, az: 70, dist: 4.2, at: [0, 0.5, 0.2] }, pose: gettingOut,
+      marks: (rig, t) => (t > 1.2 && t < 3.4 ? [{ dot: rig.hands.L.root.position.clone(), label: 'Walk them back', side: 1, dy: 50 }] : t > 3.8 ? [{ dot: rig.F[t < 5.4 ? 'FL' : 'FR'].o.clone(), label: 'Foot out', side: -1, dy: 46 }] : []),
     },
     {
       title: 'Your turn', text: 'Start with two or three reps. Stop if you feel pain behind your thigh or in your knee.',

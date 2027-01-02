@@ -34,9 +34,9 @@ const back = (t: number) => tipped(along([[0.5, 0], [3.4, 1]], t)[0]);
 const up = (t: number) => tipped(along([[0.4, 1], [2.5, 0]], t)[0]);
 const opening = (t: number) => { const [d, open] = along([[0.3, 0, 0], [2, 0.92, 38], [3, 0.92, 38], [4.4, 0, 0], [4.7, 0, 0], [6.9, 0.92, 0], [7.6, 0.92, 0]], t); return tipped(d, open); };
 const easier = (t: number) => kickstand(along([[0.6, 0], [3, 1], [3.5, 1], [5.5, 0]], t)[0]);
-/** A wobble partway down, then the free foot comes down and both legs stand up. */
+/** A wobble partway down; the free foot comes down while the body still leans, and then both legs stand up. */
 function wobbling(t: number): Pose {
-  const [d, down] = along([[0, 0.45, 0], [0.3, 0.45, 0], [1, 0.52, 0], [2.3, 0.12, 1], [3.4, 0, 1]], t);
+  const [d, down] = along([[0, 0.45, 0], [0.3, 0.45, 0], [1, 0.52, 0], [2, 0.44, 1], [2.5, 0.44, 1], [4.2, 0, 1]], t);
   const p = stepped(tipped(d), BESIDE, down);
   if (t < 1.6) { const sway = 0.018 * Math.sin(t * 7) * smooth(t / 0.4) * smooth((1.6 - t) / 0.5); for (const v of [p.hip, ...Object.values(p.at!), p.arm.L.hand, p.arm.R.hand]) v.x += sway; for (const k of ['L', 'R'] as const) { p.arm[k].elbow?.add(V(sway, 0, 0)); const g = p.leg[k]; if (k === 'L' && g.knee) { g.pole = g.knee.clone().sub(p.hip.clone().add(V(0.09 - sway, 0, 0)).lerp(g.ankle, 0.5)); g.knee = undefined; } else if (k === 'R') { g.ankle.x += sway; if (g.knee) g.knee.x += sway; } } }
   return p;
@@ -58,12 +58,12 @@ export const lesson: Lesson = {
   rests: { bells: BELL_FLOOR },
   steps: [
     {
-      title: 'Find your balance', text: 'Stand on one foot, that knee a little bent. Press your big toe, little toe and heel into the floor. Look at one spot ahead.',
-      seconds: 9, still: 4.8, view: ANGLE, then: { view: { az: 40, el: 30, dist: 1.5, at: [0, 0.16, 0.04] }, from: 2.6, until: 7 }, pose: balancing,
-      marks: (_rig, t) => (t > 3.5 && t < 7.2 ? [{ line: [...SOLE, SOLE[0]] }, { dot: SOLE[0] }, { dot: SOLE[1] }, { dot: SOLE[2], label: 'Three points down', side: 1, dy: 60 }] : []),
+      title: 'Find your balance', text: 'Hold light dumbbells, or none the first time. Stand on one foot, knee a little bent. Press big toe, little toe and heel into the floor.',
+      seconds: 9.4, still: 4.8, view: ANGLE, then: { view: { az: 40, el: 30, dist: 1.5, at: [0, 0.16, 0.04] }, from: 2.6, until: 7 }, pose: balancing, caption: () => 'Look at a spot on the floor ahead',
+      marks: (_rig, t) => (t > 3.5 && t < 7.2 ? [{ line: [...SOLE, SOLE[0]] }, { dot: SOLE[0] }, { dot: SOLE[1] }, { dot: SOLE[2], label: 'Three points', side: 1, dy: 60 }] : []),
     },
     {
-      title: 'Hips back', text: 'Breathe in. Push your hips back and reach your free heel behind you. Body and leg tip together, like a seesaw.',
+      title: 'Hips back', text: 'Breathe in and push your hips back. Body and free leg tip together. Stop before your back rounds or your hips turn open.',
       seconds: 7.6, still: 4.4, view: SIDE, pose: back, caption: (t) => (t > 3.7 ? PAUSED : ''),
       marks: (rig) => [backLine(rig.F), { line: [outer(rig.F.TR.o, -0.2), outer(rig.F.SR.o, -0.2), outer(rig.F.FR.o, -0.2)] }],
     },
@@ -84,13 +84,13 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 0.5 && t < 4 ? [{ dot: V(-0.08, 0.02, -0.34 + BALL[1]), label: 'Toes rest here', side: -1, dy: 50 }] : []),
     },
     {
-      title: 'If you wobble', text: 'Put your free foot down right away and stand up on both legs. Then start the next rep from there.',
-      seconds: 6.6, still: 2.6, view: ANGLE, pose: wobbling,
-      marks: (rig, t) => (t > 2.3 ? [{ dot: rig.F.FR.o.clone(), label: 'Foot down', side: -1, dy: 50 }] : []),
+      title: 'If you wobble', text: 'Put your free foot down right away. Then stand up on both legs and start the next rep from there.',
+      seconds: 6.6, still: 2.3, view: ANGLE, pose: wobbling,
+      marks: (rig, t) => (t > 1.9 ? [{ dot: rig.F.FR.o.clone(), label: 'Foot down', side: -1, dy: 50 }] : []),
     },
     {
-      title: 'Your turn', text: 'Try it with no weight first. Stop if you feel pain in your back or behind your thigh.',
-      seconds: once + 2, still: 3.2, view: ANGLE, pose: (t) => tipped(t < once ? momentAt(hinge, t).depth : 0),
+      title: 'Your turn', text: 'Stand on both feet before you put the dumbbells down. Then switch legs. Stop if your back or the back of your thigh hurts.',
+      seconds: once + 2.8, still: 3.4, view: ANGLE, pose: (t) => (t < once ? tipped(momentAt(hinge, t).depth) : stepped(tipped(0), BESIDE, smooth((t - once - 0.2) / 0.9))),
       caption: (t) => { if (t >= once) return 'Next: the same number on your other leg'; const p = hinge.phases[momentAt(hinge, t).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],

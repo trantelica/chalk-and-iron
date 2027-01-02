@@ -72,8 +72,8 @@
       },
       {
         "number": "lean",
-        "min": -94,
-        "max": -90,
+        "min": -91,
+        "max": -88,
         "why": "The trunk does not move"
       }
     ],
@@ -87,6 +87,18 @@
       {
         "a": "mat",
         "b": "mid back",
+        "upTo": 1,
+        "why": "Lying on the mat"
+      },
+      {
+        "a": "mat",
+        "b": "lats",
+        "upTo": 1,
+        "why": "Lying on the mat"
+      },
+      {
+        "a": "mat",
+        "b": "lower back",
         "upTo": 1,
         "why": "Lying on the mat"
       }

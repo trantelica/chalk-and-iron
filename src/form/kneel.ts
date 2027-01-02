@@ -23,8 +23,8 @@ export const tucked = (): Record<Side, Leg> => both((s) => ({ ankle: TUCKED.ankl
 
 /** The tops of the feet flat on the pad. */
 export const FLAT_KNEE = V(0.11, PAD + 0.041, 0);
-const FLAT_ANKLE = V(0.11, PAD + 0.081, -Math.sqrt(THIGH ** 2 - 0.04 ** 2));
-export const flatFeet = (): Record<Side, Leg> => both((s) => ({ ankle: FLAT_ANKLE.clone().setX(s * FLAT_ANKLE.x), knee: FLAT_KNEE.clone().setX(s * FLAT_KNEE.x), toe: V(0, -0.27, -1).normalize(), sole: V(0, -1, 0.27).normalize() }));
+const FLAT_ANKLE = V(0.11, PAD + 0.057, -Math.sqrt(THIGH ** 2 - 0.016 ** 2));
+export const flatFeet = (): Record<Side, Leg> => both((s) => ({ ankle: FLAT_ANKLE.clone().setX(s * FLAT_ANKLE.x), knee: FLAT_KNEE.clone().setX(s * FLAT_KNEE.x), toe: V(0, -0.45, -1).normalize(), sole: V(0, -1, 0.45).normalize() }));
 
 /** The pad: under the knees, the shins and, on the thin one, the feet. */
 export const kneelingPad = (m: Materials, thick = PAD, long = 0.78, ahead = 0.15) => group(box(0.62, thick - 0.002, long, m.pad, 0, (thick - 0.002) / 2, ahead - long / 2));

@@ -38,7 +38,7 @@ export const lift: Lift = {
   steps: [
     ['Set up', 'Kneel on a thick pad with your knees hip width apart and the tops of your feet flat behind you. Kneel tall, so your shoulders are over your hips and your hips over your knees. Reach your arms straight ahead, palms down. Tighten your middle and squeeze your buttocks. Keep the space behind you clear.'],
     ['Lean back', 'Take about three seconds to lean back from your knees only. Thighs, hips and shoulders move together in one straight line. Stop at about a third of the way to the floor, or sooner if your hips start to bend, your back starts to arch or your knees hurt. Hold briefly.'],
-    ['Come up', 'Push your shins and feet into the pad to bring your whole body back up in one piece, until you’re kneeling tall. If you can’t, sit back onto your heels. After your last rep, put your hands on the floor ahead and stand up one foot at a time.'],
+    ['Come up', 'Push your shins and feet into the pad to bring your whole body back up in one piece, until you’re kneeling tall. Stuck? Bend at your hips, bring your chest forward and sit back onto your heels. After your last rep, put your hands on the floor ahead and stand up one foot at a time.'],
   ],
   lookFor: 'From the side, your knees, hips and shoulders stay in one straight line as you lean back and as you come up.',
   mistake: 'Sitting back toward your heels or arching your back to go lower. Squeeze your buttocks and lean back less. Too hard? Hold a sturdy post in front of you with both hands. Go a little further over weeks, not in one day, and stop if you feel pain in your knee.',

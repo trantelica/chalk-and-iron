@@ -64,6 +64,12 @@
         "b": "shin",
         "upTo": 2,
         "why": "The knees and shins press into the pad"
+      },
+      {
+        "a": "pad",
+        "b": "shins",
+        "upTo": 1,
+        "why": "The knees and shins press into the pad"
       }
     ],
     "exceptions": [

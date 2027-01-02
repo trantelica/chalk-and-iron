@@ -123,7 +123,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => [chestMark(pulled(0)), { dot: outer(rig.F.AL.o, rig.F.AL.o.x + 0.06), ...(t > 2.2 ? { label: 'Elbows up and back', side: -1 as const, dy: -60 } : {}) }],
     },
     {
-      title: 'Lower', text: 'Breathe in. Take two seconds to lower it, until your arms are straight and your shoulder blades spread.',
+      title: 'Lower', text: 'Breathe in. Take two seconds to lower it, until your arms are nearly straight and your shoulder blades spread.',
       seconds: 6, still: 3.6, view: SIDE, pose: down,
       marks: () => [chestMark(pulled(0))],
     },

@@ -69,7 +69,7 @@ export const lift: Lift = {
   steps: [
     ['Set up', 'Use a high, flat bench that can’t tip, with low stands that hold the bar under your shoulders. Lie face down with your chest, belly and hips on the bench and your head past its end. Grip a little wider than your shoulders, palms facing your feet, thumbs wrapped. Lift the bar just off the stands.'],
     ['Pull', 'Pull your elbows up and back, about halfway between your sides and straight out. Bring the bar toward your lower ribs and squeeze your shoulder blades together. Stop just before the bar touches the bench. Keep your chest down and your legs still. Hold briefly.'],
-    ['Lower', 'Take about two seconds to lower the bar until your arms are straight and your shoulder blades spread. After your last rep, or if you get stuck, lower it onto both stands, check it’s steady, then let go and slide back off the bench.'],
+    ['Lower', 'Take about two seconds to lower the bar until your arms are nearly straight and your shoulder blades spread. After your last rep, or if you get stuck, lower it onto both stands, check it’s steady, then let go and slide back off the bench.'],
   ],
   lookFor: 'From the side, your chest and hips stay flat on the bench. Only your arms and shoulder blades move.',
   mistake: 'Lifting your chest off the bench to finish the pull. Keep your breastbone on the pad and use less weight. Start with an empty bar or small plates that clear the floor. Stop if you feel pain in your shoulder or lower back.',

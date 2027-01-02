@@ -11,7 +11,7 @@ export const HALF = 0.042;
 const ROPE = 0.36;
 
 export interface Through { shin: number; thigh: number; lean: number; /** How far the arms point back from straight down, in degrees. */ arms: number }
-export const through = (d: number): Through => ({ shin: lerp(7, -6, d), thigh: lerp(9, 35, d), lean: lerp(1, 58, d), arms: lerp(-18, 29, d) });
+export const through = (d: number): Through => ({ shin: lerp(7, -6, d), thigh: lerp(4, 35, d), lean: lerp(1, 58, d), arms: lerp(-18, 29, d) });
 
 /** Facing away from the pulley, the rope between the legs, arms long. */
 export function pulling(o: Through): Pose {

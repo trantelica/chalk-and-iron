@@ -44,7 +44,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 0.6 ? [plumb(rig.F), upper(rig.F), { dot: outer(rig.F.AR.o, rig.F.AR.o.x - 0.07), label: 'A little behind', side: -1, dy: 54 }] : []),
     },
     {
-      title: 'Curl', text: 'Breathe out and bend your elbow. Your upper arm stays where it is. Stop before your elbow comes forward.',
+      title: 'Curl', text: 'Breathe out and bend your elbow, wrist straight. Your upper arm stays where it is. Stop before your elbow comes forward.',
       seconds: 6.6, still: 3.4, view: SIDE, pose: up, caption: (t) => (t > 2.3 ? PAUSED : ''),
       marks: (rig, t) => [plumb(rig.F), upper(rig.F), ...(t > 2.3 ? [{ dot: outer(rig.F.AR.o, rig.F.AR.o.x - 0.07), label: 'Elbow stays back', side: -1, dy: 54 } as Mark] : [])],
     },
@@ -65,8 +65,8 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 5.1 ? [{ dot: rig.hands.R.root.position.clone(), label: 'Now let go', side: 1, dy: -60 }] : []),
     },
     {
-      title: 'Your turn', text: 'Start light: your arm is weaker here. Stop if you feel pain in the front of your shoulder.',
-      seconds: once + 2, still: 2.4, view: ANGLE, pose: (t) => bayesian(t < once ? momentAt(curl, t).depth : 0),
+      title: 'Your turn', text: 'Start light. If the stretch is too much, keep your arm nearer your side. Stop if the front of your shoulder hurts.',
+      seconds: once + 2.8, still: 2.4, view: ANGLE, pose: (t) => bayesian(t < once ? momentAt(curl, t).depth : 0),
       caption: (t) => { if (t >= once) return 'Next: the other arm, your other foot ahead'; const p = curl.phases[momentAt(curl, t).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],

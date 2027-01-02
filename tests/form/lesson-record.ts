@@ -329,7 +329,8 @@ export function lessonProblems(l: Lesson): string[] {
           if (F[`S${k}`].o.y < 0.04) says('a knee goes through the floor');
           const g = p.leg[k];
           for (const far of g.toes ? [] : [-0.055, 0.05, 0.11, 0.17]) if (g.ankle.clone().addScaledVector(g.sole ?? V(0, 1, 0), -0.08).addScaledVector(g.toe, far).y < -0.012) says('a foot goes through the floor');
-          if (ground.anchor && [before, n ? l.steps[0].pose(0) : null].some((q) => q && g.ankle.distanceTo(q.leg[k].ankle) > 0.001)) says('an ankle slides under the bar that holds it');
+          // The feet come out only with both hands on the floor.
+          if (ground.anchor && !(p.at!.free && on(p, 'L') && on(p, 'R')) && [before, n ? l.steps[0].pose(0) : null].some((q) => q && g.ankle.distanceTo(q.leg[k].ankle) > 0.001)) says('an ankle slides under the bar that holds it');
         }
       }
       if (post) {

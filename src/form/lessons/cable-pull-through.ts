@@ -17,7 +17,7 @@ const SQUAT: Through = { shin: 26, thigh: 52, lean: 30, arms: 12 };
 /** How far back toward the machine the weights come to rest, reaching for the rope. */
 export const NEAR = (() => { const d = PULLEY.clone().sub(own(REACH).at!.handle); return d.z + Math.sqrt(WOUND ** 2 - d.y ** 2); })();
 /** Standing up with the rope, then walking forward; `t` 0 to 4.6. */
-const walking = (t: number) => strode(posed(along([[0.5, ...numbers(REACH)], [2.3, ...numbers(through(0))]], t)), NEAR, smooth((t - 2.3) / 2.3), 0.01);
+const walking = (t: number) => strode(posed(along([[0.5, ...numbers(REACH)], [2.3, ...numbers(through(0))]], t)), NEAR, smooth((t - 2.3) / 2.3), 0.05);
 
 // ---- what each step plays
 const back = (t: number) => rep(along([[0.4, 0], [3, 1]], t)[0]);

@@ -57,7 +57,7 @@ export const lesson: Lesson = {
     },
     {
       title: 'Where to stop', text: 'Stop with your hand and heel just off the floor. Stop sooner if your lower back starts to lift.',
-      seconds: 6, still: 3, view: { ...SIDE, dist: 4.3 }, pose: () => out(1), caption: () => PAUSED,
+      seconds: 6, still: 3, view: { ...SIDE, dist: 4.7 }, pose: () => out(1), caption: () => PAUSED,
       marks: (rig, t) => [backMark(rig.F), ...(t > 0.8 ? [{ dot: at(rig.F.FR, 0, -0.07, -0.05), label: 'Just off the floor', side: 1 as const, dy: 56 }] : [])],
     },
     {

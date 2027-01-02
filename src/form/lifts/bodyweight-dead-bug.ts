@@ -3,7 +3,7 @@ import { box, group } from '../gear';
 import type { Lift } from '../lift';
 
 /** Lying on the back, head toward -z: the height of the hips, and the lean of each part. */
-export const LIE = { hip: V(0, 0.156, 0), pelvis: -88, chest: -92.5, head: -95 };
+export const LIE = { hip: V(0, 0.157, 0), pelvis: -93.5, chest: -89.5, head: -99 };
 /** The shoulder joints, and the hip joints, of a body lying like that. */
 export interface Limbs { /** How far an arm has gone overhead from straight up, and a thigh down from straight up, in degrees. */ arm: number; thigh: number; /** The bend at the knee, 0 straight. */ knee: number; /** How far the foot is turned from the line of the shin; left out: as it rests with nothing under it. */ foot?: number }
 export const HOME: Limbs = { arm: 0, thigh: 0, knee: 90 };
@@ -12,8 +12,8 @@ export const toward = (a: Limbs, b: Limbs, u: number): Limbs => ({ arm: lerp(a.a
 
 /** Lying with each arm and leg where its side says. `arch` lifts the lower back, for the lesson's mistake. */
 export function lying(limbs: Record<Side, Limbs>, arch = 0): Pose {
-  const pelvis = LIE.pelvis + 15 * arch;
-  const chest = LIE.chest - 9 * arch;
+  const pelvis = LIE.pelvis + 20 * arch;
+  const chest = LIE.chest - 11 * arch;
   const hip = LIE.hip.clone().add(V(0, 0.004 * arch, 0));
   const legOf = (s: number, l: Limbs): Leg => {
     const a = rad(l.thigh);
@@ -55,7 +55,7 @@ export const lift: Lift = {
   steady: ['obliques'],
   mapNote: 'The deep muscles around your waist, under the ones shown, work hard here too. They keep your back still while your arms and legs move.',
   view: { az: 62, el: 20, dist: 3.9, at: [0, 0.3, -0.05] },
-  views: [['Angle', 62], ['Side', 90], ['Other side', 270], ['Above', 40, { el: 62 }]],
+  views: [['Angle', 62], ['Side', 90, { dist: 4.4 }], ['Other side', 270, { dist: 4.4 }], ['Above', 40, { el: 62 }]],
   ease: true,
   round: true,
   phases: [

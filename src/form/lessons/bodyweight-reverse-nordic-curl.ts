@@ -107,7 +107,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 0.4 && t < 3 ? [{ dot: POST.clone().add(V(0, 0.2, 0.07)), label: 'Fixed post', side: -1, dy: -50 }] : []),
     },
     {
-      title: 'Done or stuck', text: 'Can’t come up? Sit back onto your heels. Put your hands on the floor ahead, then stand up one foot at a time.',
+      title: 'Done or stuck', text: 'Can’t come up? Bring your chest forward and sit back onto your heels. Hands on the floor ahead, then stand up.',
       seconds: 7.8, still: 2.8, view: { ...ANGLE, az: 72, at: [0, 0.5, 0] }, pose: sitting,
       badge: (t) => (t < 1.1 ? 'Stuck' : null),
     },
