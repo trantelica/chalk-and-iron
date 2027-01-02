@@ -1749,15 +1749,15 @@ Report back "DS passed" and whether to open them to everyone, or say what you sa
 
 ## 87. Lessons for the last eleven lifts with a demo (1 January 2027)
 
-Cable Face Pull, Cable Pallof Press, Cable Woodchop, Pin Machine Hip Abduction, Pin Machine Hip Adduction, Pin Machine Preacher Curl, Barbell Reverse Curl, Dumbbell Hammer Curl, Dumbbell Incline Curl, Dumbbell Lateral Raise and Dumbbell Wrist Curl get a **Step by step** tab. Only you see it until DT passes and you open them. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+Cable Face Pull, Cable Pallof Press, Cable Woodchop, Pin Machine Hip Abduction, Pin Machine Hip Adduction, Pin Machine Preacher Curl, Barbell Reverse Curl, Dumbbell Hammer Curl, Dumbbell Incline Curl, Dumbbell Lateral Raise and Dumbbell Wrist Curl get a **Step by step** tab. They were yours only until DT passed; then you opened them to everyone. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
 
 ### DT. On your iPhone, after the merge
 
-Use the exercise library, so there is no workout to start or clean up. Each lesson takes about a minute, once the shorter lessons ([#206](https://github.com/trantelica/chalk-and-iron/pull/206)) are merged.
+Use the exercise library, so there is no workout to start or clean up. Each lesson takes about a minute. These are the shorter lessons ([#206](https://github.com/trantelica/chalk-and-iron/pull/206)).
 
-1. [ ] Open https://chalkandiron.vercel.app/planner/library/exercises on your iPhone (in the app: **Planner** on Home, then **Library**, then **Exercises**). Type `face pull` in **Search exercises**. On **Cable Face Pull** tap **Details**, then **Show Me**, then **Step by step**, and let it run to the end. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
-2. [ ] The same for the other two on the cable: **Cable Pallof Press** and **Cable Woodchop**. Both turn around and finish on the other side.
-3. [ ] The same for the machines: **Pin Machine Hip Abduction**, **Pin Machine Hip Adduction** and **Pin Machine Preacher Curl**.
-4. [ ] The same for the free weights: **Barbell Reverse Curl**, **Dumbbell Hammer Curl**, **Dumbbell Incline Curl**, **Dumbbell Lateral Raise** and **Dumbbell Wrist Curl**.
+1. [x] (passed, Nate, 1 Jan) Open https://chalkandiron.vercel.app/planner/library/exercises on your iPhone (in the app: **Planner** on Home, then **Library**, then **Exercises**). Type `face pull` in **Search exercises**. On **Cable Face Pull** tap **Details**, then **Show Me**, then **Step by step**, and let it run to the end. **Passes:** it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done the lift.
+2. [x] (passed, Nate, 1 Jan) The same for the other two on the cable: **Cable Pallof Press** and **Cable Woodchop**. Both turn around and finish on the other side.
+3. [x] (passed, Nate, 1 Jan) The same for the machines: **Pin Machine Hip Abduction**, **Pin Machine Hip Adduction** and **Pin Machine Preacher Curl**.
+4. [x] (passed, Nate, 1 Jan) The same for the free weights: **Barbell Reverse Curl**, **Dumbbell Hammer Curl**, **Dumbbell Incline Curl**, **Dumbbell Lateral Raise** and **Dumbbell Wrist Curl**.
 
 Report back "DT passed" and whether to open them to everyone, or say what you saw, on which lift and which step. You can also pass some and not others.
