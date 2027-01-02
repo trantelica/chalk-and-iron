@@ -1,10 +1,9 @@
 import type { Vector3 } from 'three';
-import { BALL, SIDES, V, at, both, chestOf, lerp, rad, type Frames, type Leg, type Pose, type Side } from '../figure';
+import { BALL, SIDES, V, at, both, lerp, rad, type Frames, type Leg, type Pose, type Side } from '../figure';
 import { box, group } from '../gear';
 import { smooth, type Lesson, type Mark } from '../lesson';
-import { along, flow } from '../lesson-kit';
+import { along } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
-import { shoulderIn } from '../stand';
 import { HAND, LEGS, PLANTED, lift as push } from '../lifts/bodyweight-push-up';
 
 const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
@@ -12,7 +11,7 @@ const part = (t: number, from: number, to: number) => Math.min(1, Math.max(0, (t
 const PALM = 0.0575;
 const bare = (p: Pose): Pose => ({ ...p, at: { ...p.at } });
 const rep = (d: number): Pose => bare(push.pose(d));
-const [TOP, LOW] = [rep(0), rep(1)];
+const TOP = rep(0);
 
 // ---- a body on hands and balls of the feet or knees, as plain numbers
 /** A foot by its ball: how far forward and how high that is, and how far the foot has rolled back from upright, in degrees. */
@@ -42,36 +41,11 @@ const NEAR_BALL = TOP.hip.z - kneeFor(0).z;
 const ALL_FOURS = { hip: hipOver(kneeFor(NEAR_BALL), 90), lean: 75.5 };
 const kneeling = (s: number): Leg => ({ ...footAt(s, NEAR_BALL, 0, 0), pole: DOWN.clone() });
 const LOOSE: On['girdle'] = [0.01, 0, 0.02];
-/** From kneeling tall, hands by the thighs, down onto hands and knees. The hips sit back a little on the way, so the knees carry the weight until the hands do. */
-function kneelingDown(t: number): Pose {
-  const w = smooth(part(t, 0.6, 2.6));
-  const o = { hip: hipOver(kneeFor(NEAR_BALL), 90 + 14 * Math.sin(Math.PI * w)), lean: lerp(4, ALL_FOURS.lean, w) };
-  const shoulder = (hip: Vector3, lean: number, s: 1 | -1) => shoulderIn(chestOf(hip, lean), s, LOOSE);
-  const p = on({ ...o, neck: -4 * w, girdle: LOOSE, leg: both((s) => kneeling(s)), hands: both((s) => {
-    const to = V(s * 0.2, PALM, HAND[1]).sub(shoulder(ALL_FOURS.hip, ALL_FOURS.lean, s));
-    return shoulder(o.hip, o.lean, s).add(V(s * 0.07, -0.52, 0.06).lerp(to, w));
-  }) });
-  const turn = rad(90 * smooth(part(w, 0.1, 0.95)));
-  for (const [k, s] of SIDES) { p.arm[k].pole = V(s * lerp(0.3, 1, w), 0.35 * w, -0.9); p.arm[k].open = { fingers: V(0, -Math.cos(turn), Math.sin(turn)), back: V(s * Math.cos(turn), Math.sin(turn) ** 2, Math.sin(turn) * Math.cos(turn)).normalize() }; }
-  return p;
-}
 function placing(t: number): Pose {
   const go: Record<Side, number> = { R: part(t, 0.5, 1.5), L: part(t, 1.7, 2.7) };
   return on({
     ...ALL_FOURS, neck: -4, girdle: [0.01, 0, 0.02], leg: both((s) => kneeling(s)),
     hands: both((s, k) => V(s * lerp(0.2, HAND[0], smooth(part(go[k], 0.15, 0.85))), PALM + 0.045 * Math.sin(Math.PI * go[k]) ** 2, HAND[1])),
-  });
-}
-const FEET: Record<Side, [number, number]> = { R: [0.5, 1.7], L: [1.9, 3.1] };
-const BACK = 3.3;
-function steppingBack(t: number): Pose {
-  if (t >= BACK) return rep(0);
-  // Over the knee that is still down, and only then on to where a push-up starts.
-  const over = hipOver(kneeFor(NEAR_BALL), lerp(90, 94, smooth(part(t, 0.4, 1.6))));
-  const [y, z, lean] = flow([[0.4, [over.y, over.z, ALL_FOURS.lean]], [1.6, [over.y, over.z, 76.5]], [2.15, [over.y, over.z, 76.5]], [BACK, [TOP.hip.y, TOP.hip.z, TOP.pelvis]]], t);
-  return on({
-    hip: V(0, y, z), lean, neck: -4, girdle: [0.01, 0, 0.02], hands: WIDE_HANDS,
-    leg: both((s, k) => { const u = part(t, ...FEET[k]); const w = smooth(u); return { ...footAt(s, lerp(NEAR_BALL, PLANTED.z, w), 0.05 * Math.sin(Math.PI * u) ** 2, lerp(0, 9, w)), pole: DOWN.clone().lerp(STRAIGHT, w) }; }),
   });
 }
 
@@ -91,21 +65,6 @@ export function sagging(d: number, much: number): Pose {
 
 // ---- a rep that stalls: down again, then the knees to the mat, and up onto hands and knees
 const KNEES = kneeFor(PLANTED.z);
-const LOW_HIP = hipOver(KNEES, 25);
-const HIGH_HIP = hipOver(KNEES, 68);
-const STALL = 0.55;
-const [FALLS, LANDS, UP_AGAIN] = [3, 4, 6];
-function stuck(t: number): Pose {
-  if (t < FALLS) return rep(along([[0.1, 1], [1, STALL], [1.8, STALL + 0.05], [FALLS, 1]], t)[0]);
-  const w = smooth(part(t, FALLS, LANDS));
-  const u = smooth(part(t, LANDS + 0.3, UP_AGAIN));
-  const hip = t < LANDS ? LOW.hip.clone().lerp(LOW_HIP, w) : hipOver(KNEES, lerp(25, 68, u));
-  return on({
-    hip, lean: t < LANDS ? lerp(LOW.pelvis, 79, w) : lerp(79, 84, u), neck: -4,
-    girdle: [lerp(-0.012, 0.01, u), 0, lerp(-0.022, 0.02, u)], hands: WIDE_HANDS,
-    leg: both((s) => ({ ...footAt(s, PLANTED.z, 0, lerp(-23, 0, w)), pole: STRAIGHT.clone().lerp(DOWN, w) })),
-  });
-}
 
 // ---- the end of a set: the knees to the mat, then the hips back over them
 function finishing(t: number): Pose {
@@ -167,19 +126,9 @@ export const lesson: Lesson = {
   rests: { palms: PALM },
   steps: [
     {
-      title: 'Hands and knees', text: 'Kneel on a mat, then put both hands down. Stop if your wrists, elbows or shoulders hurt.',
-      seconds: 6.4, still: 5, view: { ...ANGLE, dist: 4.1, at: [0, 0.48, 0.1] }, then: { view: ANGLE, from: 1.6 }, pose: kneelingDown,
-      marks: (rig, t) => (t > 2.8 ? [{ dot: V(-0.2, 0.05, HAND[1] + 0.05) }, { dot: V(0.2, 0.05, HAND[1] + 0.05), label: 'Hands', side: 1, dy: 40 }, { dot: rig.F.SR.o.clone() }, { dot: rig.F.SL.o.clone(), label: 'Knees', side: 1, dy: 50 }] : []),
-    },
-    {
       title: 'Place your hands', text: 'Move your hands clearly wider than your shoulders. Lay them flat, fingers pointing forward.',
       seconds: 5.8, still: 4.2, view: ANGLE, then: { view: FROM_ABOVE, from: 0.3 }, pose: placing,
       marks: (_rig, t) => (t > 3 ? SIDES.map(([, s]): Mark => ({ line: [V(s * HAND[0], 0.03, HAND[1] + 0.02), V(s * HAND[0], 0.03, HAND[1] + 0.3)], end: true })) : []),
-    },
-    {
-      title: 'Step your feet back', text: 'Straighten your arms. Step back onto the balls of your feet, one foot at a time.',
-      seconds: 5.6, still: 2, view: ANGLE, then: { view: SIDE, from: 2.6 }, pose: steppingBack,
-      marks: (rig, t) => (t > 0.3 && t < 1.5 ? [{ arrow: [rig.F.FR.o.clone().setX(-0.09), rig.F.FR.o.clone().add(V(0, 0, -0.22))] }] : t > 1.8 && t < 2.9 ? [{ arrow: [rig.F.FL.o.clone(), rig.F.FL.o.clone().add(V(0, 0, -0.22))] }] : []),
     },
     {
       title: 'One straight line', text: 'Tighten your middle and squeeze your buttocks. Head, hips and heels make one straight line.',
@@ -203,17 +152,12 @@ export const lesson: Lesson = {
       marks: (rig) => line(rig.F),
     },
     {
-      title: 'If you get stuck', text: 'Can’t push back up? Lower your knees and push up from there, or lower your chest to the mat and rest.',
-      seconds: 7, still: 4.1, view: ANGLE, pose: stuck, badge: (t) => (t > 0.9 && t < 2.2 ? 'Stuck' : null),
-      marks: (rig, t) => (t > LANDS - 0.2 && t < LANDS + 1.3 ? [{ dot: rig.F.SR.o.clone() }, { dot: rig.F.SL.o.clone(), label: 'Knees down', side: 1, dy: 50 }] : []),
-    },
-    {
       title: 'Make it easier', text: 'Too hard? Put your hands on a sturdy bench that can’t slide. The higher your hands, the easier it gets.',
       seconds: 7, still: 1.2, view: { ...ANGLE, az: 66, dist: 3.9, at: [0, 0.5, 0] }, pose: easier,
       marks: (_rig, t) => (t < 2.6 ? [{ dot: V(0.5, BENCH.y, RAISED_Z + 0.07), label: 'Can’t slide', side: 1, dy: 60 }] : []),
     },
     {
-      title: 'Your turn', text: 'Two slow, even reps. Then lower your knees to the mat.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain.',
       seconds: once * 2 + 3.2, still: 2, view: ANGLE, pose: (t) => (t < once * 2 ? rep(momentAt(push, t % once).depth) : finishing(t - once * 2 - 0.3)),
       caption: (t) => { if (t >= once * 2) return 'Finished? Knees down, hips back'; const p = push.phases[momentAt(push, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

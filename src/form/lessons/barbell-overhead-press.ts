@@ -1,7 +1,7 @@
 import type { Vector3 } from 'three';
 import { SIDES, V, at, type Pose } from '../figure';
 import { barbell, box, cyl, group, nearGlass, put } from '../gear';
-import { smooth, type Lesson, type Mark } from '../lesson';
+import { smooth, type Lesson } from '../lesson';
 import { along, bodyOf, leanedBack, moving as move, outer, type Body, type Keys } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as press } from '../lifts/barbell-overhead-press';
@@ -46,9 +46,6 @@ const STEPPING: Body = { ...REACHED, hip: [UNDER.hip[0] + 0.012, UNDER.hip[1] - 
 const ENTER: Keys = [[0.2, BEHIND], [1.3, REACHED], [2.3, STEPPING], [3.3, UNDER]];
 const DONE = 3.2;
 const putBack = (t: number) => (t < DONE ? walking(1 - smooth((t - 2.2) / 0.8), 1 - smooth(t / 2.15)) : moving(ENTER, 3.3 - (t - DONE)));
-
-/** A rep that fails: partway, stuck, back to the shoulders, then to the hooks. */
-const failing = (t: number) => (t < 2.6 ? racked(press.pose(along([[0.1, 0], [0.9, 0.36], [1.5, 0.36], [2.5, 0]], t)[0])) : walking(1 - smooth((t - 4.8) / 0.8), 1 - smooth((t - 2.6) / 2.15)));
 
 /** The rep with the body leaning back by this much. */
 const leaning = (d: number, much: number) => leanedBack(press.pose(d), much);
@@ -99,11 +96,6 @@ export const lesson: Lesson = {
     },
     { title: 'Take it out', text: 'Breathe in and tighten up. Stand to clear both hooks, then take two small steps back.', seconds: 5.4, still: 3.2, view: RACKED, pose: takeOut },
     {
-      title: 'Stand tall', text: 'Stand with your feet hip width apart. Take a fresh breath and tighten your middle. Squeeze your glutes, ribs over your hips.',
-      seconds: 7, still: 4, view: { ...SIDE, at: [0, 0.95, 0], dist: 3.9 }, pose: (t) => ({ ...press.pose(0), brace: smooth((t - 0.8) / 1.4) }),
-      marks(rig) { const [hips, ribs] = stack(rig); return [{ line: [hips, ribs] }, { dot: ribs, label: 'Ribs', side: 1, dy: -30 }, { dot: hips, label: 'Hips', side: 1, dy: 30 }, { line: [V(0.19, 1.3, MID), V(0.19, 0.004, MID)], dash: true }]; },
-    },
-    {
       title: 'Press', text: 'Keep your knees still. Move your head back a little. Press close past your face, then over your shoulders, breathing out.',
       seconds: 6.6, still: 5, view: SIDE, pose: (t) => press.pose(up(t)),
       marks: (_rig, t) => { const b = press.pose(up(t)).at!.bar; return [{ line: Array.from({ length: 17 }, (_, i) => press.pose(i / 16).at!.bar.clone()), dash: true }, ...(t > 0.3 && t < 6.2 ? [{ arrow: [b.clone(), b.clone().add(V(0, 0.16, 0))] as [Vector3, Vector3] }] : [])]; },
@@ -114,7 +106,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => [{ line: [V(0, 2.02, MID), V(0, 0.004, MID)], dash: true }, ...(t > 1.8 ? [{ dot: press.pose(1).at!.bar.clone(), label: 'Bar', side: 1 as const, dy: 16 }, { dot: outer(rig.F.UL.o, 0.2), label: 'Shoulder', side: 1 as const, dy: 26 }, { dot: V(0, 0.004, MID), label: 'Mid-foot', side: 1 as const, dy: -6 }] : [])],
     },
     {
-      title: 'Leaning back', text: 'Don’t lean back to finish a rep. It bends your lower back under the weight. If you have to, use less weight.',
+      title: 'Leaning back', text: 'Squeeze your glutes and keep your ribs over your hips. If you lean back to finish, use less weight.',
       seconds: 7.2, still: 6, view: SIDE, pose: (t) => { const { d, much } = back(t); return leaning(d, much); },
       badge: (t) => (t > 1 && t < 3.3 ? 'Mistake' : t > 4.4 ? 'Correct' : null),
       marks(rig) { const [hips, ribs] = stack(rig); return [{ line: [hips, ribs] }, { dot: ribs }, { dot: hips }]; },
@@ -130,13 +122,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 2.9 && t < 4.1 ? [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'On both hooks', side: 1, dy: -72 }, { dot: V(-RACK_X, HOOK.y, HOOK.z) }] : []),
     },
     {
-      title: 'If you get stuck', text: 'If the bar stalls, lower it under control to your shoulders. Walk it onto both hooks. Use less weight next time.',
-      seconds: 6.6, still: 1.2, view: { ...RACKED, az: 96, dist: 4.4, at: [0, 1, 0.1] }, pose: failing,
-      badge: (t) => (t > 0.7 && t < 1.7 ? 'Stuck' : null),
-      marks: (_rig, t) => (t > 5.5 ? [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'On both hooks', side: -1, dy: -72 }] : []),
-    },
-    {
-      title: 'Your turn', text: 'Start with an empty bar, or a lighter one. Stop if you feel pain.',
+      title: 'Your turn', text: 'Breathe and tighten up again before every rep. Stop if you feel pain.',
       seconds: rep + 0.7, still: 1.6, view: press.view, pose: (t) => press.pose(t < rep ? momentAt(press, t).depth : 0), caption: (t) => { if (t >= rep) return 'On your shoulders: breathe, then go again'; const p = press.phases[momentAt(press, t).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],

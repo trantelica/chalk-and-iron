@@ -8,7 +8,7 @@ import { BAR_R, HOOK, HOOKS, NECK, RACK_X, SAFETY, rackBench } from '../rack-ben
 
 const HALF = 0.285;
 const TUCK: [number, number, number] = [47, 55, 66];
-const { CAUGHT, CHEST_LOW, TOP, LIE_DOWN, REACH, DOWN, holding, rep, outOf, moving, failing, testing, putBack, gear } = rackBench(press, HALF, TUCK);
+const { CAUGHT, CHEST_LOW, TOP, REACH, DOWN, holding, rep, outOf, moving, failing, testing, putBack, gear } = rackBench(press, HALF, TUCK);
 
 /** The outside of the shoulders, with the arms up. */
 const EDGE = 0.261;
@@ -36,16 +36,11 @@ export const lesson: Lesson = {
     },
     {
       title: 'Test the safety bars', text: 'Try an empty bar. It touches your chest, but the safety bars catch it when you flatten your back. If not, adjust and retest.',
-      seconds: 7.7, still: 5, view: SIDE, then: { view: { az: 93, el: 5, dist: 2.15, at: [0.1, 0.68, -0.4] }, from: 0.9 }, pose: testing, caption: () => 'A preview. Lying down comes next',
+      seconds: 7.7, still: 5, view: SIDE, then: { view: { az: 93, el: 5, dist: 2.15, at: [0.1, 0.68, -0.4] }, from: 0.9 }, pose: testing,
       marks: (_rig, t) => (t > 3.2 ? [{ dot: V(RACK_X, SAFETY, CAUGHT.z), label: 'Safety bars hold it', side: 1, dy: -70 }, { line: [V(0, CHEST_LOW.y - BAR_R, CAUGHT.z + 0.32), V(0, CHEST_LOW.y - BAR_R, CAUGHT.z - 0.06)], dash: true, label: 'Touched here', up: 26 }, { line: [V(0, SAFETY, NECK[1]), V(0, NECK[0], NECK[1])] }, { dot: V(0, (SAFETY + NECK[0]) / 2, NECK[1]), label: 'Neck clear', side: 1, dy: 74 }] : t > 1.7 && t < 2.6 ? [{ dot: V(0.05, CHEST_LOW.y, CHEST_LOW.z), label: 'Touches your chest', side: 1, dy: -70 }] : []),
     },
     {
-      title: 'Lie down', text: 'Lie back with your eyes under the bar. Keep your head, upper back and hips down, feet flat.',
-      seconds: 5.6, still: 4, view: { ...SIDE, az: 84, el: 10, dist: 3.3 }, pose: (t) => moving(LIE_DOWN, t, HOOK, false),
-      marks: (rig, t) => (t > 2.9 ? [{ line: [V(0, HOOK.y, HOOK.z), V(0, 0.64, HOOK.z)], dash: true }, { dot: at(rig.F.H, 0, 0.16, 0.09), label: 'Eyes', side: -1, dy: -62 }] : []),
-    },
-    {
-      title: 'Take your grip', text: 'Pull your shoulder blades together. Hands just outside your shoulders. Wrap your thumbs around the bar.',
+      title: 'Take your grip', text: 'Eyes under the bar. Pull your shoulder blades together. Hands just outside your shoulders, thumbs around the bar.',
       seconds: 6.5, still: 3.7, view: { az: 14, el: 38, dist: 2.5, at: [0, 0.72, -0.5] }, then: { view: { az: 24, el: 12, dist: 0.95, at: [0.27, 0.95, -0.7] }, from: 4 }, pose: (t) => moving(REACH, t, HOOK, t > 3),
       marks: (rig, t) => (t > 0.1 && t < 2 ? SIDES.map(([k, s]): Mark => { const o = rig.F[`U${k}`].o; return { arrow: [o.clone().add(V(s * 0.03, 0.08, 0.03)), o.clone().add(V(-s * 0.075, 0.08, 0.03))] }; }) : t > 3.1 ? [...SIDES.map(([k, s]): Mark => ({ line: [rig.F[`U${k}`].o.clone().setX(s * EDGE), V(s * EDGE, HOOK.y, HOOK.z)], dash: true })), ...(t > 4.9 ? [{ dot: V(HALF - 0.035, HOOK.y - 0.015, HOOK.z), label: 'Thumb around', side: -1 as const, dy: 60 }] : [])] : []),
     },
@@ -89,7 +84,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > DOWN + 0.8 && t < DOWN + 3.7 ? [{ dot: V(-RACK_X, SAFETY, CAUGHT.z), label: 'On both safety bars', side: 1, dy: -70 }, { dot: V(RACK_X, SAFETY, CAUGHT.z) }] : []),
     },
     {
-      title: 'Your turn', text: 'Start with an empty or lighter bar. Always use tested safety bars or a trained spotter. Stop if you feel pain.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain.',
       seconds: 9, still: 2.8, view: { ...ANGLE, az: 60, el: 18, dist: 3.7 }, pose: (t) => (t < 4.6 ? rep(along([[0.4, 0], [2.6, 1], [3, 1], [4.6, 0]], t)[0]) : putBack(t - 4.6)),
       caption: (t) => (t < 0.4 ? 'Ready: arms straight' : t < 2.6 ? 'Lower: breathe in' : t < 3 ? 'Touch lightly' : t < 4.7 ? 'Press: breathe out' : 'Finished? Back on both hooks'),
     },

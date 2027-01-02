@@ -169,7 +169,7 @@ export function lessonProblems(l: Lesson): string[] {
   const { hook, uprights = 1, safety, floor, bells, sled, handle, step, rails, roller, half = 0.4, pads, stand, legs, hang, lap, rope, palms, wide, thighs } = l.rests;
   const cam = new PerspectiveCamera(30, 1, 0.1, 30);
   const total = l.steps.reduce((a, s) => a + s.seconds + 0.9, -0.9); // with the moves between steps
-  if (total < 60 || total > 90) bad.add(`it runs ${Math.round(total)} seconds; 60 to 90 is the rule (Nate, 29 Dec 2026)`);
+  if (total > 90) bad.add(`it runs ${Math.round(total)} seconds; 90 is the most (Nate, 29 Dec 2026), and no least: filler is worse than short (1 Jan 2027)`);
   if (new Set(l.steps.map((s) => s.title)).size !== l.steps.length) bad.add('two steps have the same title');
   if (floor !== undefined && Math.abs(floor - 0.225) > 0.002) bad.add('full-size plates are not on the floor when the bar is down');
   for (const [n, s] of l.steps.entries()) {

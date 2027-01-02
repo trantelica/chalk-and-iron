@@ -13,7 +13,6 @@ const OUT = 0.19; // how far in front of the ankles the bar waits while they sta
 export const RACK_X = 0.565;
 
 export const racked = (p: Pose): Pose => { p.at!.rack = V(0, 0, 0); return p; };
-export const noRack = (p: Pose): Pose => { delete p.at!.rack; return p; };
 /** The knees as directions, so that nothing jumps when a foot moves. */
 function loose(p: Pose): Pose {
   const P = pitched(p.hip, p.pelvis);

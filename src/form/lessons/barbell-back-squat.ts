@@ -233,7 +233,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 3 && t < 5.8 ? [{ dot: V(RACK_X, SAFETY, CAUGHT.z), label: 'On both safety bars', side: 1, dy: -70 }] : []),
     },
     {
-      title: 'Your turn', text: 'Start with an empty bar, or a lighter one. Stop if you feel pain.',
+      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain.',
       seconds: 5, still: 3.2, view: { ...RACKED, az: 98, el: 0.5, dist: 4.2, at: [0, 0.9, 0.05] }, pose: (t) => racked(squat.pose(depthAt(t))), caption: wholeRep,
       marks: (_rig, t) => (depthAt(t) > 0.9 ? [{ dot: V(RACK_X, SAFETY, -0.28), label: 'Safety bars', side: 1, dy: 52 }] : []),
     },
