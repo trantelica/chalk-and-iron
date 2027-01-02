@@ -46,7 +46,7 @@ export const lesson: Lesson = {
       seconds: 6.6, still: 5.2, view: WIDE, pose: walking,
     },
     {
-      title: 'Hips back', text: 'Breathe in. Push your hips straight back and let the rope pull your hands between your thighs. Keep your back flat.',
+      title: 'Hips back', text: 'Breathe in. Push your hips straight back and let the rope pull your hands between your thighs. Stop before your back rounds.',
       seconds: 7.2, still: 4, view: SIDE, pose: back, caption: (t) => (t > 3.3 ? PAUSED : ''),
       marks: (rig, t) => { const o = rig.F.P.o.clone().add(V(0.2, 0, -0.16)); return [backLine(rig.F), ...(t > 0.5 && t < 2.8 ? [{ arrow: [o, o.clone().add(V(0, 0, -0.17))] } as Mark] : [])]; },
     },
@@ -56,7 +56,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => { const o = rig.F.P.o.clone().add(V(0.2, 0, 0.1)); return [...(t > 0.3 && t < 2 ? [{ arrow: [o, o.clone().add(V(0, 0, 0.17))] } as Mark] : []), ...(t > 2.3 ? [{ line: [rig.F.FL.o, rig.F.TL.o, rig.F.UL.o].map((v) => outer(v, 0.38)), label: 'Tall, not leaning back' } as Mark] : [])]; },
     },
     {
-      title: 'Squatting it', text: 'Don’t bend your knees and drop down. Keep the same small bend and send your hips back.',
+      title: 'Squatting it', text: 'Don’t squat down. Keep the same small bend in your knees and send your hips back.',
       seconds: 7.6, still: 2.4, view: SIDE, pose: squatting,
       badge: (t) => (t > 0.6 && t < 4.1 ? 'Mistake' : t > 4.4 ? 'Correct' : null),
       marks: (rig) => legs(rig.F),
@@ -67,7 +67,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 5.3 ? [{ dot: rig.hands.L.root.position.clone(), label: 'Now let go', side: 1, dy: 56 }] : []),
     },
     {
-      title: 'Your turn', text: 'Start light and follow along at this pace. Stop if you feel pain in your back.',
+      title: 'Your turn', text: 'Start light, or practice with no rope, hips back to tap a wall. Stop if you feel pain in your back.',
       seconds: once * 2 + 0.6, still: 2.6, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(pull, t % once).depth : 0),
       caption: (t) => { if (t >= once * 2) return 'Stand tall'; const p = pull.phases[momentAt(pull, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

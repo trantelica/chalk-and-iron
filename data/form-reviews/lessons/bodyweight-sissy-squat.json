@@ -23,16 +23,29 @@
     }
   ],
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": null,
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: going only part of the way down, which was found. Round 2: none, and the reviewer found the two recordings the same.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SQ-02",
+        "severity": "Moderate",
+        "point": "Nothing tells a beginner where to stop",
+        "outcome": "changed",
+        "how": "Stop before your hips bend"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "5b4babd7cf54328114b1377f9405e9f4f2fbb3e7559f843c67748f4063110f58"
   },
   "nate": {
     "openToEveryone": null

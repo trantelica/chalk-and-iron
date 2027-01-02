@@ -90,16 +90,29 @@
     "exceptions": []
   },
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": "",
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 4 stops short of the far end. Round 2: recording A, the same fault in the same rep. Both were found",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "BS-02",
+        "severity": "Minor",
+        "point": "The words say until the arms are straight, and they stop 12 degrees short",
+        "outcome": "changed",
+        "how": "Until your arms are nearly straight"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "d291f461674943740e4d5d7d9278a4448b6d907c33ac7176a444e1c64681b6a5"
   },
   "nate": {
     "openToEveryone": null

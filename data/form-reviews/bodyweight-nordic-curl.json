@@ -101,16 +101,29 @@
     "exceptions": []
   },
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": "",
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 1,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 3 sinks back partway on the way down. It was found",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "NC-02",
+        "severity": "Minor",
+        "point": "The numbers do not prove that the palms touch the floor",
+        "outcome": "withdrawn",
+        "how": "Measured: both palms are 0.0 cm from the floor from landing to push-off; the 1.1 cm is the lowest body part while the hands are in the air"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 1 on this drawing, these words and a recording of the real Show Me screen. It judged against the standard it wrote before seeing the lift.",
+    "words": "0858a4ab1bacb5491db0b44caca281278e7fc802c66680cc554ec1d5e7ca6771"
   },
   "nate": {
     "openToEveryone": null

@@ -9,7 +9,7 @@ export const [PALMS_UP, PALMS_DOWN] = [80, -78];
 /** Curled this far (0 long arms, 1 the top), the forearms turned this far toward palms up, in degrees. */
 export function zottman(curl: number, palms: number): Pose {
   return standing(both((s) => {
-    const o = { forward: lerp(11, 15, curl), out: 9, elbow: lerp(164, 52, curl), handOut: lerp(9, 1, curl) };
+    const o = { forward: lerp(11, 15, curl), out: 9, elbow: lerp(164, 52, curl), handOut: lerp(10.2, 1, curl) };
     const a = armBy(shoulderIn(CHEST, s, GIRDLE), s, o);
     const fore = a.hand.clone().sub(a.elbow).normalize();
     const turned = (v: ReturnType<typeof V>) => v.addScaledVector(fore, -v.dot(fore)).normalize().applyAxisAngle(fore, -s * rad(palms));

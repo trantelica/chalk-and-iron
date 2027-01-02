@@ -80,8 +80,8 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 1 ? line(rig.F) : []),
     },
     {
-      title: 'Lean back', text: 'Breathe in. Take three seconds to lean back from your knees only, all in one piece. A third of the way is plenty.',
-      seconds: 7.6, still: 4, view: SIDE, pose: down, caption: (t) => (t > 3.8 ? PAUSED : ''),
+      title: 'Lean back', text: 'Breathe in. Take three seconds to lean back from your knees in one piece. Stop before your hips bend, back arches or knees hurt.',
+      seconds: 7.8, still: 4, view: SIDE, pose: down, caption: (t) => (t > 3.8 ? PAUSED : ''),
       marks: (rig, t) => [...line(rig.F), ...(t > 3.5 ? [upright(rig.F), { dot: outer(rig.F.UL.o, 0.26), label: 'Far enough', side: -1 as const, dy: -60 }] : [])],
     },
     {

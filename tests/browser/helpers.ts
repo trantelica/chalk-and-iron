@@ -32,3 +32,6 @@ export const profileRow = async (email: string) =>
   (await sql<Record<string, unknown>>('select * from public.profiles where lower(email) = lower($1)', [email]))[0];
 export const coachRow = async (email: string) =>
   (await sql<Record<string, unknown>>('select c.* from public.coach_profiles c join public.profiles p on p.id = c.user_id where lower(p.email) = lower($1)', [email]))[0];
+
+/** A starter lift that has no form demo. When it gets one, name another here. */
+export const NO_DEMO = 'Barbell Shrug';

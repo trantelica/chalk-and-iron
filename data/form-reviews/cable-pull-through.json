@@ -83,16 +83,29 @@
     "exceptions": []
   },
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": "",
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 2 sinks back partway on the way up. Round 2: recording A, rep 4 stops short of the far end. Both were found",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "CP-02",
+        "severity": "Moderate",
+        "point": "The lifter looks a little crouched at the top, with the knees at 160 degrees",
+        "outcome": "changed",
+        "how": "163 degrees and the hips further forward. The reviewer accepted what is left, given the wide stance"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "3ecc386ddc8ae116af88de6bf309f95238e1f6367f7c508fe54ae0123a200b1a"
   },
   "nate": {
     "openToEveryone": null

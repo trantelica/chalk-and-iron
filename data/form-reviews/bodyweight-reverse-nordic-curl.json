@@ -81,16 +81,36 @@
     ]
   },
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": "",
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 3 sinks back partway on the way up, which was found. Round 2: none, and the reviewer found the two recordings the same",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "RN-02",
+        "severity": "Moderate",
+        "point": "The feet hover above the pad",
+        "outcome": "changed",
+        "how": "They were 3 to 6 cm above it and now rest on it"
+      },
+      {
+        "id": "RN-03",
+        "severity": "Moderate",
+        "point": "The words for a stuck rep are unclear; it suggested hands behind",
+        "outcome": "changed",
+        "how": "Leaning on the hands behind keeps the load on the thighs. The words now say to bend at the hips, bring the chest forward and sit back onto the heels, which the reviewer accepted"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "f39238f1a7a08d879544eefa84759ed5dea4d37351e4b4f577248609abd8eb1b"
   },
   "nate": {
     "openToEveryone": null

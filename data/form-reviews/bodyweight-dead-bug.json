@@ -112,16 +112,50 @@
     ]
   },
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": "",
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 2 sinks back partway. Round 2: recording A, rep 1 stops short of the far end. Both were found",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "DB-02",
+        "severity": "Moderate",
+        "point": "The lower back is 2.9 cm above the mat, against the cue to keep it down",
+        "outcome": "changed",
+        "how": "1.3 cm between the simple shapes that are measured and under 1 cm between the drawn surfaces, the same for the whole rep"
+      },
+      {
+        "id": "DB-03",
+        "severity": "Moderate",
+        "point": "The head is 2.3 cm above the mat",
+        "outcome": "changed",
+        "how": "It rests on the mat"
+      },
+      {
+        "id": "DB-04",
+        "severity": "Minor",
+        "point": "The reaching hand leaves the picture in the side view",
+        "outcome": "changed",
+        "how": "Both side views are wider"
+      },
+      {
+        "id": "DB-05",
+        "severity": "Minor",
+        "point": "The steps are long",
+        "outcome": "withdrawn",
+        "how": "They are reference text read at the lifter’s own pace, and the lesson is the short form. The reviewer withdrew it"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "ad4ab056ddda7d7fd19cec7762590288372b0a44628d782adc1285fc4154289f"
   },
   "nate": {
     "openToEveryone": null

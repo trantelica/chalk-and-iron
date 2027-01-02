@@ -55,16 +55,36 @@
     "exceptions": []
   },
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": "",
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 1 sinks back partway. Round 2: recording A, rep 3 stops short of the far end. Both were found",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "BC-02",
+        "severity": "Moderate",
+        "point": "The steps are long",
+        "outcome": "withdrawn",
+        "how": "They are reference text read at the lifter’s own pace, and the lesson is the short form. The reviewer accepted it"
+      },
+      {
+        "id": "BC-03",
+        "severity": "Minor",
+        "point": "The free forearm is lit, though it does nothing",
+        "outcome": "changed",
+        "how": "Only the working forearm is lit"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "943c2bb7757fcfed958e95b33c6fec2d942c0ad56396df5bb872832ad095d805"
   },
   "nate": {
     "openToEveryone": null

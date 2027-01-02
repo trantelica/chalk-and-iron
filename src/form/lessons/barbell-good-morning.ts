@@ -95,7 +95,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => { const o = rig.F.P.o.clone().add(V(0.2, 0, -0.16)); return [plumb, backLine(rig.F), ...(t > 0.5 && t < 3 ? [{ arrow: [o, o.clone().add(V(0, 0, -0.17))] } as Mark] : [])]; },
     },
     {
-      title: 'Where to stop', text: 'Stop when your hips can’t go further back, or sooner if your back starts to round. The bar just clears the safety bars.',
+      title: 'Where to stop', text: 'Stop when your hips can’t go further back, or before your back rounds. Test with an empty bar: it just clears the safety bars.',
       seconds: 7.8, still: 3, view: RACKED, then: { view: { az: 112, el: 5, dist: 1.9, at: [0.3, 1.16, 0.02] }, from: 0.6 }, pose: () => racked(hinging(1)), caption: () => PAUSED,
       marks: (_rig, t) => (t > 1.4 ? [
         { line: [V(RACK_X, LOWEST - 0.0145, MID), V(RACK_X, SAFETY, MID)] }, ...[LOWEST - 0.0145, SAFETY].map((y): Mark => ({ line: [V(RACK_X, y, 0.02), V(RACK_X, y, 0.09)] })),
@@ -125,7 +125,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 2.8 && t < 5.8 ? [{ dot: V(RACK_X, SAFETY, CAUGHT.z), label: 'On both safety bars', side: 1, dy: -70 }] : []),
     },
     {
-      title: 'Your turn', text: 'Go far lighter than you squat. Stop if you feel pain in your back.',
+      title: 'Your turn', text: 'Go far lighter than you squat, or start with a broomstick. Stop if you feel pain in your back.',
       seconds: once + 0.5, still: 3, view: ANGLE, pose: (t) => hinging(t < once ? momentAt(bow, t).depth : 0),
       caption: (t) => { const p = bow.phases[t < once ? momentAt(bow, t).phase : 3]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },

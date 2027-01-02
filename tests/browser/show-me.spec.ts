@@ -3,7 +3,7 @@
 // everyone; the demo itself; an exercise with none; and no signal. How it
 // looks and moves on an iPhone is on the checklist in docs/SETUP.md (step DC).
 import { expect, test, type Page } from '@playwright/test';
-import { profileRow, register, sql } from './helpers';
+import { NO_DEMO, profileRow, register, sql } from './helpers';
 
 // The test machine has no graphics card, so the browser draws 3D in software.
 test.use({ launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } });
@@ -91,7 +91,7 @@ test('the admin: the demo opens from a rest, plays, pauses, turns and closes, an
 
 test('an exercise with no reviewed demo says so, and cardio has no button', async ({ page }) => {
   await person(page, 'Admin Abe', true);
-  await start(page, 'Barbell Good Morning');
+  await start(page, NO_DEMO);
   await button(page).click();
   await expect(screen(page).getByText('No form demo yet.')).toBeVisible();
   await expect(screen(page).locator('canvas')).toHaveCount(0);

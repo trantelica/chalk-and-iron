@@ -113,8 +113,8 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 5.3 ? [chestMark(pulled(0))] : []),
     },
     {
-      title: 'Take the bar', text: 'Grip a little wider than your shoulders, thumbs around the bar. Lift it just clear of both stands.',
-      seconds: 6.2, still: 4.8, view: { ...ANGLE, az: 36, dist: 3.6, at: [0, 0.6, 0.05] }, pose: taking,
+      title: 'Take the bar', text: 'Grip a little wider than your shoulders, palms facing your feet, thumbs around. Lift the bar just clear of both stands.',
+      seconds: 6.6, still: 4.8, view: { ...ANGLE, az: 36, dist: 3.6, at: [0, 0.6, 0.05] }, pose: taking,
       marks: (_rig, t) => (t > 4 ? [{ dot: V(CRADLE_X, HANG.y, HANG.z), label: 'Clear of both stands', side: 1, dy: 56 }, { dot: V(-CRADLE_X, HANG.y, HANG.z) }] : []),
     },
     {

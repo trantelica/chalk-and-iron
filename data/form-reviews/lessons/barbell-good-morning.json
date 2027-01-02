@@ -23,16 +23,36 @@
     }
   ],
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": null,
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: the back rounding in the hinge. Round 2: the bar floating above the safety bars as the lifter gets out. Both were found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "ML-02",
+        "severity": "Moderate",
+        "point": "It never says to test the safety bars with an empty bar",
+        "outcome": "changed",
+        "how": "Step 6 says so"
+      },
+      {
+        "id": "ML-03",
+        "severity": "Moderate",
+        "point": "No easier version for someone who cannot yet control an empty bar",
+        "outcome": "changed",
+        "how": "Start with a broomstick"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "43feca38eb071c963ff14500dbaeaa836c72f7ce544564ae7e93cdfbd4d63bbf"
   },
   "nate": {
     "openToEveryone": null

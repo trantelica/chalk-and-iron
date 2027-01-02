@@ -2,7 +2,7 @@
 // version: a friend asks from the workout, the admin decides on the Admin page,
 // and the friend sees the answer. The rules themselves: tests/db/demo-requests.test.ts.
 import { expect, test, type Page } from '@playwright/test';
-import { profileRow, register, sql } from './helpers';
+import { NO_DEMO, profileRow, register, sql } from './helpers';
 
 const showMe = (page: Page) => page.getByRole('button', { name: 'Show Me', exact: true });
 const screen = (page: Page) => page.getByRole('dialog', { name: /^Show Me/ });
@@ -64,8 +64,8 @@ test('no signal: it says asking needs a connection, and works once there is one'
   await page.goto('/planner/library/workouts');
   const panel = page.getByRole('combobox', { name: 'Exercise shown in this panel' });
   await panel.click();
-  await panel.fill('barbell good morning');
-  await page.getByRole('listbox').getByRole('option', { name: 'Barbell Good Morning', exact: true }).click();
+  await panel.fill(NO_DEMO.toLowerCase());
+  await page.getByRole('listbox').getByRole('option', { name: NO_DEMO, exact: true }).click();
   await context.setOffline(true);
   await showMe(page).click();
   await expect(screen(page).getByRole('alert')).toHaveText('Asking for a demo needs a connection.');
@@ -79,8 +79,8 @@ test('with a connection it never blames the connection: a fault on our side is s
   await page.goto('/planner/library/workouts');
   const panel = page.getByRole('combobox', { name: 'Exercise shown in this panel' });
   await panel.click();
-  await panel.fill('barbell good morning');
-  await page.getByRole('listbox').getByRole('option', { name: 'Barbell Good Morning', exact: true }).click();
+  await panel.fill(NO_DEMO.toLowerCase());
+  await page.getByRole('listbox').getByRole('option', { name: NO_DEMO, exact: true }).click();
   // What the live database answered on 29 Dec 2026.
   const table = /\/rest\/v1\/demo_requests/;
   await context.route(table, (r) => r.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: JSON.stringify({ code: 'PGRST205', message: 'Could not find the table' }) }));

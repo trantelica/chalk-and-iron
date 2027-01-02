@@ -18,7 +18,10 @@ export function out(u: number, arch = 0, to = OUT): Pose {
   const far = toward(HOME, to, u);
   return own(lying({ L: { ...HOME, arm: far.arm }, R: { ...far, arm: 0 } }, arch));
 }
-const KNEES_UP = (t: number) => own(lying(both((_s, k) => toward(FOOT_DOWN, HOME, smooth(k === 'R' ? part(t, 1, 2.3) : part(t, 2.5, 3.8))))));
+/** Both knees over the hips (1) or a foot on the floor (0), each leg on its own. */
+const legs = (left: number, right: number) => own(lying(both((_s, k) => toward(FOOT_DOWN, HOME, smooth(k === 'R' ? right : left)))));
+const kneesUp = (t: number) => legs(part(t, 2.5, 3.8), part(t, 1, 2.3));
+const feetDown = (t: number) => legs(1 - part(t, 1.2, 2.3), 1 - part(t, 0.1, 1.2));
 
 // ---- what each step plays
 const reach = (t: number) => out(along([[0.4, 0], [2.8, 1]], t)[0]);
@@ -28,7 +31,7 @@ const tapping = (t: number) => out(along([[0.4, 0], [2.4, 1], [2.8, 1], [4.4, 0]
 
 const once = repSeconds(bug);
 const PAUSED = 'Paused to show you';
-const ANGLE: View = { ...bug.view };
+const ANGLE: View = { ...bug.view, dist: bug.view.dist + 0.4 };
 const SIDE: View = { az: 90, el: 9, dist: 3.7, at: [0, 0.34, -0.05] };
 const LOW_BACK: View = { az: 90, el: 3, dist: 2, at: [0, 0.28, -0.1] };
 /** Along the underside of the back, where it meets the mat. */
@@ -42,7 +45,7 @@ export const lesson: Lesson = {
   steps: [
     {
       title: 'Get into place', text: 'Lie on your back, arms straight up over your shoulders. Bring up one knee, then the other. Knees over hips, shins level.',
-      seconds: 8.4, still: 5, view: ANGLE, pose: KNEES_UP,
+      seconds: 8.4, still: 5, view: ANGLE, pose: kneesUp,
       marks: (rig, t) => (t > 4.1 ? [{ line: [rig.F.TL.o.clone(), rig.F.SL.o.clone()] }, { line: [rig.F.SL.o.clone(), rig.F.FL.o.clone()] }, { dot: rig.F.SL.o.clone(), label: 'Over your hips', side: -1, dy: -56 }] : []),
     },
     {
@@ -78,7 +81,7 @@ export const lesson: Lesson = {
     },
     {
       title: 'Your turn', text: 'Follow along at this pace: slow is the hard part. Stop if you feel pain in your back.',
-      seconds: once + 2.2, still: 2.9, view: ANGLE, pose: (t) => (t < once ? rep(momentAt(bug, t).depth) : rep(0)),
+      seconds: once + 2.5, still: 2.9, view: ANGLE, pose: (t) => (t < once ? rep(momentAt(bug, t).depth) : feetDown(t - once)),
       caption: (t) => { if (t >= once) return 'Finished? Feet down one at a time, then roll to your side'; const p = bug.phases[momentAt(bug, t).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],

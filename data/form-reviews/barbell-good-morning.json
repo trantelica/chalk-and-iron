@@ -119,16 +119,43 @@
     "exceptions": []
   },
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": "",
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 1 stops short of the far end. Round 2: recording A, rep 3 comes down in half the time and then waits. Both were found",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "GM-02",
+        "severity": "Major",
+        "point": "The lifter does not stand tall between reps",
+        "outcome": "changed",
+        "how": "The lean at the top went from 10.5 to 4.6 degrees"
+      },
+      {
+        "id": "GM-03",
+        "severity": "Moderate",
+        "point": "The steps are long",
+        "outcome": "withdrawn",
+        "how": "They are reference text read at the lifter’s own pace, and the lesson is the short form. The reviewer withdrew it"
+      },
+      {
+        "id": "GM-04",
+        "severity": "Minor",
+        "point": "A preference: show an empty bar",
+        "outcome": "kept by agreement",
+        "how": "Every barbell demo shows a loaded bar, and the lesson uses an empty one"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "f1777594e455a9628d8e4646a8c01fa95747e252f473564e49f8584f3fffdc6c"
   },
   "nate": {
     "openToEveryone": null

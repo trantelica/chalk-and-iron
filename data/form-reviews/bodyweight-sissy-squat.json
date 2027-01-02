@@ -69,16 +69,21 @@
     "exceptions": []
   },
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 1,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording B, rep 3 stops short of the far end. It was found",
+      "found": true
+    },
     "points": [],
-    "verdict": null,
-    "reason": "",
-    "words": null
+    "verdict": "pass",
+    "reason": "Passed in round 1 with preferences only. It judged against the standard it wrote before seeing the lift.",
+    "words": "9869b9b8ed5bd2a7605069f641455431d02d2ba9661c7ae35dc25836b1218bf4"
   },
   "nate": {
     "openToEveryone": null

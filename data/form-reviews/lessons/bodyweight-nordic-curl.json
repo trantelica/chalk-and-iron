@@ -23,16 +23,43 @@
     }
   ],
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": null,
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: none, and the reviewer found the two recordings the same. Round 2: the hands not reaching the floor in the catch, which was found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "NL-01",
+        "severity": "Moderate",
+        "point": "Where the padded bar goes, and that the floor ahead must be clear, are not said",
+        "outcome": "changed",
+        "how": "Step 1 says both"
+      },
+      {
+        "id": "NL-02",
+        "severity": "Moderate",
+        "point": "Where to put the bench is left to the eye",
+        "outcome": "changed",
+        "how": "Step 3 gives a test: both palms land flat on top"
+      },
+      {
+        "id": "NL-03",
+        "severity": "Moderate",
+        "point": "The feet are never shown coming out from under the bar",
+        "outcome": "changed",
+        "how": "Step 8 walks the hands back to all fours, then slides each foot out"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "43f8288e3310ec49f0dab414ab4b97397e69d75fb810c585233c87e35e46cc4f"
   },
   "nate": {
     "openToEveryone": null

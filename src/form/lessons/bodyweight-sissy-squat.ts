@@ -44,7 +44,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 3.6 ? line(rig.F) : []),
     },
     {
-      title: 'Lower', text: 'Breathe in. Let your knees go forward over your toes. Your heels rise, and your thighs and body lean back together.',
+      title: 'Lower', text: 'Breathe in. Let your knees move forward and heels rise as your thighs and body lean back together. Stop before your hips bend.',
       seconds: 7.4, still: 3.6, view: SIDE, pose: down, caption: (t) => (t > 3.4 ? PAUSED : ''),
       marks: (rig, t) => [...line(rig.F), ...(t > 3.4 ? [{ dot: outer(rig.F.FR.o, -0.15), label: 'Heels up', side: -1 as const, dy: 40 }] : [])],
     },

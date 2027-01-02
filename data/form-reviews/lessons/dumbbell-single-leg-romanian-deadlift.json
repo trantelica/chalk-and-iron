@@ -23,16 +23,50 @@
     }
   ],
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": null,
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 2,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "One of two recordings of the same steps, chosen by chance; the reviewer was not told that faults are planted. Round 1: the lifter not standing all the way up. Round 2: the dumbbells swinging away from the leg. Both were found.",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "SL-02",
+        "severity": "Major",
+        "point": "When the lifter wobbles, the free foot comes down only near the end, after standing up on one leg",
+        "outcome": "changed",
+        "how": "The foot lands while the body still leans, and both legs stand it up"
+      },
+      {
+        "id": "SL-03",
+        "severity": "Moderate",
+        "point": "Nothing tells a beginner where to stop",
+        "outcome": "changed",
+        "how": "Stop before your back rounds or your hips turn open"
+      },
+      {
+        "id": "SL-04",
+        "severity": "Moderate",
+        "point": "The advice to practice without weight comes at the end",
+        "outcome": "changed",
+        "how": "It is in step 1"
+      },
+      {
+        "id": "SL-05",
+        "severity": "Moderate",
+        "point": "It never says how to finish with the weights",
+        "outcome": "changed",
+        "how": "Stand on both feet first, and the figure does"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 2, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "25aac2099d5b98a09ffcfb41b86b2d1c7e1acb3d8c84033f08f8a972cbe92d2e"
   },
   "nate": {
     "openToEveryone": null

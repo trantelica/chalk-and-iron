@@ -79,7 +79,7 @@ export interface Lesson {
     wide?: HandleStation;
     /** For a lift on the floor with nothing held: how high the wrist of a hand lying flat is. A pose may put the hands on something raised (`bench`, its top). */
     palms?: number;
-    /** For a lift on the back or the knees with nothing held: a free hand may stand on the floor, or on something raised (`bench`, its top), and one that does cannot slide. `anchor`: a fixed bar holds the shins, so the ankles never move. */
+    /** For a lift on the back or the knees with nothing held: a free hand may stand on the floor, or on something raised (`bench`, its top), and one that does cannot slide. `anchor`: a fixed bar holds the shins, so the ankles move only with both hands on the floor. */
     ground?: { anchor?: true };
     /** For a fixed upright handle: where the left hand holds it, and the right one too if it says so. They let go only with both feet flat on the floor, or on the knees. */
     post?: Vector3;

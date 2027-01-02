@@ -55,16 +55,36 @@
     "exceptions": []
   },
   "review": {
-    "model": null,
-    "dates": [],
-    "rounds": 0,
-    "blindStandard": false,
-    "video": false,
-    "planted": [],
-    "points": [],
-    "verdict": null,
-    "reason": "",
-    "words": null
+    "model": "6.3 Astra Medium",
+    "dates": [
+      "2027-01-01"
+    ],
+    "rounds": 3,
+    "blindStandard": true,
+    "video": true,
+    "planted": {
+      "what": "A pair of side recordings in each round. Chance chose whether one was damaged, which one, how and in which rep, and the reviewer was not told that faults are planted. Round 1: recording A, rep 2 sinks back partway. Round 2: recording B, rep 1 stops short of the far end. Round 3: recording A, rep 1 goes up in half the time and then waits. All were found",
+      "found": true
+    },
+    "points": [
+      {
+        "id": "ZC-02",
+        "severity": "Moderate",
+        "point": "A preference: open the arms 6 to 10 degrees more at the bottom",
+        "outcome": "changed",
+        "how": "164 degrees instead of 158"
+      },
+      {
+        "id": "ZC-04",
+        "severity": "Minor",
+        "point": "At the bottom the dumbbells are 3 mm inside the thigh muscle",
+        "outcome": "changed",
+        "how": "They hang a little further out and clear it"
+      }
+    ],
+    "verdict": "pass",
+    "reason": "Passed in round 3, with every point closed. It judged against the standard it wrote before seeing the lift.",
+    "words": "216573494c64151787f204276ac28dafd413907cd3f1ce91852a63d3109d640e"
   },
   "nate": {
     "openToEveryone": null
