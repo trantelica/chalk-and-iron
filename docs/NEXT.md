@@ -1,22 +1,21 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 1 January 2027 (ten less common lifts wait for Nate).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 1 January 2027 (nothing in progress; 52 lifts have a form demo and a lesson, open to everyone).
 
 ## Now
 
-**Ten less common lifts, each with a demo and a Step by step lesson** ([#209](https://github.com/trantelica/chalk-and-iron/pull/209), Opus 5.6; no database change): built and passed by the review, open to the admin only. After the merge, step DU in `docs/SETUP.md` Section 88 is Nate's look, and then his yes to open them to everyone.
+**Nothing is being built, and no pull request waits for Nate.**
 
 - **Released (Nate, 27 Dec 2026).** Nate and invited friends use the live app for real: https://chalkandiron.vercel.app, built from `main`. Changes must keep existing data working (`AGENTS.md`, "Building rules").
 - **Phases 1 to 6 are accepted**, which is every phase in `docs/SPEC.md` Section 7. The fix order from the 17 Dec review, items 1 to 12, is accepted too (22 Dec).
-- **Form demos: stages 1 to 4 and 6 are done** (`docs/FORM_DEMOS.md` Section 7). All 42 core lifts have **Show Me** and a **Step by step** lesson, open to everyone. Ten more are above. **Ask for a demo** is live on every exercise without one.
+- **Form demos: stages 1 to 4 and 6 are done** (`docs/FORM_DEMOS.md` Section 7). 52 lifts have **Show Me** and a **Step by step** lesson, open to everyone: the 42 core lifts, and ten less common ones (1 Jan). **Ask for a demo** is live on every exercise without one.
 - **How work runs** (Nate, 18 Dec): one item open at a time; the next starts only when the current one is merged and its iPhone checks pass. A fault in work just built is fixed inside that item. A new idea is written here, at a place Nate approves, and is not started right away.
 
 ## Waiting on Nate
 
-- **Ten less common lifts:** yes or no to merging #209, then step DU.
-- **The Dead Bug request:** the name on its card (**Admin**, then **Demo requests**). If it says exactly "Bodyweight Dead Bug", the card goes away by itself when that demo opens to everyone. If it says anything else, such as "Dead Bug", that exercise needs a second name for the same lift (`docs/FORM_DEMOS.md` Section 5; not built).
-- **What comes next,** after those. Nothing is scheduled. The choices:
-  - **More form demos** (stage 5 of the plan): 175 lifts have none, counting the ten above as done. The plan is to pick by what people ask for and really use.
+- **The Dead Bug request:** the name on its card (**Admin**, then **Demo requests**). If it says exactly "Bodyweight Dead Bug", the card goes away by itself, because that demo is open to everyone. If it says anything else, such as "Dead Bug", that exercise needs a second name for the same lift (`docs/FORM_DEMOS.md` Section 5; not built).
+- **What comes next.** Nothing is scheduled. The choices:
+  - **More form demos** (stage 5 of the plan): 175 lifts have none. The plan is to pick by what people ask for and really use.
   - **A Gemini coach** or **sharing a library item** (Decided, not yet built, below).
   - **New ideas on the list** (24 and 28 Dec; `docs/SPEC.md`, "Later enhancements"): daily steps, body weight, and **See details** on a campaign card.
   - **Revising the coach wording** in `docs/COACH_INSTRUCTIONS.md`, a parked draft, from real use.
@@ -66,4 +65,5 @@ Each passed on a rerun with no change. Look into one if it keeps happening.
 
 - "Create passkey", while a test makes its account: `kept-pages.spec.ts` line 51 and `show-me.spec.ts` line 61 (29 Dec).
 - A save checked before it lands: `bl-fixes.spec.ts` line 79 (6 Dec). `coach-setup.spec.ts` had the same cause, fixed on 22 Dec; watch for another failure there.
-- `one-unit.spec.ts` line 56 had a real cause, fixed on 30 Dec. If it fails again it is something else: read the screen it prints first.
+- A card accepted in the planner, then **Library**: `planner-reads.spec.ts` line 77 (1 Jan). The bench press was not on the screen five seconds after the click. The same code had passed it one run earlier. Cause not found.
+- `one-unit.spec.ts` line 56 had a real cause, fixed on 30 Dec. Line 94 is another one: on `main` on 1 Jan, after #206, **Pounds** was tapped in the planner's Settings and had not been saved five seconds later. It has passed on every run since. Cause not found.
