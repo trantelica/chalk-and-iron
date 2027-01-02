@@ -13,7 +13,6 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **The Dead Bug request:** the name on its card (**Admin**, then **Demo requests**). If it says exactly "Bodyweight Dead Bug", the card goes away by itself, because that demo is open to everyone. If it says anything else, such as "Dead Bug", that exercise needs a second name for the same lift (`docs/FORM_DEMOS.md` Section 5; not built).
 - **What comes next.** Nothing is scheduled. The choices:
   - **More form demos** (stage 5 of the plan): 175 lifts have none. The plan is to pick by what people ask for and really use.
   - **A Gemini coach** or **sharing a library item** (Decided, not yet built, below).
