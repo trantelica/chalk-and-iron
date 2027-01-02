@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-30"
+      "2026-12-30",
+      "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Rounds 1 and 2: a failed rep's bar that stays above the floor. Round 3: a top position with the hips too low.",
+      "what": "One of two recordings of the same steps. Rounds 1 and 2: a failed rep's bar that stays above the floor. Round 3: a top position with the hips too low. Round 4, after the lesson was shortened: a top position with the hips too low, which was found. Round 5 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -111,11 +112,18 @@
         "point": "Correct shows while the back is still arched",
         "outcome": "changed",
         "how": "It shows only once the figure is level again, in all three new lessons"
+      },
+      {
+        "id": "HT-16",
+        "severity": "Minor",
+        "point": "Nothing says that light plates should still be full size",
+        "outcome": "changed",
+        "how": "Use light, full-size plates"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every Critical and Major point settled. HT-01 and HT-15 were about recordings with a planted fault, not the lesson. HT-10 and HT-11 were camera jumps the recorder made, not the lesson.",
-    "words": "092d4368316acd22102fa16538318d838c84a54663b672edb903c4ea0bd0e15f"
+    "reason": "The final lesson passes, with every Critical and Major point settled. HT-01 and HT-15 were about recordings with a planted fault, not the lesson. HT-10 and HT-11 were camera jumps the recorder made, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and round 5 at the answers to its points.",
+    "words": "b6e814bcf597843385fce5d95a854601b2a4ef813787bc2b35ff76931adc7664"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

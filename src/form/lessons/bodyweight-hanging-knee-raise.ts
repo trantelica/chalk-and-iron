@@ -58,7 +58,7 @@ export const lesson: Lesson = {
       marks: () => [{ dot: V(0.5, BAR, 0), label: 'Fixed bar', side: -1, dy: 34 }, { dot: V(WIDE, TOP, -0.2), label: 'Steady step', side: -1, dy: 40 }],
     },
     {
-      title: 'Hang', text: 'Grip just wider than your shoulders. Lift one foot, then the other. Shoulders a little away from your ears, hang still.',
+      title: 'Hang', text: 'Grip just wider than your shoulders, palms away, thumbs around. Lift one foot, then the other. Hang still, shoulders down.',
       seconds: 7.6, still: 6, view: SIDE, pose: (t) => (t < PULLED ? hanging(along([[0.3, 0], [0.9, 0.22], [1.2, 0.22], [PULLED, 0]], t)[0], 0, 0) : letDown(t - PULLED + 0.4)),
       marks: (rig, t) => (t > 0.2 && t < 1.2 ? [-1, 1].map((s): Mark => ({ arrow: [V(s * 0.36, BAR + 0.02, 0), V(s * 0.36, BAR - 0.16, 0)] })) : t > PULLED + 1.5 && t < PULLED + 2.9 ? [{ dot: V(WIDE, TOP, UPON), label: 'One foot still on', side: 1, dy: 30 }] : t > PULLED + 4.4 ? plumb(rig.F) : []),
     },

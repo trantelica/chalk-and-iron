@@ -94,7 +94,7 @@ export const lesson: Lesson = {
       seconds: 6, still: 4.6, view: { ...RACKED, az: 74 }, then: { view: { az: 62, el: 6, dist: 2.1, at: [0, 1.25, 0.36] }, from: 3 }, pose: (t) => moving(ENTER, t),
       marks: (rig, t) => (t > 3.8 ? [{ dot: HOOK.clone().add(V(0.17, 0.01, 0)), label: 'On your shoulders', side: -1, dy: -78 }, { dot: rig.F.AL.o.clone(), label: 'Elbows slightly forward', side: -1, dy: 52 }] : []),
     },
-    { title: 'Take it out', text: 'Breathe in and tighten up. Stand to clear both hooks, then take two small steps back.', seconds: 5.4, still: 3.2, view: RACKED, pose: takeOut },
+    { title: 'Take it out', text: 'Breathe in and tighten up. Stand to clear both hooks, then take two small steps back, feet hip width apart.', seconds: 6.3, still: 3.2, view: RACKED, pose: takeOut },
     {
       title: 'Press', text: 'Keep your knees still. Move your head back a little. Press close past your face, then over your shoulders, breathing out.',
       seconds: 6.6, still: 5, view: SIDE, pose: (t) => press.pose(up(t)),
@@ -112,8 +112,8 @@ export const lesson: Lesson = {
       marks(rig) { const [hips, ribs] = stack(rig); return [{ line: [hips, ribs] }, { dot: ribs }, { dot: hips }]; },
     },
     {
-      title: 'Lower', text: 'Take two seconds to lower the bar to your shoulders. Move your head back as it passes.',
-      seconds: 5.4, still: 1.8, view: SIDE, pose: (t) => press.pose(lower(t)),
+      title: 'Lower', text: 'Take two seconds to lower it to your shoulders, head back as it passes. Can’t finish a rep? Do the same, then rack it.',
+      seconds: 7.7, still: 1.8, view: SIDE, pose: (t) => press.pose(lower(t)),
       marks: () => [{ line: Array.from({ length: 17 }, (_, i) => press.pose(i / 16).at!.bar.clone()), dash: true }],
     },
     {

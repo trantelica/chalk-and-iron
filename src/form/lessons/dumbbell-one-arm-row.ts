@@ -100,7 +100,7 @@ export const lesson: Lesson = {
   rests: { bells: BELL_FLOOR },
   steps: [
     {
-      title: 'Knee on the bench', text: 'Near knee on the bench, under your hip. Other foot flat, out to the side. Keep your back flat and close to level.',
+      title: 'Knee on the bench', text: 'Near knee and hand on the bench, hand under your shoulder. Other foot flat, out to the side. Keep your back flat.',
       seconds: 8.3, still: 5.6, view: { ...ANGLE, az: 206, el: 24 }, pose: mounting,
       marks: (rig, t) => (t > 4.8 ? [{ dot: rig.F.SL.o.clone().add(V(0, 0.03, -0.03)), label: 'Under your hip', side: 1, dy: -50 }, { dot: rig.F.FR.o.clone(), label: 'Foot flat', side: -1, dy: 30 }] : []),
     },

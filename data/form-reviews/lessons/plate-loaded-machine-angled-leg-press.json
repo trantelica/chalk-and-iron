@@ -29,13 +29,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the knees falling inward. Round 2: the heels lifting off the plate.",
+      "what": "One of two recordings of the same steps. Round 1: the knees falling inward. Round 2: the heels lifting off the plate. Round 3, after the lesson was shortened: the heels lifting off the plate, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -115,11 +116,18 @@
         "point": "Too much to read in some steps",
         "outcome": "changed",
         "how": "Shorter"
+      },
+      {
+        "id": "LP-15",
+        "severity": "Moderate",
+        "point": "Resting back and tightening the middle is missing before the weight is taken",
+        "outcome": "changed",
+        "how": "It is in the step that places the feet"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. LP-10 and LP-13 were about recordings with a planted fault, not the lesson.",
-    "words": "148eb4d309b32b3b69f5f70b719d3e425fdd0f321344dccc42461adfa7095a49"
+    "reason": "The final lesson passes, with every point settled. LP-10 and LP-13 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "fb5eb19a4eff1177c1e829472205993b1a4527d9ef0712418add8f6be5793601"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

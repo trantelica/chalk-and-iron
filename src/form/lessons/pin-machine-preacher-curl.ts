@@ -116,8 +116,8 @@ export const lesson: Lesson = {
     },
     {
       title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain in your elbows or arms.',
-      seconds: once * 2 + 1.4, still: 2.2, view: ANGLE, pose: turn,
-      caption: (t) => { if (t >= once * 2) return 'Finished? Let the weights rest'; const p = curl.phases[momentAt(curl, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
+      seconds: once * 2 + 2.4, still: 2.2, view: ANGLE, pose: turn,
+      caption: (t) => { if (t >= once * 2) return 'Done or stuck? Lower slowly, let the weights rest'; const p = curl.phases[momentAt(curl, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],
 };

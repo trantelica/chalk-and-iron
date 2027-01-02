@@ -118,6 +118,10 @@ function arching(t: number): Pose {
   const [d, a] = along([[0.2, 0, 0], [1.6, 0.85, 1], [2.3, 0.85, 1], [3.5, 0, 0], [3.9, 0, 0], [5.3, 1, 0], [5.7, 1, 0], [7.8, 0, 0]], t);
   return rep(d, 27 * a, 24 * a);
 }
+/** Back a step, round to the machine with the rope over the shoulder, and the ends let go once the weights rest. */
+const EASY = 0.9;
+const STANDS = 0.2 + SPLIT + TURNED / EASY;
+const putBack = (t: number) => (t < 0.2 + SPLIT ? stepping(SPLIT - (t - 0.2)) : t < STANDS ? turning(TURNED - (t - 0.2 - SPLIT) * EASY) : take(1 - part(t, STANDS + 0.6, STANDS + 2)));
 
 const once = repSeconds(press);
 /** Said while the figure stands still only so that it can be looked at. */
@@ -176,9 +180,14 @@ export const lesson: Lesson = {
       marks: (rig) => [trunk(rig.F), upper(rig.F)],
     },
     {
+      title: 'Put it back', text: 'Done or stuck? Step back and bring the rope over your shoulder as you turn. Let go only when the weights rest.',
+      seconds: STANDS + 2.2, still: 3.4, view: WIDE, pose: putBack,
+      marks: (_rig, t) => (t > STANDS && t < STANDS + 1.5 ? [{ dot: V(0.14, 0.495, COLUMN.z + 0.055), label: 'Weights down', side: -1, dy: -50 }] : []),
+    },
+    {
       title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain in your elbows or shoulders.',
       seconds: once * 2 + 1.6, still: 2, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(press, t % once).depth : 0),
-      caption: (t) => { if (t >= once * 2) return 'Finished? Weights down, then let go'; const p = press.phases[momentAt(press, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
+      caption: (t) => { if (t >= once * 2) return 'Finished? Put it back the same way'; const p = press.phases[momentAt(press, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],
 };

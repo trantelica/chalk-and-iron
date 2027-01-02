@@ -198,7 +198,7 @@ const FAULTS: Record<string, Record<string, Fault>> = {
     'not-level': { step: 'Check the top', pose: (own, t, l) => { const up = l.steps.find((s) => s.title === 'Lift your hips')!; const all = Array.from({ length: 121 }, (_, i) => up.pose((up.seconds * i) / 120)); const top = own(t).hip.y; return all.reduce((a, b) => (Math.abs(b.hip.y - (top - 0.09)) < Math.abs(a.hip.y - (top - 0.09)) ? b : a)); } },
     // The feet stay far out, so the shins never stand upright.
     'feet-far': { step: 'Your turn', pose: (own, t) => { const p = own(t); for (const [k] of SIDES) { p.leg[k].ankle.z += 0.13; p.leg[k].knee = undefined; } return p; } },
-    'floating': floating('If you get stuck', 5.2),
+    'floating': floating('Done or stuck', 5.2),
   },
   'Cable Seated Row': {
     // The handle stops well short of the stomach.
@@ -447,7 +447,7 @@ const FAULTS: Record<string, Record<string, Fault>> = {
 };
 export const faultsOf = (l: Lesson): string[] => Object.keys(FAULTS[l.name] ?? {});
 /** The steps to film twice: every one a fault can be in, and the one before. */
-export const filmed = (l: Lesson): [number, number] => { const i = Object.values(FAULTS[l.name]).map((f) => l.steps.findIndex((s) => s.title === f.step)); return [Math.min(...i) - 1, Math.max(...i) + 1]; };
+export const filmed = (l: Lesson): [number, number] => { const i = Object.values(FAULTS[l.name]).map((f) => l.steps.findIndex((s) => s.title === f.step)); return [Math.max(0, Math.min(...i) - 1), Math.max(...i) + 1]; };
 export function spoiled(l: Lesson, fault: string): Lesson {
   const f = FAULTS[l.name]?.[fault];
   if (!f || !l.steps.some((s) => s.title === f.step)) throw new Error(`${l.name} has no fault called ${fault}`);

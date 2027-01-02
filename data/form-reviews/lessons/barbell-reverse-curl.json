@@ -27,11 +27,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the figure stopping short of the rack, so the bar hung in front of the hooks. The reviewer found it. Round 2: none, and the reviewer found the two recordings the same.",
+      "what": "One of two recordings of the same steps. Round 1: the figure stopping short of the rack, so the bar hung in front of the hooks. The reviewer found it. Round 2: none, and the reviewer found the two recordings the same. Round 3, after the lesson was shortened: the bar stopping halfway down, which was found. Round 4: the wrists bending in the last reps, which was found.",
       "found": true
     },
     "points": [
@@ -69,11 +69,18 @@
         "point": "The fingers are hard to see closing and opening",
         "outcome": "kept by agreement",
         "how": "No change. They close and open over half a second while the bar lies on both hooks. The reviewer looked closer and accepted it"
+      },
+      {
+        "id": "RC-10",
+        "severity": "Major",
+        "point": "The bar is in the hands before it has left the rack",
+        "outcome": "changed",
+        "how": "Taking it out and putting it back are both back as steps"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. RC-01 and RC-02 were about a recording with a planted fault, not the lesson.",
-    "words": "8bb13e62c6ba24e97fd5e2f02c36c8406ccaf794f3219ad4a4f4d87812916e3d"
+    "reason": "The final lesson passes, with every point settled. RC-01 and RC-02 were about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "80d206505c7f47bdd82bff5adb570cc198a9474bf99c9559b62773fde86524fb"
   },
   "nate": {
     "openToEveryone": null

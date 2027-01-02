@@ -29,13 +29,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 3,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the bar drifting away from the legs. Round 2: none, and the reviewer found the two recordings the same.",
+      "what": "One of two recordings of the same steps. Round 1: the bar drifting away from the legs. Round 2: none, and the reviewer found the two recordings the same. Round 3, after the lesson was shortened: the bar stopping short of the rack, which was found.",
       "found": true
     },
     "points": [
@@ -111,8 +112,8 @@
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. RD-01 and RD-02 were about a recording with a planted fault, not the lesson.",
-    "words": "8629e5944d36281d7797b6ebd540d87f47eeb66a18070785283dc659d00739ab"
+    "reason": "The final lesson passes, with every point settled. RD-01 and RD-02 were about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and raised no points about it.",
+    "words": "1ed054f7a1ad33455d6fd9528bdcc971d1b592c431218f7a91398cadf6830d7d"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

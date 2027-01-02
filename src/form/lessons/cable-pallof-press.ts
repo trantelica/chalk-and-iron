@@ -126,8 +126,8 @@ export const lesson: Lesson = {
           : t > LOCKED ? [{ dot: KNOB_AT.clone(), label: 'Locked', side: 1, dy: 60 }, { arrow: [KNOB_AT.clone().add(V(-0.05, 0.02, 0.08)), KNOB_AT.clone().add(V(-0.05, 0.17, 0.08))] }, { line: [at(rig.F.C, -0.1, 0.1, 0.1), STATION.pulley.clone()], dash: true }] : []),
     },
     {
-      title: 'Take the handle', text: 'Stand sideways to the machine. Hold the handle at the middle of your chest, one hand above the other.',
-      seconds: 6, still: 5, view: ROOM, then: { view: { az: 325, el: 12, dist: 2.3, at: [0.88, 1.16, 0.2] }, from: 1 }, pose: taking,
+      title: 'Take the handle', text: 'Weight pin in, clip closed. Stand sideways to the machine, the handle at the middle of your chest, one hand above the other.',
+      seconds: 7.4, still: 5, view: ROOM, then: { view: { az: 325, el: 12, dist: 2.3, at: [0.88, 1.16, 0.2] }, from: 1 }, pose: taking,
       marks: (_rig, t) => (t > 4 ? [{ dot: taking(t).at!.handle.clone(), label: 'Mid-chest', side: 1, dy: -110 }] : []),
     },
     {

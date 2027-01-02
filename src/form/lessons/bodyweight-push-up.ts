@@ -146,7 +146,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t < 2.2 ? [...upper(rig.F).slice(0, 1), { line: [rig.F.UL.o.clone(), rig.F.AL.o.clone().setY(rig.F.UL.o.y)], dash: true }, { dot: rig.F.AL.o.clone(), label: 'About level', side: 1, dy: -50 }] : t > 2.6 ? line(rig.F) : []),
     },
     {
-      title: 'Hips sagging', text: 'Don’t let your hips sag or lift. Squeeze your buttocks and keep one line. If you can’t, stop the set.',
+      title: 'Hips sagging', text: 'Don’t let your hips sag or lift. Squeeze your buttocks and keep one line. If you can’t, put your knees down and stop.',
       seconds: 7.8, still: 1.8, view: SIDE, pose: sag,
       badge: (t) => (t > 0.5 && t < 3 ? 'Mistake' : t > 3.6 ? 'Correct' : null),
       marks: (rig) => line(rig.F),

@@ -49,8 +49,8 @@ export const lesson: Lesson = {
   rests: { legs: MACHINE },
   steps: [
     {
-      title: 'Set the back pad', text: 'Move the back pad so your knees will line up with the machine’s hinge. Make sure it locks.',
-      seconds: 6.5, still: 4.2, view: { az: 140, el: 22, dist: 2.9, at: [0.25, 0.66, -0.4] }, pose: me.setting,
+      title: 'Set the back pad', text: 'With the weights resting, push the weight pin all the way in. Pull the back pad’s knob, move the pad and lock it.',
+      seconds: 8.3, still: 4.2, view: { az: 140, el: 22, dist: 2.9, at: [0.25, 0.66, -0.4] }, pose: me.setting,
       marks: (_rig, t) => (t > 3.5 ? [{ dot: me.locked.clone(), label: 'Locked', side: 1, dy: 50 }] : t < 1.1 ? [{ dot: me.locked.clone().add(V(0, 0, -0.09)), label: 'Pull the knob', side: 1, dy: 50 }] : t > 1.2 && t < 3 ? [{ arrow: [V(0.2, 1.3, HIP.z - 0.36), V(0.2, 1.3, HIP.z - 0.2)] }] : []),
     },
     {

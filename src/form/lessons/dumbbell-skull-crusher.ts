@@ -38,6 +38,13 @@ const spreading = (t: number) => { const [d, by] = along([[0.4, 0.2, 0], [1.8, 0
 const lower = (t: number) => along([[0.4, 0], [2.6, 1]], t)[0];
 const push = (t: number) => along([[0.4, 1], [2.1, 0]], t)[0];
 
+/** A rep that stalls: part of the way up, held there, then the elbows come down to the sides and the weights to the chest. */
+const STALL = 0.66;
+const TIRED = bodyAt(STALL);
+const stuck = (t: number): Pose => (t < 1.8 ? rep(along([[0.1, 1], [0.9, STALL], [1.8, STALL]], t)[0]) : sittingUp(3, CLOSE, t));
+const PULLED_IN: Body = { ...CLOSE, hand: V(0.265, 0.93, -0.38), elbow: V(0.5, -0.6, 0.8), thumb: V(0, -0.5, -0.86) };
+const RESCUE: Keys = [[1.8, TIRED], [2.7, PULLED_IN], [3.6, CLOSE]];
+const GOT = 3.6;
 /** Out past the bench, away from the head. */
 const LOW = bodyAt(1);
 const WIDE: Body = { ...LOW, hand: LOW.hand.clone().add(V(0.16, -0.06, 0.02)) };
@@ -60,8 +67,8 @@ export const lesson: Lesson = {
   rests: { bells: BELL_FLOOR },
   steps: [
     {
-      title: 'Lie back', text: 'Start with a dumbbell on each thigh, near your knees. Lie back and lift your knees to bring them with you.',
-      seconds: 7.6, still: 2, view: { ...SIDE, az: 78, el: 10, dist: 3.7, at: [0, 0.7, -0.05] }, pose: (t) => carried(moving(LIE_BACK, t), 1 - smooth((t - 1.5) / 1.1)),
+      title: 'Lie back', text: 'Clear both sides. Hold a dumbbell on each thigh, thumbs around. Lie back and lift your knees to bring them with you.',
+      seconds: 7.9, still: 2, view: { ...SIDE, az: 78, el: 10, dist: 3.7, at: [0, 0.7, -0.05] }, pose: (t) => carried(moving(LIE_BACK, t), 1 - smooth((t - 1.5) / 1.1)),
       marks: (rig, t) => (t > 0.9 && t < 2.3 ? [{ arrow: [outer(rig.F.SL.o, 0.3), outer(rig.F.SL.o, 0.3).add(V(0, 0.16, -0.03))] }] : []),
     },
     {
@@ -91,9 +98,10 @@ export const lesson: Lesson = {
       marks: (rig, t) => [{ ring: outer(rig.F.AL.o, 0.24), r: 0.07 }, ...(t > 0.3 && t < 1.8 ? [{ arrow: [outer(rep(push(t)).arm.L.hand, 0.26), outer(rep(Math.max(0, push(t) - 0.45)).arm.L.hand, 0.26)] } as Mark] : [])],
     },
     {
-      title: 'Sit up safely', text: 'Bring the weights to your chest. Lift your knees to meet them, then rock forward with the weights on your thighs.',
-      seconds: 6.6, still: 2.4, view: { ...SIDE, az: 74, el: 10, dist: 3.7, at: [0, 0.7, -0.05] }, pose: (t) => sittingUp(0.3, TOP, t),
-      marks: (_rig, t) => onThighs(0.3, TOP, t - 0.3),
+      title: 'Done or stuck', text: 'Bring your elbows to your sides and the weights to your chest. Lift your knees to meet them, then rock forward to sit up.',
+      seconds: 7.9, still: 3.4, view: { ...SIDE, az: 74, el: 12, dist: 3.6, at: [0, 0.72, -0.12] }, pose: (t) => (t < 1.8 ? stuck(t) : t < GOT ? moving(RESCUE, t) : sittingUp(GOT - 1.1, CLOSE, t)),
+      badge: (t) => (t > 0.7 && t < 1.9 ? 'Stuck' : null),
+      marks: (rig, t) => (t > 1.9 && t < 3.3 ? [{ arrow: [outer(rig.F.AL.o, 0.32), outer(rig.F.AL.o, 0.32).add(V(0, -0.12, 0.12))] }] : onThighs(GOT - 1.1, CLOSE, t - GOT + 1.1)),
     },
     {
       title: 'Losing control', text: 'Stop before you lose control. If a weight slips, keep your head clear and never try to catch it.',

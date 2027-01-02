@@ -1,6 +1,6 @@
 # Next: Chalk and Iron
 
-The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 1 January 2027 (thirty-one guided lessons open to everyone, eleven more for Nate to check).
+The current body of work, on one screen. Rewrite it as work moves and remove what is finished; the finished item gets a short entry in `docs/LOG.md`. Last updated 1 January 2027 (thirty-one guided lessons open to everyone, eleven more for Nate to check; shorter versions of all forty-two wait for his yes).
 
 ## Now
 
@@ -15,7 +15,7 @@ The current body of work, on one screen. Rewrite it as work moves and remove wha
 
 ## Waiting on Nate
 
-- **The shorter lessons** (Nate, 1 Jan): all 42 lessons lost their filler steps, 481 steps to 336, on branch `lessons/no-filler`. Not merged. Every changed lesson needs the review again and a new record before it can merge; Nate says when to send them. Step DT (`docs/SETUP.md` section 87, the last eleven lessons, merged in [#205](https://github.com/trantelica/chalk-and-iron/pull/205)) is still open, and only he sees those eleven.
+- **The shorter lessons** (Nate, 1 Jan), [#206](https://github.com/trantelica/chalk-and-iron/pull/206): all 42 lessons lost their filler steps, 481 steps to 345, and now run 40 to 89 seconds. All 42 passed the review again and have new records. It waits for Nate's yes to merge. Step DT (`docs/SETUP.md` section 87, the last eleven lessons, merged in [#205](https://github.com/trantelica/chalk-and-iron/pull/205)) is still open, and only he sees those eleven; after the merge it shows the shorter ones.
 - **The fresh check of items 7 to 12** (22 Dec): ready to accept, nothing must be fixed. Nate approved fixing both should-fix points (22 Dec): both are fixed in #153 (no database change, no check for Nate: step CW, none needed). Nate said yes to merge and **waived the second fresh check** of these fixes (22 Dec: "Yes, as recommended"), so **fix-order items 7 to 12 are accepted**. What comes next is Nate's call: the later ideas below.
 - **What comes next is Nate's call.** Phase 6 was the last planned phase. The live app was reset to a clean state on 7 Dec: the Phase 6 test accounts and the coach eval account are deleted, Nate's account is back to brand-new (sign-in, name and admin kept, fresh starter library), and his daughter's account is kept. Choices include what Nate and his friends have run into in real use, revising `docs/COACH_INSTRUCTIONS.md` now that Nate has used the coach for real, the later enhancements in `docs/SPEC.md` Section 10, and the open items below (several say "revisit after real use").
 - **Before the next coach eval:** make a new eval account and mark it (see Open items).

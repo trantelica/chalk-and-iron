@@ -84,7 +84,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > DOWN + 0.8 && t < DOWN + 3.7 ? [{ dot: V(-RACK_X, SAFETY, CAUGHT.z), label: 'On both safety bars', side: 1, dy: -70 }, { dot: V(RACK_X, SAFETY, CAUGHT.z) }] : []),
     },
     {
-      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain.',
+      title: 'Your turn', text: 'Try an empty bar first. Stop if you feel pain.',
       seconds: 9, still: 2.8, view: { ...ANGLE, az: 60, el: 18, dist: 3.7 }, pose: (t) => (t < 4.6 ? rep(along([[0.4, 0], [2.6, 1], [3, 1], [4.6, 0]], t)[0]) : putBack(t - 4.6)),
       caption: (t) => (t < 0.4 ? 'Ready: arms straight' : t < 2.6 ? 'Lower: breathe in' : t < 3 ? 'Touch lightly' : t < 4.7 ? 'Press: breathe out' : 'Finished? Back on both hooks'),
     },

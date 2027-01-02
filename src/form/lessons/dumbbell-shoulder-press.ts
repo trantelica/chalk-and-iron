@@ -17,6 +17,7 @@ const HALFWAY: Body = { ...HANGING, hand: V(0.265, 1.05, 0.215), elbow: V(0.25, 
 const AT_SHOULDER: Body = { ...HANGING, hand: V(0.262, 1.36, 0.17), elbow: V(0.35, -1, 0.05), front: V(0, 0.4, -1), thumb: V(0, 0.35, -1), girdle: V(0, 0, 0) };
 const OPEN: Body = { ...bodyOf(READY), thumb: V(-1, 0, 0), back: V(0, 0, -1) };
 const RAISE: Keys = [[0, HANGING], [0.9, HALFWAY], [1.8, AT_SHOULDER]];
+const TURN: Keys = [[0.4, AT_SHOULDER], [1.9, OPEN]];
 /** Each arm on its own clock. */
 function arms(keys: Keys, left: number, right: number): Pose {
   const p = move(keys, left, READY);
@@ -56,8 +57,8 @@ export const lesson: Lesson = {
     },
     {
       title: 'Press', text: 'Palms forward, elbows a little in front of you. Breathe out. Press both up and slightly in.',
-      seconds: 5.8, still: 1.5, view: FRONT, pose: (t) => rep(up(t)),
-      marks: (_rig, t) => (t > 0.3 && t < 2.3 ? (['L', 'R'] as const).map((k): Mark => ({ arrow: [rep(up(t)).arm[k].hand.clone(), rep(Math.min(1, up(t) + 0.35)).arm[k].hand.clone().add(V(0, 0.04, 0))] })) : []),
+      seconds: 6.8, still: 2.5, view: FRONT, pose: (t) => (t < 1.2 ? arms(TURN, t * 1.6, t * 1.6) : rep(up(t - 1))),
+      marks: (_rig, t) => (t > 1.3 && t < 3.3 ? (['L', 'R'] as const).map((k): Mark => ({ arrow: [rep(up(t - 1)).arm[k].hand.clone(), rep(Math.min(1, up(t - 1) + 0.35)).arm[k].hand.clone().add(V(0, 0.04, 0))] })) : []),
     },
     {
       title: 'Finish overhead', text: 'Arms straight, one weight over each shoulder. They don’t need to touch.',
@@ -65,8 +66,8 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 0.4 ? (['L', 'R'] as const).flatMap((k): Mark[] => [{ line: [rig.F[`U${k}`].o.clone(), rig.F[`W${k}`].o.clone()], dash: true }, { dot: rig.F[`U${k}`].o.clone(), ...(k === 'L' ? { label: 'Over your shoulder', side: 1 as const, dy: 20 } : {}) }]) : []),
     },
     {
-      title: 'Leaning back', text: 'Don’t lean back to finish a rep. Keep your ribs over your hips. If you have to lean, use less weight.',
-      seconds: 7, still: 6, view: SIDE, pose: (t) => { const { d, much } = back(t); return leaning(d, much); },
+      title: 'Leaning back', text: 'Don’t lean back to finish a rep. Keep your ribs over your hips. If you can’t, lower both to your shoulders and go lighter.',
+      seconds: 7.7, still: 6, view: SIDE, pose: (t) => { const { d, much } = back(t); return leaning(d, much); },
       badge: (t) => (t > 0.3 && t < 3 ? 'Mistake' : t > 4.2 ? 'Correct' : null),
       marks(rig) { const [hips, ribs] = stack(rig.F); return [{ line: [hips, ribs] }, { dot: ribs }, { dot: hips }]; },
     },

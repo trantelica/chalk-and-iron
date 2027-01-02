@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: arms that never get long at the bottom. Round 2: none, and the reviewer found the two recordings the same.",
+      "what": "One of two recordings of the same steps. Round 1: arms that never get long at the bottom. Round 2: none, and the reviewer found the two recordings the same. Round 3, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 4: the chin staying below the bar, which was found.",
       "found": true
     },
     "points": [
@@ -132,11 +133,18 @@
         "point": "The lesson ends hanging",
         "outcome": "changed",
         "how": "Both feet end on the step"
+      },
+      {
+        "id": "PU-17",
+        "severity": "Major",
+        "point": "Nobody tests the grip with one foot still on the box",
+        "outcome": "changed",
+        "how": "That step is back"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. PU-08 was about a recording with a planted fault, not the lesson.",
-    "words": "8f1f6355e4a0486383fb57cb627ff8e6467efd4e2c736851b4530fa15b197912"
+    "reason": "The final lesson passes, with every point settled. PU-08 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "a025353cb4636397163efbd59c7312f4f2498465640d32533c72ecbb6e14bbd9"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

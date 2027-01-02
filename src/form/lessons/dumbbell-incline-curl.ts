@@ -89,8 +89,8 @@ export const lesson: Lesson = {
       marks: (_rig, t) => [...(t > 2.2 ? [{ line: [pad(0), pad(0).add(V(0, 0, -0.62))], dash: true }, { line: [pad(0), pad(0.72)], label: 'About 55 degrees', up: 40 }] : []), ...(t > 3.2 ? [{ dot: LOCK.clone().setX(0.13), label: 'Locked', side: 1 as const, dy: 60 }] : t > 2.3 ? [{ dot: LOCK.clone().setX(0.16), label: 'Pin goes in', side: 1 as const, dy: 60 }] : []), ...(t > 4 && t < 5.7 ? [{ arrow: [onBack(RISE, 0.72, 0.3).setX(0.1), onBack(RISE, 0.72, 0.09).setX(0.1)] } as Mark] : [])],
     },
     {
-      title: 'Let them hang', text: 'Lower one to each side of the bench, arms almost straight. Turn your palms forward. Tighten your middle.',
-      seconds: 6.4, still: 4.6, view: { ...ANGLE, az: 30, el: 12, dist: 3.9, at: [0.04, 0.72, -0.08] }, pose: (t) => ({ ...letting(t), brace: smooth((t - 3.8) / 1.2) }),
+      title: 'Let them hang', text: 'Lie back with the weights on your thighs, then lower one to each side. Arms almost straight, palms forward, middle tight.',
+      seconds: 6.6, still: 4.6, view: { ...ANGLE, az: 30, el: 12, dist: 3.9, at: [0.04, 0.72, -0.08] }, pose: (t) => ({ ...letting(t), brace: smooth((t - 3.8) / 1.2) }),
       marks: (rig, t) => (t > 3.8 ? [{ line: [rig.F.UL.o.clone(), rig.F.UL.o.clone().add(V(0, -0.72, 0))], dash: true }, { dot: rig.F.WL.o.clone(), label: 'Palms forward', side: 1, dy: -70 }] : []),
     },
     {
@@ -104,7 +104,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => [upper(rig.F), ...(t > 3.1 ? [{ dot: outer(rig.F.AL.o, 0.36), label: 'Almost straight', side: 1, dy: 60 } as Mark] : [])],
     },
     {
-      title: 'Swinging your elbows', text: 'Don’t swing your elbows forward to finish. Let your upper arms hang. If you can’t, use less weight.',
+      title: 'Swinging your elbows', text: 'Don’t swing your elbows forward to finish. Let your upper arms hang. If you can’t, lower slowly and use less weight.',
       seconds: 9.2, still: 2.3, view: SIDE, pose: swinging,
       badge: (t) => (t < 4 ? 'Mistake' : t > 4.5 ? 'Correct' : null),
       marks: (rig) => [upper(rig.F), { line: [outer(rig.F.UL.o, 0.36), outer(rig.F.UL.o, 0.36).add(V(0, -0.34, 0))], dash: true }],

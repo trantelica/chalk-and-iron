@@ -99,8 +99,8 @@ export const lesson: Lesson = {
           : t > LOCKED ? [{ dot: KNOB_AT.clone(), label: 'Locked', side: 1, dy: -50 }, { line: [FOREHEAD(rig.F), ROPE.pulley.clone()], dash: true }] : []),
     },
     {
-      title: 'Take the rope', text: 'Clip the rope on. Hold an end in each hand, palms facing each other, with your thumbs next to the knots.',
-      seconds: 6.8, still: 3.6, view: WIDE, then: { view: { az: 52, el: 46, dist: 1.5, at: [0, 1.1, ROPE.pulley.z - 0.12] }, from: 0.9 }, pose: (t) => take(part(t, 0.3, 2)),
+      title: 'Take the rope', text: 'Clip the rope on and check the clip is closed. Hold an end in each hand, palms facing each other, thumbs by the knots.',
+      seconds: 7.7, still: 3.6, view: WIDE, then: { view: { az: 52, el: 46, dist: 1.5, at: [0, 1.1, ROPE.pulley.z - 0.12] }, from: 0.9 }, pose: (t) => take(part(t, 0.3, 2)),
       marks: (rig, t) => (t > 2.6 ? [{ dot: rig.hands.L.root.position.clone().add(V(0, 0.067, -0.02)), label: 'Thumb by the knot', side: -1, dy: 90 }] : []),
     },
     {

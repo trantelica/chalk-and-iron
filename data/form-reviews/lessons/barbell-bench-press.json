@@ -31,13 +31,14 @@
     "dates": [
       "2026-12-29",
       "2026-12-30",
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 5,
+    "rounds": 7,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: a failed rep's bar that stops above the safety bars. Round 2: the bar coming down toward the neck. Round 3: chance put no fault in either, and the reviewer reported none. Round 4: the bar coming down toward the neck again. Round 5: none, and the reviewer found the two recordings the same",
+      "what": "One of two recordings of the same steps. Round 1: a failed rep's bar that stops above the safety bars. Round 2: the bar coming down toward the neck. Round 3: chance put no fault in either, and the reviewer reported none. Round 4: the bar coming down toward the neck again. Round 5: none, and the reviewer found the two recordings the same. Round 6, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 7 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -152,11 +153,25 @@
         "point": "The recording ends as another rep begins",
         "outcome": "changed",
         "how": "The last rep ends with straight arms and holds there"
+      },
+      {
+        "id": "BP-21",
+        "severity": "Moderate",
+        "point": "Feet flat and hips down went with the cut steps",
+        "outcome": "changed",
+        "how": "Both are back, in the step that lifts the bar out"
+      },
+      {
+        "id": "BP-22",
+        "severity": "Minor",
+        "point": "The last line asks a beginner to keep pace with a phone while under a bar",
+        "outcome": "changed",
+        "how": "Try an empty bar first"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. BP-01, BP-12 and BP-19 were about recordings with a planted fault, not the lesson. Rounds 4 and 5 followed faults that we found by measuring: the bar inside the chest on the safety bars, and the head meeting the bar on the way out and while lying down.",
-    "words": "3d8cb1b81dd0938c3e28ac917f62ea30cb11c5d9abc8035914d047083061c158"
+    "reason": "The final lesson passes, with every point settled. BP-01, BP-12 and BP-19 were about recordings with a planted fault, not the lesson. Rounds 4 and 5 followed faults that we found by measuring: the bar inside the chest on the safety bars, and the head meeting the bar on the way out and while lying down. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 6 looked at the shorter lesson and round 7 at the answers to its points.",
+    "words": "08a742cfc8dac103e4128865ea9e4a579f4d2c6633dd9fcb33c5e65ab9f53b50"
   },
   "nate": {
     "openToEveryone": "2026-12-30"

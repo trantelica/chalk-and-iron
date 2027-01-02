@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Both rounds: the elbows swinging forward in the last reps. The reviewer found it both times.",
+      "what": "One of two recordings of the same steps. Both rounds: the elbows swinging forward in the last reps. The reviewer found it both times. Round 3, after the lesson was shortened: the elbows swinging forward in the last reps, which was found. Round 4: the arms stopping before they are straight, which was found.",
       "found": true
     },
     "points": [
@@ -83,11 +84,18 @@
         "point": "The last line does not say that the weights rest first",
         "outcome": "changed",
         "how": "Finished? Weights down, then let go"
+      },
+      {
+        "id": "OT-11",
+        "severity": "Major",
+        "point": "Nobody is shown how to turn around and put the rope back",
+        "outcome": "changed",
+        "how": "That step is back, for being done and for being stuck"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. OT-07 and OT-08 were about a recording with a planted fault, not the lesson.",
-    "words": "c75f2d78ba7a7b68e55ae250b0ad9af493622bca6279d75a00ca83d9086483f8"
+    "reason": "The final lesson passes, with every point settled. OT-07 and OT-08 were about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "0fafab8d3a5a9c68afbaf78b15d046017d983ebb67e478bcc8a91f6d5f0eb430"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

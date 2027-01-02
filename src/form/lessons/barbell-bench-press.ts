@@ -48,8 +48,8 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 0.3 && t < 1.8 ? SIDES.map(([k, s]): Mark => { const o = rig.F[`U${k}`].o; return { arrow: [o.clone().add(V(s * 0.03, 0.08, 0.03)), o.clone().add(V(-s * 0.075, 0.08, 0.03))] }; }) : t > 3.1 ? [...SIDES.map(([k, s]): Mark => ({ line: [rig.F[`U${k}`].o.clone().setX(s * 0.2), V(s * 0.2, HOOK.y, HOOK.z)], dash: true })), ...(t > 4.9 ? [{ dot: at(rig.F.WL, 0, 0, 0).setY(HOOK.y - 0.015).setX(HALF - 0.035), label: 'Thumb around', side: -1 as const, dy: 60 }] : [])] : []),
     },
     {
-      title: 'Lift it out', text: 'Breathe in and tighten up. Straighten your arms to clear both hooks, then bring it over your shoulders.',
-      seconds: 5.6, still: 4.4, view: SIDE, pose: (t) => outOf(along([[0.8, 0], [3.6, 1]], t)[0]),
+      title: 'Lift it out', text: 'Feet flat, hips down, tighten up. Straighten your arms to clear both hooks, then bring the bar over your shoulders.',
+      seconds: 6.3, still: 4.4, view: SIDE, pose: (t) => outOf(along([[0.8, 0], [3.6, 1]], t)[0]),
       marks: (rig, t) => (t > 3.4 ? [{ line: [outer(rig.F.UL.o, 0.2), V(0.2, TOP.y, TOP.z)], dash: true }, { dot: outer(rig.F.UL.o, 0.2), label: 'Shoulder', side: 1, dy: 60 }] : []),
     },
     {
@@ -85,7 +85,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > DOWN + 0.8 && t < DOWN + 3.7 ? [{ dot: V(RACK_X, SAFETY, CAUGHT.z), label: 'On both safety bars', side: 1, dy: -80 }, { dot: V(-RACK_X, SAFETY, CAUGHT.z) }] : []),
     },
     {
-      title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain.',
+      title: 'Your turn', text: 'Try an empty bar first. Stop if you feel pain.',
       seconds: 6.7, still: 2.8, view: { ...ANGLE, az: 60, el: 18, dist: 3.7 }, pose: (t) => rep(along([[0.4, 0], [2.4, 1], [2.8, 1], [4.4, 0]], t % 6.7)[0]),
     },
   ],

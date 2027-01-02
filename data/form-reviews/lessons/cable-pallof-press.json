@@ -27,11 +27,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the hands pulled across toward the machine in the last reps. Round 2: the press stopping halfway. The reviewer found both.",
+      "what": "One of two recordings of the same steps. Round 1: the hands pulled across toward the machine in the last reps. Round 2: the press stopping halfway. The reviewer found both. Round 3, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -83,11 +83,18 @@
         "point": "The returns run at different speeds",
         "outcome": "changed",
         "how": "About two seconds every time"
+      },
+      {
+        "id": "PP-10",
+        "severity": "Moderate",
+        "point": "Nothing says to check the weight pin and the clip before taking hold",
+        "outcome": "changed",
+        "how": "Weight pin in, clip closed, at the start of step 2"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. PP-01 and PP-09 were about recordings with a planted fault, not the lesson. One part of PP-06 stayed open as a minor point that the reviewer said should not hold the lesson.",
-    "words": "b52d603ec196c2b91491c9f80a6c977db2760a1dbe3600c6bf7e1ba272ac449d"
+    "reason": "The final lesson passes, with every point settled. PP-01 and PP-09 were about recordings with a planted fault, not the lesson. One part of PP-06 stayed open as a minor point that the reviewer said should not hold the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "5c7447bfbdf2098f12ba2a386692199aae212763824e062ee1934efe0b071469"
   },
   "nate": {
     "openToEveryone": null

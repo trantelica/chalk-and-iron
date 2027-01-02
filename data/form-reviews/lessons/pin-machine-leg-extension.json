@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 6,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1 had none, and the reviewer said the two recordings match. Round 2: the hips coming up in the last reps. Round 3: getting out with the weights still up.",
+      "what": "One of two recordings of the same steps. Round 1 had none, and the reviewer said the two recordings match. Round 2: the hips coming up in the last reps. Round 3: getting out with the weights still up. Round 4, after the lesson was shortened: the legs stopping halfway up, which was found. Rounds 5 and 6 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -125,11 +126,25 @@
         "point": "Pain and a failed rep get the same answer, to use less weight",
         "outcome": "changed",
         "how": "If it hurts, rest the weights and stop"
+      },
+      {
+        "id": "LE-17",
+        "severity": "Moderate",
+        "point": "Nothing says to push the weight pin all the way in, with the weights resting",
+        "outcome": "changed",
+        "how": "Both are in step 1"
+      },
+      {
+        "id": "LE-18",
+        "severity": "Minor",
+        "point": "The words are about the weight pin while the picture shows the pad’s knob",
+        "outcome": "changed",
+        "how": "The words now name both, one after the other"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. LE-13 and LE-15 were about recordings with a planted fault, not the lesson.",
-    "words": "f19b27820ec97890c21598c8095a5100aa3bd91dfbe2e0b71c873b8db10bd3fb"
+    "reason": "The final lesson passes, with every point settled. LE-13 and LE-15 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and rounds 5 and 6 at the answers to its points.",
+    "words": "65f713840409082326d53abe9958af09991c51a7cbc1bc8172e7dfee396db30e"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

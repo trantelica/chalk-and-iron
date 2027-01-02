@@ -92,8 +92,8 @@ export const lesson: Lesson = {
       marks: (_rig, t) => [...(t > 2.2 ? [{ line: [pad(0), pad(0).add(V(0, 0, -0.62))], dash: true }, { line: [pad(0), pad(0.72)], label: 'About 30 degrees', up: 40 }] : []), ...(t > 3.2 ? [{ dot: LOCK.clone().setX(0.13), label: 'Locked', side: 1 as const, dy: 60 }] : [])],
     },
     {
-      title: 'Lie back', text: 'Start with a dumbbell on each thigh, near your knees. Lie back and lift your knees to bring them with you.',
-      seconds: 7.4, still: 1.7, view: { ...SIDE, az: 76, el: 9, dist: 3.8 }, pose: (t) => carried(moving(LIE_BACK, t), 1 - smooth((t - 1.2) / 1.1)),
+      title: 'Lie back', text: 'Clear the floor on both sides. Start with a dumbbell on each thigh. Lie back and lift your knees to bring them with you.',
+      seconds: 7.7, still: 1.7, view: { ...SIDE, az: 76, el: 9, dist: 3.8 }, pose: (t) => carried(moving(LIE_BACK, t), 1 - smooth((t - 1.2) / 1.1)),
       marks: (rig, t) => (t > 0.8 && t < 2.1 ? [{ arrow: [outer(rig.F.SL.o, 0.3), outer(rig.F.SL.o, 0.3).add(V(0, 0.16, -0.03))] }] : []),
     },
     {
@@ -123,7 +123,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => [{ line: [V(0.145, 0.45, -0.06), V(0.145, 0.45, 0.3)] }, { ring: outer(rig.F.P.o, 0.16), r: 0.1, bad: lifting(t).much > 0.3 }],
     },
     {
-      title: 'Finish safely', text: 'Lower them to your sides and lift your knees to meet them. Rock forward, stand up, then set them down carefully.',
+      title: 'Finish safely', text: 'Done or stuck? Lower them slowly and lift your knees to meet them. Rock forward, stand up, then set them down.',
       seconds: 9.2, still: 3.9, view: { ...SIDE, az: 74, el: 10, dist: 3.8, at: [0, 0.8, 0] }, then: { view: { ...SIDE, az: 74, el: 10, dist: 4.8, at: [0, 0.92, 0.1] }, from: 6.4 }, pose: (t) => (t < 2 ? rep(along([[0.1, 0], [1.9, 1]], t)[0]) : sittingUp(2, t, true)),
       marks: (_rig, t) => onThighs(t - 2),
     },

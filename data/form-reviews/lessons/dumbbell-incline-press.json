@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the wrists out past the elbows at the bottom.",
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the wrists out past the elbows at the bottom. Round 3, after the lesson was shortened: a press that ends with the arms still bent, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -111,11 +112,25 @@
         "point": "Losing control looks like a normal way to finish",
         "outcome": "changed",
         "how": "Last resort only, no arrows, the head ringed, clear floor marked, and never throw or catch them"
+      },
+      {
+        "id": "IP-14",
+        "severity": "Moderate",
+        "point": "The way out covers being done but not being stuck",
+        "outcome": "changed",
+        "how": "It covers both"
+      },
+      {
+        "id": "IP-15",
+        "severity": "Minor",
+        "point": "Clearing the floor went with a cut step",
+        "outcome": "changed",
+        "how": "It is in step 2"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. IP-12 was about a recording with a planted fault, not the lesson.",
-    "words": "b110e61b74a2073aa403db3669bc872c5588f06364ae4fe02c63af65f5969749"
+    "reason": "The final lesson passes, with every point settled. IP-12 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "f0c46e2dfadbbae947f5e00c69a8e3e97f0274d59c37f63dbcade7e2cec0a177"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

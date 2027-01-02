@@ -61,6 +61,9 @@ function deep(d: number, much: number): Pose {
   return withBells(p);
 }
 const sinking = (t: number) => { const [d, much] = along([[0.6, 0.35, 0], [2, 1, 1], [3.4, 1, 1], [4.6, 1, 0], [6.4, 1, 0]], t); return { d, much }; };
+/** A rep that stalls: part of the way up, held there, then back down. */
+const STALLED = 2.6;
+const stuck = (t: number) => along([[0.1, 1], [1, 0.62], [1.6, 0.62], [STALLED, 1]], t)[0];
 
 /** Up to sitting: the dumbbells stand on the thighs before the back leaves the bench, and stay there. */
 const sittingUp = (from: number, t: number) => carried(moving(sitUp(from), t), smooth((t - from - 1.3) / 0.8));
@@ -84,8 +87,8 @@ export const lesson: Lesson = {
   rests: { bells: BELL_FLOOR },
   steps: [
     {
-      title: 'Lie back', text: 'Start with a dumbbell on each thigh, near your knees. Lie back and lift your knees to bring them with you.',
-      seconds: 7.6, still: 2, view: { ...SIDE, az: 78, el: 10, dist: 3.7, at: [0, 0.7, -0.05] }, pose: (t) => carried(moving(LIE_BACK, t), 1 - smooth((t - 1.5) / 1.1)),
+      title: 'Lie back', text: 'Clear the floor on both sides. Start with a dumbbell on each thigh. Lie back and lift your knees to bring them with you.',
+      seconds: 8.6, still: 2, view: { ...SIDE, az: 78, el: 10, dist: 3.7, at: [0, 0.7, -0.05] }, pose: (t) => carried(moving(LIE_BACK, t), 1 - smooth((t - 1.5) / 1.1)),
       marks: (rig, t) => (t > 0.9 && t < 2.3 ? [{ arrow: [outer(rig.F.SL.o, 0.3), outer(rig.F.SL.o, 0.3).add(V(0, 0.16, -0.03))] }] : []),
     },
     {
@@ -115,9 +118,10 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 0.3 && t < 2 ? (['L', 'R'] as const).map((k): Mark => { const a = rep(push(t)).arm[k].hand; return { arrow: [a.clone(), rep(Math.max(0, push(t) - 0.4)).arm[k].hand.clone().add(V(0, 0.03, 0))] }; }) : []),
     },
     {
-      title: 'Sit up safely', text: 'Turn your palms in and lift your knees to meet the weights. Rock forward with the weights on your thighs.',
-      seconds: 7.2, still: 3.9, view: { ...SIDE, az: 74, el: 10, dist: 3.7, at: [0, 0.7, -0.05] }, pose: (t) => (t < 2 ? rep(along([[0.1, 0], [1.9, 1]], t)[0]) : sittingUp(2, t)),
-      marks: (_rig, t) => onThighs(t - 2),
+      title: 'Done or stuck', text: 'Don’t twist. Lower both weights and lift your knees to meet them. Then rock forward with the weights on your thighs.',
+      seconds: 7.8, still: 1.3, view: { ...ANGLE, az: 58, dist: 3.8 }, pose: (t) => (t < STALLED ? rep(stuck(t)) : sittingUp(STALLED, t)),
+      marks: (_rig, t) => onThighs(t - STALLED),
+      badge: (t) => (t > 0.7 && t < 1.8 ? 'Stuck' : null),
     },
     {
       title: 'Losing control', text: 'Keep both weights away from your face. Let them go out to the sides, clear of your body.',

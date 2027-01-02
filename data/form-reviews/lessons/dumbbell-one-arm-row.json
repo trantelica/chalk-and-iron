@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the chest twisting in the last reps. Round 2: a pull that stops at the chest, short of the waist. Round 3: an arm that never gets straight at the bottom.",
+      "what": "One of two recordings of the same steps. Round 1: the chest twisting in the last reps. Round 2: a pull that stops at the chest, short of the waist. Round 3: an arm that never gets straight at the bottom. Round 4, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 5 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -90,11 +91,18 @@
         "point": "The pain warning names only the back and shoulder, and nothing says to set the dumbbell down before switching sides",
         "outcome": "changed",
         "how": "Both are in the last step"
+      },
+      {
+        "id": "OR-12",
+        "severity": "Moderate",
+        "point": "Where the supporting hand goes is missing",
+        "outcome": "changed",
+        "how": "Under the shoulder, in step 1"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. OR-01 and OR-10 were about recordings with a planted fault, not the lesson.",
-    "words": "8ccf0425cdb816301cf17eba9d144378fa200dbf00a4d44473a3fc81793eb9d2"
+    "reason": "The final lesson passes, with every point settled. OR-01 and OR-10 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and round 5 at the answers to its points.",
+    "words": "7b0ad822ec735ac46014d6039f018646e9f81bfd52a3af51d9434e30d6a08b62"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

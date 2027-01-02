@@ -1,9 +1,9 @@
 import type { Vector3 } from 'three';
-import { SIDES, V, at, both, lerp, type Frames, type Pose } from '../figure';
+import { SIDES, V, at, both, lerp, rad, type Arm, type Frames, type Leg, type Pose, type Side } from '../figure';
 import { box, cyl, group, put } from '../gear';
 import { arriving, type Hold } from '../leg-machine';
-import { type Lesson, type Mark } from '../lesson';
-import { along, outer } from '../lesson-kit';
+import { smooth, type Lesson, type Mark } from '../lesson';
+import { along, flow, outer } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { DEEP, GIRDLE, HIGH, HIP, LEAN, PIVOT, REACH, STEP, foot, lift as raise, machine, padAt, padOn, seated } from '../lifts/pin-machine-seated-calf-raise';
 import { pinned } from '../weight-pin';
@@ -45,6 +45,40 @@ const onThighs = (): Pose['arm'] => both((s) => arriving([[0, THIGH, 1], [1, THI
 // ---- first the pin, crouched behind the stack
 
 // ---- sitting down sideways from the left, then the legs in under the raised pad
+const ASIDE = 0.43;
+const IN = 5;
+type Spot = [at: Vector3, toe: Vector3];
+const WAY: Record<Side, [from: number, to: number, mid: Spot]> = {
+  R: [2.2, 3.7, [V(0.2, 0.24, 0.06), V(0.75, 0.1, 0.65)]],
+  L: [3.1, 4.7, [V(0.34, 0.23, -0.1), V(0.7, 0.1, 0.7)]],
+};
+function swinging(k: Side, s: 1 | -1, t: number, yaw: number): Leg {
+  const end = foot(s, 0);
+  const [from, to, mid] = WAY[k];
+  if (t >= to) return end;
+  const n = flow([[from, [ASIDE, 0.08, HIP.z - 0.1 * s, 1, 0, 0]], [(from + to) / 2, [...mid[0].toArray(), ...mid[1].toArray()]], [to, [...end.ankle.toArray(), ...end.toe.toArray()]]], t);
+  const toe = V(n[3], n[4], n[5]).normalize();
+  const side = V(0, 1, 0).cross(toe).normalize();
+  // Until the foot is on the step the knee points the way the lifter faces.
+  const u = smooth(part(t, from, to));
+  return { ankle: V(n[0], n[1], n[2]), toe, sole: toe.clone().cross(side), pole: V(Math.sin(yaw), lerp(0.25, 1, u), Math.cos(yaw)).lerp(end.pole!, u) };
+}
+/** From standing beside the seat to sitting with both feet on the step, heels level. */
+function entering(t: number): Pose {
+  if (t >= IN) return sitting(0, onThighs(), PAD_UP);
+  const [x, y, lean, hands] = flow([[0.3, [0.42, 0.906, 0, 0]], [1.1, [0.25, 0.77, 27, 0.5]], [1.9, [0, HIP.y, 8, 1]], [2.6, [0, HIP.y, LEAN, 1]]], t);
+  const yaw = lerp(90, 0, smooth(part(t, 2.1, 4.7)));
+  const hip = V(x, y, HIP.z);
+  const turned = (v: Vector3) => v.applyAxisAngle(V(0, 1, 0), rad(yaw));
+  const SIDE_OF: Hold = { hand: HIP.clone().add(V(0.3, -0.12, 0.03)), pole: V(0.4, 0, -1), thumb: V(0, 0, 1), over: V(1, 0, 0) };
+  const arm = both((s): Arm => {
+    const a = arriving([[0, SIDE_OF, 0.5], [1, THIGH, 1]], hands, s, GIRDLE);
+    a.hand = turned(a.hand.sub(HIP)).add(hip);
+    for (const v of [a.pole!, a.thumb!, a.over!, a.front!]) turned(v);
+    return a;
+  });
+  return { hip, pelvis: lean, chest: lean, head: lerp(0, 4, part(t, 1, 2.6)), turn: [yaw, yaw, yaw], arm, leg: both((s, k) => swinging(k, s, t, rad(yaw))), at: resting(PAD_UP) };
+}
 
 // ---- what each step plays
 /** Both feet wait on the step, then the heels sink as low as they go. */
@@ -74,6 +108,13 @@ const raising = (t: number) => working(along([[0.5, DEEP], [2.1, HIGH]], t)[0]);
 function rocking(t: number): Pose {
   const [heel, lean] = along([[0.1, HIGH, LEAN], [1.8, DEEP, LEAN], [2.1, DEEP, LEAN + 5], [3, 14, -12], [3.5, 14, -12], [4.5, DEEP, LEAN], [4.9, DEEP, LEAN], [6.2, HIGH, LEAN], [6.6, HIGH, LEAN], [8.6, DEEP, LEAN]], t);
   return working(heel, lean);
+}
+/** Hands to the post and the knob, pad up, locked; heels level, legs out, and up. */
+const OPEN = 3.6;
+function leaving(t: number): Pose {
+  if (t < 1.1) return toHandles(1 - part(t, 0.1, 1.1), atKnob(0));
+  if (t < OPEN) { const [out, up] = along([[1.1, 0, 0], [1.4, 1, 0], [1.5, 1, 0], [2.5, 1, 1], [2.6, 1, 1], [2.9, 0, 1]], t); const back = part(t, 2.9, OPEN); return sitting(lerp(REST, 0, smooth(part(t, 2.7, OPEN))), { L: letGo(topGrip(PAD_UP * up), THIGH, back, 1), R: letGo(atKnob(out), THIGH, back, -1) }, PAD_UP * up, KNOB_OUT * out); }
+  return entering(IN - (t - OPEN));
 }
 
 const once = repSeconds(raise);
@@ -147,6 +188,11 @@ export const lesson: Lesson = {
       seconds: 8.8, still: 3.2, view: SIDE, pose: rocking,
       badge: (t) => (t > 1.9 && t < 4.4 ? 'Mistake' : t > 4.8 ? 'Correct' : null),
       marks: (rig) => [trunk(rig.F)],
+    },
+    {
+      title: 'Get out', text: 'Done or stuck? Lower until the weights rest, then pull the knob and raise the pad until it locks. If you can’t, call for help.',
+      seconds: OPEN + IN + 0.2, still: 2.8, view: { ...PADS, dist: 2.4 }, then: { view: { az: -6, el: 20, dist: 4.3, at: [0.08, 0.72, 0.1] }, from: 3.2 }, pose: leaving,
+      marks: (_rig, t) => (t > 1.5 && t < 2.5 ? [{ arrow: [onArm(V(-0.16, 0.04, -REACH), DOWN), onArm(V(-0.16, 0.16, -REACH), DOWN)] }] : t > 2.9 && t < 3.8 ? [{ dot: onArm(KNOB, DOWN), label: 'Locked', side: -1, dy: -60 }] : []),
     },
     {
       title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain in your heel or the back of your ankle.',

@@ -149,8 +149,8 @@ export const lesson: Lesson = {
   rests: { pads: { y: REST.y, grip: GRIP, block: { top: STEP, back: BALL_Z + 0.003 - BACK, half: 0.31 } } },
   steps: [
     {
-      title: 'Set the pads', text: 'Set the pads so that you bend your knees to get under them. Lock them, then push down to check.',
-      seconds: 7.2, still: 4, view: { az: 163, el: 17, dist: 2.7, at: [0.12, 1.45, 0.3] }, pose: setting,
+      title: 'Set the pads', text: 'Weight pin all the way in. Set the pads so you bend your knees to get under. Lock them, then push down to check.',
+      seconds: 8.6, still: 4, view: { az: 163, el: 17, dist: 2.7, at: [0.12, 1.45, 0.3] }, pose: setting,
       marks: (_rig, t) => (t > 3.5 ? [{ dot: LOOSE.clone().add(LOCK), label: 'Locked', side: 1, dy: -70 }] : t > 1.2 && t < 2.9 ? [{ arrow: [LOOSE.clone().add(V(0.15, 0.3, 0.05)), LOOSE.clone().add(V(0.15, 0.16, 0.05))] }] : []),
     },
     {
@@ -179,7 +179,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => [{ line: [outer(rig.F.P.o, 0.26), outer(rig.F.SL.o, 0.26), outer(rig.F.FL.o, 0.26)] }, { ring: outer(rig.F.SL.o, 0.26), r: 0.07, bad: t < 3.2 }],
     },
     {
-      title: 'Get out', text: 'Bend your knees until the weights rest. Step down backward, one foot at a time. Let go last.',
+      title: 'Get out', text: 'Done or stuck? Bend your knees until the weights rest. Step down backward, one foot at a time, and let go last.',
       seconds: 7.8, still: 2.4, view: ANGLE, pose: leaving,
       marks: (_rig, t) => (t > 1.8 && t < 3.6 ? [{ dot: V(-0.15, 0.37, 0.72), label: 'Weights down first', side: 1, dy: 44 }] : []),
     },

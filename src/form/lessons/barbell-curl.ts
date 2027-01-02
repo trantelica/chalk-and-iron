@@ -1,7 +1,7 @@
 import { SIDES, V, at, chestOf, skeleton, type Frames, type Pose } from '../figure';
 import { shifted, type Lesson, type Mark } from '../lesson';
-import { along, leanedBack, outer } from '../lesson-kit';
-import { RACKED, RACK_X, thighRack } from '../lesson-rack';
+import { along, bodyOf, leanedBack, moving, outer, type Body } from '../lesson-kit';
+import { RACKED, RACK_X, noRack, thighRack } from '../lesson-rack';
 import { momentAt, repSeconds, type View } from '../lift';
 import { curled, lift as curl } from '../lifts/barbell-curl';
 
@@ -12,7 +12,17 @@ const START = rep(0);
 const STANCE = { half: 0.13, turnOut: 12, grip: START.arm.L.hand.x, headUp: 0.3 };
 
 // ---- the rack: hooks a little below the bar's place standing tall. Nothing is lowered below them, so it needs no safety bars
-const { hook: HOOK, waiting, takeHold, gear } = thighRack(STANCE, START, undefined, true);
+const { hook: HOOK, walking, waiting, takeHold, takeOut, putBack, gear } = thighRack(STANCE, START, undefined, true);
+const AWAY = noRack(walking(1, 1));
+const THUMBS = V(1, 0, 0);
+const [CARRIED, READY]: Body[] = [{ ...bodyOf(AWAY), thumb: THUMBS }, { ...bodyOf(START), thumb: THUMBS }];
+/** From carrying the bar away from the rack (0) to the start of the rep (1). */
+function toStart(u: number): Pose {
+  if (u >= 1) return rep(0);
+  const p = moving([[0, CARRIED], [1, READY]], u, START);
+  p.at = { bar: p.arm.L.hand.clone().setX(0) };
+  return p;
+}
 
 /** The front of the near thigh at the height of the hooks, before walking in. */
 const THIGH = (() => { const F = skeleton(waiting()); const u = (F.TL.o.y - HOOK.y) / (F.TL.o.y - F.SL.o.y); return F.TL.o.clone().lerp(F.SL.o, u).add(V(0.02, 0, 0.07)); })();
@@ -30,6 +40,8 @@ function heaved(d: number, much: number): Pose {
   return shifted(p, ON_FEET);
 }
 const leaning = (t: number) => heaved(...(along([[0.3, 0, 0], [1.7, 0.72, 1], [2.5, 0.72, 1], [4, 0, 0], [4.3, 0, 0], [5.7, 1, 0], [6.1, 1, 0], [8.2, 0, 0]], t) as [number, number]));
+const WALKS = 0.6;
+const toRack = (t: number) => (t < WALKS ? toStart(1 - t / WALKS) : putBack(t - WALKS));
 
 const once = repSeconds(curl);
 /** Said while the figure stands still only so that it can be looked at. */
@@ -37,6 +49,8 @@ const PAUSED = 'Paused to show you';
 const ANGLE: View = { ...curl.view };
 const SIDE: View = { az: 90, el: 4, dist: 3.9, at: [0, 0.98, 0.05] };
 const ARMS: View = { az: 76, el: 5, dist: 3.3, at: [0, 1.06, 0.06] };
+/** Both hooks from behind the lifter. */
+const HOOKS: View = { ...RACKED, az: 128, el: 10 };
 const upper = (F: Frames): Mark => ({ line: [outer(F.UL.o, F.UL.o.x + 0.06), outer(F.AL.o, F.AL.o.x + 0.06)] });
 /** The way the hand goes as the elbow bends. */
 const tangent = (F: Frames) => { const r = F.WL.o.clone().sub(F.AL.o); return V(0, r.z, -r.y).normalize(); };
@@ -48,7 +62,7 @@ export const lesson: Lesson = {
   rests: { hook: HOOK, uprights: 1 },
   steps: [
     {
-      title: 'Set the rack', text: 'Set both hooks level at mid-thigh and lock them. You start and finish here, not on the floor.',
+      title: 'Set the rack', text: 'Set both hooks level at mid-thigh and lock them. Use a light bar that fits across both hooks.',
       seconds: 6.6, still: 3, view: RACKED, pose: waiting,
       marks: () => [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'Both hooks', side: -1, dy: -70 }, { dot: V(-RACK_X, HOOK.y, HOOK.z) }, { line: [V(RACK_X, HOOK.y, HOOK.z - 0.06), THIGH], dash: true }, { dot: THIGH, label: 'Mid-thigh', side: 1, dy: 60 }],
     },
@@ -56,6 +70,10 @@ export const lesson: Lesson = {
       title: 'Take hold', text: 'Stand close, feet hip width apart. Grip about shoulder width, palms up, thumbs around. Stop if your wrists or elbows hurt.',
       seconds: 6.8, still: 5, view: { ...RACKED, az: 70, el: 9 }, then: { view: { az: 28, el: 20, dist: 1.9, at: [0, 0.68, 0.36] }, from: 2.6 }, pose: takeHold,
       marks: (rig, t) => (t > 3.8 ? SIDES.map(([k]): Mark => ({ dot: rig.hands[k].root.position.clone().add(V(0, 0.01, 0.02)), ...(k === 'L' ? { label: 'Palms up', side: 1, dy: -60 } : {}) })) : []),
+    },
+    {
+      title: 'Take it out', text: 'Tighten your middle. Stand tall to clear both hooks, then take two small steps back.', seconds: 5.2, still: 2.2, view: HOOKS, pose: takeOut,
+      marks: (_rig, t) => (t > 1.6 && t < 2.9 ? [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'Clear of both', side: -1, dy: 60 }, { dot: V(-RACK_X, HOOK.y, HOOK.z) }] : []),
     },
     {
       title: 'Curl', text: 'Elbows by your sides, wrists straight. Breathe out and curl. Stop before your elbows start lifting forward.',
@@ -68,10 +86,15 @@ export const lesson: Lesson = {
       marks: (rig, t) => [upper(rig.F), ...(t > 3 ? [{ dot: outer(rig.F.AL.o, rig.F.AL.o.x + 0.06), label: 'Almost straight', side: 1, dy: 70 } as Mark] : [])],
     },
     {
-      title: 'Leaning back', text: 'Don’t lean back or swing to lift the bar. Keep your body still. If you can’t, use less weight.',
+      title: 'Leaning back', text: 'Don’t lean back or swing to lift the bar. Keep your body still. If you can’t finish, lower it slowly and go lighter.',
       seconds: 8.4, still: 2.1, view: SIDE, pose: leaning,
       badge: (t) => (t > 0.5 && t < 3.6 ? 'Mistake' : t > 4.2 ? 'Correct' : null),
       marks: (rig) => [trunk(rig.F), { line: [V(0.19, 0.91, START.hip.z), V(0.19, 1.5, START.hip.z)], dash: true }],
+    },
+    {
+      title: 'Put it back', text: 'Walk in until the bar touches both uprights. Bend your knees to lower it. Check both hooks, then let go.',
+      seconds: 7.9, still: 3.8, view: { ...RACKED, az: 101 }, then: { view: HOOKS, from: 2.3 }, pose: toRack,
+      marks: (_rig, t) => (t > 3.6 && t < 5.9 ? [{ dot: V(RACK_X, HOOK.y, HOOK.z), label: 'On both hooks', side: -1, dy: -60 }, { dot: V(-RACK_X, HOOK.y, HOOK.z) }] : []),
     },
     {
       title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain.',

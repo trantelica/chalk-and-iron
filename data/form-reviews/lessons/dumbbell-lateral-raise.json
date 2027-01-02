@@ -23,11 +23,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 3,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the body leaning back in the last reps. The reviewer found it. Round 2: none, and the reviewer found the two recordings the same.",
+      "what": "One of two recordings of the same steps. Round 1: the body leaning back in the last reps. The reviewer found it. Round 2: none, and the reviewer found the two recordings the same. Round 3, after the lesson was shortened: none, and the reviewer found the two recordings the same.",
       "found": true
     },
     "points": [
@@ -61,8 +61,8 @@
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. LR-01 was about a recording with a planted fault, not the lesson.",
-    "words": "f3cc49517b2468051a074167fee85297d508afca57ab5622abb201c6df8bfdb8"
+    "reason": "The final lesson passes, with every point settled. LR-01 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and raised no points about it.",
+    "words": "c3269c2d44a6b2845553d1729b0e535ed6d06bfe75d0cce3b2e7b54aa2a0b4a2"
   },
   "nate": {
     "openToEveryone": null

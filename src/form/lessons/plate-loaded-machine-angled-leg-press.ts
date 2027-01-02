@@ -151,7 +151,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => { const at0 = settingStops(t).at!.stops; return onBoth((s) => onRail(s, LOW + (s > 0 ? at0.x : at0.y), 0.1), t > 3 ? 'Same height, locked' : 'Safety stops', 56); },
     },
     {
-      title: 'Feet on the plate', text: 'Put one foot up, then the other. Place them flat near the middle, shoulder width apart.',
+      title: 'Feet on the plate', text: 'Rest back and tighten your middle. Place both feet flat near the center, shoulder width apart.',
       seconds: 5.4, still: 4.6, view: { ...SIDE, az: 112, el: 14 }, then: { view: { az: 168, el: 34, dist: 3, at: [0, 0.86, 0.1] }, from: 3 }, pose: (t) => stepping(t - 0.3, HUNG),
     },
     {

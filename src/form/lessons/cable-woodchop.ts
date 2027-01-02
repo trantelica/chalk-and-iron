@@ -124,8 +124,8 @@ export const lesson: Lesson = {
   rests: { wide: STATION },
   steps: [
     {
-      title: 'Take the handle', text: 'Clip a handle to a high pulley. Hold it with both hands, one next to the other, thumbs around.',
-      seconds: 6.9, still: 4.4, view: ROOM, then: { view: { az: 318, el: 10, dist: 2.3, at: [1.02, 1.58, 0.75] }, from: 1 }, pose: taking,
+      title: 'Take the handle', text: 'Clip a handle to a high pulley and check the clip is closed. Hold it with both hands, thumbs around.',
+      seconds: 7.2, still: 4.4, view: ROOM, then: { view: { az: 318, el: 10, dist: 2.3, at: [1.02, 1.58, 0.75] }, from: 1 }, pose: taking,
       marks: (rig, t) => (t > 3.4 ? [{ dot: rig.F.WR.o.clone(), label: 'Both hands', side: -1, dy: -50 }] : []),
     },
     {
@@ -144,8 +144,8 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t < 3.2 ? [{ dot: rep(1).at!.handle.clone(), label: 'Outside your hip', side: -1, dy: 60 }, ...facing(rig.F)] : SIDES.flatMap(([k]): Mark[] => { const [knee, foot] = [rig.F[`S${k}`].o, rig.F[`F${k}`]]; return [{ line: [knee.clone(), at(foot, 0, -0.06, 0.16)] }, { dot: knee.clone(), ...(k === 'L' ? { label: 'Over your toes', side: 1 as const, dy: -50 } : {}) }]; })),
     },
     {
-      title: 'Return', text: 'Breathe in. Take two seconds to turn back the same way, until your hands are up again.',
-      seconds: 5.2, still: 1.6, view: ANGLE, pose: returning,
+      title: 'Return', text: 'Breathe in. Take two seconds to turn back the same way, hands up again. Do the same if you can’t finish a chop.',
+      seconds: 7.4, still: 1.6, view: ANGLE, pose: returning,
       marks: (_rig, t) => (t > 0.5 && t < 2.3 ? [way(t, returning)] : []),
     },
     {

@@ -112,13 +112,13 @@ export const lesson: Lesson = {
       marks: (_rig, t) => [...(t > 0.6 && t < 2 ? SIDES.map(([, s]): Mark => ({ arrow: [V(s * (HALF + 0.03), BARS + 0.18, ENDS), V(s * (HALF + 0.03), BARS + 0.04, ENDS)] })) : []), { dot: V(HALF, BARS, -0.29), label: 'Fixed bars', side: -1, dy: -60 }, { dot: V(WIDE, TOP, BACK), label: 'Steady step', side: -1, dy: 46 }],
     },
     {
-      title: 'Take your weight', text: 'Grip beside your hips, palms facing in. Lift one foot, then the other, and hold. If you can’t, use an assisted dip machine.',
+      title: 'Take your weight', text: 'Step up and grip beside your hips, thumbs around. Lift one foot, then the other, and hold. If you can’t, use an assisted machine.',
       seconds: 9.2, still: 4.4, view: SIDE, pose: (t) => ({ ...pushUp(t), brace: smooth(t / 0.8) }),
       marks: (rig, t) => ((t > 1.5 && t < 2.6) || (t > 6 && t < 7.1) ? [{ dot: V(WIDE, TOP, 0.05), label: t < 4 ? 'One foot still on' : 'Back on the step', side: 1, dy: 34 }] : (t > 3.7 && t < 5) || t > 8.2 ? [{ dot: outer(rig.F.AL.o, rig.F.AL.o.x + 0.05), label: 'Arms straight', side: 1, dy: 0 }] : []),
     },
     {
-      title: 'Lower', text: 'Lean forward a little. Breathe in and take two seconds. Let your elbows travel back.',
-      seconds: 5.9, still: 1.6, view: SIDE, pose: (t) => hung(dipping(part(t, 0.4, 2.9))),
+      title: 'Lower', text: 'Lean forward a little, breathe in and take two seconds. Stop with your upper arms about level, or sooner if your shoulders hurt.',
+      seconds: 7.4, still: 1.6, view: SIDE, pose: (t) => hung(dipping(part(t, 0.4, 2.9))),
       marks: (rig, t) => (t > 0.4 && t < 2.6 ? [{ arrow: [outer(rig.F.AL.o, 0.36), outer(rig.F.AL.o, 0.36).add(V(0, -0.02, -0.16))] }] : []),
     },
     {

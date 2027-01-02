@@ -68,8 +68,8 @@ export const lesson: Lesson = {
   rests: { floor: FLOOR.y },
   steps: [
     {
-      title: 'Set the bar', text: 'Use full-size plates, so the bar starts at the right height. Hold them on with collars.',
-      seconds: 5.8, still: 3, view: { ...ANGLE, az: 38, dist: 4.1, at: [0, 0.82, -0.05] }, pose: () => moving([[0, standing(-AWAY)], [1, standing(-AWAY)]], 0),
+      title: 'Set the bar', text: 'Use light, full-size plates, so the bar starts at the right height. Hold them on with collars.',
+      seconds: 6.1, still: 3, view: { ...ANGLE, az: 38, dist: 4.1, at: [0, 0.82, -0.05] }, pose: () => moving([[0, standing(-AWAY)], [1, standing(-AWAY)]], 0),
       marks: () => [{ dot: V(-0.7, FLOOR.y + 0.12, FLOOR.z), label: 'Full-size plates', side: -1, dy: -90 }, { dot: V(0.752, FLOOR.y + 0.03, FLOOR.z), label: 'Collar', side: 1, dy: -70 }, { line: [V(0.45, 0.004, FLOOR.z), V(0.45, FLOOR.y - 0.015, FLOOR.z)], end: true }],
     },
     {

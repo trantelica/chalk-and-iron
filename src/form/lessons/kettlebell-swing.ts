@@ -113,8 +113,8 @@ export const lesson: Lesson = {
   rests: { handle: STANDS },
   steps: [
     {
-      title: 'Stand behind it', text: 'Feet a little wider than your shoulders, toes out. Put the bell a hand’s length from your toes.',
-      seconds: 6.5, still: 4, view: { ...ANGLE, az: 40 }, then: { view: { az: 62, el: 34, dist: 2.2, at: [0, 0.12, 0.2] }, from: 0.6 }, pose: () => moving([[0, STANDING], [1, STANDING]], 0),
+      title: 'Stand behind it', text: 'Clear the floor around you. Feet a little wider than your shoulders, toes out. Put the bell a hand’s length from your toes.',
+      seconds: 8.3, still: 4, view: { ...ANGLE, az: 40 }, then: { view: { az: 62, el: 34, dist: 2.2, at: [0, 0.12, 0.2] }, from: 0.6 }, pose: () => moving([[0, STANDING], [1, STANDING]], 0),
       marks: (_rig, t) => (t > 1.6 ? [...feetLines(TOP), { line: [V(0, 0.004, TOES), V(0, 0.004, BELL.z - 0.09)], dash: true }, { dot: V(0, 0.004, TOES) }, { dot: V(0, 0.004, BELL.z - 0.09), label: 'A hand’s length', side: 1, dy: 64 }] : []),
     },
     {

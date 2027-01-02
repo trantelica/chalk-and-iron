@@ -138,7 +138,7 @@ export const lesson: Lesson = {
   rests: { floor: FLOOR },
   steps: [
     {
-      title: 'Set up', text: 'Brace the bench against a rack or wall. Use a thick pad, collars and full-size plates.',
+      title: 'Set up', text: 'Brace the bench against a rack or wall. Use a thick pad, collars and light, full-size plates.',
       seconds: 6.6, still: 3, view: ANGLE, pose: () => under(0),
       marks: () => [{ dot: V(POST.x, 0.2, POST.z + 0.03), label: 'Can’t slide', side: 1, dy: -90 }, { dot: V(0.735, FLOOR - 0.12, AWAY + 0.1), label: 'Full-size plates', side: 1, dy: 44 }, { dot: V(0.03, FLOOR + 0.042, AWAY), label: 'Thick pad', side: -1, dy: 84 }, { dot: V(0.752, FLOOR + 0.03, AWAY), label: 'Collar', side: -1, dy: 66 }],
     },
@@ -182,7 +182,7 @@ export const lesson: Lesson = {
       marks: (rig, t) => (t > 0.6 && t < 2.6 ? [{ arrow: [joint(rig.F.TL.o), joint(rig.F.TL.o).add(V(0, -0.14, 0))] }] : []),
     },
     {
-      title: 'If you get stuck', text: 'Lower your hips and straighten your legs. Once the plates touch down, roll the bar away. If it won’t clear, call for help.',
+      title: 'Done or stuck', text: 'Lower your hips and straighten your legs. Once the plates touch down, roll the bar away. If it won’t clear, call for help.',
       seconds: 11, still: 1.4, view: { ...ANGLE, az: 66 }, pose: (t) => (t < STALLED ? height(stuck(t)) : leaving(t - STALLED, 1)),
       badge: (t) => (t > 0.8 && t < 1.9 ? 'Stuck' : null),
     },

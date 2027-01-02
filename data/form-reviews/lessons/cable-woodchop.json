@@ -27,11 +27,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the arms bending through the last reps, which was found.",
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the arms bending through the last reps, which was found. Round 3, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -90,11 +90,25 @@
         "point": "The lesson ends with the weights still up",
         "outcome": "changed",
         "how": "The figure starts to step in, and the words say to put the weights down, then let go"
+      },
+      {
+        "id": "WC-10",
+        "severity": "Moderate",
+        "point": "Nobody is told to check the clip before taking hold",
+        "outcome": "changed",
+        "how": "Step 1 says to check that it is closed"
+      },
+      {
+        "id": "WC-11",
+        "severity": "Minor",
+        "point": "Nothing says what to do with a chop that cannot be finished",
+        "outcome": "changed",
+        "how": "Return the same way"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. WC-09 was about a recording with a planted fault, not the lesson.",
-    "words": "bcd6e2cb557cd19b915a4b359293f38b00447940623a5a1743ccb178061e187d"
+    "reason": "The final lesson passes, with every point settled. WC-09 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "b7ddcf700ebf4cbdce8924da91800dd00da497ddc5d5b802f010661bb52531b4"
   },
   "nate": {
     "openToEveryone": null

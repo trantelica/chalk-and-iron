@@ -27,11 +27,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Rounds 1 and 2: none, and the reviewer found the two recordings the same. Round 3, a new pair: the bar stopping halfway down, which was found.",
+      "what": "One of two recordings of the same steps. Rounds 1 and 2: none, and the reviewer found the two recordings the same. Round 3, a new pair: the bar stopping halfway down, which was found. Round 4, after the lesson was shortened: the bar stopping halfway down, which was found. Round 5: the elbows coming forward in the last reps, which was found.",
       "found": true
     },
     "points": [
@@ -111,11 +111,32 @@
         "point": "The last line is shown too briefly",
         "outcome": "changed",
         "how": "One second longer"
+      },
+      {
+        "id": "BC-13",
+        "severity": "Major",
+        "point": "The bar is in the hands before it has left the rack",
+        "outcome": "changed",
+        "how": "Taking it out is back as a step"
+      },
+      {
+        "id": "BC-14",
+        "severity": "Major",
+        "point": "Nobody is shown how to put the bar back",
+        "outcome": "changed",
+        "how": "Putting it back is back as a step"
+      },
+      {
+        "id": "BC-15",
+        "severity": "Moderate",
+        "point": "Nothing says what to do with a rep that cannot be finished, or that the bar should be light",
+        "outcome": "changed",
+        "how": "Both are in the words"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. BC-12 was about a recording with a planted fault, not the lesson.",
-    "words": "4287cb6f8615d7d8dbe4d134988a7efd7fb786c2a511a3692abb9d36ce0817b4"
+    "reason": "The final lesson passes, with every point settled. BC-12 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and round 5 at the answers to its points.",
+    "words": "5e8b1d80343306b0039d5c3c5ebcd471f7b9bbd46befbe096161407617bcfe00"
   },
   "nate": {
     "openToEveryone": "2027-01-01"

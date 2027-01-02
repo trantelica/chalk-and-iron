@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the feet swinging forward toward the step. Round 2: only one foot put on the step when getting down.",
+      "what": "One of two recordings of the same steps. Round 1: the feet swinging forward toward the step. Round 2: only one foot put on the step when getting down. Round 3, after the lesson was shortened: a first rep that stops too high, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -111,11 +112,25 @@
         "point": "Some steps have many words",
         "outcome": "changed",
         "how": "Fewer"
+      },
+      {
+        "id": "BD-15",
+        "severity": "Major",
+        "point": "How far down to go, and when to stop sooner, is missing",
+        "outcome": "changed",
+        "how": "Both are in the first lowering"
+      },
+      {
+        "id": "BD-16",
+        "severity": "Moderate",
+        "point": "Stepping up, and thumbs around the bars, are missing",
+        "outcome": "changed",
+        "how": "Both are in step 2"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. BD-01 and BD-13 were about recordings with a planted fault, not the lesson.",
-    "words": "adc7ac51a7f125b0c47a3385fef5c9cc4b425c33bb5d6c9473fb6dc9fb5c9532"
+    "reason": "The final lesson passes, with every point settled. BD-01 and BD-13 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "8b405392569e86af9630e881c20c15602356eb0a580c7935781bd36b76f08c6f"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

@@ -128,7 +128,7 @@ export const lesson: Lesson = {
       marks: (_rig, t) => (t > 3.4 ? [{ dot: V(0.12, 0.668, 0.47), label: 'Locked', side: -1, dy: -60 }, { dot: V(0.25, 0.64, 0.29), label: 'Snug on thighs', side: 1, dy: 80 }] : []),
     },
     {
-      title: 'Take the bar', text: 'Stand up to take the bar. Hold it a little wider than your shoulders, palms away. Keep hold as you sit back down.',
+      title: 'Take the bar', text: 'Stand up to take the bar, palms away, a little wider than your shoulders. Keep hold and sit with your knees under the pad.',
       seconds: 7.8, still: 4.2, view: { ...ANGLE, az: 160, dist: 5.4, at: [0, 1.15, 0.1] }, then: { view: GRIP, from: 4.8 }, pose: reaching,
       marks: (_rig, t) => (t > 5.8 ? [{ dot: V(HALF - 0.03, REST.y - 0.01, REST.z + 0.02), label: 'Thumb around', side: 1, dy: 70 }] : t > 3.4 && t < 4.8 ? [{ dot: V(-HALF - 0.05, REST.y, REST.z) }, { dot: V(HALF + 0.05, REST.y, REST.z), label: 'Wider than shoulders', side: 1, dy: -34 }] : []),
     },

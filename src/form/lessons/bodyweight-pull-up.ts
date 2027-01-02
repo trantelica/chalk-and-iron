@@ -1,18 +1,18 @@
 import type { Vector3 } from 'three';
 import { SIDES, V, at, type Pose } from '../figure';
 import { BAR } from '../hanging';
-import { type Lesson, type Mark } from '../lesson';
+import { smooth, type Lesson, type Mark } from '../lesson';
 import { along, outer } from '../lesson-kit';
 import { momentAt, repSeconds, type View } from '../lift';
 import { lift as pullUp, HALF, pulling as asRep } from '../lifts/bodyweight-pull-up';
-import { HOLDS, TOP, WIDE, climb, gear, moving, onStep, part, rests, stepAndBar } from '../step-bar';
+import { HOLDS, TOP, UPON, WIDE, climb, gear, moving, onStep, part, rests, stepAndBar } from '../step-bar';
 
 /** The rep's own pose, a little higher at the top so that the whole chin shows above the bar. */
 const pulling = (d: number, set = 0, swing = 0, kick = 0) => asRep(d, set, swing, kick, 1);
 /** With the bar in its place. */
 const hung = (p: Pose): Pose => ({ ...p, at: { ...p.at, bar: HOLDS.clone() } });
 
-const { REACH, backOn } = stepAndBar(HALF, pulling(0), { long: 0.832, apart: 0.075, legs: 5, point: 38 });
+const { REACH, letDown, backOn } = stepAndBar(HALF, pulling(0), { long: 0.832, apart: 0.075, legs: 5, point: 38 });
 
 const setting = (t: number) => hung(pulling(0, along([[0.8, 0], [1.8, 1], [2.8, 1], [3.7, 0], [4.2, 0], [5.2, 1]], t)[0]));
 const kicking = (t: number) => {
@@ -47,6 +47,11 @@ export const lesson: Lesson = {
       title: 'Take hold', text: 'Grip a little wider than your shoulders, palms facing away from you. Wrap your thumbs around the bar.',
       seconds: 6.9, still: 6.6, view: HIGH, then: { view: { az: 118, el: -8, dist: 1.2, at: [-HALF, BAR - 0.02, 0] }, from: 4.7 }, pose: (t) => moving(REACH, t, (s) => onStep(s), t >= 3),
       marks: (_rig, t) => (t > 3.2 && t < 4.8 ? [{ dot: V(-HALF - 0.06, BAR, 0) }, { dot: V(HALF + 0.06, BAR, 0), label: 'Wider than shoulders', side: 1, dy: -34 }] : t > 5.7 ? [{ dot: V(-HALF + 0.045, BAR - 0.02, 0.01), label: 'Thumb around', side: -1, dy: 60 }] : []),
+    },
+    {
+      title: 'Hang', text: 'Lift one foot to test your hold, then the other. If you can’t hold on, keep your feet on the step.',
+      seconds: 6.6, still: 6, view: SIDE, pose: (t) => ({ ...letDown(t), brace: smooth(t / 0.8) }),
+      marks: (rig, t) => (t > 1.9 && t < 3.3 ? [{ dot: V(WIDE, TOP, UPON), label: 'One foot still on', side: 1, dy: 30 }] : t > 5 ? [{ dot: outer(rig.F.AL.o, rig.F.AL.o.x + 0.04), label: 'Arms nearly straight', side: 1, dy: 0 }] : []),
     },
     {
       title: 'Shoulders first', text: 'Start every pull by drawing your shoulder blades down. Your body rises a little. Then keep going in one smooth pull.',

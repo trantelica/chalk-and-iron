@@ -75,8 +75,8 @@ export const lesson: Lesson = {
   rests: { rope: ROPE },
   steps: [
     {
-      title: 'Take the rope', text: 'Clip the rope to a high pulley. Hold an end in each hand by the knots, palms facing each other.',
-      seconds: 7.2, still: 3.6, view: WIDE, then: { view: { az: 128, el: 12, dist: 1.7, at: [0, 1.48, 0.88] }, from: 1.2 }, pose: (t) => take(part(t, 0.3, 2)),
+      title: 'Take the rope', text: 'Clip the rope to a high pulley and check the clip is closed. Hold an end in each hand by the knots, palms facing.',
+      seconds: 8.6, still: 3.6, view: WIDE, then: { view: { az: 128, el: 12, dist: 1.7, at: [0, 1.48, 0.88] }, from: 1.2 }, pose: (t) => take(part(t, 0.3, 2)),
       marks: (rig, t) => (t > 2.6 ? [{ dot: rig.hands.L.root.position.clone(), label: 'Thumbs by the knots', side: -1, dy: 100 }] : []),
     },
     {
@@ -102,8 +102,8 @@ export const lesson: Lesson = {
     },
     {
       title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain in your back or neck.',
-      seconds: once * 2 + 1.6, still: 2, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(crunch, t % once).depth : 0),
-      caption: (t) => { if (t >= once * 2) return 'Finished? Keep hold and stand up'; const p = crunch.phases[momentAt(crunch, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
+      seconds: once * 2 + 2.6, still: 2, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(crunch, t % once).depth : 0),
+      caption: (t) => { if (t >= once * 2) return 'Finished? Keep hold, stand, step in, weights down, let go'; const p = crunch.phases[momentAt(crunch, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],
 };

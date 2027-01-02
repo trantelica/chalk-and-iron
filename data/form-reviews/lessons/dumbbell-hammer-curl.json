@@ -23,11 +23,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 3,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the palms turning up in the last reps, which was found.",
+      "what": "One of two recordings of the same steps. Round 1: none, and the reviewer found the two recordings the same. Round 2: the palms turning up in the last reps, which was found. Round 3, after the lesson was shortened: the curl stopping halfway up, which was found.",
       "found": true
     },
     "points": [
@@ -54,8 +54,8 @@
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. HC-04 was about a recording with a planted fault, not the lesson.",
-    "words": "54764c50f2468fa43740f92a14e39c532c0214da2105bd4aec5842fec8229b36"
+    "reason": "The final lesson passes, with every point settled. HC-04 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and raised no points about it.",
+    "words": "73f68e84e36d37d43da74bea306f8294a0611f58dd0a282d5f9558448fcb71f3"
   },
   "nate": {
     "openToEveryone": null

@@ -26,13 +26,14 @@
     "model": "6.3 Astra Medium",
     "dates": [
       "2026-12-29",
-      "2026-12-30"
+      "2026-12-30",
+      "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "Rounds 1 and 2, one of two recordings of the same steps: a failed rep's bar that stops above the safety bars. Round 3: chance put no fault in either, and the reviewer reported none",
+      "what": "Rounds 1 and 2, one of two recordings of the same steps: a failed rep's bar that stops above the safety bars. Round 3: chance put no fault in either, and the reviewer reported none. Round 4, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 5 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -168,11 +169,25 @@
         "point": "The first step has the most to read and three labels",
         "outcome": "changed",
         "how": "Its words are shorter"
+      },
+      {
+        "id": "SQ-21",
+        "severity": "Minor",
+        "point": "The last line asks a beginner to keep pace with a phone while under a bar",
+        "outcome": "changed",
+        "how": "Try an empty bar first"
+      },
+      {
+        "id": "SQ-22",
+        "severity": "Minor",
+        "point": "The last step could go too",
+        "outcome": "kept by agreement",
+        "how": "No change. It is the only place that shows whole reps with the breathing. The reviewer accepted it"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every Critical and Major point settled. SQ-01 was about a recording with a planted fault, not the lesson. This review replaces the one of the longer lesson (3 rounds, 29 Dec 2026).",
-    "words": "d9b2c805ebc08a43139a87ab6f8b2f03b2ead94a14c5205131bc30ea594b50ff"
+    "reason": "The final lesson passes, with every Critical and Major point settled. SQ-01 was about a recording with a planted fault, not the lesson. This review replaces the one of the longer lesson (3 rounds, 29 Dec 2026). Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and round 5 at the answers to its points.",
+    "words": "374fde6b4a05c82e3c1a22b12766facd76d1ce582d571c150086bad3b05ae363"
   },
   "nate": {
     "openToEveryone": "2026-12-29"

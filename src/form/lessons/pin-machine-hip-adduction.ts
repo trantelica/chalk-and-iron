@@ -62,8 +62,8 @@ export const lesson: Lesson = {
     },
     {
       title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain in your groin or hip.',
-      seconds: once * 2 + 1.8, still: 2.3, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(adduction, t % once).depth : 0),
-      caption: (t) => { if (t >= once * 2) return 'Finished? Let the weights rest'; const p = adduction.phases[momentAt(adduction, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
+      seconds: once * 2 + 2.2, still: 2.3, view: ANGLE, pose: (t) => rep(t < once * 2 ? momentAt(adduction, t % once).depth : 0),
+      caption: (t) => { if (t >= once * 2) return 'Finished? Weights down, then close the pads with the lever'; const p = adduction.phases[momentAt(adduction, t % once).phase]; return `${p.caption}: ${p.cue.toLowerCase()}`; },
     },
   ],
 };

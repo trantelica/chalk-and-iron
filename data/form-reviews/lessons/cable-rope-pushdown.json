@@ -27,11 +27,11 @@
     "dates": [
       "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the rope let go with its weights still up. Round 2: the elbows swinging forward in the last reps. The reviewer found it both times.",
+      "what": "One of two recordings of the same steps. Round 1: the rope let go with its weights still up. Round 2: the elbows swinging forward in the last reps. The reviewer found it both times. Round 3, after the lesson was shortened: none, and the reviewer found the two recordings the same. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -97,11 +97,25 @@
         "point": "After the last rep the figure does not put the weights down",
         "outcome": "kept by agreement",
         "how": "No change. The step before shows it, and the last line says weights down, then let go. The reviewer accepted it"
+      },
+      {
+        "id": "RP-12",
+        "severity": "Moderate",
+        "point": "Nobody is told to check the clip before taking hold",
+        "outcome": "changed",
+        "how": "Step 1 says to check that it is closed"
+      },
+      {
+        "id": "RP-13",
+        "severity": "Moderate",
+        "point": "The end does not say to step in before letting go",
+        "outcome": "changed",
+        "how": "Step in, weights down, let go, and it stays up longer"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. RP-01 and RP-11 were about recordings with a planted fault, not the lesson.",
-    "words": "e508ede055ecaef4c79db43c3b33671b20a8bc53d005a57923835f334c2a5bf0"
+    "reason": "The final lesson passes, with every point settled. RP-01 and RP-11 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "b4151266c85af324ee31639ed32ef2d9e20f4bd8cbf736aada6f7a28c0bff7c1"
   },
   "nate": {
     "openToEveryone": "2027-01-01"

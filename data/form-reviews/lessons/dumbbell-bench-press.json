@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-30"
+      "2026-12-30",
+      "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 5,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the dumbbells coming down toward the face. Round 2: a press that ends with the arms still bent. Round 3: the wrists moving outside the elbows.",
+      "what": "One of two recordings of the same steps. Round 1: the dumbbells coming down toward the face. Round 2: a press that ends with the arms still bent. Round 3: the wrists moving outside the elbows. Round 4, after the lesson was shortened: a press that ends with the arms still bent, which was found. Round 5: the wrists moving outside the elbows, which was found.",
       "found": true
     },
     "points": [
@@ -90,11 +91,25 @@
         "point": "Lower is wordy",
         "outcome": "changed",
         "how": "Shorter"
+      },
+      {
+        "id": "DB-12",
+        "severity": "Major",
+        "point": "Clearing the floor went with a cut step",
+        "outcome": "changed",
+        "how": "It is the first line of step 1"
+      },
+      {
+        "id": "DB-13",
+        "severity": "Major",
+        "point": "Nothing shows what to do with a rep that stalls",
+        "outcome": "changed",
+        "how": "One step shows a stalled rep, the weights coming down and the way up to sitting, for being done and for being stuck"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every Critical and Major point settled. DB-01, DB-10 and DB-11 were about recordings with a planted fault, not the lesson.",
-    "words": "8f82c4ff640b6c59b7d9560a29143a20cc28fc3d74a4f457a26a7a7764d81051"
+    "reason": "The final lesson passes, with every Critical and Major point settled. DB-01, DB-10 and DB-11 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and round 5 at the answers to its points.",
+    "words": "77c9888ec17a988b86da26d43aba887810c2aa71a10f7203c9ace58b518b92a2"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

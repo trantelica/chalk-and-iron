@@ -29,13 +29,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 3,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1: the bar pulled to the chest and not the stomach. Round 2: the bar let go of above the safety bars.",
+      "what": "One of two recordings of the same steps. Round 1: the bar pulled to the chest and not the stomach. Round 2: the bar let go of above the safety bars. Round 3, after the lesson was shortened: the bar pulled to the chest, which was found.",
       "found": true
     },
     "points": [
@@ -139,8 +140,8 @@
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. BR-15, BR-16 and BR-17 were about recordings with a planted fault, not the lesson.",
-    "words": "ee2b36b83f14df8dbd2dcc6066dda59c85d8e66167bac8a2c2fef6f727e35271"
+    "reason": "The final lesson passes, with every point settled. BR-15, BR-16 and BR-17 were about recordings with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and raised no points about it.",
+    "words": "14650ca4f87c2443adae0c48f872aed4ded01a30b6ea078bd2fb64627f49fd39"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

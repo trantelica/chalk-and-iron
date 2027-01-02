@@ -25,13 +25,14 @@
   "review": {
     "model": "6.3 Astra Medium",
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "rounds": 3,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "One of two recordings of the same steps. Round 1 had none, and the reviewer said the two recordings match. Round 2: getting out with the weights still up, which the reviewer missed, so that round’s video verdict does not count. Round 3, a new pair: a first curl that stops well short of square, which was found.",
+      "what": "One of two recordings of the same steps. Round 1 had none, and the reviewer said the two recordings match. Round 2: getting out with the weights still up, which the reviewer missed, so that round’s video verdict does not count. Round 3, a new pair: a first curl that stops well short of square, which was found. Round 4, after the lesson was shortened: a first curl that stops halfway, which was found.",
       "found": true
     },
     "points": [
@@ -128,8 +129,8 @@
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every point settled. LC-14 was about a recording with a planted fault, not the lesson.",
-    "words": "3643db6979aa9a22985062ae6a0a42ac88d6258b260f445feebc01706324274d"
+    "reason": "The final lesson passes, with every point settled. LC-14 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 4 looked at the shorter lesson and raised no points about it.",
+    "words": "48eed7ee860069b893d255a0e98f171caacfeae0d6a0bbfc9bc189728476157d"
   },
   "nate": {
     "openToEveryone": "2026-12-31"

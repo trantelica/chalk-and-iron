@@ -137,6 +137,15 @@ function setting(t: number): Pose {
 
 // ---- what each step plays
 const forward = (t: number) => atChest(stepping(part(t, 0.4, 2)));
+/** Both handles at the chest for a moment, then back to their pulleys. */
+const LOOK = 0.4;
+/** How long each hand keeps hold of its handle once the weights rest. */
+const SETTLE = 0.6;
+const PUT = { R: LOOK + BOTH - TAKEN.R - 0.07, L: LOOK + BOTH - TAKEN.L - 0.07 + SETTLE };
+const settled = (t: number, from: number) => Math.min(SETTLE, Math.max(0, t - from));
+const leaving = (t: number) => taking(BOTH - Math.max(0, t - settled(t, PUT.R) - settled(t, PUT.L) - LOOK));
+/** Which side's weights have just come to rest, with the hand still at the handle: 1 is the left. */
+const resting = (t: number) => { const p = leaving(t); return SIDES.find(([k, s]) => p.at![s > 0 ? 'left' : 'right'].distanceTo(HANG.clone().setX(s * HANG.x)) < 0.001 && p.arm[k].hand.distanceTo(HANG.clone().setX(s * HANG.x)) < 0.3)?.[1] ?? 0; };
 /** Taking them, with a stop to look at the first hand on its handle. */
 const [TAKEN_AT, LOOKED] = [1.6, 2.8];
 const collecting = (t: number) => taking(t < TAKEN_AT ? t : Math.max(TAKEN_AT, t - LOOKED + TAKEN_AT));
@@ -203,8 +212,8 @@ export const lesson: Lesson = {
   rests: { hang: HANG },
   steps: [
     {
-      title: 'Set the pulleys', text: 'Pull the knob and slide each pulley to shoulder height. Let it lock, then tug to check. Do both sides the same.',
-      seconds: 8, still: 4.3, view: { az: 32, el: 10, dist: 2, at: [-1.05, 1.42, -0.25] }, then: { view: FRONT, from: 5 }, pose: setting,
+      title: 'Set the pulleys', text: 'Slide each pulley to shoulder height, let it lock and tug to check. Push the pin all the way into each weight stack.',
+      seconds: 8.3, still: 4.3, view: { az: 32, el: 10, dist: 2, at: [-1.05, 1.42, -0.25] }, then: { view: FRONT, from: 5 }, pose: setting,
       marks: (rig, t) => (t < 1 ? [{ dot: V(-1.245, PULLEY.y + RAISED, COLUMN.z + KNOB), label: 'Pull the knob', side: 1, dy: -50 }]
         : t > 1.2 && t < 2.9 ? [{ arrow: [V(-1.19, 1.78, COLUMN.z + 0.1), V(-1.19, 1.62, COLUMN.z + 0.1)] }]
           : t > 4 && t < 5.2 ? [{ line: [V(-0.5, rig.F.UL.o.y, COLUMN.z + 0.2), V(-1.2, rig.F.UL.o.y, COLUMN.z + 0.2)], dash: true }, { dot: V(-1.245, PULLEY.y, COLUMN.z + KNOB), label: 'Locked', side: 1, dy: 70 }]
@@ -235,6 +244,11 @@ export const lesson: Lesson = {
       seconds: 7.6, still: 1.6, view: { ...OVERHEAD, el: 62 }, pose: bending,
       badge: (t) => (t > 0.5 && t < 3 ? 'Mistake' : t > 3.3 ? 'Correct' : null),
       marks: (rig, t) => [...elbowLines(rig.F), ...SIDES.map(([k]): Mark => ({ ring: rig.F[`A${k}`].o.clone(), r: 0.06, bad: t < 3 }))],
+    },
+    {
+      title: 'Put them back', text: 'Done or stuck? Bend your elbows and step back. Walk each handle to its pulley, and let go only when the weights rest.',
+      seconds: LOOK + BOTH + SETTLE * 2 + 0.2, still: 2.4, view: FRONT, pose: leaving,
+      marks: (_rig, t) => { const s = resting(t); return s ? [{ dot: V(s * (COLUMN.x - 0.055), 0.6, COLUMN.z), label: 'Weights down', side: s > 0 ? -1 : 1, dy: 60 }] : []; },
     },
     {
       title: 'Your turn', text: 'Follow along at this pace. Stop if you feel pain in your shoulders or chest.',

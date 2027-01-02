@@ -26,13 +26,14 @@
     "model": "6.3 Astra Medium",
     "dates": [
       "2026-12-29",
-      "2026-12-30"
+      "2026-12-30",
+      "2027-01-01"
     ],
-    "rounds": 2,
+    "rounds": 4,
     "blindStandard": true,
     "video": true,
     "planted": {
-      "what": "Round 1, one of two recordings of the same steps: the rep ending before the hips and knees are straight. Round 2: chance put no fault in either, and the reviewer reported none",
+      "what": "Round 1, one of two recordings of the same steps: the rep ending before the hips and knees are straight. Round 2: chance put no fault in either, and the reviewer reported none. Round 3, after the lesson was shortened: the bar let go of above the floor, which was found. Round 4 had new words only, so no recordings.",
       "found": true
     },
     "points": [
@@ -126,11 +127,18 @@
         "point": "The last words show for under a second in the recording",
         "outcome": "kept by agreement",
         "how": "In the app they stay until the person taps, which the reviewer said settles it"
+      },
+      {
+        "id": "DL-16",
+        "severity": "Moderate",
+        "point": "Nothing says that light plates should still be full size",
+        "outcome": "changed",
+        "how": "Use light, full-size plates"
       }
     ],
     "verdict": "pass",
-    "reason": "The final lesson passes, with every Critical and Major point settled. DL-01 was about a recording with a planted fault, not the lesson.",
-    "words": "fe9183cea549f8d4e33c085cb117e491d7cd35e188b6d54e7dcb231e97ad4845"
+    "reason": "The final lesson passes, with every Critical and Major point settled. DL-01 was about a recording with a planted fault, not the lesson. Nate had the lesson shortened on 1 January 2027, to drop steps that state the obvious. Round 3 looked at the shorter lesson and round 4 at the answers to its points.",
+    "words": "c89465f8e08cb974e1d4f45d326ead93b7acae3ac5107eff80e60cfe926419de"
   },
   "nate": {
     "openToEveryone": "2026-12-30"
