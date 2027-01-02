@@ -1764,15 +1764,15 @@ Report back "DT passed" and whether to open them to everyone, or say what you sa
 
 ## 88. Ten less common lifts (1 January 2027)
 
-Bodyweight Nordic Curl, Bodyweight Reverse Nordic Curl, Bodyweight Sissy Squat, Bodyweight Dead Bug, Cable Bayesian Curl, Cable Pull-Through, Dumbbell Zottman Curl, Barbell Good Morning, Barbell Seal Row and Dumbbell Single-Leg Romanian Deadlift get **Show Me**, with **Quick look** and **Step by step**. They are yours only until you say to open them. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
+Bodyweight Nordic Curl, Bodyweight Reverse Nordic Curl, Bodyweight Sissy Squat, Bodyweight Dead Bug, Cable Bayesian Curl, Cable Pull-Through, Dumbbell Zottman Curl, Barbell Good Morning, Barbell Seal Row and Dumbbell Single-Leg Romanian Deadlift get **Show Me**, with **Quick look** and **Step by step**. They were yours only until DU passed; then you opened them to everyone. The automatic tests cover the steps, the length, no signal and no scrolling. There is no database change.
 
 ### DU. On your iPhone, after the merge
 
 Use the exercise library, so there is no workout to start or clean up. Each lesson takes about a minute.
 
-1. [ ] Open https://chalkandiron.vercel.app/planner/library/exercises on your iPhone (in the app: **Planner** on Home, then **Library**, then **Exercises**). Type `nordic` in **Search exercises**. On **Bodyweight Nordic Curl** tap **Details**, then **Show Me**. Watch two reps in **Quick look**, then tap **Step by step** and let it run to the end. **Passes:** it looks like the lift done well, it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done it.
-2. [ ] The same for the others on the floor: **Bodyweight Reverse Nordic Curl**, **Bodyweight Sissy Squat** and **Bodyweight Dead Bug**.
-3. [ ] The same on the cable: **Cable Bayesian Curl** and **Cable Pull-Through**.
-4. [ ] The same with free weights: **Dumbbell Zottman Curl**, **Barbell Good Morning**, **Barbell Seal Row** and **Dumbbell Single-Leg Romanian Deadlift**.
+1. [x] (passed, Nate, 1 Jan) Open https://chalkandiron.vercel.app/planner/library/exercises on your iPhone (in the app: **Planner** on Home, then **Library**, then **Exercises**). Type `nordic` in **Search exercises**. On **Bodyweight Nordic Curl** tap **Details**, then **Show Me**. Watch two reps in **Quick look**, then tap **Step by step** and let it run to the end. **Passes:** it looks like the lift done well, it moves smoothly, the labels are easy to read, and the words make sense to someone who has never done it.
+2. [x] (passed, Nate, 1 Jan) The same for the others on the floor: **Bodyweight Reverse Nordic Curl**, **Bodyweight Sissy Squat** and **Bodyweight Dead Bug**.
+3. [x] (passed, Nate, 1 Jan) The same on the cable: **Cable Bayesian Curl** and **Cable Pull-Through**.
+4. [x] (passed, Nate, 1 Jan) The same with free weights: **Dumbbell Zottman Curl**, **Barbell Good Morning**, **Barbell Seal Row** and **Dumbbell Single-Leg Romanian Deadlift**.
 
 Report back "DU passed" and whether to open them to everyone, or say what you saw, on which lift and in which part. You can also pass some and not others.
